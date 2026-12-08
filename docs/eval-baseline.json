@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "pinned": {
+    "commit": "2a9370d9fe8b32bb39bd62f288d33a48f366e33e",
+    "corpus_sha256": "88477f9e107e2247f8982d3053721fafa0a0acfcd4ef73a520d619e2656e6529",
+    "corpus_chunks": 432,
+    "python": "3.12.3",
+    "provider": "mock",
+    "critic": "mock",
+    "embedding": "hash",
+    "vector_backend": "memory",
+    "retrieval_top_k": 20,
+    "retrieval_final_k": 5,
+    "settings": {
+      "llm_provider": "mock",
+      "critic_provider": "mock",
+      "embedding_provider": "hash",
+      "vector_backend": "memory",
+      "rerank_provider": "heuristic",
+      "whisper_provider": "offline",
+      "auth_enabled": false,
+      "enable_cloud_fallback": false,
+      "dry_run_integrations": true
+    }
+  },
+  "audit": {
+    "injections": 15,
+    "detected": 15,
+    "recall": 1.0,
+    "precision": 1.0,
+    "clean_findings": 0
+  },
+  "retrieval": {
+    "method": "self-retrieval (wiring check, NOT a relevance metric)",
+    "sample": 60,
+    "recall_at": {
+      "5": 1.0,
+      "10": 1.0
+    },
+    "latency_ms": {
+      "p50": 131.9,
+      "p95": 177.6
+    }
+  },
+  "generation": {
+    "indexed_chunks": 615,
+    "jurisdiction": "EU",
+    "clauses": 14,
+    "citations": 14,
+    "citation_validity": 1.0,
+    "grounding": 0.6429,
+    "latency_ms": {
+      "full_run_single": 950.0
+    },
+    "deterministic": true,
+    "audit": {
+      "passed": true,
+      "score": 0.889
+    }
+  },
+  "cost": {
+    "usd_per_run": null,
+    "reason": "the deterministic engine makes no billable call; N/A is not zero"
+  },
+  "not_measured": {
+    "expert_labelled_retrieval_recall": "needs \u2265150 human-annotated claims across \u226530 documents; not annotated",
+    "claim_verification_precision_recall": "capability does not exist yet (RAG-103B)",
+    "cloud_judge_quality": "needs a pinned provider and a budget (RAG-104)",
+    "false_supported_rate": "follows from claim verification, which does not exist yet"
+  }
+}
