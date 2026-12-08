@@ -208,3 +208,65 @@ class TestTheDefaultBrief:
 
         settings = Settings(_env_file=None, default_brief_file=str(tmp_path / "absent.md"))
         assert settings.default_brief == ""
+
+
+class TestTheHTTPTimeoutFollowsTheSDK:
+    """`openai` 2.54 began preferring `httpx2` when it is installed.
+
+    `langsmith` depends on `httpx2`, so the two arrive together. A client built on `httpx2`
+    refuses an `httpx.Timeout` — "expected a number, `None`, a tuple or `httpx2.Timeout`" — and
+    the constructor raises. Every caller here catches a construction failure and falls back to
+    the offline engine, so the visible symptom was not an exception: it was a run that quietly
+    stopped using the model it was configured for, and a test asserting `provider == "openai"`
+    failing with `'offline'`.
+    """
+
+    def test_the_timeout_matches_the_class_the_client_accepts(self) -> None:
+        """The only class an SDK client accepts is its own.
+
+        `httpx.Timeout` handed to an `httpx2` client raises before any request is made, and
+        every caller here turns that into an offline fallback — so the symptom is not an
+        exception but a run that stopped using its configured model.
+        """
+        from sowsprint.config import Settings
+        from sowsprint.llm.openai_client import OpenAIClient
+
+        settings = Settings(_env_file=None, openai_api_key="x", openai_base_url="https://e.test/v1")
+        client = OpenAIClient("pytest-timeout-session", settings)
+        assert client._client.timeout.connect == settings.connect_timeout_s
+        assert client._client.timeout.read == settings.request_timeout_s
+
+    def test_it_follows_the_client_into_httpx2(self) -> None:
+        """Newer `openai` releases build on `httpx2`; the class must follow, not be assumed."""
+        pytest.importorskip("httpx2")
+        import httpx2
+
+        from sowsprint.config import Settings
+        from sowsprint.llm.openai_client import _llm_timeout
+
+        timeout = _llm_timeout(Settings(_env_file=None), like=httpx2.Timeout(1))
+        assert isinstance(timeout, httpx2.Timeout)
+        assert timeout.connect != timeout.read
+
+    def test_a_library_without_a_connect_argument_still_works(self) -> None:
+        """If a future Timeout drops `connect=`, one budget is better than a crash."""
+        from sowsprint.config import Settings
+        from sowsprint.llm.openai_client import _llm_timeout
+
+        class OnlyTotal:
+            def __init__(self, value: float | None = None) -> None:
+                self.value = value
+
+        timeout = _llm_timeout(Settings(_env_file=None), like=OnlyTotal())
+        assert isinstance(timeout, OnlyTotal)
+
+    def test_a_client_can_be_constructed_with_a_base_url(self) -> None:
+        """The constructor is what raised; asserting on it catches the regression directly."""
+        from sowsprint.config import Settings
+        from sowsprint.llm.openai_client import OpenAIClient
+
+        settings = Settings(
+            _env_file=None, openai_api_key="x", openai_base_url="https://example.test/v1"
+        )
+        client = OpenAIClient("pytest-timeout-session", settings)
+        assert client.provider == "openai"

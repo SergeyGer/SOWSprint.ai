@@ -17,14 +17,25 @@ from ..config import Settings, openai_client_kwargs
 from .base import BaseLLMClient, Message
 
 
-def _llm_timeout(settings: Settings) -> httpx.Timeout:
+def _llm_timeout(settings: Settings, *, like: Any = None) -> Any:
     """Split connect and read budgets for an LLM HTTP client.
 
-    A single shared timeout means an unreachable endpoint consumes the full read
-    budget on every attempt — minutes of a user's chat hanging — before the
-    fallback provider is allowed to engage.
+    A single shared timeout means an unreachable endpoint consumes the full read budget on
+    every attempt — minutes of a user's chat hanging — before the fallback provider is
+    allowed to engage.
+
+    ``like`` is an existing timeout object whose *class* the result must match. The OpenAI
+    SDK accepts only its own HTTP library's ``Timeout``; passing the wrong one raises
+    ``Invalid timeout: expected a number, None, a tuple or httpx2.Timeout`` before any
+    request is made. See ``OpenAIClient.__init__``.
     """
-    return httpx.Timeout(settings.request_timeout_s, connect=settings.connect_timeout_s)
+    factory = type(like) if like is not None else httpx.Timeout
+    try:
+        return factory(settings.request_timeout_s, connect=settings.connect_timeout_s)
+    except TypeError:
+        # A library whose Timeout does not take ``connect=``; fall back to one value.
+        return factory(settings.request_timeout_s)
+
 
 #: Models that reject ``temperature`` and require ``max_completion_tokens``.
 _REASONING_PREFIXES = ("o1", "o3", "o4", "gpt-5")
@@ -57,15 +68,21 @@ class OpenAIClient(BaseLLMClient):
         super().__init__(session_id, settings)
         self.provider = provider
         self._default_model = default_model
+        # Build without a timeout argument, then replace the client's own. The SDK validates
+        # whatever it is given against the HTTP library it selected — `httpx` in one version,
+        # `httpx2` in the next — and the two classes are not interchangeable: passing an
+        # `httpx.Timeout` to an `httpx2` client raises before any request is made.
+        #
+        # `type(client.timeout)` is, by construction, the class that client accepts, so this
+        # needs no knowledge of which library the installed SDK chose. Asking the SDK instead
+        # (`_loaded_httpx2()`) was tried and failed: newer releases depend on `httpx2`
+        # unconditionally and no longer expose that helper at all.
         self._client = OpenAI(
             api_key=api_key or self.settings.openai_api_key,
             **openai_client_kwargs(self.settings, base_url=base_url),
-            # Short connect timeout, generous read timeout. A single shared budget
-            # would make an unreachable endpoint hang for minutes before the
-            # fallback provider engages.
-            timeout=_llm_timeout(self.settings),
             max_retries=0,  # the base class owns retry policy and accounting
         )
+        self._client.timeout = _llm_timeout(self.settings, like=self._client.timeout)
 
     def default_model(self, tier: str = "reasoning") -> str:
         if self._default_model:
