@@ -28,8 +28,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 3.11 is the production base image; 3.12 is the development interpreter.
-        python-version: ["3.11", "3.12"]
+        # 3.11 is the production base image; 3.12 is the development interpreter. 3.13 and
+        # 3.15 are tested before the image is allowed to move: a base image nobody runs the
+        # suite on is a claim, and this repository has been burned by that before.
+        python-version: ["3.11", "3.12", "3.13", "3.15"]
 
     steps:
       - uses: actions/checkout@v7
