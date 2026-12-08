@@ -37,6 +37,31 @@ flowchart TB
 
 ---
 
+## The release plan
+
+This page says *what* comes next and why. The **work packages, dependencies and acceptance gates**
+live in the issue tracker, because that is where they are worked on:
+
+→ **[Release plan: 2.2.0 → 2.5.0](https://github.com/SergeyGer/SOWSprint.ai/issues/85)** — the
+index, with the critical path and the gates each milestone must prove.
+
+| Milestone | Theme | Exit condition |
+| :-- | :-- | :-- |
+| **A — 2.2.0** | Secure baseline | Fail-closed isolation and TLS, recovery rehearsal, frozen quality baseline, read-only audit of an existing contract |
+| **B — 2.3.0** | Evidence and claim verification | The auditor can see source-backed claims, missing evidence and contradictions. No provisioning from audit |
+| **C — 2.4.0** | Customer corpus and evaluation | Private corpus, controlled generation verification, exports, a published benchmark, demo parity |
+| **D — 2.5.0+** | Depth | Clause history, playbooks, MCP tools. Tenancy deferred |
+
+The capability being added is **evidence-aware retrieval and claim-level verification**, reusable
+across generated and uploaded contracts. It does not replace the deterministic audit, and it does
+not make this a general legal chatbot.
+
+**Three things below constrain the order:** private document upload cannot begin until #21, #22 and
+#23 are accepted; the verification layer must not become a second orchestration engine; and no
+milestone is met until its gate is demonstrated rather than asserted.
+
+---
+
 ## Next
 
 ### 1. On-premise LLM and guaranteed data residency

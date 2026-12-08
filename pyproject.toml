@@ -49,8 +49,11 @@ dev = [
 sowsprint-ingest = "scripts.ingest_corpus:main"
 
 [project.urls]
-Documentation = "https://github.com/example/sowsprint#readme"
-Source = "https://github.com/example/sowsprint"
+Homepage = "https://github.com/SergeyGer/SOWSprint.ai"
+Documentation = "https://github.com/SergeyGer/SOWSprint.ai/wiki"
+Repository = "https://github.com/SergeyGer/SOWSprint.ai"
+Issues = "https://github.com/SergeyGer/SOWSprint.ai/issues"
+Changelog = "https://github.com/SergeyGer/SOWSprint.ai/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
