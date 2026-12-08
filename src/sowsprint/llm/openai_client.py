@@ -17,14 +17,40 @@ from ..config import Settings, openai_client_kwargs
 from .base import BaseLLMClient, Message
 
 
-def _llm_timeout(settings: Settings) -> httpx.Timeout:
+def _http_module() -> Any:
+    """The HTTP library the OpenAI SDK will actually build its client on.
+
+    `openai` 2.54 gained an `httpx2` path: when `httpx2` is already imported, the SDK
+    constructs an `httpx2` client, which validates its `timeout` argument and rejects an
+    `httpx.Timeout` — *"Invalid timeout: expected a number, `None`, a tuple or
+    `httpx2.Timeout`"*. `langsmith` depends on `httpx2`, so in CI the package is present
+    and sometimes imported first, which made the constructor raise. Every caller here
+    catches a construction failure and silently falls back to the offline engine, so the
+    symptom was not an exception at all: it was a run that stopped using the model it was
+    configured for.
+
+    The SDK decides with `_loaded_httpx2()` — the module in `sys.modules` — so this asks
+    the same question rather than guessing from what is installed.
+    """
+    try:
+        from openai._httpx2 import _loaded_httpx2
+    except ImportError:  # older SDK: the httpx2 path does not exist
+        return httpx
+
+    return _loaded_httpx2() or httpx
+
+
+def _llm_timeout(settings: Settings) -> Any:
     """Split connect and read budgets for an LLM HTTP client.
 
     A single shared timeout means an unreachable endpoint consumes the full read
     budget on every attempt — minutes of a user's chat hanging — before the
     fallback provider is allowed to engage.
     """
-    return httpx.Timeout(settings.request_timeout_s, connect=settings.connect_timeout_s)
+    return _http_module().Timeout(
+        settings.request_timeout_s, connect=settings.connect_timeout_s
+    )
+
 
 #: Models that reject ``temperature`` and require ``max_completion_tokens``.
 _REASONING_PREFIXES = ("o1", "o3", "o4", "gpt-5")

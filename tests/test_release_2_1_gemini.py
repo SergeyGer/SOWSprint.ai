@@ -208,3 +208,47 @@ class TestTheDefaultBrief:
 
         settings = Settings(_env_file=None, default_brief_file=str(tmp_path / "absent.md"))
         assert settings.default_brief == ""
+
+
+class TestTheHTTPTimeoutFollowsTheSDK:
+    """`openai` 2.54 began preferring `httpx2` when it is installed.
+
+    `langsmith` depends on `httpx2`, so the two arrive together. A client built on `httpx2`
+    refuses an `httpx.Timeout` — "expected a number, `None`, a tuple or `httpx2.Timeout`" — and
+    the constructor raises. Every caller here catches a construction failure and falls back to
+    the offline engine, so the visible symptom was not an exception: it was a run that quietly
+    stopped using the model it was configured for, and a test asserting `provider == "openai"`
+    failing with `'offline'`.
+    """
+
+    def test_the_timeout_is_built_from_the_module_the_sdk_will_use(self) -> None:
+        """The SDK validates its `timeout` against whichever HTTP client it built.
+
+        An `httpx.Timeout` handed to an `httpx2` client raises before any request is made,
+        and the caller swallows that into an offline fallback.
+        """
+        from sowsprint.config import Settings
+        from sowsprint.llm.openai_client import _http_module, _llm_timeout
+
+        timeout = _llm_timeout(Settings(_env_file=None, openai_api_key="x"))
+        assert isinstance(timeout, _http_module().Timeout)
+
+    def test_the_chosen_module_matches_what_the_sdk_reports(self) -> None:
+        """If `httpx2` is loaded, the timeout must come from it — not from `httpx`."""
+        import sys
+
+        from sowsprint.llm.openai_client import _http_module
+
+        loaded = sys.modules.get("httpx2")
+        assert (_http_module() is loaded) if loaded is not None else (_http_module().__name__ == "httpx")
+
+    def test_a_client_can_be_constructed_with_a_base_url(self) -> None:
+        """The constructor is what raised; asserting on it catches the regression directly."""
+        from sowsprint.config import Settings
+        from sowsprint.llm.openai_client import OpenAIClient
+
+        settings = Settings(
+            _env_file=None, openai_api_key="x", openai_base_url="https://example.test/v1"
+        )
+        client = OpenAIClient("pytest-timeout-session", settings)
+        assert client.provider == "openai"
