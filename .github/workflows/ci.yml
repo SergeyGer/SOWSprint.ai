@@ -58,6 +58,13 @@ jobs:
       - name: Verify the corpus loads and is balanced
         run: python -m sowsprint.rag.ingest --stats-only
 
+      # The frozen baseline, gated rather than merely printed. A metric that regresses should
+      # fail here, not be discovered when a release note is written. No keys: the baseline pins
+      # the deterministic engine on purpose, so this costs nothing and cannot be flaky for
+      # network reasons.
+      - name: Baseline (retrieval, audit, citation validity, determinism)
+        run: python scripts/eval_baseline.py --check
+
   end-to-end:
     name: End-to-end pipeline (offline engine)
     runs-on: ubuntu-latest
