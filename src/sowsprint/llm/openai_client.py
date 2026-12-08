@@ -17,39 +17,24 @@ from ..config import Settings, openai_client_kwargs
 from .base import BaseLLMClient, Message
 
 
-def _http_module() -> Any:
-    """The HTTP library the OpenAI SDK will actually build its client on.
-
-    `openai` 2.54 gained an `httpx2` path: when `httpx2` is already imported, the SDK
-    constructs an `httpx2` client, which validates its `timeout` argument and rejects an
-    `httpx.Timeout` — *"Invalid timeout: expected a number, `None`, a tuple or
-    `httpx2.Timeout`"*. `langsmith` depends on `httpx2`, so in CI the package is present
-    and sometimes imported first, which made the constructor raise. Every caller here
-    catches a construction failure and silently falls back to the offline engine, so the
-    symptom was not an exception at all: it was a run that stopped using the model it was
-    configured for.
-
-    The SDK decides with `_loaded_httpx2()` — the module in `sys.modules` — so this asks
-    the same question rather than guessing from what is installed.
-    """
-    try:
-        from openai._httpx2 import _loaded_httpx2
-    except ImportError:  # older SDK: the httpx2 path does not exist
-        return httpx
-
-    return _loaded_httpx2() or httpx
-
-
-def _llm_timeout(settings: Settings) -> Any:
+def _llm_timeout(settings: Settings, *, like: Any = None) -> Any:
     """Split connect and read budgets for an LLM HTTP client.
 
-    A single shared timeout means an unreachable endpoint consumes the full read
-    budget on every attempt — minutes of a user's chat hanging — before the
-    fallback provider is allowed to engage.
+    A single shared timeout means an unreachable endpoint consumes the full read budget on
+    every attempt — minutes of a user's chat hanging — before the fallback provider is
+    allowed to engage.
+
+    ``like`` is an existing timeout object whose *class* the result must match. The OpenAI
+    SDK accepts only its own HTTP library's ``Timeout``; passing the wrong one raises
+    ``Invalid timeout: expected a number, None, a tuple or httpx2.Timeout`` before any
+    request is made. See ``OpenAIClient.__init__``.
     """
-    return _http_module().Timeout(
-        settings.request_timeout_s, connect=settings.connect_timeout_s
-    )
+    factory = type(like) if like is not None else httpx.Timeout
+    try:
+        return factory(settings.request_timeout_s, connect=settings.connect_timeout_s)
+    except TypeError:
+        # A library whose Timeout does not take ``connect=``; fall back to one value.
+        return factory(settings.request_timeout_s)
 
 
 #: Models that reject ``temperature`` and require ``max_completion_tokens``.
@@ -83,15 +68,21 @@ class OpenAIClient(BaseLLMClient):
         super().__init__(session_id, settings)
         self.provider = provider
         self._default_model = default_model
+        # Build without a timeout argument, then replace the client's own. The SDK validates
+        # whatever it is given against the HTTP library it selected — `httpx` in one version,
+        # `httpx2` in the next — and the two classes are not interchangeable: passing an
+        # `httpx.Timeout` to an `httpx2` client raises before any request is made.
+        #
+        # `type(client.timeout)` is, by construction, the class that client accepts, so this
+        # needs no knowledge of which library the installed SDK chose. Asking the SDK instead
+        # (`_loaded_httpx2()`) was tried and failed: newer releases depend on `httpx2`
+        # unconditionally and no longer expose that helper at all.
         self._client = OpenAI(
             api_key=api_key or self.settings.openai_api_key,
             **openai_client_kwargs(self.settings, base_url=base_url),
-            # Short connect timeout, generous read timeout. A single shared budget
-            # would make an unreachable endpoint hang for minutes before the
-            # fallback provider engages.
-            timeout=_llm_timeout(self.settings),
             max_retries=0,  # the base class owns retry policy and accounting
         )
+        self._client.timeout = _llm_timeout(self.settings, like=self._client.timeout)
 
     def default_model(self, tier: str = "reasoning") -> str:
         if self._default_model:
