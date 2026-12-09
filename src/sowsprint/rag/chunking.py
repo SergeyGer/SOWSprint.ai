@@ -249,6 +249,14 @@ class TextChunk:
     text: str
     chunk_index: int
     section: str = ""
+    #: Populated only by the discursive chunker. Defaults keep the structural chunker's output
+    #: byte-identical to what it produced before these fields existed.
+    start: int = 0
+    end: int = 0
+    section_path: tuple[str, ...] = ()
+    roles: tuple[str, ...] = ()
+    #: Cross-references the text states, as (target, resolved) pairs.
+    links: tuple[tuple[str, bool], ...] = ()
 
     @property
     def token_count(self) -> int:

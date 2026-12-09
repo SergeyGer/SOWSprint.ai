@@ -102,6 +102,12 @@ class Settings(BaseSettings):
     #: See ``sowsprint.isolation``.
     deployment_profile: Literal["cloud", "hybrid", "isolated"] = "cloud"
 
+    #: Which chunker to index with. `structural` is the long-standing splitter: clause boundaries
+    #: first, then size packing. `discursive` keeps offsets, section paths and discourse roles, at
+    #: the cost of a slower index build. Falls back to `structural` when it yields nothing, and the
+    #: fallback is recorded rather than silent.
+    chunker: Literal["structural", "discursive"] = "structural"
+
     #: Whether a tracing backend would receive spans. Set explicitly rather than read from a
     #: vendor's environment variable, so an isolation guarantee does not depend on which tracing
     #: library happens to be installed.
