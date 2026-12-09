@@ -16,6 +16,13 @@ langchain-text-splitters>=0.3.2,<1.3
 # Web UI (mobile-first chat + native audio capture)
 chainlit>=2.0.0,<3.0.0
 
+# A transitive pin, and the only one here worth explaining. Chainlit pulls literalai, which pulls
+# traceloop-sdk, which imports `LogExporter` from `opentelemetry.sdk._logs.export`. That name was
+# removed in opentelemetry-sdk 1.46, so an unpinned install produced an image where importing the
+# web framework raises ImportError -- and every test still passed, because the suite never imports
+# it. Caught by building the image and starting the container; a CI step now imports the app.
+opentelemetry-sdk<1.46
+
 # Vector storage engine
 qdrant-client>=1.12.0,<2.0.0
 

@@ -109,7 +109,7 @@ Stated because a security page that only lists strengths is not useful:
 
 | Gap | Consequence |
 | :-- | :-- |
-| **No TLS termination** | Deploy behind a reverse proxy; the application speaks plain HTTP |
+| **TLS lives in the proxy** | The application never terminates TLS. `docker-compose.tls.yml` runs Caddy in front of it with automatic certificates, and the application refuses to start on a network address unless a proxy is declared or the risk is accepted in writing |
 | **Roles are coarse** | Four roles — author, approver, admin, service. An author cannot approve their own run and an admin must be appointed, but there is no per-project scoping |
 | **The audit trail is per run, not per deployment** | Every decision is stored with its actor, role, revision and timestamp, but there is no deployment-wide view of who did what across runs |
 | **State is a file, not a service** | Runs and decisions live in SQLite by default. A restart keeps them; two hosts cannot share them without the Postgres path |

@@ -83,6 +83,16 @@ class Settings(BaseSettings):
     debug: bool = False
     host: str = "0.0.0.0"
     port: int = 8000
+
+    # ---------------------------------------------------------------- transport safety
+    #: Who terminates TLS. ``none`` means nothing does, and the process speaks cleartext; the
+    #: application never terminates TLS itself, because a reverse proxy does it better and the
+    #: operator already has one. See ``sowsprint.transport``.
+    tls_termination: Literal["none", "proxy"] = "none"
+
+    #: Set when the operator accepts a cleartext bind on a trusted network. Exists so that the
+    #: choice is written down rather than implied by a default.
+    allow_insecure_bind: bool = False
     log_level: str = "INFO"
     log_json: bool = True
 
