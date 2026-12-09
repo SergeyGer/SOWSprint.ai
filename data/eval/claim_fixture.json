@@ -1,0 +1,2447 @@
+{
+  "schema_version": 1,
+  "generator": "scripts/build_claim_fixture.py",
+  "seed": 20261209,
+  "provenance": {
+    "kind": "synthetic, machine-generated",
+    "expert_reviewed": false,
+    "warning": "Ground truth is derived by construction, not by legal judgement. Recall measured against this fixture is an upper bound: half the supported claims reuse the source's own wording."
+  },
+  "counts": {
+    "documents": 32,
+    "claims": 177,
+    "by_status": {
+      "supported": 90,
+      "not_found": 41,
+      "requires_review": 32,
+      "contradicted": 14
+    },
+    "by_split": {
+      "tuning": 117,
+      "heldout": 60
+    },
+    "documents_by_split": {
+      "tuning": 21,
+      "heldout": 11
+    }
+  },
+  "documents": [
+    {
+      "document_id": "doc-0001",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0001-c1",
+          "text": "In order to operate your Franchised Business under this Agreement, we hereby license use of such data back to you, at no additional cost, solely for the term of this Agreement and for your use in connection with operating the Franchised Business.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-license-grant-011"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-license-grant-011"
+        },
+        {
+          "claim_id": "doc-0001-c2",
+          "text": "During the Term of this Agreement, either Party may request an increase or decrease of the Fees specified in Exhibit C no more than [* * *] and such change in Fees shall take effect on [* * *] for which such Fee change is requested.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-price-restrictions-010"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-price-restrictions-010"
+        },
+        {
+          "claim_id": "doc-0001-c3",
+          "text": "The supplier shall comply with glacier monitoring obligations for alpine tour operators.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0001-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0001-c5",
+          "text": "Each Party shall have the right, during normal business hours and upon reasonable notice, to inspect all such records of the other Party, its Affiliates or Permitted Subcontractors.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-audit-rights-010"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [
+            "\\bshall\\b",
+            "\\bmust\\b"
+          ],
+          "source_entry": "us-cuad-audit-rights-010"
+        },
+        {
+          "claim_id": "doc-0001-c6",
+          "text": "(ii) nothing in this Agreement shall confer in PACIFICAP ENTERTAINMENT any license or right of ownership in THE HENRY FILM AND ENTERTAINMENT CORPORATION Brand Features.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-covenant-not-to-sue-003"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-covenant-not-to-sue-003"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0002",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0002-c1",
+          "text": "In addition, the Franchisee shall submit to BKC copies of tax returns relating to the Franchisee's sales at the Franchised Restaurant at the same time the returns are filed, and such other records as BKC may reasonably request from time to time.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-audit-rights-002"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-audit-rights-002"
+        },
+        {
+          "claim_id": "doc-0002-c2",
+          "text": "Comparable mandatory regimes apply in the Netherlands, France, Italy and Belgium, and in France the invention must fall within the employee's mission or be attributable to the employer.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "eu-employee-inventions-and-non-compete"
+          ],
+          "jurisdiction": "EU",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "eu-employee-inventions-and-non-compete"
+        },
+        {
+          "claim_id": "doc-0002-c3",
+          "text": "The supplier shall comply with veterinary licensing for laboratory beagles.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0002-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0002-c5",
+          "text": "This Agreement shall end immediately and automatically upon the termination of Company's Participation Agreement(s) with the Funds, and in such event no notice need be given hereunder.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-expiration-date-003"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [
+            "\\bshall\\b",
+            "\\bmust\\b",
+            "\\bterminate\\b"
+          ],
+          "source_entry": "us-cuad-expiration-date-003"
+        },
+        {
+          "claim_id": "doc-0002-c6",
+          "text": "This Agreement does not and is not intended to confer any rights upon any person other than the Parties, except that it is expressly agreed that Team and SCSA are intended third party beneficiaries of Section 8.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-third-party-beneficiary-005"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-third-party-beneficiary-005"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0003",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0003-c1",
+          "text": "In consideration for the licenses granted hereunder, Company agrees to pay to CSA as follows: a.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-revenue-profit-sharing-011"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-revenue-profit-sharing-011"
+        },
+        {
+          "claim_id": "doc-0003-c2",
+          "text": "The arbitrator shall not award any Party punitive, exemplary, multiplied or consequential damages, and each Party hereby irrevocably waives any right to seek such damages in arbitration or in judicial proceedings.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-cap-on-liability-011"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-cap-on-liability-011"
+        },
+        {
+          "claim_id": "doc-0003-c3",
+          "text": "The supplier shall comply with maritime salvage arbitration in the Panama Canal.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0003-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0003-c5",
+          "text": "Administrative fines reach twenty million euro or four per cent of total worldwide annual turnover.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "eu-gdpr-breach-notification-72-hours"
+          ],
+          "jurisdiction": "EU",
+          "construction": "paraphrase",
+          "transformations": [],
+          "source_entry": "eu-gdpr-breach-notification-72-hours"
+        },
+        {
+          "claim_id": "doc-0003-c6",
+          "text": "In addition to any inspection rights granted under Law, upon notice to the Company of at least twenty-four (54) hours, each Party shall have full access to all properties, books of account, and records of the Company.",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "us-cuad-audit-rights-005"
+          ],
+          "jurisdiction": "US",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "24 -> 54"
+          ],
+          "source_entry": "us-cuad-audit-rights-005"
+        },
+        {
+          "claim_id": "doc-0003-c7",
+          "text": "The supplier shall comply with orbital debris liability for commercial satellite operators.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0004",
+      "split": "heldout",
+      "claims": [
+        {
+          "claim_id": "doc-0004-c1",
+          "text": "This Agreement shall be governed by the laws of the State of California, USA, excluding conflict of laws provisions and excluding the 1980 United Nations Convention on Contracts for the International Sale of Goods.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-governing-law-001"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-governing-law-001"
+        },
+        {
+          "claim_id": "doc-0004-c2",
+          "text": "A rejection notice must describe the specific failure and the acceptance criterion not satisfied in sufficient detail to permit reproduction.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-acceptance-testing-deemed-acceptance"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-acceptance-testing-deemed-acceptance"
+        },
+        {
+          "claim_id": "doc-0004-c3",
+          "text": "The supplier shall comply with orbital debris liability for commercial satellite operators.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0004-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0005",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0005-c1",
+          "text": "Upon the effective date of this agreement COMWARE shall have the exclusive right to purchase, at the DISCOUNTS described below, and resell Products to potential customers during the Initial Distribution Period,.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-exclusivity-011"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [
+            "\\bshall\\b",
+            "\\bmust\\b"
+          ],
+          "source_entry": "us-cuad-exclusivity-011"
+        },
+        {
+          "claim_id": "doc-0005-c2",
+          "text": "Subject to Clauses 39.1 and 9.2, each party's total liability under or in connection with this Agreement (whether in contract, tort or otherwise) arising in any Contract Year is limited to the greater of: (a) [ * ] Euros ([ * ] Euros).",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "us-cuad-uncapped-liability-000"
+          ],
+          "jurisdiction": "US",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "9 -> 39"
+          ],
+          "source_entry": "us-cuad-uncapped-liability-000"
+        },
+        {
+          "claim_id": "doc-0005-c3",
+          "text": "The supplier shall comply with spectrum auction rules for amateur radio.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0005-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0005-c5",
+          "text": "and (e) umbrella or excess liability of at least five million dollars.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-insurance-requirements"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-insurance-requirements"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0006",
+      "split": "heldout",
+      "claims": [
+        {
+          "claim_id": "doc-0006-c1",
+          "text": "Except as provided in Sections 6.2, 6.3, 6.4, and 6.5, this Agreement shall terminate one (1) year from the Rig Release Date, if such has not been terminated sooner pursuant to the provisions hereof.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-expiration-date-008"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-expiration-date-008"
+        },
+        {
+          "claim_id": "doc-0006-c2",
+          "text": "The Agreement will be automatically renewed for additional one (1) year terms (subject to applicable fee adjustments) unless thirty (60) days prior to the anniversary of the Effective Date Licensee gives written notice to XACCT of its intention not to renew.",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "us-cuad-renewal-term-005"
+          ],
+          "jurisdiction": "US",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "30 -> 60"
+          ],
+          "source_entry": "us-cuad-renewal-term-005"
+        },
+        {
+          "claim_id": "doc-0006-c3",
+          "text": "The supplier shall comply with orbital debris liability for commercial satellite operators.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0006-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0006-c5",
+          "text": "Customer may end this Agreement upon sixty days written notice if Supplier undergoes a change of control resulting in a direct competitor of Customer acquiring control of Supplier, or if the change of control would reasonably be expected to impair Supplier's ability to perform its duties.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-assignment-subcontracting-change-of-control"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [
+            "\\bterminate\\b",
+            "\\bobligations\\b"
+          ],
+          "source_entry": "us-assignment-subcontracting-change-of-control"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0007",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0007-c1",
+          "text": "Franchisee agrees to refrain from any business or advertising practice which may be injurious to the business of Pretzel Time and the goodwill associated with the Marks and other Pretzel Time Units.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-non-disparagement-003"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [],
+          "source_entry": "us-cuad-non-disparagement-003"
+        },
+        {
+          "claim_id": "doc-0007-c2",
+          "text": "and 49.5.2 you will not solicit, divert, or attempt to solicit or divert any actual or potential business or customer of the Franchised Business to any Competitive Business.",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "us-cuad-no-solicit-of-customers-011"
+          ],
+          "jurisdiction": "US",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "19 -> 49"
+          ],
+          "source_entry": "us-cuad-no-solicit-of-customers-011"
+        },
+        {
+          "claim_id": "doc-0007-c3",
+          "text": "The supplier shall comply with veterinary licensing for laboratory beagles.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0007-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0007-c5",
+          "text": "This Agreement shall end immediately and automatically upon the termination of Company's Participation Agreement(s) with the Funds, and in such event no notice need be given hereunder.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-expiration-date-003"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [
+            "\\bshall\\b",
+            "\\bmust\\b",
+            "\\bterminate\\b"
+          ],
+          "source_entry": "us-cuad-expiration-date-003"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0008",
+      "split": "heldout",
+      "claims": [
+        {
+          "claim_id": "doc-0008-c1",
+          "text": "The Supplier has no liability under this Clause 16 to the extent the claim arises from the Customer's materials, modifications not made by the Supplier, use in combination with items not supplied by the Supplier, or failure to use an update made available at no additional cost.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "eu-indemnity-third-party-claims"
+          ],
+          "jurisdiction": "EU",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "eu-indemnity-third-party-claims"
+        },
+        {
+          "claim_id": "doc-0008-c2",
+          "text": "Subject to the terms set forth in this agreement, Erchonia grants Distributor the exclusive, non- transferable right and license to promote, distribute and sell the Products identified in Exhibit A to those type of customer specified in Exhibit B and only within the Territory specified in Exhibit B.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-exclusivity-007"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-exclusivity-007"
+        },
+        {
+          "claim_id": "doc-0008-c3",
+          "text": "The supplier shall comply with spectrum auction rules for amateur radio.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0008-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0008-c5",
+          "text": "Either Party shall have the right to end this Agreement before the end of the Term for its convenience upon [***] written notice to the other Party (and any such termination shall become effective at the end of such [***]).",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-termination-for-convenience-000"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [
+            "\\bshall\\b",
+            "\\bmust\\b",
+            "\\bterminate\\b"
+          ],
+          "source_entry": "us-cuad-termination-for-convenience-000"
+        },
+        {
+          "claim_id": "doc-0008-c6",
+          "text": "Multiple viewings of the Licensed Program shall be permitted during the Viewing Period for no additional fee and all such viewings shall be considered a single exhibition of the Licensed Program for the purposes of calculating License Fees hereunder.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-unlimited-all-you-can-eat-license-002"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-unlimited-all-you-can-eat-license-002"
+        },
+        {
+          "claim_id": "doc-0008-c7",
+          "text": "The supplier shall comply with veterinary licensing for laboratory beagles.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0009",
+      "split": "heldout",
+      "claims": [
+        {
+          "claim_id": "doc-0009-c1",
+          "text": "Unless otherwise stated in the Appendix the term of this letter Agreement shall continue for twenty-four (24) months with the effective date unless terminated sooner or extended pursuant to the terms hereof (\"Initial Term\").",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-expiration-date-004"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-expiration-date-004"
+        },
+        {
+          "claim_id": "doc-0009-c2",
+          "text": "Promptly after any public announcement regarding any proposed transaction that would result in a Change in Circumstances, Buyer/Buyer Affiliates shall notify Seller/ExxonMobil Selling Affiliates, in writing, of the nature of such transaction, the parties thereto and the proposed date of consummation.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-change-of-control-009"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-change-of-control-009"
+        },
+        {
+          "claim_id": "doc-0009-c3",
+          "text": "The supplier shall comply with agricultural subsidy reporting for cocoa cooperatives.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0009-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0009-c5",
+          "text": "Upon expiration of this Agreement, the licenses granted to Ono under Section 2.1 shall become non-exclusive, fully paid- up, irrevocable, perpetual, royalty free licenses, with sublicensing rights, to Develop, Manufacture, and/or Commercialize the Products in the Ono Territory.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-irrevocable-or-perpetual-license-007"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-irrevocable-or-perpetual-license-007"
+        },
+        {
+          "claim_id": "doc-0009-c6",
+          "text": "Any portions of this Agreement necessary to balance receipts and deliveries under this Agreement as required by the FTS/ITS Rate Schedule, shall survive the other parts of this Agreement until such time as such balancing has been accomplished.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-post-termination-services-003"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-post-termination-services-003"
+        },
+        {
+          "claim_id": "doc-0009-c7",
+          "text": "The supplier shall comply with spectrum auction rules for amateur radio.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0010",
+      "split": "heldout",
+      "claims": [
+        {
+          "claim_id": "doc-0010-c1",
+          "text": "Furthermore, without derogating from NICE' undertakings hereunder, Contractor will use its international supply chain in order to assist NICE in selling its dead inventory, which is not included in APPENDIX F, and the proceeds from such sales will be shared as follows: 10% Contractor, 90% NICE.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-revenue-profit-sharing-001"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [],
+          "source_entry": "us-cuad-revenue-profit-sharing-001"
+        },
+        {
+          "claim_id": "doc-0010-c2",
+          "text": "The Agreement will be automatically renewed for additional one (1) year terms (subject to applicable fee adjustments) unless thirty (60) days prior to the anniversary of the Effective Date Licensee gives written notice to XACCT of its intention not to renew.",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "us-cuad-renewal-term-005"
+          ],
+          "jurisdiction": "US",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "30 -> 60"
+          ],
+          "source_entry": "us-cuad-renewal-term-005"
+        },
+        {
+          "claim_id": "doc-0010-c3",
+          "text": "The supplier shall comply with veterinary licensing for laboratory beagles.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0010-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0010-c5",
+          "text": "Accuray hereby grants Distributor or Customer a nonexclusive, non-transferable, royalty-free right to use the software provided in connection with the Products only in machine readable form and only in combination with the Products with which such software is provided.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-license-grant-003"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-license-grant-003"
+        },
+        {
+          "claim_id": "doc-0010-c6",
+          "text": "provided, that NCM may begin these Branded Slots up to one minute earlier when NCM expands the amount of advertising units that follow these Branded Slots through the sale of additional advertising to third parties.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-volume-restriction-003"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-volume-restriction-003"
+        },
+        {
+          "claim_id": "doc-0010-c7",
+          "text": "The supplier shall comply with maritime salvage arbitration in the Panama Canal.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0011",
+      "split": "heldout",
+      "claims": [
+        {
+          "claim_id": "doc-0011-c1",
+          "text": "The parties agree that the Investment Advisor shall be a third party beneficiary of this Agreement, and shall have the rights and protections provided to the Licensee under this Agreement.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-third-party-beneficiary-006"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [
+            "\\bshall\\b",
+            "\\bmust\\b"
+          ],
+          "source_entry": "us-cuad-third-party-beneficiary-006"
+        },
+        {
+          "claim_id": "doc-0011-c2",
+          "text": "If the event continues for more than thirty consecutive days and prevents performance of a material portion of the Services, either party may terminate the affected Order Form on written notice without liability, and Supplier shall refund prepaid fees for the terminated period.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-force-majeure-and-business-continuity"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-force-majeure-and-business-continuity"
+        },
+        {
+          "claim_id": "doc-0011-c3",
+          "text": "The supplier shall comply with maritime salvage arbitration in the Panama Canal.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0011-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0011-c5",
+          "text": "b) either Party delivers written notice of termination to the other Party at least [* * *] prior to the expiration date of the Renewal Term, which termination shall be effective as of the expiration date of the Renewal Term.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-notice-period-to-terminate-renewal-010"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-notice-period-to-terminate-renewal-010"
+        },
+        {
+          "claim_id": "doc-0011-c6",
+          "text": "This Agreement shall terminate, subject to any automatic renewal or extension for one year as required by law, upon either party giving at least one hundred twenty (150) days advance written notice to the other, if not otherwise contrary to applicable law or this Agreement.",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "us-cuad-renewal-term-002"
+          ],
+          "jurisdiction": "US",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "120 -> 150"
+          ],
+          "source_entry": "us-cuad-renewal-term-002"
+        },
+        {
+          "claim_id": "doc-0011-c7",
+          "text": "The supplier shall comply with spectrum auction rules for amateur radio.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0012",
+      "split": "heldout",
+      "claims": [
+        {
+          "claim_id": "doc-0012-c1",
+          "text": "Theismann shall have the right to end this Agreement at any time upon thirty (30) days' written notice to Bizzingo, such termination to become effective at the conclusion of such 30-day period.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-termination-for-convenience-009"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [
+            "\\bshall\\b",
+            "\\bmust\\b",
+            "\\bterminate\\b"
+          ],
+          "source_entry": "us-cuad-termination-for-convenience-009"
+        },
+        {
+          "claim_id": "doc-0012-c2",
+          "text": "The Customer shall at all times during the term of this agreement maintain product liability insurance, covering all products sold by the Manufacturer to the Customer and which policy shall name the Manufacturer as Additional Insured.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-insurance-006"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-insurance-006"
+        },
+        {
+          "claim_id": "doc-0012-c3",
+          "text": "The supplier shall comply with veterinary licensing for laboratory beagles.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0012-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0012-c5",
+          "text": "and (B) any indemnity agreement of the Remarketing Agent contained in this Agreement shall be deemed to be for the benefit of directors, trustees, officers and employees of the Company, and the Trust, and any person controlling the Company or the Trust within the meaning of Section 15 of the Securities Act.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-third-party-beneficiary-007"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-third-party-beneficiary-007"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0013",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0013-c1",
+          "text": "Subject to the provisions of this Agreement, Airspan hereby appoints Distributor as an independent, exclusive distributor to assist Airspan in marketing the Airspan Products to customers in the Territory, and Distributor hereby accepts such appointment as of the Effective Date of this Agreement.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-exclusivity-003"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [],
+          "source_entry": "us-cuad-exclusivity-003"
+        },
+        {
+          "claim_id": "doc-0013-c2",
+          "text": "CONSULTANT further agrees that it will not directly or indirectly defame, disparage, or publicly criticize the services, business, integrity, veracity or reputation of the Company or its owners, officers, directors, or employees in any forum or through any medium of communication.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-non-disparagement-005"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-non-disparagement-005"
+        },
+        {
+          "claim_id": "doc-0013-c3",
+          "text": "The supplier shall comply with glacier monitoring obligations for alpine tour operators.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0013-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0013-c5",
+          "text": "Prohibit components under licences that are not approved by the Open Source Initiative or that impose field-of-use, non-commercial or advertising restrictions.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "eu-open-source-software-compliance"
+          ],
+          "jurisdiction": "EU",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "eu-open-source-software-compliance"
+        },
+        {
+          "claim_id": "doc-0013-c6",
+          "text": "In order to operate your Franchised Business under this Agreement, we hereby license use of such data back to you, at no additional cost, solely for the term of this Agreement and for your use in connection with operating the Franchised Business.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-license-grant-011"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-license-grant-011"
+        },
+        {
+          "claim_id": "doc-0013-c7",
+          "text": "The supplier shall comply with maritime salvage arbitration in the Panama Canal.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0014",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0014-c1",
+          "text": "The Internal Revenue Service and the Department of Labor apply multi-factor tests, and California applies the stricter ABC test established in Dynamex Operations West, Inc.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-employment-classification-and-ip-assignment"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [],
+          "source_entry": "us-employment-classification-and-ip-assignment"
+        },
+        {
+          "claim_id": "doc-0014-c2",
+          "text": "Corio shall not demonstrate the Software to any one Customer for more than sixty (90) days from the start of that Customer demonstration, and Corio shall not demonstrate the Software to more than ten (10) Software Users at any one time.",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "us-cuad-volume-restriction-005"
+          ],
+          "jurisdiction": "US",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "60 -> 90"
+          ],
+          "source_entry": "us-cuad-volume-restriction-005"
+        },
+        {
+          "claim_id": "doc-0014-c3",
+          "text": "The supplier shall comply with veterinary licensing for laboratory beagles.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0014-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0015",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0015-c1",
+          "text": "Reseller shall not obtain the TouchStar Software or Support Services (or any software or services which compete with the TouchStar Software) for sale from any Entity other than TouchStar or its authorized agents.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-exclusivity-001"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-exclusivity-001"
+        },
+        {
+          "claim_id": "doc-0015-c2",
+          "text": "Anixa will own, and OntoChem hereby assigns to Anixa, all right, title and interest in and to all Inventions other than OntoChem Inventions, including, for clarity, Inventions directed to the Lead Scaffold(s) (including the composition, use or manufacture thereof) (collectively, \"Anixa Inventions\").",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-ip-ownership-assignment-003"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-ip-ownership-assignment-003"
+        },
+        {
+          "claim_id": "doc-0015-c3",
+          "text": "The supplier shall comply with agricultural subsidy reporting for cocoa cooperatives.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0015-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0015-c5",
+          "text": "strong copyleft licences such as GPL and AGPL that can reach proprietary code through static or dynamic linking and, in the case of AGPL, through network use.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-open-source-software-diligence"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [],
+          "source_entry": "us-open-source-software-diligence"
+        },
+        {
+          "claim_id": "doc-0015-c6",
+          "text": "i-on's liability for damages to the Customer for any cause whatsoever, regardless of the form of action, and whether in contract or in tort, including negligence, shall be limited to one (1) month's fees and the remaining portion of any prepaid fees.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-cap-on-liability-000"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-cap-on-liability-000"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0016",
+      "split": "heldout",
+      "claims": [
+        {
+          "claim_id": "doc-0016-c1",
+          "text": "This Agreement shall terminate, subject to any automatic renewal or extension for one year as required by law, upon either party giving at least one hundred twenty (120) days advance written notice to the other, if not otherwise contrary to applicable law or this Agreement.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-renewal-term-002"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-renewal-term-002"
+        },
+        {
+          "claim_id": "doc-0016-c2",
+          "text": "The receiving party shall provide prompt notice where lawful and reasonable assistance to contest.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-confidentiality-and-trade-secrets"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-confidentiality-and-trade-secrets"
+        },
+        {
+          "claim_id": "doc-0016-c3",
+          "text": "The supplier shall comply with orbital debris liability for commercial satellite operators.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0016-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0017",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0017-c1",
+          "text": "Unless accepted by the Principal, the Distributor agrees that during the term of this Agreement, the Distributor, either directly or indirectly, shall handle no products that are competitive with the Products within the Territory.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-non-compete-002"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-non-compete-002"
+        },
+        {
+          "claim_id": "doc-0017-c2",
+          "text": "The parties hereby acknowledge and agree that any and all rights to Know-How developed or shared under this Agreement by either party shall be jointly owned by the parties and may be used by either party in the operation of their respective businesses during and following termination of this Agreement.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-joint-ip-ownership-006"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-joint-ip-ownership-006"
+        },
+        {
+          "claim_id": "doc-0017-c3",
+          "text": "The supplier shall comply with spectrum auction rules for amateur radio.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0017-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0017-c5",
+          "text": "The spinwares and spinstore will be modified to include licensed content purchased directly from Spinrecords.com and to eliminate products that will compete with the Nettaxi store.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-non-compete-005"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [],
+          "source_entry": "us-cuad-non-compete-005"
+        },
+        {
+          "claim_id": "doc-0017-c6",
+          "text": "and that the sum stipulated for the Termination Fee is a reasonable pre-estimate of the probable loss which will be suffered by the Agent in the event of such termination.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-liquidated-damages-010"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-liquidated-damages-010"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0018",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0018-c1",
+          "text": "provided, however, that FASC shall have no power or authority hereunder to appoint a successor or substitute attorney in fact for the Adviser or any Fund.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-anti-assignment-007"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-anti-assignment-007"
+        },
+        {
+          "claim_id": "doc-0018-c2",
+          "text": "In consideration for the licenses granted to Corio pursuant to Section 2 (except Section 2.5) of this Agreement, Corio shall pay the revenue sharing fees specified in EXHIBIT B hereto.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-revenue-profit-sharing-005"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-revenue-profit-sharing-005"
+        },
+        {
+          "claim_id": "doc-0018-c3",
+          "text": "The supplier shall comply with veterinary licensing for laboratory beagles.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0018-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0018-c5",
+          "text": "The Supplier has no liability under this Clause 16 to the extent the claim arises from the Customer's materials, modifications not made by the Supplier, use in combination with items not supplied by the Supplier, or failure to use an update made available at no additional cost.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "eu-indemnity-third-party-claims"
+          ],
+          "jurisdiction": "EU",
+          "construction": "paraphrase",
+          "transformations": [],
+          "source_entry": "eu-indemnity-third-party-claims"
+        },
+        {
+          "claim_id": "doc-0018-c6",
+          "text": "This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware, without giving effect to any conflict of laws rule or principle that would cause the application of the law of any other jurisdiction.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-governing-law-and-venue-delaware"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-governing-law-and-venue-delaware"
+        },
+        {
+          "claim_id": "doc-0018-c7",
+          "text": "The supplier shall comply with spectrum auction rules for amateur radio.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0019",
+      "split": "heldout",
+      "claims": [
+        {
+          "claim_id": "doc-0019-c1",
+          "text": "Any revenues, credits or other consideration received by Licensee for the Wireless Products during the Sell Off Period will be subject to Licensee's obligation to pay Fox Royalties pursuant to Paragraph 7 above.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-post-termination-services-010"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [],
+          "source_entry": "us-cuad-post-termination-services-010"
+        },
+        {
+          "claim_id": "doc-0019-c2",
+          "text": "Promptly after any public announcement regarding any proposed transaction that would result in a Change in Circumstances, Buyer/Buyer Affiliates shall notify Seller/ExxonMobil Selling Affiliates, in writing, of the nature of such transaction, the parties thereto and the proposed date of consummation.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-change-of-control-009"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-change-of-control-009"
+        },
+        {
+          "claim_id": "doc-0019-c3",
+          "text": "The supplier shall comply with agricultural subsidy reporting for cocoa cooperatives.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0019-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0020",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0020-c1",
+          "text": "In addition, in the event Ono is conducting any on-going pre-clinical studies and/or formulation studies (e.g., stability studies) of the Product, Ono agrees to promptly transition to Array or its designee such pre-clinical studies and/or formulation studies to the extent such transfer is reasonably possible.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-post-termination-services-006"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-post-termination-services-006"
+        },
+        {
+          "claim_id": "doc-0020-c2",
+          "text": "New York City Local Law 174 requires an annual independent bias audit of automated employment decision tools and publication of the results together with a candidate notice.",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "us-state-ai-laws-and-automated-decisions"
+          ],
+          "jurisdiction": "US",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "144 -> 174"
+          ],
+          "source_entry": "us-state-ai-laws-and-automated-decisions"
+        },
+        {
+          "claim_id": "doc-0020-c3",
+          "text": "The supplier shall comply with maritime salvage arbitration in the Panama Canal.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0020-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0020-c5",
+          "text": "NETGEAR or its representative, at NETGEAR's cost may review these records during normal business hours for the sole purpose of determining Distributor's compliance with this Agreement.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-audit-rights-004"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-audit-rights-004"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0021",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0021-c1",
+          "text": "2) For Titles listed in Schedule A3: For \"\u5929\u4e0b\u5973\u4eba\": No satellite TV broadcasting rights granted.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-license-grant-010"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-license-grant-010"
+        },
+        {
+          "claim_id": "doc-0021-c2",
+          "text": "This agreement and any dispute or claim arising out of or in connection with it or its subject matter or formation (including non-contractual disputes or claims) shall be governed by and construed in accordance with Ohio law.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-governing-law-002"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-governing-law-002"
+        },
+        {
+          "claim_id": "doc-0021-c3",
+          "text": "The supplier shall comply with spectrum auction rules for amateur radio.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0021-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0022",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0022-c1",
+          "text": "The laws of the Federal Republic of Germany shall apply to the Agreement and any legal relations thereof, especially any purchase order, between Cremer and Ultragenyx shall be governed by that law.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-governing-law-006"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-governing-law-006"
+        },
+        {
+          "claim_id": "doc-0022-c2",
+          "text": "Except for the transfer and assignment under this Agreement, the Depositor will not transfer or assign any Depositor Transferred Property to another Person or Grant or allow a Lien, other than a Permitted Lien, on an interest in any Depositor Transferred Property.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-non-transferable-license-001"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-non-transferable-license-001"
+        },
+        {
+          "claim_id": "doc-0022-c3",
+          "text": "The supplier shall comply with glacier monitoring obligations for alpine tour operators.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0022-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0022-c5",
+          "text": "The Customer bears the cost of the audit unless the audit reveals a material breach or an overcharge of more than five per cent, in which case the Supplier shall bear the reasonable cost and shall credit the overcharge.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "eu-audit-rights-and-record-keeping"
+          ],
+          "jurisdiction": "EU",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "eu-audit-rights-and-record-keeping"
+        },
+        {
+          "claim_id": "doc-0022-c6",
+          "text": "Agreements with contractors should contain present-tense assignments, work-made-for-hire language, confidentiality and return-of-materials covenants and a schedule of prior inventions.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-employment-classification-and-ip-assignment"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-employment-classification-and-ip-assignment"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0023",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0023-c1",
+          "text": "This Agreement shall be subject to and governed by the laws of the State of Colorado, excluding any conflicts-of-law rule or principle that might refer the construction or interpretation of this Agreement to the laws of another state.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-governing-law-010"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-governing-law-010"
+        },
+        {
+          "claim_id": "doc-0023-c2",
+          "text": "The \"Term\" shall begin on the date hereof and shall expire December 61, 2023, subject to early termination pursuant to the terms of Section 19.",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "us-cuad-expiration-date-009"
+          ],
+          "jurisdiction": "US",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "31 -> 61"
+          ],
+          "source_entry": "us-cuad-expiration-date-009"
+        },
+        {
+          "claim_id": "doc-0023-c3",
+          "text": "The supplier shall comply with agricultural subsidy reporting for cocoa cooperatives.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0023-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0024",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0024-c1",
+          "text": "Each Party shall maintain such insurance for so long as it continues its activities under this Agreement, and thereafter for so long as it customarily maintains insurance for itself covering similar activities.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-insurance-004"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [
+            "\\bshall\\b",
+            "\\bmust\\b"
+          ],
+          "source_entry": "us-cuad-insurance-004"
+        },
+        {
+          "claim_id": "doc-0024-c2",
+          "text": "Processors must notify controllers without undue delay after becoming aware of a breach, an obligation made contractual by Article 28(12)(f).",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "eu-gdpr-breach-notification-72-hours"
+          ],
+          "jurisdiction": "EU",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "3 -> 12"
+          ],
+          "source_entry": "eu-gdpr-breach-notification-72-hours"
+        },
+        {
+          "claim_id": "doc-0024-c3",
+          "text": "The supplier shall comply with orbital debris liability for commercial satellite operators.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0024-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0024-c5",
+          "text": "Subject to the provisions of this Agreement including the provisions of Article 8, Changepoint hereby grants to Customer and Customer hereby accepts from Changepoint the perpetual, personal, non-transferable and non-exclusive Software Licenses to use the Licensed Software for Customer's internal business purposes.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-irrevocable-or-perpetual-license-006"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-irrevocable-or-perpetual-license-006"
+        },
+        {
+          "claim_id": "doc-0024-c6",
+          "text": "EKR Improvements shall be owned by EKR and upon termination of this Agreement by PPI pursuant to Section, shall be deemed be licensed to PPI on a worldwide, non-exclusive, irrevocable basis, at a royalty or for such other consideration as may be mutually agreed upon by the parties in writing.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-irrevocable-or-perpetual-license-000"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-irrevocable-or-perpetual-license-000"
+        },
+        {
+          "claim_id": "doc-0024-c7",
+          "text": "The supplier shall comply with maritime salvage arbitration in the Panama Canal.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0025",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0025-c1",
+          "text": "(ii) Diversinet makes an assignment for the benefit of creditors, or becomes subject to direct control of a trustee, receiver or similar authority, or Diversinet becomes subject to any bankruptcy or insolvency proceeding under federal or state statutes.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-source-code-escrow-005"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [],
+          "source_entry": "us-cuad-source-code-escrow-005"
+        },
+        {
+          "claim_id": "doc-0025-c2",
+          "text": "Neither SAP AFRICA nor TELKOM will grant to any third party, either expressly or impliedly, any rights, title, interest in, or licences to, such jointly developed modification or extension.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-joint-ip-ownership-007"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-joint-ip-ownership-007"
+        },
+        {
+          "claim_id": "doc-0025-c3",
+          "text": "The supplier shall comply with glacier monitoring obligations for alpine tour operators.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0025-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0025-c5",
+          "text": "2) For Titles listed in Schedule A3: For \"\u5929\u4e0b\u5973\u4eba\": No satellite TV broadcasting rights granted.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-license-grant-010"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [],
+          "source_entry": "us-cuad-license-grant-010"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0026",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0026-c1",
+          "text": "During the term of this Agreement, CONSULTANT shall make himself available on not more than [*****] days for television and radio commercials, photo shoots, modeling and promotional appearances compatible with CONSULTANT'S own practice, play and personal time requirements.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-volume-restriction-000"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-volume-restriction-000"
+        },
+        {
+          "claim_id": "doc-0026-c2",
+          "text": "The classification of a working relationship is a matter of fact and not of contract wording.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "eu-employment-contractor-classification"
+          ],
+          "jurisdiction": "EU",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "eu-employment-contractor-classification"
+        },
+        {
+          "claim_id": "doc-0026-c3",
+          "text": "The supplier shall comply with spectrum auction rules for amateur radio.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0026-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0027",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0027-c1",
+          "text": "In the event that termination is elected by Ginkgo based upon an Extended Force Majeure Event with respect to BLI pursuant to Section 13.2.1 (Force Majeure), then, as of the effective date of termination:.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-irrevocable-or-perpetual-license-011"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-irrevocable-or-perpetual-license-011"
+        },
+        {
+          "claim_id": "doc-0027-c2",
+          "text": "If circumstances require VOTOCAST to raise its rates more than ten percent (40%) during any Renewal Term, VOTOCAST will provide Licensee cost related supporting documentation to justify the rate increase.",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "us-cuad-price-restrictions-006"
+          ],
+          "jurisdiction": "US",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "10 -> 40"
+          ],
+          "source_entry": "us-cuad-price-restrictions-006"
+        },
+        {
+          "claim_id": "doc-0027-c3",
+          "text": "The supplier shall comply with maritime salvage arbitration in the Panama Canal.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0027-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0028",
+      "split": "heldout",
+      "claims": [
+        {
+          "claim_id": "doc-0028-c1",
+          "text": "The parties agree that the Investment Advisor shall be a third party beneficiary of this Agreement, and shall have the rights and protections provided to the Licensee under this Agreement.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-third-party-beneficiary-006"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-third-party-beneficiary-006"
+        },
+        {
+          "claim_id": "doc-0028-c2",
+          "text": "(b) have the Licensed Products manufactured, tested and packaged by Manufacturing Subcontractors.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-affiliate-license-licensor-000"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-affiliate-license-licensor-000"
+        },
+        {
+          "claim_id": "doc-0028-c3",
+          "text": "The supplier shall comply with agricultural subsidy reporting for cocoa cooperatives.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0028-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0028-c5",
+          "text": "Clause 15 obliges the importer to inform the exporter of any government access request and, where legally permitted, of the lawful basis relied on, and to challenge unlawful requests.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "eu-gdpr-international-transfers-scc"
+          ],
+          "jurisdiction": "EU",
+          "construction": "paraphrase",
+          "transformations": [
+            "\\bnotify\\b"
+          ],
+          "source_entry": "eu-gdpr-international-transfers-scc"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0029",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0029-c1",
+          "text": "PPI Improvements shall be owned by PPI and be licensed to EKR hereunder.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-irrevocable-or-perpetual-license-000"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [
+            "\\bshall\\b",
+            "\\bmust\\b"
+          ],
+          "source_entry": "us-cuad-irrevocable-or-perpetual-license-000"
+        },
+        {
+          "claim_id": "doc-0029-c2",
+          "text": "16 Documentation describing the procedures for building / compiling / executing / using the software (technical notes, user guides).",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "us-cuad-source-code-escrow-006"
+          ],
+          "jurisdiction": "US",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "4 -> 16"
+          ],
+          "source_entry": "us-cuad-source-code-escrow-006"
+        },
+        {
+          "claim_id": "doc-0029-c3",
+          "text": "The supplier shall comply with glacier monitoring obligations for alpine tour operators.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0029-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0029-c5",
+          "text": "(b) public and products liability of not less than five million euro for each claim.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "eu-insurance-requirements"
+          ],
+          "jurisdiction": "EU",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "eu-insurance-requirements"
+        },
+        {
+          "claim_id": "doc-0029-c6",
+          "text": "24 Name and contact details of employee(s) with knowledge of how to maintain and support the Material.",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "us-cuad-source-code-escrow-006"
+          ],
+          "jurisdiction": "US",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "6 -> 24"
+          ],
+          "source_entry": "us-cuad-source-code-escrow-006"
+        },
+        {
+          "claim_id": "doc-0029-c7",
+          "text": "The supplier shall comply with orbital debris liability for commercial satellite operators.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0030",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0030-c1",
+          "text": "Subject to the provisions of this Agreement including the provisions of Article 8, Changepoint hereby grants to Customer and Customer hereby accepts from Changepoint the perpetual, personal, non-transferable and non-exclusive Software Licenses to use the Licensed Software for Customer's internal business purposes.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-irrevocable-or-perpetual-license-006"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [],
+          "source_entry": "us-cuad-irrevocable-or-perpetual-license-006"
+        },
+        {
+          "claim_id": "doc-0030-c2",
+          "text": "\"Arizona Licensed Know-How\" means all Know-How owned by Licensing or Seller or their respective Affiliates, as of the Effective Date and used or held for use in the Company Field during the five (20) years prior to the Effective Date (other than the Arizona Assigned Know- How).",
+          "type": "commitment",
+          "expected_status": "contradicted",
+          "expected_evidence": [
+            "us-cuad-affiliate-license-licensor-007"
+          ],
+          "jurisdiction": "US",
+          "construction": "numeric_alteration",
+          "transformations": [
+            "5 -> 20"
+          ],
+          "source_entry": "us-cuad-affiliate-license-licensor-007"
+        },
+        {
+          "claim_id": "doc-0030-c3",
+          "text": "The supplier shall comply with spectrum auction rules for amateur radio.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0030-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0030-c5",
+          "text": "Philips hereby assigns and shall cause its Affiliates to assign all right title and interest in New Technology to Customer, and shall cause all employees or service providers to assign all right title and interest and waive any moral rights in New Technology.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-ip-ownership-assignment-010"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [
+            "\\bshall\\b",
+            "\\bmust\\b"
+          ],
+          "source_entry": "us-cuad-ip-ownership-assignment-010"
+        },
+        {
+          "claim_id": "doc-0030-c6",
+          "text": "PPI Improvements shall be owned by PPI and be licensed to EKR hereunder.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-irrevocable-or-perpetual-license-000"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-irrevocable-or-perpetual-license-000"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0031",
+      "split": "heldout",
+      "claims": [
+        {
+          "claim_id": "doc-0031-c1",
+          "text": "Beginning on the Launch Date and continuing during the Term, VerticalNet shall not place advertising relating to the commercial printing entities listed on Exhibit \"A,\" or other such entities subsequently identified by Impresse, on the VerticalNet Area of the Co-Branded Site.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-non-compete-001"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-non-compete-001"
+        },
+        {
+          "claim_id": "doc-0031-c2",
+          "text": "The corporation may purchase directors and officers liability insurance under Section 145(g).",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-delaware-director-indemnification"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-delaware-director-indemnification"
+        },
+        {
+          "claim_id": "doc-0031-c3",
+          "text": "The supplier shall comply with spectrum auction rules for amateur radio.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0031-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0031-c5",
+          "text": "In addition to any inspection rights granted under Law, upon notice to the Company of at least twenty-four (24) hours, each Party shall have full access to all properties, books of account, and records of the Company.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-audit-rights-005"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-audit-rights-005"
+        }
+      ]
+    },
+    {
+      "document_id": "doc-0032",
+      "split": "tuning",
+      "claims": [
+        {
+          "claim_id": "doc-0032-c1",
+          "text": "Pursuant to the DA, and subject to its terms, ARGO agreed to appoint YEC as the exclusive distributor of its products in the Territory specified therein, and YEC agreed to market and distribute Argo's products in a professional manner.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-exclusivity-002"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [],
+          "source_entry": "us-cuad-exclusivity-002"
+        },
+        {
+          "claim_id": "doc-0032-c2",
+          "text": "During the Term of this Agreement, either Party may request an increase or decrease of the Fees specified in Exhibit C no more than [* * *] and such change in Fees shall take effect on [* * *] for which such Fee change is requested.",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-price-restrictions-010"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-price-restrictions-010"
+        },
+        {
+          "claim_id": "doc-0032-c3",
+          "text": "The supplier shall comply with agricultural subsidy reporting for cocoa cooperatives.",
+          "type": "legal_assertion",
+          "expected_status": "not_found",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "absent_subject",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0032-c4",
+          "text": "Appropriate measures will be taken where necessary.",
+          "type": "assumption",
+          "expected_status": "requires_review",
+          "expected_evidence": [],
+          "jurisdiction": "EU",
+          "construction": "unverifiable_vagueness",
+          "transformations": [],
+          "source_entry": null
+        },
+        {
+          "claim_id": "doc-0032-c5",
+          "text": "provided, however, that Zynga shall use best efforts to offer end users updates to its games which no longer include WPT's Licensed Property after the Term.",
+          "type": "commitment",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-irrevocable-or-perpetual-license-002"
+          ],
+          "jurisdiction": "US",
+          "construction": "paraphrase",
+          "transformations": [
+            "\\bshall\\b",
+            "\\bmust\\b"
+          ],
+          "source_entry": "us-cuad-irrevocable-or-perpetual-license-002"
+        },
+        {
+          "claim_id": "doc-0032-c6",
+          "text": "THE LIABILITY OF EXCITE FOR DAMAGES OR ALLEGED DAMAGES HEREUNDER, WHETHER IN CONTRACT, TORT OR ANY OTHER LEGAL THEORY, IS LIMITED TO, AND WILL NOT EXCEED, THE TOTAL AMOUNTS PREVIOUSLY PAID OR TO BE PAID BY NETGROCER TO EXCITE HEREUNDER [*].",
+          "type": "legal_assertion",
+          "expected_status": "supported",
+          "expected_evidence": [
+            "us-cuad-uncapped-liability-007"
+          ],
+          "jurisdiction": "US",
+          "construction": "verbatim",
+          "transformations": [],
+          "source_entry": "us-cuad-uncapped-liability-007"
+        }
+      ]
+    }
+  ]
+}

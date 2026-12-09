@@ -64,6 +64,11 @@ jobs:
       # fail here, not be discovered when a release note is written. No keys: the baseline pins
       # the deterministic engine on purpose, so this costs nothing and cannot be flaky for
       # network reasons.
+      # The fixture is generated, so it can go stale against the corpus. Regenerating is
+      # deterministic; this fails when someone edits the corpus without rebuilding the labels.
+      - name: Claim fixture matches its generator
+        run: python scripts/build_claim_fixture.py --check
+
       - name: Baseline (retrieval, audit, citation validity, determinism)
         run: python scripts/eval_baseline.py --check
 
