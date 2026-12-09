@@ -98,14 +98,33 @@ silent death into a restart.
 
 ---
 
+## The reboot rehearsal
+
+Performed, and the result is a number rather than a hopeful sentence.
+
+| | Before | After |
+| :-- | :-- | :-- |
+| Boot id | `962826eb…` | `028ebe76…` — a real reboot, not a service restart |
+| Uptime | 4 h 6 m | 0 m |
+| Tunnel service | active | active, entered at 13:22:01 without intervention |
+| sshd | active | active |
+| Ollama | active | active |
+| Installed models | 3 | 3 |
+
+The forwarded port was reachable **20 seconds** after the distribution came back. Nothing was
+started by hand.
+
+That is the WSL layer proven. It is not the whole story, and the difference matters.
+
 ## What is still missing
 
 | Missing | Consequence |
 | :-- | :-- |
-| Windows-side autostart | The tunnel service runs inside WSL. If the distribution is not started after a Windows reboot, nothing runs. A Scheduled Task would fix it and needs administrator rights |
-| Reboot rehearsal | Recorded as untested until a restart has actually been performed and observed |
+| **Windows-side autostart** | The rehearsal restarted the *distribution*. After a **Windows** reboot nothing starts WSL, so the service never runs. A Scheduled Task would fix it and needs administrator rights this account does not have. Until then the honest statement is: the lab starts when the distribution starts, not when the machine starts |
 | Per-key forced commands | See the gap above |
 | Audit of *interactive* sessions | `labctl` logs its own jobs; a shell session leaves no such record beyond `auth.log` |
 
-The first two are the ones the acceptance criteria name, and both are recorded as open rather than
-checked off.
+The Windows autostart is the one the acceptance criterion actually names, and it remains open. A
+reboot of the distribution is a weaker claim than a reboot of the machine, and writing it up as
+though the stronger one had been tested would be the sort of thing this repository keeps warning
+about.
