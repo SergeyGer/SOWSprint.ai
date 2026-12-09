@@ -103,3 +103,38 @@ class TestTheCommittedFileMatchesTheCode:
         for key in ("audit", "retrieval", "generation", "not_measured"):
             assert key in stored
         assert stored["pinned"]["corpus_chunks"] == report["pinned"]["corpus_chunks"]
+
+
+class TestClaimRecall:
+    """Retrieval measured against labelled evidence, not against itself."""
+
+    def test_the_fixture_is_present(self, report) -> None:
+        claims = report["claim_retrieval"]
+        assert claims["available"], claims.get("reason")
+
+    def test_the_held_out_split_clearsthe_gate(self, report) -> None:
+        """The specification's gate is recall@10 ≥ 90% on held-out documents."""
+        held_out = report["claim_retrieval"]["splits"]["heldout"]
+        assert held_out["recall_at"]["10"] >= 0.90, held_out
+
+    def test_the_held_out_split_carries_real_weight(self, report) -> None:
+        assert report["claim_retrieval"]["splits"]["heldout"]["claims_scored"] >= 30
+
+    def test_the_fixture_is_reported_as_synthetic(self, report) -> None:
+        provenance = report["claim_retrieval"]["provenance"]
+        assert provenance["expert_reviewed"] is False
+
+
+class TestTheMeasurementControlsItsOwnConditions:
+    def test_the_pipeline_matches_the_pinned_settings(self) -> None:
+        """`get_pipeline` is a process-wide singleton built on first use.
+
+        Without `refresh=True` the baseline measured whatever instance an earlier test had built,
+        while reporting its own settings — 85.3% inside the suite against 94.1% in isolation, from
+        the same fixture and the same code.
+        """
+        module = _module()
+        settings = module._settings()
+        pipeline = module._pipeline(settings)
+        assert pipeline.settings.retrieval_final_k == settings.retrieval_final_k
+        assert pipeline.settings.embedding_provider == settings.embedding_provider
