@@ -145,15 +145,45 @@ started by hand.
 
 That is the WSL layer proven. It is not the whole story, and the difference matters.
 
+## The machine-level reboot
+
+The gap above was closed and then tested end to end, with **no operator action after logging in**.
+
+| | |
+| :-- | :-- |
+| WSL boot id | `eb5d64dc…` — a new machine boot |
+| Tunnel service | active, entered at 15:45:45 on its own |
+| Scheduled task | ran at 15:46:02, result `0` |
+| Ollama, models | active, 3 |
+| Time to reachable | under 10 seconds after the distribution started |
+
+The chain that had to work: Windows Task Scheduler fires 30 seconds after logon → starts the
+distribution → systemd brings up `ssh.socket` and `lab-tunnel.service` → the tunnel claims the
+forwarded port on the relay → the relay has reaped the previous boot's dead session.
+
+Any one of those failing leaves the host unreachable, and two of them did fail before this ran.
+
+### The scheduled task
+
+| | |
+| :-- | :-- |
+| Trigger | at logon, 30-second delay |
+| Action | `wsl.exe -d <distribution> -u root -- true` |
+| Run level | **Limited** — administrator rights were not needed |
+| Settings | start when available, no execution time limit |
+
+The delay is not cosmetic: WSL needs a user session, and the network has to be up before the
+tunnel inside it can reach the relay.
+
+### The limit that remains, stated
+
+The task fires at **logon**, not at boot. If nobody signs in, the lab does not start — which is the
+correct behaviour for a machine holding client documents, but it is a limit rather than a feature.
+Enabling automatic logon to work around it would trade the wrong thing for convenience.
+
 ## What is still missing
 
 | Missing | Consequence |
 | :-- | :-- |
-| **Windows-side autostart** | The rehearsal restarted the *distribution*. After a **Windows** reboot nothing starts WSL, so the service never runs. A Scheduled Task would fix it and needs administrator rights this account does not have. Until then the honest statement is: the lab starts when the distribution starts, not when the machine starts |
 | Per-key forced commands | See the gap above |
 | Audit of *interactive* sessions | `labctl` logs its own jobs; a shell session leaves no such record beyond `auth.log` |
-
-The Windows autostart is the one the acceptance criterion actually names, and it remains open. A
-reboot of the distribution is a weaker claim than a reboot of the machine, and writing it up as
-though the stronger one had been tested would be the sort of thing this repository keeps warning
-about.
