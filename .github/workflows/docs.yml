@@ -59,6 +59,11 @@ jobs:
       - name: No Russian-language documents
         run: python scripts/check_english_only.py
 
+      # Deployment details belong in the private repository. An address or a machine name in a
+      # public document is a target, and both kinds of leak have happened here before.
+      - name: No private infrastructure, no Office documents
+        run: python scripts/check_private_infra.py
+
   links:
     name: External links
     runs-on: ubuntu-latest

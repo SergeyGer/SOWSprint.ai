@@ -94,6 +94,21 @@ Thumbs.db
 .docker/
 
 
+# ---- documents that must never be published ---------------------------------
+# The internal repository lives here. Task specifications, operator guides and anything that
+# names a real machine belong in it, not in the public one.
+.internal/
+
+# Office documents are task artefacts by nature. A .docx in this repository has always been a
+# brief or a runbook, and both name infrastructure. The check in scripts/check_private_infra.py
+# fails the build if one reaches the index, so ignoring the type here is belt and braces rather
+# than the only guard.
+*.docx
+*.doc
+*.xlsx
+*.pptx
+*.odt
+
 # ---- personal operator notes ------------------------------------------------
 Run_Stop_Project*.docx
 Run_Stop_Project*.doc

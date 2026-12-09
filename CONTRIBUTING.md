@@ -108,6 +108,27 @@ point.
 
 ---
 
+## What must not be published
+
+Two kinds of thing never enter this repository, and a check fails the build if either does:
+
+| Not here | Where it goes |
+| :-- | :-- |
+| Task specifications, runbooks, any Office document | The private repository, `.internal/` |
+| Hostnames, addresses, account names of real machines | The same |
+
+The reason is not secrecy. This repository describes **what the software does**; the private one
+describes **where it runs**, and a deployment is an attack surface — a hostname is a target, an
+address is a range scan, an account name is half a credential.
+
+`scripts/check_private_infra.py` rejects Office documents by extension and **any public IPv4
+address** that is not a documentation range. It is structural on purpose: a checker that listed
+the current server would publish what it was written to protect. Specific machine names live in
+`.internal/private-terms.txt`, which is never copied here.
+
+If a legitimate reference needs an address — a public API endpoint, say — use a documentation
+range (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`) and say what it stands for.
+
 ## Architecture decisions
 
 A decision that is expensive to reverse gets a record in [`docs/adr/`](docs/adr/), in the
