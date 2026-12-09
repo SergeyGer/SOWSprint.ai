@@ -94,9 +94,19 @@ def _settings():
 
 
 def _pipeline(settings):
+    """A pipeline built from the pinned settings, not whatever was built first.
+
+    `get_pipeline` is a process-wide singleton constructed on first use — convenient in the
+    application, wrong for a measurement. Under pytest an earlier test can have built it with a
+    different `final_k` or a smaller corpus, and the baseline then measures *that* instance while
+    reporting its own pinned settings. The symptom was a held-out recall of 85.3% inside the suite
+    and 94.1% in isolation from the same fixture.
+
+    `refresh=True` forces the pinned construction, so the reported conditions are the real ones.
+    """
     from sowsprint.rag.pipeline import get_pipeline
 
-    pipeline = get_pipeline(settings)
+    pipeline = get_pipeline(settings, refresh=True)
     pipeline.ensure_indexed()
     return pipeline
 
@@ -192,6 +202,97 @@ def _canonical(value: Any) -> str:
     return json.dumps(value)
 
 
+CLAIM_FIXTURE = REPO_ROOT / "data" / "eval" / "claim_fixture.json"
+
+
+def measure_claim_retrieval(pipeline) -> dict[str, Any]:
+    """Recall@k against labelled expected evidence — the metric self-retrieval cannot give.
+
+    Only claims whose expected evidence is a real corpus entry are scored: `supported` and
+    `contradicted` both name the passage that settles them. `not_found` and `requires_review`
+    expect nothing, so including them would reward retrieving nothing.
+
+    Reported **per split**. The held-out number is the one worth quoting: the tuning split was
+    available while the retriever was tuned, so a figure from it says how well the corpus was
+    memorised, not how well it generalises.
+    """
+    if not CLAIM_FIXTURE.is_file():
+        return {"available": False, "reason": "data/eval/claim_fixture.json is missing"}
+
+    fixture = json.loads(CLAIM_FIXTURE.read_text(encoding="utf-8"))
+    documents = {d["document_id"]: d for d in fixture["documents"]}
+
+    #: Corpus id -> the chunk ids its text was split into. Retrieval returns chunk ids, the
+    #: fixture labels corpus entries, and the two are not the same identifier.
+    by_source: dict[str, set[str]] = {}
+    for payload in pipeline.store.all_payloads():
+        source = payload.get("source") or ""
+        chunk_id = payload.get("chunk_id")
+        if chunk_id:
+            by_source.setdefault(str(source), set()).add(str(chunk_id))
+
+    results: dict[str, dict[str, Any]] = {}
+    for split in ("tuning", "heldout"):
+        scored = 0
+        hits: dict[int, int] = dict.fromkeys(K_VALUES, 0)
+        latencies: list[float] = []
+        for document in documents.values():
+            if document["split"] != split:
+                continue
+            for claim in document["claims"]:
+                if claim["expected_status"] not in ("supported", "contradicted"):
+                    continue
+                started = time.perf_counter()
+                found = pipeline.retrieve(
+                    claim["text"], jurisdiction=claim["jurisdiction"], final_k=max(K_VALUES)
+                )
+                latencies.append((time.perf_counter() - started) * 1000)
+                scored += 1
+                # The expected entry is matched through its text, not through an id: the fixture
+                # names corpus entries and the index holds chunks derived from them.
+                expected_ids = set(claim["expected_evidence"])
+                needles = [_source_probe(entry) for entry in expected_ids]
+                for depth in K_VALUES:
+                    window = [" ".join(c.text.split()) for c in found.chunks[:depth]]
+                    if any(n and any(n in text for text in window) for n in needles):
+                        hits[depth] += 1
+        results[split] = {
+            "claims_scored": scored,
+            "recall_at": {
+                str(k): (round(hits[k] / scored, 4) if scored else None) for k in K_VALUES
+            },
+            "latency_ms": _percentiles(latencies),
+        }
+
+    return {
+        "available": True,
+        "method": "expected-evidence recall@5 against labelled claims",
+        "provenance": fixture["provenance"],
+        "counts": fixture["counts"],
+        "splits": results,
+    }
+
+
+_PROBE_CACHE: dict[str, str] = {}
+
+
+def _source_probe(corpus_id: str) -> str:
+    """The opening words of a corpus entry, used to recognise it among retrieved chunks."""
+    if corpus_id in _PROBE_CACHE:
+        return _PROBE_CACHE[corpus_id]
+    # Named `BUNDLED`, not `CORPUS`: the module-level CORPUS is the CUAD *path*, and importing a
+    # list under the same name shadowed it inside this function.
+    from sowsprint.rag.corpus_data import CORPUS as BUNDLED
+
+    entries = {entry["id"]: entry for entry in BUNDLED}
+    if CORPUS.is_file():
+        entries.update({e["id"]: e for e in json.loads(CORPUS.read_text(encoding="utf-8"))})
+    entry = entries.get(corpus_id)
+    probe = " ".join(entry["text"].split()[:14]) if entry else ""
+    _PROBE_CACHE[corpus_id] = probe
+    return probe
+
+
 def measure_generation(pipeline, settings) -> dict[str, Any]:
     """A real deterministic run: citation validity, grounding, latency and determinism."""
     from sowsprint.agents import ScopingSession
@@ -274,11 +375,13 @@ def run() -> dict[str, Any]:
         },
         "audit": measure_audit(),
         "retrieval": measure_self_retrieval(pipeline),
+        "claim_retrieval": measure_claim_retrieval(pipeline),
         "generation": measure_generation(pipeline, settings),
         "cost": measure_cost(),
         "not_measured": {
             "expert_labelled_retrieval_recall": (
-                "needs ≥150 human-annotated claims across ≥30 documents; not annotated"
+                "the fixture is synthetic and machine-generated; no legal expert has reviewed a "
+                "label, so the reported recall is an upper bound"
             ),
             "claim_verification_precision_recall": "capability does not exist yet (RAG-103B)",
             "cloud_judge_quality": "needs a pinned provider and a budget (RAG-104)",
@@ -310,6 +413,23 @@ def render(report: dict[str, Any]) -> str:
         f"  recall                {pct(audit['recall'])}  ({audit['detected']}/{audit['injections']})",
         f"  precision             {pct(audit['precision'])}",
         f"  clean baseline        {audit['clean_findings']} finding(s)",
+        "",
+        "Retrieval — labelled claims (synthetic fixture, ground truth by construction)",
+    ]
+    claims = report.get("claim_retrieval", {})
+    if claims.get("available"):
+        for split in ("heldout", "tuning"):
+            data = claims["splits"].get(split) or {}
+            if not data.get("claims_scored"):
+                continue
+            label = "held out" if split == "heldout" else "tuning"
+            lines.append(
+                f"  {label:12} {data['claims_scored']:3} claims   "
+                f"recall@5 {pct(data['recall_at']['5'])}   recall@10 {pct(data['recall_at']['10'])}"
+            )
+    else:
+        lines.append(f"  unavailable — {claims.get('reason', 'fixture missing')}")
+    lines += [
         "",
         "Retrieval — self-retrieval, a wiring check and NOT a relevance metric",
         f"  sample                {ret['sample']} chunks",
@@ -353,7 +473,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(report, indent=2) + "\n")
-        print(f"\n  written to {args.json.relative_to(REPO_ROOT)}")
+        try:
+            shown = args.json.relative_to(REPO_ROOT)
+        except ValueError:
+            shown = args.json
+        print(f"\n  written to {shown}")
 
     if args.check:
         problems = []

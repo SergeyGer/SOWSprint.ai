@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "pinned": {
-    "commit": "2a9370d9fe8b32bb39bd62f288d33a48f366e33e",
+    "commit": "972bfb7f0fa6f118a3655cef47fe73d1d312d064",
     "corpus_sha256": "88477f9e107e2247f8982d3053721fafa0a0acfcd4ef73a520d619e2656e6529",
     "corpus_chunks": 432,
     "python": "3.12.3",
@@ -38,8 +38,59 @@
       "10": 1.0
     },
     "latency_ms": {
-      "p50": 131.9,
-      "p95": 177.6
+      "p50": 135.7,
+      "p95": 174.5
+    }
+  },
+  "claim_retrieval": {
+    "available": true,
+    "method": "expected-evidence recall@5 against labelled claims",
+    "provenance": {
+      "kind": "synthetic, machine-generated",
+      "expert_reviewed": false,
+      "warning": "Ground truth is derived by construction, not by legal judgement. Recall measured against this fixture is an upper bound: half the supported claims reuse the source's own wording."
+    },
+    "counts": {
+      "documents": 32,
+      "claims": 177,
+      "by_status": {
+        "supported": 90,
+        "not_found": 41,
+        "requires_review": 32,
+        "contradicted": 14
+      },
+      "by_split": {
+        "tuning": 117,
+        "heldout": 60
+      },
+      "documents_by_split": {
+        "tuning": 21,
+        "heldout": 11
+      }
+    },
+    "splits": {
+      "tuning": {
+        "claims_scored": 70,
+        "recall_at": {
+          "5": 0.9714,
+          "10": 0.9714
+        },
+        "latency_ms": {
+          "p50": 128.1,
+          "p95": 180.0
+        }
+      },
+      "heldout": {
+        "claims_scored": 34,
+        "recall_at": {
+          "5": 0.9118,
+          "10": 0.9412
+        },
+        "latency_ms": {
+          "p50": 149.2,
+          "p95": 220.5
+        }
+      }
     }
   },
   "generation": {
@@ -50,7 +101,7 @@
     "citation_validity": 1.0,
     "grounding": 0.6429,
     "latency_ms": {
-      "full_run_single": 950.0
+      "full_run_single": 856.0
     },
     "deterministic": true,
     "audit": {
@@ -63,7 +114,7 @@
     "reason": "the deterministic engine makes no billable call; N/A is not zero"
   },
   "not_measured": {
-    "expert_labelled_retrieval_recall": "needs \u2265150 human-annotated claims across \u226530 documents; not annotated",
+    "expert_labelled_retrieval_recall": "the fixture is synthetic and machine-generated; no legal expert has reviewed a label, so the reported recall is an upper bound",
     "claim_verification_precision_recall": "capability does not exist yet (RAG-103B)",
     "cloud_judge_quality": "needs a pinned provider and a budget (RAG-104)",
     "false_supported_rate": "follows from claim verification, which does not exist yet"
