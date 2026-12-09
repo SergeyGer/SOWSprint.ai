@@ -127,3 +127,33 @@ has a device to talk to.
 
 Recorded as: **GPU acceleration is unavailable in this configuration**, with the evidence, rather
 than as an unqualified "could be enabled later".
+
+## The Windows trial, and why it also failed
+
+The obvious next thought is that the driver lives on the Windows side, so run Ollama there. It was
+tried, measured, and did not help.
+
+| | WSL, CPU | Windows, same model | Difference |
+| :-- | --: | --: | :-- |
+| Generation | 10.3 tok/s | **10.3 tok/s** | none |
+| Prompt eval | 64.1 tok/s | 68.8 tok/s | noise |
+| `size_vram` | — | **0** | nothing in VRAM |
+
+The Windows build does not see an accelerator either. Its binary references `CUDA_` and `cuda_v12`
+and nothing else — no Vulkan, no SYCL, no Level Zero. On a machine with no NVIDIA card, that means
+CPU, regardless of which operating system hosts the process.
+
+A useful secondary result: the two backends reachable from WSL produce **identical** generation
+throughput, which means the process boundary costs nothing measurable. If a working accelerator
+backend appears later, hosting it on the Windows side is a viable arrangement — the WSL-to-Windows
+hop at `127.0.0.1` is free.
+
+### What would actually use the integrated GPU
+
+Intel publishes its own Ollama distribution, [IPEX-LLM](https://github.com/intel/ipex-llm/blob/main/docs/mddocs/Quickstart/ollama_quickstart.md),
+built on oneAPI/SYCL with Level Zero. That is a different binary, not a flag on this one.
+
+Whether it is worth the work depends on the bottleneck. Generation is memory-bandwidth-bound and
+the integrated GPU shares the same LPDDR5, so the gain there is likely small. Prompt evaluation is
+compute-bound, and the RAG workload is prompt-heavy — that is where it could matter, and that is
+what a trial should measure first.
