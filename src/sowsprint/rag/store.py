@@ -119,6 +119,28 @@ class VectorStore(ABC):
         """Operational probe: reachable and queryable."""
         return self.ping()
 
+    # ------------------------------------------------------------------ migration
+    @property
+    def collection(self) -> str:
+        """The name this store reads and writes. An alias for Qdrant, a label for memory."""
+        return self.settings.qdrant_collection
+
+    def replace_payload(self, chunk_id: str, payload: dict[str, Any]) -> None:
+        """Replace one point's payload, leaving its vectors alone.
+
+        Used by restore, which must not require re-embedding: a restore people cannot run under
+        pressure is not a restore.
+        """
+        raise NotImplementedError
+
+    def migrate_to(self, target_collection: str, payloads: list[dict[str, Any]]) -> int:
+        """Write these payloads, with their existing vectors, into a new collection."""
+        raise NotImplementedError
+
+    def switch_to(self, collection: str, *, previous_name: str | None = None) -> None:
+        """Make ``collection`` the one this store reads from, keeping the previous one intact."""
+        raise NotImplementedError
+
     def close(self) -> None:  # pragma: no cover - symmetry hook
         return None
 
@@ -207,6 +229,26 @@ class InMemoryStore(VectorStore):
     def all_payloads(self) -> list[dict[str, Any]]:
         return [dict(point.payload) for point in self._points.values()]
 
+    def replace_payload(self, chunk_id: str, payload: dict[str, Any]) -> None:
+        point = self._points.get(chunk_id)
+        if point is not None:
+            point.payload = dict(payload)
+
+    def migrate_to(self, target_collection: str, payloads: list[dict[str, Any]]) -> int:
+        """In memory there is no second collection, so the upgrade happens where the data is."""
+        by_id = {str(payload.get("chunk_id")): payload for payload in payloads}
+        for chunk_id, payload in by_id.items():
+            self.replace_payload(chunk_id, payload)
+        return len(by_id)
+
+    def switch_to(self, collection: str, *, previous_name: str | None = None) -> None:
+        """Nothing to switch: memory has one collection and the migration upgraded it in place."""
+        self._collection_label = collection
+
+    @property
+    def collection(self) -> str:
+        return getattr(self, "_collection_label", "memory")
+
 
 def _cosine(first: list[float], second: list[float]) -> float:
     """Cosine similarity; assumes at least one side may be unnormalised."""
@@ -236,7 +278,9 @@ class QdrantStore(VectorStore):
         super().__init__(settings)
         from qdrant_client import QdrantClient
 
-        self.collection = self.settings.qdrant_collection
+        # Stored under a private name: ``collection`` is a property on the base class, and an
+        # instance attribute of the same name would shadow it and break the migration switch.
+        self._collection_name = self.settings.qdrant_collection
         self._client = QdrantClient(
             url=url or self.settings.qdrant_url,
             api_key=self.settings.qdrant_api_key or None,
@@ -250,12 +294,12 @@ class QdrantStore(VectorStore):
 
         exists = self._collection_exists()
         if exists and recreate:
-            self._client.delete_collection(self.collection)
+            self._client.delete_collection(self._collection_name)
             exists = False
 
         if not exists:
             self._client.create_collection(
-                collection_name=self.collection,
+                collection_name=self._collection_name,
                 vectors_config={
                     DENSE_VECTOR_NAME: qmodels.VectorParams(
                         size=dim, distance=qmodels.Distance.COSINE
@@ -267,7 +311,7 @@ class QdrantStore(VectorStore):
                     )
                 },
             )
-            log.info("qdrant.collection_created", collection=self.collection, dim=dim)
+            log.info("qdrant.collection_created", collection=self._collection_name, dim=dim)
 
         # Payload indexes make the jurisdiction filter an index lookup.
         for field_name, schema in (
@@ -279,7 +323,7 @@ class QdrantStore(VectorStore):
         ):
             try:
                 self._client.create_payload_index(
-                    collection_name=self.collection,
+                    collection_name=self._collection_name,
                     field_name=field_name,
                     field_schema=schema,
                     wait=True,
@@ -287,12 +331,141 @@ class QdrantStore(VectorStore):
             except Exception as exc:
                 log.debug("qdrant.payload_index_skipped", field=field_name, error=str(exc))
 
+    # ------------------------------------------------------------- migration
+    @property
+    def collection(self) -> str:
+        return self._collection_name
+
+    def _create_like(self, target: str, dim: int) -> None:
+        """Create a collection with the same vector configuration as this one."""
+        from qdrant_client import models as qmodels
+
+        if self._client.collection_exists(target):
+            return
+        self._client.create_collection(
+            collection_name=target,
+            vectors_config={
+                DENSE_VECTOR_NAME: qmodels.VectorParams(size=dim, distance=qmodels.Distance.COSINE)
+            },
+            sparse_vectors_config={
+                SPARSE_VECTOR_NAME: qmodels.SparseVectorParams(
+                    index=qmodels.SparseIndexParams(on_disk=False)
+                )
+            },
+        )
+
+    def _dimension(self) -> int:
+        try:
+            info = self._client.get_collection(self._collection_name)
+            vectors = info.config.params.vectors
+            if isinstance(vectors, dict):
+                return int(next(iter(vectors.values())).size)
+            return int(vectors.size)
+        except Exception:  # pragma: no cover - only reached on a broken collection
+            return 0
+
+    def _copy_points(self, source: str, destination: str, payloads: dict[str, dict] | None = None) -> int:
+        """Stream points from one collection to another, optionally replacing payloads by chunk id."""
+        from qdrant_client import models as qmodels
+
+        copied = 0
+        offset = None
+        while True:
+            records, offset = self._client.scroll(
+                collection_name=source, offset=offset, limit=256, with_payload=True, with_vectors=True
+            )
+            if not records:
+                break
+            batch = []
+            for record in records:
+                payload = dict(record.payload or {})
+                if payloads is not None:
+                    chunk_id = str(payload.get("chunk_id", ""))
+                    payload = payloads.get(chunk_id, payload)
+                batch.append(
+                    qmodels.PointStruct(id=record.id, vector=record.vector, payload=payload)
+                )
+            self._client.upsert(collection_name=destination, points=batch, wait=True)
+            copied += len(batch)
+            if offset is None:
+                break
+        return copied
+
+    def migrate_to(self, target_collection: str, payloads: list[dict[str, Any]]) -> int:
+        """Build the upgraded data in a separate collection. The current one keeps serving.
+
+        The target is scratch space, never the only copy, so an existing one is discarded rather
+        than appended to. Appending was the first behaviour and it produced ten points from five
+        on the second run of the same day — which the validation caught only because the count is
+        checked. Repeatability has to be built in, not verified afterwards.
+        """
+        if self._client.collection_exists(target_collection):
+            self._client.delete_collection(target_collection)
+        self._create_like(target_collection, self._dimension())
+        replaced = {str(payload.get("chunk_id")): payload for payload in payloads}
+        return self._copy_points(self._collection_name, target_collection, replaced)
+
+    def switch_to(self, collection: str, *, previous_name: str | None = None) -> None:
+        """Make ``collection`` the target of the name this store uses.
+
+        Qdrant has no rename: a collection name and an alias cannot coexist. So the previous data
+        is first copied to its own collection, the name is freed, and an alias takes it over. The
+        copy is the price of a rollback that is a second switch rather than a restore.
+        """
+        from qdrant_client import models as qmodels
+
+        old_name = self._collection_name
+        previous = previous_name or f"{old_name}__prev"
+
+        current_is_alias = any(
+            alias.alias_name == old_name for alias in self._client.get_aliases().aliases
+        )
+
+        if current_is_alias:
+            # Rolling back: the alias points at a real collection that must stay intact, so the
+            # alias is removed and re-pointed. Nothing is copied and nothing is deleted.
+            self._client.update_collection_aliases(
+                change_aliases_operations=[
+                    qmodels.DeleteAliasOperation(delete_alias=qmodels.DeleteAlias(alias_name=old_name))
+                ]
+            )
+        else:
+            # First migration: preserve the current data under its own name before freeing this
+            # one, because a name and an alias cannot coexist in Qdrant.
+            self._create_like(previous, self._dimension())
+            if self._client.count(previous).count == 0:
+                self._copy_points(old_name, previous)
+            self._client.delete_collection(old_name)
+        self._client.update_collection_aliases(
+            change_aliases_operations=[
+                qmodels.CreateAliasOperation(
+                    create_alias=qmodels.CreateAlias(
+                        collection_name=collection, alias_name=old_name
+                    )
+                )
+            ]
+        )
+        log.warning("qdrant.alias_switched", alias=old_name, target=collection, previous=previous)
+
+    def replace_payload(self, chunk_id: str, payload: dict[str, Any]) -> None:
+        point_id = point_id_for(
+            chunk_id,
+            corpus_id=str(payload.get("corpus_id", "default")),
+            document_version_id=str(payload.get("document_version_id", "1")),
+        )
+        self._client.set_payload(
+            collection_name=self._collection_name,
+            payload=payload,
+            points=[point_id],
+            wait=True,
+        )
+
     def _collection_exists(self) -> bool:
         try:
-            return bool(self._client.collection_exists(self.collection))
+            return bool(self._client.collection_exists(self._collection_name))
         except AttributeError:  # pragma: no cover - older qdrant-client
             try:
-                self._client.get_collection(self.collection)
+                self._client.get_collection(self._collection_name)
                 return True
             except Exception:
                 return False
@@ -316,7 +489,7 @@ class QdrantStore(VectorStore):
             )
             for point in points
         ]
-        self._client.upsert(collection_name=self.collection, points=batch, wait=True)
+        self._client.upsert(collection_name=self._collection_name, points=batch, wait=True)
         return len(batch)
 
     # ------------------------------------------------------------------ reads
@@ -333,7 +506,7 @@ class QdrantStore(VectorStore):
             jurisdiction, doc_types=doc_types, exclude_chunk_ids=exclude_chunk_ids
         )
         response = self._client.query_points(
-            collection_name=self.collection,
+            collection_name=self._collection_name,
             query=query,
             using=using,
             query_filter=query_filter,
@@ -394,7 +567,7 @@ class QdrantStore(VectorStore):
         # "no data yet".
         if not self._collection_exists():
             return 0
-        return int(self._client.count(self.collection, exact=True).count)
+        return int(self._client.count(self._collection_name, exact=True).count)
 
     def ping(self) -> bool:
         """Connectivity probe against the Qdrant server itself, not the collection."""
@@ -411,7 +584,7 @@ class QdrantStore(VectorStore):
         offset: Any = None
         while True:
             records, offset = self._client.scroll(
-                collection_name=self.collection,
+                collection_name=self._collection_name,
                 limit=256,
                 offset=offset,
                 with_payload=True,
