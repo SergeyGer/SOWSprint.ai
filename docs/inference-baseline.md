@@ -148,12 +148,49 @@ throughput, which means the process boundary costs nothing measurable. If a work
 backend appears later, hosting it on the Windows side is a viable arrangement — the WSL-to-Windows
 hop at `127.0.0.1` is free.
 
+### Why the Windows build saw no GPU
+
+The Windows binary does contain a Vulkan backend — `discover.vulkanPhysicalDevice` is in it, thirty
+seven matches. It found nothing, and the reason is on the machine:
+
+| Check | Result |
+| :-- | :-- |
+| Intel Arc 140T driver | **32.0.101.9175**, dated 2026-11-04, status OK |
+| `vulkan-1.dll` (loader) | present, 1.4.350.0 |
+| `HKLM\SOFTWARE\Khronos\Vulkan\Drivers` | **the key does not exist** |
+| `igvk64.dll` (Intel Vulkan ICD) | **absent** |
+| `ze_loader.dll` (Level Zero) | **present**, 1.34.0 |
+| Level Zero Intel driver | present (`ze_intel_gpu_raytracing.dll`) |
+
+The machine has a **compute** stack and no **graphics** stack. Level Zero is installed; Vulkan is
+not registered at all. Ollama's Windows backend offers CUDA and Vulkan and nothing else, so with
+neither available it correctly falls back to CPU.
+
+This is not a driver that failed to load. It is a driver package that did not include Vulkan.
+
 ### What would actually use the integrated GPU
 
-Intel publishes its own Ollama distribution, [IPEX-LLM](https://github.com/intel/ipex-llm/blob/main/docs/mddocs/Quickstart/ollama_quickstart.md),
-built on oneAPI/SYCL with Level Zero. That is a different binary, not a flag on this one.
+Intel publishes [IPEX-LLM](https://github.com/intel/ipex-llm/blob/main/docs/mddocs/Quickstart/ollama_quickstart.md),
+built on oneAPI/SYCL over Level Zero — which, per the table above, **is** installed. So the runtime
+that distribution needs is present.
 
-Whether it is worth the work depends on the bottleneck. Generation is memory-bandwidth-bound and
-the integrated GPU shares the same LPDDR5, so the gain there is likely small. Prompt evaluation is
-compute-bound, and the RAG workload is prompt-heavy — that is where it could matter, and that is
-what a trial should measure first.
+It was not installable: the released artefacts no longer include an `ollama-ipex-llm-*-win.zip`,
+the current GitHub releases carry only the Python library, and the product documentation still
+links Ollama **0.6.2** and **0.9.3** while this machine runs 0.40.21. Supporting a stale Ollama is
+one thing; a download that no longer exists is another.
+
+Recorded as: **not attempted further rather than half-installed**. Downloading a binaries package
+from an unofficial mirror to satisfy a curiosity is how a lab host acquires something worse than a
+slow model.
+
+### The two routes that remain
+
+1. **Install Intel's graphics driver with Vulkan.** If `igvk64.dll` appears and an ICD registers,
+   Ollama's Vulkan backend may pick the GPU up with no other change. This is a Windows
+   administrator install and the cheapest experiment left.
+2. **Wait for, or build, an IPEX-LLM release that targets a current Ollama.** The runtime is there;
+   the distribution is not.
+
+Neither is a prerequisite for the product. The CPU baseline is usable, and the honest position is
+that GPU acceleration was investigated, explained, and left undone rather than assumed to be
+coming.
