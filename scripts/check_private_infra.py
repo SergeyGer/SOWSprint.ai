@@ -59,7 +59,15 @@ ALLOWED_NETWORKS = [
     ipaddress.ip_network("203.0.113.0/24"),   # TEST-NET-3
 ]
 
-IPV4_RE = re.compile(r"(?<![\d.])((?:\d{1,3}\.){3}\d{1,3})(?![\d.])")
+#: A dotted quad standing alone.
+#:
+#: The boundaries matter more than the shape. A version string contains a dotted quad and is
+#: followed by a hyphen and a word -- a kernel like "6.18.58.1-microsoft-standard-WSL2" is the case
+#: that found this -- so a match glued to a following token is not an address. A sentence-final
+#: period is still allowed, because that is how an address ends.
+IPV4_RE = re.compile(
+    r"(?<![\w.-])((?:\d{1,3}\.){3}\d{1,3})(?=($|[^\w.-]|\.(\s|$)))(?!-\w)"
+)
 
 #: Files whose whole purpose is to describe the build, not a host, and which legitimately contain
 #: version-like dotted strings. Nothing here is exempt from the address rule, only from noise.
