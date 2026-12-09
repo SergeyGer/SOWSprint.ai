@@ -30,10 +30,19 @@ indistinguishable from a hang, and a user retries rather than waits.
 Measured with `scripts/bench_inference.py`, two runs per model, best kept. Deterministic prompt,
 `temperature: 0`, 200 output tokens.
 
-| Model | Generation | Prompt eval | First token | Verdict |
-| :-- | --: | --: | --: | :-- |
-| `qwen2.5:7b-instruct` | **10.3 tok/s** | 64.1 tok/s | 7.1 s | **usable** |
-| `nomic-embed-text` | n/a | n/a | — | embedding model, not generative |
+| Model | Size | Generation | Prompt eval | First token | Verdict |
+| :-- | --: | --: | --: | --: | :-- |
+| `qwen2.5:7b-instruct` | 4.7 GB | **10.3 tok/s** | 64.1 tok/s | 7.1 s | **usable** |
+| `qwen2.5:32b-instruct` | 19 GB | 2.4 tok/s | 13.3 tok/s | 34.4 s | **too slow** |
+| `nomic-embed-text` | 274 MB | n/a | n/a | — | embedding model, not generative |
+
+The 32b model is the instructive one. It is four times the parameters and roughly four times
+slower — which is what a memory-bandwidth-bound workload does, and it is why "bigger is better" is
+not a strategy on a machine with no accelerator: **a 1200-token clause set takes 8.3 minutes**, and
+34 seconds pass before the first token appears.
+
+Recorded as too slow rather than as "works, but slower". It does not work for a review workflow, and
+a table that lists it beside the 7b without a verdict invites somebody to try it in production.
 
 ### What 10.3 tok/s means in practice
 
@@ -78,8 +87,9 @@ not a capability.
 | Model quality on real briefs | A separate evaluation; `eval_baseline.py` covers the deterministic engine, RAG-104 covers the cloud judge |
 | Concurrency | Every figure is a single request with the model already loaded |
 | Context lengths beyond 4000 tokens | The trend is predictable from prompt-eval speed, the cliff is not |
-| Larger models | `qwen2.5:32b` is still downloading at the time of writing; see below |
+| Whether a smaller model drafts acceptably | 7b is fast enough; whether it is *good* enough is a quality question this file does not answer |
 | Memory ceiling under load | The model fits; what happens with two of them is untested |
+| GPU acceleration | The device nodes exist but no kernel driver is bound: Vulkan enumerates **only a software rasteriser**. See below |
 
 ## Reproducing
 
@@ -91,3 +101,29 @@ python scripts/bench_inference.py --models qwen2.5:7b-instruct --json /tmp/bench
 The script prints a verdict per model against the threshold above, and names the arithmetic behind
 it — "10.3 tok/s" invites the reader to decide whether that is fine, and a reader with a deadline
 will decide it is.
+
+---
+
+## Why there is no GPU row
+
+`/dev/dri/card0` and `/dev/dri/renderD128` are present, which looks like an available accelerator.
+It is not one. With the Vulkan tooling installed, `vulkaninfo` enumerates a single device:
+
+```
+deviceName = llvmpipe (LLVM 20.1.2, 256 bits)
+driverName = llvmpipe
+```
+
+`llvmpipe` is a **software** rasteriser running on the CPU. No Intel device is listed, and no
+`i915` or `xe` driver messages appear at all — the kernel never bound a driver to those nodes.
+
+Installing a VA-API driver or an OpenCL ICD would not change that. The missing piece is below the
+device node: the Windows-side GPU driver with WSL paravirtualisation, which is an administrator
+install on the host and a different piece of work.
+
+VA-API is also the wrong target regardless: it is a video decode and encode API, and this workload
+does not decode video. The relevant API for inference would be OpenCL or Level Zero, and neither
+has a device to talk to.
+
+Recorded as: **GPU acceleration is unavailable in this configuration**, with the evidence, rather
+than as an unqualified "could be enabled later".
