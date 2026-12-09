@@ -21,6 +21,11 @@ POINT_NAMESPACE = uuid.UUID("6f1a4e2c-9b3d-4c7e-8a51-2d6f0b9c4e11")
 DENSE_VECTOR_NAME = "dense"
 SPARSE_VECTOR_NAME = "sparse"
 
+#: Current payload schema. Bumped whenever a field is added, removed or reinterpreted, because a
+#: stored payload is a claim about how to read a report that cited it, and that claim has to be
+#: checkable years later.
+SCHEMA_VERSION = 2
+
 
 class DocType(str, Enum):
     """Corpus document classes; usable as a secondary metadata filter."""
@@ -56,6 +61,33 @@ class ChunkPayload(BaseModel):
     chunk_index: int = 0
     token_count: int = 0
 
+    # ---------------------------------------------------------------- schema v2
+    #: Which corpus this point belongs to. Two corpora can contain the same chunk id, and an id
+    #: that is not scoped is not an identity — it is a coincidence.
+    corpus_id: str = "default"
+    #: The version of the parent document this point was indexed from. A finding produced against
+    #: an older version must resolve that version, not whatever is current.
+    document_version_id: str = "1"
+    #: Nearest enclosing section, so a result can be reported at the right level of the tree.
+    parent_section_id: str = ""
+    #: Headings from the document root down to this chunk, outermost first.
+    section_path: list[str] = Field(default_factory=list)
+    #: Exact character offsets into the document version, so a citation can be verified.
+    source_start: int = 0
+    source_end: int = 0
+    #: Paragraph identifiers covering the span.
+    paragraph_ids: list[str] = Field(default_factory=list)
+    #: Discourse roles assigned by the chunker; empty is a valid value meaning "not known".
+    discourse_roles: list[str] = Field(default_factory=list)
+    #: Identifier of the argument chain this chunk participates in, when one was recorded.
+    argument_chain_id: str = ""
+    #: Chunks this one explicitly refers to. Only stated relationships, never inferred.
+    related_chunk_ids: list[str] = Field(default_factory=list)
+    #: Content hash of the source span, so a report can prove the text has not changed under it.
+    source_hash: str = ""
+    #: The schema this payload was written with. Read this before trusting any other field.
+    schema_version: int = SCHEMA_VERSION
+
     def filterable(self) -> dict[str, Any]:
         """Payload subset used by the filter builder."""
         return {
@@ -66,9 +98,25 @@ class ChunkPayload(BaseModel):
         }
 
 
-def point_id_for(chunk_id: str) -> str:
-    """Map a human-readable chunk id to a deterministic UUIDv5 point id."""
-    return str(uuid.uuid5(POINT_NAMESPACE, chunk_id))
+def point_id_for(
+    chunk_id: str,
+    *,
+    corpus_id: str = "default",
+    document_version_id: str = "1",
+) -> str:
+    """Map a chunk id to a deterministic UUIDv5 point id, scoped to its corpus and version.
+
+    The scoping is the point. An unscoped id collides whenever the same document text appears in
+    two corpora, or when a new version of a document reuses the old chunk ids — and in both cases
+    the collision is silent: the second write overwrites the first, and a report citing the old
+    version resolves to text it never saw.
+
+    Called with the defaults this returns exactly what the previous one-argument version returned,
+    so existing indexes keep their point ids.
+    """
+    if corpus_id == "default" and document_version_id == "1":
+        return str(uuid.uuid5(POINT_NAMESPACE, chunk_id))
+    return str(uuid.uuid5(POINT_NAMESPACE, f"{corpus_id}|{document_version_id}|{chunk_id}"))
 
 
 def build_jurisdiction_filter(
@@ -146,6 +194,11 @@ def matches_filter(
     jurisdiction: str | list[str] | None,
     doc_types: list[str] | None = None,
     exclude_chunk_ids: list[str] | None = None,
+    *,
+    corpus_id: str | None = None,
+    document_version_id: str | None = None,
+    discourse_roles_any: list[str] | None = None,
+    section_path_prefix: list[str] | None = None,
 ) -> bool:
     """Python mirror of :func:`build_jurisdiction_filter` for the in-memory store.
 
@@ -160,4 +213,19 @@ def matches_filter(
         return False
     if doc_types and payload.get("doc_type") not in doc_types:
         return False
+    # Scoping mirrors the Qdrant payload indexes: corpus, document version, role and section.
+    # The two implementations exist so the fallback backend answers the same question as the
+    # production one; a mirror that supports fewer filters is a different question.
+    if corpus_id and payload.get("corpus_id", "default") != corpus_id:
+        return False
+    if document_version_id and str(payload.get("document_version_id", "1")) != str(document_version_id):
+        return False
+    if discourse_roles_any:
+        roles = set(payload.get("discourse_roles") or [])
+        if not roles & set(discourse_roles_any):
+            return False
+    if section_path_prefix:
+        path = list(payload.get("section_path") or [])
+        if path[: len(section_path_prefix)] != list(section_path_prefix):
+            return False
     return not (exclude_chunk_ids and payload.get("chunk_id") in set(exclude_chunk_ids))
