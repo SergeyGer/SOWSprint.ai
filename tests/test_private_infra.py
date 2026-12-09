@@ -64,6 +64,18 @@ class TestAddresses:
     def test_a_version_string_is_not_an_address(self) -> None:
         assert not _module().public_addresses("python 3.11.4 and 2.39.0-1ubuntu8.12")
 
+    def test_a_kernel_version_is_not_an_address(self) -> None:
+        """Found in the baseline document: "6.18.58.1-microsoft-standard-WSL2".
+
+        Four dotted numbers followed by a hyphen and a word is a version, not a host. The
+        boundary is what separates them, and it took a false positive on our own prose to notice.
+        """
+        assert not _module().public_addresses("6.18.58.1-microsoft-standard-WSL2")
+
+    def test_an_address_at_the_end_of_a_sentence_still_counts(self) -> None:
+        """The fix must not open a hole where the common case is a trailing full stop."""
+        assert _module().public_addresses(f"deployed at {_public(8, 8, 8, 8)}.")
+
     def test_a_clause_number_is_indistinguishable_by_shape(self) -> None:
         """Why the vendored corpus is exempt rather than the rule being weakened."""
         assert _module().public_addresses(f"clause {_public(11, 1, 1, 4)}")
