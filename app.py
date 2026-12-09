@@ -1653,6 +1653,8 @@ async def on_app_startup() -> None:
     contract, instead of one that merely answers HTTP. Ingestion is idempotent, so a
     restart against a populated Qdrant volume is a cheap no-op.
     """
+    from sowsprint.isolation import IsolationError
+    from sowsprint.isolation import enforce as enforce_isolation
     from sowsprint.security import AuthConfigError
     from sowsprint.transport import InsecureTransportError, enforce
 
@@ -1664,6 +1666,15 @@ async def on_app_startup() -> None:
         log.error("transport.insecure_bind", error=str(exc))
         raise
     log.info("transport.assessed", detail=decision.reason)
+
+    # Then the data boundary. A deployment declared isolated that would call a cloud model is
+    # refused before it serves a single request, rather than after it has sent somebody's brief.
+    try:
+        isolation = enforce_isolation()
+    except IsolationError as exc:
+        log.error("isolation.violated", error=str(exc))
+        raise
+    log.info("isolation.assessed", profile=isolation.profile.value)
 
     try:
         _authenticator()
