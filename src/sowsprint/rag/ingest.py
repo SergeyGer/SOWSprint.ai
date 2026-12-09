@@ -18,7 +18,8 @@ from typing import TYPE_CHECKING, Any
 
 from ..config import ARTIFACT_DIR, CORPUS_DIR, Settings, get_settings
 from ..observability.logging import get_logger
-from .chunking import BM25Encoder, TextChunk, chunk_document
+from .chunking import BM25Encoder, TextChunk
+from .discursive import chunk_for_index
 from .embeddings import Embedder, build_embedder
 from .schema import ChunkPayload
 from .store import StorePoint, VectorStore, build_store
@@ -105,13 +106,22 @@ def build_payloads(
         if not parent_id or not text:
             continue
 
-        chunks = chunk_document(
+        chunks, strategy = chunk_for_index(
             text,
             parent_id=parent_id,
-            source=str(entry.get("source", "")),
+            strategy=resolved.chunker,
             chunk_size=resolved.chunk_size,
             overlap=resolved.chunk_overlap,
         )
+        if strategy != resolved.chunker:
+            # Recorded, not silent: a document that fell back to the structural splitter is one
+            # the discursive parser did not understand, and that is worth knowing per document.
+            log.warning(
+                "ingest.chunker_fallback",
+                requested=resolved.chunker,
+                used=strategy,
+                entry=parent_id,
+            )
         source = str(entry.get("source", ""))
         title = str(entry.get("title", parent_id))
         for chunk in chunks:
