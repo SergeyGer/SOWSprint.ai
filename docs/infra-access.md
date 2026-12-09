@@ -118,10 +118,47 @@ failed again ten seconds later. It looked like a working service that silently s
 A clean service restart does not reproduce it: the client closes properly and the port is
 released. Only a client that disappears without closing triggers it.
 
-### The fix
+### The first fix was not enough
 
-`ClientAliveInterval 30` with `ClientAliveCountMax 3` on the relay, so a peer that stops answering
-is reaped within 90 seconds and its forwarded ports are released.
+`ClientAliveInterval 30` with `ClientAliveCountMax 3` on the relay reaps a peer that stops
+answering. Measured, twice:
+
+| How the client died | Port released after |
+| :-- | --: |
+| `kill -9`, so the kernel sent a FIN | 10 s |
+| Packets blackholed, client alive but silent | 51 s |
+
+Both work. And the failure **recurred anyway**, three times in one day.
+
+The reason is that both keepalives answer the wrong question. The client's `ServerAlive` proves the
+*relay* is alive. The relay's `ClientAlive` proves the *client* answers. **Both can be true while
+the forwarded port carries nothing** — and that is the state that hung three times, for twenty
+minutes at a stretch.
+
+### What actually detects it
+
+Test the property that matters: does the port speak SSH?
+
+`tunnel-watchdog` runs every minute on the relay. For each forwarded port it opens a socket, reads
+the first four bytes, and expects `SSH-`. A listener that accepts and stays silent for five seconds
+is broken *whatever the process table says*, and its session is stopped so the client can rebind.
+
+Verified in both directions:
+
+| Situation | Watchdog | Result |
+| :-- | :-- | :-- |
+| Healthy tunnel | runs, logs nothing | untouched |
+| Listener that accepts and never answers | detects, stops it | port released |
+
+The second case was reproduced with a socket that accepts and sleeps — the exact failure shape,
+without waiting for it to happen by chance.
+
+### And the service must never give up
+
+`StartLimitIntervalSec=0` on the client unit. The journal showed **27 restarts** during one outage;
+systemd's default rate limit would have stopped it, and a tunnel that stops retrying is a lab that
+disappears quietly. It kept trying, which is what let the watchdog fix the situation without a
+person being involved.
 
 The lesson generalises: the keepalive added to the *client* earlier detects a dead relay. This is
 the mirror image, and it was missing. **Both directions need it, and only one was configured** —
