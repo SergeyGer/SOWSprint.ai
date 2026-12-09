@@ -76,6 +76,12 @@ services:
       # other inside the bridge network, not how the operator configures the app.
       SOWSPRINT_HOST: "0.0.0.0"
       SOWSPRINT_PORT: "8000"
+      # This stack publishes the port on every interface and speaks cleartext. That is what a
+      # developer wants on a trusted network and what nobody should ship, so the choice is
+      # written here instead of being assumed by the application. To serve it properly use
+      # docker-compose.tls.yml, where Caddy terminates TLS and this service is reached over the
+      # private compose network only.
+      SOWSPRINT_ALLOW_INSECURE_BIND: "${SOWSPRINT_ALLOW_INSECURE_BIND:-true}"
       SOWSPRINT_VECTOR_BACKEND: "qdrant"
       SOWSPRINT_QDRANT_URL: "http://sowsprint-qdrant:6333"
       # Explicit, so `docker compose exec` inherits the same telemetry default.
