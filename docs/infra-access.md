@@ -98,6 +98,35 @@ silent death into a restart.
 
 ---
 
+## The failure the reboot exposed
+
+The first machine-level reboot did not come back, and the reason is worth recording because it is
+not visible from either end alone.
+
+The forwarded port was listening. The tunnel service was active. Every attempt hung at the SSH
+banner. On the relay:
+
+```
+error: bind [127.0.0.1]:2223: Address already in use
+```
+
+The **pre-reboot** tunnel session was still holding the port. Its client had vanished with the
+machine, but the TCP connection was never closed, so the relay's sshd kept the session — and the
+forwarded listener — alive. The new session could not bind, exited, was restarted by systemd, and
+failed again ten seconds later. It looked like a working service that silently served nothing.
+
+A clean service restart does not reproduce it: the client closes properly and the port is
+released. Only a client that disappears without closing triggers it.
+
+### The fix
+
+`ClientAliveInterval 30` with `ClientAliveCountMax 3` on the relay, so a peer that stops answering
+is reaped within 90 seconds and its forwarded ports are released.
+
+The lesson generalises: the keepalive added to the *client* earlier detects a dead relay. This is
+the mirror image, and it was missing. **Both directions need it, and only one was configured** —
+which is exactly the kind of asymmetry that looks fine until the moment it matters.
+
 ## The reboot rehearsal
 
 Performed, and the result is a number rather than a hopeful sentence.
