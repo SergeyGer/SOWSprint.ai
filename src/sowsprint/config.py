@@ -93,6 +93,19 @@ class Settings(BaseSettings):
     #: Set when the operator accepts a cleartext bind on a trusted network. Exists so that the
     #: choice is written down rather than implied by a default.
     allow_insecure_bind: bool = False
+
+    # ---------------------------------------------------------------- data boundary
+    #: Where data may go. ``cloud`` permits everything (the historical behaviour), ``hybrid``
+    #: permits cloud models but forbids implicit vendor fallback and egress of traces, and
+    #: ``isolated`` forbids anything leaving the host. Checked at startup against the *resolved*
+    #: providers, not the declared ones — ``auto`` is a decision, not a provider.
+    #: See ``sowsprint.isolation``.
+    deployment_profile: Literal["cloud", "hybrid", "isolated"] = "cloud"
+
+    #: Whether a tracing backend would receive spans. Set explicitly rather than read from a
+    #: vendor's environment variable, so an isolation guarantee does not depend on which tracing
+    #: library happens to be installed.
+    tracing_enabled: bool = False
     log_level: str = "INFO"
     log_json: bool = True
 
