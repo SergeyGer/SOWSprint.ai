@@ -1,0 +1,84 @@
+# ---------------------------------------------------------------------------
+# SOWSprint.ai — the same stack, served over TLS
+# ---------------------------------------------------------------------------
+#   docker compose -f docker-compose.yml -f docker-compose.tls.yml up -d
+#
+# What changes
+# ------------
+#   caddy            terminates TLS, obtains and renews a certificate automatically
+#   sowsprint-app    no longer publishes a port; reachable only on the compose network
+#
+# The application is unchanged: it still speaks cleartext, to a proxy that sits on the same
+# private bridge and is the only thing exposed. That is the arrangement `SOWSPRINT_TLS_TERMINATION=proxy`
+# declares, and the reason the flag exists rather than the application growing its own TLS
+# listener — certificate renewal is a solved problem with a proxy and a chore without one.
+#
+# Domain
+# ------
+#   Set SOWSPRINT_DOMAIN in .env to a name that resolves to this host. Caddy obtains a
+#   certificate for it over ACME, which needs inbound 80 and 443 and a public name. For a host
+#   with no public name, use Caddy's internal CA instead:
+#
+#       SOWSPRINT_DOMAIN=localhost
+#       SOWSPRINT_TLS_INTERNAL=true
+#
+#   Internal certificates are not trusted by browsers until the root is installed; Caddy writes
+#   it to /data/caddy/pki/authorities/local/root.crt inside the volume.
+#
+# Email
+# -----
+#   SOWSPRINT_ACME_EMAIL is used by ACME for expiry notices. Optional, and set it: an expired
+#   certificate nobody is told about takes the deployment down quietly.
+
+services:
+  sowsprint-app:
+    # `!reset` is required: Compose merges sequences by appending, so `ports: []` leaves the
+    # base file's 8000 published. Verified with `docker compose config` — without this the
+    # application stays reachable over cleartext on the host while Caddy advertises HTTPS.
+    ports: !reset []
+    environment:
+      SOWSPRINT_TLS_TERMINATION: "proxy"
+      SOWSPRINT_ALLOW_INSECURE_BIND: "false"
+
+  caddy:
+    image: caddy:2.9-alpine
+    container_name: sowsprint-caddy
+    restart: "no"
+    depends_on:
+      sowsprint-app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SOWSPRINT_DOMAIN: "${SOWSPRINT_DOMAIN:-localhost}"
+      SOWSPRINT_ACME_EMAIL: "${SOWSPRINT_ACME_EMAIL:-}"
+      SOWSPRINT_TLS_INTERNAL: "${SOWSPRINT_TLS_INTERNAL:-false}"
+      # Caddy cannot branch inside a site block on a boolean, so the mode is passed as the
+      # single argument `tls` accepts: empty means ACME, `internal` means the local CA.
+      SOWSPRINT_TLS_MODE: "${SOWSPRINT_TLS_INTERNAL:+internal}"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    healthcheck:
+      # A 308 from the HTTP port proves Caddy is up and redirecting; the HTTPS port needs a
+      # trusted certificate that a healthcheck inside the container cannot be given.
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:80/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  sowsprint-qdrant:
+    # Nothing outside the stack talks to the vector store, and it has no authentication of its
+    # own. Publishing 6333/6334 next to a TLS-terminated front door would be the weak corner of
+    # an otherwise closed box.
+    ports: !reset []
+
+volumes:
+  caddy_data:
+    driver: local
+  caddy_config:
+    driver: local

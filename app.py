@@ -1654,6 +1654,16 @@ async def on_app_startup() -> None:
     restart against a populated Qdrant volume is a cheap no-op.
     """
     from sowsprint.security import AuthConfigError
+    from sowsprint.transport import InsecureTransportError, enforce
+
+    # Transport before authentication: there is no point refusing a bad credential over a
+    # channel that already exposes it.
+    try:
+        decision = enforce()
+    except InsecureTransportError as exc:
+        log.error("transport.insecure_bind", error=str(exc))
+        raise
+    log.info("transport.assessed", detail=decision.reason)
 
     try:
         _authenticator()

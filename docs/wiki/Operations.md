@@ -68,6 +68,37 @@ These caused real confusion during development and are worth internalising:
 
 `docker compose up -d --force-recreate` is the correct response to any `.env` change.
 
+## Serving it over TLS
+
+The stack publishes port 8000 on every interface and speaks cleartext. That suits a laptop on a
+trusted network and suits nothing else, so the application **refuses to start** on a network
+address unless one of three things is true:
+
+| Situation | Setting |
+| :-- | :-- |
+| Reachable only from this machine | `SOWSPRINT_HOST=127.0.0.1` |
+| TLS terminated in front | `SOWSPRINT_TLS_TERMINATION=proxy` |
+| Cleartext accepted deliberately | `SOWSPRINT_ALLOW_INSECURE_BIND=true` |
+
+With the proxy profile, Caddy obtains and renews the certificate and the application has no
+published port at all:
+
+```bash
+SOWSPRINT_DOMAIN=sow.example.com SOWSPRINT_ACME_EMAIL=ops@example.com \
+  docker compose -f docker-compose.yml -f docker-compose.tls.yml up -d
+```
+
+For a lab host with no public name, add `SOWSPRINT_TLS_INTERNAL=true` and Caddy signs with its own
+CA. Browsers will warn until that root is installed — the honest consequence of not having a name
+the world can verify.
+
+Two things this profile changes that are easy to miss:
+
+* the application's port **and** Qdrant's are no longer published (`!reset` in the override file;
+  an empty list would have left them open);
+* HSTS, `X-Content-Type-Options` and `X-Frame-Options` are set by Caddy, not by the application,
+  because the application never sees TLS.
+
 ## Health and readiness
 
 ```bash

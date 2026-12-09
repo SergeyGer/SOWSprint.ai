@@ -1,0 +1,53 @@
+# SOWSprint.ai behind Caddy.
+#
+# Two mode, chosen by SOWSPRINT_TLS_INTERNAL:
+#
+#   false  ACME with a public certificate. Requires SOWSPRINT_DOMAIN to resolve to this host and
+#          inbound 80/443 to reach it.
+#   true   Caddy's internal CA. For a lab host with no public name; browsers will warn until the
+#          root certificate is installed, which is the honest consequence of not having a name
+#          the world can verify.
+#
+# The upstream is the compose service name, not a published port: the application is reachable
+# only from inside the bridge network, so a misconfigured firewall rule cannot expose it.
+
+{
+	email {$SOWSPRINT_ACME_EMAIL}
+	# A single line of JSON per request, so logs land in `docker compose logs` rather than in a
+	# file nobody reads.
+	log {
+		output stdout
+		format json
+	}
+}
+
+{$SOWSPRINT_DOMAIN} {
+	tls {$SOWSPRINT_ACME_EMAIL} {
+		{$SOWSPRINT_TLS_MODE}
+	}
+
+	# Chainlit keeps a websocket open for streaming; without these the UI silently degrades to
+	# polling or drops the connection mid-run.
+	reverse_proxy sowsprint-app:8000 {
+		flush_interval -1
+		header_up X-Forwarded-Proto https
+		header_up X-Real-IP {remote_host}
+	}
+
+	encode zstd gzip
+
+	header {
+		# The application sets no HSTS because it never sees TLS. It is set here, where TLS is
+		# actually terminated.
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}
