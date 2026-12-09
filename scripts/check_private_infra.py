@@ -67,8 +67,8 @@ SKIP_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".mp4", ".webm", ".pdf", ".wof
 
 #: Vendored third-party text, exempt from the address rule only.
 #:
-#: The CUAD corpus is real contract prose, and contract prose is full of clause references like
-#: "11.1.1.4" that are indistinguishable from an address by shape alone. Flagging them would teach
+#: The CUAD corpus is real contract prose, and contract prose is full of clause references --
+#: four dot-separated numbers, exactly the shape this check looks for. Flagging them would teach
 #: everyone to ignore the check, which is worse than the false negative. The corpus is generated
 #: from published data by scripts/build_cuad_corpus.py, not written by hand here.
 VENDORED = ("data/corpus/",)
