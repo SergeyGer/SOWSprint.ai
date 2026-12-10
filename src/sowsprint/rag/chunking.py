@@ -276,8 +276,9 @@ class TextChunk:
     end: int = 0
     section_path: tuple[str, ...] = ()
     roles: tuple[str, ...] = ()
-    #: Cross-references the text states, as (target, resolved) pairs.
-    links: tuple[tuple[str, bool], ...] = ()
+    #: Relationships the text states, as (kind, target, resolved) triples: refers_to,
+    #: defined_by, conditions or limits.
+    links: tuple[tuple[str, str, bool], ...] = ()
 
     @property
     def token_count(self) -> int:
