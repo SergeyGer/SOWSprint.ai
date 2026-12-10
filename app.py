@@ -1769,6 +1769,21 @@ async def on_chat_start() -> None:
         actions=[_open_run_button()],
     ).send()
 
+    # The guided entry. Both journeys are reachable without a slash command; the settings that
+    # change the answer are shown before anything runs.
+    from sowsprint.ui.wizard import WizardState, render_journey_choice, render_sources_review
+
+    await cl.Message(
+        content=render_journey_choice()
+        + render_sources_review(
+            WizardState(
+                jurisdiction=settings.default_jurisdiction,
+                corpus="bundled",
+                mode="live" if settings.publication_mode == "live" else "dry_run",
+            )
+        ),
+    ).send()
+
     await cl.ChatSettings(
         [
             cl.input_widget.Select(
