@@ -47,6 +47,16 @@ class Component(str, Enum):
     SOURCE_BLOBS = "source_blobs"
 
 
+#: The components in the order a person reads them. Explicit rather than iterating the class: the
+#: order is part of the policy description, and static analysis objects to iterating an Enum type.
+COMPONENTS: tuple[Component, ...] = (
+    Component.DATABASE,
+    Component.ARTEFACTS,
+    Component.VECTORS,
+    Component.SOURCE_BLOBS,
+)
+
+
 #: How long each component is kept. Days, per kind, because they are not equivalent: the database
 #: holds the decisions and the journal, the artefacts hold deliverables a customer may ask for
 #: again, and the vectors are rebuilt from the corpus in minutes.
@@ -80,7 +90,7 @@ class Policy:
 
     def describe(self) -> str:
         lines = ["  retention"]
-        for component in Component:
+        for component in COMPONENTS:
             limit = self.keep_days(component)
             lines.append(
                 f"    {component.value:14} {'kept until decommissioning' if limit is None else f'{limit} days'}"
@@ -121,11 +131,11 @@ class BackupManifest:
     @property
     def complete(self) -> bool:
         present = {record.component for record in self.components}
-        return present == set(Component)
+        return present == set(COMPONENTS)
 
     def missing(self) -> list[Component]:
         present = {record.component for record in self.components}
-        return [component for component in Component if component not in present]
+        return [component for component in COMPONENTS if component not in present]
 
     def as_dict(self) -> dict[str, Any]:
         return {

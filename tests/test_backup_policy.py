@@ -17,6 +17,7 @@ import time
 import pytest
 
 from sowsprint.backup import (
+    COMPONENTS,
     RETENTION_DAYS,
     BackupManifest,
     Component,
@@ -44,7 +45,7 @@ def _write_component(directory: pathlib.Path, component: Component, payload: byt
 
 def _complete_backup(directory: pathlib.Path) -> BackupManifest:
     manifest = BackupManifest(created_at="2026-12-10T00:00:00Z")
-    for component in Component:
+    for component in COMPONENTS:
         manifest.components.append(_write_component(directory, component, b"payload-" + component.value.encode()))
     write_manifest(directory, manifest)
     return manifest
@@ -91,7 +92,7 @@ class TestManifest:
         _complete_backup(tmp_path)
         restored = read_manifest(tmp_path)
         assert restored.complete
-        assert {record.component for record in restored.components} == set(Component)
+        assert {record.component for record in restored.components} == set(COMPONENTS)
 
     def test_a_directory_without_a_manifest_is_not_a_backup(self, tmp_path: pathlib.Path) -> None:
         with pytest.raises(FileNotFoundError, match="not a backup"):
@@ -177,4 +178,4 @@ class TestPruning:
         _complete_backup(tmp_path)
         payload = json.loads((tmp_path / "manifest.json").read_text())
         assert payload["complete"] is True
-        assert len(payload["components"]) == len(Component)
+        assert len(payload["components"]) == len(COMPONENTS)
