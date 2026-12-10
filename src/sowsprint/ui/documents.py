@@ -148,7 +148,7 @@ def render_document_index(
             heading,
             empty_state(
                 "No contracts yet.",
-                "Describe what needs scoping and the first one is created.",
+                hint="Describe what needs scoping and the first one is created.",
                 design=design,
             ),
             design=design,

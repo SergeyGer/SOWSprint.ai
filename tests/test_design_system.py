@@ -127,9 +127,8 @@ class TestNoHardcodedColourOutsideThePalette:
         """A hex literal in a component drifts from the palette the first time the palette moves."""
         import inspect
         import re
+        import sys
 
-        import sowsprint.ui.design as design_module
-        import sowsprint.ui.documents as documents_module
 
         pattern = re.compile(r"#[0-9a-fA-F]{6}")
 
@@ -138,7 +137,7 @@ class TestNoHardcodedColourOutsideThePalette:
             body = source.split('"""', 2)[-1] if source.count('"""') >= 2 else source
             return [line for line in body.splitlines() if not line.strip().startswith("#")]
 
-        design_source = inspect.getsource(design_module)
+        design_source = inspect.getsource(sys.modules['sowsprint.ui.design'])
         palette_block = design_source[
             design_source.index("class Palette") : design_source.index("class Spacing")
         ]
@@ -149,5 +148,33 @@ class TestNoHardcodedColourOutsideThePalette:
         ]
         assert not outside, f"hex colours outside the palette: {outside}"
         assert not [
-            value for line in code_lines(inspect.getsource(documents_module)) for value in pattern.findall(line)
+            value
+            for line in code_lines(inspect.getsource(sys.modules['sowsprint.ui.documents']))
+            for value in pattern.findall(line)
         ]
+
+
+class TestTheEmptyIndexActuallyRenders:
+    """The empty state is what a first-time user sees, and it was the one path with no test.
+
+    CodeQL caught a call with a second positional argument to a keyword-only parameter — a crash on
+    the first screen of the product, invisible because `render_document_index([])` was never called.
+    """
+
+    def test_an_empty_index_renders_without_raising(self) -> None:
+        from sowsprint.ui.documents import render_document_index
+
+        rendered = render_document_index([])
+        assert rendered
+        assert "No contracts yet" in rendered
+
+    def test_an_empty_index_says_what_to_do_next(self) -> None:
+        from sowsprint.ui.documents import render_document_index
+
+        assert "Describe" in render_document_index([])
+
+    def test_a_non_empty_index_does_not_show_the_empty_state(self) -> None:
+        from sowsprint.ui.documents import DocumentSummary, render_document_index
+
+        rendered = render_document_index([DocumentSummary("r1", "Contract A")])
+        assert "No contracts yet" not in rendered
