@@ -46,11 +46,24 @@ class BlockCode(str, Enum):
     NOT_APPROVED = "not_approved"
     LIVE_DISABLED = "live_disabled"
     ALREADY_COMPLETED = "already_completed"
+    #: A claim was contradicted by the corpus. The document says something the evidence denies.
+    VERIFICATION_CONTRADICTED = "verification_contradicted"
+    #: Verification did not finish, so "nothing was contradicted" is a statement about a check that
+    #: did not run.
+    VERIFICATION_INCOMPLETE = "verification_incomplete"
 
 
 #: Human-readable text for each refusal. The interface prints these verbatim, so they are
 #: written as instructions rather than as error names.
 REASONS: dict[BlockCode, str] = {
+    BlockCode.VERIFICATION_CONTRADICTED: (
+        "Verification found a claim the corpus contradicts. Fix the clause and run verification "
+        "again — nothing has been sent to Jira or Notion."
+    ),
+    BlockCode.VERIFICATION_INCOMPLETE: (
+        "Verification did not complete, so the absence of contradictions proves nothing. "
+        "Re-run verification before publishing."
+    ),
     BlockCode.AUDIT_FAILED: (
         "The quality audit failed. Fix the blocking findings and run the audit again — "
         "nothing has been sent to Jira or Notion."
@@ -212,6 +225,8 @@ def evaluate_publication(
     approved_snapshot: str | None = None,
     current_snapshot: Snapshot | None = None,
     completed: bool = False,
+    verification_contradicted: int = 0,
+    verification_complete: bool = True,
 ) -> Decision:
     """Decide whether this run may create objects outside the system.
 
@@ -235,6 +250,14 @@ def evaluate_publication(
 
     if completed:
         return _blocked(BlockCode.ALREADY_COMPLETED, resolved_mode, current_snapshot)
+
+    # Verification is checked before approval on purpose: an approval of a document whose claims are
+    # contradicted by the corpus is an approval of something known to be wrong, and the reason should
+    # name that rather than "not approved".
+    if not verification_complete:
+        return _blocked(BlockCode.VERIFICATION_INCOMPLETE, resolved_mode, current_snapshot)
+    if verification_contradicted:
+        return _blocked(BlockCode.VERIFICATION_CONTRADICTED, resolved_mode, current_snapshot)
 
     if not approved:
         return _blocked(BlockCode.NOT_APPROVED, resolved_mode, current_snapshot)
