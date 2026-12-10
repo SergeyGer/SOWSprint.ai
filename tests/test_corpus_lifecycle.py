@@ -13,7 +13,6 @@ from sowsprint.corpus.lifecycle import (
     ALLOWED_SUFFIXES,
     MAX_BYTES,
     AuthorityType,
-    ContentRejectedError,
     CorpusLifecycle,
     DeletionImpact,
     DocumentScope,
