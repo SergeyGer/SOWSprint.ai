@@ -34,7 +34,14 @@ from typing import Any
 from ..observability.logging import get_logger
 from ..policy import BlockCode, evaluate_publication
 from ..rag.resolve import Citation, Resolution, ResolutionStatus, resolve_citation
-from ..storage.store import DecisionKind, DecisionRecord, RevisionRecord, RunRecord, RunStore
+from ..storage.store import (
+    DecisionKind,
+    DecisionRecord,
+    EventRecord,
+    RevisionRecord,
+    RunRecord,
+    RunStore,
+)
 
 log = get_logger(__name__)
 
@@ -64,6 +71,15 @@ class Decision(str, Enum):
         return self is Decision.ACCEPT
 
 
+#: Prefix that marks a decision as a human override. Parsed back by `is_override`, so an override
+#: survives a round trip through the store without a schema migration.
+OVERRIDE_PREFIX = "OVERRIDE"
+
+#: Fields appended to the note. Structured rather than prose because a reader in six months needs to
+#: tell an override from an ordinary decision without parsing English.
+SNAPSHOT_MARKER = "verification_snapshot="
+
+
 @dataclass(frozen=True)
 class DecisionRequest:
     """What the interface collected from the reviewer."""
@@ -71,6 +87,34 @@ class DecisionRequest:
     decision: Decision
     actor_id: str
     note: str = ""
+    #: Set when the reviewer is knowingly overriding a verification result the policy would block on.
+    override: bool = False
+    override_reason: str = ""
+    #: The verification snapshot the reviewer was looking at. An approval binds to it, so a re-run
+    #: of verification afterwards invalidates the approval rather than silently re-using it.
+    verification_snapshot: str = ""
+
+
+def _note_segments(record: DecisionRecord) -> list[str]:
+    return [segment.strip() for segment in record.note.split("|")]
+
+
+def is_override(record: DecisionRecord) -> bool:
+    """Whether this decision was recorded as a human override.
+
+    The marker is a **segment** of the note, not its prefix: the decision itself is recorded first,
+    so a reader sees "accept: ..." before "OVERRIDE: ...", and an override is not allowed to hide
+    what it overrode.
+    """
+    return any(segment.startswith(OVERRIDE_PREFIX) for segment in _note_segments(record))
+
+
+def verification_snapshot_of(record: DecisionRecord) -> str:
+    """The verification snapshot the decision was bound to, or an empty string."""
+    for token in record.note.split():
+        if token.startswith(SNAPSHOT_MARKER):
+            return token[len(SNAPSHOT_MARKER) :]
+    return ""
 
 
 @dataclass
@@ -201,18 +245,40 @@ def record_decision(
     ]
     unresolved = [result for result in (inspection or []) if not result.inspectable]
 
+    # An override is validated first, because it is the only thing that can pass a gate the policy
+    # closed. Checking it after the gates meant an override could never apply to the case it exists
+    # for — which a test caught.
+    if request.decision is Decision.ACCEPT and request.override and not request.override_reason:
+        raise ReviewError(
+            "an override needs a reason: the record has to say why the machine result was set aside"
+        )
+
     if request.decision is Decision.ACCEPT:
-        if revision.audit_passed is False:
-            raise ReviewError("the audit blocked this revision; it cannot be accepted as it stands")
-        if blocking:
+        # A verification snapshot the caller names has to match the revision being approved, or the
+        # approval is for a verification nobody saw.
+        mismatched_snapshot = bool(
+            request.verification_snapshot
+            and revision.snapshot_hash
+            and request.verification_snapshot != revision.snapshot_hash
+        )
+        if mismatched_snapshot and not request.override:
             raise ReviewError(
-                f"{len(blocking)} blocking finding(s) cannot be resolved to a source span; "
-                "an acceptance would approve evidence nobody can inspect"
+                "the approval names a verification snapshot that does not match this revision; "
+                "re-run verification, or record an override with a reason"
+            )
+
+        gates: list[str] = []
+        if revision.audit_passed is False:
+            gates.append("the audit blocked this revision")
+        if blocking:
+            gates.append(
+                f"{len(blocking)} blocking finding(s) cannot be resolved to a source span, so an "
+                "acceptance would approve evidence nobody can inspect"
             )
         if unresolved:
-            raise ReviewError(
-                f"{len(unresolved)} finding(s) do not resolve to the pinned revision; "
-                "re-run verification before accepting"
+            gates.append(
+                f"{len(unresolved)} finding(s) do not resolve to the pinned revision; re-run "
+                "verification before accepting"
             )
 
         publication = evaluate_publication(
@@ -223,8 +289,33 @@ def record_decision(
             completed=run.status == "completed",
         )
         if not publication.allowed and publication.code is not BlockCode.NOT_APPROVED:
-            # NOT_APPROVED is what this call is about to satisfy; any other block is upstream.
-            raise ReviewError(f"publication policy blocks this revision: {publication.reason}")
+            gates.append(f"publication policy: {publication.reason}")
+
+        if gates and not request.override:
+            raise ReviewError("; ".join(gates))
+
+        if gates and request.override:
+            # Recorded as an override, never as a machine result. The verification verdict that
+            # caused the block is not changed; it stays whatever it was.
+            store.add_event(
+                EventRecord(
+                    run_id=run.run_id,
+                    action="verification_override",
+                    actor_id=request.actor_id,
+                    version=revision.number,
+                    result=(
+                        f"{'; '.join(gates)} | reason: {request.override_reason} "
+                        f"{SNAPSHOT_MARKER}{request.verification_snapshot}"
+                    ),
+                )
+            )
+            log.warning(
+                "review.override_recorded",
+                run_id=run.run_id,
+                revision=revision.number,
+                actor=request.actor_id,
+                gates="; ".join(gates),
+            )
 
     kind = DecisionKind.APPROVE if request.decision is Decision.ACCEPT else DecisionKind.REJECT
     record = DecisionRecord(
@@ -236,7 +327,7 @@ def record_decision(
         decision=kind.value,
         audit_id=str((revision.audit_report or {}).get("audit_id", "")),
         plan_hash=revision.plan_hash,
-        note=f"{request.decision.value}: {request.note}".strip(": "),
+        note=_compose_note(request),
     )
     store.save_decision(record)
     log.info(
@@ -250,9 +341,25 @@ def record_decision(
     return record
 
 
+def _compose_note(request: DecisionRequest) -> str:
+    """The note as stored: the decision, then any override marker, then the bound snapshot.
+
+    Structured because `is_override` and `verification_snapshot_of` read it back, and because a
+    reader in six months must be able to tell an override from an ordinary decision.
+    """
+    parts = [f"{request.decision.value}: {request.note}".strip(": ")]
+    if request.override:
+        parts.append(f"{OVERRIDE_PREFIX}: {request.override_reason}")
+    if request.verification_snapshot:
+        parts.append(f"{SNAPSHOT_MARKER}{request.verification_snapshot}")
+    return " | ".join(parts)
+
+
 def describe_decision(record: DecisionRecord) -> str:
     """One line a reader can trust: who, what, against which revision."""
     verb = "approved" if record.decision == DecisionKind.APPROVE.value else "rejected"
+    if is_override(record):
+        verb = f"{verb} as an OVERRIDE"
     note = f" — {record.note}" if record.note else ""
     return (
         f"{record.actor_id} {verb} revision {record.revision} "
