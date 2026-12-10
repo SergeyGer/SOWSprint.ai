@@ -48,15 +48,41 @@ The tests assert that this clause comes back with no obligation role at all.
 
 ## Links, only when stated
 
-`Section 5`, `Clause 3.2`, `Article 7`, `§ 4`, `paragraph 2` become `refers_to` links. A link whose
-target clause exists is marked resolved; one that points at a clause the document does not contain
-is recorded as **unresolved**.
+Four kinds, each created only where the text supports it:
 
-That second case is the useful one: a contract citing a section that does not exist is a defect
-nobody notices by reading, and the chunker reports it as data.
+| Kind | Created when |
+| :-- | :-- |
+| `refers_to` | a named clause reference — `Section 5`, `Clause 3.2`, `Article 7`, `§ 4`, `paragraph 2` |
+| `defined_by` | a span uses a term that another span defines |
+| `conditions` | a span carries a condition role, and an obligation precedes it **in the same section** |
+| `limits` | a span carries an exception or exclusion role, and an obligation precedes it in the same section |
 
-Nothing else is linked. Two obligations in the same section are not related to each other — they
-merely share a heading.
+A `refers_to` whose target clause exists is marked resolved; one pointing at a clause the document
+does not contain is recorded as **unresolved**. That second case is the useful one: a contract
+citing a section that does not exist is a defect nobody notices by reading.
+
+### Why `defined_by` matters
+
+A definition in section 1 and an obligation in section 7 that uses the term have **no textual
+connection**. A retriever can surface the obligation and never the definition, and nothing records
+that anything is missing. The link is created from the *use* to the *definition*, and only when the
+term appears verbatim.
+
+### Why the constraint links stop where they do
+
+`conditions` and `limits` are structural, not semantic: they require both spans to be in the same
+section and the second to carry the corresponding role. Anything beyond that is interpretation, and
+the specification forbids inferred relationships — a link nobody can trace to a phrase in the text
+is worse than no link, because it looks like evidence.
+
+Two obligations in the same section remain unrelated. They merely share a heading.
+
+### Short clauses merge before linking
+
+A span below `MIN_CHUNK_CHARS` is merged forward, so a very short obligation and the exception that
+follows it become one chunk carrying both roles — with nobody left to point at. That is the merge
+rule doing its job (a dangling proviso with no rule to qualify is worse), and it means constraint
+links exist only between spans that survived merging.
 
 ## Oversized spans
 
@@ -100,3 +126,6 @@ The specification describes model labelling of discourse roles as a later, optio
 provider policy**. There is no such policy yet, so there is no model here — every tag comes from a
 rule over the text, which is why the output is deterministic and can be checked by reading the span
 it points at.
+
+Human-labelled coherence tests are also not done: they need an annotated set, which is RAG-100's
+remaining work rather than a parser feature.

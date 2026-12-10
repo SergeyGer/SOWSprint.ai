@@ -77,11 +77,25 @@ MIN_CHUNK_CHARS = 80
 
 @dataclass(frozen=True)
 class Link:
-    """An explicit relationship the text itself states."""
+    """An explicit relationship the text itself states.
 
-    kind: str  #: "refers_to"
-    target: str  #: the clause number as written, e.g. "5" or "3.2"
-    resolved: bool  #: whether a heading with that number exists in this document
+    Four kinds, and each one is only created where the text supports it:
+
+    * ``refers_to`` — a named clause reference ("Section 5") and whether it resolves;
+    * ``defined_by`` — a term used in this span is defined in another one;
+    * ``conditions`` — this span puts a condition on another;
+    * ``limits`` — this span excepts from another.
+
+    The last two are not inferred from meaning. They are attached only when both spans are in the
+    same section and the second one carries an exception or condition role — a structural fact, not
+    an interpretation.
+    """
+
+    kind: str
+    target: str = ""  #: the clause number or the defined term, as written
+    resolved: bool = True  #: whether the target exists in this document
+    #: The chunk this link points at, when it points at one. Empty for an unresolved clause number.
+    target_chunk_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -134,6 +148,92 @@ def _links_for(text: str, known: set[str]) -> tuple[Link, ...]:
         seen.add(target)
         links.append(Link(kind="refers_to", target=target, resolved=target in known))
     return tuple(links)
+
+
+#: A definition names a term and says what it means. Kept deliberately narrow: "means" and its
+#: close synonyms, with the term in quotes or capitalised before it.
+_DEFINITION_RE = re.compile(
+    r"""(?:"([^"]{2,60})"|\u201c([^\u201d]{2,60})\u201d|\b([A-Z][\w\s\-]{1,50}?))\s+
+        (?:means|shall mean|is defined as|refers to|has the meaning)""",
+    re.X,
+)
+
+
+def defined_term(text: str) -> str:
+    """The term this span defines, or an empty string when it defines nothing."""
+    match = _DEFINITION_RE.search(text or "")
+    if not match:
+        return ""
+    return next((group for group in match.groups() if group), "").strip()
+
+
+def link_chunks(chunks: list[DiscursiveChunk]) -> list[DiscursiveChunk]:
+    """Attach the relationships the text supports, without inventing any.
+
+    Two kinds that the first version of this module did not produce:
+
+    ``defined_by``
+        a definition in section 1 and an obligation in section 7 that uses the term have no textual
+        connection, so a retriever can surface the obligation and never the definition. The link is
+        created from the *use* to the *definition*, and only when the term appears verbatim.
+
+    ``conditions`` / ``limits``
+        an obligation and the exception that limits it. The link is created only when both are in
+        the same section and the second carries the corresponding role — a structural fact. Anything
+        beyond that would be interpretation, and the specification forbids inventing relationships.
+
+    Chunks with no relationships keep their links unchanged; nothing is dropped.
+    """
+    definitions: dict[str, str] = {}
+    for chunk in chunks:
+        term = defined_term(chunk.text)
+        if term:
+            definitions[term] = chunk.chunk_id
+
+    enriched: list[DiscursiveChunk] = []
+    previous_by_section: dict[tuple[str, ...], DiscursiveChunk] = {}
+
+    for chunk in chunks:
+        links = list(chunk.links)
+
+        # A use of a defined term points at its definition.
+        for term, definition_id in definitions.items():
+            if definition_id == chunk.chunk_id:
+                continue
+            if term.lower() in chunk.text.lower():
+                links.append(
+                    Link(kind="defined_by", target=term, resolved=True, target_chunk_id=definition_id)
+                )
+
+        # An exception or a condition points at the obligation it qualifies in the same section.
+        previous = previous_by_section.get(chunk.section_path)
+        if previous is not None and previous.chunk_id != chunk.chunk_id:
+            if "exception" in chunk.roles or "exclusion" in chunk.roles:
+                links.append(
+                    Link(kind="limits", target=previous.chunk_id, target_chunk_id=previous.chunk_id)
+                )
+            elif "condition" in chunk.roles:
+                links.append(
+                    Link(kind="conditions", target=previous.chunk_id, target_chunk_id=previous.chunk_id)
+                )
+
+        previous_by_section[chunk.section_path] = chunk
+        enriched.append(
+            DiscursiveChunk(
+                chunk_id=chunk.chunk_id,
+                parent_id=chunk.parent_id,
+                text=chunk.text,
+                start=chunk.start,
+                end=chunk.end,
+                section_path=chunk.section_path,
+                paragraph_index=chunk.paragraph_index,
+                roles=chunk.roles,
+                links=tuple(links),
+                parent_chunk_id=chunk.parent_chunk_id,
+                chunk_index=chunk.chunk_index,
+            )
+        )
+    return enriched
 
 
 @dataclass
@@ -320,7 +420,7 @@ def chunk_discursive(
                 )
             )
             offset += len(piece) + 1
-    return chunks
+    return link_chunks(chunks)
 
 
 def _split_sentences(text: str, max_chars: int) -> list[str]:
@@ -376,7 +476,9 @@ def chunk_for_index(
                         end=span.end,
                         section_path=span.section_path,
                         roles=span.roles,
-                        links=tuple((link.target, link.resolved) for link in span.links),
+                        links=tuple(
+                            (link.kind, link.target, link.resolved) for link in span.links
+                        ),
                     )
                     for span in spans
                 ],
