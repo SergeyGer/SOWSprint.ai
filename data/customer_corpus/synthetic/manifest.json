@@ -1,0 +1,1477 @@
+{
+  "counts": {
+    "contracts": 15,
+    "documents": 30,
+    "faults": 9
+  },
+  "customers": [
+    {
+      "customer_id": "DEMO-FIN",
+      "display_name": "Meridian Payments (fictional)",
+      "documents": 15,
+      "industry": "financial services",
+      "parameters": {
+        "availability_target": "99.9%",
+        "external_llm": "Prohibited",
+        "retention_months": 12,
+        "rpo_minutes": 60,
+        "rto_hours": 4
+      }
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "display_name": "Northfield Industrial (fictional)",
+      "documents": 15,
+      "industry": "industrial manufacturing",
+      "parameters": {
+        "availability_target": "99.5%",
+        "external_llm": "Approved only for non-confidential material",
+        "retention_months": 24,
+        "rpo_minutes": 120,
+        "rto_hours": 8
+      }
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "display_name": "Ardent Cloud Services (fictional)",
+      "documents": 15,
+      "industry": "cloud infrastructure",
+      "parameters": {
+        "availability_target": "99.95%",
+        "external_llm": "Approved with redaction",
+        "retention_months": 6,
+        "rpo_minutes": 15,
+        "rto_hours": 2
+      }
+    }
+  ],
+  "documents": [
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-data-classification",
+      "effective_date": "2026-01-15",
+      "kind": "data-classification",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "1.1",
+          "span": [
+            401,
+            475
+          ]
+        },
+        {
+          "number": "1.2",
+          "span": [
+            492,
+            621
+          ]
+        }
+      ],
+      "sha256": "0e649cbb33a46b331a500572561d5e2ba88ac45284f873fc85efcfa415e65f4c",
+      "status": "approved",
+      "title": "Data Classification Policy — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-records-retention",
+      "effective_date": "2026-01-15",
+      "kind": "records-retention",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "4.1",
+          "span": [
+            395,
+            478
+          ]
+        },
+        {
+          "number": "4.2",
+          "span": [
+            501,
+            578
+          ]
+        },
+        {
+          "number": "4.3",
+          "span": [
+            609,
+            730
+          ]
+        },
+        {
+          "number": "4.4",
+          "span": [
+            753,
+            891
+          ]
+        }
+      ],
+      "sha256": "a97a44f5b041dc7d93098e825b2ad6d5f128c0cd2a29b2192dce7fc0c530ea97",
+      "status": "approved",
+      "title": "Records Retention Policy — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-security-logging",
+      "effective_date": "2026-01-15",
+      "kind": "security-logging",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "6.1",
+          "span": [
+            398,
+            466
+          ]
+        },
+        {
+          "number": "6.2",
+          "span": [
+            486,
+            553
+          ]
+        }
+      ],
+      "sha256": "9c7803c54afa4d71ed3bacc29c45442d6a889213c5ae050bbbe0739dbb750786",
+      "status": "approved",
+      "title": "Security Logging Standard — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-acceptable-use",
+      "effective_date": "2026-01-15",
+      "kind": "acceptable-use",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "7.1",
+          "span": [
+            397,
+            474
+          ]
+        },
+        {
+          "number": "7.2",
+          "span": [
+            499,
+            568
+          ]
+        }
+      ],
+      "sha256": "90e0264fb72fb76efa61d28fecb7c14edc7c17582681b9f2682fb29cf1a1eb86",
+      "status": "approved",
+      "title": "Acceptable Use Policy — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-access-control",
+      "effective_date": "2026-01-15",
+      "kind": "access-control",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "8.1",
+          "span": [
+            399,
+            464
+          ]
+        },
+        {
+          "number": "8.2",
+          "span": [
+            481,
+            544
+          ]
+        }
+      ],
+      "sha256": "9ab5c2427a097ca55a4b44820869210dc5d793bfac7746df87e4804838571b44",
+      "status": "approved",
+      "title": "Access Control Policy — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-incident-response",
+      "effective_date": "2026-01-15",
+      "kind": "incident-response",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "5.1",
+          "span": [
+            402,
+            526
+          ]
+        },
+        {
+          "number": "5.2",
+          "span": [
+            545,
+            621
+          ]
+        }
+      ],
+      "sha256": "41bdff5e99f88412e509eb9b1827c843efd330026c09a5f1fe4d26aca46a2354",
+      "status": "approved",
+      "title": "Incident Response Policy — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-supplier-code",
+      "effective_date": "2026-01-15",
+      "kind": "supplier-code",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "9.1",
+          "span": [
+            400,
+            495
+          ]
+        },
+        {
+          "number": "9.2",
+          "span": [
+            511,
+            580
+          ]
+        }
+      ],
+      "sha256": "fafe0702f89794dd5d8d1d0034e7d90c26d13326bf64b735c17f04e2e0b79e4e",
+      "status": "approved",
+      "title": "Supplier Code of Conduct — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-business-continuity",
+      "effective_date": "2026-01-15",
+      "kind": "business-continuity",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "2.1",
+          "span": [
+            413,
+            499
+          ]
+        },
+        {
+          "number": "2.2",
+          "span": [
+            529,
+            609
+          ]
+        },
+        {
+          "number": "2.3",
+          "span": [
+            627,
+            691
+          ]
+        }
+      ],
+      "sha256": "0746ce84f58932e3c2e1e7f177ba6570b99c09b80f631a310cf3e0f5c4dafd36",
+      "status": "approved",
+      "title": "Business Continuity Policy — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-ai-governance",
+      "effective_date": "2026-01-15",
+      "kind": "ai-governance",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "3.1",
+          "span": [
+            408,
+            483
+          ]
+        },
+        {
+          "number": "3.2",
+          "span": [
+            500,
+            590
+          ]
+        }
+      ],
+      "sha256": "6e57e2a7066fcdb448d3007545a94e12ec60304123c1f7113b367d910b20af32",
+      "status": "approved",
+      "title": "AI Usage Governance Standard — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-change-management",
+      "effective_date": "2026-01-15",
+      "kind": "change-management",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "10.1",
+          "span": [
+            406,
+            471
+          ]
+        },
+        {
+          "number": "10.2",
+          "span": [
+            500,
+            571
+          ]
+        }
+      ],
+      "sha256": "6bd8a9c85e4ab7ad9864c9bead3a3ff00e0d50c765b12ea6cb672b1e7182aed1",
+      "status": "approved",
+      "title": "Change Management Policy — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-ct-msa",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            386,
+            450
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            479,
+            548
+          ]
+        },
+        {
+          "number": "3",
+          "span": [
+            566,
+            626
+          ]
+        },
+        {
+          "number": "4",
+          "span": [
+            644,
+            749
+          ]
+        }
+      ],
+      "sha256": "4215041afb66237f7a232a9fdd4d81dd5a02dfd890c73006e897251a26352d66",
+      "status": "approved",
+      "title": "Master Services Agreement — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-ct-dpa",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            383,
+            440
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            461,
+            548
+          ]
+        },
+        {
+          "number": "3",
+          "span": [
+            576,
+            670
+          ]
+        }
+      ],
+      "sha256": "3ef7d6d38a30e13f770344a1e1708a8fce76bb2bc8b16a2d0ee7b17fb0104421",
+      "status": "approved",
+      "title": "Data Processing Agreement — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-ct-support",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            385,
+            461
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            483,
+            541
+          ]
+        }
+      ],
+      "sha256": "9a768c1c1c104fc3568bf6f7c1773418e5cfdffec66603aaa759ed79f89d69b5",
+      "status": "approved",
+      "title": "Support Schedule — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-ct-hosting",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            377,
+            444
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            468,
+            543
+          ]
+        }
+      ],
+      "sha256": "90adbb72f3c2188f628a4271fa653510e3b52b19c4f239942d73434d48ae01da",
+      "status": "approved",
+      "title": "Hosting Terms — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-FIN",
+      "document_id": "DEMO-FIN-ct-professional",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-fin.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            400,
+            525
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            544,
+            596
+          ]
+        }
+      ],
+      "sha256": "5fd0e40f6834789ebdbf09be1e66bc284fb54b1a2e8e8a4981c95e5db9e29cbe",
+      "status": "approved",
+      "title": "Professional Services Schedule — Meridian Payments (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-data-classification",
+      "effective_date": "2026-01-15",
+      "kind": "data-classification",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "1.1",
+          "span": [
+            409,
+            483
+          ]
+        },
+        {
+          "number": "1.2",
+          "span": [
+            500,
+            629
+          ]
+        }
+      ],
+      "sha256": "01d1099e5ad167fd5dc9ac61c3171e6f9ea95cc43dbb8defa0a4e2b5d42a9f14",
+      "status": "approved",
+      "title": "Data Classification Policy — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-records-retention",
+      "effective_date": "2026-01-15",
+      "kind": "records-retention",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "4.1",
+          "span": [
+            403,
+            486
+          ]
+        },
+        {
+          "number": "4.2",
+          "span": [
+            509,
+            586
+          ]
+        },
+        {
+          "number": "4.3",
+          "span": [
+            617,
+            738
+          ]
+        },
+        {
+          "number": "4.4",
+          "span": [
+            761,
+            899
+          ]
+        }
+      ],
+      "sha256": "ebfe5dae7fccaa999be56869fce11a0efb5373a3c620bf27ff3f4b585de45a0b",
+      "status": "approved",
+      "title": "Records Retention Policy — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-security-logging",
+      "effective_date": "2026-01-15",
+      "kind": "security-logging",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "6.1",
+          "span": [
+            406,
+            474
+          ]
+        },
+        {
+          "number": "6.2",
+          "span": [
+            494,
+            561
+          ]
+        }
+      ],
+      "sha256": "30b1c09cad38b684fa91e6231b17a4df5bc896c45d82137f02148dffa9cbd1db",
+      "status": "approved",
+      "title": "Security Logging Standard — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-acceptable-use",
+      "effective_date": "2026-01-15",
+      "kind": "acceptable-use",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "7.1",
+          "span": [
+            405,
+            482
+          ]
+        },
+        {
+          "number": "7.2",
+          "span": [
+            507,
+            576
+          ]
+        }
+      ],
+      "sha256": "4225e72d717d55e4bc774a59d873b6d75ebbc45b459e13dcbec34bca6a57f2f7",
+      "status": "approved",
+      "title": "Acceptable Use Policy — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-access-control",
+      "effective_date": "2026-01-15",
+      "kind": "access-control",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "8.1",
+          "span": [
+            407,
+            472
+          ]
+        },
+        {
+          "number": "8.2",
+          "span": [
+            489,
+            552
+          ]
+        }
+      ],
+      "sha256": "87f5eea5db3cdc003be95ae34e63deb3094e72b30a0b2a3de306f255068d0a3d",
+      "status": "approved",
+      "title": "Access Control Policy — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-incident-response",
+      "effective_date": "2026-01-15",
+      "kind": "incident-response",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "5.1",
+          "span": [
+            410,
+            534
+          ]
+        },
+        {
+          "number": "5.2",
+          "span": [
+            553,
+            629
+          ]
+        }
+      ],
+      "sha256": "cc3f16402a23a235f98704f65b48caff39c871e71fca0294746630e2d1aef2c2",
+      "status": "approved",
+      "title": "Incident Response Policy — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-supplier-code",
+      "effective_date": "2026-01-15",
+      "kind": "supplier-code",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "9.1",
+          "span": [
+            408,
+            503
+          ]
+        },
+        {
+          "number": "9.2",
+          "span": [
+            519,
+            588
+          ]
+        }
+      ],
+      "sha256": "995b98c836bc2650a89953e4db31cb7008553f2289c25997d1ee5fc58b049acd",
+      "status": "approved",
+      "title": "Supplier Code of Conduct — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-business-continuity",
+      "effective_date": "2026-01-15",
+      "kind": "business-continuity",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "2.1",
+          "span": [
+            421,
+            508
+          ]
+        },
+        {
+          "number": "2.2",
+          "span": [
+            538,
+            618
+          ]
+        },
+        {
+          "number": "2.3",
+          "span": [
+            636,
+            700
+          ]
+        }
+      ],
+      "sha256": "5b9929e366b3aa2c07130ba4dff57b4a7852cfe8fdc8d23781e3ca1da313656a",
+      "status": "approved",
+      "title": "Business Continuity Policy — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-ai-governance",
+      "effective_date": "2026-01-15",
+      "kind": "ai-governance",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "3.1",
+          "span": [
+            416,
+            524
+          ]
+        },
+        {
+          "number": "3.2",
+          "span": [
+            541,
+            631
+          ]
+        }
+      ],
+      "sha256": "3f675da94d5600a968106049f43e931026d1c13b79842d44598d598d56773b0a",
+      "status": "approved",
+      "title": "AI Usage Governance Standard — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-change-management",
+      "effective_date": "2026-01-15",
+      "kind": "change-management",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "10.1",
+          "span": [
+            414,
+            479
+          ]
+        },
+        {
+          "number": "10.2",
+          "span": [
+            508,
+            579
+          ]
+        }
+      ],
+      "sha256": "649463f0bd5621d2027e4b3e105c81d7f44bf0845c78873e4aedd5260d3fbe21",
+      "status": "approved",
+      "title": "Change Management Policy — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-ct-msa",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            394,
+            458
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            487,
+            556
+          ]
+        },
+        {
+          "number": "3",
+          "span": [
+            574,
+            634
+          ]
+        },
+        {
+          "number": "4",
+          "span": [
+            652,
+            757
+          ]
+        }
+      ],
+      "sha256": "9179247e4f69d59e705367bf615a4ae60385be6c12bb84badb4a40cd2603abbe",
+      "status": "approved",
+      "title": "Master Services Agreement — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-ct-dpa",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            391,
+            448
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            469,
+            556
+          ]
+        },
+        {
+          "number": "3",
+          "span": [
+            584,
+            678
+          ]
+        }
+      ],
+      "sha256": "770cb50f1da34738357fa752ea8aba05acd336c68801ec7ffbc9bade63699109",
+      "status": "approved",
+      "title": "Data Processing Agreement — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-ct-support",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            393,
+            469
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            491,
+            549
+          ]
+        }
+      ],
+      "sha256": "23995aefd83042f59ed9955b9439a7ed98f321def82857d2969992ae7605e2cd",
+      "status": "approved",
+      "title": "Support Schedule — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-ct-hosting",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            385,
+            452
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            476,
+            551
+          ]
+        }
+      ],
+      "sha256": "95f1cb02ff949cca21384e155ca66d38b4815fc2e006278993144858fe40e1fa",
+      "status": "approved",
+      "title": "Hosting Terms — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-IND",
+      "document_id": "DEMO-IND-ct-professional",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-ind.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            408,
+            533
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            552,
+            604
+          ]
+        }
+      ],
+      "sha256": "62e99b3a7a131c4fcc32602653a88a3b47af6aa38fed20fde4e0d79a4136bae2",
+      "status": "approved",
+      "title": "Professional Services Schedule — Northfield Industrial (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-data-classification",
+      "effective_date": "2026-01-15",
+      "kind": "data-classification",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "1.1",
+          "span": [
+            415,
+            489
+          ]
+        },
+        {
+          "number": "1.2",
+          "span": [
+            506,
+            635
+          ]
+        }
+      ],
+      "sha256": "46b3423509dca40c9435655b053d87aa7e68b9fbe21fe39620e4a46035bb1754",
+      "status": "approved",
+      "title": "Data Classification Policy — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-records-retention",
+      "effective_date": "2026-01-15",
+      "kind": "records-retention",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "4.1",
+          "span": [
+            409,
+            492
+          ]
+        },
+        {
+          "number": "4.2",
+          "span": [
+            515,
+            591
+          ]
+        },
+        {
+          "number": "4.3",
+          "span": [
+            622,
+            743
+          ]
+        },
+        {
+          "number": "4.4",
+          "span": [
+            766,
+            904
+          ]
+        }
+      ],
+      "sha256": "ba4838ed1101dd1db22b6b5ae58390824e2af5058bad55f96b738327ecd69381",
+      "status": "approved",
+      "title": "Records Retention Policy — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-security-logging",
+      "effective_date": "2026-01-15",
+      "kind": "security-logging",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "6.1",
+          "span": [
+            412,
+            480
+          ]
+        },
+        {
+          "number": "6.2",
+          "span": [
+            500,
+            567
+          ]
+        }
+      ],
+      "sha256": "39b3329b066579445c54077df0ebb214eb4539575276ecf448a0547a8ed302f8",
+      "status": "approved",
+      "title": "Security Logging Standard — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-acceptable-use",
+      "effective_date": "2026-01-15",
+      "kind": "acceptable-use",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "7.1",
+          "span": [
+            411,
+            488
+          ]
+        },
+        {
+          "number": "7.2",
+          "span": [
+            513,
+            582
+          ]
+        }
+      ],
+      "sha256": "8c84383eec6383186dd5ea69010eaa67a4e6cbebf8d29a2808d57e6e27906b5a",
+      "status": "approved",
+      "title": "Acceptable Use Policy — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-access-control",
+      "effective_date": "2026-01-15",
+      "kind": "access-control",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "8.1",
+          "span": [
+            413,
+            478
+          ]
+        },
+        {
+          "number": "8.2",
+          "span": [
+            495,
+            558
+          ]
+        }
+      ],
+      "sha256": "f0923b0d6578e35adf91a98767568fe2a9e344293244643f9083bcb32bf259a5",
+      "status": "approved",
+      "title": "Access Control Policy — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-incident-response",
+      "effective_date": "2026-01-15",
+      "kind": "incident-response",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "5.1",
+          "span": [
+            416,
+            540
+          ]
+        },
+        {
+          "number": "5.2",
+          "span": [
+            559,
+            635
+          ]
+        }
+      ],
+      "sha256": "4fe02bb86684ba38eb258988ef321edf37bc4eb82cae448b70719770fa20cbd9",
+      "status": "approved",
+      "title": "Incident Response Policy — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-supplier-code",
+      "effective_date": "2026-01-15",
+      "kind": "supplier-code",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "9.1",
+          "span": [
+            414,
+            509
+          ]
+        },
+        {
+          "number": "9.2",
+          "span": [
+            525,
+            594
+          ]
+        }
+      ],
+      "sha256": "d126eaacf02417a77acf4688104dd17cdb2144ef41a61716d7471f51e0bd221c",
+      "status": "approved",
+      "title": "Supplier Code of Conduct — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-business-continuity",
+      "effective_date": "2026-01-15",
+      "kind": "business-continuity",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "2.1",
+          "span": [
+            427,
+            513
+          ]
+        },
+        {
+          "number": "2.2",
+          "span": [
+            543,
+            624
+          ]
+        },
+        {
+          "number": "2.3",
+          "span": [
+            642,
+            706
+          ]
+        }
+      ],
+      "sha256": "86eb2e655c13e0f386df1a69645cc020de2c68ff1f051dc42cb5318486a14c92",
+      "status": "approved",
+      "title": "Business Continuity Policy — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-ai-governance",
+      "effective_date": "2026-01-15",
+      "kind": "ai-governance",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "3.1",
+          "span": [
+            422,
+            510
+          ]
+        },
+        {
+          "number": "3.2",
+          "span": [
+            527,
+            617
+          ]
+        }
+      ],
+      "sha256": "4132daa345bdcd8486c3bd9699707d3afda04a65be6eb8bf9d86763d97ae3f82",
+      "status": "approved",
+      "title": "AI Usage Governance Standard — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-change-management",
+      "effective_date": "2026-01-15",
+      "kind": "change-management",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "10.1",
+          "span": [
+            420,
+            485
+          ]
+        },
+        {
+          "number": "10.2",
+          "span": [
+            514,
+            585
+          ]
+        }
+      ],
+      "sha256": "a357bf18349d2d595a55fd840cdecce08a69b26daadfa3c1ee4add4634ab110c",
+      "status": "approved",
+      "title": "Change Management Policy — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-ct-msa",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            400,
+            464
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            493,
+            562
+          ]
+        },
+        {
+          "number": "3",
+          "span": [
+            580,
+            642
+          ]
+        },
+        {
+          "number": "4",
+          "span": [
+            660,
+            764
+          ]
+        }
+      ],
+      "sha256": "39505a03395776aa0e4ea0c5cba6d68101b656211e322b6f0724e40566bb1717",
+      "status": "approved",
+      "title": "Master Services Agreement — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-ct-dpa",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            397,
+            454
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            475,
+            562
+          ]
+        },
+        {
+          "number": "3",
+          "span": [
+            590,
+            684
+          ]
+        }
+      ],
+      "sha256": "cff8ae7ac451df1394c504cfa59500cad02085a15855ee112f8df42b06ec1487",
+      "status": "approved",
+      "title": "Data Processing Agreement — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-ct-support",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            399,
+            475
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            497,
+            529
+          ]
+        }
+      ],
+      "sha256": "60b76d5e89cf29c4f033d0cb8b29d84fb7c7c5b4c0e1e28574019cac7b988832",
+      "status": "approved",
+      "title": "Support Schedule — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-ct-hosting",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            391,
+            458
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            482,
+            557
+          ]
+        }
+      ],
+      "sha256": "96257414541f71f0494428f69b3555445144e8d84d87b522f5535f6120020b01",
+      "status": "approved",
+      "title": "Hosting Terms — Ardent Cloud Services (fictional)",
+      "version": 1
+    },
+    {
+      "customer_id": "DEMO-CLOUD",
+      "document_id": "DEMO-CLOUD-ct-professional",
+      "effective_date": "2026-02-01",
+      "kind": "contract",
+      "owner_id": "policy-office@demo-cloud.example",
+      "sections": [
+        {
+          "number": "1",
+          "span": [
+            414,
+            539
+          ]
+        },
+        {
+          "number": "2",
+          "span": [
+            558,
+            610
+          ]
+        }
+      ],
+      "sha256": "9091fe46b2cd9296db50398ac9f1b835c37eaf87b824d68ec92468d2d0ae5120",
+      "status": "approved",
+      "title": "Professional Services Schedule — Ardent Cloud Services (fictional)",
+      "version": 1
+    }
+  ],
+  "faults": [
+    {
+      "against": "DEMO-FIN-business-continuity §2.2",
+      "claim": "The availability target is 99.9%.",
+      "document_id": "DEMO-FIN-ct-support",
+      "expected_verdict": "CONTRADICTED",
+      "fault_id": "DEMO-FIN-F1",
+      "reason": "the support schedule states a lower availability target than the business continuity policy for the same customer",
+      "section": "1"
+    },
+    {
+      "against": "DEMO-FIN-ct-hosting",
+      "claim": "The Supplier's liability is capped at GBP 500,000.",
+      "document_id": "DEMO-FIN-ct-hosting",
+      "expected_verdict": "NOT_FOUND",
+      "fault_id": "DEMO-FIN-F2",
+      "reason": "the hosting terms contain no limitation of liability clause, so the claim is unsupported in this document",
+      "section": "2"
+    },
+    {
+      "against": "DEMO-FIN-ct-professional §1",
+      "claim": "The Supplier shall provide the deliverables within an agreed period.",
+      "document_id": "DEMO-FIN-ct-professional",
+      "expected_verdict": "REQUIRES_REVIEW",
+      "fault_id": "DEMO-FIN-F3",
+      "reason": "the obligation carries no deadline, threshold or measure, so compliance cannot be tested",
+      "section": "1"
+    },
+    {
+      "against": "DEMO-IND-business-continuity §2.2",
+      "claim": "The availability target is 99.5%.",
+      "document_id": "DEMO-IND-ct-support",
+      "expected_verdict": "CONTRADICTED",
+      "fault_id": "DEMO-IND-F1",
+      "reason": "the support schedule states a lower availability target than the business continuity policy for the same customer",
+      "section": "1"
+    },
+    {
+      "against": "DEMO-IND-ct-hosting",
+      "claim": "The Supplier's liability is capped at GBP 250,000.",
+      "document_id": "DEMO-IND-ct-hosting",
+      "expected_verdict": "NOT_FOUND",
+      "fault_id": "DEMO-IND-F2",
+      "reason": "the hosting terms contain no limitation of liability clause, so the claim is unsupported in this document",
+      "section": "2"
+    },
+    {
+      "against": "DEMO-IND-ct-professional §1",
+      "claim": "The Supplier shall provide the deliverables within an agreed period.",
+      "document_id": "DEMO-IND-ct-professional",
+      "expected_verdict": "REQUIRES_REVIEW",
+      "fault_id": "DEMO-IND-F3",
+      "reason": "the obligation carries no deadline, threshold or measure, so compliance cannot be tested",
+      "section": "1"
+    },
+    {
+      "against": "DEMO-CLOUD-business-continuity §2.2",
+      "claim": "The availability target is 99.95%.",
+      "document_id": "DEMO-CLOUD-ct-support",
+      "expected_verdict": "CONTRADICTED",
+      "fault_id": "DEMO-CLOUD-F1",
+      "reason": "the support schedule states a lower availability target than the business continuity policy for the same customer",
+      "section": "1"
+    },
+    {
+      "against": "DEMO-CLOUD-ct-hosting",
+      "claim": "The Supplier's liability is capped at GBP 1,000,000.",
+      "document_id": "DEMO-CLOUD-ct-hosting",
+      "expected_verdict": "NOT_FOUND",
+      "fault_id": "DEMO-CLOUD-F2",
+      "reason": "the hosting terms contain no limitation of liability clause, so the claim is unsupported in this document",
+      "section": "2"
+    },
+    {
+      "against": "DEMO-CLOUD-ct-professional §1",
+      "claim": "The Supplier shall provide the deliverables within an agreed period.",
+      "document_id": "DEMO-CLOUD-ct-professional",
+      "expected_verdict": "REQUIRES_REVIEW",
+      "fault_id": "DEMO-CLOUD-F3",
+      "reason": "the obligation carries no deadline, threshold or measure, so compliance cannot be tested",
+      "section": "1"
+    }
+  ],
+  "label": "SYNTHETIC TEST DATA — fictional customer, not a real policy or contract",
+  "schema_version": 1,
+  "synthetic": true
+}
