@@ -30,6 +30,7 @@ from .schema import (
     build_jurisdiction_filter,
     matches_filter,
     point_id_for,
+    scoped_key_of,
 )
 
 log = get_logger(__name__)
@@ -43,6 +44,11 @@ class StorePoint:
     dense: list[float]
     sparse: SparseVector
     payload: dict[str, Any]
+
+    @property
+    def scoped_key(self) -> str:
+        """Chunk, corpus and document version. Two versions of one clause are two points."""
+        return scoped_key_of(self.payload or {"chunk_id": self.chunk_id})
 
 
 @dataclass
@@ -141,6 +147,16 @@ class VectorStore(ABC):
         """Make ``collection`` the one this store reads from, keeping the previous one intact."""
         raise NotImplementedError
 
+    def update_sparse(self, updates: dict[str, SparseVector]) -> int:
+        """Replace the sparse vector of each named chunk, leaving dense vectors and payloads alone.
+
+        Needed after a BM25 refit: document weights depend on the corpus average length, so a
+        statistics change invalidates every stored sparse vector while the embeddings stay valid.
+        Re-embedding would cost money to reproduce identical numbers; rewriting the sparse side
+        costs one pass.
+        """
+        raise NotImplementedError
+
     def close(self) -> None:  # pragma: no cover - symmetry hook
         return None
 
@@ -162,7 +178,7 @@ class InMemoryStore(VectorStore):
 
     def upsert(self, points: Sequence[StorePoint]) -> int:
         for point in points:
-            self._points[point.chunk_id] = point
+            self._points[point.scoped_key] = point
         return len(points)
 
     def _candidates(
@@ -230,7 +246,10 @@ class InMemoryStore(VectorStore):
         return [dict(point.payload) for point in self._points.values()]
 
     def replace_payload(self, chunk_id: str, payload: dict[str, Any]) -> None:
-        point = self._points.get(chunk_id)
+        point = self._points.get(scoped_key_of(payload))
+        if point is None:
+            # A payload without scope can still match the unscoped key.
+            point = self._points.get(scoped_key_of({"chunk_id": chunk_id}))
         if point is not None:
             point.payload = dict(payload)
 
@@ -244,6 +263,19 @@ class InMemoryStore(VectorStore):
     def switch_to(self, collection: str, *, previous_name: str | None = None) -> None:
         """Nothing to switch: memory has one collection and the migration upgraded it in place."""
         self._collection_label = collection
+
+    def update_sparse(self, updates: dict[str, SparseVector]) -> int:
+        changed = 0
+        for key, vector in updates.items():
+            # Keys are scoped where the caller knows the scope; a bare chunk id updates every
+            # version of it, which is correct when the statistics were refit over all of them.
+            targets = [key] if key in self._points else [
+                name for name in self._points if name.endswith(f"|{key}")
+            ]
+            for target in targets:
+                self._points[target].sparse = vector
+                changed += 1
+        return changed
 
     @property
     def collection(self) -> str:
@@ -447,6 +479,31 @@ class QdrantStore(VectorStore):
         )
         log.warning("qdrant.alias_switched", alias=old_name, target=collection, previous=previous)
 
+    def update_sparse(self, updates: dict[str, SparseVector]) -> int:
+        from qdrant_client import models as qmodels
+
+        if not updates:
+            return 0
+        points = [
+            qmodels.PointVectors(
+                id=point_id_for(chunk_id),
+                vector={
+                    SPARSE_VECTOR_NAME: qmodels.SparseVector(
+                        indices=vector.indices, values=vector.values
+                    )
+                },
+            )
+            for chunk_id, vector in updates.items()
+        ]
+        # Batched: one call per chunk would make a corpus-scale refit a corpus-scale round trip.
+        for start in range(0, len(points), 256):
+            self._client.update_vectors(
+                collection_name=self._collection_name,
+                points=points[start : start + 256],
+                wait=True,
+            )
+        return len(points)
+
     def replace_payload(self, chunk_id: str, payload: dict[str, Any]) -> None:
         point_id = point_id_for(
             chunk_id,
@@ -478,7 +535,11 @@ class QdrantStore(VectorStore):
             return 0
         batch = [
             qmodels.PointStruct(
-                id=point_id_for(point.chunk_id),
+                id=point_id_for(
+                    point.chunk_id,
+                    corpus_id=str(point.payload.get("corpus_id", "default")),
+                    document_version_id=str(point.payload.get("document_version_id", "1")),
+                ),
                 vector={
                     DENSE_VECTOR_NAME: point.dense,
                     SPARSE_VECTOR_NAME: qmodels.SparseVector(

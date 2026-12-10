@@ -75,12 +75,63 @@ The same test run also exposed a rollback path that tried to *copy* rather than 
 back now detects that the current name is an alias and moves the alias, leaving both real
 collections intact.
 
-## What is not done
+## Sparse statistics belong to the snapshot
+
+BM25 statistics are corpus properties: document frequency and average length are computed over the
+documents that exist. A statistics file fitted on a previous corpus produces scores that look
+plausible and a ranking that is wrong — the worst shape of defect, because nothing fails.
+
+So the statistics carry a **fingerprint** of the texts they were fitted on. It is order-independent
+(the same documents ingested in a different order force no refit), and `load_or_refit_bm25` now
+refits and rewrites the file when the fingerprint does not match the collection.
+
+### And the vectors depend on the statistics
+
+The second half is less obvious and was missing entirely. Document weights are normalised by the
+average length:
+
+```
+norm = k1 * (1 - b + b * length / avg_length)
+```
+
+so a refit invalidates **every stored sparse vector**, even though the text did not change. A refit
+that updates only the statistics file leaves the index internally inconsistent: queries are encoded
+with the new IDF, documents with the old lengths.
+
+`recompute_sparse_vectors` refits, saves, and rewrites every sparse vector. Dense vectors are left
+alone — re-embedding would cost money to reproduce identical numbers, because the text is the same.
+
+The migration plan reports `sparse stats stale` so an operator sees the refit coming rather than
+discovering it in a retrieval quality report.
+
+## Old reports resolve old versions
+
+A payload upgrade is not the only thing that changes text under a citation: a document can be
+revised and re-indexed. The chunk id stays the same, because it is derived from the document and the
+span.
+
+**A chunk id alone is not an identity across versions.** Two versions of the same clause share it,
+and a store keyed by the id alone can hold only one — the older one disappears, and every report
+citing it resolves to text it was never written about. Points are now keyed by
+`corpus | document version | chunk id`, so both versions coexist.
+
+`rag.resolve` turns a citation into one of four states:
+
+| Status | Meaning |
+| :-- | :-- |
+| `exact` | the cited version was found and its text still hashes to what the report recorded |
+| `changed` | the version exists but the text no longer matches the recorded hash |
+| `superseded` | that version is gone; the chunk exists at other versions, named in the note |
+| `missing` | nothing matching the citation is in the store |
+
+Only `exact` is usable as evidence. Unversioned citations — everything written before this existed —
+still resolve, and say that they carry no version.
+
+## What is still not done
 
 | Missing | Consequence |
 | :-- | :-- |
 | Re-embedding on text change | a payload upgrade does not change text, so vectors stay valid; a corpus whose *documents* changed needs re-indexing, which this does not do |
-| Sparse statistics recomputation | BM25 statistics are per-corpus. A snapshot that adds or removes documents needs them recomputed; the plan does not yet detect that case |
 | Multicorpus query routing | the filter supports `corpus_id`; no code chooses a corpus yet |
 
 These are recorded rather than implied to exist.
