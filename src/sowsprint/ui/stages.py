@@ -71,6 +71,11 @@ NODE_STAGE: dict[str, Stage] = {
     "finalize": Stage.READY,
 }
 
+#: The four stages a reader sees, in order. Explicit rather than iterating the class: the order is
+#: the interface, and a tuple is what says so.
+STAGES: tuple[Stage, ...] = (Stage.READING, Stage.DRAFTING, Stage.CHECKING, Stage.READY)
+
+
 #: Order used to decide whether a move is progress. ASKING is out of the sequence on purpose: it is
 #: a branch where the pipeline waits for a person, not a point on the way to Ready.
 _ORDER = [Stage.READING, Stage.DRAFTING, Stage.CHECKING, Stage.READY]
@@ -136,7 +141,7 @@ def render_progress(view: ProgressView, *, design=None) -> str:
     from .design import DEFAULT, escape, progress
 
     design = design or DEFAULT
-    stages = [Stage.READING, Stage.DRAFTING, Stage.CHECKING, Stage.READY]
+    stages = list(STAGES)
     rows: list[str] = []
     current_index = stages.index(view.stage) if view.stage in stages else 0
 

@@ -76,6 +76,11 @@ class Journey(str, Enum):
         return self is Journey.AUDIT
 
 
+#: The journeys in the order they are offered. Explicit rather than `for journey in Journey`:
+#: the order is part of the interface, and a tuple says so.
+JOURNEYS: tuple[Journey, ...] = (Journey.DRAFT, Journey.AUDIT)
+
+
 class Step(str, Enum):
     INPUT = "input"
     SOURCES = "sources"
@@ -93,7 +98,11 @@ class Step(str, Enum):
 
     @property
     def index(self) -> int:
-        return list(Step).index(self)
+        return STEPS.index(self)
+
+
+#: The four steps in flow order.
+STEPS: tuple[Step, ...] = (Step.INPUT, Step.SOURCES, Step.RUN, Step.RESULT)
 
 
 SOURCES_NOTICE = (
@@ -128,7 +137,7 @@ class WizardState:
 def render_journey_choice(*, design: Design = DEFAULT) -> str:
     """The first screen: two tasks, each saying what it will and will not do."""
     choices = []
-    for journey in Journey:
+    for journey in JOURNEYS:
         body = (
             f'<div style="font-size:14px;font-weight:600;color:{design.palette.text_strong}">'
             f"{escape(journey.label)}</div>"
@@ -183,7 +192,7 @@ def render_audit_limits(*, design: Design = DEFAULT) -> str:
 def render_step_indicator(step: Step, *, design: Design = DEFAULT) -> str:
     """Where the user is in the four-step flow."""
     parts: list[str] = []
-    for candidate in Step:
+    for candidate in STEPS:
         if candidate.index < step.index:
             colour, marker = design.palette.success, "✓"
         elif candidate.index == step.index:

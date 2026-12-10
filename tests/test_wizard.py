@@ -22,6 +22,7 @@ from sowsprint.ui.findings import (
 )
 from sowsprint.ui.stages import (
     NODE_STAGE,
+    STAGES,
     Stage,
     is_progress,
     progress_for,
@@ -29,6 +30,7 @@ from sowsprint.ui.stages import (
     stage_for,
 )
 from sowsprint.ui.wizard import (
+    STEPS,
     Journey,
     Step,
     WizardState,
@@ -49,7 +51,7 @@ class TestStagesAreTotal:
         assert not missing
 
     def test_no_stage_exposes_an_internal_name(self) -> None:
-        for stage in Stage:
+        for stage in STAGES:
             assert stage.label[0].isupper()
             assert "_" not in stage.label
 
@@ -108,7 +110,7 @@ class TestJourneysNeedNoSyntax:
             assert phrase in rendered.lower()
 
     def test_every_step_has_a_label_without_an_underscore(self) -> None:
-        for step in Step:
+        for step in STEPS:
             assert "_" not in step.label
 
 
@@ -128,7 +130,7 @@ class TestSettingsAreVisibleBeforeTheRun:
 
     def test_the_step_indicator_shows_all_four(self) -> None:
         rendered = render_step_indicator(Step.RUN)
-        for step in Step:
+        for step in STEPS:
             assert step.label in rendered
 
 
