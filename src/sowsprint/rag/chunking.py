@@ -14,6 +14,7 @@ Two concerns live here because they share the same tokenizer:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -105,6 +106,19 @@ class SparseVector:
         )
 
 
+def corpus_fingerprint(documents: list[str]) -> str:
+    """A stable hash of the texts the statistics were fitted on.
+
+    Order-independent: the same documents in a different ingestion order must not force a refit,
+    because the statistics would be identical and the work would be pure cost.
+    """
+    digest = hashlib.sha256()
+    for text in sorted(documents):
+        digest.update(text.encode("utf-8"))
+        digest.update(b"\x00")
+    return digest.hexdigest()[:32]
+
+
 class BM25Encoder:
     """Okapi BM25 with a hashed vocabulary.
 
@@ -121,6 +135,10 @@ class BM25Encoder:
         self.doc_freq: Counter[int] = Counter()
         self.doc_count: int = 0
         self.avg_length: float = 1.0
+        #: Fingerprint of the corpus these statistics were fitted on. Two collections can share a
+        #: statistics file path while holding different documents, and a stale fit degrades sparse
+        #: retrieval silently: the scores stay plausible and the ranking stays wrong.
+        self.corpus_hash: str = ""
         self._fitted = False
 
     # ------------------------------------------------------------------ fitting
@@ -135,6 +153,7 @@ class BM25Encoder:
                 self.doc_freq[index] += 1
         self.doc_count = len(documents)
         self.avg_length = (total_length / self.doc_count) if self.doc_count else 1.0
+        self.corpus_hash = corpus_fingerprint(documents)
         self._fitted = True
 
     @property
@@ -191,6 +210,7 @@ class BM25Encoder:
             "b": self.b,
             "doc_count": self.doc_count,
             "avg_length": self.avg_length,
+            "corpus_hash": self.corpus_hash,
             "doc_freq": {str(k): v for k, v in self.doc_freq.items()},
         }
 
@@ -199,6 +219,7 @@ class BM25Encoder:
         encoder = cls(k1=float(payload.get("k1", BM25_K1)), b=float(payload.get("b", BM25_B)))
         encoder.doc_count = int(payload.get("doc_count", 0))
         encoder.avg_length = float(payload.get("avg_length", 1.0))
+        encoder.corpus_hash = str(payload.get("corpus_hash", ""))
         encoder.doc_freq = Counter(
             {int(k): int(v) for k, v in dict(payload.get("doc_freq", {})).items()}
         )
