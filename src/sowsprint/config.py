@@ -102,6 +102,16 @@ class Settings(BaseSettings):
     #: See ``sowsprint.isolation``.
     deployment_profile: Literal["cloud", "hybrid", "isolated"] = "cloud"
 
+    #: How many scoping runs this deployment will carry at once.
+    #:
+    #: Derived from measurement rather than chosen: `scripts/capacity_benchmark.py` measures peak
+    #: resident memory and CPU occupancy per run, and `sowsprint.capacity` takes the binding of the
+    #: two limits. On the reference host (8 cores, 16 GB) that comes out at 8 — CPU-bound, because
+    #: the deterministic engine occupies most of a core for the whole run. A deployment with a real
+    #: model server should re-run the benchmark, because the limiting resource there is memory and
+    #: the number will be smaller.
+    max_concurrent_runs: int = 8
+
     #: Which chunker to index with. `structural` is the long-standing splitter: clause boundaries
     #: first, then size packing. `discursive` keeps offsets, section paths and discourse roles, at
     #: the cost of a slower index build. Falls back to `structural` when it yields nothing, and the
