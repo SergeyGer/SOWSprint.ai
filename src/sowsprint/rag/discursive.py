@@ -56,14 +56,6 @@ _REFERENCE_RE = re.compile(
     re.I,
 )
 
-#: Where a clause starts. Kept in step with the document audit so both agree about structure.
-_HEADING_RE = re.compile(
-    r"^\s*(?:(?P<hash>#{1,6})\s+(?P<hashed>.+)"
-    r"|(?P<number>\d+(?:\.\d+)*)\.?\s+(?P<numbered>.+)"
-    r"|(?P<article>(?:Article|Section|Clause)\s+\d+(?:\.\d+)*)\.?\s*(?:[—:-]\s*)?(?P<articleTitle>.+)?)\s*$",
-    re.I,
-)
-
 _SENTENCE_SPLIT = re.compile(r"(?<=[.;:])\s+(?=[A-Z(])")
 
 #: A chunk longer than this is split on sentence boundaries and keeps a parent link. The limit is
