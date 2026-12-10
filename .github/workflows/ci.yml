@@ -184,6 +184,10 @@ jobs:
           pip install -r requirements.txt
           pip install -e . --no-deps
 
+      - name: Install dev dependencies
+        # The benchmark measures the test suite as well as the audits, so pytest has to be here.
+        run: pip install -e ".[dev]"
+
       - name: Measure and assert the capacity thresholds
         # Fails when a stated threshold is breached in scripts/capacity_benchmark.py, so the
         # documented limit cannot drift away from the measured one unnoticed.

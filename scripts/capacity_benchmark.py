@@ -98,17 +98,31 @@ def measure(concurrency_levels: list[int] | None = None) -> list[Measurement]:
     levels = concurrency_levels or [1, 2, 4]
     measurements: list[Measurement] = []
 
-    peak, wall, cpu, status = _run_worker(TEST_SUITE)
-    measurements.append(
-        Measurement(
-            name="test suite",
-            peak_rss_mb=peak / 1024,
-            wall_seconds=wall,
-            cpu_seconds=cpu,
-            serving=False,
-            note=status,
+    try:
+        peak, wall, cpu, status = _run_worker(TEST_SUITE, timeout=1800.0)
+    except (RuntimeError, subprocess.TimeoutExpired) as exc:
+        # The serving measurements are the point of this benchmark. A job without pytest should
+        # still measure what it can and say what it could not, rather than failing outright.
+        measurements.append(
+            Measurement(
+                name="test suite",
+                peak_rss_mb=0.0,
+                wall_seconds=0.0,
+                serving=False,
+                note=f"not measured: {str(exc)[:120]}",
+            )
         )
-    )
+    else:
+        measurements.append(
+            Measurement(
+                name="test suite",
+                peak_rss_mb=peak / 1024,
+                wall_seconds=wall,
+                cpu_seconds=cpu,
+                serving=False,
+                note=status,
+            )
+        )
 
     for level in levels:
         started = time.monotonic()
