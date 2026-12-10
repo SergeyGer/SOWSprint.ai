@@ -87,11 +87,35 @@ python scripts/publish_eval.py
 
 Deterministic engine, committed fixture, no network.
 
+## The cloud judge, now measured
+
+The gap this issue was created to close, and it needed credentials rather than code.
+
+| Figure | Value | Interval |
+| :-- | --: | :-- |
+| Judge returned a parsable verdict | 24/24 | [0.862, 1.000] |
+| Judge raised at least one finding | 19/24 | [0.595, 0.908] |
+| **Agreement with the deterministic Critic** | **23/24** | [0.798, 0.993] |
+
+Model **`gpt-6.1-terra`**, cost **$0.1072** for the sample, median latency 8 s.
+
+### The comparison that makes the figure mean something
+
+The same harness run against `claude-haiku-5-5` agreed with the rules **45.8%** of the time; against
+`gpt-6.1-terra` it agrees **95.8%**. Two judges, one task, a difference of fifty points — which is
+the reason the figure had to be measured rather than assumed.
+
+### What it still does not say
+
+Neither judge is compared with a lawyer. Agreement measures whether two automated readings of the
+same text concur. That `gpt-6.1-terra` agrees with the rules is not evidence that the rules are
+right — it may equally mean it inherited their blind spots.
+
 ## What is still not measured
 
 | Missing | Why it matters |
 | :-- | :-- |
-| **The cloud judge** | the gap this issue was created to close; needs credentials, and the numbers would cost money each run |
+| **Whether either judge is correct** | requires a human-labelled set, which does not exist yet |
 | Held-out claim recall at chunker level | the figure published is claim counts in the held-out split, not retrieval recall |
 | Node-level latency, retries and incomplete runs | telemetry records cost and retrieval; per-node latency is not instrumented |
 | Independence of the judge | `judge_is_independent` exists as a setting; no figure measures whether it changes outcomes |
