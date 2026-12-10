@@ -1,0 +1,36 @@
+# TLS terminated at the relay, not at the application host.
+#
+# Why this arrangement
+# --------------------
+# The application runs on a machine behind a home NAT with no public address. The relay has the
+# public address and the same reverse SSH tunnel that carries the operator's access. Terminating TLS
+# here is therefore the only arrangement in which the certificate is issued to a host that can
+# answer the ACME challenge, and the application host stays unreachable from the internet.
+#
+#   internet ──▶ :443 this host ──▶ 127.0.0.1:<tunnel port> ──▶ application
+#
+# The site address below is derived from the public address through sslip.io, which resolves the name
+# to this host without requiring a domain purchase. A branded domain is a one-line change: replace
+# the address and reload. Nothing else in this file refers to the name.
+#
+# What this file deliberately does not contain: the address itself. It is injected at deployment
+# time, because a public address must not be committed — see scripts/check_private_infra.py, which
+# fails the build if one is.
+{$SOWSPRINT_SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# The application streams over websockets and sends server-sent events. Buffering either makes
+	# the interface look like it hangs, which is the failure mode people report as "it is slow".
+	reverse_proxy {$SOWSPRINT_TUNNEL_TARGET} {
+		flush_interval -1
+		header_up X-Forwarded-Proto {scheme}
+	}
+}

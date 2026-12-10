@@ -224,3 +224,7 @@ Enabling automatic logon to work around it would trade the wrong thing for conve
 | :-- | :-- |
 | Per-key forced commands | See the gap above |
 | Audit of *interactive* sessions | `labctl` logs its own jobs; a shell session leaves no such record beyond `auth.log` |
+
+The TLS stand is accepted end to end; the arrangement and the evidence are in
+[](tls-acceptance.md). The relay must also expose port 443 and restart the
+application service when the tunnel returns.
