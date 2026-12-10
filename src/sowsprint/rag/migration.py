@@ -274,7 +274,6 @@ def apply_migration(
     store.migrate_to(plan.target_collection, upgraded)
 
     # Validate what actually landed, not what we intended to write.
-    written = store.all_payloads() if store.collection == plan.target_collection else None
     if switch:
         store.switch_to(plan.target_collection, previous_name=plan.previous_collection)
         written = store.all_payloads()

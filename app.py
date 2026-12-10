@@ -276,14 +276,6 @@ def _open_run_button() -> cl.Action:
     )
 
 
-def _run_line(record: Any) -> str:
-    """One run as a single readable row."""
-    updated = str(record.updated_at or "")[:19].replace("T", " ")
-    mode = "live" if record.publication_mode == "live" else "dry-run"
-    title = (record.title or "(untitled)")[:70]
-    return f"- `{record.run_id}` · {title} · v{record.current_version} · {mode} · {updated} UTC"
-
-
 def _run_card(outcome: Any, record: Any | None) -> str:
     """The card R2.1 asks for: name, version, mode, status, time, draft and artefacts."""
     lines = ["### 📂 Saved run reopened", ""]
@@ -446,25 +438,21 @@ async def _list_runs() -> None:
         return
 
     if not records:
+        from sowsprint.ui.documents import render_document_index
+
         await cl.Message(
-            content=(
-                "No saved runs yet. Send a requirement and one will be created; its id appears "
-                "in the final report."
-            ),
+            content=render_document_index([], heading="Contracts"),
             actions=[_open_run_button()],
         ).send()
         return
 
+    # Document-first: the contracts are the objects, and the run id is how you open one. The
+    # text list this replaces made the reader parse an id out of a line before acting on it.
+    from sowsprint.ui.documents import from_run_record, render_document_index
+
+    documents = [from_run_record(record) for record in records]
     await cl.Message(
-        content="\n".join(
-            [
-                f"### Runs you can open — {len(records)}",
-                "",
-                *[_run_line(record) for record in records],
-                "",
-                "Send `/open <run_id>` to continue one.",
-            ]
-        ),
+        content=render_document_index(documents, heading=f"Contracts — {len(documents)}"),
         actions=[_open_run_button()],
     ).send()
 
