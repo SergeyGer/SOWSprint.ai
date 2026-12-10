@@ -1,0 +1,77 @@
+{
+  "note": "Recorded outcome of the acquisition, committed so the corpus tests run without network access or downloaded bytes. The files themselves are gitignored.",
+  "results": [
+    {
+      "bytes": 2301882,
+      "download_url": "https://handbook.gitlab.com/handbook/security/policies_and_standards/data-classification-standard/",
+      "id": "GL-01",
+      "path": "gitlab/GL-01.html",
+      "sha256": "f3699ef1be55088d9d6085ca7eca81093d1bda99e60b72ad255461b7dca6d3d5",
+      "source_url": "https://handbook.gitlab.com/handbook/security/policies_and_standards/data-classification-standard/",
+      "state": "DOWNLOADED"
+    },
+    {
+      "bytes": 2297215,
+      "download_url": "https://handbook.gitlab.com/handbook/security/policies_and_standards/security-logging-standard/",
+      "id": "GL-02",
+      "path": "gitlab/GL-02.html",
+      "sha256": "5dfe12c544b4261b854d7c8b25e7812a1b344697fdea70c147a2920a0a070464",
+      "source_url": "https://handbook.gitlab.com/handbook/security/policies_and_standards/security-logging-standard/",
+      "state": "DOWNLOADED"
+    },
+    {
+      "bytes": 2292863,
+      "download_url": "https://handbook.gitlab.com/handbook/security/policies_and_standards/records-retention-deletion/",
+      "id": "GL-03",
+      "path": "gitlab/GL-03.html",
+      "sha256": "33a4f994a55a9b36a1b1817dc259938188e5233cd628c686e24b4d9d4221011b",
+      "source_url": "https://handbook.gitlab.com/handbook/security/policies_and_standards/records-retention-deletion/",
+      "state": "DOWNLOADED"
+    },
+    {
+      "bytes": 2310596,
+      "download_url": "https://handbook.gitlab.com/handbook/people-group/acceptable-use-policy/",
+      "id": "GL-04",
+      "path": "gitlab/GL-04.html",
+      "sha256": "d9426d1fd5ca765eace8a2b95b2ae2e7c726f97c6ef2175dd7ed9ba5ba9b7a16",
+      "source_url": "https://handbook.gitlab.com/handbook/people-group/acceptable-use-policy/",
+      "state": "DOWNLOADED"
+    },
+    {
+      "bytes": 1124484,
+      "download_url": "https://assets.publishing.service.gov.uk/media/68af2675960e2d135b4c8eb6/MSC_-_Consolidated_Schedules_-_E_W_-_Word_v2.2A_2025.docx",
+      "id": "UK-01",
+      "path": "uk_msc/schedules_v2.2A.docx",
+      "sha256": "49f6edd53f0d7987bb21c403c750004c5515fcafb5eeed093acaab559ba3fb17",
+      "source_url": "https://www.gov.uk/government/publications/the-model-services-contract-schedules-england-wales",
+      "state": "DOWNLOADED"
+    },
+    {
+      "bytes": 177274,
+      "download_url": "https://assets.publishing.service.gov.uk/media/68af256b969253904d1558e5/MSC_-_Core_Terms_-_E_W_-_Word_v2.2A_2025.DOCX",
+      "id": "UK-02",
+      "path": "uk_msc/core_terms_v2.2A.docx",
+      "sha256": "43c7e8b70daf21779253921143b6bc71419ec3b59dba1071469cdc5f557a7f8e",
+      "source_url": "https://www.gov.uk/government/publications/the-model-services-contract-core-terms-england-wales",
+      "state": "DOWNLOADED"
+    },
+    {
+      "bytes": 40128638,
+      "download_url": "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/CUAD_v1.json",
+      "id": "CUAD-01",
+      "path": "cuad/CUAD_v1.json",
+      "sha256": "ed0b77d85bdf4014d7495800e8e4a70565b48ee6f8a2e5dca9cf8655dbf10eae",
+      "source_url": "https://huggingface.co/datasets/theatticusproject/cuad/blob/main/CUAD_v1/CUAD_v1.json",
+      "state": "DOWNLOADED"
+    },
+    {
+      "bytes": 1518858,
+      "download_url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "id": "NIST-01",
+      "path": "nist/NIST.CSWP.29.pdf",
+      "sha256": "3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c",
+      "source_url": "https://doi.org/10.6028/NIST.CSWP.29",
+      "state": "DOWNLOADED"
+    }
+  ]
+}

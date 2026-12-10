@@ -186,7 +186,7 @@ class TestTheRealAcquisition:
     def test_all_eight_are_admitted(self) -> None:
         manifest = load_acquisition(
             ROOT / "data/public_corpus/manifest.json",
-            report_path=ROOT / "data/public_corpus/raw_review/download_report.json",
+            report_path=ROOT / "data/public_corpus/download_report.fixture.json",
         )
         assert len(manifest.sources) == 8
         assert manifest.quarantine == []
@@ -194,14 +194,14 @@ class TestTheRealAcquisition:
     def test_every_source_carries_a_licence(self) -> None:
         manifest = load_acquisition(
             ROOT / "data/public_corpus/manifest.json",
-            report_path=ROOT / "data/public_corpus/raw_review/download_report.json",
+            report_path=ROOT / "data/public_corpus/download_report.fixture.json",
         )
         assert all(source.licence_known() for source in manifest.sources.values())
 
     def test_only_cuad_has_a_publisher_attested_hash(self) -> None:
         manifest = load_acquisition(
             ROOT / "data/public_corpus/manifest.json",
-            report_path=ROOT / "data/public_corpus/raw_review/download_report.json",
+            report_path=ROOT / "data/public_corpus/download_report.fixture.json",
         )
         attested = [sid for sid, source in manifest.sources.items() if source.publisher_attested]
         assert attested == ["CUAD-01"]
