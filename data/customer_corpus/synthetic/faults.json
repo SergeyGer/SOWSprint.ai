@@ -1,0 +1,87 @@
+{
+  "faults": [
+    {
+      "against": "DEMO-FIN-business-continuity §2.2",
+      "claim": "The availability target is 99.9%.",
+      "document_id": "DEMO-FIN-ct-support",
+      "expected_verdict": "CONTRADICTED",
+      "fault_id": "DEMO-FIN-F1",
+      "reason": "the support schedule states a lower availability target than the business continuity policy for the same customer",
+      "section": "1"
+    },
+    {
+      "against": "DEMO-FIN-ct-hosting",
+      "claim": "The Supplier's liability is capped at GBP 500,000.",
+      "document_id": "DEMO-FIN-ct-hosting",
+      "expected_verdict": "NOT_FOUND",
+      "fault_id": "DEMO-FIN-F2",
+      "reason": "the hosting terms contain no limitation of liability clause, so the claim is unsupported in this document",
+      "section": "2"
+    },
+    {
+      "against": "DEMO-FIN-ct-professional §1",
+      "claim": "The Supplier shall provide the deliverables within an agreed period.",
+      "document_id": "DEMO-FIN-ct-professional",
+      "expected_verdict": "REQUIRES_REVIEW",
+      "fault_id": "DEMO-FIN-F3",
+      "reason": "the obligation carries no deadline, threshold or measure, so compliance cannot be tested",
+      "section": "1"
+    },
+    {
+      "against": "DEMO-IND-business-continuity §2.2",
+      "claim": "The availability target is 99.5%.",
+      "document_id": "DEMO-IND-ct-support",
+      "expected_verdict": "CONTRADICTED",
+      "fault_id": "DEMO-IND-F1",
+      "reason": "the support schedule states a lower availability target than the business continuity policy for the same customer",
+      "section": "1"
+    },
+    {
+      "against": "DEMO-IND-ct-hosting",
+      "claim": "The Supplier's liability is capped at GBP 250,000.",
+      "document_id": "DEMO-IND-ct-hosting",
+      "expected_verdict": "NOT_FOUND",
+      "fault_id": "DEMO-IND-F2",
+      "reason": "the hosting terms contain no limitation of liability clause, so the claim is unsupported in this document",
+      "section": "2"
+    },
+    {
+      "against": "DEMO-IND-ct-professional §1",
+      "claim": "The Supplier shall provide the deliverables within an agreed period.",
+      "document_id": "DEMO-IND-ct-professional",
+      "expected_verdict": "REQUIRES_REVIEW",
+      "fault_id": "DEMO-IND-F3",
+      "reason": "the obligation carries no deadline, threshold or measure, so compliance cannot be tested",
+      "section": "1"
+    },
+    {
+      "against": "DEMO-CLOUD-business-continuity §2.2",
+      "claim": "The availability target is 99.95%.",
+      "document_id": "DEMO-CLOUD-ct-support",
+      "expected_verdict": "CONTRADICTED",
+      "fault_id": "DEMO-CLOUD-F1",
+      "reason": "the support schedule states a lower availability target than the business continuity policy for the same customer",
+      "section": "1"
+    },
+    {
+      "against": "DEMO-CLOUD-ct-hosting",
+      "claim": "The Supplier's liability is capped at GBP 1,000,000.",
+      "document_id": "DEMO-CLOUD-ct-hosting",
+      "expected_verdict": "NOT_FOUND",
+      "fault_id": "DEMO-CLOUD-F2",
+      "reason": "the hosting terms contain no limitation of liability clause, so the claim is unsupported in this document",
+      "section": "2"
+    },
+    {
+      "against": "DEMO-CLOUD-ct-professional §1",
+      "claim": "The Supplier shall provide the deliverables within an agreed period.",
+      "document_id": "DEMO-CLOUD-ct-professional",
+      "expected_verdict": "REQUIRES_REVIEW",
+      "fault_id": "DEMO-CLOUD-F3",
+      "reason": "the obligation carries no deadline, threshold or measure, so compliance cannot be tested",
+      "section": "1"
+    }
+  ],
+  "note": "Declared defects. Every one has an expected verdict and a stated reason.",
+  "synthetic": true
+}
