@@ -115,3 +115,8 @@ Run_Stop_Project*.doc
 
 # Russian-language working documents stay local; the repository is English-only.
 .local-ru/
+
+# Downloaded third-party corpus bytes. The acquisition kit is committed; the files it fetches are
+# not. Public access is not unrestricted reuse, and a 38 MB third-party JSON has no place in a
+# repository whose licence differs from its own.
+data/public_corpus/raw_review/
