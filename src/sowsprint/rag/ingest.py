@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING, Any
 
 from ..config import ARTIFACT_DIR, CORPUS_DIR, Settings, get_settings
 from ..observability.logging import get_logger
-from .chunking import BM25Encoder, TextChunk
+from .chunking import BM25Encoder, TextChunk, corpus_fingerprint
 from .discursive import chunk_for_index
 from .embeddings import Embedder, build_embedder
 from .schema import ChunkPayload
@@ -218,15 +218,33 @@ def load_or_refit_bm25(store: VectorStore, *, settings: Settings | None = None) 
     statistics file; refitting from the stored payloads keeps sparse retrieval exact
     instead of silently degrading it.
     """
+    payloads = store.all_payloads()
+    texts = [str(payload.get("text", "")) for payload in payloads]
+
     encoder = BM25Encoder.load(BM25_STATS_PATH)
     if encoder is not None and encoder.is_fitted:
-        return encoder
+        # The statistics are only valid for the corpus they were fitted on. A cached file from a
+        # previous corpus produces scores that look plausible and rank wrongly, which is the worst
+        # kind of defect: nothing fails, the answers are just quietly worse.
+        if not encoder.corpus_hash:
+            log.warning("ingest.bm25_stats_unversioned", path=str(BM25_STATS_PATH))
+        elif encoder.corpus_hash == corpus_fingerprint(texts):
+            return encoder
+        else:
+            log.warning(
+                "ingest.bm25_stats_stale",
+                stored=encoder.corpus_hash,
+                current=corpus_fingerprint(texts),
+            )
 
-    log.info("ingest.bm25_refit_from_store")
-    payloads = store.all_payloads()
+    log.info("ingest.bm25_refit_from_store", documents=len(texts))
     encoder = BM25Encoder()
-    if payloads:
-        encoder.fit([str(payload.get("text", "")) for payload in payloads])
+    if texts:
+        encoder.fit(texts)
+    try:
+        encoder.save(BM25_STATS_PATH)
+    except OSError as exc:  # pragma: no cover - read-only artefact directory
+        log.warning("ingest.bm25_stats_not_saved", error=str(exc))
     return encoder
 
 
@@ -381,3 +399,46 @@ def corpus_composition(directory: Path | None = None) -> dict[str, Any]:
         "sources": dict(sources.most_common(6)),
         "top_tags": dict(tags.most_common(10)),
     }
+
+
+def recompute_sparse_vectors(store: VectorStore, *, settings: Settings | None = None) -> int:
+    """Refit BM25 over the stored corpus and rewrite every sparse vector.
+
+    Two things go stale together when a corpus changes, and only one of them is obvious:
+
+    * the **statistics** — document frequency and average length are corpus properties;
+    * the **stored document vectors** — their weights are normalised by ``avg_length``, so a
+      statistics change silently invalidates vectors that were correct when written.
+
+    Re-embedding is not needed: the text did not change, so the dense vectors are still right. Only
+    the sparse side is recomputed, which is one pass over the payloads.
+
+    Returns the number of vectors rewritten.
+    """
+    from .chunking import tokenize as _tokenize
+
+    resolved = settings or get_settings()
+    payloads = store.all_payloads()
+    if not payloads:
+        return 0
+
+    texts = [str(payload.get("text", "")) for payload in payloads]
+    encoder = BM25Encoder()
+    encoder.fit(texts)
+    encoder.save(BM25_STATS_PATH)
+
+    updates = {}
+    for payload, text in zip(payloads, texts, strict=False):
+        chunk_id = str(payload.get("chunk_id", ""))
+        if chunk_id and _tokenize(text):
+            updates[chunk_id] = encoder.encode_document(text)
+
+    written = store.update_sparse(updates)
+    log.info(
+        "ingest.sparse_recomputed",
+        documents=len(texts),
+        vectors=written,
+        corpus_hash=encoder.corpus_hash,
+        store=resolved.vector_backend,
+    )
+    return written

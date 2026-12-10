@@ -74,6 +74,10 @@ class MigrationPlan:
     previous_collection: str
     #: True when applying would delete or overwrite the only existing copy of the data.
     destructive: bool
+    #: True when the stored BM25 statistics were fitted on a different corpus than the one in the
+    #: store. Sparse scores stay plausible and the ranking stays wrong, so this has to be visible
+    #: in the plan rather than discovered in a retrieval quality report.
+    sparse_stats_stale: bool = False
     warnings: list[str] = field(default_factory=list)
 
     @property
@@ -90,6 +94,7 @@ class MigrationPlan:
             f"  target             {self.target_collection}",
             f"  previous kept as   {self.previous_collection}",
             f"  destructive        {'YES' if self.destructive else 'no'}",
+            f"  sparse stats stale  {'YES' if self.sparse_stats_stale else 'no'}",
         ]
         if self.warnings:
             lines.append("  warnings")
@@ -119,6 +124,21 @@ def upgrade_payload(payload: dict[str, Any]) -> dict[str, Any]:
     except (TypeError, ValueError):
         upgraded["schema_version"] = SCHEMA_VERSION
     return upgraded
+
+
+def _sparse_stats_stale(payloads: list[dict[str, Any]]) -> bool:
+    """Compare the stored statistics against the corpus this collection actually holds."""
+    try:
+        from .chunking import BM25Encoder, corpus_fingerprint
+        from .ingest import BM25_STATS_PATH
+    except Exception:  # pragma: no cover - import cycle guard
+        return False
+
+    encoder = BM25Encoder.load(BM25_STATS_PATH)
+    if encoder is None or not encoder.is_fitted:
+        return True
+    texts = [str(payload.get("text", "")) for payload in payloads]
+    return encoder.corpus_hash != corpus_fingerprint(texts)
 
 
 def _versions_of(payloads: list[dict[str, Any]]) -> dict[int, int]:
@@ -153,6 +173,7 @@ def plan_migration(store) -> MigrationPlan:
         versions=versions,
         target_collection=target,
         previous_collection=previous,
+        sparse_stats_stale=_sparse_stats_stale(payloads),
         # Copying into a new collection while keeping the old one is not destructive. What would
         # be destructive is rewriting in place with no copy, and that path is refused below.
         destructive=False,

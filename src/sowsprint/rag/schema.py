@@ -98,6 +98,30 @@ class ChunkPayload(BaseModel):
         }
 
 
+def scoped_key(
+    chunk_id: str,
+    *,
+    corpus_id: str = "default",
+    document_version_id: str = "1",
+) -> str:
+    """The identity of a point: chunk, corpus and document version together.
+
+    A chunk id alone is not unique across versions. Two versions of the same clause share the id,
+    because the id is derived from the document and the span — and a store keyed by the id alone
+    can hold only one of them. The older one disappears, and every report citing it resolves to
+    text it was never written about.
+    """
+    return f"{corpus_id}|{document_version_id}|{chunk_id}"
+
+
+def scoped_key_of(payload: dict[str, Any]) -> str:
+    return scoped_key(
+        str(payload.get("chunk_id", "")),
+        corpus_id=str(payload.get("corpus_id", "default")),
+        document_version_id=str(payload.get("document_version_id", "1")),
+    )
+
+
 def point_id_for(
     chunk_id: str,
     *,
