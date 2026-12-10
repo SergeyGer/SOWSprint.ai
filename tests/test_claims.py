@@ -183,8 +183,9 @@ class TestChunkIntegration:
 class TestNotAModel:
     def test_no_network_client_is_reachable_from_this_module(self) -> None:
         """Extraction is by rule; a model step would have to be added deliberately."""
-        import sowsprint.rag.claims as module
+        import sys
 
+        module = sys.modules["sowsprint.rag.claims"]
         source = pathlib.Path(module.__file__).read_text(encoding="utf-8")
         for forbidden in ("openai", "anthropic", "requests.post", "httpx"):
             assert forbidden not in source.lower().replace("openai's", "")

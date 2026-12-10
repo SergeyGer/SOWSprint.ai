@@ -271,7 +271,8 @@ def contradicts(claim: Claim, text: str) -> bool:
 class Retriever(Protocol):
     """The one method verification needs; the real retriever satisfies it structurally."""
 
-    def retrieve(self, query: str, **kwargs: Any) -> Any: ...
+    def retrieve(self, query: str, **kwargs: Any) -> Any:
+        """Return passages for the query. The real retriever satisfies this structurally."""
 
 
 def _evidence_from_hit(hit: Any, *, claim: Claim) -> Evidence:
