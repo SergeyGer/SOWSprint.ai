@@ -1,0 +1,96 @@
+{
+  "claims": [
+    {
+      "claim_id": "c1-1",
+      "clause_id": "c1",
+      "evidence": [
+        {
+          "chunk_id": "eu-gdpr-process-1",
+          "citation": "Clause 3 — Processing",
+          "excerpt": "The processor shall process only on documented instructions.",
+          "note": "",
+          "usable": true
+        }
+      ],
+      "evidence_class": "stated",
+      "excerpt_digest": "ebd71c1bae02d111",
+      "modality": "mandatory",
+      "rationale": "evidence covers the claim",
+      "roles": [
+        "obligation",
+        "definition"
+      ],
+      "status": "supported",
+      "text": "The Supplier shall process Personal Data only on documented instructions."
+    },
+    {
+      "claim_id": "c2-1",
+      "clause_id": "c2",
+      "evidence": [
+        {
+          "chunk_id": "eu-breach-notice-2",
+          "citation": "Clause 4 — Breach notification",
+          "excerpt": "The Supplier shall notify within 60 days.",
+          "note": "",
+          "usable": true
+        },
+        {
+          "chunk_id": "eu-breach-old-1",
+          "citation": "Clause 4 (previous revision)",
+          "excerpt": "Notify within 30 days.",
+          "note": "superseded revision",
+          "usable": false
+        }
+      ],
+      "evidence_class": "stated",
+      "excerpt_digest": "08fbe83c2e104573",
+      "modality": "mandatory",
+      "rationale": "the corpus states 60 days for this obligation",
+      "roles": [
+        "obligation"
+      ],
+      "status": "contradicted",
+      "text": "The Supplier shall notify the Client within 30 days of a breach."
+    },
+    {
+      "claim_id": "c3-1",
+      "clause_id": "c3",
+      "evidence": [],
+      "evidence_class": "stated",
+      "excerpt_digest": "930b2de29f16b110",
+      "modality": "mandatory",
+      "rationale": "no passage in the corpus addresses a liability cap",
+      "roles": [
+        "obligation"
+      ],
+      "status": "missing_evidence",
+      "text": "Liability is capped at the fees paid in the preceding 12 months."
+    }
+  ],
+  "corpus": "bundled",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "c17384e615d7540e020dc33798510eba5ade45d580488d7d47eb23929f0daa2b"
+  },
+  "jurisdiction": "EU",
+  "limitations": [
+    "The corpus is the bundled set, not the customer's own.",
+    "Labels were generated, not reviewed by a person.",
+    "This report measures agreement with the corpus, not legal correctness."
+  ],
+  "profile": "full",
+  "report_id": "fixture-run-001-r2",
+  "revision": 2,
+  "run_id": "fixture-run-001",
+  "schema_version": 1,
+  "snapshot_digest": "0005b7201fa403e53573ebd4aef0cd93",
+  "snapshot_hash": "fixture-snapshot-digest",
+  "summary": {
+    "by_status": {
+      "contradicted": 1,
+      "missing_evidence": 1,
+      "supported": 1
+    },
+    "claims": 3
+  }
+}
