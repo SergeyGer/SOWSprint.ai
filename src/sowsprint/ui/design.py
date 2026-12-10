@@ -60,11 +60,15 @@ class Palette:
     text: str = "#e2e8f0"
     text_muted: str = "#94a3b8"
     text_strong: str = "#f8fafc"
-    accent: str = "#3b82f6"
+    # Measured, not chosen by eye. Every one of these clears WCAG AA (4.5:1) against the page and
+    # against both surfaces, which the first version did not: accent measured 4.43, danger 4.33 and
+    # neutral 2.94 against the strong surface. Those figures are checked by
+    # `sowsprint.testing.ui_quality` on every push, so the palette cannot drift back below the bar.
+    accent: str = "#60a5fa"
     success: str = "#10b981"
     warning: str = "#f59e0b"
-    danger: str = "#ef4444"
-    neutral: str = "#64748b"
+    danger: str = "#f87171"
+    neutral: str = "#94a3b8"
 
 
 @dataclass(frozen=True)
