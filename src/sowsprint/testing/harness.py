@@ -190,11 +190,15 @@ def run_scenario(
         )
 
     outcome = Outcome.PASSED
+    # Initialised before the loop: the cancellation path breaks without ever calling communicate(),
+    # and a cancelled scenario would otherwise reach the result construction with `output` unbound.
+    output = ""
     try:
         while True:
             if cancelled is not None and cancelled():
                 outcome = Outcome.CANCELLED
                 _kill_group(process)
+                output, _ = process.communicate()
                 break
             try:
                 output, _ = process.communicate(timeout=0.5)
@@ -205,8 +209,6 @@ def run_scenario(
                     _kill_group(process)
                     output, _ = process.communicate()
                     break
-        else:  # pragma: no cover - the loop always breaks
-            output = ""
     finally:
         cleaned = _cleanup_container(scenario.container_name)
 
