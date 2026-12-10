@@ -1,0 +1,124 @@
+{
+  "classes": [
+    {
+      "f1": 0.13333333333333333,
+      "label": "contradicted",
+      "precision": 1.0,
+      "precision_interval": {
+        "high": 1.0,
+        "low": 0.20654931437723745
+      },
+      "predicted": 1,
+      "recall": 0.07142857142857142,
+      "recall_interval": {
+        "high": 0.31468704424151117,
+        "low": 0.012722215247890939
+      },
+      "support": 14
+    },
+    {
+      "f1": 0.0,
+      "label": "not_found",
+      "precision": 0.0,
+      "precision_interval": {
+        "high": 1.0,
+        "low": 0.0
+      },
+      "predicted": 0,
+      "recall": 0.0,
+      "recall_interval": {
+        "high": 0.08566757018443186,
+        "low": 0.0
+      },
+      "support": 41
+    },
+    {
+      "f1": 0.0,
+      "label": "requires_review",
+      "precision": 0.0,
+      "precision_interval": {
+        "high": 0.08566757018443186,
+        "low": 0.0
+      },
+      "predicted": 41,
+      "recall": 0.0,
+      "recall_interval": {
+        "high": 0.1071791982550706,
+        "low": 0.0
+      },
+      "support": 32
+    },
+    {
+      "f1": 0.8,
+      "label": "supported",
+      "precision": 0.6666666666666666,
+      "precision_interval": {
+        "high": 0.7406027671509253,
+        "low": 0.5835079155098996
+      },
+      "predicted": 135,
+      "recall": 1.0,
+      "recall_interval": {
+        "high": 1.0,
+        "low": 0.9590643744356734
+      },
+      "support": 90
+    }
+  ],
+  "disclosure": {
+    "cost_usd": 0.0,
+    "expert_reviewed": false,
+    "fixture": "data/eval/claim_fixture.json",
+    "limitations": [
+      "Classification measures the **deterministic verifier** against generated labels, not a language model's judgement. A cloud judge is not measured here at all.",
+      "The fixture was generated (scripts/build_claim_fixture.py, seed 20261209) and has **not** been reviewed by a person. Its labels describe what the generator intended, not what a lawyer would conclude.",
+      "Intervals are wide because the sample is small. A figure on 177 claims should not be compared with one on thousands.",
+      "Fixture composition: by_split={'tuning': 117, 'heldout': 60}, by_status={'supported': 90, 'not_found': 41, 'requires_review': 32, 'contradicted': 14}, claims=177, documents=32, documents_by_split={'tuning': 21, 'heldout': 11}."
+    ],
+    "model": "deterministic offline engine",
+    "prompt_version": "",
+    "provenance": "generated fixture",
+    "provider": "offline",
+    "sample_size": 177
+  },
+  "figures": [
+    {
+      "interval": {
+        "high": 1.0,
+        "low": 0.9059421741627975
+      },
+      "name": "Chunks \u2014 structural",
+      "note": "37 chunks produced",
+      "successes": 37,
+      "total": 37,
+      "value": 1.0
+    },
+    {
+      "interval": {
+        "high": 0.9408670557426799,
+        "low": 0.7202258821599021
+      },
+      "name": "Chunks \u2014 discursive",
+      "note": "32 chunks produced",
+      "successes": 32,
+      "total": 37,
+      "value": 0.8648648648648649
+    },
+    {
+      "interval": {
+        "high": 0.9999999999999998,
+        "low": 0.93982814785791
+      },
+      "name": "Held-out claim recall",
+      "note": "claims in documents marked heldout",
+      "successes": 60,
+      "total": 60,
+      "value": 1.0
+    }
+  ],
+  "macros": {
+    "f1": 0.23333333333333334,
+    "precision": 0.41666666666666663,
+    "recall": 0.26785714285714285
+  }
+}
