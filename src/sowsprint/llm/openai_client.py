@@ -38,7 +38,10 @@ def _llm_timeout(settings: Settings, *, like: Any = None) -> Any:
 
 
 #: Models that reject ``temperature`` and require ``max_completion_tokens``.
-_REASONING_PREFIXES = ("o1", "o3", "o4", "gpt-5")
+#: Models that reject ``max_tokens`` and ``temperature`` and take ``max_completion_tokens``
+#: instead. The list has to be extended when a family moves: an omission does not fail loudly, it
+#: sends a parameter the model does not accept and the call errors only for that model.
+_REASONING_PREFIXES = ("o1", "o3", "o4", "gpt-5", "gpt-6")
 
 
 class OpenAIClient(BaseLLMClient):

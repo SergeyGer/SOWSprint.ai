@@ -87,6 +87,13 @@ PRICE_BOOK: dict[str, ModelPrice] = {
     "gpt-6-luna": ModelPrice(0.10, 0.50, 0.01, "openai"),
     "gpt-6-sol": ModelPrice(2.00, 10.00, 0.20, "openai"),
     "gpt-6-astra": ModelPrice(10.00, 50.00, 1.00, "openai"),
+    # GPT-6.1 family. Prices are the OpenAI base rates: the Bedrock model card lists Commercial
+    # In-Region figures carrying a 10% fee over OpenAI's, which divide back to exactly these.
+    # Short-context rates; above 272K input tokens the vendor doubles them, and this book has no
+    # long-context tier — a run that large would under-report its cost rather than fail.
+    "gpt-6.1-luna": ModelPrice(0.25, 1.25, 0.025, "openai"),
+    "gpt-6.1-terra": ModelPrice(1.00, 5.00, 0.05, "openai"),
+    "gpt-6.1-sol": ModelPrice(2.00, 10.00, 0.10, "openai"),
     "gpt-5.6-luna": ModelPrice(0.20, 1.20, 0.02, "openai"),
     "gpt-5.6-terra": ModelPrice(2.00, 12.00, 0.20, "openai"),
     "gpt-5.6-sol": ModelPrice(4.00, 20.00, 0.40, "openai"),

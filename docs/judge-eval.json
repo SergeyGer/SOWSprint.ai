@@ -1,0 +1,91 @@
+{
+  "classes": [
+    {
+      "f1": 0.9787234042553191,
+      "label": "blocked",
+      "precision": 1.0,
+      "precision_interval": {
+        "high": 1.0,
+        "low": 0.8568833815495731
+      },
+      "predicted": 23,
+      "recall": 0.9583333333333334,
+      "recall_interval": {
+        "high": 0.9926065438344942,
+        "low": 0.7975819352134406
+      },
+      "support": 24
+    },
+    {
+      "f1": 0.0,
+      "label": "passed",
+      "precision": 0.0,
+      "precision_interval": {
+        "high": 0.7934506856227626,
+        "low": 0.0
+      },
+      "predicted": 1,
+      "recall": 0.0,
+      "recall_interval": {
+        "high": 1.0,
+        "low": 0.0
+      },
+      "support": 0
+    }
+  ],
+  "disclosure": {
+    "cost_usd": 0.107165,
+    "expert_reviewed": false,
+    "fixture": "deterministic sample of 24 clause(s) from data/corpus/cuad_v1.json",
+    "limitations": [
+      "The judge and the deterministic Critic are compared with **each other**, not with a lawyer. Agreement measures whether two automated readings of the same text concur; it does not measure whether either is right.",
+      "**The comparison is not symmetric, and the agreement figure must be read with that in mind.** The sample is drawn from the bundled corpus of contract clauses, while the deterministic Critic compares against the SOW template the Architect produces \u2014 so it is being asked a question its rules were not written for and blocks nearly everything. The judge, which reads the text, does not have that handicap. A low agreement figure here measures the mismatch of domains as much as any difference in judgement.",
+      "Findings raised: 27 by the judge across 24 clause(s), 24 by the deterministic rules over the same clauses. Median latency 10,976 ms; total cost $0.1072."
+    ],
+    "model": "gpt-6.1-terra",
+    "prompt_version": "",
+    "provenance": "bundled corpus, sampled deterministically",
+    "provider": "openai",
+    "sample_size": 24
+  },
+  "figures": [
+    {
+      "interval": {
+        "high": 1.0,
+        "low": 0.8620237953250198
+      },
+      "name": "Judge returned a verdict",
+      "note": "calls that produced a parsable CritiqueReport",
+      "successes": 24,
+      "total": 24,
+      "value": 1.0
+    },
+    {
+      "interval": {
+        "high": 0.9075517464714814,
+        "low": 0.5952954674681133
+      },
+      "name": "Judge produced at least one finding",
+      "note": "median latency 10,976 ms",
+      "successes": 19,
+      "total": 24,
+      "value": 0.7916666666666666
+    },
+    {
+      "interval": {
+        "high": 0.9926065438344942,
+        "low": 0.7975819352134406
+      },
+      "name": "Agreement with the deterministic Critic",
+      "note": "same passed/blocked verdict \u2014 see the asymmetry note",
+      "successes": 23,
+      "total": 24,
+      "value": 0.9583333333333334
+    }
+  ],
+  "macros": {
+    "f1": 0.48936170212765956,
+    "precision": 0.5,
+    "recall": 0.4791666666666667
+  }
+}
