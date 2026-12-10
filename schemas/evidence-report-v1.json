@@ -1,0 +1,180 @@
+{
+  "$id": "https://sowsprint.ai/schemas/evidence-report/v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "claims": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          },
+          "clause_id": {
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "chunk_id": {
+                  "type": "string"
+                },
+                "citation": {
+                  "type": "string"
+                },
+                "excerpt": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "usable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "chunk_id",
+                "citation",
+                "usable"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "evidence_class": {
+            "type": "string"
+          },
+          "excerpt_digest": {
+            "type": "string"
+          },
+          "modality": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "status": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "clause_id",
+          "status",
+          "evidence_class",
+          "modality",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "corpus": {
+      "type": "string"
+    },
+    "integrity": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "sha256",
+          "type": "string"
+        },
+        "digest": {
+          "minLength": 16,
+          "type": "string"
+        }
+      },
+      "required": [
+        "algorithm",
+        "digest"
+      ],
+      "type": "object"
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "profile": {
+      "enum": [
+        "full",
+        "redacted"
+      ],
+      "type": "string"
+    },
+    "report_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "run_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "snapshot_digest": {
+      "minLength": 8,
+      "type": "string"
+    },
+    "snapshot_hash": {
+      "type": "string"
+    },
+    "summary": {
+      "additionalProperties": false,
+      "properties": {
+        "by_status": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "claims": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "claims",
+        "by_status"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "report_id",
+    "run_id",
+    "revision",
+    "snapshot_hash",
+    "snapshot_digest",
+    "profile",
+    "corpus",
+    "jurisdiction",
+    "claims",
+    "summary",
+    "limitations",
+    "integrity"
+  ],
+  "title": "SOWSprint evidence report",
+  "type": "object"
+}

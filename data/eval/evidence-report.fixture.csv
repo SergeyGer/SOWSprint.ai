@@ -1,0 +1,4 @@
+claim_id,clause_id,status,evidence_class,modality,roles,rationale,evidence_count
+c1-1,c1,supported,stated,mandatory,obligation|definition,evidence covers the claim,1
+c2-1,c2,contradicted,stated,mandatory,obligation,the corpus states 60 days for this obligation,2
+c3-1,c3,missing_evidence,stated,mandatory,obligation,no passage in the corpus addresses a liability cap,0

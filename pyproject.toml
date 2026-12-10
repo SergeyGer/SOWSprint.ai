@@ -46,6 +46,8 @@ docx = [
   "python-docx>=1.1.0,<2.0.0",
 ]
 dev = [
+  # Validating a published JSON Schema against the fixture. A schema nobody validates is a document.
+  "jsonschema>=4.23.0",
   "pytest>=8.3.3",
   "pytest-asyncio>=0.24.0",
   "pytest-cov>=6.0.0",
