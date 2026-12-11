@@ -41,13 +41,13 @@ python -m pytest tests/ -q
 
 | Figure | Value |
 | :-- | --: |
-| Macro-F1 across six verdict classes | **0.23** |
-| Evidence document recovered | **175/180 (97.2%)** |
-| Cases correct | 92/240 (38.3%) |
+| Macro-F1 across six verdict classes | **0.38** (0.23 before RAG-107) |
+| Evidence document recovered | **180/180 (100%)** |
+| Cases correct | 145/240 (60.4%) |
 
-**Retrieval is not the problem.** The verifier finds the right passage and decides badly about it;
-`unsupported` absorbs 69 predictions against 20 true cases. This replicates an earlier fixture result,
-so it is a property of the system rather than of one test set.
+**The original 0.23 was two problems wearing one number.** Forty of fifty-five contradiction cases were
+mislabelled — the claim equalled its own evidence — and the verifier could not detect negations. RAG-107
+fixed both: `CONTRADICTED` F1 went 0.21 -> 0.91 and `SUPPORTED` 0.62 -> 0.88.
 
 ### The cloud judge, measured rather than assumed
 

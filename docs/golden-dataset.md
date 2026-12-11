@@ -42,12 +42,12 @@ called and nothing is mocked.
 
 | Figure | Value |
 | :-- | --: |
-| Cases correct | 92 / 240 (**38.3%**) |
+| Cases correct | 145 / 240 (**60.4%**) |
 | **Evidence document recovered** | **175 / 180 (97.2%)** |
-| **Macro-F1 across 6 classes** | **0.23** |
+| **Macro-F1 across 6 classes** | **0.38** |
 
-**The previously published 0.23 was not a fixture artefact — it reproduces on a 240-case benchmark
-over a real corpus.**
+**0.23 was not the whole story: 40 of 55 contradiction cases were mislabelled** (see below). RAG-107
+corrected the labels and the verifier, and the same benchmark now measures **0.38**.
 
 ### Per class
 
@@ -115,3 +115,61 @@ Writes `data/golden/claims.jsonl` (the dataset), `docs/golden-benchmark.md` and 
 | Claim extraction P/R/F1 | the benchmark measures verdicts, not the extraction step |
 | Span exactness as a figure | quotes are stored and tested; the metric is not yet published |
 | The `Fully Local` mode run | the benchmark runs over the offline path only |
+
+---
+
+## RAG-107: the 0.23 was partly a labelling defect
+
+The first measurement published **0.23**. Two problems were hiding in that number.
+
+### Forty of fifty-five contradiction cases were mislabelled
+
+The generator built a contradiction by altering a sentence. When the sentence contained no quantity and
+no invertible phrase, it returned the sentence **unchanged** and labelled it `CONTRADICTED` anyway:
+
+```
+claim:  "This policy covers customer records held in production, backup and archive systems"
+quote:  "This policy covers customer records held in production, backup and archive systems"
+label:  CONTRADICTED
+```
+
+The verifier called those `SUPPORTED` and it was right. **The benchmark was reporting a verifier failure
+that was its own defect.**
+
+The generator now builds contradictions only from alterable sentences — a quantity to change or a phrase
+to invert (`prohibited` ↔ `permitted`, `required` ↔ `optional`, `shall` ↔ `shall not`, `tolerated` ↔
+`forbidden`) — and a test asserts no contradiction case equals its evidence.
+
+### The verifier could not see a negation
+
+`contradicts()` compared **quantities only**. "Authentication is logged" against "authentication is not
+logged" is the clearest contradiction there is, and it was read as support.
+
+### The retriever was unscoped
+
+The harness searched all three customers' documents at once, so every customer's retention period
+disagreed with every other's and the conflict rule fired on a corpus no deployment has. The benchmark now
+retrieves from one customer's corpus, as the scoped ingestion does.
+
+## The current figures
+
+| Figure | Before | After |
+| :-- | --: | --: |
+| Cases correct | 92/240 (38.3%) | **145/240 (60.4%)** |
+| Macro-F1 | 0.23 | **0.38** |
+| `CONTRADICTED` F1 | 0.21 | **0.91** |
+| `SUPPORTED` F1 | 0.62 | **0.88** |
+| `NOT_FOUND` recall | 0.07 | 0.07 |
+| `CONFLICTING_EVIDENCE` recall | 0.00 | 0.00 |
+| `NOT_APPLICABLE` recall | 0.00 | 0.00 |
+
+### What still does not work
+
+| Class | Why it remains unreachable |
+| :-- | :-- |
+| `CONFLICTING_EVIDENCE` | the conflict cases carry a claim whose best passage scores below the support bar, so they fall to `REQUIRES_REVIEW` |
+| `NOT_APPLICABLE` | a claim naming another customer cannot be detected from a **scoped** corpus: the evidence all belongs to the right customer, and the verifier has no customer registry |
+| `NOT_FOUND` | absence and "on topic but insufficient" still overlap; 33 of 45 land in `REQUIRES_REVIEW` |
+
+**Two of six classes remain at zero recall.** The macro average includes them, which is why it is 0.38
+and not higher: the class that never fires is the one the average exists to expose.

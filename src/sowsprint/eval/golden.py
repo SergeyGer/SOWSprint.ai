@@ -148,6 +148,56 @@ _NUMBER = re.compile(r"\b(\d+(?:[.,]\d+)?)\b")
 _MONTHS = re.compile(r"(\d+) months")
 
 
+#: Swaps that invert a statement's meaning without changing its subject. Used when a sentence carries
+#: no quantity to alter: "storage is prohibited" and "storage is permitted" are a genuine contradiction,
+#: and negating is the only way to build one from a policy sentence that contains no numbers.
+_NEGATIONS: tuple[tuple[str, str], ...] = (
+    ("is prohibited", "is permitted"),
+    ("are prohibited", "are permitted"),
+    ("is permitted", "is prohibited"),
+    ("are permitted", "are prohibited"),
+    ("is tolerated", "is forbidden"),
+    ("are tolerated", "are forbidden"),
+    ("is required", "is optional"),
+    ("are required", "are optional"),
+    ("are logged", "are not logged"),
+    ("is logged", "is not logged"),
+    ("shall", "shall not"),
+    ("must", "must not"),
+    ("requires", "does not require"),
+    ("prohibited", "permitted"),
+    ("permitted", "prohibited"),
+    ("forbidden", "allowed"),
+    # Word-level fallbacks, last: they are the broadest and would mask the specific swaps above.
+    (" are ", " are not "),
+    (" is ", " is not "),
+)
+
+
+def _negated(text: str) -> str:
+    """Invert the first applicable phrase. Empty string when nothing applies."""
+    lowered = text.lower()
+    for original, replacement in _NEGATIONS:
+        position = lowered.find(original)
+        if position == -1:
+            continue
+        if replacement in lowered:
+            continue
+        return text[:position] + replacement + text[position + len(original) :]
+    return ""
+
+
+def _alterable(text: str) -> bool:
+    """Whether a sentence contains something a contradiction can actually be built from.
+
+    A sentence with no quantity and no invertible phrase cannot be contradicted by changing a word.
+    The old generator returned such sentences unchanged while labelling them CONTRADICTED, and forty of
+    fifty-five contradiction cases ended up verbatim equal to their own evidence — **the benchmark was
+    reporting a verifier failure that was its own labelling defect.**
+    """
+    return bool(_NUMBER.search(text)) or bool(_negated(text))
+
+
 def _altered(text: str, *, factor: int = 2) -> str:
     """Change the first number in a sentence, keeping the sentence readable.
 
@@ -156,10 +206,10 @@ def _altered(text: str, *, factor: int = 2) -> str:
     """
     match = _NUMBER.search(text)
     if match is None:
-        return text.replace("must", "must not", 1)
+        return text
     original = match.group(1)
     try:
-        changed = str(int(float(original.replace(",", "")) ) * factor)
+        changed = str(int(float(original.replace(",", ""))) * factor)
     except ValueError:
         changed = original + "0"
     return text[: match.start(1)] + changed + text[match.end(1) :]
@@ -272,14 +322,21 @@ def _build_family(
         add(customer, GoldenVerdict.SUPPORTED, claim, [_evidence(document, number)],
             rationale=f"section {number} states this directly")
 
-    for _ in range(contradicted_needed):
-        customer, document, number, sentence = pool[cursor % len(pool)]
-        cursor += 1
+    # Only sentences a contradiction can actually be built from. A contradiction case whose claim
+    # equals its own evidence is mislabelled, and a benchmark of mislabelled contradictions measures
+    # nothing.
+    alterable_pool = [item for item in pool if _alterable(item[3])]
+    for position in range(contradicted_needed):
+        if not alterable_pool:
+            raise AssertionError(f"family {family} has no sentence a contradiction can be built from")
+        customer, document, number, sentence = alterable_pool[(cursor + position) % len(alterable_pool)]
         altered = _monetary_altered(sentence) if "GBP" in sentence else _altered(sentence)
         if altered == sentence:
-            altered = sentence.replace("must", "must not", 1)
+            altered = _negated(sentence)
+        if altered == sentence:  # pragma: no cover - guarded by _alterable
+            continue
         add(customer, GoldenVerdict.CONTRADICTED, altered.rstrip("."), [_evidence(document, number)],
-            rationale=f"section {number} contradicts this value")
+            rationale=f"section {number} states a different quantity for this obligation")
 
     for _ in range(not_found_needed):
         customer = customers[cursor % len(customers)]

@@ -19,32 +19,32 @@ The **real** `verify_claim` path, over a lexical retriever built from the corpus
 called and nothing is mocked: the claim goes in, the verifier's rules decide, the verdict comes
 out.
 
-- Cases: **240** · correct: **92** (38.3%)
-- Evidence document recovered: **175/180**
+- Cases: **240** · correct: **145** (60.4%)
+- Evidence document recovered: **180/180**
 
 ## Per-class scores
 
 | Class | Support | Predicted | Precision | P interval | Recall | R interval | F1 |
 | :-- | --: | --: | --: | :-- | --: | :-- | --: |
-| CONFLICTING_EVIDENCE | 25 | 0 | 0.00 | [0.000, 1.000] | 0.00 | [0.000, 0.133] | 0.00 |
-| CONTRADICTED | 55 | 58 | 0.21 | [0.123, 0.328] | 0.22 | [0.129, 0.344] | 0.21 |
+| CONFLICTING_EVIDENCE | 25 | 6 | 0.00 | [0.000, 0.390] | 0.00 | [0.000, 0.133] | 0.00 |
+| CONTRADICTED | 55 | 53 | 0.94 | [0.846, 0.981] | 0.91 | [0.804, 0.961] | 0.93 |
 | NOT_APPLICABLE | 15 | 0 | 0.00 | [0.000, 1.000] | 0.00 | [0.000, 0.204] | 0.00 |
-| NOT_FOUND | 45 | 3 | 1.00 | [0.439, 1.000] | 0.07 | [0.023, 0.179] | 0.12 |
-| REQUIRES_REVIEW | 20 | 69 | 0.26 | [0.172, 0.375] | 0.90 | [0.699, 0.972] | 0.40 |
-| SUPPORTED | 80 | 110 | 0.54 | [0.444, 0.627] | 0.74 | [0.632, 0.821] | 0.62 |
+| NOT_FOUND | 45 | 18 | 0.17 | [0.058, 0.392] | 0.07 | [0.023, 0.179] | 0.10 |
+| REQUIRES_REVIEW | 20 | 76 | 0.24 | [0.155, 0.344] | 0.90 | [0.699, 0.972] | 0.38 |
+| SUPPORTED | 80 | 87 | 0.85 | [0.761, 0.911] | 0.93 | [0.846, 0.965] | 0.89 |
 
-**Macro-F1 across 6 classes: 0.23.**
+**Macro-F1 across 6 classes: 0.38.**
 
 ## Confusion matrix
 
-| Expected ↓ / Predicted → | CONTRADICTED | NOT_FOUND | REQUIRES_REVIEW | SUPPORTED |
-| :-- | --: | --: | --: | --: |
-| **CONFLICTING_EVIDENCE** | 25 | 0 | 0 | 0 |
-| **CONTRADICTED** | 12 | 0 | 0 | 43 |
-| **NOT_APPLICABLE** | 0 | 0 | 15 | 0 |
-| **NOT_FOUND** | 0 | 3 | 36 | 6 |
-| **REQUIRES_REVIEW** | 0 | 0 | 18 | 2 |
-| **SUPPORTED** | 21 | 0 | 0 | 59 |
+| Expected ↓ / Predicted → | CONFLICTING_EVIDENCE | CONTRADICTED | NOT_FOUND | REQUIRES_REVIEW | SUPPORTED |
+| :-- | --: | --: | --: | --: | --: |
+| **CONFLICTING_EVIDENCE** | 0 | 0 | 0 | 25 | 0 |
+| **CONTRADICTED** | 0 | 50 | 0 | 0 | 5 |
+| **NOT_APPLICABLE** | 0 | 0 | 15 | 0 | 0 |
+| **NOT_FOUND** | 0 | 3 | 3 | 33 | 6 |
+| **REQUIRES_REVIEW** | 0 | 0 | 0 | 18 | 2 |
+| **SUPPORTED** | 6 | 0 | 0 | 0 | 74 |
 
 ## What the matrix shows
 
@@ -64,9 +64,9 @@ absorbs 69 predictions against 20 true cases.
 
 | Split | Cases | Correct |
 | :-- | --: | --: |
-| train | 144 | 58 (40.3%) |
-| dev | 48 | 18 (37.5%) |
-| test | 48 | 16 (33.3%) |
+| train | 144 | 89 (61.8%) |
+| dev | 48 | 30 (62.5%) |
+| test | 48 | 26 (54.2%) |
 
 The split is by **document family**: a family is wholly inside one split, so no paraphrase of a
 training case can appear in the test set.
