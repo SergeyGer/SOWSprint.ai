@@ -126,11 +126,8 @@ def measure(concurrency_levels: list[int] | None = None) -> list[Measurement]:
 
     for level in levels:
         started = time.monotonic()
-        peak_kb = 0.0
-        cpu_total = 0.0
         if level == 1:
-            peak, wall, cpu, status = _run_worker(AUDIT)
-            peak_kb, cpu_total = peak, cpu
+            peak_kb, wall, cpu_total, status = _run_worker(AUDIT)
         else:
             # Concurrent audits in separate processes: the aggregate peak is what the host must
             # carry, and it is not the single-run peak multiplied by the level.
