@@ -41,9 +41,9 @@ python -m pytest tests/ -q
 
 | Figure | Value |
 | :-- | --: |
-| Macro-F1 across six verdict classes | **0.38** (0.23 before RAG-107) |
+| Macro-F1 across six verdict classes | **0.71** (0.23 at release, 0.38 after RAG-107) |
 | Evidence document recovered | **180/180 (100%)** |
-| Cases correct | 145/240 (60.4%) |
+| Cases correct | 183/240 (76.2%) |
 
 **The original 0.23 was two problems wearing one number.** Forty of fifty-five contradiction cases were
 mislabelled — the claim equalled its own evidence — and the verifier could not detect negations. RAG-107
