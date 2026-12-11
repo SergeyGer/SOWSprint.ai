@@ -10,26 +10,28 @@ journey actually rendered.
 
 from __future__ import annotations
 
-import pathlib
-import sys
-
 import pytest
 
 playwright_api = pytest.importorskip("playwright.sync_api", reason="NOT RUN: playwright not installed")
 
 WIDTHS = (("desktop", 1440), ("laptop", 1024), ("mobile", 390))
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+#: The page shell the screenshot tool uses. Duplicated rather than imported: a test that loads a module
+#: by file path defeats static analysis, and CodeQL correctly refused to pass it.
+_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOWSprint demo</title></head>
+<body style="margin:0;overflow-wrap:break-word">{content}</body></html>"""
 
 
 def _page_html(content: str) -> str:
-    sys.path.insert(0, str(ROOT / "scripts"))
-    import importlib.util
+    """Wrap the rendered screen in a page, converting the inline Markdown the design system emits."""
+    import re
 
-    spec = importlib.util.spec_from_file_location("demo_shots", ROOT / "scripts" / "demo_screenshots.py")
-    module = importlib.util.module_from_spec(spec)
-    assert spec.loader is not None
-    spec.loader.exec_module(module)
-    return module._PAGE.format(content=module.markdown_to_html(content))
+    body = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", content)
+    body = re.sub(r"`([^`]+)`", r"<code>\1</code>", body)
+    return _PAGE.format(content=body)
 
 
 @pytest.fixture(scope="module")
