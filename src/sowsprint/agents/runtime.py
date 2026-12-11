@@ -35,6 +35,7 @@ from ..models import (
 )
 from ..observability.logging import bind_run, get_logger
 from ..rag.pipeline import RagPipeline, get_pipeline
+from ..storage.scoping import thread_id
 from ..telemetry import tracker
 from ..tools.registry import ToolRegistry, build_default_registry
 from .graph import build_graph
@@ -146,6 +147,7 @@ class ScopingSession:
         checkpointer: Any | None = None,
         run_id: str | None = None,
         owner_id: str = "",
+        customer_scope: Any = None,
     ) -> None:
         self.session_id = session_id
         #: Who owns this run. Defaults to the session, which is unique per connection; the
@@ -154,6 +156,10 @@ class ScopingSession:
         self.owner_id = owner_id or session_id
         self.settings = settings or get_settings()
         self.run_id = run_id or f"run-{uuid.uuid4().hex[:12]}"
+        #: The customer this run belongs to. `None` means the caller did not scope the run, which is
+        #: how every pre-scoping caller behaves; the checkpoint then keeps its bare run id and the
+        #: residual risk is documented rather than hidden.
+        self.customer_scope = customer_scope
         self.started_at = datetime.utcnow()
 
         self.client = client or get_session_client(session_id, self.settings)
@@ -192,7 +198,7 @@ class ScopingSession:
         self.store = getattr(self.settings, "run_store", None)
         self.graph = build_graph(self.nodes, checkpointer=checkpointer)
         self._config: dict[str, Any] = {
-            "configurable": {"thread_id": self.run_id},
+            "configurable": {"thread_id": thread_id(self.customer_scope, self.run_id)},
             "recursion_limit": 60,
         }
         self._last_state: GraphState = {}

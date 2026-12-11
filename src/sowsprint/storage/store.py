@@ -26,6 +26,8 @@ an ISO string, which sorts lexicographically because the format is fixed-width.
 
 from __future__ import annotations
 
+import contextlib
+
 import json
 import sqlite3
 import uuid
@@ -55,6 +57,7 @@ SCHEMA: tuple[str, ...] = (
         current_version   INTEGER NOT NULL DEFAULT 1,
         publication_mode  TEXT NOT NULL DEFAULT 'dry_run',
         jurisdiction      TEXT NOT NULL DEFAULT 'EU',
+        customer_scope    TEXT NOT NULL DEFAULT '',
         brief             TEXT NOT NULL DEFAULT '',
         halt_reason       TEXT NOT NULL DEFAULT '',
         created_at        TEXT NOT NULL,
@@ -170,6 +173,10 @@ class RunRecord:
     current_version: int = 1
     publication_mode: str = "dry_run"
     jurisdiction: str = "EU"
+    #: The customer this run belongs to (`workspace/customer`), empty for records written before
+    #: scoping existed. A record without a scope cannot be protected retroactively; a record with one
+    #: fails closed on an unscoped read.
+    customer_scope: str = ""
     brief: str = ""
     halt_reason: str = ""
     created_at: str = field(default_factory=utcnow)
@@ -331,6 +338,30 @@ class RunStore:
         with self._cursor() as cursor:
             for statement in SCHEMA:
                 cursor.execute(statement)
+            self._add_missing_columns(cursor)
+
+    def _add_missing_columns(self, cursor: Any) -> None:
+        """Bring an existing database up to the current schema, idempotently.
+
+        `CREATE TABLE IF NOT EXISTS` does nothing to a table that already exists, so a new column is
+        invisible on every database created before it — which is every deployment that upgrades. A
+        migration that only works on a fresh install is a migration that works where it is not needed.
+
+        Each column is added only when absent, so boot costs one read per column and a second boot
+        changes nothing.
+        """
+        additions = (
+            ("runs", "customer_scope", "TEXT NOT NULL DEFAULT ''"),
+        )
+        for table, column, definition in additions:
+            try:
+                cursor.execute(f"SELECT {column} FROM {table} LIMIT 1")
+            except Exception:
+                # The column is absent (sqlite raises OperationalError, postgres UndefinedColumn).
+                # Adding it is the migration; anything else would be a schema this code does not know.
+                # A concurrent process may have added it between the check and the alter.
+                with contextlib.suppress(Exception):
+                    cursor.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
 
     # ------------------------------------------------------------------ runs
     def save_run(self, run: RunRecord, *, touch: bool = True) -> None:
@@ -354,18 +385,49 @@ class RunStore:
         with self._cursor() as cursor:
             cursor.execute(sql, [*values, *[getattr(run, c) for c in columns if c != "run_id"]])
 
-    def get_run(self, run_id: str) -> RunRecord | None:
+    def get_run(self, run_id: str, *, scope: Any = None) -> RunRecord | None:
+        """Read one run, refusing when the record belongs to a scope the caller does not name.
+
+        `scope` is a `CustomerScope` or `None`. A record carrying a scope requires a matching caller;
+        an unscoped read of a scoped record fails closed rather than succeeding quietly, because that
+        quiet success is the shape of the leak this guards against.
+
+        Records written before scoping have no scope and remain readable by id. That is a residual
+        risk, documented rather than hidden: a legacy record cannot be protected retroactively, and
+        claiming otherwise would be worse than the risk.
+        """
+        from .scoping import check
+
         with self._cursor() as cursor:
             cursor.execute(self._sql("SELECT * FROM runs WHERE run_id = ?"), (run_id,))
             row = cursor.fetchone()
-        return RunRecord(**dict(row)) if row else None
+        if row is None:
+            return None
+        record = RunRecord(**dict(row))
+        check(getattr(record, "customer_scope", ""), scope, what=f"run {run_id}")
+        return record
 
-    def list_runs(self, *, owner_id: str = "", limit: int = 50) -> list[RunRecord]:
+    def list_runs(self, *, owner_id: str = "", scope: Any = None, limit: int = 50) -> list[RunRecord]:
+        """List runs, optionally restricted to one customer scope.
+
+        The scope filter is applied in SQL rather than after the fact: a filter that runs after the
+        rows are loaded is a filter that can be forgotten by the next caller, and the rows have
+        already crossed the boundary by then.
+        """
         sql = "SELECT * FROM runs"
         params: list[Any] = []
+        clauses: list[str] = []
         if owner_id:
-            sql += " WHERE owner_id = ? OR reviewer_id = ?"
+            clauses.append("(owner_id = ? OR reviewer_id = ?)")
             params += [owner_id, owner_id]
+        if scope is not None:
+            from .scoping import CustomerScope
+
+            key = scope.key if isinstance(scope, CustomerScope) else str(scope)
+            clauses.append("customer_scope = ?")
+            params.append(key)
+        if clauses:
+            sql += " WHERE " + " AND ".join(clauses)
         sql += f" ORDER BY updated_at DESC LIMIT {int(limit)}"
         with self._cursor() as cursor:
             cursor.execute(self._sql(sql), tuple(params))
