@@ -118,7 +118,20 @@ class TestTheCommittedDataset:
     def test_every_line_is_valid_json_with_the_contract_fields(self) -> None:
         for line in DATASET.read_text(encoding="utf-8").strip().splitlines():
             payload = json.loads(line)
-            for field in ("case_id", "customer_id", "claim", "expected_status", "evidence", "family", "split"):
+            # The FIN-503 record contract: every field a reader needs to check the label later.
+            for field in (
+                "case_id",
+                "family_id",
+                "split",
+                "source_snapshot",
+                "customer_scope",
+                "clause_id",
+                "claim_text",
+                "claim_type",
+                "expected_status",
+                "evidence",
+                "reviewer",
+            ):
                 assert field in payload
 
     def test_the_committed_dataset_matches_a_fresh_build(self) -> None:

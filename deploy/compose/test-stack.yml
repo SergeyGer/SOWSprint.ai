@@ -1,0 +1,54 @@
+# Isolated Qdrant and PostgreSQL for FIN-501 / FIN-502 integration evidence.
+#
+# Why a separate compose project
+# ------------------------------
+# The host also runs the harness web UI, Caddy and an Ollama instance. This stack has its own project
+# name, its own volume prefix and its own ports, so bringing it up or tearing it down cannot touch
+# anything else. Ports bind to 127.0.0.1 only: a test database has no business on a public interface.
+#
+# Every credential here is a throwaway fixture, not a secret: the stack listens on loopback and the
+# volumes are deleted by `down -v`. A real deployment supplies its own and this file is not used for it.
+name: sowsprint-test-stack
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    container_name: sowsprint-test-qdrant
+    ports:
+      - "127.0.0.1:16333:6333"
+      - "127.0.0.1:16334:6334"
+    volumes:
+      - sowsprint-test-qdrant:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__HTTP_PORT: "6333"
+      QDRANT__LOG_LEVEL: "warn"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: "no"
+
+  postgres:
+    image: postgres:16.4-alpine
+    container_name: sowsprint-test-postgres
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - sowsprint-test-postgres:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: sowsprint_test
+      POSTGRES_PASSWORD: sowsprint_test_only
+      POSTGRES_DB: sowsprint_test
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sowsprint_test -d sowsprint_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: "no"
+
+volumes:
+  sowsprint-test-qdrant:
+    name: sowsprint-test-qdrant
+  sowsprint-test-postgres:
+    name: sowsprint-test-postgres
