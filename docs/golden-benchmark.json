@@ -1,6 +1,6 @@
 {
   "cases": 240,
-  "correct": 145,
+  "correct": 184,
   "disclosure": {
     "counts": {
       "CONFLICTING_EVIDENCE": 25,
@@ -26,23 +26,25 @@
   "evidence_total": 180,
   "matrix": {
     "CONFLICTING_EVIDENCE": {
-      "REQUIRES_REVIEW": 25
+      "CONFLICTING_EVIDENCE": 25
     },
     "CONTRADICTED": {
       "CONTRADICTED": 50,
       "SUPPORTED": 5
     },
     "NOT_APPLICABLE": {
-      "NOT_FOUND": 15
+      "NOT_APPLICABLE": 15
     },
     "NOT_FOUND": {
+      "CONFLICTING_EVIDENCE": 3,
       "CONTRADICTED": 3,
       "NOT_FOUND": 3,
-      "REQUIRES_REVIEW": 33,
+      "REQUIRES_REVIEW": 30,
       "SUPPORTED": 6
     },
     "REQUIRES_REVIEW": {
-      "REQUIRES_REVIEW": 18,
+      "CONFLICTING_EVIDENCE": 1,
+      "REQUIRES_REVIEW": 17,
       "SUPPORTED": 2
     },
     "SUPPORTED": {
@@ -56,8 +58,8 @@
     "train": 144
   },
   "split_correct": {
-    "dev": 30,
-    "test": 26,
-    "train": 89
+    "dev": 39,
+    "test": 33,
+    "train": 112
   }
 }

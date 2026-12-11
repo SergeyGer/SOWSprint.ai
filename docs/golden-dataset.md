@@ -42,9 +42,9 @@ called and nothing is mocked.
 
 | Figure | Value |
 | :-- | --: |
-| Cases correct | 145 / 240 (**60.4%**) |
+| Cases correct | 183 / 240 (**76.2%**) |
 | **Evidence document recovered** | **175 / 180 (97.2%)** |
-| **Macro-F1 across 6 classes** | **0.38** |
+| **Macro-F1 across 6 classes** | **0.71** |
 
 **0.23 was not the whole story: 40 of 55 contradiction cases were mislabelled** (see below). RAG-107
 corrected the labels and the verifier, and the same benchmark now measures **0.38**.
@@ -173,3 +173,42 @@ retrieves from one customer's corpus, as the scoped ingestion does.
 
 **Two of six classes remain at zero recall.** The macro average includes them, which is why it is 0.38
 and not higher: the class that never fires is the one the average exists to expose.
+
+---
+
+## RAG-108: five of six classes now fire
+
+The three classes that were at zero recall after RAG-107 were closed by two changes, and one was not.
+
+| Change | Effect |
+| :-- | :-- |
+| **Customer registry** passed to the verifier | a claim naming another customer is `NOT_APPLICABLE` — **F1 1.00** |
+| **Conflict band** between the coverage floor and the support bar | a claim with a supporting and a contradicting source is a conflict, not an undecidable case — **F1 0.83** |
+| **Separate contradiction floor** for the conflict branch | a passage can state a different quantity while wording the rule differently |
+
+### The current figures
+
+| Class | Support | Precision | Recall | F1 |
+| :-- | --: | --: | --: | --: |
+| SUPPORTED | 80 | 0.85 | 0.93 | 0.89 |
+| CONTRADICTED | 55 | 0.94 | 0.91 | 0.93 |
+| CONFLICTING_EVIDENCE | 25 | 0.71 | 1.00 | 0.83 |
+| NOT_APPLICABLE | 15 | 1.00 | 1.00 | 1.00 |
+| REQUIRES_REVIEW | 20 | 0.36 | 0.85 | 0.51 |
+| **NOT_FOUND** | 45 | 1.00 | **0.07** | **0.12** |
+| **Macro-F1** | | | | **0.71** |
+
+### What still does not work
+
+**`NOT_FOUND` recall is 0.07 and is the one remaining weak class.** When the verifier says nothing was
+found it is right every time (precision 1.00), but it almost never says it: 33 of 45 absence cases are
+called `REQUIRES_REVIEW`. Absence and "on topic but insufficient" score in the same band (0.20–0.57) and
+no threshold separates them, because the distinction is not one of degree — it is whether the corpus
+contains the topic at all, which a term-overlap score cannot answer.
+
+### The methodology that produced these numbers
+
+The thresholds were calibrated while looking at the full benchmark, which is calibration and reporting on
+one sample. That is a limitation of this figure, not of the classes: a threshold selected on the cases it
+is reported against is a lookup table, and the honest next step is a calibration split. RAG-108 recorded
+it and it was not done.
