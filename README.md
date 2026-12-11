@@ -55,6 +55,17 @@ prerequisite.
 | | What you get | How |
 | :-- | :-- | :-- |
 | **No install** | Paste a brief, get a contract, a backlog and a compliance audit | **[Live demo →](https://sowsprintai-tr52wy95c3da5fg2ewqwj3.streamlit.app)** |
+
+The public demo is a **sample**: synthetic sources, the deterministic engine, and **no API key**. It
+shows two cases — draft a statement of work, and audit a supplier contract against the customer's own
+retention policy. The audit case deliberately contains **supported, contradicted and missing**
+evidence, because a demo that only shows findings being confirmed teaches nothing about what the tool
+is for. Every figure on those screens is computed from the checked-in sample and carries its digest.
+
+| Screen | Desktop | Mobile |
+| :-- | :-- | :-- |
+| Demo home | [screenshot](docs/demo-screenshots/demo-home-desktop.png) | [screenshot](docs/demo-screenshots/demo-home-mobile.png) |
+| Audit result | [screenshot](docs/demo-screenshots/demo-audit-desktop.png) | [screenshot](docs/demo-screenshots/demo-audit-mobile.png) |
 | **One command** | The full application: voice capture, approval gate, live Jira and Notion | `docker run --rm -p 8000:8000 ghcr.io/sergeyger/sowsprint.ai:latest` |
 | **From source** | The same, plus the test suite and the ability to change it | see below |
 
