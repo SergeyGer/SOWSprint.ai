@@ -27,7 +27,6 @@ an ISO string, which sorts lexicographically because the format is fixed-width.
 from __future__ import annotations
 
 import contextlib
-
 import json
 import sqlite3
 import uuid
