@@ -159,7 +159,6 @@ class GoldenCase:
 
 
 _NUMBER = re.compile(r"\b(\d+(?:[.,]\d+)?)\b")
-_MONTHS = re.compile(r"(\d+) months")
 
 
 #: Swaps that invert a statement's meaning without changing its subject. Used when a sentence carries
