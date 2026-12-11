@@ -1,0 +1,42 @@
+{
+  "cases": 240,
+  "counts": {
+    "CONFLICTING_EVIDENCE": 25,
+    "CONTRADICTED": 55,
+    "NOT_APPLICABLE": 15,
+    "NOT_FOUND": 45,
+    "REQUIRES_REVIEW": 20,
+    "SUPPORTED": 80
+  },
+  "dataset_sha256": "13413861687dcf6386c2c2a10536258701efa954dc98666104928e870a25ad61",
+  "disclosure": {
+    "counts": {
+      "CONFLICTING_EVIDENCE": 25,
+      "CONTRADICTED": 55,
+      "NOT_APPLICABLE": 15,
+      "NOT_FOUND": 45,
+      "REQUIRES_REVIEW": 20,
+      "SUPPORTED": 80
+    },
+    "derived_from": "the generated synthetic customer corpus (DATA-402)",
+    "independent_review": false,
+    "leakage": [],
+    "note": "The labels were generated from the corpus parameter matrix by one reviewer, not labelled independently by two. The specification allows this only if the benchmark says so, and this field is that statement. Agreement between machines and these labels measures whether a verifier reaches the designed conclusion; it does not measure legal correctness.",
+    "reviewers": 1,
+    "split_counts": {
+      "dev": 48,
+      "test": 48,
+      "train": 144
+    },
+    "split_unit": "document family \u2014 a family is wholly inside one split, so no paraphrase of a training case can appear in the test set"
+  },
+  "frequency": "regenerate only by a versioned change to the generator; never edit in place",
+  "frozen": true,
+  "leakage": [],
+  "source_snapshot": "de36b731931dfea08a70f0d298127645",
+  "split": {
+    "dev": 48,
+    "test": 48,
+    "train": 144
+  }
+}
