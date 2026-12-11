@@ -526,3 +526,37 @@ class CorpusLifecycle:
             raise LifecycleError(f"{document_id} is not in this corpus")
         self._authorise(actor, scope, document)
         return document
+
+
+class ScopedCache:
+    """A retrieval cache keyed by scope.
+
+    Why the scope is in the key
+    ---------------------------
+    A cache keyed by query alone serves the first caller's result to everyone who asks the same
+    question afterwards. In a corpus with more than one customer that is a leak that survives a
+    restart, because the cache outlives the process that populated it.
+
+    The key includes the scope **and** the corpus revision, so a cache entry from before a document was
+    retired cannot be served as though the retirement had happened.
+    """
+
+    def __init__(self) -> None:
+        self._entries: dict[tuple[str, str, str, int], Any] = {}
+        self._revision = 0
+
+    def bump(self) -> None:
+        """Invalidate every entry. Called whenever the corpus changes."""
+        self._revision += 1
+
+    def get(self, *, scope: DocumentScope, query: str) -> Any:
+        return self._entries.get((scope.workspace, scope.customer_id, query, self._revision))
+
+    def put(self, *, scope: DocumentScope, query: str, value: Any) -> None:
+        self._entries[(scope.workspace, scope.customer_id, query, self._revision)] = value
+
+    def keys_for(self, scope: DocumentScope) -> list[str]:
+        return [key[2] for key in self._entries if key[0] == scope.workspace and key[1] == scope.customer_id]
+
+    def __len__(self) -> int:
+        return len(self._entries)
