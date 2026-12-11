@@ -92,6 +92,18 @@ The synthetic-defect corpus is cheap to build: mechanical injections (remove a m
 clause, corrupt a citation id, break the payment arithmetic) need no legal expertise and
 produce an unambiguous ground truth.
 
+## Deferred
+
+**Multi-tenancy is a deferred P3 item**, not part of any release milestone. The supported model is
+**single-team, multi-customer**: one installation, one delivery team, several of that team's customers.
+Customer-level isolation is enforced across storage, checkpoints, caches, exports, revision history and
+backup/restore; independent tenant administration, billing and per-tenant infrastructure are out of
+scope. See [Deployment model](Deployment-Model).
+
+Multi-tenancy will be reconsidered only on a demonstrated requirement for multiple independent
+organisations sharing one deployment. Until then, one deployment per organisation is cheaper to operate
+and easier to defend than a tenancy model built speculatively.
+
 ## Later
 
 ### 3. TLS termination
