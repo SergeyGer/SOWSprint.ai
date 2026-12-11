@@ -13,7 +13,7 @@ overview.
 | **Evaluating the product** | [Business case](Business-Case) · [Who it is for](Who-It-Is-For) |
 | **Reviewing the engineering** | [Architecture](Architecture) · [Agent pipeline](Agent-Pipeline) |
 | **Checking the hard parts** | [Compliance-aware RAG](Compliance-RAG) · [Quality assurance](Quality-Assurance) |
-| **Operating it** | [Deployment & operations](Operations) · [Security](Security) |
+| **Operating it** | [Deployment & operations](Operations) · [Deployment model](Deployment-Model) · [Security](Security) |
 | **Planning what comes next** | [Roadmap](Roadmap) · [Corporate LLM](Corporate-LLM) |
 
 ---

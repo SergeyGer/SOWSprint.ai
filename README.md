@@ -263,6 +263,35 @@ flowchart TB
 
 **[Full business case, including where this is the wrong choice →](https://github.com/SergeyGer/SOWSprint.ai/wiki/Business-Case)**
 
+### The deployment model, stated plainly
+
+**SOWSprint is a single-team, multi-customer deployment.** One installation serves one delivery team
+and several of that team's customers. It is **not** multi-tenant software, and it does not claim to be:
+
+| Supported today | Not supported, deferred |
+| :-- | :-- |
+| One delivery team, several customers | Independent organisations sharing one deployment |
+| Customer-scoped documents, runs, exports and histories | Per-tenant administration, onboarding or billing |
+| On-premise or private-cloud deployment | Per-tenant infrastructure or credentials |
+| Deterministic engine with no keys required | Tenant-level isolation guarantees |
+
+**Customer-level isolation is enforced, not assumed.** A run, a document, an export and a clause history
+belong to a customer scope, and a read from another customer's context fails closed:
+
+- the **run store** refuses an unscoped read of a scoped record;
+- the **LangGraph checkpointer** namespaces its thread by scope, so a wrong-scope caller cannot even
+  name the thread;
+- the **corpus lifecycle** raises on cross-scope reads and returns nothing for cross-scope listings;
+- **exports** are scanned for another scope's canary strings;
+- **MCP tools** reach only the bundled synthetic corpus — there is no path to private data.
+
+Records written before scoping existed carry no scope and remain readable by id. **That is a stated
+residual risk** — a legacy record cannot be protected retroactively, and claiming otherwise would be
+worse than the risk.
+
+**[Full deployment and data-boundary documentation →](https://github.com/SergeyGer/SOWSprint.ai/wiki/Deployment-Model)**
+
+
 ---
 
 ## Compliance is the hard part, and it is solved structurally
