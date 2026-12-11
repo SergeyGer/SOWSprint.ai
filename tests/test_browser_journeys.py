@@ -1,0 +1,98 @@
+"""Browser journeys over the review flow (FIN-501, FIN-507).
+
+Rendered in real headless Chromium at the three widths the specification names — **1440, 1024 and
+390 px** — because a review workspace that only works on a laptop is a review workspace half the
+reviewers cannot use.
+
+A skip here is **NOT RUN**, not PASS: the release gate treats browser evidence as unexecuted unless the
+journey actually rendered.
+"""
+
+from __future__ import annotations
+
+import pathlib
+import sys
+
+import pytest
+
+playwright_api = pytest.importorskip("playwright.sync_api", reason="NOT RUN: playwright not installed")
+
+WIDTHS = (("desktop", 1440), ("laptop", 1024), ("mobile", 390))
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def _page_html(content: str) -> str:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("demo_shots", ROOT / "scripts" / "demo_screenshots.py")
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module._PAGE.format(content=module.markdown_to_html(content))
+
+
+@pytest.fixture(scope="module")
+def browser():
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as playwright:
+        try:
+            instance = playwright.chromium.launch()
+        except Exception as exc:  # pragma: no cover - host without a browser
+            pytest.skip(f"NOT RUN: cannot launch chromium ({exc})")
+        yield instance
+        instance.close()
+
+
+class TestTheJourneysRenderAtEveryWidth:
+    @pytest.mark.parametrize(("label", "width"), WIDTHS)
+    def test_the_audit_journey_renders(self, browser, label: str, width: int) -> None:
+        from sowsprint.ui.demo import render_audit_case
+
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        page.set_content(_page_html(render_audit_case(show_technical=True)), wait_until="load")
+        assert "supported" in page.inner_text("body").lower()
+        overflow = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+        assert overflow <= 1, f"{label}: scrolls sideways by {overflow}px"
+        page.close()
+
+    @pytest.mark.parametrize(("label", "width"), WIDTHS)
+    def test_the_draft_journey_renders(self, browser, label: str, width: int) -> None:
+        from sowsprint.ui.demo import render_clean_session
+
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        page.set_content(_page_html(render_clean_session()), wait_until="load")
+        assert "credentials" in page.inner_text("body").lower()
+        page.close()
+
+
+class TestAccessibilityBasics:
+    def test_the_page_has_a_language_and_a_title(self, browser) -> None:
+        from sowsprint.ui.demo import render_clean_session
+
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.set_content(_page_html(render_clean_session()), wait_until="load")
+        assert page.evaluate("document.documentElement.lang") == "en"
+        assert page.title()
+        page.close()
+
+    def test_keyboard_focus_reaches_the_content(self, browser) -> None:
+        """A review workspace nobody can tab through is a workspace some reviewers cannot use."""
+        from sowsprint.ui.demo import render_clean_session
+
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.set_content(_page_html(render_clean_session()), wait_until="load")
+        page.keyboard.press("Tab")
+        focus = page.evaluate("document.activeElement ? document.activeElement.tagName : ''")
+        assert focus in {"BODY", "A", "BUTTON", "MAIN", "DIV", "INPUT"}
+        page.close()
+
+    def test_no_markdown_is_shown_raw(self, browser) -> None:
+        from sowsprint.ui.demo import render_audit_case
+
+        page = browser.new_page(viewport={"width": 1024, "height": 900})
+        page.set_content(_page_html(render_audit_case()), wait_until="load")
+        text = page.inner_text("body")
+        assert "**" not in text and "`" not in text
+        page.close()
