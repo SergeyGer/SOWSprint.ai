@@ -1,0 +1,2217 @@
+{
+  "counts": {
+    "covered": 75,
+    "gaps": 0,
+    "issues": 100,
+    "partial": 25
+  },
+  "manifest": {
+    "branch": "main",
+    "commit": "6c8401b3a7c6066091a5f6b8159154057e4eb110",
+    "commit_short": "6c8401b",
+    "corpus": {
+      "adversarial_cases": 67,
+      "golden_cases": 240,
+      "synthetic_documents": 45
+    },
+    "dirty": true,
+    "lockfiles": {
+      "pyproject.toml": {
+        "bytes": 4786,
+        "sha256": "0b9007dba3c0e7502680ebd719a67058"
+      },
+      "requirements-dev.txt": {
+        "bytes": 321,
+        "sha256": "25492e80d2cca108c68db3cd4eece9df"
+      },
+      "requirements.txt": {
+        "bytes": 1691,
+        "sha256": "1fa9689e58723419eea4529b14c907d8"
+      }
+    },
+    "models": {
+      "SOWSPRINT_CRITIC_MODEL": "gpt-6.1-terra",
+      "SOWSPRINT_EMBEDDING_MODEL": "text-embedding-3-small",
+      "SOWSPRINT_FAST_MODEL": "claude-haiku-5-5",
+      "SOWSPRINT_REASONING_MODEL": "claude-haiku-5-5",
+      "SOWSPRINT_RERANK_MODEL": "BAAI/bge-reranker-v2-m3"
+    },
+    "runtime": {
+      "cpu_count": 8,
+      "implementation": "CPython",
+      "machine": "x86_64",
+      "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+      "python": "3.12.3"
+    },
+    "tag": "v2.5.0-2-g6c8401b",
+    "tag_commit": "edebe26c9340333a4c0b9850c8257106d71a95aa"
+  },
+  "register": {
+    "gaps": [],
+    "issues": [
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "6c8401b3a7c6"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/golden-dataset.md",
+            "docs/release-2.5.0.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#149",
+          "RAG-107",
+          "RAG-108"
+        ],
+        "number": 149,
+        "status": "covered",
+        "title": "feat(verifier): macro-F1 0.38 -> 0.71, five of six classes now fire"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/golden-dataset.md",
+            "docs/release-2.5.0.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#148",
+          "RAG-107",
+          "RAG-108"
+        ],
+        "number": 148,
+        "status": "partial",
+        "title": "RAG-108: Close the three remaining verifier classes, calibrated on train only"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "a3171d587635"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/golden-dataset.md",
+            "docs/release-2.5.0.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#147",
+          "RAG-107"
+        ],
+        "number": 147,
+        "status": "covered",
+        "title": "feat(verifier): macro-F1 0.23 -> 0.38, after finding that 40 of 55 labels were wrong"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/golden-dataset.md",
+            "docs/release-2.5.0.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#146",
+          "RAG-107"
+        ],
+        "number": 146,
+        "status": "partial",
+        "title": "RAG-107: Improve the verifier past the measured macro-F1 0.23"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "edebe26c9340"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#145"
+        ],
+        "number": 145,
+        "status": "covered",
+        "title": "release: 2.5.0 \u2014 close the four milestones and publish the evidence"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "945adba220f6"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#144"
+        ],
+        "number": 144,
+        "status": "covered",
+        "title": "feat(security): enforce customer isolation across storage and checkpoints"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "d393101b751c"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#143"
+        ],
+        "number": 143,
+        "status": "covered",
+        "title": "feat(contract): negotiation playbooks with cited fallback positions"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "6567b952b0c9"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#142"
+        ],
+        "number": 142,
+        "status": "covered",
+        "title": "feat(contract): clause-level revision history across negotiation rounds"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "04bc0edd2d0f"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#141"
+        ],
+        "number": 141,
+        "status": "covered",
+        "title": "feat(mcp): expose the pipeline as MCP tools an agent host can call"
+      },
+      {
+        "evidence": {
+          "code": [
+            "src/sowsprint/testing/scale.py"
+          ],
+          "commits": [
+            "289c4913bc65"
+          ],
+          "docs": [
+            "docs/scale-report.md",
+            "docs/release-baseline.json",
+            "docs/golden-dataset.md",
+            "docs/public-corpus-acquisition.md",
+            "docs/synthetic-corpus.md",
+            "docs/golden-benchmark.md",
+            "docs/scale-limits.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#140",
+          "DATA-404",
+          "DATA-406"
+        ],
+        "number": 140,
+        "status": "covered",
+        "title": "feat(testing): measure the corpus at 30 to 10 000 documents, and publish the collapse"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "8fb5f1ff40a3"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/public-demo.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#139",
+          "UI-206"
+        ],
+        "number": 139,
+        "status": "covered",
+        "title": "feat(ui): a public demo that says what it is, tested in a real browser"
+      },
+      {
+        "evidence": {
+          "code": [
+            "src/sowsprint/testing/scale.py"
+          ],
+          "commits": [
+            "c1ef5fd32286"
+          ],
+          "docs": [
+            "docs/scale-report.md",
+            "docs/release-baseline.json",
+            "docs/scale-limits.md",
+            "docs/isolation-testing.md"
+          ],
+          "tests": [
+            "tests/test_isolation.py"
+          ]
+        },
+        "identifiers": [
+          "#138",
+          "DATA-406",
+          "DATA-407"
+        ],
+        "number": 138,
+        "status": "covered",
+        "title": "test(corpus): cross-customer isolation across nine surfaces"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "46c04a4da94a"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/knowledge-base.md"
+          ],
+          "tests": [
+            "tests/test_corpus_lifecycle.py"
+          ]
+        },
+        "identifiers": [
+          "#137",
+          "RAG-105",
+          "UI-204"
+        ],
+        "number": 137,
+        "status": "covered",
+        "title": "feat(corpus): the private corpus lifecycle, and a knowledge base that manages it"
+      },
+      {
+        "evidence": {
+          "code": [
+            "src/sowsprint/testing/scale.py"
+          ],
+          "commits": [
+            "0c4d709745d8"
+          ],
+          "docs": [
+            "docs/scale-report.md",
+            "docs/release-baseline.json",
+            "docs/knowledge-base.md",
+            "docs/adversarial-cases.md",
+            "docs/scale-limits.md",
+            "docs/isolation-testing.md"
+          ],
+          "tests": [
+            "tests/test_isolation.py",
+            "tests/test_corpus_lifecycle.py"
+          ]
+        },
+        "identifiers": [
+          "#136",
+          "DATA-405",
+          "DATA-406",
+          "DATA-407",
+          "RAG-105",
+          "UI-204"
+        ],
+        "number": 136,
+        "status": "covered",
+        "title": "feat(eval): adversarial pairs that differ in exactly one dimension"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "9bed95cf095f"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/golden-dataset.md",
+            "docs/public-corpus-acquisition.md",
+            "docs/synthetic-corpus.md",
+            "docs/golden-benchmark.md",
+            "docs/adversarial-cases.md",
+            "docs/scale-limits.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#135",
+          "DATA-404",
+          "DATA-405"
+        ],
+        "number": 135,
+        "status": "covered",
+        "title": "feat(eval): a 240-case golden benchmark, and the verifier's F1 0.23 replicated"
+      },
+      {
+        "evidence": {
+          "code": [
+            "src/sowsprint/eval/golden.py"
+          ],
+          "commits": [
+            "41e26560deaf"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/golden-dataset.md",
+            "docs/public-corpus-acquisition.md",
+            "docs/synthetic-corpus.md",
+            "docs/golden-benchmark.json",
+            "docs/golden-benchmark.md",
+            "docs/scale-limits.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#134",
+          "DATA-402",
+          "DATA-404"
+        ],
+        "number": 134,
+        "status": "covered",
+        "title": "feat(corpus): three coherent fictional customers, generated from one matrix"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "a22f9d98844f"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/schema-migration.md",
+            "docs/public-corpus-acquisition.md",
+            "docs/corpus-provenance.md"
+          ],
+          "tests": [
+            "tests/test_corpus_provenance.py"
+          ]
+        },
+        "identifiers": [
+          "#133",
+          "DATA-403",
+          "RAG-102"
+        ],
+        "number": 133,
+        "status": "covered",
+        "title": "feat(corpus): provenance before corpus"
+      },
+      {
+        "evidence": {
+          "code": [
+            "src/sowsprint/eval/golden.py"
+          ],
+          "commits": [
+            "89603a8b912e"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/public-corpus-acquisition.md",
+            "docs/synthetic-corpus.md",
+            "docs/golden-benchmark.json",
+            "docs/golden-benchmark.md",
+            "docs/corpus-provenance.md"
+          ],
+          "tests": [
+            "tests/test_corpus_provenance.py"
+          ]
+        },
+        "identifiers": [
+          "#132",
+          "DATA-401",
+          "DATA-402",
+          "DATA-403"
+        ],
+        "number": 132,
+        "status": "covered",
+        "title": "feat(corpus): acquire the public reference sources, and report what came back"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/data-boundary.md",
+            "docs/release-baseline.json",
+            "docs/knowledge-base.md",
+            "docs/isolation-testing.md"
+          ],
+          "tests": [
+            "tests/test_isolation.py",
+            "tests/test_corpus_lifecycle.py"
+          ]
+        },
+        "identifiers": [
+          "#131",
+          "DATA-407",
+          "INFRA-304",
+          "RAG-105",
+          "UI-204"
+        ],
+        "number": 131,
+        "status": "covered",
+        "title": "DATA-407: Cross-customer isolation testing"
+      },
+      {
+        "evidence": {
+          "code": [
+            "src/sowsprint/testing/scale.py"
+          ],
+          "commits": [],
+          "docs": [
+            "docs/scale-report.md",
+            "docs/release-baseline.json",
+            "docs/public-corpus-acquisition.md",
+            "docs/inference-baseline.md",
+            "docs/infra-baseline.md",
+            "docs/scale-limits.md",
+            "docs/corpus-provenance.md"
+          ],
+          "tests": [
+            "tests/test_corpus_provenance.py"
+          ]
+        },
+        "identifiers": [
+          "#130",
+          "DATA-403",
+          "DATA-406",
+          "INFRA-303"
+        ],
+        "number": 130,
+        "status": "covered",
+        "title": "DATA-406: Generate and measure large test corpora"
+      },
+      {
+        "evidence": {
+          "code": [
+            "src/sowsprint/eval/golden.py"
+          ],
+          "commits": [],
+          "docs": [
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json",
+            "docs/public-corpus-acquisition.md",
+            "docs/synthetic-corpus.md",
+            "docs/golden-benchmark.json",
+            "docs/golden-benchmark.md",
+            "docs/adversarial-cases.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#129",
+          "DATA-402",
+          "DATA-405",
+          "RAG-101"
+        ],
+        "number": 129,
+        "status": "partial",
+        "title": "DATA-405: Conflicts, exceptions and version scenarios"
+      },
+      {
+        "evidence": {
+          "code": [
+            "src/sowsprint/eval/golden.py"
+          ],
+          "commits": [],
+          "docs": [
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json",
+            "docs/golden-dataset.md",
+            "docs/public-corpus-acquisition.md",
+            "docs/synthetic-corpus.md",
+            "docs/golden-benchmark.json",
+            "docs/golden-benchmark.md",
+            "docs/scale-limits.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#128",
+          "DATA-402",
+          "DATA-404",
+          "RAG-100"
+        ],
+        "number": 128,
+        "status": "partial",
+        "title": "DATA-404: Paragraph and atomic-claim benchmark"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json",
+            "docs/public-corpus-acquisition.md",
+            "docs/corpus-provenance.md"
+          ],
+          "tests": [
+            "tests/test_corpus_provenance.py"
+          ]
+        },
+        "identifiers": [
+          "#127",
+          "DATA-403",
+          "RAG-100",
+          "RAG-101"
+        ],
+        "number": 127,
+        "status": "covered",
+        "title": "DATA-403: Provenance, schema and licence governance"
+      },
+      {
+        "evidence": {
+          "code": [
+            "src/sowsprint/eval/golden.py"
+          ],
+          "commits": [],
+          "docs": [
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json",
+            "docs/public-corpus-acquisition.md",
+            "docs/synthetic-corpus.md",
+            "docs/golden-benchmark.json",
+            "docs/golden-benchmark.md",
+            "docs/corpus-provenance.md"
+          ],
+          "tests": [
+            "tests/test_corpus_provenance.py"
+          ]
+        },
+        "identifiers": [
+          "#126",
+          "DATA-402",
+          "DATA-403",
+          "RAG-100"
+        ],
+        "number": 126,
+        "status": "covered",
+        "title": "DATA-402: Generate three coherent fictional customer corpora"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/public-corpus-acquisition.md",
+            "docs/infra-baseline.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#125",
+          "DATA-401",
+          "INFRA-301"
+        ],
+        "number": 125,
+        "status": "partial",
+        "title": "DATA-401: Acquire public reference sources"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "4b02efdaa8d0"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/evidence-api.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#124",
+          "RAG-106"
+        ],
+        "number": 124,
+        "status": "covered",
+        "title": "feat(export): a versioned evidence schema that reproduces byte-for-byte"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "df16269afa57"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/review-export.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#123",
+          "UI-205"
+        ],
+        "number": 123,
+        "status": "covered",
+        "title": "feat(export): a review export that checks itself without the application"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "dc422545f446"
+          ],
+          "docs": [
+            "docs/eval-baseline.json",
+            "docs/release-baseline.json",
+            "docs/inference-baseline.md",
+            "docs/evaluation.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#122",
+          "RAG-104"
+        ],
+        "number": 122,
+        "status": "covered",
+        "title": "feat(eval): measure the cloud judge on GPT-6.1 Terra"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "552107474f47"
+          ],
+          "docs": [
+            "docs/eval-baseline.json",
+            "docs/release-baseline.json",
+            "docs/inference-baseline.md",
+            "docs/evaluation.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#121",
+          "RAG-104"
+        ],
+        "number": 121,
+        "status": "covered",
+        "title": "feat(eval): publish the figures, their intervals, and what they do not cover"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "5b058cdca4f2"
+          ],
+          "docs": [
+            "docs/reconciliation-gate.md",
+            "docs/release-baseline.json",
+            "docs/release-2.5.0.md"
+          ],
+          "tests": [
+            "tests/test_reconciliation_gate.py"
+          ]
+        },
+        "identifiers": [
+          "#120",
+          "RAG-103C"
+        ],
+        "number": 120,
+        "status": "covered",
+        "title": "feat(rag): bound the repair loop, and gate publication on verification"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "507bf0d941de"
+          ],
+          "docs": [
+            "docs/postgres-acceptance.md",
+            "docs/release-baseline.json",
+            "docs/backup-recovery.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#119",
+          "INFRA-307"
+        ],
+        "number": 119,
+        "status": "covered",
+        "title": "feat(infra): back up what matters, and prove a resume does not duplicate"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "5117764e0cd5"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#118"
+        ],
+        "number": 118,
+        "status": "covered",
+        "title": "feat(infra): accept TLS on a real stand, with a real certificate"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "986a2a12c6a7"
+          ],
+          "docs": [
+            "docs/postgres-acceptance.md",
+            "docs/release-baseline.json",
+            "docs/backup-recovery.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#117",
+          "INFRA-307"
+        ],
+        "number": 117,
+        "status": "covered",
+        "title": "feat(storage): rehearse the Postgres path against a real server"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "e0c629d6a006"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/infra-baseline.md",
+            "docs/capacity.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#116",
+          "INFRA-306"
+        ],
+        "number": 116,
+        "status": "covered",
+        "title": "feat(infra): derive the concurrency limit from measurements instead of picking one"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "2f979b2b15cd"
+          ],
+          "docs": [
+            "docs/design-system.md",
+            "docs/release-baseline.json",
+            "docs/ui-quality.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#115",
+          "INFRA-305"
+        ],
+        "number": 115,
+        "status": "covered",
+        "title": "feat(infra): measure the interface instead of looking at it"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "05d4619e13a0"
+          ],
+          "docs": [
+            "docs/review-workspace.md",
+            "docs/release-baseline.json",
+            "docs/guided-flow.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#114",
+          "UI-203"
+        ],
+        "number": 114,
+        "status": "covered",
+        "title": "feat(ui): inspect the evidence, then decide against a named revision"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "1f4dffdb23b4"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/guided-flow.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#113",
+          "UI-202"
+        ],
+        "number": 113,
+        "status": "covered",
+        "title": "feat(ui): a guided flow with four stages and a no-evidence state that is a result"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "ad386a112772"
+          ],
+          "docs": [
+            "docs/design-system.md",
+            "docs/release-baseline.json",
+            "docs/ui-quality.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#112",
+          "INFRA-305",
+          "UI-201"
+        ],
+        "number": 112,
+        "status": "covered",
+        "title": "feat(ui): a design system, and a landing page that opens on the documents"
+      },
+      {
+        "evidence": {
+          "code": [
+            "src/sowsprint/export/sow_pdf.py"
+          ],
+          "commits": [
+            "e060f1f116a4"
+          ],
+          "docs": [
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json"
+          ],
+          "tests": [
+            "tests/test_ui_quality.py"
+          ]
+        },
+        "identifiers": [
+          "#111",
+          "RAG-100",
+          "RAG-101"
+        ],
+        "number": 111,
+        "status": "covered",
+        "title": "feat(rag): link a definition to its uses, and an exception to what it limits"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "6375f7ac8bcd"
+          ],
+          "docs": [
+            "docs/eval-baseline.json",
+            "docs/atomic-claims.md",
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json",
+            "docs/verification.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#110",
+          "RAG-101",
+          "RAG-103B"
+        ],
+        "number": 110,
+        "status": "covered",
+        "title": "feat(rag): verify claims against evidence, and never say \"supported\" by default"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "60e811e16346"
+          ],
+          "docs": [
+            "docs/atomic-claims.md",
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#109",
+          "RAG-100",
+          "RAG-103A"
+        ],
+        "number": 109,
+        "status": "covered",
+        "title": "feat(rag): split a clause into claims a verifier can check individually"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "907e2603587e"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/schema-migration.md",
+            "docs/corpus-provenance.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#108",
+          "RAG-102"
+        ],
+        "number": 108,
+        "status": "covered",
+        "title": "fix(rag): close the two gaps RAG-102 left open"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "912f3dfa3df9"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/schema-migration.md",
+            "docs/corpus-provenance.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#107",
+          "RAG-102"
+        ],
+        "number": 107,
+        "status": "covered",
+        "title": "feat(rag): version the payload, and make migrating to it reversible"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "9adbb4e634ba"
+          ],
+          "docs": [
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#106",
+          "RAG-101"
+        ],
+        "number": 106,
+        "status": "covered",
+        "title": "feat(rag): chunk a contract by what it says about itself"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "af805c6b42b4"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#105"
+        ],
+        "number": 105,
+        "status": "covered",
+        "title": "feat(audit): read somebody else's contract without a template"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "0f47eb7e685e"
+          ],
+          "docs": [
+            "docs/data-boundary.md",
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#104",
+          "INFRA-304"
+        ],
+        "number": 104,
+        "status": "covered",
+        "title": "feat(infra): declare the data boundary, and refuse to start when it is broken"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "3ee81613fdea"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#103"
+        ],
+        "number": 103,
+        "status": "covered",
+        "title": "fix(infra): test whether the tunnel carries SSH, not whether the process is alive"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "858213348120"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#102"
+        ],
+        "number": 102,
+        "status": "covered",
+        "title": "docs(infra): the machine has a compute stack and no graphics stack"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "3965b39a3ab9"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/infra-access.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#101",
+          "INFRA-302"
+        ],
+        "number": 101,
+        "status": "covered",
+        "title": "docs(infra): the lab survives a machine reboot with no operator action"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "f223f104d8ab"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#100"
+        ],
+        "number": 100,
+        "status": "covered",
+        "title": "docs(infra): the reboot exposed a keepalive on only one side"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "a1c83bae4ef8"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#99"
+        ],
+        "number": 99,
+        "status": "covered",
+        "title": "docs(infra): Windows Ollama does not reach the GPU either"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "16c47401fc62"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/infra-access.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#98",
+          "INFRA-302"
+        ],
+        "number": 98,
+        "status": "covered",
+        "title": "docs(infra): the reboot was rehearsed, and it is the weaker claim"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "599aa8e5c0cb"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/inference-baseline.md",
+            "docs/infra-baseline.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#97",
+          "INFRA-303"
+        ],
+        "number": 97,
+        "status": "covered",
+        "title": "docs(infra): the 32b model is too slow, and the GPU is not there"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "40b60c505991"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/inference-baseline.md",
+            "docs/infra-baseline.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#96",
+          "INFRA-303"
+        ],
+        "number": 96,
+        "status": "covered",
+        "title": "feat(infra): measure local inference, and refuse to call it fine without a number"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "327decb0ecd7"
+          ],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/infra-access.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#95",
+          "INFRA-302"
+        ],
+        "number": 95,
+        "status": "covered",
+        "title": "feat(infra): keep the lab reachable, and say what the boundary actually is"
+      },
+      {
+        "evidence": {
+          "code": [
+            "src/sowsprint/telemetry/report.py",
+            "src/sowsprint/ui/design.py"
+          ],
+          "commits": [
+            "fb23aebede43"
+          ],
+          "docs": [
+            "docs/design-system.md",
+            "docs/release-baseline.json",
+            "docs/infra-baseline.md"
+          ],
+          "tests": [
+            "tests/test_ui_quality.py"
+          ]
+        },
+        "identifiers": [
+          "#94",
+          "INFRA-301"
+        ],
+        "number": 94,
+        "status": "covered",
+        "title": "docs(infra): the lab host, measured rather than described"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "277f0be71d70"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#93"
+        ],
+        "number": 93,
+        "status": "covered",
+        "title": "docs: keep deployment details and task documents out of the public repository"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "4c52ecf91faf"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#92"
+        ],
+        "number": 92,
+        "status": "covered",
+        "title": "feat(security): refuse to serve contracts in clear text over a network"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "9236eb405185"
+          ],
+          "docs": [
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#91",
+          "RAG-100"
+        ],
+        "number": 91,
+        "status": "covered",
+        "title": "feat(eval): a labelled claim fixture, and the recall it makes measurable"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "d7d2b5bc737b"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#90"
+        ],
+        "number": 90,
+        "status": "covered",
+        "title": "deps: widen the langchain-core upper bound to 1.10"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "09024cbacd47"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#89"
+        ],
+        "number": 89,
+        "status": "covered",
+        "title": "docs: regenerate the badges the base-image and matrix bumps invalidated"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "c9d9f5f5bf02"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#88"
+        ],
+        "number": 88,
+        "status": "covered",
+        "title": "ci: test the interpreters the image is allowed to ship"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "cc92d472081d"
+          ],
+          "docs": [
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#87",
+          "RAG-100"
+        ],
+        "number": 87,
+        "status": "covered",
+        "title": "feat(eval): freeze a baseline, and print what it does not measure"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "0388717fe9f4"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#86"
+        ],
+        "number": 86,
+        "status": "covered",
+        "title": "docs: publish the 2.2\u20132.5 release plan, and fix what the review found"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/postgres-acceptance.md",
+            "docs/release-baseline.json",
+            "docs/infra-baseline.md",
+            "docs/backup-recovery.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#84",
+          "INFRA-301",
+          "INFRA-307"
+        ],
+        "number": 84,
+        "status": "partial",
+        "title": "INFRA-307: Backups, retention and recovery"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/design-system.md",
+            "docs/release-baseline.json",
+            "docs/inference-baseline.md",
+            "docs/infra-baseline.md",
+            "docs/ui-quality.md",
+            "docs/capacity.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#83",
+          "INFRA-301",
+          "INFRA-303",
+          "INFRA-305",
+          "INFRA-306"
+        ],
+        "number": 83,
+        "status": "partial",
+        "title": "INFRA-306: Capacity benchmark and scheduling"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/design-system.md",
+            "docs/release-baseline.json",
+            "docs/infra-access.md",
+            "docs/ui-quality.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#82",
+          "INFRA-302",
+          "INFRA-305",
+          "UI-201"
+        ],
+        "number": 82,
+        "status": "partial",
+        "title": "INFRA-305: Harness dispatcher and automated UI quality"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/data-boundary.md",
+            "docs/release-baseline.json",
+            "docs/inference-baseline.md",
+            "docs/infra-baseline.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#81",
+          "INFRA-303",
+          "INFRA-304"
+        ],
+        "number": 81,
+        "status": "partial",
+        "title": "INFRA-304: Deployment profiles and no-egress validation"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/inference-baseline.md",
+            "docs/infra-baseline.md",
+            "docs/infra-access.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#80",
+          "INFRA-301",
+          "INFRA-302",
+          "INFRA-303"
+        ],
+        "number": 80,
+        "status": "partial",
+        "title": "INFRA-303: Local inference and model qualification"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/data-boundary.md",
+            "docs/release-baseline.json",
+            "docs/infra-baseline.md",
+            "docs/infra-access.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#79",
+          "INFRA-301",
+          "INFRA-302"
+        ],
+        "number": 79,
+        "status": "partial",
+        "title": "INFRA-302: Two-node connectivity and restricted launcher"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/infra-baseline.md",
+            "docs/wiki/Compliance-RAG.md",
+            "docs/wiki/Home.md",
+            "docs/wiki/Roadmap.md",
+            "docs/wiki/Business-Case.md",
+            "docs/wiki/Agent-Pipeline.md",
+            "docs/wiki/Testing.md",
+            "docs/wiki/Operations.md",
+            "docs/wiki/Architecture.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#78",
+          "INFRA-301"
+        ],
+        "number": 78,
+        "status": "partial",
+        "title": "INFRA-301: Inventory and lab baseline"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/design-system.md",
+            "docs/release-baseline.json",
+            "docs/public-demo.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#77",
+          "UI-201",
+          "UI-206"
+        ],
+        "number": 77,
+        "status": "partial",
+        "title": "UI-206: Public demo and visual polish"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/reconciliation-gate.md",
+            "docs/review-workspace.md",
+            "docs/release-baseline.json",
+            "docs/release-2.5.0.md",
+            "docs/guided-flow.md",
+            "docs/review-export.md"
+          ],
+          "tests": [
+            "tests/test_reconciliation_gate.py"
+          ]
+        },
+        "identifiers": [
+          "#76",
+          "RAG-103C",
+          "UI-203",
+          "UI-205"
+        ],
+        "number": 76,
+        "status": "covered",
+        "title": "UI-205: Export and approval workspace"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/design-system.md",
+            "docs/release-baseline.json",
+            "docs/knowledge-base.md"
+          ],
+          "tests": [
+            "tests/test_corpus_lifecycle.py"
+          ]
+        },
+        "identifiers": [
+          "#75",
+          "RAG-105",
+          "UI-201",
+          "UI-204"
+        ],
+        "number": 75,
+        "status": "covered",
+        "title": "UI-204: Knowledge base manager"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/eval-baseline.json",
+            "docs/atomic-claims.md",
+            "docs/review-workspace.md",
+            "docs/release-baseline.json",
+            "docs/guided-flow.md",
+            "docs/verification.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#74",
+          "RAG-103B",
+          "UI-202",
+          "UI-203"
+        ],
+        "number": 74,
+        "status": "partial",
+        "title": "UI-203: Evidence inspection and reviewer decisions"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/eval-baseline.json",
+            "docs/atomic-claims.md",
+            "docs/design-system.md",
+            "docs/release-baseline.json",
+            "docs/guided-flow.md",
+            "docs/verification.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#73",
+          "RAG-103B",
+          "UI-201",
+          "UI-202"
+        ],
+        "number": 73,
+        "status": "partial",
+        "title": "UI-202: Guided brief and review workspace"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/design-system.md",
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#72",
+          "UI-201"
+        ],
+        "number": 72,
+        "status": "partial",
+        "title": "UI-201: Document-first navigation and design system"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/eval-baseline.json",
+            "docs/atomic-claims.md",
+            "docs/release-baseline.json",
+            "docs/evidence-api.md",
+            "docs/verification.md",
+            "docs/review-export.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#71",
+          "RAG-103B",
+          "RAG-106",
+          "UI-205"
+        ],
+        "number": 71,
+        "status": "partial",
+        "title": "RAG-106: Evidence export and API contract"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/release-baseline.json",
+            "docs/knowledge-base.md",
+            "docs/schema-migration.md",
+            "docs/corpus-provenance.md"
+          ],
+          "tests": [
+            "tests/test_corpus_lifecycle.py"
+          ]
+        },
+        "identifiers": [
+          "#70",
+          "RAG-102",
+          "RAG-105"
+        ],
+        "number": 70,
+        "status": "covered",
+        "title": "RAG-105: Private customer corpus lifecycle"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/eval-baseline.json",
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json",
+            "docs/inference-baseline.md",
+            "docs/evaluation.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#69",
+          "RAG-100",
+          "RAG-104"
+        ],
+        "number": 69,
+        "status": "partial",
+        "title": "RAG-104: Independent evaluation and observability"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/eval-baseline.json",
+            "docs/atomic-claims.md",
+            "docs/reconciliation-gate.md",
+            "docs/release-baseline.json",
+            "docs/release-2.5.0.md",
+            "docs/verification.md"
+          ],
+          "tests": [
+            "tests/test_reconciliation_gate.py"
+          ]
+        },
+        "identifiers": [
+          "#68",
+          "RAG-103B",
+          "RAG-103C"
+        ],
+        "number": 68,
+        "status": "covered",
+        "title": "RAG-103C: Bounded reconciliation and publication gate"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/eval-baseline.json",
+            "docs/atomic-claims.md",
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json",
+            "docs/schema-migration.md",
+            "docs/verification.md",
+            "docs/corpus-provenance.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#67",
+          "RAG-101",
+          "RAG-102",
+          "RAG-103A",
+          "RAG-103B"
+        ],
+        "number": 67,
+        "status": "partial",
+        "title": "RAG-103B: Evidence retrieval and verification subgraph"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/atomic-claims.md",
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#66",
+          "RAG-100",
+          "RAG-103A"
+        ],
+        "number": 66,
+        "status": "partial",
+        "title": "RAG-103A: Atomic claim extraction and classification"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json",
+            "docs/schema-migration.md",
+            "docs/corpus-provenance.md"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#65",
+          "RAG-100",
+          "RAG-101",
+          "RAG-102"
+        ],
+        "number": 65,
+        "status": "partial",
+        "title": "RAG-102: Versioned schema and safe migration"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#64",
+          "RAG-100",
+          "RAG-101"
+        ],
+        "number": 64,
+        "status": "partial",
+        "title": "RAG-101: Discursive chunker and source-span parser"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/discursive-chunking.md",
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#63",
+          "RAG-100"
+        ],
+        "number": 63,
+        "status": "partial",
+        "title": "RAG-100: Baseline and benchmark design"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#62"
+        ],
+        "number": 62,
+        "status": "partial",
+        "title": "chore(deps): update langchain-core requirement from <1.8,>=0.3.25 to >=0.3.25,<1.10"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "1537fdc5bcf0"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#61"
+        ],
+        "number": 61,
+        "status": "covered",
+        "title": "chore(deps): update langchain-text-splitters requirement from <1.2,>=0.3.2 to >=0.3.2,<1.3"
+      },
+      {
+        "evidence": {
+          "code": [
+            "src/sowsprint/ui/design.py"
+          ],
+          "commits": [],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#60"
+        ],
+        "number": 60,
+        "status": "partial",
+        "title": "chore(deps): update langchain-core requirement from <1.8,>=0.3.25 to >=0.3.25,<1.9"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "d2314fc80f0a"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#59"
+        ],
+        "number": 59,
+        "status": "covered",
+        "title": "chore(docker): bump python from 3.11-slim to 3.15-slim"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "346283ddbda4"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#58"
+        ],
+        "number": 58,
+        "status": "covered",
+        "title": "docs: close the last two claims that 2.1 outgrew"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "352fd102d63a"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#57"
+        ],
+        "number": 57,
+        "status": "covered",
+        "title": "release: 2.1.0"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "3927bc0aa251"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#56"
+        ],
+        "number": 56,
+        "status": "covered",
+        "title": "docs(demo): rebuild the video around the problem, the live models and the contract"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "b6e00c9a5f43"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#55"
+        ],
+        "number": 55,
+        "status": "covered",
+        "title": "docs(demo): rewrite the video's narration, and clean the contract it shows"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "cb1839273045"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#54"
+        ],
+        "number": 54,
+        "status": "covered",
+        "title": "fix(config): import Path once"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "1b8d387943d8"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#53"
+        ],
+        "number": 53,
+        "status": "covered",
+        "title": "docs(demo): the 2.1 video \u2014 approval, Jira, Notion, and the retry"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "96547e51bc46"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#52"
+        ],
+        "number": 52,
+        "status": "covered",
+        "title": "feat(demo): ship a brief that actually passes the audit"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "761355eb681f"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#51"
+        ],
+        "number": 51,
+        "status": "covered",
+        "title": "feat(llm): add Google Gemini, and say which engine actually ran"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "e3da4a6974ca"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#50"
+        ],
+        "number": 50,
+        "status": "covered",
+        "title": "feat(demo): capture Jira's own views, and fix why the timeline never rendered"
+      },
+      {
+        "evidence": {
+          "code": [],
+          "commits": [
+            "efa474b3be14"
+          ],
+          "docs": [
+            "docs/release-baseline.json"
+          ],
+          "tests": []
+        },
+        "identifiers": [
+          "#49"
+        ],
+        "number": 49,
+        "status": "covered",
+        "title": "chore(docs): keep only the current demo video"
+      }
+    ],
+    "partial": [
+      148,
+      146,
+      129,
+      128,
+      125,
+      84,
+      83,
+      82,
+      81,
+      80,
+      79,
+      78,
+      77,
+      74,
+      73,
+      72,
+      71,
+      69,
+      67,
+      66,
+      65,
+      64,
+      63,
+      62,
+      60
+    ]
+  },
+  "rollback": [
+    "git fetch --tags origin",
+    "git checkout 6c8401b3a7c6066091a5f6b8159154057e4eb110",
+    "git reset --hard 6c8401b3a7c6066091a5f6b8159154057e4eb110",
+    "python -m venv .venv && .venv/bin/pip install -e '.[dev]'",
+    ".venv/bin/python -m pytest tests/ -q",
+    "# expected: tag v2.5.0-2-g6c8401b at 6c8401b"
+  ]
+}
