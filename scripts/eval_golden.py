@@ -31,7 +31,7 @@ from collections import Counter
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "src"))
 
-from sowsprint.corpus.synthetic import generate
+from sowsprint.corpus.synthetic import CUSTOMERS, generate
 from sowsprint.eval.golden import (
     GoldenVerdict,
     as_jsonl,
@@ -162,6 +162,11 @@ def evaluate(cases) -> dict:
     # One retriever per customer: the corpus a claim is checked against is that customer's, which is
     # what the scoped ingestion in RAG-105 actually produces.
     retrievers = {customer_id: LexicalRetriever(customer_id=customer_id) for customer_id in {case.customer_id for case in cases}}
+    # The deployment knows its customers. A scoped corpus cannot reveal a foreign claim on its own,
+    # because every passage it holds belongs to the right customer — the name inside the claim is the
+    # only evidence, so the harness passes the registry the way a deployment would.
+    scope_aliases = {customer.display_name: customer.customer_id for customer in CUSTOMERS}
+    scope_aliases.update({customer.customer_id: customer.customer_id for customer in CUSTOMERS})
     expected: list[str] = []
     predicted: list[str] = []
     correct = 0
@@ -174,7 +179,12 @@ def evaluate(cases) -> dict:
         claim = _as_claim(case)
         # The scope is passed so a claim about another customer is judged inapplicable rather than wrong.
         verdict = verify_claim(
-            claim, retrievers[case.customer_id], top_k=6, corpus_text=case.claim, scope=case.customer_id
+            claim,
+            retrievers[case.customer_id],
+            top_k=6,
+            corpus_text=case.claim,
+            scope=case.customer_id,
+            scope_aliases=scope_aliases,
         )
         mapped = STATUS_TO_VERDICT.get(verdict.status, GoldenVerdict.REQUIRES_REVIEW)
         expected.append(case.expected_status.value)

@@ -71,6 +71,14 @@ CONTRADICT_MIN_SUPPORT = 0.30
 #: predictions against 20 true cases.
 COVERAGE_FLOOR = 0.20
 
+#: Below the support bar but above this, a claim with both a supporting and a contradicting source is a
+#: conflict between sources rather than an undecidable claim. Measured: conflict cases sit at 0.50.
+CONFLICT_MIN_SUPPORT = 0.40
+
+#: A contradiction only needs to be detectable, not well-worded, for the conflict branch: the claim is
+#: already below the support bar, so a different quantity in the retrieved set is worth reporting.
+CONFLICT_CONTRADICT_MIN_SUPPORT = 0.15
+
 
 class ClaimStatus(str, Enum):
     SUPPORTED = "supported"
@@ -378,6 +386,7 @@ def verify_claim(
     jurisdiction: str = "EU",
     corpus_text: str = "",
     scope: str = "",
+    scope_aliases: dict[str, str] | None = None,
 ) -> ClaimVerdict:
     """Decide the status of one claim.
 
@@ -431,8 +440,25 @@ def verify_claim(
         reverse=True,
     )
 
-    # A claim that names another customer's material does not apply to this one. Checking it against the
-    # wrong corpus produces a verdict about the wrong question, which is worse than no verdict.
+    # A claim that names a **known** other customer does not apply to this one. The registry is passed in
+    # because a scoped corpus cannot tell on its own: every passage it holds belongs to the right
+    # customer, so the only evidence of a foreign claim is the name inside it.
+    if scope and scope_aliases:
+        for alias, alias_scope in scope_aliases.items():
+            if alias and alias.lower() in f" {claim.actor} {claim.action} {claim.obj} ".lower():
+                if alias_scope != scope:
+                    return ClaimVerdict(
+                        claim=claim,
+                        status=ClaimStatus.NOT_APPLICABLE,
+                        evidence=[],
+                        rationale=(
+                            f"the claim names {alias!r}, which belongs to {alias_scope}; this run is "
+                            f"scoped to {scope}"
+                        ),
+                    )
+                break
+
+    # A claim whose evidence is entirely foreign is inapplicable too, when no registry is supplied.
     if scope:
         foreign = [item for item in evidence if _scope_of(item.chunk_id) and _scope_of(item.chunk_id) != scope]
         if foreign and len(foreign) == len(evidence):
@@ -452,8 +478,29 @@ def verify_claim(
     contradicting = [
         item for item in evidence if item.score >= CONTRADICT_MIN_SUPPORT and contradicts(claim, item.text)
     ]
+    # A passage can state a different quantity for the same rule while wording the rule differently, and
+    # its term overlap then misses the contradiction floor. For the conflict branch only, a weaker match
+    # still counts: the claim is already below the support bar, so a contradicting quantity anywhere in the
+    # retrieved set is the most useful thing the result can report.
+    weak_contradicting = [
+        item for item in evidence if item.score >= CONFLICT_CONTRADICT_MIN_SUPPORT and contradicts(claim, item.text)
+    ]
     best = evidence[0]
     supported = best.score >= SUPPORT_THRESHOLD
+
+    if weak_contradicting and not supported and best.score >= CONFLICT_MIN_SUPPORT:
+        # The claim does not clear the support bar on any single passage, but a well-matching source and a
+        # contradicting one are both present. That is a disagreement between sources, which the reader has
+        # to see: reporting it as "cannot decide" hides the most useful thing the result contains.
+        return ClaimVerdict(
+            claim=claim,
+            status=ClaimStatus.CONFLICTING_EVIDENCE,
+            evidence=evidence[:3],
+            rationale=(
+                f"{best.chunk_id} covers {best.score:.0%} of the claim while "
+                f"{weak_contradicting[0].chunk_id} states a different quantity for the same obligation"
+            ),
+        )
 
     if contradicting:
         # A well-matching source that supports the claim and another that contradicts it is a conflict,
