@@ -1,0 +1,27 @@
+{
+  "cold_start_healthy": true,
+  "collections_after_cold_start": 1,
+  "collections_after_restart": 1,
+  "collections_before": 1,
+  "negatives_after_cold_start": {
+    "foreign_scope_refused": true,
+    "listing_filtered": true,
+    "own_scope_reads": true,
+    "unscoped_refused": true
+  },
+  "negatives_after_restart": {
+    "foreign_scope_refused": true,
+    "listing_filtered": true,
+    "own_scope_reads": true,
+    "unscoped_refused": true
+  },
+  "restart_healthy": true,
+  "steps": [],
+  "written": {
+    "scopes": [
+      "acme/DEMO-FIN",
+      "acme/DEMO-IND"
+    ],
+    "written": 2
+  }
+}
