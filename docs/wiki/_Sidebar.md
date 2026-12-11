@@ -14,6 +14,7 @@
 
 **Running it**
 - [Deployment & operations](Operations)
+- [Deployment model](Deployment-Model)
 - [Security & authentication](Security)
 - [Integrations](Integrations)
 - [Cost & observability](Cost-Observability)
