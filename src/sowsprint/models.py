@@ -677,6 +677,8 @@ class ArtifactRef(BaseModel):
         "audit_markdown",
         "revision_markdown",
         "report_json",
+        "playbook_json",
+        "playbook_markdown",
     ]
     path: str
     label: str
@@ -839,6 +841,8 @@ ARTIFACT_KINDS: dict[str, str] = {
     "backlog_json": "Backlog (JSON)",
     "audit_markdown": "Quality audit (Markdown)",
     "report_json": "Run report (JSON)",
+    "playbook_json": "Negotiation playbook (JSON)",
+    "playbook_markdown": "Negotiation playbook (Markdown)",
 }
 
 

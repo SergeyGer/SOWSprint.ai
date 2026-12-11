@@ -25,6 +25,7 @@ from ..models import (
     TechnicalBlueprint,
 )
 from ..observability.logging import get_logger
+from ..playbook import build as build_playbook
 from .jira_csv import render_jira_csv
 from .sow_markdown import (
     render_backlog_markdown,
@@ -135,6 +136,25 @@ def render_deliverables(
     parsed_sow = _validate(SOWDocument, sow)
     parsed_critique = _validate(CritiqueReport, critique)
     code = project_code(parsed_sow.title if parsed_sow else "SOW")
+
+    # ---------------------------------------------------------------- playbook
+    # Exported alongside the SOW, not instead of it: a reader holding the contract and not its fallback
+    # positions has the half of the document that says what we want.
+    if parsed_sow is not None:
+        _write(
+            refs, kind="playbook_markdown", kinds=kinds, target=target,
+            filename="negotiation_playbook.md",
+            label="Negotiation playbook (Markdown)",
+            event="export.playbook_failed",
+            body=lambda: build_playbook(parsed_sow).as_markdown(),
+        )
+        _write(
+            refs, kind="playbook_json", kinds=kinds, target=target,
+            filename="negotiation_playbook.json",
+            label="Negotiation playbook (JSON)",
+            event="export.playbook_failed",
+            body=lambda: build_playbook(parsed_sow).as_json(),
+        )
 
     # ---------------------------------------------------------------- SOW markdown
     if parsed_sow is not None:
