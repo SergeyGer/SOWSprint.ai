@@ -113,8 +113,7 @@ def main(argv: list[str] | None = None) -> int:
     lines = [
         "# Structural vs discourse chunking (FIN-504)",
         "",
-        "Paired evaluation on the frozen golden dataset. **Everything except the chunker is held constant**:"
-        " same corpus, same claims, same lexical scorer, same k. Scoring is on gold source spans, and a"
+        "Paired evaluation on the frozen golden dataset. **Everything except the chunker is held constant**:" + " same corpus, same claims, same lexical scorer, same k. Scoring is on gold source spans, and a"
         " chunk counts as a hit when it overlaps the span, so a boundary is not punished.",
         "",
         f"Cases with gold evidence: **{len(rows)}** · k = 10",
@@ -152,12 +151,9 @@ def main(argv: list[str] | None = None) -> int:
         "",
         "## What this does not measure",
         "",
-        "- **Only retrieval.** Extraction, verdict and citation correctness are measured separately by the"
-        " golden benchmark.",
-        "- **A lexical scorer, not the production hybrid.** Dense retrieval and reranking are not in this"
-        " comparison; a change here does not move them.",
-        "- **Synthetic corpus.** The documents are generated from one template, which is the case discourse"
-        " chunking should help least.",
+        "- **Only retrieval.** Extraction, verdict and citation correctness are measured separately by the" + " golden benchmark.",
+        "- **A lexical scorer, not the production hybrid.** Dense retrieval and reranking are not in this" + " comparison; a change here does not move them.",
+        "- **Synthetic corpus.** The documents are generated from one template, which is the case discourse" + " chunking should help least.",
         "",
     ]
     args.markdown.write_text("\n".join(lines) + "\n", encoding="utf-8")

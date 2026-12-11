@@ -229,14 +229,14 @@ class TestBackupAndRestore:
 
 class TestTheDocumentedLimits:
     def test_the_model_is_named_in_the_scoping_module(self) -> None:
-        import sowsprint.storage.scoping as module
+        from sowsprint.storage import scoping as module
 
         doc = module.__doc__ or ""
         assert "single-team, multi-customer" in doc
         assert "not multi-tenancy" in doc or "does not pretend" in doc
 
     def test_the_deferred_item_is_named(self) -> None:
-        import sowsprint.storage.scoping as module
+        from sowsprint.storage import scoping as module
 
         assert "#26" in (module.__doc__ or "")
 
