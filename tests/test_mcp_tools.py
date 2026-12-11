@@ -55,7 +55,7 @@ class TestNoProvisioning:
 
     def test_no_tool_module_imports_a_connector(self) -> None:
         """A test walks the imports: a provisioning path added later fails here rather than in review."""
-        import sowsprint.mcp.tools as module
+        from sowsprint.mcp import tools as module
 
         tree = ast.parse(pathlib.Path(module.__file__).read_text(encoding="utf-8"))
         imported: list[str] = []
