@@ -1,6 +1,6 @@
 {
   "cases": 240,
-  "correct": 92,
+  "correct": 145,
   "disclosure": {
     "counts": {
       "CONFLICTING_EVIDENCE": 25,
@@ -22,22 +22,23 @@
     },
     "split_unit": "document family \u2014 a family is wholly inside one split, so no paraphrase of a training case can appear in the test set"
   },
-  "evidence_hits": 175,
+  "evidence_hits": 180,
   "evidence_total": 180,
   "matrix": {
     "CONFLICTING_EVIDENCE": {
-      "CONTRADICTED": 25
+      "REQUIRES_REVIEW": 25
     },
     "CONTRADICTED": {
-      "CONTRADICTED": 12,
-      "SUPPORTED": 43
+      "CONTRADICTED": 50,
+      "SUPPORTED": 5
     },
     "NOT_APPLICABLE": {
-      "REQUIRES_REVIEW": 15
+      "NOT_FOUND": 15
     },
     "NOT_FOUND": {
+      "CONTRADICTED": 3,
       "NOT_FOUND": 3,
-      "REQUIRES_REVIEW": 36,
+      "REQUIRES_REVIEW": 33,
       "SUPPORTED": 6
     },
     "REQUIRES_REVIEW": {
@@ -45,8 +46,8 @@
       "SUPPORTED": 2
     },
     "SUPPORTED": {
-      "CONTRADICTED": 21,
-      "SUPPORTED": 59
+      "CONFLICTING_EVIDENCE": 6,
+      "SUPPORTED": 74
     }
   },
   "per_split": {
@@ -55,8 +56,8 @@
     "train": 144
   },
   "split_correct": {
-    "dev": 18,
-    "test": 16,
-    "train": 58
+    "dev": 30,
+    "test": 26,
+    "train": 89
   }
 }

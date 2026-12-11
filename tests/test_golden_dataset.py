@@ -123,3 +123,37 @@ class TestTheCommittedDataset:
 
     def test_the_committed_dataset_matches_a_fresh_build(self) -> None:
         assert DATASET.read_text(encoding="utf-8") == as_jsonl(build())
+
+
+class TestLabelsAreActuallyContradictions:
+    def test_a_contradiction_case_differs_from_its_evidence(self, cases) -> None:
+        """A contradiction whose claim equals its own evidence is mislabelled, not a verifier failure.
+
+        Forty of fifty-five contradiction cases were verbatim equal to their evidence before this was
+        tested: the benchmark was reporting a failure that was its own labelling defect, and the
+        verifier was right to call them supported.
+        """
+        for case in cases:
+            if case.expected_status is not GoldenVerdict.CONTRADICTED:
+                continue
+            quotes = [str(item.get("quote", "")).strip().rstrip(".") for item in case.evidence]
+            assert case.claim.strip() not in quotes, case.case_id
+
+    def test_a_contradiction_alters_a_quantity_or_a_negation(self, cases) -> None:
+        import re
+
+        for case in cases:
+            if case.expected_status is not GoldenVerdict.CONTRADICTED:
+                continue
+            quote = str(case.evidence[0].get("quote", ""))
+            claim_lower, quote_lower = case.claim.lower(), quote.lower()
+            differs_by_number = re.findall(r"\d[\d,.]*", case.claim) != re.findall(r"\d[\d,.]*", quote)
+            differs_by_negation = (
+                (" not " in f" {claim_lower} ") != (" not " in f" {quote_lower} ")
+                or ("permitted" in claim_lower and "prohibited" in quote_lower)
+                or ("prohibited" in claim_lower and "permitted" in quote_lower)
+                or ("optional" in claim_lower and "required" in quote_lower)
+                or ("requires" in claim_lower and "does not require" in claim_lower)
+                or ("forbidden" in claim_lower and "tolerated" in quote_lower)
+            )
+            assert differs_by_number or differs_by_negation, case.case_id

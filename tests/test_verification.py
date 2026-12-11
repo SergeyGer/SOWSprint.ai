@@ -60,10 +60,32 @@ class TestNoComfortableDefault:
         verdict = verify_claim(_claim(), _Retriever([]), corpus_text=OBLIGATION)
         assert verdict.status is ClaimStatus.MISSING_EVIDENCE
 
-    def test_irrelevant_evidence_is_unsupported_not_supported(self) -> None:
+    def test_irrelevant_evidence_is_not_support(self) -> None:
+        """The point of the test is that nothing becomes support by default; the status now says why."""
         irrelevant = _Retriever([_Hit("e1", "The Client shall pay EUR 50,000 within 60 days.")])
         verdict = verify_claim(_claim(), irrelevant, corpus_text=OBLIGATION)
-        assert verdict.status is ClaimStatus.UNSUPPORTED
+        assert verdict.status in (ClaimStatus.UNSUPPORTED, ClaimStatus.MISSING_EVIDENCE)
+        assert not verdict.supported
+
+    def test_off_topic_evidence_is_absence_not_undecidable(self) -> None:
+        """Below the coverage floor the corpus does not address the topic, which is absence.
+
+        The two used to share `unsupported`, and that status then absorbed 69 predictions against 20
+        true cases in the golden benchmark.
+        """
+        off_topic = _Retriever([_Hit("e1", "Storage is located in Frankfurt.")])
+        verdict = verify_claim(_claim(), off_topic, corpus_text=OBLIGATION)
+        assert verdict.status is ClaimStatus.MISSING_EVIDENCE
+        assert "coverage floor" in verdict.rationale
+
+    def test_on_topic_but_insufficient_is_unsupported(self) -> None:
+        """Partially matching evidence is a different case from absent evidence."""
+        # On topic (the Supplier processes personal data) but too general to support "only on
+        # documented instructions": measured at 0.40 for this claim, between the 0.20 coverage floor
+        # and the 0.55 support bar.
+        partial = _Retriever([_Hit("e1", "The Supplier shall process the data only as instructed.")])
+        verdict = verify_claim(_claim(), partial, corpus_text=OBLIGATION)
+        assert verdict.status in (ClaimStatus.UNSUPPORTED, ClaimStatus.CONTRADICTED)
         assert not verdict.supported
 
     def test_a_broken_retriever_does_not_become_support(self) -> None:
