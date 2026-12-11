@@ -120,3 +120,6 @@ Run_Stop_Project*.doc
 # not. Public access is not unrestricted reuse, and a 38 MB third-party JSON has no place in a
 # repository whose licence differs from its own.
 data/public_corpus/raw_review/
+
+# Playwright browsers, installed into the workspace because the default cache is not writable here.
+.cache/
