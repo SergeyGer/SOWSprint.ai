@@ -133,7 +133,7 @@ class EvaluationReport:
             self.figures_table(),
             "",
             "Every interval is a 95% Wilson score interval. Where the interval is wide, the figure "
-            "rests on few samples and should not be compared with one that does not.",
+            + "rests on few samples and should not be compared with one that does not.",
             "",
             "## Per-class classification",
             "",
@@ -143,7 +143,7 @@ class EvaluationReport:
             f"recall {macros['recall']:.2f}, F1 {macros['f1']:.2f}.",
             "",
             "Unweighted on purpose: a weighted average lets a large, easy class hide a small, broken "
-            "one, and the small class is usually the one the evaluation exists to check.",
+            + "one, and the small class is usually the one the evaluation exists to check.",
             "",
             "## Limitations",
             "",
