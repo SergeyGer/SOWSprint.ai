@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Acquire source files for local review; never automatically publish or index."""
-import argparse, datetime, hashlib, json, pathlib, shutil, sys, urllib.request, zipfile
+import argparse, datetime, hashlib, json, pathlib, sys, urllib.request, zipfile
 HERE=pathlib.Path(__file__).resolve().parent
 MANIFEST=json.loads((HERE/'manifest.json').read_text(encoding='utf-8'))
 MAX_BYTES=256*1024*1024
