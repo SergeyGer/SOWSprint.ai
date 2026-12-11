@@ -1,0 +1,90 @@
+{
+  "limits": {
+    "max_disk_mb": 200.0,
+    "max_peak_rss_mb": 2048.0
+  },
+  "measurements": [
+    {
+      "cpu_seconds": 0.08,
+      "digest": "16e0e69a6684b2e9",
+      "disk_mb": 0.01,
+      "documents": 30,
+      "failures": 0,
+      "generation_seconds": 0.004,
+      "index_mb": 0.02,
+      "mean_tokens": 28.0,
+      "peak_rss_mb": 19.8,
+      "query_p50_ms": 0.05,
+      "query_p95_ms": 0.11,
+      "recall_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "stopped": ""
+    },
+    {
+      "cpu_seconds": 0.1,
+      "digest": "572e3d34dd06a3a4",
+      "disk_mb": 0.03,
+      "documents": 100,
+      "failures": 0,
+      "generation_seconds": 0.005,
+      "index_mb": 0.05,
+      "mean_tokens": 28.0,
+      "peak_rss_mb": 20.1,
+      "query_p50_ms": 0.12,
+      "query_p95_ms": 0.16,
+      "recall_at_10": 1.0,
+      "recall_at_5": 1.0,
+      "stopped": ""
+    },
+    {
+      "cpu_seconds": 0.2,
+      "digest": "366043a3e9ad15ab",
+      "disk_mb": 0.14,
+      "documents": 500,
+      "failures": 0,
+      "generation_seconds": 0.031,
+      "index_mb": 0.25,
+      "mean_tokens": 28.1,
+      "peak_rss_mb": 21.8,
+      "query_p50_ms": 0.73,
+      "query_p95_ms": 1.36,
+      "recall_at_10": 1.0,
+      "recall_at_5": 0.7,
+      "stopped": ""
+    },
+    {
+      "cpu_seconds": 1.6,
+      "digest": "7ad2a98c6c3cf99f",
+      "disk_mb": 1.45,
+      "documents": 5000,
+      "failures": 0,
+      "generation_seconds": 0.456,
+      "index_mb": 2.45,
+      "mean_tokens": 28.0,
+      "peak_rss_mb": 40.0,
+      "query_p50_ms": 11.52,
+      "query_p95_ms": 17.69,
+      "recall_at_10": 0.14,
+      "recall_at_5": 0.08,
+      "stopped": ""
+    },
+    {
+      "cpu_seconds": 4.23,
+      "digest": "4faaf3068ecffdad",
+      "disk_mb": 2.9,
+      "documents": 10000,
+      "failures": 0,
+      "generation_seconds": 0.771,
+      "index_mb": 4.89,
+      "mean_tokens": 28.0,
+      "peak_rss_mb": 59.7,
+      "query_p50_ms": 22.46,
+      "query_p95_ms": 42.87,
+      "recall_at_10": 0.08,
+      "recall_at_5": 0.04,
+      "stopped": ""
+    }
+  ],
+  "seed": 20261211,
+  "stopped_at": ""
+}
