@@ -246,7 +246,7 @@ def audit_contract(document_text: str, *, jurisdiction: str = "EU") -> ToolResul
         evidence=all_evidence[:20],
         limitations=[
             "Verdicts come from the deterministic verifier, whose macro-F1 is measured at 0.23 on the "
-            "240-case golden benchmark; treat them as leads, not conclusions.",
+            + "240-case golden benchmark; treat them as leads, not conclusions.",
             "The corpus is the bundled synthetic set, not your customer's own policies.",
             "Nothing here is legal advice, and no person reviewed these verdicts.",
         ],

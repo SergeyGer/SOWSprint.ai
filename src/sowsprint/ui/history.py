@@ -21,15 +21,6 @@ _LABELS = {
     Change.REMOVED: "removed",
 }
 
-_TONES = {
-    Change.ORIGIN: "neutral",
-    Change.ADDED: "accent",
-    Change.MODIFIED: "warning",
-    Change.UNCHANGED: "neutral",
-    Change.LOCKED: "success",
-    Change.REMOVED: "danger",
-}
-
 
 def render_clause_timeline(
     history: SOWHistory, clause_number: str, *, design: Design | None = None, show_unchanged: bool = False
@@ -103,7 +94,7 @@ def render_restore_confirmation(
             f"- Restored body (r{from_revision}): “{escape(target.body)}”",
             "",
             "**No other clause changes.** The restore becomes a new revision, so the other clauses' "
-            "timelines record that this round left them alone rather than losing the rounds after it.",
+            + "timelines record that this round left them alone rather than losing the rounds after it.",
         ]
     )
     return card(body, title="Restore a clause", design=design)
