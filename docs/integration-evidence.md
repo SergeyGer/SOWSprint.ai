@@ -73,3 +73,30 @@ by the idempotent migration on boot.
 
 **FIN-501 and FIN-502 remain open** until the full P0 suites run against these instances; the checks
 above are the first executed evidence, not the complete acceptance matrix.
+
+
+---
+
+## FIN-501 / FIN-502 as an executable suite
+
+`tests/test_real_stack.py` turns the ad-hoc probes into tests that can be re-run. **Without the
+endpoints exported they SKIP, and a skip is NOT RUN, not PASS** — the distinction the specification
+asks for.
+
+```bash
+export SOWSPRINT_TEST_QDRANT=http://127.0.0.1:16333
+export SOWSPRINT_TEST_POSTGRES="postgresql://sowsprint_test:sowsprint_test_only@127.0.0.1:15432/sowsprint_test"
+python -m pytest tests/test_real_stack.py -q
+```
+
+| Test | Surface |
+| :-- | :-- |
+| corpus indexes into a real collection | Qdrant |
+| retrieval returns citations from the collection | Qdrant |
+| a foreign scope is refused | PostgreSQL |
+| an unscoped read of a scoped record is refused | PostgreSQL |
+| the listing filter runs in SQL | PostgreSQL |
+| isolation survives a reconnect | PostgreSQL |
+| the checkpointer connects | PostgreSQL |
+
+Result against the deployed stack: **7 passed**. Without the environment: **7 skipped** (NOT RUN).
