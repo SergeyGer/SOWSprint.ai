@@ -439,6 +439,7 @@ def _build_family(
         )
         document = by_customer[customer.customer_id]
         number = document.sections[0].number
+        _ = number  # the clause is identified by the evidence entry, not reused here
         claim = (
             f"{other.display_name if other else 'Another customer'} requires "
             f"{other.retention_months if other else 0}-month retention for its "

@@ -234,7 +234,7 @@ def render_coverage(*, design: Design | None = None) -> str:
             "",
             "- Coverage is **of the selected snapshot**, not of the world.",
             "- A claim marked `missing_evidence` means nothing in the snapshot supplies it — it does not "
-            "mean the claim is false.",
+            + "mean the claim is false.",
             "- No person reviewed this output; the demo shows what the deterministic rules conclude.",
         ]
     )
