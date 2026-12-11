@@ -31,6 +31,7 @@ assumed.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from dataclasses import dataclass
@@ -129,18 +130,31 @@ class GoldenCase:
     evidence: tuple[dict[str, Any], ...] = ()
     excluded_documents: tuple[str, ...] = ()
     rationale: str = ""
+    #: The corpus the evidence offsets are valid against. FIN-503 requires every golden record to name
+    #: the snapshot it was labelled on: an offset without a snapshot is an offset nobody can check.
+    source_snapshot: str = ""
+    #: What kind of statement the claim is, so recall can be reported per kind rather than overall.
+    claim_type: str = "obligation"
+    #: Labelling provenance, required by FIN-503. A single reviewer is recorded as one, not hidden.
+    reviewer: str = "single-reviewer (generated from the parameter matrix)"
+    adjudication: str = "not adjudicated: one reviewer"
 
     def as_dict(self) -> dict[str, Any]:
         return {
             "case_id": self.case_id,
-            "customer_id": self.customer_id,
-            "family": self.family,
+            "family_id": self.family,
             "split": self.split,
-            "claim": self.claim,
+            "source_snapshot": self.source_snapshot,
+            "customer_scope": self.customer_id,
+            "clause_id": self.evidence[0]["section"] if self.evidence else "",
+            "claim_text": self.claim,
+            "claim_type": self.claim_type,
             "expected_status": self.expected_status.value,
             "evidence": list(self.evidence),
             "excluded_documents": list(self.excluded_documents),
             "rationale": self.rationale,
+            "reviewer": self.reviewer,
+            "adjudication": self.adjudication,
         }
 
 
@@ -275,6 +289,7 @@ def _build_family(
     family: str,
     split: str,
     cases: list[GoldenCase],
+    snapshot: str,
 ) -> None:
     """Generate 16 cases for one family, to the per-family verdict vector."""
     vector = _vector_for(family)
@@ -296,6 +311,7 @@ def _build_family(
                 expected_status=verdict,
                 evidence=tuple(evidence),
                 rationale=rationale,
+                source_snapshot=snapshot,
             )
         )
 
@@ -405,10 +421,12 @@ def _build_family(
                 rationale="the obligation carries no deadline, threshold or measure, so compliance cannot be tested")
             continue
         number = document.sections[0].number
+        heading = document.sections[0].heading.lower()
         add(
             customer,
             GoldenVerdict.REQUIRES_REVIEW,
-            f"The Supplier must act appropriately in relation to {document.sections[0].heading.lower()}.",
+            f"The Supplier must act appropriately in relation to the "
+            f"{family.replace('-', ' ')} requirement described under {heading}.",
             [_evidence(document, number)],
             rationale="the claim is too vague to be decided from the evidence",
         )
@@ -424,7 +442,8 @@ def _build_family(
         number = document.sections[0].number
         claim = (
             f"{other.display_name if other else 'Another customer'} requires "
-            f"{other.retention_months if other else 0}-month retention, which applies here."
+            f"{other.retention_months if other else 0}-month retention for its "
+            f"{family.replace('-', ' ')} material, which applies here."
         )
         add(
             customer,
@@ -435,13 +454,23 @@ def _build_family(
         )
 
 
+def source_snapshot() -> str:
+    """The digest of the generated corpus every case's offsets are valid against."""
+    documents, _ = generate()
+    material = "|".join(f"{document.document_id}:{document.sha256}" for document in documents)
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()[:32]
+
+
 def build() -> list[GoldenCase]:
     """Generate the 240 cases, 16 per family, across the three customers."""
     documents, faults = generate()
+    snapshot = source_snapshot()
     cases: list[GoldenCase] = []
     for family, split in FAMILY_SPLIT.items():
         before = len(cases)
-        _build_family(documents=documents, faults=faults, family=family, split=split, cases=cases)
+        _build_family(
+            documents=documents, faults=faults, family=family, split=split, cases=cases, snapshot=snapshot
+        )
         generated = len(cases) - before
         if generated != 16:
             raise AssertionError(f"family {family} produced {generated} cases, expected 16")
