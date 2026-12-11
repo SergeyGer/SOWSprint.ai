@@ -93,7 +93,7 @@ class TestDeterminism:
         """A timestamp inside a component would make every render differ and every test flaky."""
         import inspect
 
-        import sowsprint.ui.design as module
+        from sowsprint.ui import design as module
 
         source = inspect.getsource(module)
         for forbidden in ("datetime.now", "time.time", "uuid4"):

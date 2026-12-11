@@ -226,7 +226,7 @@ class TestNoProvisioningSideEffects:
     def test_the_module_imports_nothing_from_the_tool_layer(self) -> None:
         import ast
 
-        import sowsprint.export.evidence as module
+        from sowsprint.export import evidence as module
 
         tree = ast.parse(pathlib.Path(module.__file__).read_text(encoding="utf-8"))
         imported: list[str] = []
