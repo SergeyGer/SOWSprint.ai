@@ -44,14 +44,17 @@ from sowsprint.rag.verification import ClaimStatus, verify_claim
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-#: Verifier status to benchmark verdict. Two benchmark classes have **no** entry: the verifier cannot
-#: express them, so a prediction can never land on them.
+#: Verifier status to benchmark verdict. Every benchmark class now has a counterpart: the two that did
+#: not — `CONFLICTING_EVIDENCE` and `NOT_APPLICABLE` — were unreachable before RAG-107, which meant 40 of
+#: 240 cases could not be predicted correctly whatever the logic did.
 STATUS_TO_VERDICT: dict[ClaimStatus, GoldenVerdict] = {
     ClaimStatus.SUPPORTED: GoldenVerdict.SUPPORTED,
     ClaimStatus.CONTRADICTED: GoldenVerdict.CONTRADICTED,
     ClaimStatus.MISSING_EVIDENCE: GoldenVerdict.NOT_FOUND,
     ClaimStatus.UNSUPPORTED: GoldenVerdict.REQUIRES_REVIEW,
     ClaimStatus.STALE: GoldenVerdict.REQUIRES_REVIEW,
+    ClaimStatus.CONFLICTING_EVIDENCE: GoldenVerdict.CONFLICTING_EVIDENCE,
+    ClaimStatus.NOT_APPLICABLE: GoldenVerdict.NOT_APPLICABLE,
 }
 
 _STOP = frozenset(
@@ -71,8 +74,16 @@ class LexicalRetriever:
     than on the rule under test.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, *, customer_id: str = "") -> None:
+        """Retrieve from one customer's corpus, or from all of it when no customer is named.
+
+        Without the filter the retriever compared three customers' retention periods against one
+        customer's claim: every customer disagreed with every other, the conflict rule fired, and the
+        benchmark measured a corpus that no deployment has. A real corpus is scoped, so the harness is.
+        """
         documents, _ = generate()
+        if customer_id:
+            documents = [document for document in documents if document.customer_id == customer_id]
         self.chunks: list[dict] = []
         for document in documents:
             for section in document.sections:
@@ -148,7 +159,9 @@ def _as_claim(case):
 
 
 def evaluate(cases) -> dict:
-    retriever = LexicalRetriever()
+    # One retriever per customer: the corpus a claim is checked against is that customer's, which is
+    # what the scoped ingestion in RAG-105 actually produces.
+    retrievers = {customer_id: LexicalRetriever(customer_id=customer_id) for customer_id in {case.customer_id for case in cases}}
     expected: list[str] = []
     predicted: list[str] = []
     correct = 0
@@ -159,7 +172,10 @@ def evaluate(cases) -> dict:
 
     for case in cases:
         claim = _as_claim(case)
-        verdict = verify_claim(claim, retriever, top_k=6, corpus_text=case.claim)
+        # The scope is passed so a claim about another customer is judged inapplicable rather than wrong.
+        verdict = verify_claim(
+            claim, retrievers[case.customer_id], top_k=6, corpus_text=case.claim, scope=case.customer_id
+        )
         mapped = STATUS_TO_VERDICT.get(verdict.status, GoldenVerdict.REQUIRES_REVIEW)
         expected.append(case.expected_status.value)
         predicted.append(mapped.value)

@@ -61,6 +61,16 @@ _MEASURE = re.compile(
 #: the same actors and object passes, and a clause about a different obligation does not.
 SUPPORT_THRESHOLD = 0.55
 
+#: How well a passage must match before it can contradict. Without a floor, a number that happens to
+#: appear in an unrelated passage outranks a well-matched supporting one — `contradicts()` only asks
+#: whether the quantities differ, not whether the passage is about the same thing.
+CONTRADICT_MIN_SUPPORT = 0.30
+
+#: Below this, the corpus does not cover the topic at all. That is **absence**, not an undecidable
+#: claim: the two were sharing the `unsupported` status, which is why that status absorbed 69
+#: predictions against 20 true cases.
+COVERAGE_FLOOR = 0.20
+
 
 class ClaimStatus(str, Enum):
     SUPPORTED = "supported"
@@ -68,6 +78,12 @@ class ClaimStatus(str, Enum):
     UNSUPPORTED = "unsupported"
     MISSING_EVIDENCE = "missing_evidence"
     STALE = "stale"
+    #: Two or more well-matching passages state different quantities for the same obligation. The
+    #: verifier used to return the first contradiction it met, which hid that the sources disagree.
+    CONFLICTING_EVIDENCE = "conflicting_evidence"
+    #: The evidence belongs to a different customer scope. A claim about customer B is not wrong when
+    #: checked against customer A's corpus; it does not apply, which is a different thing.
+    NOT_APPLICABLE = "not_applicable"
 
 
 @dataclass(frozen=True)
@@ -240,6 +256,70 @@ def _measures(text: str) -> list[tuple[float, str]]:
     return found
 
 
+def _scope_of(chunk_id: str) -> str:
+    """The customer scope a chunk belongs to, when its id carries one.
+
+    Chunk ids in a scoped corpus are `<scope>-<document>#<section>`; an id without the separator has no
+    recoverable scope, and treating it as foreign would flag every unscoped corpus as inapplicable.
+    """
+    head = (chunk_id or "").split("#", 1)[0]
+    for marker in ("-ct-", "-doc-"):
+        if marker in head:
+            return head.split(marker, 1)[0]
+    return ""
+
+
+#: Opposite pairs. A statement and its negation are a contradiction even when no quantity differs:
+#: "authentication is logged" against "authentication is not logged" is the clearest contradiction
+#: there is, and quantity-only detection called it support.
+_NEGATION_PAIRS: tuple[tuple[str, str], ...] = (
+    ("is not", "is"),
+    ("are not", "are"),
+    ("shall not", "shall"),
+    ("must not", "must"),
+    ("does not require", "requires"),
+    ("prohibited", "permitted"),
+    ("forbidden", "allowed"),
+    ("forbidden", "tolerated"),
+    ("optional", "required"),
+    ("may", "must"),
+)
+
+
+def _negation_mismatch(claim_text: str, evidence_text: str) -> bool:
+    """True when one side negates a phrase the other affirms.
+
+    Checked in both directions, and only for phrases the evidence actually contains — a negation in the
+    claim about a phrase the evidence never mentions is not a contradiction, it is a different statement.
+    """
+    claim_lower = f" {claim_text.lower()} "
+    evidence_lower = f" {evidence_text.lower()} "
+    for negative, positive in _NEGATION_PAIRS:
+        claim_negates = negative in claim_lower
+        claim_affirms = positive in claim_lower and not claim_negates
+        evidence_negates = negative in evidence_lower
+        evidence_affirms = positive in evidence_lower and not evidence_negates
+        if claim_negates and evidence_affirms:
+            return True
+        if claim_affirms and evidence_negates:
+            return True
+    return False
+
+
+def _disagree_with_each_other(evidence: list[Evidence]) -> bool:
+    """Whether two passages state different quantities for the same unit.
+
+    The claim is already contradicted by both; the question here is whether they contradict **each
+    other**, which is the difference between "the sources agree and the claim is wrong" and "the
+    sources disagree".
+    """
+    seen: dict[str, set[float]] = {}
+    for item in evidence:
+        for value, unit in _measures(item.text):
+            seen.setdefault(unit, set()).add(round(value, 6))
+    return any(len(values) > 1 for values in seen.values())
+
+
 def contradicts(claim: Claim, text: str) -> bool:
     """True when the text states a different quantity for the same obligation.
 
@@ -247,6 +327,10 @@ def contradicts(claim: Claim, text: str) -> bool:
     60 days" is a contradiction; two unrelated durations in one clause are not, so the actor has to
     appear in the evidence as well.
     """
+    claim_text = f"{claim.actor} {claim.action} {claim.obj}".strip()
+    if _negation_mismatch(claim_text, text):
+        return True
+
     claim_measures = _measures(f"{claim.action} {claim.obj}")
     text_measures = _measures(text)
     if not claim_measures or not text_measures:
@@ -293,6 +377,7 @@ def verify_claim(
     top_k: int = 6,
     jurisdiction: str = "EU",
     corpus_text: str = "",
+    scope: str = "",
 ) -> ClaimVerdict:
     """Decide the status of one claim.
 
@@ -346,17 +431,68 @@ def verify_claim(
         reverse=True,
     )
 
-    for item in evidence:
-        if contradicts(claim, item.text):
+    # A claim that names another customer's material does not apply to this one. Checking it against the
+    # wrong corpus produces a verdict about the wrong question, which is worse than no verdict.
+    if scope:
+        foreign = [item for item in evidence if _scope_of(item.chunk_id) and _scope_of(item.chunk_id) != scope]
+        if foreign and len(foreign) == len(evidence):
             return ClaimVerdict(
                 claim=claim,
-                status=ClaimStatus.CONTRADICTED,
+                status=ClaimStatus.NOT_APPLICABLE,
                 evidence=evidence[:3],
-                rationale=f"{item.chunk_id} states a different quantity for the same obligation",
+                rationale=(
+                    f"every retrieved passage belongs to another scope (for example {foreign[0].chunk_id}), "
+                    f"so this claim does not apply to {scope}"
+                ),
             )
 
+    # Contradiction has to come from a passage that is about the claim. Without the floor, the first
+    # stray quantity in an unrelated passage outranked a well-matched supporting one, and
+    # `CONTRADICTED` precision was 0.21.
+    contradicting = [
+        item for item in evidence if item.score >= CONTRADICT_MIN_SUPPORT and contradicts(claim, item.text)
+    ]
     best = evidence[0]
-    if best.score >= SUPPORT_THRESHOLD:
+    supported = best.score >= SUPPORT_THRESHOLD
+
+    if contradicting:
+        # A well-matching source that supports the claim and another that contradicts it is a conflict,
+        # not a verdict: the reader has to know the sources disagree. The earlier rule required two
+        # contradicting passages, which meant a claim resting on one policy against one contract — the
+        # commonest real conflict — was reported as a plain contradiction.
+        if supported and not any(item is best for item in contradicting):
+            return ClaimVerdict(
+                claim=claim,
+                status=ClaimStatus.CONFLICTING_EVIDENCE,
+                evidence=evidence[:3],
+                rationale=(
+                    f"{best.chunk_id} supports the claim ({best.score:.0%}) while "
+                    f"{contradicting[0].chunk_id} states a different quantity for the same obligation: "
+                    "the sources disagree"
+                ),
+            )
+        well_matched = [item for item in contradicting if item.score >= SUPPORT_THRESHOLD]
+        if len(well_matched) >= 2 and _disagree_with_each_other(well_matched):
+            return ClaimVerdict(
+                claim=claim,
+                status=ClaimStatus.CONFLICTING_EVIDENCE,
+                evidence=evidence[:3],
+                rationale=(
+                    f"{len(well_matched)} well-matching passages state different quantities for the "
+                    "same obligation, so the sources disagree"
+                ),
+            )
+        return ClaimVerdict(
+            claim=claim,
+            status=ClaimStatus.CONTRADICTED,
+            evidence=evidence[:3],
+            rationale=(
+                f"{contradicting[0].chunk_id} states a different quantity for the same obligation "
+                f"(matched {contradicting[0].score:.0%} of the claim)"
+            ),
+        )
+
+    if supported:
         return ClaimVerdict(
             claim=claim,
             status=ClaimStatus.SUPPORTED,
@@ -364,12 +500,26 @@ def verify_claim(
             rationale=f"{best.chunk_id} covers {best.score:.0%} of the claim's terms",
         )
 
+    # Below the floor the corpus simply does not cover the topic. Calling that `unsupported` is what
+    # turned that status into a bin for every undecided claim.
+    if best.score < COVERAGE_FLOOR:
+        return ClaimVerdict(
+            claim=claim,
+            status=ClaimStatus.MISSING_EVIDENCE,
+            evidence=evidence[:3],
+            rationale=(
+                f"the closest passage ({best.chunk_id}) covers only {best.score:.0%} of the claim, "
+                "below the coverage floor: the corpus does not address this topic"
+            ),
+        )
+
     return ClaimVerdict(
         claim=claim,
         status=ClaimStatus.UNSUPPORTED,
         evidence=evidence[:3],
         rationale=(
-            f"the closest passage ({best.chunk_id}) covers only {best.score:.0%} of the claim"
+            f"the closest passage ({best.chunk_id}) covers {best.score:.0%} of the claim: on topic, "
+            "but not enough to support it"
         ),
     )
 
