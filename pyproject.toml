@@ -45,6 +45,12 @@ docx = [
   # binary format is weight nobody should carry for a feature they do not use.
   "python-docx>=1.1.0,<2.0.0",
 ]
+mcp = [
+  # The MCP server surface. Optional: the tool functions import no part of the package, so a script
+  # or a test can use them without it.
+  "mcp>=1.30.0",
+]
+
 dev = [
   # Validating a published JSON Schema against the fixture. A schema nobody validates is a document.
   "jsonschema>=4.23.0",
@@ -56,6 +62,7 @@ dev = [
 ]
 
 [project.scripts]
+sowsprint-mcp = "sowsprint.mcp.__main__:main"
 sowsprint-ingest = "scripts.ingest_corpus:main"
 
 [project.urls]
