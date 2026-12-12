@@ -174,7 +174,9 @@ def rehearsal(dsn: str) -> dict[str, object]:
     def _tools() -> tuple[list[str], list[str], list[str]]:
         if all(shutil.which(name) for name in ("pg_dump", "psql", "pg_restore")):
             return (["pg_dump"], ["psql"], ["pg_restore"])
-        prefix = ["docker", "run", "--rm", "--network", "host", IMAGE]
+        # -i matters: pg_restore reads the dump from stdin, and a container started without it sees
+        # an empty stream and reports "input file is too short".
+        prefix = ["docker", "run", "--rm", "-i", "--network", "host", IMAGE]
         return ([*prefix, "pg_dump"], [*prefix, "psql"], [*prefix, "pg_restore"])
 
     pg_dump, psql, pg_restore = _tools()
@@ -188,15 +190,26 @@ def rehearsal(dsn: str) -> dict[str, object]:
     for statement in ("DROP DATABASE IF EXISTS sowsprint_restored", "CREATE DATABASE sowsprint_restored"):
         subprocess.run([*psql, "--dbname", admin_dsn, "-q", "-c", statement], check=True, timeout=120)
     with dump.open("rb") as handle:
-        subprocess.run(
+        restored_run = subprocess.run(
             [*pg_restore, "--dbname", restored_dsn, "--no-owner", "--clean", "--if-exists"],
             stdin=handle,
+            capture_output=True,
+            text=True,
             check=False,
             timeout=300,
         )
+    # `check=False` used to swallow this: the restore could fail and the rehearsal would report only that
+    # the data was missing, never why. Surface it.
+    if restored_run.returncode != 0:
+        steps.append(f"restore exited {restored_run.returncode}: {(restored_run.stderr or '')[:300]}")
     steps.append("restored into a fresh database")
 
     restored = RunStore.from_url(restored_dsn)
+    try:
+        steps.append(f"restored database {restored_dsn.rsplit('/', 1)[-1]}: "
+                     f"{len(restored.list_runs(limit=1000))} run(s) visible")
+    except Exception as exc:  # a diagnostics line must not fail the rehearsal
+        steps.append(f"could not count runs in the restored database: {type(exc).__name__}: {exc}")
     after = verify(restored, run_id, expected)
     steps.append("verified every record" if not after else f"restore problems: {after}")
 
