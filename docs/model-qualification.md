@@ -6,27 +6,31 @@ Same frozen claims, same prompt, temperature 0, same output constraint. The only
 
 ## The full run: local model on all 180 claims with evidence
 
-`qwen2.5:7b-instruct` on the NUC, 180 claims, **135.2 s** total (0.75 s per claim), **$0**.
+`qwen2.5:7b-instruct` on the NUC, 180 claims, **162.2 s** (0.90 s per claim), **$0** — **with all five
+labels offered**.
 
 | Expected → predicted | Count |
 | :-- | --: |
 | `SUPPORTED → SUPPORTED` | **80 / 80** |
 | `CONTRADICTED → CONTRADICTED` | **54 / 55** |
 | `CONTRADICTED → SUPPORTED` | 1 |
-| `CONFLICTING_EVIDENCE → SUPPORTED` | 25 |
-| `REQUIRES_REVIEW → NOT_FOUND` | 14 |
+| `REQUIRES_REVIEW → REQUIRES_REVIEW` | **12 / 20** |
 | `REQUIRES_REVIEW → SUPPORTED` | 6 |
+| `REQUIRES_REVIEW → NOT_FOUND` | 2 |
+| `CONFLICTING_EVIDENCE → SUPPORTED` | 25 |
 
-**On the two classes the prompt could express, the local model is near-perfect: 80/80 and 54/55.**
+**146 / 180 correct (81.1%)** — above the deterministic verifier's 76.2% on the full 240.
 
-## The two zero rows are a harness defect, and that is stated plainly
+## Two harness defects, found in that order
 
-The prompt offered **three labels** — SUPPORTED, CONTRADICTED, NOT_FOUND. `CONFLICTING_EVIDENCE` and
-`REQUIRES_REVIEW` were **not offered**, so no answer could have been correct. Those 45 rows measure the
-prompt, not the model.
+**First:** the prompt offered only three labels, so `CONFLICTING_EVIDENCE` and `REQUIRES_REVIEW` could not
+be answered at all. Those rows measured the question, not the model. With all five offered,
+`REQUIRES_REVIEW` went from 0/20 to **12/20**.
 
-That mistake is the same one this project made once before, in the verifier: a benchmark reporting a
-failure that was its own question. It is recorded here rather than presented as a model weakness.
+**Second, and still open:** the prompt passes **one** evidence passage. `CONFLICTING_EVIDENCE` is by
+definition a disagreement *between sources*, so a model given a single source cannot detect it. That 25-row
+zero is a harness limitation with the same shape as the first — **a benchmark reporting a failure that was
+its own question** — and it is not yet fixed.
 
 ## The earlier paired sample
 
