@@ -1,0 +1,17 @@
+{
+  "dump_bytes": 14042,
+  "ok": false,
+  "problems": [
+    "the run did not survive",
+    "the reviewer decision did not survive",
+    "operations: 0 survived, 3 written",
+    "events: 0 survived, 1 written"
+  ],
+  "steps": [
+    "wrote {'revisions': 2, 'operations': 3, 'events': 1}",
+    "reconnected and read back",
+    "dumped 14042 bytes",
+    "restored into a fresh database",
+    "restore problems: ['the run did not survive', 'the reviewer decision did not survive', 'operations: 0 survived, 3 written', 'events: 0 survived, 1 written']"
+  ]
+}

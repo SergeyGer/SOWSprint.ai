@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import shutil
 import subprocess
 import sys
 import time
@@ -38,6 +39,7 @@ from sowsprint.storage.store import (
     RunStore,
 )
 
+IMAGE = "postgres:16.4-alpine"
 CONTAINER = "sowsprint-pg-rehearsal"
 PASSWORD = "rehearsal-not-a-secret"
 DATABASE = "sowsprint"
@@ -161,24 +163,37 @@ def rehearsal(dsn: str) -> dict[str, object]:
     before = verify(store, run_id, expected)
     steps.append("reconnected and read back" if not before else f"reconnect problems: {before}")
 
+    # The dump and restore use the **same connection the rehearsal was given**. They used to run
+    # `docker exec` against a fixed container name, so `--dsn` was ignored for the backup half: against a
+    # Postgres that is not that container the rehearsal failed with a docker error that said nothing about
+    # the database. Resolve the tool from the DSN, and say so plainly when it is missing.
     dump = pathlib.Path("/tmp/sowsprint-rehearsal.dump")
+    # Prefer the host tools; fall back to the postgres image when they are absent. A rehearsal that
+    # requires the client binaries to be installed on the runner fails for a reason that has nothing to do
+    # with the database -- and did, as a docker error about a container name.
+    def _tools() -> tuple[list[str], list[str], list[str]]:
+        if all(shutil.which(name) for name in ("pg_dump", "psql", "pg_restore")):
+            return (["pg_dump"], ["psql"], ["pg_restore"])
+        prefix = ["docker", "run", "--rm", "--network", "host", IMAGE]
+        return ([*prefix, "pg_dump"], [*prefix, "psql"], [*prefix, "pg_restore"])
+
+    pg_dump, psql, pg_restore = _tools()
+
     with dump.open("wb") as handle:
-        subprocess.run(
-            ["docker", "exec", CONTAINER, "pg_dump", "-U", "postgres", "-d", DATABASE, "--format=custom"],
-            stdout=handle,
-            check=True,
-            timeout=180,
-        )
+        subprocess.run([*pg_dump, "--dbname", dsn, "--format=custom"], stdout=handle, check=True, timeout=300)
     size = dump.stat().st_size
     steps.append(f"dumped {size} bytes")
 
-    _docker("exec", CONTAINER, "psql", "-U", "postgres", "-q", "-c", "DROP DATABASE IF EXISTS sowsprint_restored")
-    _docker("exec", CONTAINER, "psql", "-U", "postgres", "-q", "-c", "CREATE DATABASE sowsprint_restored")
-    _docker(
-        "exec", "-i", CONTAINER, "pg_restore", "-U", "postgres", "-d", "sowsprint_restored", "--no-owner",
-        stdin=dump.read_bytes(),
-        check=False,
-    )
+    admin_dsn = f"{base}/postgres"
+    for statement in ("DROP DATABASE IF EXISTS sowsprint_restored", "CREATE DATABASE sowsprint_restored"):
+        subprocess.run([*psql, "--dbname", admin_dsn, "-q", "-c", statement], check=True, timeout=120)
+    with dump.open("rb") as handle:
+        subprocess.run(
+            [*pg_restore, "--dbname", restored_dsn, "--no-owner", "--clean", "--if-exists"],
+            stdin=handle,
+            check=False,
+            timeout=300,
+        )
     steps.append("restored into a fresh database")
 
     restored = RunStore.from_url(restored_dsn)
