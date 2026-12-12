@@ -1,0 +1,8 @@
+Contract reviews are slow, and an AI that reads fast can still miss the exception that matters.
+SOWSprint drafts a statement of work and audits an existing contract, and it says which engine answered.
+Here the contract says twenty four months. The policy says twelve. That is a contradiction, and it is shown with the sentence it contradicts.
+And here the claim has no source at all, which is not the same as being wrong, and the product does not pretend otherwise.
+Every result carries its evidence, its limitations, and the fact that one reviewer, not two, produced these labels.
+Measured on two hundred and forty frozen claims, verdict macro F one is zero point seven one.
+Two of six classes are still at zero recall. The numbers are published with the release, not in a footnote.
+SOWSprint dot A I. The evidence, and where it stops.
