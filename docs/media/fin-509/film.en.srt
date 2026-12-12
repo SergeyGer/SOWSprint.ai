@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:06,444
+Contract reviews are slow, and an AI that reads fast can still miss the exception that matters.
+
+1
+00:00:06,494 --> 00:00:12,937
+SOWSprint drafts a statement of work and audits an existing contract, and it says which engine answered.
+
+1
+00:00:12,987 --> 00:00:22,104
+Here the contract says twenty four months. The policy says twelve. That is a contradiction, and it is shown with the sentence it contradicts.
+
+2
+00:00:22,154 --> 00:00:31,272
+And here the claim has no source at all, which is not the same as being wrong, and the product does not pretend otherwise.
+
+2
+00:00:31,322 --> 00:00:38,147
+Every result carries its evidence, its limitations, and the fact that one reviewer, not two, produced these labels.
+
+2
+00:00:38,197 --> 00:00:44,641
+Measured on two hundred and forty frozen claims, verdict macro F one is zero point seven one.
+
+3
+00:00:44,691 --> 00:00:52,280
+Two of six classes are still at zero recall. The numbers are published with the release, not in a footnote.
+
+3
+00:00:52,330 --> 00:00:56,100
+SOWSprint dot A I. The evidence, and where it stops.
