@@ -4,6 +4,10 @@ Same frozen claims, same prompt, temperature 0, same output constraint. The only
 
 ---
 
+> **Read `docs/model-prompt-sensitivity.md` first.** The 81.1% figure below is prompt-dependent: the same
+> model scores 74.4% under a faithful prompt. Only the per-class `SUPPORTED` and `CONTRADICTED` results
+> held across all three prompt shapes.
+
 ## The full run: local model on all 180 claims with evidence
 
 `qwen2.5:7b-instruct` on the NUC, 180 claims, **162.2 s** (0.90 s per claim), **$0** — **with all five
