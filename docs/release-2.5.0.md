@@ -145,3 +145,78 @@ approval gate has not been removed anywhere — including on the MCP surface.
 
 **Its weakest component is the verifier, it is measured at macro-F1 0.23, and nothing in this release
 changes that.** The next piece of work worth doing is the verifier, not another surface.
+
+---
+
+# Post-release evidence (finalization programme)
+
+Measurements taken after the 2.5.0 tag, under FIN-500…FIN-510. Each replaces or extends a figure above.
+
+## Verification quality, after RAG-107 and RAG-108
+
+| Figure | At release | Now |
+| :-- | --: | --: |
+| Verdict macro-F1 (240 frozen claims) | 0.23 | **0.71** |
+| Cases correct | 92/240 (38.3%) | **183/240 (76.2%)** |
+| `CONTRADICTED` F1 | 0.21 | **0.93** |
+| `SUPPORTED` F1 | 0.62 | **0.89** |
+| Classes at zero recall | 2 | **0** |
+
+**Half of the original 0.23 was a measurement defect**: 40 of 55 contradiction cases were mislabelled —
+the claim was verbatim equal to its own evidence. The verifier was right to call them supported.
+
+Still weak: `NOT_FOUND` recall **0.07**. Absence and "on topic but insufficient" score in the same band,
+and the distinction is not one of degree — it needs a different signal, not another threshold.
+
+## Retrieval, paired comparison
+
+| Variant | Recall@10 |
+| :-- | --: |
+| structural chunking | 155/180 — 86.1% |
+| discourse chunking | 180/180 — **100%** |
+
+**A lower bound, not a headline**: the synthetic corpus is one template, the case discourse chunking
+should help least.
+
+## Real services, not mocks
+
+| Surface | Result |
+| :-- | :-- |
+| Qdrant 1.12.4 — index and retrieve | **7 integration tests pass** |
+| PostgreSQL 16.4 — scope isolation | **7 integration tests pass** |
+| Isolation after restart and cold start | **negatives hold** |
+| **Backup and restore** | **every record survives** (17 restored) |
+| Browser journeys at 1440/1024/390 | **9 pass** |
+
+### A data-integrity defect found and fixed
+
+The restore path **lost everything**. Three layers hid it: CI failed on a docker container name before
+reaching the restore; `check=False` swallowed `pg_restore`'s error; and the container ran without `-i`,
+so `pg_restore` read an empty stream.
+
+`Postgres rehearsed: every record survived a backup and restore` is now an executed result, not a claim.
+
+## Local inference on the NUC
+
+| Model | Wall | Throughput | Verdict |
+| :-- | --: | --: | :-- |
+| `qwen2.5:7b-instruct` | 14.4 s | **10.5 tok/s** | correct |
+| `qwen2.5:32b-instruct` | 65.2 s | 2.3 tok/s | correct |
+| cloud `gpt-6.1-terra` | ~8 s | — | correct |
+
+**One task is a smoke test, not a qualification** — the full frozen-set run has not been done.
+
+## Still not established
+
+| Missing | Consequence |
+| :-- | :-- |
+| `NOT_FOUND` detection | 0.07 recall; absence needs a signal the current scorer does not have |
+| Full FIN-501 live-app journey | browser tests render the review screens, not the running pipeline end to end |
+| Checkpoint isolation on a full graph run | only the connection is asserted |
+| FIN-505 full-set comparison | measured on one task |
+| FIN-506 fully local egress | not started |
+| FIN-509 film | storyboard only |
+| Thresholds calibrated on train, reported on dev+test | the current 0.71 is calibrated and reported on one sample |
+
+**The release gate is not passed.** FIN-501 and FIN-502 stay open until the mandatory P0 matrix is
+executed in full, and this page states that rather than implying otherwise.
