@@ -57,6 +57,15 @@ _MEASURE = re.compile(
     re.I,
 )
 
+#: The same quantity written the other way round: `GBP 500,000` rather than `500,000 GBP`. Without this,
+#: a liability cap and its witness in the other currency format produced **no measures at all**, so a
+#: contradicting cap was reported `supported`. That is a false-supported verdict, the worst kind.
+_MEASURE_PREFIX = re.compile(r"(eur|usd|gbp)\s*(\d[\d,]*(?:\.\d+)?)", re.I)
+
+#: Support-hour ranges. `07:00-19:00 UTC` carries no unit keyword, so it produced no measures either and a
+#: claim of `14:00-19:00` against it was reported supported.
+_TIME_RANGE = re.compile(r"(\d{1,2}):(\d{2})\s*(?:[\u2013\u2014-]|to)\s*(\d{1,2}):(\d{2})", re.I)
+
 #: Threshold on term overlap for evidence to count as support. Calibrated so that a paraphrase with
 #: the same actors and object passes, and a clause about a different obligation does not.
 SUPPORT_THRESHOLD = 0.55
@@ -295,12 +304,21 @@ def support_score(claim: Claim, text: str) -> float:
 
 def _measures(text: str) -> list[tuple[float, str]]:
     found: list[tuple[float, str]] = []
-    for match in _MEASURE.finditer(text or ""):
+    text = text or ""
+    for match in _MEASURE.finditer(text):
         raw = match.group(1).replace(",", "")
         try:
             found.append((float(raw), match.group(2).lower().rstrip("s")))
         except ValueError:
             continue
+    for match in _MEASURE_PREFIX.finditer(text):
+        try:
+            found.append((float(match.group(2).replace(",", "")), match.group(1).lower()))
+        except ValueError:
+            continue
+    for match in _TIME_RANGE.finditer(text):
+        found.append((int(match.group(1)) + int(match.group(2)) / 60, "support-start"))
+        found.append((int(match.group(3)) + int(match.group(4)) / 60, "support-end"))
     return found
 
 
