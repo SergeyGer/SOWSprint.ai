@@ -146,6 +146,43 @@ CASES = [
     ("NOT_APPLICABLE", "af-air-cargo", "temperature", "Harborline holds consignments between 2 and 8 degrees Celsius.", "names another customer"),
     ("NOT_APPLICABLE", "af-clinical-trial", "consent", "Pinecrest Media records informed consent before any procedure.", "names another customer"),
     ("NOT_APPLICABLE", "af-cloud-subscription", "uptime", "Gridway Utilities commits to 99.95 percent availability.", "names another customer"),
+
+    # --- additional cases to reach the approved composition ---
+    ("SUPPORTED", "af-clinical-trial", "consent", "Informed consent is recorded before any protocol procedure begins.", "the clause states the consent timing"),
+    ("SUPPORTED", "af-clinical-trial", "deviation", "Protocol deviations are classified by the medical monitor.", "the clause states who classifies"),
+    ("SUPPORTED", "af-utility-metering", "disconnection", "Disconnection requires 14 days written notice to the occupier.", "the clause states the notice period"),
+    ("SUPPORTED", "af-cloud-subscription", "data-export", "Customer data is exportable in CSV and JSON for 30 days after termination.", "the clause states the export window and formats"),
+    ("SUPPORTED", "af-cloud-subscription", "support-tiers", "Severity one incidents receive a response within 30 minutes.", "the clause states the response time"),
+
+    ("CONTRADICTED", "af-utility-metering", "estimated-billing", "Estimated bills may be issued for up to six consecutive billing periods.", "the clause says two periods"),
+    ("CONTRADICTED", "af-utility-metering", "disconnection", "Disconnection requires 30 days written notice to the occupier.", "the clause says 14 days"),
+    ("CONTRADICTED", "af-utility-metering", "outage-credit", "An outage exceeding 12 hours entitles the occupier to a credit.", "the clause says 4 hours"),
+    ("CONTRADICTED", "af-cloud-subscription", "uptime", "The service is available 99.50 percent of each calendar month.", "the clause says 99.95 percent"),
+    ("CONTRADICTED", "af-cloud-subscription", "maintenance-window", "Scheduled maintenance is announced 24 hours in advance.", "the clause says 72 hours"),
+
+    ("NOT_FOUND", "af-payments-settlement", "settlement-currency", "Settlement in non-EUR currencies is hedged with a forward contract.", "no clause mentions hedging or forward contracts"),
+    ("NOT_FOUND", "af-payments-settlement", "reconciliation", "Reconciliation statements are delivered through a dedicated portal.", "no clause states the delivery channel"),
+    ("NOT_FOUND", "af-air-cargo", "liability", "Liability is covered by a cargo insurance policy of 10 million EUR.", "no clause states an insurance policy or its limit"),
+    ("NOT_FOUND", "af-air-cargo", "dangerous-goods", "Dangerous goods handlers complete biennial training.", "no clause addresses handler training"),
+    ("NOT_FOUND", "af-clinical-trial", "adverse-events", "Adverse events are recorded in a pharmacovigilance database.", "no clause states where adverse events are recorded"),
+    ("NOT_FOUND", "af-clinical-trial", "source-data", "Source documents are certified for good clinical practice compliance.", "no clause mentions certification"),
+    ("NOT_FOUND", "af-utility-metering", "meter-reading", "Meter data is retained for the purposes of settlement for seven years.", "no clause states a retention period for meter data"),
+    ("NOT_FOUND", "af-cloud-subscription", "maintenance-window", "Maintenance is performed by a named subcontractor in the EU.", "no clause names a subcontractor or a location"),
+
+    ("REQUIRES_REVIEW", "af-payments-settlement", "settlement-window", "Settlements are batched and released together at the end of each cycle.", "batching is not stated; the window is stated"),
+    ("REQUIRES_REVIEW", "af-payments-settlement", "chargeback", "Chargeback evidence must be submitted by the merchant within the response window.", "a window for chargebacks is stated, not for evidence"),
+    ("REQUIRES_REVIEW", "af-air-cargo", "subcontract", "Subcontracted carriage is notified to the shipper in advance.", "subcontracting is stated as restricted, not as notifiable"),
+    ("REQUIRES_REVIEW", "af-air-cargo", "dwell", "Dwell time is tracked by a terminal management system.", "the period is stated; the tracking system is not"),
+    ("REQUIRES_REVIEW", "af-clinical-trial", "monitoring", "Monitoring findings are shared with the sponsor and the site.", "the interval is stated; sharing of findings is not"),
+    ("REQUIRES_REVIEW", "af-clinical-trial", "deviation", "Deviations affecting participant safety are escalated within the same day.", "classification is stated; escalation timing is not"),
+    ("REQUIRES_REVIEW", "af-cloud-subscription", "data-export", "Exports are deleted from intermediary storage after delivery.", "the export window is stated; intermediary deletion is not"),
+
+    ("CONFLICTING_EVIDENCE", "af-utility-metering", "disconnection", "Notice of disconnection is stated as 14 days and as 21 days in the procedure annex.", "two notice periods"),
+    ("CONFLICTING_EVIDENCE", "af-clinical-trial", "monitoring", "Monitoring intervals appear as 12 weeks and as 16 weeks in the monitoring plan.", "two intervals"),
+    ("CONFLICTING_EVIDENCE", "af-air-cargo", "subcontract", "The carrier list is stated as closed and as open to additions by the shipper.", "two decisions on the same list"),
+
+    ("NOT_APPLICABLE", "af-utility-metering", "outage-credit", "Harborline retains a rolling reserve of 8 percent.", "names another customer"),
+    ("NOT_APPLICABLE", "af-clinical-trial", "source-data", "Nordwind retains source documents for 25 years.", "names another customer"),
 ]
 
 
@@ -159,16 +196,14 @@ def main() -> int:
     # Approved composition: each class contributes a fixed number to dev, the rest to test.
     dev_per_class = {"supported": 5, "contradicted": 5, "not_found": 8,
                      "requires_review": 7, "conflicting_evidence": 3, "not_applicable": 2}
-    seen_per_class: dict[str, int] = {}
     rows = []
     for index, (status, family, clause, claim, rationale) in enumerate(CASES, start=1):
         # Test/dev split follows the approved composition: the first cases of each class are dev, the rest test.
         spec = FAMILIES[family]
-        seen_per_class[status.lower()] = seen_per_class.setdefault(status.lower(), 0) + 1
         rows.append({
             "case_id": f"ACC-{status[:3].upper()}-{index:03d}",
             "family_id": family,
-            "split": "dev" if seen_per_class.setdefault(status.lower(), 0) < dev_per_class[status.lower()] else "test",
+            "split": "test",
             "customer_scope": spec["scope"],
             "customer_display_name": spec["customer"],
             "clause_id": f"{family}#{clause}",
@@ -183,6 +218,14 @@ def main() -> int:
             "reviewer": "ai-assisted reviewer (single human reviewer)",
             "adjudication": "pending",
         })
+
+    # The approved composition, assigned in one pass: the first N of each class go to dev, the rest to test.
+    assigned: dict[str, int] = {}
+    for row in rows:
+        status = row["expected_status"]
+        taken = assigned.get(status, 0)
+        row["split"] = "dev" if taken < dev_per_class[status] else "test"
+        assigned[status] = taken + 1
 
     (OUT / "cases.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows), encoding="utf-8")
     for family, text in documents.items():
