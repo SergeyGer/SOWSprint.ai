@@ -241,6 +241,46 @@ def _claim_terms(claim: Claim) -> set[str]:
     return _terms(f"{claim.actor} {claim.action} {claim.obj}")
 
 
+#: A term this common in the corpus carries no discriminating power: every clause contains it, so its
+#: presence says nothing about whether the corpus **addresses the claim**. Measured on the frozen set:
+#: `not_found` cases matched their best passage only on words like "requires", "prohibited" and
+#: "devices", scoring 0.20-0.33 against a coverage floor of 0.20 -- absence passing as insufficiency.
+_COMMON_TERM_FREQUENCY = 40
+
+
+def _corpus_frequencies(retriever: Any) -> dict[str, int]:
+    """Document frequency per term, when the retriever can expose its corpus.
+
+    A retriever that cannot is not an error: the absence branch simply does not fire, which is the safe
+    direction -- a claim is then judged on the same rules as before rather than being called absent.
+    """
+    chunks = getattr(retriever, "chunks", None)
+    if not isinstance(chunks, (list, tuple)):
+        return {}
+    frequencies: dict[str, int] = {}
+    for chunk in chunks:
+        tokens = chunk.get("_tokens") if isinstance(chunk, dict) else None
+        if not isinstance(tokens, (set, frozenset, list, tuple)):
+            continue
+        for token in tokens:
+            frequencies[token] = frequencies.get(token, 0) + 1
+    return frequencies
+
+
+def distinctive_terms(claim: Claim, frequencies: dict[str, int]) -> set[str]:
+    """The **object's** terms that are rare enough to identify what the claim is about.
+
+    Deliberately the object and not every claim term: an actor or action word can appear elsewhere in the
+    corpus about something else entirely -- "marketing" occurs in one document and "analytics" in another,
+    and neither passage is about marketing analytics. The subject of a claim is its object.
+    """
+    if not frequencies:
+        return set()
+    return {
+        term for term in _terms(claim.obj or "") if frequencies.get(term, 0) < _COMMON_TERM_FREQUENCY
+    }
+
+
 def support_score(claim: Claim, text: str) -> float:
     """How much of the claim the text covers, on 0..1.
 
@@ -546,6 +586,27 @@ def verify_claim(
             evidence=evidence[:3],
             rationale=f"{best.chunk_id} covers {best.score:.0%} of the claim's terms",
         )
+
+    # Absence asked as its own question: does any retrieved passage contain a term distinctive enough to
+    # name the claim's subject? A passage sharing only "requires" and "prohibited" is about another
+    # topic, and the full-term score cannot see that.
+    frequencies = _corpus_frequencies(retriever) if retriever is not None else {}
+    distinctive = distinctive_terms(claim, frequencies)
+    if distinctive and best.score < SUPPORT_THRESHOLD:
+        # Phrase-level, not bag-of-words: the whole subject has to appear in **one** passage. Requiring
+        # only one rare term is what let "marketing" in one clause and "analytics" in another count as
+        # evidence about marketing analytics.
+        mentioned = any(distinctive <= _terms(item.text) for item in evidence)
+        if not mentioned:
+            return ClaimVerdict(
+                claim=claim,
+                status=ClaimStatus.MISSING_EVIDENCE,
+                evidence=evidence[:3],
+                rationale=(
+                    "no retrieved passage mentions any distinctive term of the claim "
+                    f"({', '.join(sorted(distinctive))}): the corpus does not address this claim"
+                ),
+            )
 
     # Below the floor the corpus simply does not cover the topic. Calling that `unsupported` is what
     # turned that status into a bin for every undecided claim.
