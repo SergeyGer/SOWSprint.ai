@@ -1,0 +1,100 @@
+# Release acceptance matrix
+
+One authoritative table mapping every release task to its issue, implementation, acceptance criterion, test
+command, executed result and remaining limitation. Statuses are **PASS**, **FAIL**, **NOT RUN**, **BLOCKED**
+and are used consistently: a task is PASS only when its acceptance criterion was executed successfully.
+
+Last updated: 2026-12-13 · release baseline **v2.5.0** (unchanged; no new stable release is published until
+the mandatory P0 gates pass).
+
+---
+
+## Phase E1 — verification quality (P0)
+
+| Task | Issue | Acceptance criterion | Test command | Executed result | Status |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| RAG-109 Evidence relevance / sufficiency | #185 | `NOT_FOUND` no longer confused with insufficient evidence | `pytest -q && python scripts/eval_golden.py` | `NOT_FOUND` recall **0.07 → 0.73**; correct 177 → 197 | **PASS** (partial scope) |
+| RAG-110 Semantic entailment / contradiction | #186 | Contradicting quantities detected regardless of written form | `pytest -q tests/test_verification*.py` | `GBP 500,000` vs `GBP 1,000,000` and `14:00–19:00` vs `07:00–19:00` now contradict; correct 197 → **199**, false-supported 13 → **11** | **PASS** (partial scope) |
+| RAG-111 Missing evidence and abstention | #187 | Absence and insufficiency are distinct verdicts | `pytest -q` | Absence fixed by RAG-109; `REQUIRES_REVIEW` recall is **0.00** — the classes are not separable on this corpus (measured three ways, see #187) | **FAIL** |
+| RAG-112 Multi-source conflict resolution | #188 | Conflict verdicts name their arbitration rule | `pytest -q` | Precedence hypothesis tested and **reverted**; 6 over-eager conflicts remain, cause narrowed to exception semantics | **FAIL** |
+| RAG-113 Independent acceptance benchmark | #189 | Frozen protocol, independent dataset, per-class metrics | — | Not authored yet | **NOT RUN** |
+
+### Mandatory acceptance targets
+
+| Target | Required | Current | Status |
+| :-- | --: | --: | :-- |
+| Retrieval Recall@10 | ≥ 90% | 100% (structural 86.1%, discourse 100% on frozen set) | **PASS on frozen set**, needs re-run on acceptance set |
+| Citation precision | ≥ 95% | not measured on the acceptance set | **NOT RUN** |
+| Claim extraction recall | ≥ 90% | not measured as its own metric | **NOT RUN** |
+| Verdict macro-F1 | ≥ 0.80 | **0.725** (240-case benchmark) | **FAIL** |
+| False-supported rate | ≤ 5% | **4.6%** (11/240) | **PASS** |
+| Fabricated accepted citations in negative controls | 0 | covered by verifier tests | **PASS** on current controls, needs acceptance-set confirmation |
+| `NOT_FOUND` recall target | owner approval required | not yet proposed | **BLOCKED** |
+
+**Not accepted:** macro-F1 is below the bar and two work packages are open. Accuracy is not substituted for
+macro-F1 anywhere in this table.
+
+---
+
+## Phase E2 — FIN-501 / FIN-502 (P0)
+
+| Task | Issue | Criterion | Test command | Executed result | Status |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| FIN-501 Real-stack integration | #151 | Indexing and retrieval on real Qdrant | `SOWSPRINT_TEST_QDRANT=… pytest tests/test_real_stack.py -q` | **7 passed** | **PASS** |
+| FIN-501 Browser journeys | #151 | Both primary journeys render at 3 widths | `PLAYWRIGHT_BROWSERS_PATH=… pytest tests/test_browser_journeys.py -q` | **9 passed** (1440/1024/390) | **PASS** (rendering only) |
+| FIN-501 Live end-to-end journeys | #151 | SOW generation and contract audit through the running application | — | Not executed | **NOT RUN** |
+| FIN-502 Scope isolation | #152 | Foreign and unscoped reads refused | `SOWSPRINT_TEST_POSTGRES=… pytest tests/test_real_stack.py -q` | **7 passed** | **PASS** |
+| FIN-502 Isolation after restart and recovery | #152 | Negatives hold after restart and cold start | `python scripts/restart_restore_evidence.py` | All refusals hold; corpus preserved | **PASS** |
+| FIN-502 Checkpoint isolation | #152 | Scoped thread ids isolate state on real PostgreSQL | `pytest tests/test_checkpoint_isolation.py -q` | **3 passed** | **PASS** |
+| FIN-502 Backup and restore | #152 | Every record survives a backup and a restore | `python scripts/postgres_rehearsal.py --dsn …` | `every record survived a backup and restore` (17 records) | **PASS** |
+| FIN-502 Dense and sparse retrieval isolation | #152 | Both retrieval paths respect scope | — | Only dense path exercised | **NOT RUN** |
+| FIN-502 Exports, revision history, caches, MCP | #152 | Each surface respects scope | — | Not executed against the real stack | **NOT RUN** |
+| Qdrant client/server version mismatch | #152 | Client and server on compatible versions | — | Client 1.19.1 against server 1.12.4, unresolved | **FAIL** |
+
+**FIN-501 and FIN-502 stay open**: the mandatory live-application journeys and several isolation surfaces are
+NOT RUN.
+
+---
+
+## Phase E3 — retrieval and model qualification
+
+| Task | Issue | Criterion | Executed result | Status |
+| :-- | :-- | :-- | :-- | :-- |
+| FIN-504 Chunking comparison | #154 | Paired evaluation on frozen data | structural 86.1% vs discourse **100%** recall@10 | **PASS** (frozen set only) |
+| FIN-504 Hybrid pipeline comparison | #154 | Sparse, dense, hybrid, rerank, discourse expansion | Only structural vs discursive measured | **NOT RUN** |
+| FIN-504 Scale ladder (100/500/5k/10k) | #154 | Recall, latency, memory at each scale | Earlier: 100% / 100% / 14% / **8%** recall@10 | **PASS measured, FAIL target** |
+| FIN-505 Local vs cloud qualification | #155 | Same tasks, evidence and labels for both | `SUPPORTED` 80/80, `CONTRADICTED` 54/55 across three prompts; conflict **0/25** | **PASS** (limits established) |
+| FIN-505 Full-set comparison with every verdict class | #155 | All classes offered, all sources passed | 146/180 under one prompt, 134/180 under another — **prompt-dependent** | **FAIL** |
+
+---
+
+## Phase E2 remainder — fully local mode (FIN-506)
+
+| Task | Issue | Criterion | Executed result | Status |
+| :-- | :-- | :-- | :-- | :-- |
+| FIN-506 Local configuration | #156 | Zero egress channels | `safe: True · channels: 0` | **PASS** |
+| FIN-506 Kernel-level denial | #156 | Egress denied in an isolated namespace | `unshare -n`: endpoint unreachable, `enforce()` refuses | **PASS** |
+| FIN-506 On the NUC (WSL2) | #156 | Full local stack under default-deny | Not executed — needs a WSL2 networking window | **BLOCKED** |
+
+---
+
+## Presentation — FIN-507 … FIN-509
+
+| Task | Issue | Criterion | Executed result | Status |
+| :-- | :-- | :-- | :-- | :-- |
+| FIN-507 Three viewport widths | #157 | No sideways scroll at 1440/1024/390 | 9 browser journeys pass | **PASS** |
+| FIN-507 Keyboard and actionable errors | #157 | Keyboard journey verified | Basic focus check only | **NOT RUN** |
+| FIN-508 Public demo | #158 | Two journeys, synthetic data, no credentials | Demo live at the existing URL; journeys not re-verified | **NOT RUN** |
+| FIN-509 Film | #159 | Real screen recordings, owner approval | Assembled film passes QC (1920×1080, −17.2 LUFS, SRT). **Title cards, not screen recordings.** | **FAIL** |
+
+---
+
+## Limitations that apply across the table
+
+| Limitation | Effect |
+| :-- | :-- |
+| Benchmark thresholds were tuned on the corpus they are reported on | honest held-out figure is **68.8%** on 48 test cases, not 76.2% |
+| No independent acceptance dataset exists | every quality figure above is from the tuning corpus |
+| `REQUIRES_REVIEW` recall is 0.00 | a verdict class is effectively unusable |
+| Local model neither replaces nor improves the deterministic policy | measured: it fails exactly where the verifier's conflict rules are careful |
+| No owner approval recorded for the film | do not infer approval from technical QC |
