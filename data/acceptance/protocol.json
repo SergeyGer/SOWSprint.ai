@@ -1,34 +1,124 @@
 {
-  "protocol_version": 1,
+  "protocol_version": 2,
   "frozen_at": "2026-12-13",
   "purpose": "Acceptance benchmark for Phase E1. Frozen before any run, so the metrics cannot be chosen after seeing the result.",
   "dataset": {
     "path": "data/acceptance/cases.jsonl",
-    "required_fields": ["case_id", "family_id", "split", "customer_scope", "claim_text", "expected_status", "evidence", "rationale", "reviewer", "adjudication"],
-    "split_sizes": {"dev": 30, "test": 60},
+    "required_fields": [
+      "case_id",
+      "family_id",
+      "split",
+      "customer_scope",
+      "claim_text",
+      "expected_status",
+      "evidence",
+      "rationale",
+      "reviewer",
+      "adjudication"
+    ],
+    "split_sizes": {
+      "dev": 30,
+      "test": 60
+    },
     "independence_rules": [
       "document families must not appear in the existing frozen benchmark",
       "NOT_FOUND cases must have a provably absent subject, recorded in the case rationale",
       "REQUIRES_REVIEW cases must carry partial evidence, recorded in the case rationale",
       "NOT_FOUND and REQUIRES_REVIEW cases are authored separately, never relabelled from one another",
       "every case has two reviewers; disagreements are adjudicated and the adjudicator is recorded"
-    ]
+    ],
+    "composition": {
+      "SUPPORTED": {
+        "test": 10,
+        "dev": 5
+      },
+      "CONTRADICTED": {
+        "test": 10,
+        "dev": 5
+      },
+      "NOT_FOUND": {
+        "test": 15,
+        "dev": 8
+      },
+      "REQUIRES_REVIEW": {
+        "test": 15,
+        "dev": 7
+      },
+      "CONFLICTING_EVIDENCE": {
+        "test": 5,
+        "dev": 3
+      },
+      "NOT_APPLICABLE": {
+        "test": 5,
+        "dev": 2
+      },
+      "total": {
+        "test": 60,
+        "dev": 30
+      }
+    }
   },
   "metrics": {
     "primary": "verdict_macro_f1",
-    "reported_always": ["per_class_precision", "per_class_recall", "per_class_f1", "confusion_matrix"],
-    "secondary": ["retrieval_recall_at_10", "citation_precision", "claim_extraction_recall", "false_supported_rate", "fabricated_accepted_citations"],
-    "never_reported_as_primary": ["accuracy"],
+    "reported_always": [
+      "per_class_precision",
+      "per_class_recall",
+      "per_class_f1",
+      "confusion_matrix"
+    ],
+    "secondary": [
+      "retrieval_recall_at_10",
+      "citation_precision",
+      "claim_extraction_recall",
+      "false_supported_rate",
+      "fabricated_accepted_citations"
+    ],
+    "never_reported_as_primary": [
+      "accuracy"
+    ],
     "intervals": "95% Wilson score interval for every proportion"
   },
   "acceptance_targets": {
-    "retrieval_recall_at_10": {"min": 0.90},
-    "citation_precision": {"min": 0.95},
-    "claim_extraction_recall": {"min": 0.90},
-    "verdict_macro_f1": {"min": 0.80},
-    "false_supported_rate": {"max": 0.05},
-    "fabricated_accepted_citations": {"max": 0},
-    "not_found_recall": {"min": "OWNER_APPROVAL_REQUIRED"}
+    "not_found_recall": {
+      "min": 0.8,
+      "target": 0.9
+    },
+    "not_found_precision": {
+      "min": 0.8,
+      "target": 0.9
+    },
+    "requires_review_recall": {
+      "min": 0.75,
+      "target": 0.85
+    },
+    "verdict_macro_f1": {
+      "min": 0.8,
+      "target": 0.9
+    },
+    "false_supported_rate": {
+      "max": 0.05,
+      "target": 0.02
+    },
+    "retrieval_recall_at_10": {
+      "min": 0.9,
+      "target": 0.95
+    },
+    "citation_precision": {
+      "min": 0.95,
+      "target": 0.98
+    },
+    "claim_extraction_recall": {
+      "min": 0.9,
+      "target": 0.95
+    },
+    "cross_customer_data_leakage": {
+      "max": 0,
+      "target": 0
+    },
+    "fabricated_accepted_citations": {
+      "max": 0,
+      "target": 0
+    }
   },
   "excluded_from_release_claim_until_passed": [
     "any macro-F1 figure from the tuning corpus",
@@ -40,5 +130,26 @@
     "existing_benchmark": "data/golden/claims.jsonl",
     "rule": "the existing benchmark is never modified; it is reported alongside as a regression figure, not as acceptance"
   },
-  "amendment_rule": "Any change to this file after the first run requires a new protocol_version and a full re-run; a partial re-run is not acceptance evidence."
+  "amendment_rule": "Any change to this file after the first run requires a new protocol_version and a full re-run; a partial re-run is not acceptance evidence.",
+  "owner_approval": {
+    "approved_at": "2026-12-13",
+    "statement": "Independent acceptance dataset and verification quality gates approved. Thresholds frozen before the acceptance run and not adjusted afterwards.",
+    "not_found_recall_min": 0.8,
+    "not_found_precision_min": 0.8
+  },
+  "false_supported_definition": "the proportion of genuinely non-supported claims (every expected status other than SUPPORTED) that the verifier classifies as SUPPORTED",
+  "execution_integrity_rules": [
+    "Unavailable services or failed executions are recorded as NOT RUN and excluded from the dataset; they are never converted into NOT_FOUND verdicts and never counted as successful tests.",
+    "The dataset manifest and SHA-256 checksums are frozen before the run.",
+    "Model versions, prompts, thresholds and retrieval configuration are recorded with the run.",
+    "The full confusion matrix, per-class precision/recall/F1, absolute counts, confidence intervals and the false-supported rate are reported.",
+    "If the run fails, the original results are preserved; remediation continues on development data and a fresh independent acceptance set is built if failed cases enter development."
+  ],
+  "review_methodology": {
+    "human_reviewers": 1,
+    "ai_assisted_review": true,
+    "disclosure": "AI-assisted critical review is recorded as such. It is not described as independent human validation or legally validated ground truth.",
+    "disagreement_log": "data/acceptance/review-log.jsonl",
+    "disputed_cases": "recorded for optional human review"
+  }
 }
