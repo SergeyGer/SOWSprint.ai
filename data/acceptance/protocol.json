@@ -1,0 +1,44 @@
+{
+  "protocol_version": 1,
+  "frozen_at": "2026-12-13",
+  "purpose": "Acceptance benchmark for Phase E1. Frozen before any run, so the metrics cannot be chosen after seeing the result.",
+  "dataset": {
+    "path": "data/acceptance/cases.jsonl",
+    "required_fields": ["case_id", "family_id", "split", "customer_scope", "claim_text", "expected_status", "evidence", "rationale", "reviewer", "adjudication"],
+    "split_sizes": {"dev": 30, "test": 60},
+    "independence_rules": [
+      "document families must not appear in the existing frozen benchmark",
+      "NOT_FOUND cases must have a provably absent subject, recorded in the case rationale",
+      "REQUIRES_REVIEW cases must carry partial evidence, recorded in the case rationale",
+      "NOT_FOUND and REQUIRES_REVIEW cases are authored separately, never relabelled from one another",
+      "every case has two reviewers; disagreements are adjudicated and the adjudicator is recorded"
+    ]
+  },
+  "metrics": {
+    "primary": "verdict_macro_f1",
+    "reported_always": ["per_class_precision", "per_class_recall", "per_class_f1", "confusion_matrix"],
+    "secondary": ["retrieval_recall_at_10", "citation_precision", "claim_extraction_recall", "false_supported_rate", "fabricated_accepted_citations"],
+    "never_reported_as_primary": ["accuracy"],
+    "intervals": "95% Wilson score interval for every proportion"
+  },
+  "acceptance_targets": {
+    "retrieval_recall_at_10": {"min": 0.90},
+    "citation_precision": {"min": 0.95},
+    "claim_extraction_recall": {"min": 0.90},
+    "verdict_macro_f1": {"min": 0.80},
+    "false_supported_rate": {"max": 0.05},
+    "fabricated_accepted_citations": {"max": 0},
+    "not_found_recall": {"min": "OWNER_APPROVAL_REQUIRED"}
+  },
+  "excluded_from_release_claim_until_passed": [
+    "any macro-F1 figure from the tuning corpus",
+    "any accuracy figure",
+    "any result measured on a subset smaller than the frozen test split"
+  ],
+  "command": "SOWSPRINT_TEST_QDRANT=http://127.0.0.1:16333 SOWSPRINT_TEST_POSTGRES=postgresql://... python scripts/eval_acceptance.py",
+  "regression_comparison": {
+    "existing_benchmark": "data/golden/claims.jsonl",
+    "rule": "the existing benchmark is never modified; it is reported alongside as a regression figure, not as acceptance"
+  },
+  "amendment_rule": "Any change to this file after the first run requires a new protocol_version and a full re-run; a partial re-run is not acceptance evidence."
+}
