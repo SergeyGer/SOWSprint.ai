@@ -157,6 +157,7 @@ Measurements taken after the 2.5.0 tag, under FIN-500…FIN-510. Each replaces o
 | Figure | At release | Now |
 | :-- | --: | --: |
 | Verdict macro-F1 (240 frozen claims) | 0.23 | **0.71** |
+| **Held-out accuracy (48 test cases, thresholds selected on the other 192)** | — | **68.8%** |
 | Cases correct | 92/240 (38.3%) | **183/240 (76.2%)** |
 | `CONTRADICTED` F1 | 0.21 | **0.93** |
 | `SUPPORTED` F1 | 0.62 | **0.89** |
@@ -164,6 +165,12 @@ Measurements taken after the 2.5.0 tag, under FIN-500…FIN-510. Each replaces o
 
 **Half of the original 0.23 was a measurement defect**: 40 of 55 contradiction cases were mislabelled —
 the claim was verbatim equal to its own evidence. The verifier was right to call them supported.
+
+**Both numbers belong together.** 0.71 was produced by thresholds chosen against the whole benchmark and
+reported on the whole benchmark — a lookup table. Re-calibrating on train+dev (192 cases) and reporting once
+on test (48 cases) gives **68.8%**: the honest cost of tuning on data. The thresholds are not strongly
+overfit (the grid found no better point), but the published figure **overstates held-out performance by
+about 7 points**.
 
 Still weak: `NOT_FOUND` recall **0.07**. Absence and "on topic but insufficient" score in the same band,
 and the distinction is not one of degree — it needs a different signal, not another threshold.
