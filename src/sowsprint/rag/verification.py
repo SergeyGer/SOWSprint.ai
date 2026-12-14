@@ -53,7 +53,7 @@ _TOKEN = re.compile(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*")
 
 #: Numbers with a unit, used to detect a contradiction between two statements about the same thing.
 _MEASURE = re.compile(
-    r"(\d[\d,]*(?:\.\d+)?)\s*(business\s+days?|days?|weeks?|months?|years?|hours?|%|eur|usd|gbp)",
+    r"(\d[\d,]*(?:\.\d+)?)\s*(business\s+days?|days?|weeks?|months?|years?|hours?|degrees?|%|percent|per\s+cent|eur|usd|gbp)",
     re.I,
 )
 
@@ -485,6 +485,24 @@ def verify_claim(
             rationale=f"the evidence search failed: {exc}",
         )
 
+    if scope and scope_aliases:
+        for alias, alias_scope in scope_aliases.items():
+            names_claim = alias and alias.lower() in f" {claim.actor} {claim.action} {claim.obj} ".lower()
+            if names_claim and alias_scope != scope:
+                return ClaimVerdict(
+                        claim=claim,
+                        status=ClaimStatus.NOT_APPLICABLE,
+                        evidence=[],
+                        rationale=(
+                            f"the claim names {alias!r}, which belongs to {alias_scope}; this run is "
+                            f"scoped to {scope}"
+                        ),
+                    )
+                # Deliberately **no break**: the current customer's own name almost always appears in the
+                # claim (`actor` is that customer), so breaking on the first match ended the loop before a
+                # *foreign* name later in the same sentence could be examined. That made NOT_APPLICABLE
+                # unreachable for every claim that names another customer — scored 0/2 on the dev split.
+
     if not hits:
         return ClaimVerdict(
             claim=claim,
@@ -501,21 +519,6 @@ def verify_claim(
     # A claim that names a **known** other customer does not apply to this one. The registry is passed in
     # because a scoped corpus cannot tell on its own: every passage it holds belongs to the right
     # customer, so the only evidence of a foreign claim is the name inside it.
-    if scope and scope_aliases:
-        for alias, alias_scope in scope_aliases.items():
-            if alias and alias.lower() in f" {claim.actor} {claim.action} {claim.obj} ".lower():
-                if alias_scope != scope:
-                    return ClaimVerdict(
-                        claim=claim,
-                        status=ClaimStatus.NOT_APPLICABLE,
-                        evidence=[],
-                        rationale=(
-                            f"the claim names {alias!r}, which belongs to {alias_scope}; this run is "
-                            f"scoped to {scope}"
-                        ),
-                    )
-                break
-
     # A claim whose evidence is entirely foreign is inapplicable too, when no registry is supplied.
     if scope:
         foreign = [item for item in evidence if _scope_of(item.chunk_id) and _scope_of(item.chunk_id) != scope]
@@ -540,6 +543,36 @@ def verify_claim(
     # its term overlap then misses the contradiction floor. For the conflict branch only, a weaker match
     # still counts: the claim is already below the support bar, so a contradicting quantity anywhere in the
     # retrieved set is the most useful thing the result can report.
+    # Sources that disagree with **each other** about the claim's own unit. This is the conflict a reader
+    # most needs to see: the corpus itself is inconsistent, so no verdict drawn from one passage is safe.
+    # The claim's text comes from `source_text` -- `Claim` has no `.text`, and an earlier attempt that
+    # assumed one crashed every case rather than mis-scoring it.
+    claim_text = claim.source_text or " ".join(part for part in (claim.actor, claim.action, claim.obj) if part)
+    claim_units = {unit for _value, unit in _measures(claim_text)}
+    unit_passages = [
+        item for item in evidence
+        if item.score >= CONFLICT_CONTRADICT_MIN_SUPPORT
+        and any(unit in claim_units for _v, unit in _measures(item.text))
+    ]
+    sources_uniformly_contradict = bool(unit_passages) and all(
+        contradicts(claim, item.text) for item in unit_passages
+    )
+    if (
+        claim_units
+        and len(unit_passages) >= 2
+        and not sources_uniformly_contradict
+        and _disagree_with_each_other(unit_passages)
+    ):
+        return ClaimVerdict(
+            claim=claim,
+            status=ClaimStatus.CONFLICTING_EVIDENCE,
+            evidence=evidence[:3],
+            rationale=(
+                "the retrieved passages state different values for the same obligation: "
+                "the sources disagree with each other"
+            ),
+        )
+
     weak_contradicting = [
         item for item in evidence if item.score >= CONFLICT_CONTRADICT_MIN_SUPPORT and contradicts(claim, item.text)
     ]

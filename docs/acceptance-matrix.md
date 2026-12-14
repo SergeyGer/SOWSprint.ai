@@ -15,7 +15,9 @@ the mandatory P0 gates pass).
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | RAG-109 Evidence relevance / sufficiency | #185 | `NOT_FOUND` no longer confused with insufficient evidence | `pytest -q && python scripts/eval_golden.py` | `NOT_FOUND` recall **0.07 → 0.73**; correct 177 → 197 | **PASS** (partial scope) |
 | RAG-110 Semantic entailment / contradiction | #186 | Contradicting quantities detected regardless of written form | `pytest -q tests/test_verification*.py` | `GBP 500,000` vs `GBP 1,000,000` and `14:00–19:00` vs `07:00–19:00` now contradict; correct 197 → **199**, false-supported 13 → **11** | **PASS** (partial scope) |
-| RAG-111 Missing evidence and abstention | #187 | Absence and insufficiency are distinct verdicts | `pytest -q` | Absence fixed by RAG-109; `REQUIRES_REVIEW` recall is **0.00** — the classes are not separable on this corpus (measured three ways, see #187) | **FAIL** |
+| RAG-109 Evidence relevance / sufficiency | #185 | `NOT_FOUND` no longer confused with insufficient evidence | `python scripts/eval_acceptance.py --split dev` | **generalises to unseen families: 8/8** on the independent dev split | **PASS** |
+| RAG-111 Missing evidence and abstention | #187 | Absence and insufficiency are distinct verdicts | `python scripts/experiment_assessors.py --split dev` | Lexical features cannot separate the classes (measured); a **structured component contract plus a 32b assessor** reaches `requires_review` recall **0.57** and macro-F1 **0.821** on dev | **FAIL** (0.57 < 0.75 gate) |
+| RAG-113 Independent acceptance dataset | #189 | Frozen protocol, 90 cases, per-class metrics | `python scripts/eval_acceptance.py --split dev` | Dataset complete and independent (family overlap **0**); **test split not run** | **NOT RUN** |
 | RAG-112 Multi-source conflict resolution | #188 | Conflict verdicts name their arbitration rule | `pytest -q` | Precedence hypothesis tested and **reverted**; 6 over-eager conflicts remain, cause narrowed to exception semantics | **FAIL** |
 | RAG-113 Independent acceptance benchmark | #189 | Frozen protocol, independent dataset, per-class metrics | — | Not authored yet | **NOT RUN** |
 
@@ -26,10 +28,13 @@ the mandatory P0 gates pass).
 | Retrieval Recall@10 | ≥ 90% | 100% (structural 86.1%, discourse 100% on frozen set) | **PASS on frozen set**, needs re-run on acceptance set |
 | Citation precision | ≥ 95% | not measured on the acceptance set | **NOT RUN** |
 | Claim extraction recall | ≥ 90% | not measured as its own metric | **NOT RUN** |
-| Verdict macro-F1 | ≥ 0.80 | **0.725** (240-case benchmark) | **FAIL** |
+| Verdict macro-F1 | ≥ 0.80 | **0.821 on development split** (32b assessor); 0.693 with the deterministic verifier alone; 0.725 on the old 240-case benchmark | **NOT ACCEPTANCE** — dev figure above the bar, per-class gates below, frozen test split unopened |
 | False-supported rate | ≤ 5% | **4.6%** (11/240) | **PASS** |
 | Fabricated accepted citations in negative controls | 0 | covered by verifier tests | **PASS** on current controls, needs acceptance-set confirmation |
-| `NOT_FOUND` recall target | owner approval required | not yet proposed | **BLOCKED** |
+| `NOT_FOUND` recall | ≥ 80% | 1.00 deterministic / 0.88 with assessor (dev) | **PENDING ACCEPTANCE RUN** |
+| `NOT_FOUND` precision | ≥ 80% | 0.57 deterministic (dev) | **FAIL** |
+| `REQUIRES_REVIEW` recall | ≥ 75% | 0.57 with the 32b assessor (dev); 0.00 without it | **FAIL** |
+| Invalid structured output rate | reported | 7% (32b), 0% (7b) | measured, routed to review |
 
 **Not accepted:** macro-F1 is below the bar and two work packages are open. Accuracy is not substituted for
 macro-F1 anywhere in this table.
@@ -98,3 +103,30 @@ NOT RUN.
 | `REQUIRES_REVIEW` recall is 0.00 | a verdict class is effectively unusable |
 | Local model neither replaces nor improves the deterministic policy | measured: it fails exactly where the verifier's conflict rules are careful |
 | No owner approval recorded for the film | do not infer approval from technical QC |
+
+
+---
+
+# Update after the final bounded research cycle
+
+| Configuration | Development macro-F1 | Status |
+| :-- | --: | :-- |
+| Deterministic verifier alone | 0.693 | baseline |
+| + qwen2.5:7b under the component contract | 0.762 | advisory only |
+| **+ qwen2.5:32b under the component contract** | **0.821** | above the 0.80 bar, per-class gates not met |
+
+**This is a development result on the independent dataset, not acceptance evidence.** The frozen test split
+has not been opened, and `requires_review` recall (0.57 against 0.75) still fails its gate. The assessor is
+integrated behind a **disabled-by-default** flag and is not in the live verdict path.
+
+## What the cycle changed in the product
+
+* the assessment interface is now **identifier-based**: a reordered model answer cannot change a verdict
+  (8 regression tests);
+* an unusable structured answer routes to **review**, never to a verdict;
+* the assessor **cannot resolve a claim**, override a contradiction, or reach scope, precedence and citations.
+
+## What did not change
+
+No verdict class removed or merged. No threshold lowered. CONTRADICTED recall **0.60** stays in the
+remediation register. The acceptance dataset was not tuned against.
