@@ -83,6 +83,10 @@ where = ["src"]
 line-length = 100
 target-version = "py311"
 src = ["src", "tests"]
+# The public-corpus acquisition kit is a vendored third-party script, kept verbatim so its provenance can be
+# checked against upstream. It is excluded rather than reformatted: rewriting a vendored file to satisfy our
+# linter would make it harder to verify, not easier. This exclusion is what CI's whole-repository lint needs.
+extend-exclude = ["data/public_corpus/fetch_public_corpus.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "RUF", "ASYNC"]

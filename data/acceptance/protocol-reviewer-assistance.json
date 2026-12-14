@@ -1,0 +1,87 @@
+{
+  "protocol_version": 3,
+  "profile": "reviewer-assistance",
+  "frozen_at": "2026-12-14",
+  "approved": "Final Product Scope Decision (Reviewer Assistance Mode)",
+  "scope": "Restricted product profile. The six-class internal model is preserved unchanged; evaluation maps its verdicts to the public five-class view without modifying gold labels.",
+  "mapping": {
+    "supported": "supported",
+    "contradicted": "contradicted",
+    "conflicting_evidence": "conflicting_evidence",
+    "not_found": "manual_review",
+    "requires_review": "manual_review",
+    "not_applicable": "not_applicable"
+  },
+  "operational_states_are_not_verdicts": [
+    "retrieval_failed",
+    "service_unavailable",
+    "invalid_assessment"
+  ],
+  "metrics": {
+    "primary": "five_class_macro_f1",
+    "always_reported": [
+      "per_class_precision",
+      "per_class_recall",
+      "per_class_f1",
+      "confusion_matrix",
+      "absolute_counts",
+      "false_supported_rate",
+      "resource_consumption"
+    ],
+    "never_primary": [
+      "accuracy"
+    ]
+  },
+  "thresholds": {
+    "five_class_macro_f1": {
+      "min": 0.8
+    },
+    "manual_review_recall": {
+      "min": 0.9
+    },
+    "manual_review_precision": {
+      "min": 0.8
+    },
+    "contradicted_recall": {
+      "min": 0.8
+    },
+    "contradicted_precision": {
+      "min": 0.8
+    },
+    "false_supported_rate": {
+      "max": 0.05
+    },
+    "retrieval_recall_at_10": {
+      "min": 0.9
+    },
+    "citation_precision": {
+      "min": 0.95
+    },
+    "claim_extraction_recall": {
+      "min": 0.9
+    },
+    "fabricated_accepted_citations": {
+      "max": 0
+    },
+    "cross_customer_data_leakage": {
+      "max": 0
+    },
+    "unapproved_live_provisioning": {
+      "max": 0
+    }
+  },
+  "sequence": [
+    "evaluate on the existing development dataset",
+    "if development meets the criteria, freeze implementation and evaluation configuration",
+    "execute the independent acceptance dataset",
+    "report restricted-profile results and original six-class metrics separately"
+  ],
+  "rules": [
+    "do not tune against the held-out acceptance results",
+    "do not retrospectively modify the acceptance criteria",
+    "do not represent development results as independent acceptance evidence",
+    "Manual Review Required is never automatic approval and never authorisation for live provisioning",
+    "the distinction between absent and insufficient evidence must not be presented as established fact"
+  ],
+  "command": "python scripts/eval_reviewer_assistance.py --split test"
+}
