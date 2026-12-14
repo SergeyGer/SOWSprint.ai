@@ -186,6 +186,16 @@ Drafting guidance:
   the contract currency, and say expressly whether data-protection and transfer breaches are
   inside that cap or carry their own cap. A cap expressed only as a formula of fees is
   rejected by the auditor as not being a cap.
+- Consistency the auditor checks across sections, and rejects when broken:
+  * every role named anywhere in the contract appears in the role or access matrix, with
+    its permissions;
+  * a written acceptance that gates a payment must have a non-response mechanism: a
+    further written notice, a defined cure period, then deemed acceptance;
+  * where processing or a transfer would be unlawful, the affected processing stops
+    immediately -- a grace window is not a remedy;
+  * confidentiality and intellectual-property liability is never left uncapped: state
+    whether it sits inside the aggregate cap or has its own cap, and how an incident that
+    is also a data-protection breach is allocated.
 
 Return only the JSON object described by the schema."""
 
