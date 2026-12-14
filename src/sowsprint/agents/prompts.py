@@ -172,14 +172,30 @@ HARD CONSTRAINTS — violating any of these fails the downstream quality audit:
    evidence. If information is missing, add an explicit assumption instead of
    inventing a term.
 6. Align the milestone schedule in the contract with the technical blueprint exactly.
+   A measurement that can only be taken after go-live (for example a closed-month adoption
+   check) must not be a condition of a delivery milestone or of its payment inside the
+   delivery window: separate it, give it its own later date, and name the customer
+   dependencies it needs.
 
 Drafting guidance:
 - Bind each substantive clause to the retrieved compliance passages that support it,
   and mention the jurisdiction tags that apply.
 - Reflect every compliance flag in the scope inside the data-protection, AI-specific
   and compliance-notes sections.
-- Where the parties are silent on liability, use a market-standard cap expressed as fees
-  paid in the preceding twelve months.
+- Where the parties are silent on liability, state a specific aggregate cap as a number in
+  the contract currency, and say expressly whether data-protection and transfer breaches are
+  inside that cap or carry their own cap. A cap expressed only as a formula of fees is
+  rejected by the auditor as not being a cap.
+- Consistency the auditor checks across sections, and rejects when broken:
+  * every role named anywhere in the contract appears in the role or access matrix, with
+    its permissions;
+  * a written acceptance that gates a payment must have a non-response mechanism: a
+    further written notice, a defined cure period, then deemed acceptance;
+  * where processing or a transfer would be unlawful, the affected processing stops
+    immediately -- a grace window is not a remedy;
+  * confidentiality and intellectual-property liability is never left uncapped: state
+    whether it sits inside the aggregate cap or has its own cap, and how an incident that
+    is also a data-protection breach is allocated.
 
 Return only the JSON object described by the schema."""
 
@@ -225,12 +241,15 @@ def build_legal_messages(
             "- **Cross-Border Data Transfers and Transfer Mechanisms** — adequacy, the",
             "  Standard Contractual Clauses, the EU-U.S. Data Privacy Framework, and",
             "  transfer impact assessments.",
-            "- **Conflicting Obligations and Stricter-Standard Rule** — where the regimes",
-            "  differ, the stricter standard governs; give at least one worked example",
-            "  (breach-notification timing is the clearest).",
+            "- **Conflicting Obligations** — comply with every applicable mandatory obligation",
+            "  that can be satisfied together. Where two obligations genuinely cannot both be",
+            "  met, do not claim a rule resolves it: state that the affected processing is",
+            "  suspended until the parties agree a compliant approach, and name who decides.",
+            "  Give a worked example (breach-notification timing is the clearest).",
             "",
-            "Do not resolve a conflict by silently choosing one regime. State the rule",
-            "that resolves it.",
+            "Never describe a rule as making an incompatible obligation compliant: choosing",
+            "the 'stricter standard' or a shorter deadline does not make the other obligation",
+            "lawful. The auditor rejects that reading.",
         ]
 
     if critique:
@@ -380,6 +399,7 @@ def build_critic_messages(
     jurisdiction: str,
     blueprint: dict[str, Any] | None = None,
     attempt: int = 0,
+    required_clauses: list[str] | None = None,
 ) -> list[Message]:
     """Messages for the Critic node."""
     blocks = [
@@ -393,6 +413,16 @@ def build_critic_messages(
         "The evidence the drafting agent was given:",
         render_tagged("evidence", evidence or "(no evidence was retrieved)"),
     ]
+    # The prompt asks the judge to name any **required** clause that is missing. Without the list it cannot
+    # check that, and a judge that cannot verify the template says so and marks the report degraded -- which
+    # is exactly what blocked publication on the live run. The template is the same one the offline checker
+    # uses, so the rule has one source of truth.
+    if required_clauses:
+        blocks += [
+            "",
+            "Required clause headings for this jurisdiction (a MISSING_CLAUSE finding must name one of these):",
+            *[f"- {heading}" for heading in required_clauses],
+        ]
     if blueprint:
         blocks += ["", render_tagged("blueprint", blueprint)]
     if str(jurisdiction).upper() == "BOTH":

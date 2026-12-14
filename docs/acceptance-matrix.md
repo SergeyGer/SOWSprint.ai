@@ -47,7 +47,9 @@ macro-F1 anywhere in this table.
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | FIN-501 Real-stack integration | #151 | Indexing and retrieval on real Qdrant | `SOWSPRINT_TEST_QDRANT=… pytest tests/test_real_stack.py -q` | **7 passed** | **PASS** |
 | FIN-501 Browser journeys | #151 | Both primary journeys render at 3 widths | `PLAYWRIGHT_BROWSERS_PATH=… pytest tests/test_browser_journeys.py -q` | **9 passed** (1440/1024/390) | **PASS** (rendering only) |
-| FIN-501 Live end-to-end journeys | #151 | SOW generation and contract audit through the running application | — | Not executed | **NOT RUN** |
+| FIN-501 Journey A live, with provisioning | #151 | SOW generation through the running application, approval gate, real Jira/Notion provisioning, export | browser journey on the live app (run-936e7ff18911) | **executed**: audit passed (0.8), approval clicked, **34 calls succeeded — Jira project NWLANA, NWLANA-1…32, one Notion page** | **PASS** |
+| FIN-501 Journey B contract audit | #151 | Audit an existing contract with the authorised corpus | `SOWSPRINT_AUDIT_URL=… pytest tests/test_audit_page.py -q` | **4 passed** at 1440/1024/390; page `demo/audit_contract_app.py`; customer-scoped evidence (`customer=` on `audit_contract`) | **PASS** (Streamlit page; not the Chainlit journey) |
+| FIN-501 live Qdrant/PostgreSQL in the journey | #151 | The live run exercises the deployed store | — | the live journey used the memory/hash configuration; the stack itself is covered by the integration suites | **NOT RUN** |
 | FIN-502 Scope isolation | #152 | Foreign and unscoped reads refused | `SOWSPRINT_TEST_POSTGRES=… pytest tests/test_real_stack.py -q` | **7 passed** | **PASS** |
 | FIN-502 Isolation after restart and recovery | #152 | Negatives hold after restart and cold start | `python scripts/restart_restore_evidence.py` | All refusals hold; corpus preserved | **PASS** |
 | FIN-502 Checkpoint isolation | #152 | Scoped thread ids isolate state on real PostgreSQL | `pytest tests/test_checkpoint_isolation.py -q` | **3 passed** | **PASS** |
