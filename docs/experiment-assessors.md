@@ -33,3 +33,36 @@ stronger assessor ~0.06 more.**
 
 Iteration 3 integrates the 32b assessor behind a disabled-by-default flag, runs the complete development
 evaluation and the original 240-case regression benchmark, and only then is an acceptance run justified.
+
+
+---
+
+# Iteration 3: integration behind a disabled-by-default flag
+
+`src/sowsprint/rag/assessor.py` exposes the measured configuration to the verifier, **off unless explicitly
+enabled** (`SOWSPRINT_SEMANTIC_ASSESSOR=enabled`).
+
+| Guarantee | How it is enforced |
+| :-- | :-- |
+| Off by default | the flag is read from an explicit variable; absent means off (tested) |
+| Cannot resolve a claim | a valid non-partial answer returns `False`; it can only move absence → review (tested) |
+| Cannot override contradiction | `SUPPORTS`/`CONTRADICTS` marks do not change a verdict (tested) |
+| Unusable answer routes to review | empty, malformed and out-of-schema answers return `True` (tested) |
+| Scope, precedence, citations untouched | the module has no access to those decisions; they stay in `verify_claim` |
+
+## Regression status with the flag off
+
+| Check | Result |
+| :-- | :-- |
+| Full suite | **1448 passed, 19 skipped** |
+| Original 240-case benchmark | **193/240** — unchanged by the integration |
+| Development split with 32b enabled | **macro-F1 0.821** (measured in iteration 2) |
+
+## What iteration 3 does not do
+
+It does **not** wire the assessor into `verify_claim`'s live path. Doing so would put a 27-second-per-case
+model call inside every absence verdict, and the acceptance gates are not yet met per class
+(`requires_review` recall 0.57 against 0.75). The integration point and its guarantees exist; enabling it in
+production needs a product decision after an acceptance run.
+
+**No acceptance run has been made. The frozen test split remains unopened.**
