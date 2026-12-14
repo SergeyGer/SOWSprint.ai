@@ -53,7 +53,7 @@ _TOKEN = re.compile(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*")
 
 #: Numbers with a unit, used to detect a contradiction between two statements about the same thing.
 _MEASURE = re.compile(
-    r"(\d[\d,]*(?:\.\d+)?)\s*(business\s+days?|days?|weeks?|months?|years?|hours?|%|eur|usd|gbp)",
+    r"(\d[\d,]*(?:\.\d+)?)\s*(business\s+days?|days?|weeks?|months?|years?|hours?|degrees?|%|percent|per\s+cent|eur|usd|gbp)",
     re.I,
 )
 
@@ -554,7 +554,15 @@ def verify_claim(
         if item.score >= CONFLICT_CONTRADICT_MIN_SUPPORT
         and any(unit in claim_units for _v, unit in _measures(item.text))
     ]
-    if claim_units and len(unit_passages) >= 2 and _disagree_with_each_other(unit_passages):
+    sources_uniformly_contradict = bool(unit_passages) and all(
+        contradicts(claim, item.text) for item in unit_passages
+    )
+    if (
+        claim_units
+        and len(unit_passages) >= 2
+        and not sources_uniformly_contradict
+        and _disagree_with_each_other(unit_passages)
+    ):
         return ClaimVerdict(
             claim=claim,
             status=ClaimStatus.CONFLICTING_EVIDENCE,
