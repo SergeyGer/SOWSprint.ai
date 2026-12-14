@@ -535,6 +535,7 @@ class AgentNodes:
                 str(state.get("jurisdiction", "EU")),
                 blueprint=state.get("blueprint"),
                 attempt=attempt,
+                required_clauses=_required_clause_headings(state.get("jurisdiction", "EU")),
             )
             response = self.critic_client.complete(
                 messages,
