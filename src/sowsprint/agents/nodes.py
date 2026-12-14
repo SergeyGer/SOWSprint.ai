@@ -1002,6 +1002,21 @@ def _audit_passed(state: GraphState) -> bool | None:
     return bool(critique.get("passed"))
 
 
+
+def _required_clause_headings(jurisdiction: Any) -> list[str]:
+    """The required-clause headings the Critic needs in order to check a template at all."""
+    from ..llm.offline import _REQUIRED_CLAUSES
+    from ..models import Jurisdiction
+
+    resolved = jurisdiction if isinstance(jurisdiction, Jurisdiction) else None
+    if resolved is None:
+        try:
+            resolved = Jurisdiction(str(jurisdiction).upper())
+        except ValueError:
+            resolved = Jurisdiction.EU
+    return [str(heading) for heading in _REQUIRED_CLAUSES.get(resolved, [])]
+
+
 def _audit_degraded(state: GraphState) -> bool:
     """True when the audit fell back and its findings cannot be trusted."""
     critique = state.get("critique")

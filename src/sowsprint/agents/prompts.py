@@ -380,6 +380,7 @@ def build_critic_messages(
     jurisdiction: str,
     blueprint: dict[str, Any] | None = None,
     attempt: int = 0,
+    required_clauses: list[str] | None = None,
 ) -> list[Message]:
     """Messages for the Critic node."""
     blocks = [
@@ -393,6 +394,16 @@ def build_critic_messages(
         "The evidence the drafting agent was given:",
         render_tagged("evidence", evidence or "(no evidence was retrieved)"),
     ]
+    # The prompt asks the judge to name any **required** clause that is missing. Without the list it cannot
+    # check that, and a judge that cannot verify the template says so and marks the report degraded -- which
+    # is exactly what blocked publication on the live run. The template is the same one the offline checker
+    # uses, so the rule has one source of truth.
+    if required_clauses:
+        blocks += [
+            "",
+            "Required clause headings for this jurisdiction (a MISSING_CLAUSE finding must name one of these):",
+            *[f"- {heading}" for heading in required_clauses],
+        ]
     if blueprint:
         blocks += ["", render_tagged("blueprint", blueprint)]
     if str(jurisdiction).upper() == "BOTH":
