@@ -81,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
         predicted.append(to_public(ea.STATUS_TO_LABEL.get(verdict.status.value, "requires_review")).value)
 
     matrix = {g: dict.fromkeys(PUBLIC_VERDICTS, 0) for g in PUBLIC_VERDICTS}
-    for g, p in zip(gold, predicted):
+    for g, p in zip(gold, predicted, strict=True):
         matrix[g][p] += 1
     per, f1s = {}, []
     for label in PUBLIC_VERDICTS:
@@ -93,7 +93,7 @@ def main(argv: list[str] | None = None) -> int:
         f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
         per[label] = {"precision": round(precision, 3), "recall": round(recall, 3), "f1": round(f1, 3), "n": gold_n}
         f1s.append(f1)
-    non_supported = [(g, p) for g, p in zip(gold, predicted) if g != "supported"]
+    non_supported = [(g, p) for g, p in zip(gold, predicted, strict=False) if g != "supported"]
     false_supported = sum(1 for _g, p in non_supported if p == "supported")
     result = {
         "split": args.split,
