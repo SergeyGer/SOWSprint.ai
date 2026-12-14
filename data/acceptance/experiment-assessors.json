@@ -1,0 +1,178 @@
+{
+  "split": "dev",
+  "baseline": {
+    "per_class": {
+      "supported": {
+        "precision": 0.833,
+        "recall": 1.0,
+        "f1": 0.909,
+        "n": 5
+      },
+      "contradicted": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.667,
+        "n": 5
+      },
+      "not_found": {
+        "precision": 0.571,
+        "recall": 1.0,
+        "f1": 0.727,
+        "n": 8
+      },
+      "requires_review": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "n": 7
+      },
+      "conflicting_evidence": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.857,
+        "n": 3
+      },
+      "not_applicable": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n": 2
+      }
+    },
+    "macro_f1": 0.693,
+    "false_supported_rate": 0.04
+  },
+  "ambiguous": 14,
+  "assessors": {
+    "7b": {
+      "model": "qwen2.5:7b-instruct",
+      "scores": {
+        "per_class": {
+          "supported": {
+            "precision": 0.833,
+            "recall": 1.0,
+            "f1": 0.909,
+            "n": 5
+          },
+          "contradicted": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.667,
+            "n": 5
+          },
+          "not_found": {
+            "precision": 0.636,
+            "recall": 0.875,
+            "f1": 0.737,
+            "n": 8
+          },
+          "requires_review": {
+            "precision": 0.667,
+            "recall": 0.286,
+            "f1": 0.4,
+            "n": 7
+          },
+          "conflicting_evidence": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.857,
+            "n": 3
+          },
+          "not_applicable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n": 2
+          }
+        },
+        "macro_f1": 0.762,
+        "false_supported_rate": 0.04
+      },
+      "invalid_assessments": 0,
+      "invalid_rate": 0.0,
+      "rerouted": 3,
+      "latency_s": 43.4,
+      "answers": {
+        "ACC-NOT-021": "c_subject: ABSENT  \nc_action: SUPPORTS  \nc_conditions: ABSENT  \nc_quantities: SUPPORTS  \nc_exceptions: ABSENT",
+        "ACC-NOT-022": "c_subject: ABSENT  \nc_action: ABSENT  \nc_conditions: ABSENT  \nc_quantities: ABSENT  \nc_exceptions: ABSENT",
+        "ACC-NOT-023": "c_subject: ABSENT  \nc_action: PARTIAL  \nc_conditions: ABSENT  \nc_quantities: ABSENT  \nc_exceptions: ABSENT",
+        "ACC-NOT-024": "c_subject: ABSENT  \nc_action: SUPPORTS  \nc_conditions: ABSENT  \nc_quantities: ABSENT  \nc_exceptions: ABSENT",
+        "ACC-NOT-025": "c_subject: ABSENT  \nc_action: SUPPORTS  \nc_conditions: ABSENT  \nc_quantities: SUPPORTS  \nc_exceptions: ABSENT",
+        "ACC-NOT-026": "c_subject: ABSENT  \nc_action: ABSENT  \nc_conditions: ABSENT  \nc_quantities: ABSENT  \nc_exceptions: ABSENT",
+        "ACC-NOT-027": "c_subject: ABSENT  \nc_action: SUPPORTS  \nc_conditions: ABSENT  \nc_quantities: ABSENT  \nc_exceptions: ABSENT",
+        "ACC-NOT-028": "c_subject: ABSENT  \nc_action: SUPPORTS  \nc_conditions: ABSENT  \nc_quantities: ABSENT  \nc_exceptions: ABSENT",
+        "ACC-REQ-036": "c_subject: ABSENT  \nc_action: SUPPORTS  \nc_conditions: ABSENT  \nc_quantities: ABSENT  \nc_exceptions: ABSENT",
+        "ACC-REQ-037": "c_subject: ABSENT  \nc_action: SUPPORTS  \nc_conditions: ABSENT  \nc_quantities: ABSENT  \nc_exceptions: ABSENT",
+        "ACC-REQ-038": "c_subject: ABSENT  \nc_action: SUPPORTS  \nc_conditions: ABSENT  \nc_quantities: ABSENT  \nc_exceptions: ABSENT",
+        "ACC-REQ-039": "c_subject: ABSENT  \nc_action: SUPPORTS  \nc_conditions: SUPPORTS  \nc_quantities: ABSENT  \nc_exceptions: ABSENT",
+        "ACC-REQ-040": "c_subject: SUPPORTS  \nc_action: SUPPORTS  \nc_conditions: PARTIAL  \nc_quantities: ABSENT  \nc_exceptions: ABSENT",
+        "ACC-REQ-041": "c_subject: ABSENT  \nc_action: PARTIAL  \nc_conditions: ABSENT  \nc_quantities: PARTIAL  \nc_exceptions: ABSENT"
+      }
+    },
+    "32b": {
+      "model": "qwen2.5:32b-instruct",
+      "scores": {
+        "per_class": {
+          "supported": {
+            "precision": 0.833,
+            "recall": 1.0,
+            "f1": 0.909,
+            "n": 5
+          },
+          "contradicted": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.667,
+            "n": 5
+          },
+          "not_found": {
+            "precision": 0.778,
+            "recall": 0.875,
+            "f1": 0.824,
+            "n": 8
+          },
+          "requires_review": {
+            "precision": 0.8,
+            "recall": 0.571,
+            "f1": 0.667,
+            "n": 7
+          },
+          "conflicting_evidence": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.857,
+            "n": 3
+          },
+          "not_applicable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n": 2
+          }
+        },
+        "macro_f1": 0.821,
+        "false_supported_rate": 0.04
+      },
+      "invalid_assessments": 1,
+      "invalid_rate": 0.071,
+      "rerouted": 5,
+      "latency_s": 382.2,
+      "answers": {
+        "ACC-NOT-021": "c_subject: ABSENT\nc_action: ABSENT\nc_conditions: ABSENT\nc_quantities: ABSENT\nc_exceptions: ABSENT",
+        "ACC-NOT-022": "c_subject: ABSENT\nc_action: ABSENT\nc_conditions: ABSENT\nc_quantities: ABSENT\nc_exceptions: ABSENT",
+        "ACC-NOT-023": "c_subject: CONTRADICTS\nc_action: CONTRADICTS\nc_conditions: CONTRADICTS\nc_quantities: CONTRADICTS\nc_exceptions: CONTRADICTS",
+        "ACC-NOT-024": "1: ABSENT\n2: ABSENT\n3: ABSENT\n4: ABSENT\n5: ABSENT",
+        "ACC-NOT-025": "c_subject: ABSENT\nc_action: ABSENT\nc_conditions: ABSENT\nc_quantities: ABSENT\nc_exceptions: ABSENT",
+        "ACC-NOT-026": "c_subject: ABSENT\nc_action: ABSENT\nc_conditions: ABSENT\nc_quantities: ABSENT\nc_exceptions: ABSENT",
+        "ACC-NOT-027": "c_subject: ABSENT\nc_action: ABSENT\nc_conditions: ABSENT\nc_quantities: ABSENT\nc_exceptions: ABSENT",
+        "ACC-NOT-028": "c_subject: CONTRADICTS\nc_action: CONTRADICTS\nc_conditions: CONTRADICTS\nc_quantities: CONTRADICTS\nc_exceptions: CONTRADICTS",
+        "ACC-REQ-036": "c_subject: ABSENT\nc_action: ABSENT\nc_conditions: ABSENT\nc_quantities: ABSENT\nc_exceptions: ABSENT",
+        "ACC-REQ-037": "c_subject: PARTIAL\nc_action: PARTIAL\nc_conditions: ABSENT\nc_quantities: ABSENT\nc_exceptions: ABSENT",
+        "ACC-REQ-038": "c_subject: CONTRADICTS\nc_action: CONTRADICTS\nc_conditions: CONTRADICTS\nc_quantities: CONTRADICTS\nc_exceptions: CONTRADICTS",
+        "ACC-REQ-039": "c_subject: PARTIAL\nc_action: PARTIAL\nc_conditions: PARTIAL\nc_quantities: ABSENT\nc_exceptions: ABSENT",
+        "ACC-REQ-040": "c_subject: PARTIAL\nc_action: PARTIAL\nc_conditions: PARTIAL\nc_quantities: PARTIAL\nc_exceptions: PARTIAL",
+        "ACC-REQ-041": "c_subject: PARTIAL\nc_action: PARTIAL\nc_conditions: ABSENT\nc_quantities: ABSENT\nc_exceptions: ABSENT"
+      }
+    }
+  }
+}
