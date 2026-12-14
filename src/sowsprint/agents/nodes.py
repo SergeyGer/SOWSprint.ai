@@ -1014,7 +1014,20 @@ def _required_clause_headings(jurisdiction: Any) -> list[str]:
             resolved = Jurisdiction(str(jurisdiction).upper())
         except ValueError:
             resolved = Jurisdiction.EU
-    return [str(heading) for heading in _REQUIRED_CLAUSES.get(resolved, [])]
+    if str(jurisdiction).upper() == "BOTH":
+        # A dual-regime contract is checked against the **union** of both required-clause sets. The table is
+        # keyed EU and US only, so `get(BOTH)` returned empty and the audit still said the template was absent.
+        headings = list(_REQUIRED_CLAUSES.get(Jurisdiction.EU, [])) + list(
+            _REQUIRED_CLAUSES.get(Jurisdiction.US, [])
+        )
+    else:
+        headings = list(_REQUIRED_CLAUSES.get(resolved, []))
+    seen: list[str] = []
+    for heading in headings:
+        text = str(heading)
+        if text not in seen:
+            seen.append(text)
+    return seen
 
 
 def _audit_degraded(state: GraphState) -> bool:
