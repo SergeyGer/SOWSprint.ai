@@ -60,9 +60,16 @@ def build_manifest(*, dataset_dir: pathlib.Path, scripts: list[pathlib.Path],
         if path.is_file() and path.suffix in {".jsonl", ".json", ".md"}
     }
     script_hashes = {path.name: _sha256(path) for path in scripts if path.is_file()}
+    # Evaluation outputs are the artefacts this manifest describes; they must not make the tree look dirty,
+    # or a record of a clean evaluation could never be written without invalidating itself.
+    ignored = {"data/acceptance/dev-gate.json", "data/acceptance/last-run.json",
+               "data/acceptance/reviewer-assistance.json", "data/acceptance/experiment-assessors.json",
+               "data/acceptance/experiment-decomposition.json", "data/acceptance/experiment-sufficiency.json"}
+    changed = [line for line in _git("status", "--porcelain").splitlines()
+               if line[3:].strip() not in ignored]
     return ExecutionManifest(
         commit=_git("rev-parse", "HEAD"),
-        dirty=bool(_git("status", "--porcelain")),
+        dirty=bool(changed),
         dataset_checksums=checksums,
         script_hashes=script_hashes,
         model_identifier=model_identifier,

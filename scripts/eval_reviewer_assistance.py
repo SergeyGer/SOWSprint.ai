@@ -27,6 +27,32 @@ TARGETS = {"macro_f1": 0.80, "manual_review_recall": 0.90, "manual_review_precis
            "contradicted_recall": 0.80, "contradicted_precision": 0.80, "false_supported_rate": 0.05}
 
 
+def _gate_or_exit(split: str) -> None:
+    """An acceptance run must be preceded by reproducible development evidence for **this** tree.
+
+    `--split dev` records that evidence; `--split test` requires it. Without this, an acceptance figure can be
+    produced on a tree that no development result ever described -- which is exactly what happened once.
+    """
+    from sowsprint.evaluation.gate import AcceptanceRefusedError, check_preconditions, record_gate
+    from sowsprint.evaluation.manifest import build_manifest
+
+    manifest = build_manifest(
+        dataset_dir=DATA,
+        scripts=[pathlib.Path(__file__), ROOT / "scripts" / "eval_acceptance.py"],
+        model_identifier="deterministic-verifier",
+        configuration={"split": "development-gate"},
+    )
+    if split == "dev":
+        record_gate(manifest, DATA / "dev-gate.json")
+        print("  development-gate record written")
+        return
+    try:
+        check_preconditions(acceptance_dir=DATA, manifest=manifest)
+    except AcceptanceRefusedError as exc:
+        print(f"  ACCEPTANCE REFUSED: {exc}")
+        raise SystemExit(3) from None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--split", default="dev")
@@ -38,6 +64,7 @@ def main(argv: list[str] | None = None) -> int:
     assert spec.loader is not None
     spec.loader.exec_module(ea)
 
+    _gate_or_exit(args.split)
     all_cases = [json.loads(line) for line in (DATA / "cases.jsonl").read_text().splitlines()]
     cases = [c for c in all_cases if c["split"] == args.split]
     aliases = {}
