@@ -4,6 +4,8 @@ Three bounded iterations, as the directive allows. Identical claims, source snap
 definitions; only the configuration differs. **All figures are the development split.** The
 acceptance split has not been run.
 
+**Best development macro-F1: 0.726 (configuration D), not 0.706 (configuration B).**
+
 | Config | Macro-F1 | not_found R/P | requires_review R/F1 | False-supported |
 | :-- | --: | --: | --: | --: |
 | A — lexical verifier | 0.693 | 1.00 / 0.57 | 0.00 / 0.00 | 4.0% |
@@ -33,8 +35,9 @@ mapping rule.**
 
 ## What was not done, and must be said plainly
 
-* no configuration reached **macro-F1 0.80** (best 0.706);
-* no configuration reached **requires_review recall 0.75** (best 0.57) without destroying `not_found`;
+* no configuration reached **macro-F1 0.80** (best 0.726, configuration D; B reached 0.706);
+* no configuration reached **requires_review recall 0.75** (best 0.57, configuration B) without destroying `not_found`;
+* **CONTRADICTED recall remains 0.60 against the 0.80 macro bar** and stays in the remediation register.
 * the model is a **7b one-shot question**, not a trained NLI model — the specification contemplated
   'an appropriate LLM or NLI model', and a stronger assessor is the untried lever;
 * **no acceptance run was made** and none of these figures is acceptance evidence.
