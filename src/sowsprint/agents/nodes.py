@@ -535,6 +535,7 @@ class AgentNodes:
                 str(state.get("jurisdiction", "EU")),
                 blueprint=state.get("blueprint"),
                 attempt=attempt,
+                required_clauses=_required_clause_headings(state.get("jurisdiction", "EU")),
             )
             response = self.critic_client.complete(
                 messages,
@@ -1000,6 +1001,34 @@ def _audit_passed(state: GraphState) -> bool | None:
     if not isinstance(critique, dict):
         return None
     return bool(critique.get("passed"))
+
+
+
+def _required_clause_headings(jurisdiction: Any) -> list[str]:
+    """The required-clause headings the Critic needs in order to check a template at all."""
+    from ..llm.offline import _REQUIRED_CLAUSES
+    from ..models import Jurisdiction
+
+    resolved = jurisdiction if isinstance(jurisdiction, Jurisdiction) else None
+    if resolved is None:
+        try:
+            resolved = Jurisdiction(str(jurisdiction).upper())
+        except ValueError:
+            resolved = Jurisdiction.EU
+    if str(jurisdiction).upper() == "BOTH":
+        # A dual-regime contract is checked against the **union** of both required-clause sets. The table is
+        # keyed EU and US only, so `get(BOTH)` returned empty and the audit still said the template was absent.
+        headings = list(_REQUIRED_CLAUSES.get(Jurisdiction.EU, [])) + list(
+            _REQUIRED_CLAUSES.get(Jurisdiction.US, [])
+        )
+    else:
+        headings = list(_REQUIRED_CLAUSES.get(resolved, []))
+    seen: list[str] = []
+    for heading in headings:
+        text = str(heading)
+        if text not in seen:
+            seen.append(text)
+    return seen
 
 
 def _audit_degraded(state: GraphState) -> bool:

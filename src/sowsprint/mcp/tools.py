@@ -131,7 +131,7 @@ def _tokens(text: str) -> set[str]:
     }
 
 
-def _search(query: str, *, limit: int = 5) -> list[Passage]:
+def _search(query: str, *, limit: int = 5, customer: str = "") -> list[Passage]:
     """A lexical search over the bundled synthetic corpus.
 
     Deliberately the same shape as the retriever the audit tool uses, so `get_evidence` returns what the
@@ -142,6 +142,10 @@ def _search(query: str, *, limit: int = 5) -> list[Passage]:
         return []
     scored: list[tuple[float, Passage]] = []
     for passage in _corpus():
+        # Authorised-corpus selection: a customer's audit sees only that customer's documents. The chunk id
+        # begins with the customer id, the same convention the scoped retriever uses.
+        if customer and not passage.chunk_id.startswith(customer):
+            continue
         terms = _tokens(passage.text)
         overlap = len(wanted & terms)
         if overlap:
@@ -173,7 +177,7 @@ def get_evidence(clause_text: str, *, jurisdiction: str = "EU", limit: int = 5) 
     )
 
 
-def audit_contract(document_text: str, *, jurisdiction: str = "EU") -> ToolResult:
+def audit_contract(document_text: str, *, jurisdiction: str = "EU", customer: str = "") -> ToolResult:
     """Check claims read out of a document against the corpus, with the evidence for each verdict."""
     if not (document_text or "").strip():
         raise ToolError("document_text is empty; there is nothing to audit")
@@ -197,7 +201,7 @@ def audit_contract(document_text: str, *, jurisdiction: str = "EU") -> ToolResul
 
     class _Retriever:
         def retrieve(self, query: str, **kwargs: Any) -> Any:
-            passages = _search(query, limit=5)
+            passages = _search(query, limit=5, customer=customer)
 
             class _Hit:
                 def __init__(self, passage: Passage) -> None:
