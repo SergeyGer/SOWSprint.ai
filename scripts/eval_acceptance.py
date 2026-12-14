@@ -106,15 +106,30 @@ def _documents() -> dict[str, dict[str, str]]:
 
 
 def run(split: str) -> dict:
-    cases = [json.loads(line) for line in (DATA / "cases.jsonl").read_text().splitlines()]
-    cases = [c for c in cases if c["split"] == split]
+    all_cases = [json.loads(line) for line in (DATA / "cases.jsonl").read_text().splitlines()]
+    cases = [c for c in all_cases if c["split"] == split]
     documents = _documents()
+    # The deployment knows its customers; the verifier needs that registry to recognise a claim about a
+    # *different* customer. Without it, NOT_APPLICABLE is unreachable by construction -- which is why the
+    # first dev run scored zero on that class for every case.
+    # Built from **every** case, not only this split: a customer the split does not exercise is still a
+    # customer the deployment knows. Building it from the split left NOT_APPLICABLE unreachable whenever a
+    # foreign name happened to fall in the other half.
+    aliases = {}
+    for row in all_cases:
+        aliases[row.get("customer_display_name", "")] = row["customer_scope"]
+        aliases[row["customer_scope"]] = row["customer_scope"]
     expected, predicted, unresolved = [], [], []
     for case in cases:
         family = case["family_id"]
         retriever = AcceptanceRetriever(documents.get(family, {}), case["customer_scope"].replace("/", "-"))
         try:
-            verdict = verify_claim(_claim(case), retriever)
+            verdict = verify_claim(
+                _claim(case),
+                retriever,
+                scope=case["customer_scope"],
+                scope_aliases=aliases,
+            )
         except Exception as exc:  # a crash is NOT a verdict and must never become NOT_FOUND
             unresolved.append({"case_id": case["case_id"], "error": f"{type(exc).__name__}: {exc}"})
             continue

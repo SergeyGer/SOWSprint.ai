@@ -61,8 +61,8 @@
     "supported",
     "not_found",
     "not_found",
-    "not_found",
-    "supported"
+    "not_applicable",
+    "not_applicable"
   ],
   "unresolved": [],
   "cases": 30

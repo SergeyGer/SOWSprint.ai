@@ -485,6 +485,24 @@ def verify_claim(
             rationale=f"the evidence search failed: {exc}",
         )
 
+    if scope and scope_aliases:
+        for alias, alias_scope in scope_aliases.items():
+            if alias and alias.lower() in f" {claim.actor} {claim.action} {claim.obj} ".lower():
+                if alias_scope != scope:
+                    return ClaimVerdict(
+                        claim=claim,
+                        status=ClaimStatus.NOT_APPLICABLE,
+                        evidence=[],
+                        rationale=(
+                            f"the claim names {alias!r}, which belongs to {alias_scope}; this run is "
+                            f"scoped to {scope}"
+                        ),
+                    )
+                # Deliberately **no break**: the current customer's own name almost always appears in the
+                # claim (`actor` is that customer), so breaking on the first match ended the loop before a
+                # *foreign* name later in the same sentence could be examined. That made NOT_APPLICABLE
+                # unreachable for every claim that names another customer — scored 0/2 on the dev split.
+
     if not hits:
         return ClaimVerdict(
             claim=claim,
@@ -501,21 +519,6 @@ def verify_claim(
     # A claim that names a **known** other customer does not apply to this one. The registry is passed in
     # because a scoped corpus cannot tell on its own: every passage it holds belongs to the right
     # customer, so the only evidence of a foreign claim is the name inside it.
-    if scope and scope_aliases:
-        for alias, alias_scope in scope_aliases.items():
-            if alias and alias.lower() in f" {claim.actor} {claim.action} {claim.obj} ".lower():
-                if alias_scope != scope:
-                    return ClaimVerdict(
-                        claim=claim,
-                        status=ClaimStatus.NOT_APPLICABLE,
-                        evidence=[],
-                        rationale=(
-                            f"the claim names {alias!r}, which belongs to {alias_scope}; this run is "
-                            f"scoped to {scope}"
-                        ),
-                    )
-                break
-
     # A claim whose evidence is entirely foreign is inapplicable too, when no registry is supplied.
     if scope:
         foreign = [item for item in evidence if _scope_of(item.chunk_id) and _scope_of(item.chunk_id) != scope]
