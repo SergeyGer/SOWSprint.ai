@@ -32,7 +32,7 @@ first independent acceptance result in the programme, and it is reported exactly
   were caught; the acceptance split's 5 are not.
 * `not_applicable`: recall **0.40** — 3 of 5 missed, while precision stayed 1.00.
 
-The four criteria that pass — manual review recall and precision, CONTRADICTED recall and precision,
+The five criteria that pass — manual review recall and precision, CONTRADICTED recall and precision,
 false-supported — pass on data the implementation was not tuned against, which is the one reassuring
 result here.
 
@@ -56,7 +56,7 @@ that says so.
 
 ## Conclusion
 
-**Reviewer Assistance Mode is not accepted for release on this evidence.** Two of its criteria pass on
+**Reviewer Assistance Mode is not accepted for release on this evidence.** Five of the six listed criteria pass on
 independent data and the macro-F1 criterion fails by a wide margin, driven by two verdict classes that
 did not generalise. Under the directive, this is a product decision point, not a reason to start another
 research cycle.

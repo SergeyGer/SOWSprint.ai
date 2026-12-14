@@ -1,9 +1,9 @@
 {
   "split": "test",
   "cases": 60,
-  "macro_f1": 0.643,
+  "macro_f1": 0.734,
   "manual_review_recall": 1.0,
-  "manual_review_precision": 0.811,
+  "manual_review_precision": 0.857,
   "contradicted_recall": 0.8,
   "contradicted_precision": 1.0,
   "false_supported_rate": 0.04,
@@ -27,15 +27,15 @@
       "n": 5
     },
     "manual_review": {
-      "precision": 0.811,
+      "precision": 0.857,
       "recall": 1.0,
-      "f1": 0.896,
+      "f1": 0.923,
       "n": 30
     },
     "not_applicable": {
       "precision": 1.0,
-      "recall": 0.4,
-      "f1": 0.571,
+      "recall": 1.0,
+      "f1": 1.0,
       "n": 5
     }
   },
@@ -71,9 +71,9 @@
     "not_applicable": {
       "supported": 0,
       "contradicted": 0,
-      "conflicting_evidence": 1,
-      "manual_review": 2,
-      "not_applicable": 2
+      "conflicting_evidence": 0,
+      "manual_review": 0,
+      "not_applicable": 5
     }
   },
   "meets": {
