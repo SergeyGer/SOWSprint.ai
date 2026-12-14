@@ -146,24 +146,36 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     index = {case["case_id"]: i for i, case in enumerate(cases)}
     config_b = list(config_a)
-    rerouted = 0
+    config_c = list(config_a)
+    rerouted = rerouted_c = 0
+    # Config B re-routes on **any** partial component. Config C re-routes only when the partial component is
+    # the subject/object or the action -- the two components that decide *what is being claimed*. A partial
+    # condition or exception does not make an absent claim insufficient, which is why B collapsed not_found
+    # recall to 0.25 while C is expected to keep it.
     for case in ambiguous:
-        found = marks.get(case["case_id"], [])
-        if any(mark in ("PARTIAL", "AMBIGUOUS") for mark in found):
+        marks_for_case = marks.get(case["case_id"], [])
+        if any(mark in ("PARTIAL", "AMBIGUOUS") for mark in marks_for_case):
             config_b[index[case["case_id"]]] = "requires_review"
             rerouted += 1
+        material = marks_for_case[:2]
+        if any(mark in ("PARTIAL", "AMBIGUOUS") for mark in material):
+            config_c[index[case["case_id"]]] = "requires_review"
+            rerouted_c += 1
 
     expected = [case["expected_status"] for case in cases]
     result = {"split": args.split, "model": MODEL, "ambiguous": len(ambiguous), "rerouted": rerouted,
               "marks": marks, "expected": expected, "config_a": config_a, "config_b": config_b,
-              "scores": {"A": _score(expected, config_a), "B": _score(expected, config_b)}}
+              "config_c": config_c, "rerouted_c": rerouted_c,
+              "scores": {"A": _score(expected, config_a), "B": _score(expected, config_b),
+                         "C": _score(expected, config_c)}}
     args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    for name in ("A", "B"):
+    for name in ("A", "B", "C"):
         data = result["scores"][name]
         print(f"  config {name}: macro-F1 {data['macro_f1']:.3f} | false-supported {data['false_supported_rate']:.1%}")
         for label, values in data["per_class"].items():
             print(f"    {label:<22} P={values['precision']:.2f} R={values['recall']:.2f} F1={values['f1']:.2f}")
-    print(f"  ambiguous: {result['ambiguous']} | rerouted to requires_review: {result['rerouted']}")
+    print(f"  ambiguous: {result['ambiguous']} | rerouted (B, any component): {result['rerouted']} | "
+          f"rerouted (C, material only): {result['rerouted_c']}")
     return 0
 
 
