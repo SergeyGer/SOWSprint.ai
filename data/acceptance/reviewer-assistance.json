@@ -1,0 +1,87 @@
+{
+  "split": "dev",
+  "cases": 30,
+  "macro_f1": 0.88,
+  "manual_review_recall": 0.933,
+  "manual_review_precision": 1.0,
+  "contradicted_recall": 0.6,
+  "contradicted_precision": 0.75,
+  "false_supported_rate": 0.04,
+  "per_class": {
+    "supported": {
+      "precision": 0.833,
+      "recall": 1.0,
+      "f1": 0.909,
+      "n": 5
+    },
+    "contradicted": {
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.667,
+      "n": 5
+    },
+    "conflicting_evidence": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.857,
+      "n": 3
+    },
+    "manual_review": {
+      "precision": 1.0,
+      "recall": 0.933,
+      "f1": 0.966,
+      "n": 15
+    },
+    "not_applicable": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "n": 2
+    }
+  },
+  "matrix": {
+    "supported": {
+      "supported": 5,
+      "contradicted": 0,
+      "conflicting_evidence": 0,
+      "manual_review": 0,
+      "not_applicable": 0
+    },
+    "contradicted": {
+      "supported": 1,
+      "contradicted": 3,
+      "conflicting_evidence": 1,
+      "manual_review": 0,
+      "not_applicable": 0
+    },
+    "conflicting_evidence": {
+      "supported": 0,
+      "contradicted": 0,
+      "conflicting_evidence": 3,
+      "manual_review": 0,
+      "not_applicable": 0
+    },
+    "manual_review": {
+      "supported": 0,
+      "contradicted": 1,
+      "conflicting_evidence": 0,
+      "manual_review": 14,
+      "not_applicable": 0
+    },
+    "not_applicable": {
+      "supported": 0,
+      "contradicted": 0,
+      "conflicting_evidence": 0,
+      "manual_review": 0,
+      "not_applicable": 2
+    }
+  },
+  "meets": {
+    "macro_f1": true,
+    "manual_review_recall": true,
+    "manual_review_precision": true,
+    "contradicted_recall": false,
+    "contradicted_precision": false,
+    "false_supported_rate": true
+  }
+}
