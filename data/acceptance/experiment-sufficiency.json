@@ -1,0 +1,306 @@
+{
+  "split": "dev",
+  "expected": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "contradicted",
+    "contradicted",
+    "contradicted",
+    "contradicted",
+    "contradicted",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "requires_review",
+    "requires_review",
+    "requires_review",
+    "requires_review",
+    "requires_review",
+    "requires_review",
+    "requires_review",
+    "conflicting_evidence",
+    "conflicting_evidence",
+    "conflicting_evidence",
+    "not_applicable",
+    "not_applicable"
+  ],
+  "config_a": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "contradicted",
+    "supported",
+    "contradicted",
+    "contradicted",
+    "conflicting_evidence",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "contradicted",
+    "conflicting_evidence",
+    "conflicting_evidence",
+    "conflicting_evidence",
+    "not_applicable",
+    "not_applicable"
+  ],
+  "config_d": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "contradicted",
+    "supported",
+    "contradicted",
+    "contradicted",
+    "conflicting_evidence",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "requires_review",
+    "not_found",
+    "not_found",
+    "not_found",
+    "requires_review",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "contradicted",
+    "conflicting_evidence",
+    "conflicting_evidence",
+    "conflicting_evidence",
+    "not_applicable",
+    "not_applicable"
+  ],
+  "answers": {
+    "ACC-NOT-021": "IRRELEVANT",
+    "ACC-NOT-022": "IRRELEVANT",
+    "ACC-NOT-023": "IRRELEVANT",
+    "ACC-NOT-024": "IRRELEVANT",
+    "ACC-NOT-025": "PARTIAL",
+    "ACC-NOT-026": "IRRELEVANT",
+    "ACC-NOT-027": "IRRELEVANT",
+    "ACC-NOT-028": "IRRELEVANT",
+    "ACC-REQ-036": "PARTIAL",
+    "ACC-REQ-037": "IRRELEVANT",
+    "ACC-REQ-038": "IRRELEVANT",
+    "ACC-REQ-039": "COMPLETE",
+    "ACC-REQ-040": "IRRELEVANT",
+    "ACC-REQ-041": "COMPLETE"
+  },
+  "ambiguous": 14,
+  "rerouted": 2,
+  "model": "qwen2.5:7b-instruct",
+  "scores": {
+    "A": {
+      "per_class": {
+        "supported": {
+          "precision": 0.833,
+          "recall": 1.0,
+          "f1": 0.909,
+          "n": 5
+        },
+        "contradicted": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.667,
+          "n": 5
+        },
+        "not_found": {
+          "precision": 0.571,
+          "recall": 1.0,
+          "f1": 0.727,
+          "n": 8
+        },
+        "requires_review": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 7
+        },
+        "conflicting_evidence": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.857,
+          "n": 3
+        },
+        "not_applicable": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2
+        }
+      },
+      "macro_f1": 0.693,
+      "false_supported": 1,
+      "false_supported_rate": 0.04,
+      "matrix": {
+        "supported": {
+          "supported": 5,
+          "contradicted": 0,
+          "not_found": 0,
+          "requires_review": 0,
+          "conflicting_evidence": 0,
+          "not_applicable": 0
+        },
+        "contradicted": {
+          "supported": 1,
+          "contradicted": 3,
+          "not_found": 0,
+          "requires_review": 0,
+          "conflicting_evidence": 1,
+          "not_applicable": 0
+        },
+        "not_found": {
+          "supported": 0,
+          "contradicted": 0,
+          "not_found": 8,
+          "requires_review": 0,
+          "conflicting_evidence": 0,
+          "not_applicable": 0
+        },
+        "requires_review": {
+          "supported": 0,
+          "contradicted": 1,
+          "not_found": 6,
+          "requires_review": 0,
+          "conflicting_evidence": 0,
+          "not_applicable": 0
+        },
+        "conflicting_evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "not_found": 0,
+          "requires_review": 0,
+          "conflicting_evidence": 3,
+          "not_applicable": 0
+        },
+        "not_applicable": {
+          "supported": 0,
+          "contradicted": 0,
+          "not_found": 0,
+          "requires_review": 0,
+          "conflicting_evidence": 0,
+          "not_applicable": 2
+        }
+      }
+    },
+    "D": {
+      "per_class": {
+        "supported": {
+          "precision": 0.833,
+          "recall": 1.0,
+          "f1": 0.909,
+          "n": 5
+        },
+        "contradicted": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.667,
+          "n": 5
+        },
+        "not_found": {
+          "precision": 0.583,
+          "recall": 0.875,
+          "f1": 0.7,
+          "n": 8
+        },
+        "requires_review": {
+          "precision": 0.5,
+          "recall": 0.143,
+          "f1": 0.222,
+          "n": 7
+        },
+        "conflicting_evidence": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.857,
+          "n": 3
+        },
+        "not_applicable": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2
+        }
+      },
+      "macro_f1": 0.726,
+      "false_supported": 1,
+      "false_supported_rate": 0.04,
+      "matrix": {
+        "supported": {
+          "supported": 5,
+          "contradicted": 0,
+          "not_found": 0,
+          "requires_review": 0,
+          "conflicting_evidence": 0,
+          "not_applicable": 0
+        },
+        "contradicted": {
+          "supported": 1,
+          "contradicted": 3,
+          "not_found": 0,
+          "requires_review": 0,
+          "conflicting_evidence": 1,
+          "not_applicable": 0
+        },
+        "not_found": {
+          "supported": 0,
+          "contradicted": 0,
+          "not_found": 7,
+          "requires_review": 1,
+          "conflicting_evidence": 0,
+          "not_applicable": 0
+        },
+        "requires_review": {
+          "supported": 0,
+          "contradicted": 1,
+          "not_found": 5,
+          "requires_review": 1,
+          "conflicting_evidence": 0,
+          "not_applicable": 0
+        },
+        "conflicting_evidence": {
+          "supported": 0,
+          "contradicted": 0,
+          "not_found": 0,
+          "requires_review": 0,
+          "conflicting_evidence": 3,
+          "not_applicable": 0
+        },
+        "not_applicable": {
+          "supported": 0,
+          "contradicted": 0,
+          "not_found": 0,
+          "requires_review": 0,
+          "conflicting_evidence": 0,
+          "not_applicable": 2
+        }
+      }
+    }
+  }
+}
