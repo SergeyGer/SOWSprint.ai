@@ -35,6 +35,11 @@ st.caption(
     "legally validated audit."
 )
 
+customer = st.selectbox(
+    "Authorised customer corpus",
+    ["DEMO-FIN", "DEMO-IND", "DEMO-CLOUD"],
+    help="The audit may cite evidence only from this customer's documents.",
+)
 choice = st.selectbox("Contract from the authorised synthetic corpus", list(CONTRACTS))
 uploaded = st.file_uploader("…or upload a contract (Markdown/plain text)", type=["md", "txt"])
 
@@ -44,7 +49,7 @@ if uploaded is None:
 
 if st.button("Audit this contract", type="primary"):
     try:
-        result = audit_contract(text)
+        result = audit_contract(text, customer=customer)
     except ToolError as exc:
         st.error(f"The audit could not run: {exc}. **This is an operational error, not a finding.**")
         result = None
@@ -57,7 +62,7 @@ if data:
     st.subheader("Outcome")
     st.write(data.get("summary", ""))
     st.caption(
-        f"engine: `{data.get('engine')}` · provisioned: **{data.get('provisioned')}** · "
+        f"engine: `{data.get('engine')}` · customer: **{customer}** · provisioned: **{data.get('provisioned')}** · "
         "**Manual review required** — this audit never approves anything."
     )
     findings = data.get("findings") or []
