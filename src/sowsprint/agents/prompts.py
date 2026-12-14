@@ -172,14 +172,20 @@ HARD CONSTRAINTS — violating any of these fails the downstream quality audit:
    evidence. If information is missing, add an explicit assumption instead of
    inventing a term.
 6. Align the milestone schedule in the contract with the technical blueprint exactly.
+   A measurement that can only be taken after go-live (for example a closed-month adoption
+   check) must not be a condition of a delivery milestone or of its payment inside the
+   delivery window: separate it, give it its own later date, and name the customer
+   dependencies it needs.
 
 Drafting guidance:
 - Bind each substantive clause to the retrieved compliance passages that support it,
   and mention the jurisdiction tags that apply.
 - Reflect every compliance flag in the scope inside the data-protection, AI-specific
   and compliance-notes sections.
-- Where the parties are silent on liability, use a market-standard cap expressed as fees
-  paid in the preceding twelve months.
+- Where the parties are silent on liability, state a specific aggregate cap as a number in
+  the contract currency, and say expressly whether data-protection and transfer breaches are
+  inside that cap or carry their own cap. A cap expressed only as a formula of fees is
+  rejected by the auditor as not being a cap.
 
 Return only the JSON object described by the schema."""
 
@@ -225,12 +231,15 @@ def build_legal_messages(
             "- **Cross-Border Data Transfers and Transfer Mechanisms** — adequacy, the",
             "  Standard Contractual Clauses, the EU-U.S. Data Privacy Framework, and",
             "  transfer impact assessments.",
-            "- **Conflicting Obligations and Stricter-Standard Rule** — where the regimes",
-            "  differ, the stricter standard governs; give at least one worked example",
-            "  (breach-notification timing is the clearest).",
+            "- **Conflicting Obligations** — comply with every applicable mandatory obligation",
+            "  that can be satisfied together. Where two obligations genuinely cannot both be",
+            "  met, do not claim a rule resolves it: state that the affected processing is",
+            "  suspended until the parties agree a compliant approach, and name who decides.",
+            "  Give a worked example (breach-notification timing is the clearest).",
             "",
-            "Do not resolve a conflict by silently choosing one regime. State the rule",
-            "that resolves it.",
+            "Never describe a rule as making an incompatible obligation compliant: choosing",
+            "the 'stricter standard' or a shorter deadline does not make the other obligation",
+            "lawful. The auditor rejects that reading.",
         ]
 
     if critique:
