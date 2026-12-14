@@ -34,17 +34,24 @@ def _page_html(content: str) -> str:
     return _PAGE.format(content=body)
 
 
+def _launch_browser(playwright):
+    """Return a browser or skip the run -- the skip is raised from a function, not inside a generator.
+
+    The earlier inline `try/except` left `instance` "possibly uninitialized" to static analysis, because it
+    cannot know that pytest.skip does not return. A helper removes the pattern instead of annotating around it.
+    """
+    try:
+        return playwright.chromium.launch()
+    except Exception as exc:  # pragma: no cover - host without a browser
+        pytest.skip(f"NOT RUN: cannot launch chromium ({exc})")
+
+
 @pytest.fixture(scope="module")
 def browser():
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as playwright:
-        instance = None
-        try:
-            instance = playwright.chromium.launch()
-        except Exception as exc:  # pragma: no cover - host without a browser
-            pytest.skip(f"NOT RUN: cannot launch chromium ({exc})")
-        assert instance is not None
+        instance = _launch_browser(playwright)
         yield instance
         instance.close()
 
