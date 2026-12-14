@@ -1,83 +1,83 @@
 {
-  "split": "dev",
-  "cases": 30,
-  "macro_f1": 0.925,
-  "manual_review_recall": 0.933,
-  "manual_review_precision": 1.0,
+  "split": "test",
+  "cases": 60,
+  "macro_f1": 0.643,
+  "manual_review_recall": 1.0,
+  "manual_review_precision": 0.811,
   "contradicted_recall": 0.8,
-  "contradicted_precision": 0.8,
-  "false_supported_rate": 0.0,
+  "contradicted_precision": 1.0,
+  "false_supported_rate": 0.04,
   "per_class": {
     "supported": {
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
-      "n": 5
+      "precision": 0.818,
+      "recall": 0.9,
+      "f1": 0.857,
+      "n": 10
     },
     "contradicted": {
-      "precision": 0.8,
+      "precision": 1.0,
       "recall": 0.8,
-      "f1": 0.8,
-      "n": 5
+      "f1": 0.889,
+      "n": 10
     },
     "conflicting_evidence": {
-      "precision": 0.75,
-      "recall": 1.0,
-      "f1": 0.857,
-      "n": 3
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "n": 5
     },
     "manual_review": {
-      "precision": 1.0,
-      "recall": 0.933,
-      "f1": 0.966,
-      "n": 15
+      "precision": 0.811,
+      "recall": 1.0,
+      "f1": 0.896,
+      "n": 30
     },
     "not_applicable": {
       "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
-      "n": 2
+      "recall": 0.4,
+      "f1": 0.571,
+      "n": 5
     }
   },
   "matrix": {
     "supported": {
-      "supported": 5,
+      "supported": 9,
       "contradicted": 0,
-      "conflicting_evidence": 0,
+      "conflicting_evidence": 1,
       "manual_review": 0,
       "not_applicable": 0
     },
     "contradicted": {
-      "supported": 0,
-      "contradicted": 4,
-      "conflicting_evidence": 1,
+      "supported": 2,
+      "contradicted": 8,
+      "conflicting_evidence": 0,
       "manual_review": 0,
       "not_applicable": 0
     },
     "conflicting_evidence": {
       "supported": 0,
       "contradicted": 0,
-      "conflicting_evidence": 3,
-      "manual_review": 0,
+      "conflicting_evidence": 0,
+      "manual_review": 5,
       "not_applicable": 0
     },
     "manual_review": {
       "supported": 0,
-      "contradicted": 1,
+      "contradicted": 0,
       "conflicting_evidence": 0,
-      "manual_review": 14,
+      "manual_review": 30,
       "not_applicable": 0
     },
     "not_applicable": {
       "supported": 0,
       "contradicted": 0,
-      "conflicting_evidence": 0,
-      "manual_review": 0,
+      "conflicting_evidence": 1,
+      "manual_review": 2,
       "not_applicable": 2
     }
   },
   "meets": {
-    "macro_f1": true,
+    "macro_f1": false,
     "manual_review_recall": true,
     "manual_review_precision": true,
     "contradicted_recall": true,
