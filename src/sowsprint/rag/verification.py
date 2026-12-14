@@ -53,7 +53,7 @@ _TOKEN = re.compile(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*")
 
 #: Numbers with a unit, used to detect a contradiction between two statements about the same thing.
 _MEASURE = re.compile(
-    r"(\d[\d,]*(?:\.\d+)?)\s*(business\s+days?|days?|weeks?|months?|years?|hours?|degrees?|%|percent|per\s+cent|eur|usd|gbp)",
+    r"(\d[\d,]*(?:\.\d+)?)\s*((?:business|calendar|working)\s+days?|days?|weeks?|months?|years?|hours?|degrees?|%|percent|per\s+cent|eur|usd|gbp)",
     re.I,
 )
 

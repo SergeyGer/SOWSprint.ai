@@ -1,23 +1,23 @@
 {
   "split": "dev",
   "cases": 30,
-  "macro_f1": 0.88,
+  "macro_f1": 0.925,
   "manual_review_recall": 0.933,
   "manual_review_precision": 1.0,
-  "contradicted_recall": 0.6,
-  "contradicted_precision": 0.75,
-  "false_supported_rate": 0.04,
+  "contradicted_recall": 0.8,
+  "contradicted_precision": 0.8,
+  "false_supported_rate": 0.0,
   "per_class": {
     "supported": {
-      "precision": 0.833,
+      "precision": 1.0,
       "recall": 1.0,
-      "f1": 0.909,
+      "f1": 1.0,
       "n": 5
     },
     "contradicted": {
-      "precision": 0.75,
-      "recall": 0.6,
-      "f1": 0.667,
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1": 0.8,
       "n": 5
     },
     "conflicting_evidence": {
@@ -48,8 +48,8 @@
       "not_applicable": 0
     },
     "contradicted": {
-      "supported": 1,
-      "contradicted": 3,
+      "supported": 0,
+      "contradicted": 4,
       "conflicting_evidence": 1,
       "manual_review": 0,
       "not_applicable": 0
@@ -80,8 +80,8 @@
     "macro_f1": true,
     "manual_review_recall": true,
     "manual_review_precision": true,
-    "contradicted_recall": false,
-    "contradicted_precision": false,
+    "contradicted_recall": true,
+    "contradicted_precision": true,
     "false_supported_rate": true
   }
 }
