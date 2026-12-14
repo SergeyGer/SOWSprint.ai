@@ -1,0 +1,288 @@
+{
+  "split": "dev",
+  "model": "qwen2.5:7b-instruct",
+  "ambiguous": 14,
+  "rerouted": 10,
+  "marks": {
+    "ACC-NOT-021": [
+      "ABSENT",
+      "PARTIAL",
+      "PARTIAL",
+      "PARTIAL",
+      "ABSENT"
+    ],
+    "ACC-NOT-022": [
+      "ABSENT",
+      "ABSENT",
+      "ABSENT",
+      "PARTIAL",
+      "ABSENT"
+    ],
+    "ACC-NOT-023": [
+      "ABSENT",
+      "CONTRADICTS",
+      "ABSENT",
+      "ABSENT",
+      "ABSENT"
+    ],
+    "ACC-NOT-024": [
+      "ABSENT",
+      "PARTIAL",
+      "ABSENT",
+      "PARTIAL",
+      "ABSENT"
+    ],
+    "ACC-NOT-025": [
+      "ABSENT",
+      "SUPPORTS",
+      "PARTIAL",
+      "SUPPORTS",
+      "ABSENT"
+    ],
+    "ACC-NOT-026": [
+      "ABSENT",
+      "PARTIAL",
+      "PARTIAL",
+      "SUPPORTS",
+      "PARTIAL"
+    ],
+    "ACC-NOT-027": [
+      "ABSENT",
+      "SUPPORTS",
+      "ABSENT",
+      "ABSENT",
+      "ABSENT"
+    ],
+    "ACC-NOT-028": [
+      "ABSENT",
+      "SUPPORTS",
+      "SUPPORTS",
+      "SUPPORTS",
+      "PARTIAL"
+    ],
+    "ACC-REQ-036": [
+      "ABSENT",
+      "SUPPORTS",
+      "ABSENT",
+      "ABSENT",
+      "ABSENT"
+    ],
+    "ACC-REQ-037": [
+      "ABSENT",
+      "SUPPORTS",
+      "PARTIAL",
+      "ABSENT",
+      "ABSENT"
+    ],
+    "ACC-REQ-038": [
+      "ABSENT",
+      "SUPPORTS",
+      "PARTIAL",
+      "SUPPORTS",
+      "ABSENT"
+    ],
+    "ACC-REQ-039": [
+      "SUPPORTS",
+      "SUPPORTS",
+      "SUPPORTS",
+      "ABSENT",
+      "ABSENT"
+    ],
+    "ACC-REQ-040": [
+      "ABSENT",
+      "SUPPORTS",
+      "PARTIAL",
+      "ABSENT",
+      "ABSENT"
+    ],
+    "ACC-REQ-041": [
+      "ABSENT",
+      "SUPPORTS",
+      "PARTIAL",
+      "SUPPORTS",
+      "ABSENT"
+    ]
+  },
+  "expected": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "contradicted",
+    "contradicted",
+    "contradicted",
+    "contradicted",
+    "contradicted",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "requires_review",
+    "requires_review",
+    "requires_review",
+    "requires_review",
+    "requires_review",
+    "requires_review",
+    "requires_review",
+    "conflicting_evidence",
+    "conflicting_evidence",
+    "conflicting_evidence",
+    "not_applicable",
+    "not_applicable"
+  ],
+  "config_a": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "contradicted",
+    "supported",
+    "contradicted",
+    "contradicted",
+    "conflicting_evidence",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "not_found",
+    "contradicted",
+    "conflicting_evidence",
+    "conflicting_evidence",
+    "conflicting_evidence",
+    "not_applicable",
+    "not_applicable"
+  ],
+  "config_b": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "contradicted",
+    "supported",
+    "contradicted",
+    "contradicted",
+    "conflicting_evidence",
+    "requires_review",
+    "requires_review",
+    "not_found",
+    "requires_review",
+    "requires_review",
+    "requires_review",
+    "not_found",
+    "requires_review",
+    "not_found",
+    "requires_review",
+    "requires_review",
+    "not_found",
+    "requires_review",
+    "requires_review",
+    "contradicted",
+    "conflicting_evidence",
+    "conflicting_evidence",
+    "conflicting_evidence",
+    "not_applicable",
+    "not_applicable"
+  ],
+  "scores": {
+    "A": {
+      "per_class": {
+        "supported": {
+          "precision": 0.833,
+          "recall": 1.0,
+          "f1": 0.909,
+          "n": 5
+        },
+        "contradicted": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.667,
+          "n": 5
+        },
+        "not_found": {
+          "precision": 0.571,
+          "recall": 1.0,
+          "f1": 0.727,
+          "n": 8
+        },
+        "requires_review": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 7
+        },
+        "conflicting_evidence": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.857,
+          "n": 3
+        },
+        "not_applicable": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2
+        }
+      },
+      "macro_f1": 0.693,
+      "false_supported_rate": 0.04
+    },
+    "B": {
+      "per_class": {
+        "supported": {
+          "precision": 0.833,
+          "recall": 1.0,
+          "f1": 0.909,
+          "n": 5
+        },
+        "contradicted": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.667,
+          "n": 5
+        },
+        "not_found": {
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.333,
+          "n": 8
+        },
+        "requires_review": {
+          "precision": 0.4,
+          "recall": 0.571,
+          "f1": 0.471,
+          "n": 7
+        },
+        "conflicting_evidence": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.857,
+          "n": 3
+        },
+        "not_applicable": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 2
+        }
+      },
+      "macro_f1": 0.706,
+      "false_supported_rate": 0.04
+    }
+  }
+}
