@@ -1,14 +1,11 @@
 {
   "checksums": {
-    "PROTOCOL.md": "602c5603416185f3d3da92652d61c5bf11207fdfeffeec7d90a1874a2c9f9170",
     "af-air-cargo.md": "5eb1e53122950003c3c4ef52dad079894ef26d697a8e5dd054df4d28883fc498",
     "af-clinical-trial.md": "e3b5be421a2d8cb38d258857a429a997b78aeb14aacbf5d66dfc24f25354ad32",
     "af-cloud-subscription.md": "c91ec69c61105047d8b42cd0aa7744bf7bceff854187608ca1314547fbff03ca",
     "af-payments-settlement.md": "6a3dd37ab473e0c9d431695a0b8438e7f410f77482b4edaa6e0df89adfb8a620",
     "af-utility-metering.md": "f65c852df66a765096b8b255d60f5aca63b03e8afdbe6b87fc722849424f9e30",
-    "cases.jsonl": "29717aba62023260b6c4eb34f30cf535a12899c0ec65c68f95c308e7d08a4cb6",
-    "protocol.json": "1477d3b46dd2a0a7f28ea61dc8dde00d1dc40a91b3aaadc185baad40558b9c94",
-    "review-log.jsonl": "e45b5d4c24252283a073ab26a15e55bd7cf9cf78281d27de15c76e9ea5e91b0e"
+    "cases.jsonl": "29717aba62023260b6c4eb34f30cf535a12899c0ec65c68f95c308e7d08a4cb6"
   },
   "counts": {
     "conflicting_evidence": 8,
@@ -26,13 +23,6 @@
     "af-utility-metering"
   ],
   "protocol_version": 2,
-  "review": {
-    "ai_assisted": true,
-    "disclosure": "AI-assisted critical review. Not independent human validation and not legally validated ground truth.",
-    "disputed_cases": 0,
-    "flagged_for_optional_human_review": 45,
-    "human_reviewers": 1
-  },
   "split_counts": {
     "dev": 30,
     "test": 60

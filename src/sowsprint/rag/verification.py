@@ -487,9 +487,9 @@ def verify_claim(
 
     if scope and scope_aliases:
         for alias, alias_scope in scope_aliases.items():
-            if alias and alias.lower() in f" {claim.actor} {claim.action} {claim.obj} ".lower():
-                if alias_scope != scope:
-                    return ClaimVerdict(
+            names_claim = alias and alias.lower() in f" {claim.actor} {claim.action} {claim.obj} ".lower()
+            if names_claim and alias_scope != scope:
+                return ClaimVerdict(
                         claim=claim,
                         status=ClaimStatus.NOT_APPLICABLE,
                         evidence=[],
