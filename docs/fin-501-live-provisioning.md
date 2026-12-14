@@ -18,7 +18,7 @@ Executed on the running application with live credentials. 2026-12-14, run `run-
 
 | Object | Identifier |
 | :-- | :-- |
-| Jira project | **NWLANA** — https://serger.atlassian.net/rest/api/3/project/10143 |
+| Jira project | **NWLANA** (project id 10143) |
 | Jira issues | `NWLANA-1` … `NWLANA-32` |
 | Notion page | `43643f20-48bc-8180-9701-fc6f586800ce` — "Nordwind Customer Analytics Platform — Engagement Summary" |
 
