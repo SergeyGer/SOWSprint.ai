@@ -19,3 +19,7 @@ Monitoring visits occur at intervals not exceeding 12 weeks during recruitment.
 ## deviation
 
 Protocol deviations are classified as major or minor by the medical monitor.
+
+## annex-archive
+
+Annex 2: source documents are retained for 15 years in the archive.

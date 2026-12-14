@@ -19,3 +19,7 @@ An outage exceeding 4 hours entitles the occupier to a credit of one day's stand
 ## vulnerable-register
 
 Premises on the vulnerable customer register are never disconnected between November and March.
+
+## procedure-annex-outage
+
+Procedure annex: an outage exceeding 8 hours triggers a one-day credit.

@@ -19,3 +19,7 @@ Liability for cargo loss is limited to 19 special drawing rights per kilogram.
 ## subcontract
 
 Carriage may be subcontracted only to carriers named in the approved carrier list.
+
+## appendix-dwell
+
+Appendix A: free dwell time at the origin terminal is 36 hours.

@@ -1,10 +1,10 @@
 {
   "checksums": {
-    "af-air-cargo.md": "5eb1e53122950003c3c4ef52dad079894ef26d697a8e5dd054df4d28883fc498",
-    "af-clinical-trial.md": "e3b5be421a2d8cb38d258857a429a997b78aeb14aacbf5d66dfc24f25354ad32",
+    "af-air-cargo.md": "46b4beb31b2e1f255742cbc117ccb4fa0693b361b45105778553e09c1ce294a0",
+    "af-clinical-trial.md": "5becaa6f1a7fe7e355109dc66fe7f6e40a2231ac872e5c01c22f99aa2c84f522",
     "af-cloud-subscription.md": "c91ec69c61105047d8b42cd0aa7744bf7bceff854187608ca1314547fbff03ca",
     "af-payments-settlement.md": "6a3dd37ab473e0c9d431695a0b8438e7f410f77482b4edaa6e0df89adfb8a620",
-    "af-utility-metering.md": "f65c852df66a765096b8b255d60f5aca63b03e8afdbe6b87fc722849424f9e30",
+    "af-utility-metering.md": "500cc06298fe630991d5471dda7c4dbdb9e73df0bb2c1eb970998bf96f2b5ba9",
     "cases.jsonl": "29717aba62023260b6c4eb34f30cf535a12899c0ec65c68f95c308e7d08a4cb6"
   },
   "counts": {

@@ -41,6 +41,7 @@ FAMILIES = {
             "dangerous-goods": "Dangerous goods declarations must be filed before the consignment is tendered for carriage.",
             "liability": "Liability for cargo loss is limited to 19 special drawing rights per kilogram.",
             "subcontract": "Carriage may be subcontracted only to carriers named in the approved carrier list.",
+            "appendix-dwell": "Appendix A: free dwell time at the origin terminal is 36 hours.",
         },
     },
     "af-clinical-trial": {
@@ -52,6 +53,7 @@ FAMILIES = {
             "source-data": "Source documents are retained for 25 years after the end of the trial.",
             "monitoring": "Monitoring visits occur at intervals not exceeding 12 weeks during recruitment.",
             "deviation": "Protocol deviations are classified as major or minor by the medical monitor.",
+            "annex-archive": "Annex 2: source documents are retained for 15 years in the archive.",
         },
     },
     "af-utility-metering": {
@@ -63,6 +65,7 @@ FAMILIES = {
             "disconnection": "Disconnection for non-payment requires 14 days written notice to the premises occupier.",
             "outage-credit": "An outage exceeding 4 hours entitles the occupier to a credit of one day's standing charge.",
             "vulnerable-register": "Premises on the vulnerable customer register are never disconnected between November and March.",
+            "procedure-annex-outage": "Procedure annex: an outage exceeding 8 hours triggers a one-day credit.",
         },
     },
     "af-cloud-subscription": {

@@ -543,6 +543,28 @@ def verify_claim(
     # its term overlap then misses the contradiction floor. For the conflict branch only, a weaker match
     # still counts: the claim is already below the support bar, so a contradicting quantity anywhere in the
     # retrieved set is the most useful thing the result can report.
+    # Sources that disagree with **each other** about the claim's own unit. This is the conflict a reader
+    # most needs to see: the corpus itself is inconsistent, so no verdict drawn from one passage is safe.
+    # The claim's text comes from `source_text` -- `Claim` has no `.text`, and an earlier attempt that
+    # assumed one crashed every case rather than mis-scoring it.
+    claim_text = claim.source_text or " ".join(part for part in (claim.actor, claim.action, claim.obj) if part)
+    claim_units = {unit for _value, unit in _measures(claim_text)}
+    unit_passages = [
+        item for item in evidence
+        if item.score >= CONFLICT_CONTRADICT_MIN_SUPPORT
+        and any(unit in claim_units for _v, unit in _measures(item.text))
+    ]
+    if claim_units and len(unit_passages) >= 2 and _disagree_with_each_other(unit_passages):
+        return ClaimVerdict(
+            claim=claim,
+            status=ClaimStatus.CONFLICTING_EVIDENCE,
+            evidence=evidence[:3],
+            rationale=(
+                "the retrieved passages state different values for the same obligation: "
+                "the sources disagree with each other"
+            ),
+        )
+
     weak_contradicting = [
         item for item in evidence if item.score >= CONFLICT_CONTRADICT_MIN_SUPPORT and contradicts(claim, item.text)
     ]
