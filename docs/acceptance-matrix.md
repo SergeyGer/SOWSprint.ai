@@ -91,7 +91,7 @@ NOT RUN.
 | :-- | :-- | :-- | :-- | :-- |
 | FIN-507 Three viewport widths | #157 | No sideways scroll at 1440/1024/390 | 9 browser journeys pass | **PASS** |
 | FIN-507 Keyboard and actionable errors | #157 | Keyboard journey verified | Basic focus check only | **NOT RUN** |
-| FIN-508 Public demo | #158 | Two journeys, synthetic data, no credentials | Demo live at the existing URL; journeys not re-verified | **NOT RUN** |
+| FIN-508 Public demo | #158 | Two journeys, synthetic data, no credentials | Public URL shows both pages in the sidebar (owner screenshot); audit behaviour verified **locally** by 4 browser tests; public audit run **NOT VERIFIED** (headless sessions returned an empty body) | **PARTIAL** |
 | FIN-509 Film | #159 | Real screen recordings, owner approval | Assembled film passes QC (1920×1080, −17.2 LUFS, SRT). **Title cards, not screen recordings.** | **FAIL** |
 
 ---
