@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from sowsprint.review import build_review_view
+from sowsprint.review_dto import build_review_view
 
 
 def _result():
