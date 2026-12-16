@@ -23,6 +23,11 @@ sys.path.insert(0, str(ROOT / "src"))
 from sowsprint.corpus.synthetic import CUSTOMERS  # noqa: E402
 from sowsprint.mcp.tools import ToolError, audit_contract  # noqa: E402
 from sowsprint.review.decisions import ACTIONS, ReviewerDecisions  # noqa: E402
+from sowsprint.review.workflow import (  # noqa: E402
+    CorrectionResolutions,
+    approval_allowed,
+    summarise_workflow,
+)
 from sowsprint.review_dto import ReviewView, build_review_view  # noqa: E402
 
 CONTRACTS = {
@@ -149,6 +154,15 @@ if view is not None:
         store = ReviewerDecisions(DECISIONS_DB)
         decisions = {d.finding_id: d for d in store.for_review(view.review_id, revision=revision)}
         stale = store.stale_decisions(view.review_id, revision=revision)
+        resolutions_store = CorrectionResolutions(DECISIONS_DB)
+        resolutions = resolutions_store.for_review(view.review_id, revision=revision)
+        workflow = summarise_workflow(
+            finding_ids=[f.finding_id for f in findings],
+            decisions={fid: d.action for fid, d in decisions.items()},
+            resolutions=resolutions,
+        )
+        _, approval_reason = approval_allowed(workflow, workflow="contract_audit", approved_revision="",
+                                               current_revision=revision)
 
         overview, findings_tab, document_tab, evidence_tab, history_tab = st.tabs(
             ["Overview", "Findings", "Document", "Evidence", "History"]
@@ -168,6 +182,18 @@ if view is not None:
                 "A finding is shown only when the verifier could decide on it. "
                 "The absence of a detected contradiction is not proof that none exists."
             )
+            st.divider()
+            st.subheader("Review workflow")
+            wf = st.columns(4)
+            wf[0].metric("Awaiting reviewer decision", workflow.counts["awaiting_decision"])
+            wf[1].metric("Awaiting correction", workflow.counts["awaiting_correction"])
+            wf[2].metric("Resolved findings", workflow.counts["resolved"])
+            wf[3].metric("Outstanding findings", workflow.counts["outstanding"])
+            if workflow.total_outstanding:
+                st.warning(f"{workflow.total_outstanding} finding(s) remain outstanding. Resolve remaining findings.")
+            else:
+                st.success("Review complete — every finding has a recorded decision for this revision. A contract audit does not approve the contract.")
+            st.caption(f"Approval: not applicable — {approval_reason}.")
             st.download_button("Export draft review", json.dumps(report, indent=2), file_name="draft-review.json")
 
         with findings_tab:
@@ -255,3 +281,23 @@ if view is not None:
                 else:
                     st.success("Decision recorded against this revision. It does not authorise any external action.")
                     st.rerun()
+            st.subheader("Correction outcomes")
+            if workflow.awaiting_correction:
+                with st.form("correction_outcome"):
+                    corr_finding = st.selectbox("Finding awaiting correction", list(workflow.awaiting_correction))
+                    corr_kind = st.selectbox("Outcome", ["verified", "exception"])
+                    corr_reviewer = st.text_input("Reviewer", key="corr_reviewer")
+                    corr_just = st.text_input("Justification (required for an exception)")
+                    corr_submitted = st.form_submit_button("Record correction outcome")
+                if corr_submitted:
+                    try:
+                        resolutions_store.record(review_id=view.review_id, finding_id=corr_finding,
+                                                 revision=revision, kind=corr_kind,
+                                                 reviewer=corr_reviewer.strip(), justification=corr_just)
+                    except ValueError as exc:
+                        st.error(f"The outcome was not recorded: {exc}")
+                    else:
+                        st.success("Correction outcome recorded against this revision.")
+                        st.rerun()
+            else:
+                st.caption("No finding is awaiting correction.")
