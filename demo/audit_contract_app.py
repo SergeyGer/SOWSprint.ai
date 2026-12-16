@@ -67,6 +67,13 @@ st.caption(
 )
 
 ORGANISATIONS = {item.customer_id: item.display_name for item in CUSTOMERS}
+DECISION_LABELS = {
+    "confirm_finding": "Finding confirmed",
+    "request_correction": "Correction requested",
+    "refer_to_specialist": "Referred to specialist",
+    "dismiss_with_reason": "Dismissed with reason",
+    "mark_reviewed_with_reason": "Reviewed with justification",
+}
 customer = st.selectbox(
     "Approved reference documents",
     ["DEMO-FIN", "DEMO-IND", "DEMO-CLOUD"],
@@ -260,16 +267,19 @@ if view is not None:
                 )
             for finding in findings:
                 decision = decisions.get(finding.finding_id)
-                state = (f"{decision.action.replace('_', ' ')} by {decision.reviewer}" if decision else "Pending")
+                state = (f"{DECISION_LABELS.get(decision.action, decision.action)} by {decision.reviewer}"
+                         if decision else "Pending")
                 st.markdown(
-                    f"- **{finding.finding_id}** {finding.claim[:70]} — machine verdict `{finding.public_verdict}` · "
-                    f"reviewer decision **{state}**"
+                    f"- **{finding.finding_id}** {finding.claim[:70]} — automated assessment "
+                    f"`{finding.public_verdict}` · reviewer decision **{state}**"
                 )
+                if decision and decision.reason:
+                    st.caption(f"Recorded justification: {decision.reason}")
             with st.form("reviewer_decision"):
                 finding_id = st.selectbox("Finding", [f.finding_id for f in findings])
                 reviewer = st.text_input("Reviewer", placeholder="Your name")
                 action = st.selectbox("Action", list(ACTIONS),
-                                      format_func=lambda a: a.replace("_", " ").capitalize())
+                                      format_func=lambda a: DECISION_LABELS.get(a, a))
                 reason = st.text_input("Reason (required for dismiss / mark reviewed)")
                 submitted = st.form_submit_button("Record decision")
             if submitted:
