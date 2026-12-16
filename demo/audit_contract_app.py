@@ -21,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from sowsprint.corpus.synthetic import CUSTOMERS  # noqa: E402
-from sowsprint.mcp.tools import audit_contract  # noqa: E402
+from sowsprint.mcp.tools import ToolError, audit_contract  # noqa: E402
 from sowsprint.review.decisions import ACTIONS, ReviewerDecisions  # noqa: E402
 from sowsprint.review_dto import ReviewView, build_review_view  # noqa: E402
 
@@ -98,7 +98,9 @@ if st.button("Review contract", type="primary", disabled=not document_valid):
         failed = build_review_view({}, document_name=document_label,
                                    customer_scope=customer, jurisdiction="EU")
         st.session_state["review"] = ReviewView(
-            **{**asdict(failed), "operational_detail": str(exc), "operational_state": "unavailable"}
+            **{**asdict(failed), "operational_detail": str(exc),
+            "operational_state": ("denied" if "not an authorised reference source" in str(exc)
+                                   else "unavailable" if isinstance(exc, ToolError) else "interrupted")}
         )
     else:
         st.session_state["review"] = build_review_view(
@@ -115,7 +117,7 @@ view = st.session_state.get("review")
 if view is not None:
     if not view.usable:
         st.error(
-            f"The audit could not run: {view.operational_detail or 'no result'}. "
+            f"{'Permission denied' if view.operational_state == 'denied' else 'The review was interrupted' if view.operational_state == 'interrupted' else 'The audit could not run'}: {view.operational_detail or 'no result'}. "
             "**This is an operational error, not a finding** — nothing was checked, and nothing is approved."
         )
         if st.button("Retry review"):
