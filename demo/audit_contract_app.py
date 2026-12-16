@@ -33,6 +33,25 @@ CONTRACTS = {
 
 DECISIONS_DB = ROOT / "data" / "review_decisions.db"
 
+def _evidence_panel(finding, view) -> None:
+    """Full-screen evidence view: one finding, its verdict, and the exact passages it rests on."""
+    st.title("Evidence")
+    st.markdown(f"**{finding.finding_id} — {finding.claim}**")
+    st.markdown(
+        f"Machine verdict: **{finding.public_verdict.replace('_', ' ')}** · severity: **{finding.severity}** · "
+        f"next action: {finding.action}"
+    )
+    if finding.note:
+        st.caption(finding.note)
+    if not finding.evidence:
+        st.warning("No passage is cited for this finding. The verdict rests on manual review.")
+    for index, passage in enumerate(finding.evidence, start=1):
+        st.markdown(f"**Passage {index} · `{passage.citation}` · {passage.role}**")
+        st.markdown(f"> {passage.text}")
+    for item in view.limitations:
+        st.caption(f"Limitation: {item}")
+
+
 st.set_page_config(page_title="SOWSprint.ai — audit an existing contract", layout="wide")
 st.title("Audit an Existing Contract")
 st.caption(
@@ -60,6 +79,7 @@ if st.session_state.get("review_config") != config:
     # A change of customer, document or revision invalidates the previous review result.
     st.session_state.pop("review", None)
     st.session_state.pop("review_config", None)
+    st.session_state.pop("evidence_finding", None)
 
 if st.button("Review contract", type="primary"):
     try:
@@ -79,6 +99,9 @@ if st.button("Review contract", type="primary"):
             jurisdiction="EU",
         )
 
+# Remember the configuration this review was produced for: the next rerun compares against it.
+st.session_state["review_config"] = config
+
 view = st.session_state.get("review")
 if view is not None:
     if not view.usable:
@@ -91,6 +114,18 @@ if view is not None:
         f"engine: `{view.engine or '—'}` · customer: **{view.customer_scope}** · revision: `{revision}` · "
         "**Manual review required** — this review never approves anything."
     )
+    if view.usable and st.session_state.get("evidence_finding"):
+        target = next(
+            (f for f in view.findings if f.finding_id == st.session_state["evidence_finding"]), None
+        )
+        if target is not None:
+            if st.button("← Back to findings"):
+                st.session_state.pop("evidence_finding", None)
+                st.rerun()
+            _evidence_panel(target, view)
+            st.stop()
+        st.session_state.pop("evidence_finding", None)
+
     if view.usable:
         findings = view.findings
         counts = view.public_verdicts
@@ -147,6 +182,9 @@ if view is not None:
             st.subheader("Evidence")
             for finding in findings:
                 st.markdown(f"**{finding.finding_id} · {finding.claim[:80]}**")
+                if st.button("Open evidence panel", key=f"evidence-{finding.finding_id}"):
+                    st.session_state["evidence_finding"] = finding.finding_id
+                    st.rerun()
                 if not finding.evidence:
                     st.markdown("- _No passage is cited for this finding; the verdict rests on manual review._")
                 for passage in finding.evidence:

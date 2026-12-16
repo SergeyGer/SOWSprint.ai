@@ -65,3 +65,22 @@ def test_an_operational_error_is_not_shown_as_a_finding(browser) -> None:
     text = _run_audit(page)
     assert "operational" in text.lower() or "findings" in text.lower()
     page.close()
+
+
+def test_the_evidence_panel_opens_from_the_evidence_view(browser) -> None:
+    """At 390 px the evidence opens as a dialog rather than requiring a scroll through the document."""
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    _run_audit(page)
+    page.get_by_role("tab", name="Evidence").click()
+    page.wait_for_timeout(1500)
+    button = page.get_by_role("button", name="Open evidence panel")
+    assert button.count() >= 1, "no finding offers an evidence panel"
+    button.first.click()
+    page.wait_for_timeout(3500)
+    body = page.inner_text("body")
+    assert "Passage 1" in body, "the evidence panel did not open with a passage"
+    assert page.get_by_role("button", name="Back to findings").count() == 1, "no way back to the findings"
+    page.get_by_role("button", name="Back to findings").click()
+    page.wait_for_timeout(2500)
+    assert page.get_by_role("tab", name="Findings").count() == 1, "did not return to the workspace"
+    page.close()
