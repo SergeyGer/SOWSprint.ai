@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SOWSprint.ai — UX-FIX-01 priority revisions</title>
+<style>
+:root{--bg:#F5F7FA;--card:#fff;--ink:#14283D;--muted:#526477;--line:#D9E2E9;--teal:#007C78;--red:#B42318;--amber:#B54708;--green:#027A48;--soft:#EEF4F7}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+.top{display:flex;align-items:center;gap:22px;padding:11px 26px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;display:flex;align-items:center;gap:9px;white-space:nowrap}.brand i{width:26px;height:26px;border-radius:7px;background:var(--teal);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:15px}
+.nav{display:flex;gap:18px;font-size:14px;color:var(--muted);flex-wrap:wrap}.nav b{color:var(--ink)}
+.ctx{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:13px;color:var(--muted);white-space:nowrap}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--ink)}
+.wrap{max-width:1320px;margin:0 auto;padding:22px 26px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:6px}h1{font-size:25px;margin:0 0 5px}.lead{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.headrow{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fg{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--teal);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:14px;font-weight:600}.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:7px 11px;font-size:13px;border-radius:7px}.btn.disabled{background:#CBD5E1;color:#fff;cursor:not-allowed}
+.badge{display:inline-flex;gap:5px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid;white-space:nowrap}.b-contra{color:var(--red);border-color:#FECDCA;background:#FEF3F2}.b-manual{color:var(--amber);border-color:#FEDF89;background:#FFFAEB}.b-supported{color:var(--green);border-color:#ABEFC6;background:#ECFDF3}.b-open{color:var(--amber);border-color:#FEDF89;background:#FFFAEB}.b-done{color:var(--green);border-color:#ABEFC6;background:#ECFDF3}.b-na{color:var(--muted);border-color:var(--line);background:#F8FAFC}.b-info{color:var(--teal);border-color:#99F6E4;background:#F0FDFA}
+table{width:100%;border-collapse:collapse}th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:8px 9px;border-bottom:1px solid var(--line)}td{padding:10px 9px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:top}tr:last-child td{border-bottom:0}
+.meta{font-size:12.5px;color:var(--muted)}
+.notice{display:flex;gap:9px;align-items:flex-start;border-radius:10px;padding:11px 13px;font-size:13.5px;margin-bottom:12px;border:1px solid #FEDF89;background:#FFFAEB;color:#5C4406}
+.notice.red{border-color:#FECDCA;background:#FEF3F2;color:#7A271A}.notice.green{border-color:#ABEFC6;background:#ECFDF3;color:#084C2E}.notice.blue{border-color:#B2DDFF;background:#EFF8FF;color:#173A5E}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px}.stat .n{font-size:21px;font-weight:700}.stat .l{font-size:12px;color:var(--muted)}
+.approval .btn{width:100%}.approval .btn.ghost{width:100%}
+/* Gantt */
+.gantt{overflow-x:auto}.gantt table{min-width:960px}.gantt th,.gantt td{border-bottom:1px solid var(--line);padding:8px 8px}
+.gtrack{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;align-items:center;height:22px;position:relative}
+.gbar{height:12px;border-radius:4px;background:var(--teal);grid-row:1;opacity:.9}.gbar.amber{background:#D97706}.gbar.done{background:#0E7490}
+.msel td{background:#F0FDFA}
+.weeks{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;font-size:10.5px;color:var(--muted);text-align:center}
+.shellnote{font-size:12px;color:var(--muted);margin-top:6px}
+details.adv{border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:var(--card);margin-bottom:12px}details.adv summary{cursor:pointer;font-weight:600;font-size:14px}
+.export{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin-bottom:9px;background:var(--card)}.export h4{margin:0 0 2px;font-size:14.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.confirm{display:flex;gap:8px;align-items:center;font-size:13px}
+@media (max-width:1100px){.grid2{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){.wrap{padding:14px}.top{gap:10px;padding:10px 14px}.nav{display:none}.ctx{margin-left:auto;font-size:12px}.ctx .ws{display:none}.grid3{grid-template-columns:1fr}.headrow{align-items:flex-start}.hamb{display:inline-flex!important;font-size:20px;margin-left:8px}}
+.hamb{display:none}
+</style></head><body>
+
+<!-- 1. REVIEW & APPROVAL — INCOMPLETE -->
+<header class="top"><div class="brand"><i>S</i>SOWSprint.ai</div><nav class="nav"><a>Home</a><b>Cases</b><a>Reference library</a><a>Help</a></nav><div class="ctx"><span class="ws">Northwind Logistics · Contract Workspace</span><span class="avatar">AR</span><span>A. Reviewer</span><span class="hamb">☰</span></div></header>
+<section class="wrap" id="approval-incomplete">
+  <div class="crumb">Contract Workspace / Cases / Statement of Work — Customer Analytics Platform / Review &amp; approval</div>
+  <div class="headrow"><div><h1>Review &amp; approval</h1><div class="meta">Northwind Logistics · Statement of Work · Revision 2 of 2</div></div><span class="btn ghost sm">Back to findings</span></div>
+  <div class="notice red"><b>Approval unavailable — 1 finding still requires a reviewer decision.</b>&nbsp;The primary action below is not approval.</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="fg">Findings — automated assessment, human decision and workflow status are separate</div>
+      <table><tr><th>Finding</th><th>Automated assessment</th><th>Reviewer decision</th><th>Workflow status</th></tr>
+        <tr><td><b>F-1</b> Retention exceeds the deletion policy<div class="meta">§ 7.2</div></td><td><span class="badge b-contra">! Contradiction detected</span></td><td>Request correction <div class="meta">A. Reviewer · 16 Dec</div></td><td><span class="badge b-open">1 outstanding</span></td></tr>
+        <tr><td><b>F-2</b> Certification scope is not confirmed<div class="meta">§ 8.1</div></td><td><span class="badge b-manual">◐ Manual review required</span></td><td><span class="meta">Not decided</span></td><td><span class="badge b-open">1 outstanding</span></td></tr>
+        <tr><td><b>F-3</b> Liability cap stated in numbers<div class="meta">§ 12</div></td><td><span class="badge b-supported">✓ Supported by available evidence</span></td><td>Confirm finding <div class="meta">A. Reviewer · 16 Dec</div></td><td><span class="badge b-done">✓ Resolved</span></td></tr>
+      </table>
+      <div class="meta" style="margin-top:8px">Outstanding findings: <b>1 of 3</b>. Counts are derived from the recorded decisions for this revision.</div>
+    </div>
+    <div class="card approval">
+      <div class="fg">Approval</div>
+      <div class="notice blue"><b>This approval applies to a Statement of Work only.</b>&nbsp;Auditing an existing contract never authorises that contract and never starts external actions.</div>
+      <button class="btn disabled" disabled>Resolve remaining findings</button>
+      <div class="meta" style="margin:10px 0 14px">Approval becomes available when every finding has a recorded decision.</div>
+      <div class="fg">What approval covers</div>
+      <div class="meta">Approval applies to <b>Revision 2</b> of this Statement of Work only. If the document changes, this approval is invalidated and must be recorded again. Approval authorises export of the reviewed draft; it does not provision Jira, Notion or any other external system — provisioning is a separate, explicit action.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. REVIEW & APPROVAL — READY -->
+<section class="wrap" id="approval-ready">
+  <div class="crumb">Contract Workspace / Cases / Statement of Work — Customer Analytics Platform / Review &amp; approval</div>
+  <div class="headrow"><div><h1>Review &amp; approval</h1><div class="meta">Northwind Logistics · Statement of Work · Revision 2 of 2</div></div><span class="btn ghost sm">Back to findings</span></div>
+  <div class="notice green"><b>Review complete — all 3 findings have a recorded reviewer decision for this revision.</b></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="fg">Findings — automated assessment, human decision and workflow status are separate</div>
+      <table><tr><th>Finding</th><th>Automated assessment</th><th>Reviewer decision</th><th>Workflow status</th></tr>
+        <tr><td><b>F-1</b> Retention exceeds the deletion policy<div class="meta">§ 7.2</div></td><td><span class="badge b-contra">! Contradiction detected</span></td><td>Request correction <div class="meta">A. Reviewer · 16 Dec</div></td><td><span class="badge b-done">✓ Resolved</span></td></tr>
+        <tr><td><b>F-2</b> Certification scope is not confirmed<div class="meta">§ 8.1</div></td><td><span class="badge b-manual">◐ Manual review required</span></td><td>Mark reviewed with reason <div class="meta">A. Reviewer · 16 Dec</div></td><td><span class="badge b-done">✓ Resolved</span></td></tr>
+        <tr><td><b>F-3</b> Liability cap stated in numbers<div class="meta">§ 12</div></td><td><span class="badge b-supported">✓ Supported by available evidence</span></td><td>Confirm finding <div class="meta">A. Reviewer · 16 Dec</div></td><td><span class="badge b-done">✓ Resolved</span></td></tr>
+      </table>
+      <div class="meta" style="margin-top:8px">Outstanding findings: <b>0 of 3</b>. Counts are derived from the recorded decisions for this revision.</div>
+    </div>
+    <div class="card approval">
+      <div class="fg">Approval</div>
+      <div class="notice blue"><b>This approval applies to a Statement of Work only.</b>&nbsp;Auditing an existing contract never authorises that contract and never starts external actions.</div>
+      <button class="btn">Approve this revision</button>
+      <div style="margin:10px 0 14px" class="meta">Approving records a human approval of <b>Revision 2</b>. It does not provision external systems; provisioning is a separate, explicit action with its own confirmation.</div>
+      <div class="fg">After approval</div>
+      <div class="meta">The Export Centre offers the approved document and its review report. Any change to the document creates a new revision and invalidates this approval.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. DELIVERY PLAN -->
+<section class="wrap" id="delivery">
+  <div class="crumb">Contract Workspace / Cases / Statement of Work — Customer Analytics Platform / Delivery plan</div>
+  <div class="headrow"><div><h1>Delivery plan</h1><div class="meta">Northwind Logistics · EU · Revision 2 · Owner: Delivery Manager</div></div><div class="row"><span class="btn ghost sm">Export plan</span><span class="btn ghost sm">Open in review</span></div></div>
+  <div class="grid3" style="margin-bottom:12px"><div class="stat"><div class="n">4</div><div class="l">Milestones</div></div><div class="stat"><div class="n">12 weeks</div><div class="l">Delivery window</div></div><div class="stat"><div class="n">2 of 4</div><div class="l">Milestones accepted</div></div></div>
+  <div class="card gantt">
+    <div class="fg">Milestone timeline — weeks 1 to 12</div>
+    <div class="weeks" style="margin-left:0"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span><span>W11</span><span>W12</span></div>
+    <table style="margin-top:6px"><tr><th style="width:230px">Milestone</th><th>Plan</th><th style="width:120px">Owner</th><th style="width:130px">Depends on</th><th style="width:150px">Acceptance</th></tr>
+      <tr><td><b>M1</b> Discovery and data model<div class="meta">Weeks 1–3 · ends 19 Dec 2026</div></td><td><div class="gtrack"><span class="gbar" style="grid-column:1/4"></span></div></td><td>Solution Architect</td><td>—</td><td><span class="badge b-done">✓ Accepted</span></td></tr>
+      <tr><td><b>M2</b> Dashboard MVP<div class="meta">Weeks 4–7 · ends 16 Jan 2027</div></td><td><div class="gtrack"><span class="gbar" style="grid-column:4/8"></span></div></td><td>Frontend Lead</td><td>M1</td><td><span class="badge b-done">✓ Accepted</span></td></tr>
+      <tr class="msel"><td><b>M3</b> Backend and integrations <span class="badge b-info">Selected</span><div class="meta">Weeks 8–10 · ends 6 Feb 2027</div></td><td><div class="gtrack"><span class="gbar amber" style="grid-column:8/11"></span></div></td><td>Backend Lead</td><td>M1</td><td><span class="badge b-open">◐ Awaiting evidence</span></td></tr>
+      <tr><td><b>M4</b> Rollout and handover<div class="meta">Weeks 11–12 · ends 20 Feb 2027</div></td><td><div class="gtrack"><span class="gbar" style="grid-column:11/13"></span></div></td><td>Delivery Manager</td><td>M2, M3</td><td><span class="badge b-open">◐ Awaiting evidence</span></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="headrow" style="margin-bottom:6px"><div><div class="fg" style="margin-bottom:2px">Selected milestone — M3 Backend and integrations</div><div class="meta">Accepted by the customer when all three criteria are evidenced. Acceptance opens the milestone payment.</div></div><span class="btn ghost sm">Open acceptance evidence</span></div>
+    <table><tr><th>#</th><th>Acceptance criterion</th><th>Planned evidence</th><th>Status</th></tr>
+      <tr><td>1</td><td>Salesforce account data synchronised within 15 minutes</td><td>Integration test report</td><td><span class="badge b-open">◐ Awaiting evidence</span></td></tr>
+      <tr><td>2</td><td>SAP shipment events land in the warehouse</td><td>Sample event extract</td><td><span class="badge b-open">◐ Awaiting evidence</span></td></tr>
+      <tr><td>3</td><td>Aggregate-only metrics confirmed by the customer</td><td>Signed metric definition</td><td><span class="badge b-done">✓ Confirmed</span></td></tr>
+    </table>
+    <div class="meta" style="margin-top:8px">Tracked separately: the post-go-live adoption measurement (two closed months) does not gate delivery or payment inside the 12-week window.</div>
+  </div>
+</section>
+
+<!-- 4. EXPORT CENTRE — INCOMPLETE -->
+<section class="wrap" id="export-incomplete">
+  <div class="crumb">Contract Workspace / Cases / Supplier hosting agreement / Export</div>
+  <div class="headrow"><div><h1>Export centre</h1><div class="meta">Northwind Logistics · Supplier hosting agreement · Revision 2</div></div><span class="badge b-open">◐ Review incomplete — draft exports</span></div>
+  <div class="notice"><b>Draft review export.</b>&nbsp;The human review is not complete. Files downloaded now are marked “Draft — review incomplete” and are not approved documents.</div>
+  <div class="card">
+    <div class="fg">Business documents</div>
+    <div class="export"><div><h4>Review report — PDF</h4><div class="meta">Summary, finding-by-finding table with quoted evidence, reviewer decisions and limitations</div></div><span class="btn">Download PDF</span></div>
+    <div class="export"><div><h4>Review report — Word (editable)</h4><div class="meta">Editable report for legal and procurement review</div></div><span class="btn ghost">Download Word</span></div>
+    <div class="export" style="margin-bottom:0"><div><h4>Reviewed contract — Word (editable)</h4><div class="meta">The contract with inline findings and dispositions</div></div><span class="btn ghost">Download Word</span></div>
+  </div>
+  <details class="adv"><summary>Advanced exports</summary><div style="margin-top:10px"><div class="export" style="margin-bottom:0"><div><h4>Technical export — JSON</h4><div class="meta">Machine payload for integration</div></div><span class="btn ghost sm">Download JSON</span></div></div></details>
+  <div class="meta">Automated findings assist human review. Conflict detection is experimental and may miss incompatible requirements.</div>
+</section>
+
+<!-- 5. EXPORT CENTRE — COMPLETED -->
+<section class="wrap" id="export-complete">
+  <div class="crumb">Contract Workspace / Cases / Supplier hosting agreement / Export</div>
+  <div class="headrow"><div><h1>Export centre</h1><div class="meta">Northwind Logistics · Supplier hosting agreement · Revision 2</div></div><span class="badge b-done">✓ Review complete — approved document</span></div>
+  <div class="notice green"><b>Review complete.</b>&nbsp;Every finding has a recorded reviewer decision for Revision 2. The report and the document are final for this revision.</div>
+  <div class="card">
+    <div class="fg">Business documents</div>
+    <div class="export"><div><h4>Review report — PDF</h4><div class="meta">Final report for Revision 2 · reviewer decisions and quoted evidence included</div></div><span class="btn">Download PDF</span></div>
+    <div class="export"><div><h4>Review report — Word (editable)</h4><div class="meta">Editable final report</div></div><span class="btn ghost">Download Word</span></div>
+    <div class="export" style="margin-bottom:0"><div><h4>Approved contract — Word (editable)</h4><div class="meta">The contract with inline findings and dispositions · Revision 2</div></div><span class="btn ghost">Download Word</span></div>
+  </div>
+  <details class="adv"><summary>Advanced exports</summary><div style="margin-top:10px"><div class="export" style="margin-bottom:0"><div><h4>Technical export — JSON</h4><div class="meta">Machine payload for integration</div></div><span class="btn ghost sm">Download JSON</span></div></div></details>
+  <div class="meta">Automated findings assist human review. Conflict detection is experimental and may miss incompatible requirements. No export implies the verification engine passed independent quality acceptance.</div>
+</section>
+
+<!-- 6. REFERENCE LIBRARY -->
+<section class="wrap" id="library">
+  <div class="crumb">Contract Workspace / Reference library</div>
+  <div class="headrow"><div><h1>Reference library</h1><div class="meta">Northwind Logistics · Approved reference documents for contract review</div></div><span class="btn ghost sm">Request a document</span></div>
+  <div class="card" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+    <div><div class="fg" style="margin-bottom:2px">Customer context</div><div><b>Northwind Logistics</b> · applies to reviews in <b>EU</b> jurisdiction</div></div>
+    <div><div class="fg" style="margin-bottom:2px">Applicable documents</div><div><b>2 approved</b> · 1 draft not usable</div></div>
+    <div><div class="fg" style="margin-bottom:2px">Your permissions</div><div class="meta">View and request additions · document management (upload, retire) requires the workspace administrator</div></div>
+  </div>
+  <div class="card">
+    <div class="row" style="margin-bottom:10px">
+      <input style="flex:2;min-width:180px;border:1px solid var(--line);border-radius:8px;padding:9px 11px" placeholder="Search by title or type">
+      <select style="border:1px solid var(--line);border-radius:8px;padding:9px 11px"><option>All types</option><option>Policy</option><option>Standard</option><option>Playbook</option></select>
+      <label class="confirm" style="border:1px solid var(--line);border-radius:8px;padding:8px 11px"><input type="checkbox" checked> Approved only</label>
+      <span class="meta">Showing <b>2 of 3</b> documents</span>
+    </div>
+    <table><tr><th>Document</th><th>Type</th><th>Owner</th><th>Version</th><th>Authority</th><th>Applies to</th><th>Status</th><th></th></tr>
+      <tr><td><b>Customer Data Retention Policy</b></td><td>Policy</td><td>Legal ops</td><td>v3 · eff. 1 Jan 2026</td><td>Binding</td><td>Northwind Logistics · EU</td><td><span class="badge b-done">✓ Approved</span></td><td><span class="btn ghost sm">View</span></td></tr>
+      <tr><td><b>Information Security Standard</b></td><td>Standard</td><td>Security</td><td>v2 · eff. 1 Sep 2025</td><td>Binding</td><td>Northwind Logistics · EU</td><td><span class="badge b-done">✓ Approved</span></td><td><span class="btn ghost sm">View</span></td></tr>
+    </table>
+    <div class="meta" style="margin-top:8px">The draft Breach Notification Playbook is hidden by “Approved only”. It can be reviewed but cannot be cited by a review.</div>
+  </div>
+</section>
+
+<!-- 7. CASES -->
+<section class="wrap" id="cases">
+  <div class="crumb">Contract Workspace / Cases</div>
+  <div class="headrow"><div><h1>Cases</h1><div class="meta">Northwind Logistics · Contract Workspace</div></div><span class="btn">New case</span></div>
+  <div class="grid3" style="margin-bottom:12px"><div class="stat"><div class="n">1</div><div class="l">Requiring attention</div></div><div class="stat"><div class="n">1</div><div class="l">Awaiting review</div></div><div class="stat"><div class="n">1</div><div class="l">Completed this month</div></div></div>
+  <div class="card">
+    <div class="row" style="margin-bottom:10px"><input style="flex:2;min-width:170px;border:1px solid var(--line);border-radius:8px;padding:9px 11px" placeholder="Search by customer, title or owner"><select style="border:1px solid var(--line);border-radius:8px;padding:9px 11px"><option>All workflows</option><option>Draft a Statement of Work</option><option>Audit an Existing Contract</option></select><label class="confirm" style="border:1px solid var(--line);border-radius:8px;padding:8px 11px"><input type="checkbox"> Assigned to me</label></div>
+    <table><tr><th>Case</th><th>Customer</th><th>Workflow</th><th>Workflow status</th><th>Automated findings</th><th>Outstanding action</th><th>Owner</th><th></th></tr>
+      <tr><td><b>Supplier hosting agreement</b><div class="meta">Revision 2 · updated 20 min ago</div></td><td>Northwind Logistics</td><td>Audit contract</td><td><span class="badge b-open">◐ Review incomplete</span></td><td><span class="badge b-contra">1 contradiction</span> <span class="badge b-manual">1 manual review</span></td><td>Resolve 1 finding<div class="meta">Assigned to A. Reviewer</div></td><td>A. Reviewer</td><td><span class="btn ghost sm">Open</span></td></tr>
+      <tr><td><b>Customer Analytics Platform</b><div class="meta">Revision 2 · updated yesterday</div></td><td>Northwind Logistics</td><td>Draft SOW</td><td><span class="badge b-manual">◐ Ready for approval</span></td><td><span class="badge b-supported">3 supported</span></td><td>Approve this revision<div class="meta">Assigned to Delivery Manager</div></td><td>Delivery Manager</td><td><span class="btn ghost sm">Open</span></td></tr>
+      <tr><td><b>Data processing addendum</b><div class="meta">Revision 1 · updated 2 days ago</div></td><td>Northwind Logistics</td><td>Audit contract</td><td><span class="badge b-done">✓ Review complete</span></td><td><span class="badge b-supported">2 supported</span></td><td class="meta">None</td><td>Legal ops</td><td><span class="btn ghost sm">Open</span></td></tr>
+    </table>
+  </div>
+</section>
+</body></html>
