@@ -1,0 +1,73 @@
+"""Review workflow counters and approval gating (P0-01 / P0-02)."""
+
+from __future__ import annotations
+
+from sowsprint.review.workflow import (
+    CorrectionResolutions,
+    approval_allowed,
+    summarise_workflow,
+)
+
+
+def test_two_outstanding_findings_are_both_counted() -> None:
+    summary = summarise_workflow(finding_ids=["F-1", "F-2", "F-3"], decisions={"F-3": "confirm_finding"},
+                                 resolutions={})
+    assert summary.counts == {"awaiting_decision": 2, "awaiting_correction": 0, "resolved": 1, "outstanding": 2}
+
+
+def test_a_correction_request_does_not_resolve_the_finding() -> None:
+    summary = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "request_correction"}, resolutions={})
+    assert summary.awaiting_correction == ("F-1",)
+    assert summary.total_outstanding == 1
+
+
+def test_a_verified_correction_resolves_the_finding() -> None:
+    summary = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "request_correction"},
+                                 resolutions={"F-1": "verified"})
+    assert summary.resolved == ("F-1",)
+    assert summary.total_outstanding == 0
+
+
+def test_a_specialist_referral_still_awaits_a_decision() -> None:
+    summary = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "refer_to_specialist"},
+                                 resolutions={})
+    assert summary.awaiting_decision == ("F-1",)
+
+
+def test_approval_requires_zero_outstanding_and_the_current_revision() -> None:
+    open_summary = summarise_workflow(finding_ids=["F-1"], decisions={}, resolutions={})
+    allowed, reason = approval_allowed(open_summary, workflow="sow_draft", approved_revision="",
+                                       current_revision="rev-2")
+    assert allowed is False and "outstanding" in reason
+
+    closed = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"}, resolutions={})
+    allowed, _ = approval_allowed(closed, workflow="sow_draft", approved_revision="", current_revision="rev-2")
+    assert allowed is True
+    stale, reason = approval_allowed(closed, workflow="sow_draft", approved_revision="rev-1",
+                                     current_revision="rev-2")
+    assert stale is False and "changed" in reason
+
+
+def test_a_contract_audit_is_never_approvable() -> None:
+    closed = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"}, resolutions={})
+    allowed, reason = approval_allowed(closed, workflow="contract_audit", approved_revision="",
+                                       current_revision="rev-1")
+    assert allowed is False and "never approves" in reason
+
+
+def test_resolutions_are_revision_bound_and_exceptions_require_justification(tmp_path) -> None:
+    store = CorrectionResolutions(tmp_path / "res.db")
+    store.record(review_id="r", finding_id="F-1", revision="rev-1", kind="verified", reviewer="R")
+    assert store.for_review("r", revision="rev-1") == {"F-1": "verified"}
+    assert store.for_review("r", revision="rev-2") == {}
+
+    try:
+        store.record(review_id="r", finding_id="F-1", revision="rev-1", kind="exception", reviewer="R")
+    except ValueError as exc:
+        assert "justification" in str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("an exception without justification was accepted")
+
+    store.record(review_id="r", finding_id="F-1", revision="rev-1", kind="exception", reviewer="R",
+                 justification="regulator approved the delay in writing")
+    assert store.for_review("r", revision="rev-1") == {"F-1": "exception"}
