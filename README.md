@@ -6,14 +6,14 @@
 three minutes.**
 
 An autonomous multi-agent platform that reads a messy B2B requirement — a paragraph, a
-bullet list, a voice note recorded on a phone — and produces an enforceable, jurisdiction-aware
-contract together with the delivery plan to execute it.
+bullet list, a voice note recorded on a phone — and produces a reviewable, jurisdiction-aware
+draft contract together with the delivery plan to execute it.
 
 [![Try the live demo](https://img.shields.io/badge/▶_try_the_live_demo-ff4b4b?style=for-the-badge)](https://sowsprintai-tr52wy95c3da5fg2ewqwj3.streamlit.app)
 
 [![CI](https://github.com/SergeyGer/SOWSprint.ai/actions/workflows/ci.yml/badge.svg)](https://github.com/SergeyGer/SOWSprint.ai/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/SergeyGer/SOWSprint.ai/actions/workflows/codeql.yml/badge.svg)](https://github.com/SergeyGer/SOWSprint.ai/actions/workflows/codeql.yml)
-[![Tests](https://img.shields.io/badge/tests-626%20passing-brightgreen.svg)](https://github.com/SergeyGer/SOWSprint.ai/wiki/Testing)
+[![Tests](https://img.shields.io/badge/tests-1478%20passing%20%2F%2024%20skipped-brightgreen.svg)](https://github.com/SergeyGer/SOWSprint.ai/wiki/Testing)
 [![Wiki](https://img.shields.io/badge/docs-wiki-blue.svg)](https://github.com/SergeyGer/SOWSprint.ai/wiki)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -230,9 +230,9 @@ and disk, not model tokens — and the interface says so.
 
 | | Industry norm | SOWSprint.ai |
 | :-- | :-- | :-- |
-| Time to first draft | 1–2 weeks | **90–210 seconds** |
+| Time to first draft | 1–2 weeks | **90–210 seconds** (offline demo measurement) |
 | Senior time per engagement | 20–50 hours | **1–3 hours** (review, not authorship) |
-| Cost of the drafting itself | Not separately measured | **$0.05–0.20** |
+| Cost of the drafting itself | Not separately measured | **$0.05–0.20** (offline/simulated; live cost depends on provider) |
 | Compliance coverage | Depends who reviewed it | Checked against a tagged legal corpus, every time |
 | Plan vs contract | Drift apart, written separately | Generated from one source, cannot diverge |
 
@@ -297,8 +297,7 @@ worse than the risk.
 ## Compliance is the hard part, and it is solved structurally
 
 A contract bound by both European and American law is the case that breaks template-driven
-drafting. A contract satisfying one regime is not a partial success — it is unenforceable in
-the other.
+drafting. A contract satisfying one regime is not a partial success — it leaves the other regime's obligations unaddressed.
 
 SOWSprint.ai enforces the regime **inside the search engine**, not by asking a model nicely:
 
@@ -392,7 +391,7 @@ Four things took real engineering, and each is documented rather than asserted:
 | :-- | :-- |
 | **Jurisdiction is enforced in the search engine** | A clause from the wrong regime cannot reach the drafting agent — it fails at query time on both retrieval paths, not in a prompt |
 | **The audit verifies itself** | Claims are cross-checked against the document, severity is calibrated by category, and a verdict that came from a fallback is labelled as unreliable |
-| **It works with no credentials at all** | The deterministic engine runs the entire pipeline, which is why 626 tests need no network and CI needs no secrets |
+| **It works with no credentials at all** | The deterministic engine runs the entire pipeline, which is why the offline test suite needs no network and CI needs no secrets |
 | **Nothing is autonomous where it matters** | Dry-run is the default, the approval gate lists every planned call, and the report states plainly what was and was not sent |
 
 **[System design and the decisions behind it →](https://github.com/SergeyGer/SOWSprint.ai/wiki/Architecture)**
@@ -487,7 +486,7 @@ people get hurt:
 
 ## Project
 
-Built with LangGraph, Chainlit, Qdrant and Docker · **626 tests** · MIT licensed
+Built with LangGraph, Chainlit, Qdrant and Docker · **see the tests badge above for the current count** · MIT licensed
 
 **[Latest release](https://github.com/SergeyGer/SOWSprint.ai/releases/latest)** — `v2.1.0`, published as `ghcr.io/sergeyger/sowsprint.ai:2.1.0`
 
