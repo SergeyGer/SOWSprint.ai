@@ -30,26 +30,26 @@ CONTRACTS = {
 }
 
 st.set_page_config(page_title="SOWSprint.ai — audit an existing contract", layout="wide")
-st.title("Audit an existing contract")
+st.title("Audit an Existing Contract")
 st.caption(
-    "Synthetic demonstration fixture. Findings are evidence-based and **require human review**; the "
-    "verification acceptance criteria for this release have not been satisfied and this is not a "
-    "legally validated audit."
+    "Sample contract and approved synthetic reference documents. Findings are evidence-based and **require "
+    "human review**. Automated findings assist human review. Conflict detection is experimental and may miss "
+    "incompatible requirements. This is an experimental preview, not a legally validated audit."
 )
 
 customer = st.selectbox(
-    "Authorised customer corpus",
+    "Approved reference documents",
     ["DEMO-FIN", "DEMO-IND", "DEMO-CLOUD"],
     help="The audit may cite evidence only from this customer's documents.",
 )
-choice = st.selectbox("Contract from the authorised synthetic corpus", list(CONTRACTS))
-uploaded = st.file_uploader("…or upload a contract (Markdown/plain text)", type=["md", "txt"])
+choice = st.selectbox("Sample contract", list(CONTRACTS))
+uploaded = st.file_uploader("…or upload a sample contract (Markdown/plain text)", type=["md", "txt"])
 
 text = uploaded.getvalue().decode("utf-8", "ignore") if uploaded is not None else CONTRACTS[choice].read_text()
 if uploaded is None:
     st.download_button("Download the selected contract", text, file_name=CONTRACTS[choice].name)
 
-if st.button("Audit this contract", type="primary"):
+if st.button("Review contract", type="primary"):
     try:
         result = audit_contract(text, customer=customer)
     except ToolError as exc:
@@ -78,10 +78,25 @@ if view is not None:
     st.subheader("Outcome")
     st.caption(
         f"engine: `{view.engine or '—'}` · customer: **{view.customer_scope}** · "
-        "**Manual review required** — this audit never approves anything."
+        "**Manual review required** — this review never approves anything."
     )
     if view.usable:
         findings = view.findings
+        counts = view.public_verdicts
+        claims_checked = len(findings)
+        st.caption(
+            "Automated findings assist human review. Conflict detection is experimental and may miss "
+            "incompatible requirements."
+        )
+        cols = st.columns(4)
+        cols[0].metric("Claims checked", claims_checked)
+        cols[1].metric("Contradictions detected", counts.get("contradicted", 0))
+        cols[2].metric("Manual review required", counts.get("manual_review", 0))
+        cols[3].metric("Supported by available evidence", counts.get("supported", 0))
+        st.caption(
+            f"{claims_checked} claim(s) were checked; {len(findings)} finding(s) are displayed. "
+            "A finding is shown only when the verifier could decide on it."
+        )
         st.subheader(f"Findings ({len(findings)})")
         for finding in findings:
             label = f"[{finding.severity.upper()}] {finding.public_verdict.replace('_', ' ')} — {finding.claim[:84]}"
@@ -107,4 +122,4 @@ if view is not None:
             st.markdown(f"- {item}")
         report = asdict(view)
         report["public_verdicts"] = view.public_verdicts
-        st.download_button("Export the review as JSON", json.dumps(report, indent=2), file_name="contract-review.json")
+        st.download_button("Export draft review", json.dumps(report, indent=2), file_name="draft-review.json")
