@@ -13,6 +13,11 @@ and screenshots are not counted here as implementation.
 | 2026-12-16 | Dedicated views: Overview / Findings / Document / Evidence / History | 4 browser tests; #216 |
 | 2026-12-16 | 390 px mobile evidence: original-resolution screenshots + interactive recording; overflow 0 px | docs/media/ux-fix-01/mobile/; #217 |
 | 2026-12-16 | Full-screen evidence panel (`st.session_state` state, Back to findings) | 5 browser tests; #218 |
+| 2026-12-16 | Contract Workspace summary from real run records (`case_summary`) | 2 tests; #220 |
+| 2026-12-16 | Contract Workspace Home: two journeys, human-readable names, derived summary | `/Contract_Workspace` HTTP 200; #221 |
+| 2026-12-16 | Audit setup: organisation display names, contract preview, invalid-document state | 5 browser tests; #222 |
+| 2026-12-16 | Server-side source restriction (unknown customer rejected), processing state, Retry review | 4 scope tests; 5 browser tests; #223 |
+| 2026-12-16 | Permission-denied and interrupted states, distinct from an operational error | 5 browser tests; #224 |
 
 ## Root-cause lesson: the missing `review_config`
 
@@ -26,7 +31,7 @@ Two "broken" components were symptoms of one absent assignment.
 
 ## Still open
 
-* sticky contextual action bar on mobile; evidence panel already full-screen;
+* sticky contextual action bar on mobile; evidence panel already full-screen (dedicated state, Back to findings);
 * Evidence Inspector collapse/reopen preserving selection; independent panel scrolling;
 * updated Home Dashboard and Contract Audit Setup;
 * remaining mockups (SOW wizard, Clarification, Delivery Plan, Cases, Knowledge Base, Review & Approval, Export
