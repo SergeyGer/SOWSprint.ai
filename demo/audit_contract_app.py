@@ -194,6 +194,19 @@ if view is not None:
 
         with evidence_tab:
             st.subheader("Evidence")
+            selected_id = st.selectbox(
+                "Finding", [f.finding_id for f in findings], key="selected_finding",
+                format_func=lambda fid: next(
+                    (f"{fid} — {f.claim[:70]}" for f in findings if f.finding_id == fid), fid),
+                help="The selected finding is kept while you navigate between findings and sections.",
+            )
+            selected = next(f for f in findings if f.finding_id == selected_id)
+            st.markdown(f"**Selected — {selected.finding_id} · {selected.claim[:90]}**")
+            if not selected.evidence:
+                st.markdown("- _No passage is cited for this finding; the verdict rests on manual review._")
+            for passage in selected.evidence:
+                st.markdown(f"- `{passage.citation}` ({passage.role}): {passage.text[:420]}")
+            st.divider()
             for finding in findings:
                 st.markdown(f"**{finding.finding_id} · {finding.claim[:80]}**")
                 if st.button("Open evidence panel", key=f"evidence-{finding.finding_id}"):
