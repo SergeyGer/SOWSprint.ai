@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+from dataclasses import asdict
 
 import streamlit as st
 
@@ -19,6 +20,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from sowsprint.mcp.tools import ToolError, audit_contract  # noqa: E402
+from sowsprint.review_dto import ReviewView, build_review_view  # noqa: E402
 
 CONTRACTS = {
     "DEMO-FIN master services agreement": ROOT / "data/customer_corpus/synthetic/DEMO-FIN/contracts/DEMO-FIN-ct-msa.md",
@@ -51,33 +53,58 @@ if st.button("Audit this contract", type="primary"):
     try:
         result = audit_contract(text, customer=customer)
     except ToolError as exc:
-        st.error(f"The audit could not run: {exc}. **This is an operational error, not a finding.**")
-        result = None
-    if result is not None:
-        data = result.as_dict()
-        st.session_state["audit"] = data
+        # An operational failure is not a finding: record it as such and never show a findings list.
+        failed = build_review_view({}, document_name=(uploaded.name if uploaded is not None
+                                                       else CONTRACTS[choice].name),
+                                   customer_scope=customer, jurisdiction="EU")
+        st.session_state["review"] = ReviewView(
+            **{**asdict(failed), "operational_detail": str(exc), "operational_state": "unavailable"}
+        )
+    else:
+        st.session_state["review"] = build_review_view(
+            result.as_dict(),
+            document_name=(uploaded.name if uploaded is not None else CONTRACTS[choice].name),
+            customer_scope=customer,
+            jurisdiction="EU",
+        )
 
-data = st.session_state.get("audit")
-if data:
+view = st.session_state.get("review")
+if view is not None:
+    if not view.usable:
+        st.error(
+            f"The audit could not run: {view.operational_detail or 'no result'}. "
+            "**This is an operational error, not a finding** — nothing was checked, and nothing is approved."
+        )
     st.subheader("Outcome")
-    st.write(data.get("summary", ""))
     st.caption(
-        f"engine: `{data.get('engine')}` · customer: **{customer}** · provisioned: **{data.get('provisioned')}** · "
+        f"engine: `{view.engine or '—'}` · customer: **{view.customer_scope}** · "
         "**Manual review required** — this audit never approves anything."
     )
-    findings = data.get("findings") or []
-    st.subheader(f"Findings ({len(findings)})")
-    for finding in findings:
-        severity = str(finding.get("severity", "")).upper()
-        with st.expander(f"[{severity}] {str(finding.get('claim') or finding.get('text') or '')[:90]}"):
-            st.markdown(f"**Status:** `{finding.get('status')}`")
-            for key in ("claim", "rationale", "location", "remediation"):
-                if finding.get(key):
-                    st.markdown(f"**{key}:** {finding[key]}")
-    st.subheader("Evidence")
-    for passage in (data.get("evidence") or [])[:10]:
-        st.markdown(f"- {passage if isinstance(passage, str) else json.dumps(passage)[:400]}")
-    st.subheader("Limitations")
-    for item in data.get("limitations") or []:
-        st.markdown(f"- {item}")
-    st.download_button("Export this audit as JSON", json.dumps(data, indent=2), file_name="audit.json")
+    if view.usable:
+        findings = view.findings
+        st.subheader(f"Findings ({len(findings)})")
+        for finding in findings:
+            label = f"[{finding.severity.upper()}] {finding.public_verdict.replace('_', ' ')} — {finding.claim[:84]}"
+            with st.expander(label):
+                st.markdown(
+                    f"**Verdict:** `{finding.public_verdict}` · **Severity:** `{finding.severity}` · "
+                    f"**Next action:** {finding.action}"
+                )
+                if finding.note:
+                    st.markdown(f"**Why:** {finding.note}")
+                st.markdown("**Evidence**")
+                for passage in finding.evidence:
+                    st.markdown(f"- `{passage.citation}` ({passage.role}): {passage.text[:360]}")
+                if not finding.evidence:
+                    st.markdown("- _No passage is cited for this finding._")
+        if view.unlinked_evidence:
+            st.subheader("Unlinked evidence")
+            st.caption("Passages returned by retrieval that are not attached to any finding.")
+            for passage in view.unlinked_evidence[:10]:
+                st.markdown(f"- `{passage.citation}`: {passage.text[:300]}")
+        st.subheader("Limitations")
+        for item in view.limitations:
+            st.markdown(f"- {item}")
+        report = asdict(view)
+        report["public_verdicts"] = view.public_verdicts
+        st.download_button("Export the review as JSON", json.dumps(report, indent=2), file_name="contract-review.json")
