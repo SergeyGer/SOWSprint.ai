@@ -182,6 +182,14 @@ def audit_contract(document_text: str, *, jurisdiction: str = "EU", customer: st
     if not (document_text or "").strip():
         raise ToolError("document_text is empty; there is nothing to audit")
     _check_jurisdiction(jurisdiction)
+    if customer:
+        from ..corpus.synthetic import CUSTOMERS
+
+        authorised = {item.customer_id for item in CUSTOMERS}
+        if customer not in authorised:
+            raise ToolError(
+                f"{customer!r} is not an authorised reference source; the audit may cite only approved documents"
+            )
 
     from ..rag.claims import extract_claims
     from ..rag.verification import ClaimStatus, verify_claim
