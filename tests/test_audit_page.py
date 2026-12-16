@@ -38,7 +38,7 @@ def browser():
 def _run_audit(page) -> str:
     page.goto(URL, wait_until="load", timeout=90000)
     page.wait_for_timeout(6000)
-    button = page.get_by_role("button", name="Audit this contract")
+    button = page.get_by_role("button", name="Review contract")
     assert button.count() == 1, "the audit action is missing from the page"
     button.first.click()
     page.wait_for_timeout(22000)
