@@ -20,6 +20,7 @@ import streamlit as st
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from sowsprint.corpus.synthetic import CUSTOMERS  # noqa: E402
 from sowsprint.mcp.tools import ToolError, audit_contract  # noqa: E402
 from sowsprint.review.decisions import ACTIONS, ReviewerDecisions  # noqa: E402
 from sowsprint.review_dto import ReviewView, build_review_view  # noqa: E402
@@ -60,10 +61,12 @@ st.caption(
     "incompatible requirements. This is an experimental preview, not a legally validated audit."
 )
 
+ORGANISATIONS = {item.customer_id: item.display_name for item in CUSTOMERS}
 customer = st.selectbox(
     "Approved reference documents",
     ["DEMO-FIN", "DEMO-IND", "DEMO-CLOUD"],
-    help="The audit may cite evidence only from this customer's documents.",
+    format_func=lambda cid: ORGANISATIONS.get(cid, cid),
+    help="The audit may cite evidence only from this organisation's approved documents.",
 )
 choice = st.selectbox("Sample contract", list(CONTRACTS))
 uploaded = st.file_uploader("…or upload a sample contract (Markdown/plain text)", type=["md", "txt"])
@@ -73,6 +76,11 @@ if uploaded is None:
     st.download_button("Download the selected contract", text, file_name=CONTRACTS[choice].name)
 
 document_label = (uploaded.name if uploaded is not None else choice).rsplit(".", 1)[0]
+document_valid = bool(text.strip())
+if not document_valid:
+    st.error("Invalid document — the selected file is empty. Nothing was checked, and nothing is approved.")
+with st.expander("Preview contract"):
+    st.text(text[:2000] + ("…" if len(text) > 2000 else ""))
 revision = hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
 config = (customer, document_label, revision)
 if st.session_state.get("review_config") != config:
@@ -81,7 +89,7 @@ if st.session_state.get("review_config") != config:
     st.session_state.pop("review_config", None)
     st.session_state.pop("evidence_finding", None)
 
-if st.button("Review contract", type="primary"):
+if st.button("Review contract", type="primary", disabled=not document_valid):
     try:
         result = audit_contract(text, customer=customer)
     except ToolError as exc:
@@ -111,7 +119,7 @@ if view is not None:
         )
     st.subheader("Outcome")
     st.caption(
-        f"engine: `{view.engine or '—'}` · customer: **{view.customer_scope}** · revision: `{revision}` · "
+        f"engine: `{view.engine or '—'}` · organisation: **{ORGANISATIONS.get(view.customer_scope, view.customer_scope)}** · revision: `{revision}` · "
         "**Manual review required** — this review never approves anything."
     )
     if view.usable and st.session_state.get("evidence_finding"):
