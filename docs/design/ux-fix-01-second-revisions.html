@@ -47,6 +47,14 @@ details.adv{border:1px solid var(--line);border-radius:10px;padding:11px 14px;ba
 .hamb{display:none}
 .gcards{display:none}
 @media (min-width:761px){.mcards{display:none}}
+
+/* shared 12-column timeline grid (UX-01) */
+.tg{display:grid;grid-template-columns:minmax(200px,260px) repeat(12,minmax(0,1fr));gap:0 2px;align-items:center}
+.tg .wk{font-size:10px;color:var(--muted);text-align:center;padding-bottom:6px}
+.tg .tg-label{font-size:13px;padding:8px 6px 8px 0;border-top:1px solid var(--line);line-height:1.3}
+.tg .tg-cell{display:grid;grid-template-columns:repeat(12,1fr);gap:0 2px;height:30px;align-items:center;border-top:1px solid var(--line)}
+.tg .bar{height:14px;border-radius:4px;display:block}
+@media (max-width:760px){.tg{display:none}}
 </style></head><body>
 
 <!-- ===== 1. REVIEW & APPROVAL — INCOMPLETE ===== -->
@@ -188,13 +196,13 @@ details.adv{border:1px solid var(--line);border-radius:10px;padding:11px 14px;ba
   <div class="grid3" style="margin-bottom:12px"><div class="stat"><div class="n">4</div><div class="l">Milestones</div></div><div class="stat"><div class="n">12 weeks</div><div class="l">Delivery window</div></div><div class="stat green"><div class="n">2</div><div class="l">Accepted milestones</div></div><div class="stat amber"><div class="n">2</div><div class="l">Open milestones</div></div></div>
   <div class="card gantt">
     <div class="fg">Milestone timeline — weeks 1 to 12</div>
-    <div class="wcols"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span><span>W11</span><span>W12</span></div>
-    <table class="gtab" style="margin-top:6px"><tr><th style="width:48%">Milestone</th><th>Timeline</th><th style="width:13%">Owner</th><th style="width:11%">Depends on</th><th style="width:13%">Status</th></tr>
-      <tr><td><b>M1</b> Discovery and data model<div class="meta">Weeks 1–3 · ends 19 Dec 2026</div></td><td><div class="wcell"><div class="track"><span class="bar accepted" style="grid-column:1/4"></span></div></div></td><td>Sofia Lindqvist</td><td>—</td><td><span class="badge b-done">✓ Accepted</span></td></tr>
-      <tr><td><b>M2</b> Dashboard MVP<div class="meta">Weeks 4–7 · ends 16 Jan 2027</div></td><td><div class="wcell"><div class="track"><span class="bar accepted" style="grid-column:4/8"></span></div></div></td><td>Lena Fischer</td><td>M1</td><td><span class="badge b-done">✓ Accepted</span></td></tr>
-      <tr><td><b>M3</b> Backend and integrations <span class="badge b-info">Selected</span><div class="meta">Weeks 8–10 · ends 6 Feb 2027</div></td><td><div class="wcell"><div class="track"><span class="bar active" style="grid-column:8/11"></span></div></div></td><td>Tomás Ruiz</td><td>M1</td><td><span class="badge b-open">◐ Active</span></td></tr>
-      <tr><td><b>M4</b> Rollout and handover<div class="meta">Weeks 11–12 · ends 20 Feb 2027</div></td><td><div class="wcell"><div class="track"><span class="bar planned" style="grid-column:11/13"></span></div></div></td><td>Sofia Lindqvist</td><td>M2, M3</td><td><span class="badge b-planned">◻ Planned</span></td></tr>
-    </table>
+    <div class="tg">
+      <div></div><div class="wk">W1</div> <div class="wk">W2</div> <div class="wk">W3</div> <div class="wk">W4</div> <div class="wk">W5</div> <div class="wk">W6</div> <div class="wk">W7</div> <div class="wk">W8</div> <div class="wk">W9</div> <div class="wk">W10</div> <div class="wk">W11</div> <div class="wk">W12</div>
+      <div class="tg-label"><b>M1 · Discovery and data model</b><div class="meta">Weeks 1–3 · ends 19 Dec 2026</div></div><div class="tg-cell" style="grid-column:2 / span 12"><span class="bar accepted" style="grid-column:1/4"></span></div>
+      <div class="tg-label"><b>M2 · Dashboard MVP</b><div class="meta">Weeks 4–7 · ends 16 Jan 2027</div></div><div class="tg-cell" style="grid-column:2 / span 12"><span class="bar accepted" style="grid-column:4/8"></span></div>
+      <div class="tg-label"><b>M3 · Backend and integrations (selected)</b><div class="meta">Weeks 8–10 · ends 6 Feb 2027</div></div><div class="tg-cell" style="grid-column:2 / span 12"><span class="bar active" style="grid-column:8/11"></span></div>
+      <div class="tg-label"><b>M4 · Rollout and handover</b><div class="meta">Weeks 11–12 · ends 20 Feb 2027</div></div><div class="tg-cell" style="grid-column:2 / span 12"><span class="bar planned" style="grid-column:11/13"></span></div>
+    </div>
     <div class="gcards">
       <div class="mcard"><div class="mhead"><h4>M1 · Discovery and data model</h4><span class="badge b-done">✓ Accepted</span></div>
         <div class="kv"><span class="k">Weeks</span><span class="v">1–3 · ends 19 Dec 2026</span></div><div class="kv"><span class="k">Owner</span><span class="v">Sofia Lindqvist</span></div><div class="kv"><span class="k">Depends on</span><span class="v">—</span></div>
