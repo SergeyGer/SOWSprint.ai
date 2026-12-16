@@ -21,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from sowsprint.corpus.synthetic import CUSTOMERS  # noqa: E402
-from sowsprint.mcp.tools import ToolError, audit_contract  # noqa: E402
+from sowsprint.mcp.tools import audit_contract  # noqa: E402
 from sowsprint.review.decisions import ACTIONS, ReviewerDecisions  # noqa: E402
 from sowsprint.review_dto import ReviewView, build_review_view  # noqa: E402
 
@@ -91,8 +91,9 @@ if st.session_state.get("review_config") != config:
 
 if st.button("Review contract", type="primary", disabled=not document_valid):
     try:
-        result = audit_contract(text, customer=customer)
-    except ToolError as exc:
+        with st.spinner("Reviewing the contract against the approved reference documents…"):
+            result = audit_contract(text, customer=customer)
+    except Exception as exc:
         # An operational failure is not a finding: record it as such and never show a findings list.
         failed = build_review_view({}, document_name=document_label,
                                    customer_scope=customer, jurisdiction="EU")
@@ -117,6 +118,9 @@ if view is not None:
             f"The audit could not run: {view.operational_detail or 'no result'}. "
             "**This is an operational error, not a finding** — nothing was checked, and nothing is approved."
         )
+        if st.button("Retry review"):
+            st.session_state.pop("review", None)
+            st.rerun()
     st.subheader("Outcome")
     st.caption(
         f"engine: `{view.engine or '—'}` · organisation: **{ORGANISATIONS.get(view.customer_scope, view.customer_scope)}** · revision: `{revision}` · "

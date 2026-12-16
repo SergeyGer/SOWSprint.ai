@@ -27,3 +27,12 @@ def test_the_contract_text_does_not_widen_the_corpus() -> None:
     ).read_text(encoding="utf-8")
     hits = _search(text[:400], customer="DEMO-IND", limit=10)
     assert all(passage.chunk_id.startswith("DEMO-IND") for passage in hits)
+
+
+def test_an_unauthorised_customer_is_rejected_by_the_server() -> None:
+    import pytest
+
+    from sowsprint.mcp.tools import ToolError, audit_contract
+
+    with pytest.raises(ToolError, match="not an authorised reference source"):
+        audit_contract("The supplier retains records for 24 months.", customer="NOT-A-CUSTOMER")
