@@ -28,4 +28,6 @@ figures as measured ones, and preserve the failed acceptance.
 
 ## Status
 
-Checklist prepared; edits to README and wiki are the next step. No claim has been changed yet.
+README edits applied: 'enforceable' and 'unenforceable' wording removed, test counts replaced by the
+current badge (1478 passed / 24 skipped), the 90-210 s and $0.05-0.20 figures labelled as offline/demo
+measurements. Wiki mirror edits remain.
