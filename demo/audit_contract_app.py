@@ -95,74 +95,98 @@ if view is not None:
         findings = view.findings
         counts = view.public_verdicts
         claims_checked = len(findings)
-        st.caption(
-            "Automated findings assist human review. Conflict detection is experimental and may miss "
-            "incompatible requirements."
-        )
-        cols = st.columns(4)
-        cols[0].metric("Claims checked", claims_checked)
-        cols[1].metric("Contradictions detected", counts.get("contradicted", 0))
-        cols[2].metric("Manual review required", counts.get("manual_review", 0))
-        cols[3].metric("Supported by available evidence", counts.get("supported", 0))
-        st.caption(
-            f"{claims_checked} claim(s) were checked; {len(findings)} finding(s) are displayed. "
-            "A finding is shown only when the verifier could decide on it."
-        )
-        st.subheader(f"Findings ({len(findings)})")
-        for finding in findings:
-            label = f"[{finding.severity.upper()}] {finding.public_verdict.replace('_', ' ')} — {finding.claim[:84]}"
-            with st.expander(label):
-                st.markdown(
-                    f"**Verdict:** `{finding.public_verdict}` · **Severity:** `{finding.severity}` · "
-                    f"**Next action:** {finding.action}"
-                )
-                if finding.note:
-                    st.markdown(f"**Why:** {finding.note}")
-                st.markdown("**Evidence**")
-                for passage in finding.evidence:
-                    st.markdown(f"- `{passage.citation}` ({passage.role}): {passage.text[:360]}")
-                if not finding.evidence:
-                    st.markdown("- _No passage is cited for this finding._")
-        if view.unlinked_evidence:
-            st.subheader("Unlinked evidence")
-            st.caption("Passages returned by retrieval that are not attached to any finding.")
-            for passage in view.unlinked_evidence[:10]:
-                st.markdown(f"- `{passage.citation}`: {passage.text[:300]}")
-        st.subheader("Limitations")
-        for item in view.limitations:
-            st.markdown(f"- {item}")
         report = asdict(view)
         report["public_verdicts"] = view.public_verdicts
-        st.subheader("Reviewer decisions")
         store = ReviewerDecisions(DECISIONS_DB)
         decisions = {d.finding_id: d for d in store.for_review(view.review_id, revision=revision)}
         stale = store.stale_decisions(view.review_id, revision=revision)
-        if stale:
-            st.warning(
-                f"{len(stale)} decision(s) were recorded against another revision of this document. "
-                "They are stale and are not applied."
+
+        overview, findings_tab, document_tab, evidence_tab, history_tab = st.tabs(
+            ["Overview", "Findings", "Document", "Evidence", "History"]
+        )
+        with overview:
+            st.caption(
+                "Automated findings assist human review. Conflict detection is experimental and may miss "
+                "incompatible requirements."
             )
-        for finding in findings:
-            decision = decisions.get(finding.finding_id)
-            state = (f"{decision.action.replace('_', ' ')} by {decision.reviewer}" if decision else "Pending")
-            st.markdown(
-                f"- **{finding.finding_id}** {finding.claim[:70]} — machine verdict `{finding.public_verdict}` · "
-                f"reviewer decision **{state}**"
+            cols = st.columns(4)
+            cols[0].metric("Claims checked", claims_checked)
+            cols[1].metric("Contradictions detected", counts.get("contradicted", 0))
+            cols[2].metric("Manual review required", counts.get("manual_review", 0))
+            cols[3].metric("Supported by available evidence", counts.get("supported", 0))
+            st.caption(
+                f"{claims_checked} claim(s) were checked; {len(findings)} finding(s) are displayed. "
+                "A finding is shown only when the verifier could decide on it. "
+                "The absence of a detected contradiction is not proof that none exists."
             )
-        with st.form("reviewer_decision"):
-            finding_id = st.selectbox("Finding", [f.finding_id for f in findings])
-            reviewer = st.text_input("Reviewer", placeholder="Your name")
-            action = st.selectbox("Action", list(ACTIONS),
-                                  format_func=lambda a: a.replace("_", " ").capitalize())
-            reason = st.text_input("Reason (required for dismiss / mark reviewed)")
-            submitted = st.form_submit_button("Record decision")
-        if submitted:
-            try:
-                store.record(review_id=view.review_id, finding_id=finding_id, revision=revision,
-                             reviewer=reviewer.strip(), action=action, reason=reason)
-            except ValueError as exc:
-                st.error(f"The decision was not recorded: {exc}")
-            else:
-                st.success("Decision recorded against this revision. It does not authorise any external action.")
-                st.rerun()
-        st.download_button("Export draft review", json.dumps(report, indent=2), file_name="draft-review.json")
+            st.download_button("Export draft review", json.dumps(report, indent=2), file_name="draft-review.json")
+
+        with findings_tab:
+            st.subheader(f"Findings ({len(findings)})")
+            for finding in findings:
+                label = f"[{finding.severity.upper()}] {finding.public_verdict.replace('_', ' ')} — {finding.claim[:84]}"
+                with st.expander(label):
+                    st.markdown(
+                        f"**Verdict:** `{finding.public_verdict}` · **Severity:** `{finding.severity}` · "
+                        f"**Next action:** {finding.action}"
+                    )
+                    if finding.note:
+                        st.markdown(f"**Why:** {finding.note}")
+                    st.markdown("**Evidence**")
+                    for passage in finding.evidence:
+                        st.markdown(f"- `{passage.citation}` ({passage.role}): {passage.text[:360]}")
+                    if not finding.evidence:
+                        st.markdown("- _No passage is cited for this finding._")
+
+        with document_tab:
+            st.subheader("Document under review")
+            st.caption(f"Original text · read-only · revision `{revision}`")
+            st.text(text)
+
+        with evidence_tab:
+            st.subheader("Evidence")
+            for finding in findings:
+                st.markdown(f"**{finding.finding_id} · {finding.claim[:80]}**")
+                if not finding.evidence:
+                    st.markdown("- _No passage is cited for this finding; the verdict rests on manual review._")
+                for passage in finding.evidence:
+                    st.markdown(f"- `{passage.citation}` ({passage.role}): {passage.text[:420]}")
+            if view.unlinked_evidence:
+                st.subheader("Unlinked evidence")
+                st.caption("Passages returned by retrieval that are not attached to any finding.")
+                for passage in view.unlinked_evidence[:10]:
+                    st.markdown(f"- `{passage.citation}`: {passage.text[:300]}")
+            st.subheader("Limitations")
+            for item in view.limitations:
+                st.markdown(f"- {item}")
+
+        with history_tab:
+            st.subheader("Reviewer decisions")
+            if stale:
+                st.warning(
+                    f"{len(stale)} decision(s) were recorded against another revision of this document. "
+                    "They are stale and are not applied."
+                )
+            for finding in findings:
+                decision = decisions.get(finding.finding_id)
+                state = (f"{decision.action.replace('_', ' ')} by {decision.reviewer}" if decision else "Pending")
+                st.markdown(
+                    f"- **{finding.finding_id}** {finding.claim[:70]} — machine verdict `{finding.public_verdict}` · "
+                    f"reviewer decision **{state}**"
+                )
+            with st.form("reviewer_decision"):
+                finding_id = st.selectbox("Finding", [f.finding_id for f in findings])
+                reviewer = st.text_input("Reviewer", placeholder="Your name")
+                action = st.selectbox("Action", list(ACTIONS),
+                                      format_func=lambda a: a.replace("_", " ").capitalize())
+                reason = st.text_input("Reason (required for dismiss / mark reviewed)")
+                submitted = st.form_submit_button("Record decision")
+            if submitted:
+                try:
+                    store.record(review_id=view.review_id, finding_id=finding_id, revision=revision,
+                                 reviewer=reviewer.strip(), action=action, reason=reason)
+                except ValueError as exc:
+                    st.error(f"The decision was not recorded: {exc}")
+                else:
+                    st.success("Decision recorded against this revision. It does not authorise any external action.")
+                    st.rerun()
