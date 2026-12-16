@@ -9,6 +9,7 @@ No credentials are required. Everything runs on the bundled synthetic corpus.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import pathlib
 import sys
@@ -20,6 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from sowsprint.mcp.tools import ToolError, audit_contract  # noqa: E402
+from sowsprint.review.decisions import ACTIONS, ReviewerDecisions  # noqa: E402
 from sowsprint.review_dto import ReviewView, build_review_view  # noqa: E402
 
 CONTRACTS = {
@@ -28,6 +30,8 @@ CONTRACTS = {
     "DEMO-FIN hosting services": ROOT / "data/customer_corpus/synthetic/DEMO-FIN/contracts/DEMO-FIN-ct-hosting.md",
     "DEMO-FIN professional services": ROOT / "data/customer_corpus/synthetic/DEMO-FIN/contracts/DEMO-FIN-ct-professional.md",
 }
+
+DECISIONS_DB = ROOT / "data" / "review_decisions.db"
 
 st.set_page_config(page_title="SOWSprint.ai — audit an existing contract", layout="wide")
 st.title("Audit an Existing Contract")
@@ -49,13 +53,20 @@ text = uploaded.getvalue().decode("utf-8", "ignore") if uploaded is not None els
 if uploaded is None:
     st.download_button("Download the selected contract", text, file_name=CONTRACTS[choice].name)
 
+document_label = (uploaded.name if uploaded is not None else choice).rsplit(".", 1)[0]
+revision = hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+config = (customer, document_label, revision)
+if st.session_state.get("review_config") != config:
+    # A change of customer, document or revision invalidates the previous review result.
+    st.session_state.pop("review", None)
+    st.session_state.pop("review_config", None)
+
 if st.button("Review contract", type="primary"):
     try:
         result = audit_contract(text, customer=customer)
     except ToolError as exc:
         # An operational failure is not a finding: record it as such and never show a findings list.
-        failed = build_review_view({}, document_name=(uploaded.name if uploaded is not None
-                                                       else CONTRACTS[choice].name),
+        failed = build_review_view({}, document_name=document_label,
                                    customer_scope=customer, jurisdiction="EU")
         st.session_state["review"] = ReviewView(
             **{**asdict(failed), "operational_detail": str(exc), "operational_state": "unavailable"}
@@ -63,7 +74,7 @@ if st.button("Review contract", type="primary"):
     else:
         st.session_state["review"] = build_review_view(
             result.as_dict(),
-            document_name=(uploaded.name if uploaded is not None else CONTRACTS[choice].name),
+            document_name=document_label,
             customer_scope=customer,
             jurisdiction="EU",
         )
@@ -77,7 +88,7 @@ if view is not None:
         )
     st.subheader("Outcome")
     st.caption(
-        f"engine: `{view.engine or '—'}` · customer: **{view.customer_scope}** · "
+        f"engine: `{view.engine or '—'}` · customer: **{view.customer_scope}** · revision: `{revision}` · "
         "**Manual review required** — this review never approves anything."
     )
     if view.usable:
@@ -122,4 +133,36 @@ if view is not None:
             st.markdown(f"- {item}")
         report = asdict(view)
         report["public_verdicts"] = view.public_verdicts
+        st.subheader("Reviewer decisions")
+        store = ReviewerDecisions(DECISIONS_DB)
+        decisions = {d.finding_id: d for d in store.for_review(view.review_id, revision=revision)}
+        stale = store.stale_decisions(view.review_id, revision=revision)
+        if stale:
+            st.warning(
+                f"{len(stale)} decision(s) were recorded against another revision of this document. "
+                "They are stale and are not applied."
+            )
+        for finding in findings:
+            decision = decisions.get(finding.finding_id)
+            state = (f"{decision.action.replace('_', ' ')} by {decision.reviewer}" if decision else "Pending")
+            st.markdown(
+                f"- **{finding.finding_id}** {finding.claim[:70]} — machine verdict `{finding.public_verdict}` · "
+                f"reviewer decision **{state}**"
+            )
+        with st.form("reviewer_decision"):
+            finding_id = st.selectbox("Finding", [f.finding_id for f in findings])
+            reviewer = st.text_input("Reviewer", placeholder="Your name")
+            action = st.selectbox("Action", list(ACTIONS),
+                                  format_func=lambda a: a.replace("_", " ").capitalize())
+            reason = st.text_input("Reason (required for dismiss / mark reviewed)")
+            submitted = st.form_submit_button("Record decision")
+        if submitted:
+            try:
+                store.record(review_id=view.review_id, finding_id=finding_id, revision=revision,
+                             reviewer=reviewer.strip(), action=action, reason=reason)
+            except ValueError as exc:
+                st.error(f"The decision was not recorded: {exc}")
+            else:
+                st.success("Decision recorded against this revision. It does not authorise any external action.")
+                st.rerun()
         st.download_button("Export draft review", json.dumps(report, indent=2), file_name="draft-review.json")
