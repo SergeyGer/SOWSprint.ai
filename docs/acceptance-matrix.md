@@ -89,10 +89,11 @@ NOT RUN.
 
 | Task | Issue | Criterion | Executed result | Status |
 | :-- | :-- | :-- | :-- | :-- |
-| FIN-507 Three viewport widths | #157 | No sideways scroll at 1440/1024/390 | 9 browser journeys pass | **PASS** |
+| FIN-507 Three viewport widths (implemented pages) | #157 | No sideways scroll at 1440/1024/390 | 5 audit + 8 workspace browser tests pass; overflow 0 px measured in the captured screens for audit, Cases, Delivery Plan, Review & Approval, workspace/drawer; screenshots in `docs/media/ux-fix-01/implemented/` | **PASS (scope: the implemented pages; Reference Library and Export Centre have no implemented screen yet)** |
+| UX-FIX-01 implemented manager workspace | #207 | Approved layouts implemented on real data: Cases, Delivery Plan, Review & Approval, application shell, audit page, PDF/DOCX exports | one dataset (`sowsprint/demo_data.py`); gating via `approval_allowed`; revision-bound approval ledger; browser tests 5 + 8; package `docs/ux-fix-01-implementation-package.md` | **PARTIAL — full SOW drafting→approval demonstration and the Chainlit approval gate remain open** |
 | FIN-507 Keyboard and actionable errors | #157 | Keyboard journey verified | Basic focus check only | **NOT RUN** |
-| FIN-508 Public demo | #158 | Two journeys, synthetic data, no credentials | Public URL shows both pages in the sidebar (owner screenshot); audit behaviour verified **locally** by 4 browser tests; public audit run **NOT VERIFIED** (headless sessions returned an empty body) | **PARTIAL** |
-| FIN-509 Film | #159 | Real screen recordings, owner approval | Assembled film passes QC (1920×1080, −17.2 LUFS, SRT). **Title cards, not screen recordings.** | **FAIL** |
+| FIN-508 Public demo | #158 | Two journeys, synthetic data, no credentials | Public URL shows both pages in the sidebar (owner screenshot); audit behaviour verified **locally** by 4 browser tests; workspace pages implemented from the dataset; public audit run **NOT VERIFIED** (headless sessions returned an empty body) | **PARTIAL** |
+| FIN-509 Film | #159 | Real screen recordings, owner approval; recorded after the redesigned UI | Real screen recordings exist (`docs/media/fin-509/raw/`) and a 56.2 s cut from them passes technical QC, but **the owner refused publication**: narration was synthetic (espeak-ng), not a human-like professional voice. The final film is to be recorded only after the redesigned application and both journeys are verified. | **FAIL — not published; re-record pending** |
 
 ---
 
