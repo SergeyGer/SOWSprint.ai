@@ -108,3 +108,15 @@ def test_approvals_are_revision_bound_and_an_earlier_one_is_stale(tmp_path) -> N
     assert "Revision 2" not in [r for r, _, _ in rows]
     with pytest.raises(ValueError):
         ledger.record(review_id="x", revision="Revision 1", reviewer="")
+
+
+def test_publication_is_blocked_by_outstanding_reviewer_decisions() -> None:
+    from sowsprint.policy import BlockCode, evaluate_publication
+
+    blocked = evaluate_publication(mode="live", audit_passed=True, approved=True, review_outstanding=1)
+    assert not blocked.allowed
+    assert blocked.code is BlockCode.REVIEW_INCOMPLETE
+    assert "Reviewer decisions are still outstanding" in blocked.reason
+
+    allowed = evaluate_publication(mode="live", audit_passed=True, approved=True, review_outstanding=0)
+    assert allowed.allowed
