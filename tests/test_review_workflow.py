@@ -71,3 +71,13 @@ def test_resolutions_are_revision_bound_and_exceptions_require_justification(tmp
     store.record(review_id="r", finding_id="F-1", revision="rev-1", kind="exception", reviewer="R",
                  justification="regulator approved the delay in writing")
     assert store.for_review("r", revision="rev-1") == {"F-1": "exception"}
+
+
+def test_approval_is_blocked_while_a_blocking_assessment_finding_remains() -> None:
+    closed = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"}, resolutions={})
+    allowed, reason = approval_allowed(closed, workflow="sow_draft", approved_revision="",
+                                       current_revision="rev-2", automated_blocking=1)
+    assert allowed is False and "blocking" in reason
+    allowed, _ = approval_allowed(closed, workflow="sow_draft", approved_revision="",
+                                  current_revision="rev-2", automated_blocking=0)
+    assert allowed is True
