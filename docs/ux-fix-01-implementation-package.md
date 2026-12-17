@@ -45,3 +45,21 @@ The generated-SOW audit gate and the reviewer-decision gate are not the same thi
 * the **Chainlit legacy flow has no reviewer-decision UI**. Passing `review_outstanding` there without one would block every approval, including advisory findings the audit accepted.
 
 **Proposed scope:** the Chainlit legacy flow keeps the audit gate; reviewer decisions before provisioning belong to the redesigned workspace. The producer (`review_outstanding_for_run`) and consumer (`GraphState.review_outstanding`) stay in place for whichever flow adopts them. The decision on this scope is open with the owner (#261).
+
+
+## Shared approval/publication enforcement (ADR 0002, #267, #268)
+
+| Piece | State | Evidence |
+| :-- | :-- | :-- |
+| Policy block `review_incomplete` when reviewer decisions are outstanding | in `main` | `evaluate_publication`, `tests/test_review_workflow.py` |
+| Policy block `review_state_missing`; `review_outstanding=None` is **never** zero | in `main` | `evaluate_publication`, regression tests |
+| `GraphState.review_outstanding` defaults to `None`; approval and tool nodes pass the raw value | in `main` | `sowsprint/agents/state.py`, `nodes.py`; provisioning rehearsal sets `0` explicitly |
+| `workspace_review_state` returns 0 only for decided findings + recorded approval of the exact run and snapshot digest; everything else is `None` | in `main` | `sowsprint/review/sow_review.py`, `tests/test_sow_review.py` |
+| Approval node derives `review_outstanding` from the Workspace records; legacy `approve_contract` writes neither decisions nor approvals | in `main` | `sowsprint/agents/nodes.py` (#277) |
+| Workspace ledgers keyed by `(run_id, digest)` | in `main` | `demo/pages/5_Review_Approval.py`, `sowsprint/demo_data.py`; browser tests |
+| Authorised Workspace approval enables publication subject to other gates; the same records do not cover another digest | in `main` | `tests/test_sow_review.py` |
+| Workspace can produce those records for a **real run** (shared run id + snapshot digest from the graph; SOW case created from a run) | **OPEN (#266)** -- the demo run ids/digests are placeholders; the SOW drafting flow in the Workspace does not create a case from a run yet |
+| Outstanding findings block publication through both interfaces; legacy approval cannot bypass; missing review state blocks; modification invalidates approval; decisions consistent across interfaces; Workspace approval enables eligible publication; provisioning needs separate confirmation | **PARTIAL** -- unit/regression tests exist for the first three and for eligible publication; the cross-interface and provisioning-confirmation cases are covered by the existing policy tests and the rehearsal script, but not yet end to end through the Workspace |
+
+No alternative execution path is known that bypasses the review state: `evaluate_publication` blocks on `None` at
+every call site, and the legacy action does not write the records the gate looks up.
