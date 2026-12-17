@@ -14,6 +14,7 @@ Every export carries the disclosure that automated conflict detection is experim
 
 from __future__ import annotations
 
+import io
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -114,9 +115,10 @@ def write_pdf(content: ExportContent, path: str | Path) -> Path:
     from reportlab.lib.styles import getSampleStyleSheet
     from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
-    target = Path(path)
+    target = path if hasattr(path, "write") else Path(path)
     styles = getSampleStyleSheet()
-    doc = SimpleDocTemplate(str(target), pagesize=A4, title=content.title)
+    doc = SimpleDocTemplate(target if hasattr(target, "write") else str(target), pagesize=A4,
+                             title=content.title)
     story = []
     for index, line in enumerate(_lines(content)):
         style = styles["Title"] if index == 0 else styles["Normal"]
@@ -135,6 +137,19 @@ def write_docx(content: ExportContent, path: str | Path) -> Path:
     document.add_heading(lines[0], level=0)
     for line in lines[1:]:
         document.add_paragraph(line)
-    target = Path(path)
-    document.save(str(target))
+    target = path if hasattr(path, "write") else Path(path)
+    document.save(target if hasattr(target, "write") else str(target))
     return target
+
+
+def pdf_bytes(content: ExportContent) -> bytes:
+    """The same report as bytes, for a download button."""
+    buffer = io.BytesIO()
+    write_pdf(content, buffer)
+    return buffer.getvalue()
+
+
+def docx_bytes(content: ExportContent) -> bytes:
+    buffer = io.BytesIO()
+    write_docx(content, buffer)
+    return buffer.getvalue()

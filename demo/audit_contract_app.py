@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from sowsprint.corpus.synthetic import CUSTOMERS  # noqa: E402
 from sowsprint.mcp.tools import ToolError, audit_contract  # noqa: E402
 from sowsprint.review.decisions import ACTIONS, ReviewerDecisions  # noqa: E402
+from sowsprint.review.report import ExportRow, build_export, docx_bytes, pdf_bytes  # noqa: E402
 from sowsprint.review.workflow import (  # noqa: E402
     CorrectionResolutions,
     approval_allowed,
@@ -170,6 +171,30 @@ if view is not None:
         )
         _, approval_reason = approval_allowed(workflow, workflow="contract_audit", approved_revision="",
                                                current_revision=revision)
+        export_rows = []
+        for finding in findings:
+            decision = decisions.get(finding.finding_id)
+            action = decision.action if decision else None
+            if action == "request_correction":
+                status = "Resolved" if finding.finding_id in resolutions else "Awaiting correction"
+            elif action is None or action == "refer_to_specialist":
+                status = "Awaiting reviewer decision"
+            else:
+                status = "Resolved"
+            decision_text = DECISION_LABELS.get(action, "Not decided") if action else "Not decided"
+            if decision:
+                decision_text += f" ({decision.reviewer})"
+                if decision.reason:
+                    decision_text += f" — justification: {decision.reason}"
+            export_rows.append(ExportRow(finding.finding_id, finding.claim, finding.public_verdict,
+                                         decision_text, status))
+        export_content = build_export(
+            customer=ORGANISATIONS.get(view.customer_scope, view.customer_scope),
+            document=view.title, revision=revision, workflow="contract_audit", approved=False,
+            rows=export_rows, outstanding=workflow.total_outstanding, limitations=view.limitations,
+            decisions=tuple(f"{f.finding_id} {DECISION_LABELS.get(d.action, d.action)}"
+                            for f in findings if (d := decisions.get(f.finding_id))),
+        )
 
         overview, findings_tab, document_tab, evidence_tab, history_tab = st.tabs(
             ["Overview", "Findings", "Document", "Evidence", "History"]
@@ -201,7 +226,15 @@ if view is not None:
             else:
                 st.success("Review complete — every finding has a recorded decision for this revision. A contract audit does not approve the contract.")
             st.caption(f"Approval: not applicable — {approval_reason}.")
-            st.download_button("Export draft review", json.dumps(report, indent=2), file_name="draft-review.json")
+            export_word = "Draft" if workflow.total_outstanding else "Completed"
+            st.download_button(f"Download {export_word} review — PDF", pdf_bytes(export_content),
+                               file_name="review-report.pdf", mime="application/pdf")
+            st.download_button(f"Download {export_word} review — Word", docx_bytes(export_content),
+                               file_name="review-report.docx",
+                               mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            with st.expander("Advanced exports"):
+                st.download_button("Download technical export — JSON", json.dumps(report, indent=2),
+                                   file_name="review.json")
 
         with findings_tab:
             st.subheader(f"Findings ({len(findings)})")
