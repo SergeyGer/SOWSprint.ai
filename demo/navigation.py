@@ -12,7 +12,8 @@ import streamlit as st
 PAGES = (
     ("Contract Workspace", "pages/1_Contract_Workspace.py"),
     ("Cases", "pages/3_Cases.py"),
-    ("Reference library", "pages/3_Cases.py"),
+    ("Delivery plan", "pages/4_Delivery_Plan.py"),
+    ("Review & approval", "pages/5_Review_Approval.py"),
     ("Draft a SOW", "streamlit_app.py"),
     ("Audit a contract", "pages/2_Audit_an_Existing_Contract.py"),
 )
@@ -27,11 +28,7 @@ def render_sidebar(current: str) -> None:
                 st.markdown(f"**{label}**")
                 continue
             try:
-                target_path, _, _anchor = target.partition("#")
-                if _anchor:
-                    st.caption(f"— {label}")
-                else:
-                    st.page_link(target_path, label=label)
+                st.page_link(target, label=label)
             except Exception:  # standalone page: keep the shell label without a dead link
                 st.markdown(f"- {label}")
         st.divider()
