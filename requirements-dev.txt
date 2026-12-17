@@ -9,3 +9,5 @@ pytest-cov>=6.0.0
 ruff==0.17.4  # pinned: a floating linter version turns a green local run into a red CI run
 mypy>=1.13.0
 types-requests
+# DOCX review exports are exercised by the test suite (runtime extra declared in pyproject).
+python-docx>=1.1.0,<2.0.0
