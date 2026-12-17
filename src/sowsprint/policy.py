@@ -46,6 +46,8 @@ class BlockCode(str, Enum):
     NOT_APPROVED = "not_approved"
     LIVE_DISABLED = "live_disabled"
     ALREADY_COMPLETED = "already_completed"
+    #: Reviewer decisions are still outstanding for this document revision.
+    REVIEW_INCOMPLETE = "review_incomplete"
     #: A claim was contradicted by the corpus. The document says something the evidence denies.
     VERIFICATION_CONTRADICTED = "verification_contradicted"
     #: Verification did not finish, so "nothing was contradicted" is a statement about a check that
@@ -63,6 +65,10 @@ REASONS: dict[BlockCode, str] = {
     BlockCode.VERIFICATION_INCOMPLETE: (
         "Verification did not complete, so the absence of contradictions proves nothing. "
         "Re-run verification before publishing."
+    ),
+    BlockCode.REVIEW_INCOMPLETE: (
+        "Reviewer decisions are still outstanding for this revision. Resolve the remaining findings "
+        "before publishing — nothing has been sent to Jira or Notion."
     ),
     BlockCode.AUDIT_FAILED: (
         "The quality audit failed. Fix the blocking findings and run the audit again — "
@@ -227,6 +233,7 @@ def evaluate_publication(
     completed: bool = False,
     verification_contradicted: int = 0,
     verification_complete: bool = True,
+    review_outstanding: int = 0,
 ) -> Decision:
     """Decide whether this run may create objects outside the system.
 
@@ -247,6 +254,9 @@ def evaluate_publication(
         return _blocked(BlockCode.AUDIT_MISSING, resolved_mode, current_snapshot)
     if not audit_passed:
         return _blocked(BlockCode.AUDIT_FAILED, resolved_mode, current_snapshot)
+
+    if review_outstanding > 0:
+        return _blocked(BlockCode.REVIEW_INCOMPLETE, resolved_mode, current_snapshot)
 
     if completed:
         return _blocked(BlockCode.ALREADY_COMPLETED, resolved_mode, current_snapshot)
