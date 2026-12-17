@@ -157,3 +157,46 @@ def revision_change(previous_revision: str, new_text: str) -> tuple[str, bool]:
     """
     revision = document_revision(new_text)
     return revision, revision != previous_revision
+
+
+_APPROVAL_SCHEMA = """
+CREATE TABLE IF NOT EXISTS approvals (
+    approval_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    review_id TEXT NOT NULL,
+    revision TEXT NOT NULL,
+    reviewer TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+"""
+
+
+class ApprovalLedger:
+    """Recorded approvals, each bound to exactly one document revision.
+
+    An approval never transfers to a later revision: the page compares the recorded revisions with the current one
+    and presents any earlier approval as no longer valid.
+    """
+
+    def __init__(self, path: str | Path) -> None:
+        self._path = str(path)
+        with sqlite3.connect(self._path) as db:
+            db.executescript(_APPROVAL_SCHEMA)
+
+    def record(self, *, review_id: str, revision: str, reviewer: str) -> None:
+        if not reviewer:
+            raise ValueError("an approval must name the reviewer")
+        with sqlite3.connect(self._path) as db:
+            db.execute(
+                "INSERT INTO approvals (review_id, revision, reviewer, created_at) VALUES (?,?,?,?)",
+                (review_id, revision, reviewer,
+                 datetime.now(UTC).isoformat(timespec="seconds")),
+            )
+
+    def approvals(self, review_id: str) -> list[tuple[str, str, str]]:
+        """(revision, reviewer, created_at) for this review, oldest first."""
+        with sqlite3.connect(self._path) as db:
+            rows = db.execute(
+                "SELECT revision, reviewer, created_at FROM approvals WHERE review_id = ? ORDER BY approval_id",
+                (review_id,),
+            ).fetchall()
+        return [(revision, reviewer, created_at) for revision, reviewer, created_at in rows]
