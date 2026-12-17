@@ -18,9 +18,10 @@ sys.path.insert(0, str(ROOT / "demo"))
 
 from navigation import render_sidebar  # noqa: E402
 
-from sowsprint.demo_data import CASES, FINDINGS, PEOPLE, WORKSPACE  # noqa: E402
+from sowsprint.demo_data import CASES, FINDINGS, PEOPLE, PRIOR_APPROVALS, WORKSPACE  # noqa: E402
 from sowsprint.review.decisions import ACTIONS, ReviewerDecisions  # noqa: E402
 from sowsprint.review.workflow import (  # noqa: E402
+    ApprovalLedger,
     CorrectionResolutions,
     approval_allowed,
     summarise_workflow,
@@ -47,6 +48,7 @@ findings = FINDINGS[choice]
 
 store = ReviewerDecisions(DECISIONS_DB)
 res_store = CorrectionResolutions(DECISIONS_DB)
+approval_ledger = ApprovalLedger(DECISIONS_DB)
 persisted = {d.finding_id: d for d in store.for_review(case["title"], revision=case["revision"])}
 actions = {f["id"]: f["action"] for f in findings if f["action"]}
 resolutions = {f["id"]: f["resolution"] for f in findings if f["resolution"]}
@@ -56,8 +58,21 @@ resolutions.update(res_store.for_review(case["title"], revision=case["revision"]
 summary = summarise_workflow(finding_ids=[f["id"] for f in findings], decisions=actions, resolutions=resolutions)
 allowed, reason = approval_allowed(summary, workflow="sow_draft", approved_revision="", current_revision=case["revision"])
 
+recorded_approvals = [(rev, who, when) for rev, who, when in approval_ledger.approvals(case["title"])]
+prior = PRIOR_APPROVALS.get(choice)
+if prior:
+    recorded_approvals.append((prior["revision"], prior["reviewer"], ""))
+current_approved = any(rev == case["revision"] for rev, _, _ in recorded_approvals)
+stale_approvals = [rev for rev, _, _ in recorded_approvals if rev != case["revision"]]
+
 st.title("Review & approval")
 st.caption(f"{WORKSPACE} · {case['title']} · {case['revision']}")
+
+if stale_approvals:
+    st.warning(
+        "Approval for " + ", ".join(sorted(set(stale_approvals))) + " is no longer valid for "
+        + case["revision"] + ": the document changed. Approve this revision again."
+    )
 
 if summary.total_outstanding:
     st.warning(f"{summary.total_outstanding} finding(s) require action. Approval is available when no findings are outstanding.")
@@ -98,8 +113,11 @@ with right:
         if st.button("Resolve remaining findings", type="primary"):
             st.info("Every finding needs a recorded decision; corrections stay open until verified or covered by an authorised exception.")
     else:
-        if st.button("Approve this revision", type="primary"):
-            st.info("Approval records a human decision for this revision only and authorises no external action.")
+        if current_approved:
+            st.success(f"Approved for {case['revision']}.")
+        elif st.button("Approve this revision", type="primary"):
+            approval_ledger.record(review_id=case["title"], revision=case["revision"], reviewer="Maya Chen")
+            st.rerun()
     if not allowed:
         st.error(f"Approval unavailable — {reason}.")
     st.caption("Approval applies to this revision only. A contract audit is never approved.")

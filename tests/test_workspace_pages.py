@@ -120,6 +120,7 @@ def test_recording_a_correction_outcome_unlocks_approval_and_persists(browser) -
         assert _metric(text, "Resolved findings") == 2
         assert _metric(text, "Total outstanding") == 1
         assert page.get_by_role("button", name="Approve this revision").count() == 0
+        assert "no longer valid for Revision 2" in text, "the earlier approval is not shown as invalid"
 
         page.get_by_label("Reviewer name").nth(1).fill("Maya Chen")
         page.get_by_role("button", name="Record correction outcome").click()
@@ -131,6 +132,11 @@ def test_recording_a_correction_outcome_unlocks_approval_and_persists(browser) -
         assert _metric(text, "Total outstanding") == 0
         assert page.get_by_role("button", name="Approve this revision").count() == 1
         assert "Approval unavailable" not in text
+        page.get_by_role("button", name="Approve this revision").click()
+        page.wait_for_timeout(5000)
+        approved = page.inner_text("body")
+        assert "Approved for Revision 2" in approved
+        assert "no longer valid for Revision 2" in approved
 
         page.reload(wait_until="load")
         page.wait_for_timeout(8000)
