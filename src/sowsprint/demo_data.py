@@ -74,16 +74,20 @@ FINDINGS = {
 
 CASES = (
     {"id": "supplier-hosting", "title": "Supplier hosting agreement", "workflow": "Audit a contract",
-     "revision": "Revision 2", "status": "Review incomplete", "owner": "Maya Chen",
+     "revision": "Revision 2", "run_id": "run-demo-supplier-hosting-2", "digest": "digest-supplier-hosting-2",
+     "status": "Review incomplete", "owner": "Maya Chen",
      "outstanding_action": "Resolve 2 findings", "assigned_to": "Maya Chen"},
     {"id": "analytics-platform", "title": "Customer Analytics Platform", "workflow": "Draft a Statement of Work",
-     "revision": "Revision 2", "status": "Review incomplete", "owner": "Daniel Okafor",
+     "revision": "Revision 2", "run_id": "run-demo-analytics-2", "digest": "digest-analytics-2",
+     "status": "Review incomplete", "owner": "Daniel Okafor",
      "outstanding_action": "Resolve 1 finding", "assigned_to": "Daniel Okafor"},
     {"id": "onboarding-portal", "title": "Supplier onboarding portal", "workflow": "Draft a Statement of Work",
-     "revision": "Revision 1", "status": "Ready for approval", "owner": "Daniel Okafor",
+     "revision": "Revision 1", "run_id": "run-demo-onboarding-1", "digest": "digest-onboarding-1",
+     "status": "Ready for approval", "owner": "Daniel Okafor",
      "outstanding_action": "Approve this revision", "assigned_to": "Daniel Okafor"},
     {"id": "data-processing-addendum", "title": "Data processing addendum", "workflow": "Audit a contract",
-     "revision": "Revision 1", "status": "Review complete", "owner": "Priya Nair",
+     "revision": "Revision 1", "run_id": "run-demo-addendum-1", "digest": "digest-addendum-1",
+     "status": "Review complete", "owner": "Priya Nair",
      "outstanding_action": "None", "assigned_to": "Priya Nair"},
 )
 
@@ -135,4 +139,5 @@ _STATUS_CLASS = {"accepted": "accepted", "active": "active", "planned": "planned
 
 #: An approval recorded for an earlier revision of the Customer Analytics Platform SOW. It no longer applies
 #: to Revision 2: the document changed after it was recorded.
-PRIOR_APPROVALS = {"analytics-platform": {"revision": "Revision 1", "reviewer": "Maya Chen"}}
+PRIOR_APPROVALS = {"analytics-platform": {"revision": "Revision 1", "digest": "digest-analytics-1",
+                                            "reviewer": "Maya Chen"}}
