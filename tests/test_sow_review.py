@@ -50,3 +50,33 @@ def test_decisions_for_another_revision_do_not_count(tmp_path) -> None:
     outstanding, _ = review_outstanding_for_run(ledger_path=db, run_id="run-1", revision="rev-2",
                                                critique={"findings": [{"description": "a"}]})
     assert outstanding == 1
+
+
+def test_workspace_review_state_is_zero_only_when_decided_and_approved(tmp_path) -> None:
+    from sowsprint.review.sow_review import workspace_review_state
+    from sowsprint.review.workflow import ApprovalLedger
+
+    decisions_db = tmp_path / "workflow.db"
+    approvals_db = tmp_path / "approvals.db"
+    one = {"findings": [{"description": "a"}]}
+
+    # no decisions, no approval -> unknown
+    assert workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
+                                  review_id="SOW", revision="rev-2", critique=one) is None
+    # decisions recorded, but no approval yet -> unknown
+    decisions = ReviewerDecisions(decisions_db)
+    decisions.record(review_id="SOW", finding_id="F-1", revision="rev-2", reviewer="Maya Chen",
+                     action="confirm_finding")
+    assert workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
+                                  review_id="SOW", revision="rev-2", critique=one) is None
+    # approval recorded for another revision -> unknown for rev-2
+    ApprovalLedger(approvals_db).record(review_id="SOW", revision="rev-1", reviewer="Maya Chen")
+    assert workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
+                                  review_id="SOW", revision="rev-2", critique=one) is None
+    # approval for the exact revision + all decided -> 0
+    ApprovalLedger(approvals_db).record(review_id="SOW", revision="rev-2", reviewer="Maya Chen")
+    assert workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
+                                  review_id="SOW", revision="rev-2", critique=one) == 0
+    # no critique at all -> unknown, never zero
+    assert workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
+                                  review_id="SOW", revision="rev-2", critique=None) is None
