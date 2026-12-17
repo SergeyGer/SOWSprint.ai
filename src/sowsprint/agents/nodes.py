@@ -792,6 +792,48 @@ class AgentNodes:
 
         from langgraph.types import interrupt
 
+        from ..storage.store import RevisionRecord
+
+        run_id = str(state.get("run_id") or self.session_id)
+        store = getattr(self.settings, "run_store", None)
+        before = _snapshot(state)
+        try:
+            if store is None:
+                raise RuntimeError("the run store is not configured")
+            existing = store.get_revision(run_id, int(before.version))
+            if existing is None:
+                store.save_revision(
+                    RevisionRecord(
+                        run_id=run_id,
+                        number=int(before.version),
+                        snapshot_hash=before.digest,
+                        audit_passed=_audit_passed(state),
+                        audit_report=dict(state.get("critique") or {}),
+                        plan_hash=before.plan_hash,
+                        mode=str(state.get("publication_mode", "dry_run")),
+                        destinations=list(before.destinations),
+                    )
+                )
+            elif existing.snapshot_hash != before.digest or (
+                existing.plan_hash and existing.plan_hash != before.plan_hash
+            ):
+                # A repeat run of this node must not overwrite an existing revision with different content.
+                log.error("approval.revision_conflict", run_id=run_id)
+                return {
+                    "status": "failed",
+                    "halt_reason": "the saved revision differs from the current document; approval is blocked",
+                    "approved": False,
+                    "approved_snapshot": "",
+                }
+        except Exception as exc:  # the approval gate must not open without a persisted revision
+            log.error("approval.revision_not_persisted", run_id=run_id, error=str(exc))
+            return {
+                "status": "failed",
+                "halt_reason": f"the document revision could not be saved, so approval is unavailable: {exc}",
+                "approved": False,
+                "approved_snapshot": "",
+            }
+
         decision = interrupt(
             {
                 "type": "approval",
@@ -801,12 +843,19 @@ class AgentNodes:
         )
         approved = bool(decision)
 
-        # R1.1 / R1.2: record what was approved, and whether that approval permits writing.
-        #
-        # The decision is made here, once, and carried in the state so the executor can refuse
-        # on its own terms. Evaluating it only in the interface would leave the CLI, the API
-        # and a resumed checkpoint with no check at all.
         current = _snapshot(state)
+        try:
+            stored = store.get_revision(run_id, int(current.version)) if store is not None else None
+            if stored is None or stored.snapshot_hash != current.digest or (
+                stored.plan_hash and stored.plan_hash != current.plan_hash
+            ):
+                # The document or plan changed after the approval request: the old approval is invalid.
+                log.warning("approval.revision_changed_after_request", run_id=run_id)
+                approved = False
+        except Exception as exc:
+            log.error("approval.revision_recheck_failed", run_id=run_id, error=str(exc))
+            approved = False
+
         # The Workspace is the only source of the review state: decisions and a final approval for exactly this
         # run and snapshot digest. Anything missing, undecided or stale yields None, which the policy blocks.
         try:
