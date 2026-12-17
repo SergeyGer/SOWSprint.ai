@@ -53,3 +53,45 @@ def recent_cases(db_path: str | Path, limit: int = 5) -> list[dict[str, str]]:
          "status": _STATUS_LABELS.get(status, status or "Unknown"), "created_at": created_at or ""}
         for run_id, title, status, created_at in rows
     ]
+
+
+def case_from_run(db_path: str | Path, run_id: str) -> dict | None:
+    """A Workspace case built from a real run: run id, title, revision number and snapshot digest.
+
+    The digest is the run's `revisions.snapshot_hash` -- the same value the publication policy binds approval to --
+    so the Workspace records a reviewer decision or approval under exactly the pair the approval node looks up.
+    """
+    import json
+
+    path = Path(db_path)
+    if not path.exists():
+        return None
+    with sqlite3.connect(path) as connection:
+        connection.row_factory = sqlite3.Row
+        run = connection.execute("SELECT * FROM runs WHERE run_id = ?", (run_id,)).fetchone()
+        if run is None:
+            return None
+        revision = connection.execute(
+            "SELECT number, snapshot_hash, audit_passed, audit_report FROM revisions"
+            " WHERE run_id = ? ORDER BY number DESC LIMIT 1",
+            (run_id,),
+        ).fetchone()
+    if revision is None:
+        return None
+    critique = None
+    raw = revision["audit_report"]
+    if raw:
+        try:
+            critique = json.loads(raw)
+        except (TypeError, ValueError):
+            critique = None
+    return {
+        "run_id": run["run_id"],
+        "title": run["title"] or "Untitled case",
+        "workflow": "Draft a Statement of Work",
+        "revision": f"Revision {revision['number']}",
+        "digest": revision["snapshot_hash"] or "",
+        "status": _STATUS_LABELS.get(run["status"], run["status"] or "Unknown"),
+        "critique": critique,
+        "audit_passed": bool(revision["audit_passed"]),
+    }
