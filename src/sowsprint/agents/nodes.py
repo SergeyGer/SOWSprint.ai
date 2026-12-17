@@ -813,6 +813,7 @@ class AgentNodes:
             approved=approved,
             approved_snapshot=current.digest if approved else None,
             current_snapshot=current,
+            review_outstanding=int(state.get("review_outstanding", 0) or 0),
         )
         if publication.blocked and approved:
             log.warning(
@@ -872,6 +873,7 @@ class AgentNodes:
             approved_snapshot=str(state.get("approved_snapshot") or "") or None,
             current_snapshot=current,
             completed=bool(state.get("integrations")),
+            review_outstanding=int(state.get("review_outstanding", 0) or 0),
         )
         if self.executor.dry_run:
             # Dry-run validates and sends nothing; the policy has nothing to refuse.
