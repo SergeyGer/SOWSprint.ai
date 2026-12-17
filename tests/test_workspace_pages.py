@@ -95,3 +95,49 @@ def test_a_clean_revision_offers_approval_and_shows_complete(browser) -> None:
     assert "Approval unavailable" not in text
     assert page.get_by_role("button", name="Approve this revision").count() == 1
     page.close()
+
+
+def _metric(text: str, label: str) -> int:
+    import re
+
+    match = re.search(re.escape(label) + r"\s*\n\s*(\d+)", text)
+    assert match, f"metric {label!r} not found in page text"
+    return int(match.group(1))
+
+
+def test_recording_a_correction_outcome_unlocks_approval_and_persists(browser) -> None:
+    """A correction stays outstanding until verified; recording it changes the counters and survives a reload."""
+    import pathlib
+
+    ledger = pathlib.Path("data") / "review_workflow.db"
+    for suffix in ("", "-wal", "-shm"):
+        pathlib.Path(str(ledger) + suffix).unlink(missing_ok=True)
+    try:
+        page = _open(browser, "/Review_Approval", 1440)
+        text = page.inner_text("body")
+        assert _metric(text, "Awaiting correction") == 1
+        assert _metric(text, "Awaiting reviewer decision") == 0
+        assert _metric(text, "Resolved findings") == 2
+        assert _metric(text, "Total outstanding") == 1
+        assert page.get_by_role("button", name="Approve this revision").count() == 0
+
+        page.get_by_label("Reviewer name").nth(1).fill("Maya Chen")
+        page.get_by_role("button", name="Record correction outcome").click()
+        page.wait_for_timeout(5000)
+        text = page.inner_text("body")
+        assert "Review complete" in text
+        assert _metric(text, "Awaiting correction") == 0
+        assert _metric(text, "Resolved findings") == 3
+        assert _metric(text, "Total outstanding") == 0
+        assert page.get_by_role("button", name="Approve this revision").count() == 1
+        assert "Approval unavailable" not in text
+
+        page.reload(wait_until="load")
+        page.wait_for_timeout(8000)
+        reloaded = page.inner_text("body")
+        assert "Review complete" in reloaded, "the recorded correction did not persist across a reload"
+        assert _metric(reloaded, "Total outstanding") == 0
+        page.close()
+    finally:
+        for suffix in ("", "-wal", "-shm"):
+            pathlib.Path(str(ledger) + suffix).unlink(missing_ok=True)
