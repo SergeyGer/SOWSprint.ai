@@ -52,3 +52,13 @@ def test_the_selected_milestone_has_acceptance_criteria_that_match_its_state() -
     assert selected["status"] == "active"
     assert len(ACCEPTANCE_CRITERIA) == 3
     assert any(c["status"] == "Confirmed" for c in ACCEPTANCE_CRITERIA)
+
+
+def test_each_finding_has_an_action_and_a_workflow_status_consistent_with_it() -> None:
+    for case_id, findings in FINDINGS.items():
+        for finding in findings:
+            assert "action" in finding and "resolution" in finding
+            if finding["action"] == "request_correction" and finding["resolution"] is None:
+                assert finding["status"] == "Awaiting correction", (case_id, finding["id"])
+            if finding["action"] in ("confirm_finding", "mark_reviewed_with_reason"):
+                assert finding["status"] == "Resolved", (case_id, finding["id"])
