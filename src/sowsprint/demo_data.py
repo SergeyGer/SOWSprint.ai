@@ -93,3 +93,18 @@ def case_summaries() -> list[dict]:
         outstanding = sum(1 for f in FINDINGS[case["id"]] if f["status"] != "Resolved")
         rows.append({**case, "counts": counts, "outstanding": outstanding})
     return rows
+
+
+#: Acceptance criteria for the selected milestone (M3), with their status.
+ACCEPTANCE_CRITERIA = (
+    {"id": "1", "criterion": "Salesforce account data synchronised within 15 minutes",
+     "evidence": "Integration test report", "status": "Awaiting evidence"},
+    {"id": "2", "criterion": "SAP shipment events land in the warehouse",
+     "evidence": "Sample event extract", "status": "Awaiting evidence"},
+    {"id": "3", "criterion": "Aggregate-only metrics confirmed by the customer",
+     "evidence": "Signed metric definition", "status": "Confirmed"},
+)
+
+SELECTED_MILESTONE = "M3"
+
+_STATUS_CLASS = {"accepted": "accepted", "active": "active", "planned": "planned", "blocked": "blocked"}
