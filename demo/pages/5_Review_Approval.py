@@ -19,7 +19,22 @@ sys.path.insert(0, str(ROOT / "demo"))
 from navigation import render_sidebar  # noqa: E402
 
 from sowsprint.demo_data import CASES, FINDINGS, PEOPLE, WORKSPACE  # noqa: E402
-from sowsprint.review.workflow import approval_allowed, summarise_workflow  # noqa: E402
+from sowsprint.review.decisions import ACTIONS, ReviewerDecisions  # noqa: E402
+from sowsprint.review.workflow import (  # noqa: E402
+    CorrectionResolutions,
+    approval_allowed,
+    summarise_workflow,
+)
+
+DECISION_LABELS = {
+    "confirm_finding": "Finding confirmed",
+    "request_correction": "Correction requested",
+    "refer_to_specialist": "Referred to specialist",
+    "dismiss_with_reason": "Dismissed with reason",
+    "mark_reviewed_with_reason": "Reviewed with justification",
+}
+DECISIONS_DB = ROOT / "data" / "review_workflow.db"
+
 
 st.set_page_config(page_title="SOWSprint.ai — Review & approval", layout="wide")
 render_sidebar("Review & approval")
@@ -30,8 +45,14 @@ choice = st.selectbox("Statement of Work case", list(labels), format_func=lambda
 case = next(c for c in sow_cases if c["id"] == choice)
 findings = FINDINGS[choice]
 
+store = ReviewerDecisions(DECISIONS_DB)
+res_store = CorrectionResolutions(DECISIONS_DB)
+persisted = {d.finding_id: d for d in store.for_review(case["title"], revision=case["revision"])}
 actions = {f["id"]: f["action"] for f in findings if f["action"]}
 resolutions = {f["id"]: f["resolution"] for f in findings if f["resolution"]}
+for finding_id, decision in persisted.items():
+    actions[finding_id] = decision.action
+resolutions.update(res_store.for_review(case["title"], revision=case["revision"]))
 summary = summarise_workflow(finding_ids=[f["id"] for f in findings], decisions=actions, resolutions=resolutions)
 allowed, reason = approval_allowed(summary, workflow="sow_draft", approved_revision="", current_revision=case["revision"])
 
@@ -57,8 +78,18 @@ with left:
             st.markdown(f"**{finding['id']} · {finding['claim']}** — § {finding['section']}")
             c1, c2, c3 = st.columns(3)
             c1.markdown(f"Automated assessment  \n**{finding['assessment'].replace('_', ' ').capitalize()}**")
-            c2.markdown(f"Reviewer decision  \n**{finding['decision']}**")
-            c3.markdown(f"Workflow status  \n**{finding['status']}**")
+            recorded = persisted.get(finding["id"])
+            decision_text = DECISION_LABELS.get(recorded.action, recorded.action) if recorded else finding["decision"]
+            if recorded and recorded.reason:
+                decision_text += f" — {recorded.reason}"
+            c2.markdown(f"Reviewer decision  \n**{decision_text}**")
+            if summary.resolved and finding["id"] in summary.resolved:
+                effective_status = "Resolved"
+            elif finding["id"] in summary.awaiting_correction:
+                effective_status = "Awaiting correction"
+            else:
+                effective_status = "Awaiting reviewer decision"
+            c3.markdown(f"Workflow status  \n**{effective_status}**")
             if finding["justification"]:
                 st.caption(f"Recorded justification: {finding['justification']}")
 with right:
@@ -73,3 +104,42 @@ with right:
         st.error(f"Approval unavailable — {reason}.")
     st.caption("Approval applies to this revision only. A contract audit is never approved.")
     st.caption("Owners: " + ", ".join(f"{name} ({role})" for name, role in PEOPLE.items()))
+
+st.divider()
+st.subheader("Record a reviewer decision")
+with st.form("reviewer_decision"):
+    finding_id = st.selectbox("Finding", [f["id"] for f in findings])
+    action = st.selectbox("Decision", list(ACTIONS), format_func=lambda a: DECISION_LABELS.get(a, a))
+    reviewer = st.text_input("Reviewer name", placeholder="e.g. Maya Chen")
+    reason = st.text_input("Reason or justification")
+    submitted = st.form_submit_button("Record decision")
+if submitted:
+    try:
+        store.record(review_id=case["title"], finding_id=finding_id, revision=case["revision"],
+                     reviewer=reviewer.strip(), action=action, reason=reason)
+    except ValueError as exc:
+        st.error(f"The decision was not recorded: {exc}")
+    else:
+        st.success("Decision recorded for this revision.")
+        st.rerun()
+
+awaiting_corrections = [f["id"] for f in findings
+                        if actions.get(f["id"]) == "request_correction" and f["id"] not in resolutions]
+if awaiting_corrections:
+    st.subheader("Correction outcomes")
+    with st.form("correction_outcome"):
+        corr_finding = st.selectbox("Finding awaiting correction", awaiting_corrections)
+        corr_kind = st.selectbox("Outcome", ["verified", "exception"])
+        corr_reviewer = st.text_input("Reviewer name", key="corr_reviewer")
+        corr_justification = st.text_input("Justification (required for an exception)")
+        corr_submitted = st.form_submit_button("Record correction outcome")
+    if corr_submitted:
+        try:
+            res_store.record(review_id=case["title"], finding_id=corr_finding, revision=case["revision"],
+                             kind=corr_kind, reviewer=corr_reviewer.strip(),
+                             justification=corr_justification)
+        except ValueError as exc:
+            st.error(f"The outcome was not recorded: {exc}")
+        else:
+            st.success("Correction outcome recorded for this revision.")
+            st.rerun()
