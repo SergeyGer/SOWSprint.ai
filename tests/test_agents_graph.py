@@ -271,6 +271,36 @@ class TestHappyPath:
         tracker.drop_ledger(session_id)
         return ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
 
+    def test_the_revision_is_persisted_before_the_approval_decision(
+        self, session: ScopingSession, detailed_brief: str
+    ) -> None:
+        """The approval gate has a revision to display and decide on: saved before the interrupt."""
+        outcome = session.start(detailed_brief, jurisdiction="EU")
+        assert outcome.awaiting_approval
+        store = session.settings.run_store
+        revision = store.get_revision(outcome.run_id, 1)
+        assert revision is not None, "no revision was saved before the approval interrupt"
+        assert revision.snapshot_hash
+        assert revision.audit_passed is True
+        assert revision.plan_hash
+
+    def test_repeating_the_run_does_not_duplicate_the_revision(
+        self, session: ScopingSession, detailed_brief: str
+    ) -> None:
+        first = session.start(detailed_brief, jurisdiction="EU")
+        store = session.settings.run_store
+        before = store.get_revision(first.run_id, 1)
+        assert before is not None
+        session.start(detailed_brief, jurisdiction="EU")
+        after = store.get_revision(first.run_id, 1)
+        assert after is not None and after.snapshot_hash == before.snapshot_hash
+        with store._cursor() as cursor:
+            rows = cursor.execute(
+                store._sql("SELECT COUNT(*) FROM revisions WHERE run_id = ? AND number = ?"),
+                (first.run_id, 1),
+            ).fetchone()
+        assert rows[0] == 1, "the repeated run duplicated the revision row"
+
     def test_full_run_reaches_the_approval_gate(
         self, session: ScopingSession, detailed_brief: str
     ) -> None:
