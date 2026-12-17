@@ -1,0 +1,37 @@
+# UX-FIX-01 — implementation acceptance package
+
+Status on 2026-12-17, against the final design decision. This package maps each required acceptance item and each
+mandatory correction to evidence in the repository, and states what is **not** done yet.
+
+## Required acceptance evidence
+
+| # | Required | Evidence | Status |
+| :-- | :-- | :-- | :-- |
+| 1 | Full-screen browser screenshots at 1440, 1024 and 390 px | `docs/media/ux-fix-01/implemented/`: audit `overview-*`, `findings-*` (3 widths); `cases-1440/390`; `delivery-1440/1024/390`; `approval-incomplete-1440/390`, `approval-ready-1440`; `workspace-1440/390`, `workspace-390-drawer` | **Present** for these screens; Reference Library and Export Centre have no implemented screen yet |
+| 2 | Automated browser test results | `tests/test_audit_page.py` (5 passed), `tests/test_workspace_pages.py` (8 passed): overflow, timeline alignment, approval gating, correction outcome persistence | **Present** |
+| 3 | Responsive layout and overflow checks | overflow 0 px measured in every captured screen (audit 3 widths, cases 1440/390, delivery 3 widths, approval 1440/390, workspace 390); asserted in browser tests | **Present** |
+| 4 | Working demonstration of the complete SOW drafting and approval workflow | drafting demo exists (`demo/streamlit_app.py`); approval is implemented on the dataset screen (`Review_Approval`). **Not yet**: recording an approval decision in the SOW flow and the full drafting→clarify→approve run against this UI | **PARTIAL** |
+| 5 | Working demonstration of the existing-contract audit workflow | audit page: review a contract, counters, findings, evidence panel, reviewer decisions + correction outcomes, PDF/DOCX export; browser tests | **Present** |
+| 6 | Sample exported PDF and DOCX documents | `docs/media/ux-fix-01/exports/`: draft/completed reports; `page-draft-review.{pdf,docx}` downloaded from the running page and content-checked | **Present** |
+| 7 | Evidence of approval invalidation after a document revision | unit: `document_revision` / `revision_change` / `approval_allowed` stale-revision test; page clears a review when content changes. **Not yet**: a browser scenario showing an approval recorded, the document changed, and the approval refused in the UI | **PARTIAL** |
+| 8 | Corrected desktop Delivery Plan timeline screenshots | `docs/media/ux-fix-01/implemented/delivery-1440.png`, `delivery-1024.png`; bar-edge alignment 0.0 px at 1440 and 1024; browser test within 1.5 px | **Present** |
+
+## Mandatory corrections
+
+| Item | Status |
+| :-- | :-- |
+| UX-01 timeline alignment | **Done** — shared 12-column grid, alignment 0.0 px at 1440 and 1024, measured and asserted |
+| UX-02 approval workflow integrity | **Mostly done** — counters, correction lifecycle, revision-bound approval, automated blocking findings, recorded justifications, completed-action wording, approval page gating, persistence; **open**: gate wired into the Chainlit SOW approval flow; browser scenario for approval invalidation after a revision |
+| UX-03 cross-screen consistency | **Done** — one dataset (`sowsprint/demo_data.py`), counters derived from the same findings, consistency tests; Cases, Delivery Plan, Review & Approval render from it |
+| UX-04 responsive corrections | **Partial** — 70/30 approval layout is a 7/3 column split; overflow is 0 at 390; no overflowing "Supported by available evidence" badge observed in the audit page (it renders as a metric label) |
+| UX-05 application shell | **Done** — persistent sidebar shell with branding, workspace, user + role; real interactive mobile drawer evidenced at 390 px; Recent cases on Home |
+| UX-06 export integrity | **Done** — PDF/DOCX reflect revision, decisions, outstanding findings, draft marking, disclosure; actual downloads content-checked; audit vs approved wording separated |
+
+## What this package does not claim
+
+* UX-FIX-01 is **not closed**: the mandatory corrections are reviewed by the owner against this evidence first.
+* FIN-507, FIN-508 and the release candidate are **not accepted** by this package.
+* The failed verification acceptance (**FAIL 0.643**) is unchanged; no threshold was lowered; no verifier
+  research was added.
+* The SOW drafting demo is the offline Streamlit demo; the Chainlit approval flow is not yet gated by
+  `approval_allowed`.
