@@ -9,7 +9,6 @@ No credentials are required. Everything runs on the bundled synthetic corpus.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import pathlib
 import sys
@@ -27,6 +26,7 @@ from sowsprint.review.report import ExportRow, build_export, docx_bytes, pdf_byt
 from sowsprint.review.workflow import (  # noqa: E402
     CorrectionResolutions,
     approval_allowed,
+    document_revision,
     summarise_workflow,
 )
 from sowsprint.review_dto import ReviewView, build_review_view  # noqa: E402
@@ -94,7 +94,7 @@ if not document_valid:
     st.error("Invalid document — the selected file is empty. Nothing was checked, and nothing is approved.")
 with st.expander("Preview contract"):
     st.text(text[:2000] + ("…" if len(text) > 2000 else ""))
-revision = hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+revision = document_revision(text)
 config = (customer, document_label, revision)
 if st.session_state.get("review_config") != config:
     # A change of customer, document or revision invalidates the previous review result.
