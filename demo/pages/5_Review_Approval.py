@@ -49,21 +49,21 @@ findings = FINDINGS[choice]
 store = ReviewerDecisions(DECISIONS_DB)
 res_store = CorrectionResolutions(DECISIONS_DB)
 approval_ledger = ApprovalLedger(DECISIONS_DB)
-persisted = {d.finding_id: d for d in store.for_review(case["title"], revision=case["revision"])}
+persisted = {d.finding_id: d for d in store.for_review(case["run_id"], revision=case["digest"])}
 actions = {f["id"]: f["action"] for f in findings if f["action"]}
 resolutions = {f["id"]: f["resolution"] for f in findings if f["resolution"]}
 for finding_id, decision in persisted.items():
     actions[finding_id] = decision.action
-resolutions.update(res_store.for_review(case["title"], revision=case["revision"]))
+resolutions.update(res_store.for_review(case["run_id"], revision=case["digest"]))
 summary = summarise_workflow(finding_ids=[f["id"] for f in findings], decisions=actions, resolutions=resolutions)
 allowed, reason = approval_allowed(summary, workflow="sow_draft", approved_revision="", current_revision=case["revision"])
 
-recorded_approvals = [(rev, who, when) for rev, who, when in approval_ledger.approvals(case["title"])]
+recorded_approvals = [(rev, who, when) for rev, who, when in approval_ledger.approvals(case["run_id"])]
 prior = PRIOR_APPROVALS.get(choice)
 if prior:
-    recorded_approvals.append((prior["revision"], prior["reviewer"], ""))
-current_approved = any(rev == case["revision"] for rev, _, _ in recorded_approvals)
-stale_approvals = [rev for rev, _, _ in recorded_approvals if rev != case["revision"]]
+    recorded_approvals.append((prior["digest"], prior["reviewer"], prior["revision"]))
+current_approved = any(rev == case["digest"] for rev, _, _ in recorded_approvals)
+stale_approvals = [label or rev for rev, _, label in recorded_approvals if rev != case["digest"]]
 
 st.title("Review & approval")
 st.caption(f"{WORKSPACE} · {case['title']} · {case['revision']}")
@@ -116,7 +116,7 @@ with right:
         if current_approved:
             st.success(f"Approved for {case['revision']}.")
         elif st.button("Approve this revision", type="primary"):
-            approval_ledger.record(review_id=case["title"], revision=case["revision"], reviewer="Maya Chen")
+            approval_ledger.record(review_id=case["run_id"], revision=case["digest"], reviewer="Maya Chen")
             st.rerun()
     if not allowed:
         st.error(f"Approval unavailable — {reason}.")
@@ -133,7 +133,7 @@ with st.form("reviewer_decision"):
     submitted = st.form_submit_button("Record decision")
 if submitted:
     try:
-        store.record(review_id=case["title"], finding_id=finding_id, revision=case["revision"],
+        store.record(review_id=case["run_id"], finding_id=finding_id, revision=case["digest"],
                      reviewer=reviewer.strip(), action=action, reason=reason)
     except ValueError as exc:
         st.error(f"The decision was not recorded: {exc}")
@@ -153,7 +153,7 @@ if awaiting_corrections:
         corr_submitted = st.form_submit_button("Record correction outcome")
     if corr_submitted:
         try:
-            res_store.record(review_id=case["title"], finding_id=corr_finding, revision=case["revision"],
+            res_store.record(review_id=case["run_id"], finding_id=corr_finding, revision=case["digest"],
                              kind=corr_kind, reviewer=corr_reviewer.strip(),
                              justification=corr_justification)
         except ValueError as exc:
