@@ -64,10 +64,12 @@ class WorkflowSummary:
 
 
 def approval_allowed(summary: WorkflowSummary, *, workflow: str, approved_revision: str,
-                     current_revision: str) -> tuple[bool, str]:
+                     current_revision: str, automated_blocking: int = 0) -> tuple[bool, str]:
     """Whether approval may be recorded now, with the reason when it may not.
 
-    The workflow kind is checked first: an existing-contract audit is never approvable.
+    Four conditions, in order: the workflow kind is approvable (an existing-contract audit never is); the
+    approval is not stale for another revision; no reviewer-level finding is outstanding; and no blocking
+    finding from the automated assessment remains. Enforced for the interface *and* the application logic.
     """
     if workflow not in APPROVABLE_WORKFLOWS:
         return False, "this workflow does not use approval; a contract audit never approves the contract"
@@ -75,6 +77,8 @@ def approval_allowed(summary: WorkflowSummary, *, workflow: str, approved_revisi
         return False, "the document changed after approval; approve the current revision again"
     if summary.total_outstanding > 0:
         return False, f"{summary.total_outstanding} finding(s) are still outstanding"
+    if automated_blocking > 0:
+        return False, f"{automated_blocking} blocking finding(s) remain from the automated assessment"
     return True, "all findings are resolved for this revision"
 
 
