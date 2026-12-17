@@ -95,6 +95,8 @@ class GraphState(TypedDict, total=False):
     halt_reason: str
     #: `dry_run` or `live`, resolved once at the start of the run from the settings.
     publication_mode: str
+    #: Reviewer decisions still outstanding for this document revision (0 when none were recorded).
+    review_outstanding: int
     #: The publication decision as a plain dict, so it survives the checkpointer and the
     #: report. Set by the approval node and re-checked by the executor.
     publication: dict[str, Any]
@@ -139,6 +141,7 @@ def initial_state(
         clarification_answers="",
         auto_deploy=auto_deploy,
         publication_mode=publication_mode,
+        review_outstanding=0,
         publication={},
         approved_snapshot="",
         snapshot={},
