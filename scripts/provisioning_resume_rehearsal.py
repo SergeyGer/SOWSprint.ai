@@ -115,7 +115,8 @@ def _allowed() -> object:
     decision so the calls actually run — a rehearsal blocked by the policy would "prove" that no
     duplicates are created while creating nothing at all.
     """
-    return evaluate_publication(mode=PublicationMode.LIVE, audit_passed=True, approved=True)
+    return evaluate_publication(mode=PublicationMode.LIVE, audit_passed=True, approved=True,
+                                 review_outstanding=0)
 
 
 def rehearsal() -> dict[str, object]:

@@ -51,7 +51,7 @@ class TestThePolicyDecides:
         Blocking it would remove the only operation that is safe by construction — an operator
         validating a plan before asking for live.
         """
-        decision = evaluate_publication(mode=PublicationMode.DRY_RUN, audit_passed=False)
+        decision = evaluate_publication(review_outstanding=0, mode=PublicationMode.DRY_RUN, audit_passed=False)
         assert decision.allowed
 
     def test_live_requires_a_passed_audit(self) -> None:
@@ -59,18 +59,18 @@ class TestThePolicyDecides:
             (None, BlockCode.AUDIT_MISSING),
             (False, BlockCode.AUDIT_FAILED),
         ):
-            decision = evaluate_publication(mode="live", audit_passed=value, approved=True)
+            decision = evaluate_publication(review_outstanding=0, mode="live", audit_passed=value, approved=True)
             assert decision.blocked
             assert decision.code is code
 
     def test_live_requires_approval(self) -> None:
-        decision = evaluate_publication(mode="live", audit_passed=True, approved=False)
+        decision = evaluate_publication(review_outstanding=0, mode="live", audit_passed=True, approved=False)
         assert decision.blocked
         assert decision.code is BlockCode.NOT_APPROVED
 
     def test_a_degraded_audit_blocks_even_when_it_says_passed(self) -> None:
         """A fallback judge answering "passed" is not a verdict."""
-        decision = evaluate_publication(
+        decision = evaluate_publication(review_outstanding=0,
             mode="live", audit_passed=True, audit_degraded=True, approved=True
         )
         assert decision.blocked
@@ -78,7 +78,7 @@ class TestThePolicyDecides:
 
     def test_approval_is_bound_to_the_snapshot_it_covered(self) -> None:
         current = _snapshot()
-        stale = evaluate_publication(
+        stale = evaluate_publication(review_outstanding=0,
             mode="live",
             audit_passed=True,
             approved=True,
@@ -88,7 +88,7 @@ class TestThePolicyDecides:
         assert stale.blocked
         assert stale.code is BlockCode.VERSION_STALE
 
-        fresh = evaluate_publication(
+        fresh = evaluate_publication(review_outstanding=0,
             mode="live",
             audit_passed=True,
             approved=True,
@@ -98,7 +98,7 @@ class TestThePolicyDecides:
         assert fresh.allowed
 
     def test_an_already_provisioned_run_is_not_provisioned_twice(self) -> None:
-        decision = evaluate_publication(
+        decision = evaluate_publication(review_outstanding=0,
             mode="live", audit_passed=True, approved=True, completed=True
         )
         assert decision.blocked
@@ -177,7 +177,7 @@ class TestTheExecutorRefuses:
     def test_a_blocked_decision_writes_nothing(self) -> None:
         registry = _RecordingRegistry()
         executor = ToolExecutor(registry, dry_run=False)
-        blocked = evaluate_publication(mode="live", audit_passed=False, approved=True)
+        blocked = evaluate_publication(review_outstanding=0, mode="live", audit_passed=False, approved=True)
         plan = ToolCallPlan.model_validate(
             {"summary": "", "calls": [{"tool": "create_jira_project_workspace", "arguments": {}}]}
         )
