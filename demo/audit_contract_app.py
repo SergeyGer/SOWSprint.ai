@@ -18,6 +18,9 @@ import streamlit as st
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "demo"))
+
+from navigation import render_sidebar  # noqa: E402
 
 from sowsprint.corpus.synthetic import CUSTOMERS  # noqa: E402
 from sowsprint.mcp.tools import ToolError, audit_contract  # noqa: E402
@@ -60,6 +63,7 @@ def _evidence_panel(finding, view) -> None:
 
 
 st.set_page_config(page_title="SOWSprint.ai — audit an existing contract", layout="wide")
+render_sidebar("Audit a contract")
 st.title("Audit an Existing Contract")
 st.caption(
     "Sample contract and approved synthetic reference documents. Findings are evidence-based and **require "
