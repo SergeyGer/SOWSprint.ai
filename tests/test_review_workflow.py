@@ -120,3 +120,25 @@ def test_publication_is_blocked_by_outstanding_reviewer_decisions() -> None:
 
     allowed = evaluate_publication(mode="live", audit_passed=True, approved=True, review_outstanding=0)
     assert allowed.allowed
+
+
+def test_missing_review_state_blocks_publication_and_never_reads_as_zero() -> None:
+    from sowsprint.policy import BlockCode, evaluate_publication
+
+    decision = evaluate_publication(mode="live", audit_passed=True, approved=True)
+    assert not decision.allowed
+    assert decision.code is BlockCode.REVIEW_STATE_MISSING
+    assert "Complete the review in the Workspace" in decision.reason
+
+
+def test_legacy_approval_cannot_bypass_the_workspace_review_requirement() -> None:
+    """An approval without an established review state is refused: legacy approval grants nothing by itself."""
+    from sowsprint.policy import BlockCode, evaluate_publication
+
+    legacy = evaluate_publication(mode="live", audit_passed=True, approved=True, approved_snapshot="snap-1",
+                                  current_snapshot=None)
+    assert not legacy.allowed and legacy.code is BlockCode.REVIEW_STATE_MISSING
+
+    workspace_approved = evaluate_publication(mode="live", audit_passed=True, approved=True,
+                                              review_outstanding=0)
+    assert workspace_approved.allowed, "a known zero review state with every other gate passed is publishable"
