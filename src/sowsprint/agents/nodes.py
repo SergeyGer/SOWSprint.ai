@@ -21,6 +21,7 @@ path declarative instead of scattering exception handlers through the graph.
 
 from __future__ import annotations
 
+import os
 import time
 from collections.abc import Callable
 from typing import Any
@@ -806,6 +807,19 @@ class AgentNodes:
         # on its own terms. Evaluating it only in the interface would leave the CLI, the API
         # and a resumed checkpoint with no check at all.
         current = _snapshot(state)
+        # The Workspace is the only source of the review state: decisions and a final approval for exactly this
+        # run and snapshot digest. Anything missing, undecided or stale yields None, which the policy blocks.
+        try:
+            from ..review.sow_review import workspace_review_state
+
+            review_db = os.environ.get("SOWSPRINT_REVIEW_DB", "data/review_workflow.db")
+            review_outstanding = workspace_review_state(
+                decisions_path=review_db, approvals_path=review_db,
+                review_id=str(state.get("run_id") or ""), revision=current.digest,
+                critique=state.get("critique"),
+            )
+        except Exception:  # an unavailable review store is unknown state, never zero
+            review_outstanding = None
         publication = evaluate_publication(
             mode=state.get("publication_mode", "dry_run"),
             audit_passed=_audit_passed(state),
@@ -813,7 +827,7 @@ class AgentNodes:
             approved=approved,
             approved_snapshot=current.digest if approved else None,
             current_snapshot=current,
-            review_outstanding=state.get("review_outstanding"),
+            review_outstanding=review_outstanding,
         )
         if publication.blocked and approved:
             log.warning(
@@ -833,6 +847,7 @@ class AgentNodes:
                 "destinations": list(current.destinations),
             },
             "publication": publication.as_dict(),
+            "review_outstanding": review_outstanding,
             "stage": Stage.APPROVAL.value,
             "status": RunStatus.RUNNING.value if approved else RunStatus.FAILED.value,
             "halt_reason": "" if approved else "Contract rejected by the reviewer at the approval gate.",
