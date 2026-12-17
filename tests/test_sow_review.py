@@ -106,3 +106,41 @@ def test_authorised_workspace_approval_enables_publication_subject_to_other_gate
     assert other is None
     blocked = evaluate_publication(mode="live", audit_passed=True, approved=True, review_outstanding=other)
     assert not blocked.allowed and blocked.code is BlockCode.REVIEW_STATE_MISSING
+
+
+def test_an_approval_does_not_override_unresolved_findings(tmp_path) -> None:
+    """Even if an approval record exists, an undecided finding keeps publication blocked."""
+    from sowsprint.policy import BlockCode, evaluate_publication
+    from sowsprint.review.sow_review import workspace_review_state
+    from sowsprint.review.workflow import ApprovalLedger
+
+    decisions_db = tmp_path / "workflow.db"
+    approvals_db = tmp_path / "approvals.db"
+    critique = {"findings": [{"description": "a"}, {"description": "b"}]}
+    # one finding decided, one not; an approval was nevertheless recorded for the snapshot
+    ReviewerDecisions(decisions_db).record(review_id="run-1", finding_id="F-1", revision="snap-1",
+                                           reviewer="Maya Chen", action="confirm_finding")
+    ApprovalLedger(approvals_db).record(review_id="run-1", revision="snap-1", reviewer="Maya Chen")
+    state = workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
+                                   review_id="run-1", revision="snap-1", critique=critique)
+    assert state is None
+    decision = evaluate_publication(mode="live", audit_passed=True, approved=True, review_outstanding=state)
+    assert not decision.allowed and decision.code is BlockCode.REVIEW_STATE_MISSING
+
+
+def test_an_approval_for_another_revision_does_not_authorise_the_current_one(tmp_path) -> None:
+    from sowsprint.policy import BlockCode, evaluate_publication
+    from sowsprint.review.sow_review import workspace_review_state
+    from sowsprint.review.workflow import ApprovalLedger
+
+    decisions_db = tmp_path / "workflow.db"
+    approvals_db = tmp_path / "approvals.db"
+    critique = {"findings": [{"description": "a"}]}
+    ReviewerDecisions(decisions_db).record(review_id="run-1", finding_id="F-1", revision="snap-2",
+                                           reviewer="Maya Chen", action="confirm_finding")
+    ApprovalLedger(approvals_db).record(review_id="run-1", revision="snap-1", reviewer="Maya Chen")
+    stale = workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
+                                   review_id="run-1", revision="snap-2", critique=critique)
+    assert stale is None
+    decision = evaluate_publication(mode="live", audit_passed=True, approved=True, review_outstanding=stale)
+    assert not decision.allowed and decision.code is BlockCode.REVIEW_STATE_MISSING
