@@ -11,8 +11,8 @@ import streamlit as st
 
 PAGES = (
     ("Contract Workspace", "pages/1_Contract_Workspace.py"),
-    ("Cases", "pages/1_Contract_Workspace.py#cases"),
-    ("Reference library", "pages/2_Audit_an_Existing_Contract.py"),
+    ("Cases", "pages/3_Cases.py"),
+    ("Reference library", "pages/3_Cases.py"),
     ("Draft a SOW", "streamlit_app.py"),
     ("Audit a contract", "pages/2_Audit_an_Existing_Contract.py"),
 )
