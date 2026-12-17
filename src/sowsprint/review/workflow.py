@@ -18,6 +18,7 @@ Auditing an existing contract never approves it: approval gating applies to the 
 
 from __future__ import annotations
 
+import hashlib
 import sqlite3
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -141,3 +142,18 @@ def summarise_workflow(*, finding_ids: list[str], decisions: dict[str, str],
         awaiting_correction=tuple(awaiting_correction),
         resolved=tuple(resolved),
     )
+
+
+def document_revision(text: str) -> str:
+    """The document revision a review is bound to: a content hash, not a filename or a counter."""
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
+def revision_change(previous_revision: str, new_text: str) -> tuple[str, bool]:
+    """A content-changing correction produces a new revision and requires the review again.
+
+    Returns (new_revision, changed). Any approval recorded for the previous revision is stale by construction:
+    `approval_allowed(..., approved_revision=previous, current_revision=new)` refuses it.
+    """
+    revision = document_revision(new_text)
+    return revision, revision != previous_revision

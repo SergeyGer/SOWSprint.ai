@@ -5,6 +5,8 @@ from __future__ import annotations
 from sowsprint.review.workflow import (
     CorrectionResolutions,
     approval_allowed,
+    document_revision,
+    revision_change,
     summarise_workflow,
 )
 
@@ -81,3 +83,15 @@ def test_approval_is_blocked_while_a_blocking_assessment_finding_remains() -> No
     allowed, _ = approval_allowed(closed, workflow="sow_draft", approved_revision="",
                                   current_revision="rev-2", automated_blocking=0)
     assert allowed is True
+
+
+def test_changed_content_creates_a_new_revision_and_invalidates_the_approval() -> None:
+    old = document_revision("retain records for 24 months")
+    new, changed = revision_change(old, "retain records for 12 months")
+    assert changed is True and new != old
+    same, unchanged = revision_change(old, "retain records for 24 months")
+    assert unchanged is False and same == old
+
+    closed = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"}, resolutions={})
+    allowed, reason = approval_allowed(closed, workflow="sow_draft", approved_revision=old, current_revision=new)
+    assert allowed is False and "changed" in reason
