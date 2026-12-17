@@ -13,10 +13,14 @@ import streamlit as st
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "demo"))
 
-from sowsprint.cases import case_summary  # noqa: E402
+from navigation import render_sidebar  # noqa: E402
+
+from sowsprint.cases import case_summary, recent_cases  # noqa: E402
 
 st.set_page_config(page_title="SOWSprint.ai — Contract Workspace", layout="wide")
+render_sidebar("Contract Workspace")
 st.title("Contract Workspace")
 st.caption(
     "Experimental preview. Automated findings assist human review; nothing here is auto-approved, and the "
@@ -41,3 +45,8 @@ cols[0].metric("Active cases", summary["active"])
 cols[1].metric("Cases awaiting review", summary["awaiting_review"])
 cols[2].metric("Cases requiring action", summary["requiring_action"])
 cols[3].metric("Completed reviews", summary["completed"])
+
+st.subheader("Recent cases")
+st.caption("The most recent case records, newest first.")
+for case in recent_cases(ROOT / "data" / "runs.db", limit=5):
+    st.markdown(f"- **{case['title']}** — {case['status']} · `{case['run_id']}` · {case['created_at'][:10]}")
