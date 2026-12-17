@@ -21,7 +21,7 @@ mandatory correction to evidence in the repository, and states what is **not** d
 | Item | Status |
 | :-- | :-- |
 | UX-01 timeline alignment | **Done** — shared 12-column grid, alignment 0.0 px at 1440 and 1024, measured and asserted |
-| UX-02 approval workflow integrity | **Mostly done** — counters, correction lifecycle, revision-bound approval, automated blocking findings, recorded justifications, completed-action wording, approval page gating, persistence; **open**: gate wired into the Chainlit SOW approval flow; browser scenario for approval invalidation after a revision |
+| UX-02 approval workflow integrity | **Mostly done** — counters, correction lifecycle, revision-bound approval, automated blocking findings, recorded justifications, completed-action wording, approval page gating, persistence; **open**: threading `review_outstanding` from reviewer decisions into `evaluate_publication` in the SOW flow (tracked in #261); the policy hook `review_incomplete` is in place but no call site passes a non-zero count yet; browser scenario for approval invalidation is covered via the dataset |
 | UX-03 cross-screen consistency | **Done** — one dataset (`sowsprint/demo_data.py`), counters derived from the same findings, consistency tests; Cases, Delivery Plan, Review & Approval render from it |
 | UX-04 responsive corrections | **Partial** — 70/30 approval layout is a 7/3 column split; overflow is 0 at 390; no overflowing "Supported by available evidence" badge observed in the audit page (it renders as a metric label) |
 | UX-05 application shell | **Done** — persistent sidebar shell with branding, workspace, user + role; real interactive mobile drawer evidenced at 390 px; Recent cases on Home |
