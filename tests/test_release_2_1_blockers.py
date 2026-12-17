@@ -97,7 +97,7 @@ class TestBlockerR3TheReplaySkipsCompletedWork:
 
     def test_a_replay_calls_only_the_failed_destination(self, tmp_path: Path) -> None:
         store = RunStore.sqlite(str(tmp_path / "runs.db"))
-        allow = evaluate_publication(mode="live", audit_passed=True, approved=True)
+        allow = evaluate_publication(review_outstanding=0, mode="live", audit_passed=True, approved=True)
 
         first = FailingNotionRegistry()
         ToolExecutor(first, dry_run=False, run_id="run-1", store=store).execute(
@@ -120,7 +120,7 @@ class TestBlockerR3TheReplaySkipsCompletedWork:
     def test_the_saved_identifier_is_reused_for_dependents(self, tmp_path: Path) -> None:
         """Skipping is not enough: later calls must resolve against the saved key."""
         store = RunStore.sqlite(str(tmp_path / "runs.db"))
-        allow = evaluate_publication(mode="live", audit_passed=True, approved=True)
+        allow = evaluate_publication(review_outstanding=0, mode="live", audit_passed=True, approved=True)
         plan = ToolCallPlan.model_validate(
             {
                 "summary": "epic then story",
@@ -262,7 +262,7 @@ class TestBlockerR1TheDecisionIsRecordedBeforeWriting:
         after = Snapshot.build(
             sow={"title": "B"}, backlog={}, plan={}, destinations=["jira"], version=1
         )
-        decision = evaluate_publication(
+        decision = evaluate_publication(review_outstanding=0,
             mode="live",
             audit_passed=True,
             approved=True,
@@ -293,7 +293,7 @@ class TestTheResultIsSplitByDestination:
 
     def test_a_notion_failure_does_not_hide_behind_a_combined_row(self, tmp_path: Path) -> None:
         store = RunStore.sqlite(str(tmp_path / "runs.db"))
-        allow = evaluate_publication(mode="live", audit_passed=True, approved=True)
+        allow = evaluate_publication(review_outstanding=0, mode="live", audit_passed=True, approved=True)
 
         registry = FailingNotionRegistry()
         report = ToolExecutor(registry, dry_run=False, run_id="run-1", store=store).execute(
@@ -309,7 +309,7 @@ class TestTheResultIsSplitByDestination:
     def test_the_next_action_names_the_retry(self, tmp_path: Path) -> None:
         """A failed run has to tell the reader what to do, not only what happened."""
         store = RunStore.sqlite(str(tmp_path / "runs.db"))
-        allow = evaluate_publication(mode="live", audit_passed=True, approved=True)
+        allow = evaluate_publication(review_outstanding=0, mode="live", audit_passed=True, approved=True)
         registry = FailingNotionRegistry()
         report = ToolExecutor(registry, dry_run=False, run_id="run-1", store=store).execute(
             _plan(), decision=allow

@@ -173,21 +173,21 @@ class TestLockedClausesAreUntouched:
 
 class TestTheGate:
     def test_a_contradiction_blocks_live_publication(self) -> None:
-        decision = evaluate_publication(
+        decision = evaluate_publication(review_outstanding=0,
             mode=PublicationMode.LIVE, audit_passed=True, approved=True, verification_contradicted=1
         )
         assert not decision.allowed
         assert decision.code is BlockCode.VERIFICATION_CONTRADICTED
 
     def test_the_reason_names_verification_not_approval(self) -> None:
-        decision = evaluate_publication(
+        decision = evaluate_publication(review_outstanding=0,
             mode=PublicationMode.LIVE, audit_passed=True, approved=True, verification_contradicted=1
         )
         assert "contradict" in decision.reason.lower()
 
     def test_incomplete_verification_blocks(self) -> None:
         """\"Nothing was contradicted\" is a statement about a check that did not run."""
-        decision = evaluate_publication(
+        decision = evaluate_publication(review_outstanding=0,
             mode=PublicationMode.LIVE,
             audit_passed=True,
             approved=True,
@@ -197,13 +197,13 @@ class TestTheGate:
         assert decision.code is BlockCode.VERIFICATION_INCOMPLETE
 
     def test_a_clean_verification_does_not_block(self) -> None:
-        assert evaluate_publication(
+        assert evaluate_publication(review_outstanding=0,
             mode=PublicationMode.LIVE, audit_passed=True, approved=True
         ).allowed
 
     def test_dry_run_is_never_blocked(self) -> None:
         """It writes nothing, and refusing to validate a plan removes the safe operation."""
-        assert evaluate_publication(
+        assert evaluate_publication(review_outstanding=0,
             mode=PublicationMode.DRY_RUN,
             audit_passed=True,
             approved=True,
