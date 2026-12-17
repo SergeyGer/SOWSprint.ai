@@ -95,3 +95,20 @@ def case_from_run(db_path: str | Path, run_id: str) -> dict | None:
         "critique": critique,
         "audit_passed": bool(revision["audit_passed"]),
     }
+
+
+def pending_approval_cases(db_path: str | Path) -> list[dict]:
+    """Runs waiting for approval that have a persisted revision -- the cases the Workspace can decide on."""
+    path = Path(db_path)
+    if not path.exists():
+        return []
+    with sqlite3.connect(path) as connection:
+        run_ids = [row[0] for row in connection.execute(
+            "SELECT run_id FROM runs WHERE status = 'awaiting_approval' ORDER BY created_at DESC"
+        ).fetchall()]
+    cases = []
+    for run_id in run_ids:
+        case = case_from_run(path, run_id)
+        if case is not None and case.get("digest"):
+            cases.append(case)
+    return cases
