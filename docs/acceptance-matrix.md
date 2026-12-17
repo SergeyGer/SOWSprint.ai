@@ -133,3 +133,26 @@ integrated behind a **disabled-by-default** flag and is not in the live verdict 
 
 No verdict class removed or merged. No threshold lowered. CONTRADICTED recall **0.60** stays in the
 remediation register. The acceptance dataset was not tuned against.
+
+---
+
+## Product decision #261 — Workspace primary, Chainlit legacy (2026-12-17)
+
+Recorded in `docs/adr/0002-workspace-primary-interface.md`; decision comment in issue #261.
+
+* The **Workspace is the primary product interface** and the only place for reviewer decisions and final document
+  approval; Chainlit is the **legacy conversational interface** (existing functionality, security/compat fixes,
+  no duplicated decision workflow, no separate redesign).
+* All publication/provisioning paths must enforce the same review and approval requirements:
+  `review_outstanding_for_run` -> `GraphState.review_outstanding` -> `evaluate_publication`. Missing, stale or
+  unavailable review state is **never** zero; legacy paths that cannot establish it stay blocked.
+* Legacy approval never independently grants publication/provisioning authority; contract audits never approve or
+  provision; external provisioning requires its own explicit confirmation.
+* Implementation issues: **#266** Workspace end-to-end (P0) · **#267** shared enforcement (P0) · **#268**
+  safeguard regression tests (P0) · **#269** revision/export integrity (P0) · **#270** responsive browser tests
+  (P1) · **#271** README/Wiki/Quick Start re-orientation (P1) · **#272** new demonstration video using the
+  Workspace (P1).
+
+Release safety and verification limitations are unchanged: the verifier acceptance remains **FAIL 0.643**; no
+threshold was lowered; the legacy audit gate is retained.
+
