@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from sowsprint.demo_data import (
+    ACCEPTANCE_CRITERIA,
     CASES,
     FINDINGS,
     MILESTONES,
@@ -42,3 +43,12 @@ def test_milestones_follow_the_approved_timeline_and_sequence() -> None:
     assert positions == [("M1", 1, 3), ("M2", 4, 7), ("M3", 8, 10), ("M4", 11, 12)]
     assert [m["status"] for m in MILESTONES] == ["accepted", "accepted", "active", "planned"]
     assert all(m["end"] <= 12 for m in MILESTONES)
+
+
+def test_the_selected_milestone_has_acceptance_criteria_that_match_its_state() -> None:
+    from sowsprint.demo_data import MILESTONES, SELECTED_MILESTONE
+
+    selected = next(m for m in MILESTONES if m["id"] == SELECTED_MILESTONE)
+    assert selected["status"] == "active"
+    assert len(ACCEPTANCE_CRITERIA) == 3
+    assert any(c["status"] == "Confirmed" for c in ACCEPTANCE_CRITERIA)
