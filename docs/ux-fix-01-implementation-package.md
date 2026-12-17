@@ -35,3 +35,13 @@ mandatory correction to evidence in the repository, and states what is **not** d
   research was added.
 * The SOW drafting demo is the offline Streamlit demo; the Chainlit approval flow is not yet gated by
   `approval_allowed`.
+
+## Scope of the reviewer-decision gate (recorded with #261)
+
+The generated-SOW audit gate and the reviewer-decision gate are not the same thing:
+
+* the audit gate (`AUDIT_FAILED`) already requires **zero blocking findings**; a draft that passes has none left to decide, and a draft that fails is stopped by the audit gate before any reviewer-decision count matters;
+* the redesigned workspace enforces the full rule -- every finding needs a recorded decision, a correction stays open until verified or covered by an authorised exception, approval is bound to the revision, and the application-level hook (`review_outstanding` -> `evaluate_publication`) exists;
+* the **Chainlit legacy flow has no reviewer-decision UI**. Passing `review_outstanding` there without one would block every approval, including advisory findings the audit accepted.
+
+**Proposed scope:** the Chainlit legacy flow keeps the audit gate; reviewer decisions before provisioning belong to the redesigned workspace. The producer (`review_outstanding_for_run`) and consumer (`GraphState.review_outstanding`) stay in place for whichever flow adopts them. The decision on this scope is open with the owner (#261).
