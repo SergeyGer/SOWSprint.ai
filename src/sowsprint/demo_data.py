@@ -131,3 +131,8 @@ ACCEPTANCE_CRITERIA = (
 SELECTED_MILESTONE = "M3"
 
 _STATUS_CLASS = {"accepted": "accepted", "active": "active", "planned": "planned", "blocked": "blocked"}
+
+
+#: An approval recorded for an earlier revision of the Customer Analytics Platform SOW. It no longer applies
+#: to Revision 2: the document changed after it was recorded.
+PRIOR_APPROVALS = {"analytics-platform": {"revision": "Revision 1", "reviewer": "Maya Chen"}}

@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import pytest
+
 from sowsprint.review.workflow import (
+    ApprovalLedger,
     CorrectionResolutions,
     approval_allowed,
     document_revision,
@@ -95,3 +98,13 @@ def test_changed_content_creates_a_new_revision_and_invalidates_the_approval() -
     closed = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"}, resolutions={})
     allowed, reason = approval_allowed(closed, workflow="sow_draft", approved_revision=old, current_revision=new)
     assert allowed is False and "changed" in reason
+
+
+def test_approvals_are_revision_bound_and_an_earlier_one_is_stale(tmp_path) -> None:
+    ledger = ApprovalLedger(tmp_path / "approvals.db")
+    ledger.record(review_id="Supplier onboarding portal", revision="Revision 1", reviewer="Maya Chen")
+    rows = ledger.approvals("Supplier onboarding portal")
+    assert [(r, who) for r, who, _ in rows] == [("Revision 1", "Maya Chen")]
+    assert "Revision 2" not in [r for r, _, _ in rows]
+    with pytest.raises(ValueError):
+        ledger.record(review_id="x", revision="Revision 1", reviewer="")
