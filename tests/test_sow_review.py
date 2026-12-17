@@ -80,3 +80,29 @@ def test_workspace_review_state_is_zero_only_when_decided_and_approved(tmp_path)
     # no critique at all -> unknown, never zero
     assert workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
                                   review_id="SOW", revision="rev-2", critique=None) is None
+
+
+def test_authorised_workspace_approval_enables_publication_subject_to_other_gates(tmp_path) -> None:
+    from sowsprint.policy import BlockCode, evaluate_publication
+    from sowsprint.review.sow_review import workspace_review_state
+    from sowsprint.review.workflow import ApprovalLedger
+
+    decisions_db = tmp_path / "workflow.db"
+    approvals_db = tmp_path / "approvals.db"
+    critique = {"findings": [{"description": "a"}]}
+    ReviewerDecisions(decisions_db).record(review_id="run-1", finding_id="F-1", revision="snap-1",
+                                           reviewer="Maya Chen", action="confirm_finding")
+    ApprovalLedger(approvals_db).record(review_id="run-1", revision="snap-1", reviewer="Maya Chen")
+
+    state = workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
+                                   review_id="run-1", revision="snap-1", critique=critique)
+    assert state == 0
+    decision = evaluate_publication(mode="live", audit_passed=True, approved=True, review_outstanding=state)
+    assert decision.allowed
+
+    # the same records do not cover a different snapshot digest
+    other = workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
+                                   review_id="run-1", revision="snap-2", critique=critique)
+    assert other is None
+    blocked = evaluate_publication(mode="live", audit_passed=True, approved=True, review_outstanding=other)
+    assert not blocked.allowed and blocked.code is BlockCode.REVIEW_STATE_MISSING
