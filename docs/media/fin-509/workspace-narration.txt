@@ -1,0 +1,13 @@
+Contract work starts with a messy brief, and a reviewer who needs evidence, not a black box.
+
+The Workspace keeps every case in one place: status, automated findings, and the outstanding action with its owner.
+
+A delivery plan shows milestones, owners, dependencies and acceptance criteria on one twelve-week timeline.
+
+Audit a contract against the approved reference documents. Every finding carries the sentence it rests on.
+
+The reviewer records a decision for each finding. A correction stays open until it is resolved, or covered by an authorised exception.
+
+Approval is bound to this exact revision. Nothing is provisioned; publication becomes eligible, and the review exports as PDF or editable Word.
+
+SOWSprint.ai. Evidence-driven contract review, in the Workspace. Follow the project on GitHub.
