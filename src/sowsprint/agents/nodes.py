@@ -495,6 +495,20 @@ class AgentNodes:
         sow.jurisdiction = Jurisdiction.coerce(
             state.get("jurisdiction") or sow.jurisdiction, default=sow.jurisdiction
         )
+
+        # Automatic corrections obey the same lock enforcement as manual revisions (AI-REPAIR-01 AR-06): a
+        # locked clause is restored verbatim from the parent, and the candidate becomes the next revision.
+        if is_repair and state.get("draft_sow"):
+            try:
+                from ..llm.offline import enforce_lock
+
+                previous = SOWDocument.model_validate(state["draft_sow"])
+                sow, restored_locks = enforce_lock(previous, sow)
+                sow.revision = int(previous.revision) + 1
+                if restored_locks:
+                    log.warning("legal.locked_clause_restored", clauses=restored_locks)
+            except Exception as exc:
+                log.warning("legal.lock_enforcement_failed", error=str(exc))
         duration = (time.perf_counter() - started) * 1000.0
         return {
             "draft_sow": sow.model_dump(mode="json"),
