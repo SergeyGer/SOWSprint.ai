@@ -73,6 +73,11 @@ st.set_page_config(
 #:
 from sowsprint import __version__  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "demo"))
+from navigation import render_sidebar  # noqa: E402
+
+render_sidebar("Draft a SOW")
+
 
 def _build_date() -> str:
     """When this deployment's code was built, as far as the container can tell.
