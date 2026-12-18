@@ -507,6 +507,34 @@ class TestSelfCorrection:
         assert outcome.critique is not None
         assert outcome.status in (RunStatus.COMPLETED.value, RunStatus.AWAITING_APPROVAL.value)
 
+    def test_the_legal_repair_call_receives_the_critique_and_the_previous_draft(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str
+    ) -> None:
+        """Node-level capture (AR-02): the second Legal call is a repair request with the audit context."""
+        tracker.drop_ledger(session_id)
+        session = ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
+        session.nodes.critic_client = ScriptedCriticClient(session.nodes.critic_client, fail_times=1)
+
+        class Capture:
+            def __init__(self, inner) -> None:
+                self.inner = inner
+                self.calls: list[str] = []
+
+            def complete(self, messages, **kwargs):
+                self.calls.append("\n".join(str(getattr(m, "content", m)) for m in messages))
+                return self.inner.complete(messages, **kwargs)
+
+        capture = Capture(session.nodes.client)
+        session.nodes.client = capture
+        session.start(detailed_brief, jurisdiction="EU", auto_deploy=True)
+
+        legal_calls = [c for c in capture.calls if "Statement of Work" in c or "previous_draft" in c]
+        assert len(legal_calls) >= 2, "Legal was not called twice; the repair path did not run"
+        assert "previous_draft" not in legal_calls[0], "the initial draft is not a repair request"
+        repair = legal_calls[1]
+        assert "previous_draft" in repair, "the repair request omits the previous draft"
+        assert "critique" in repair, "the repair request omits the critique"
+
     def test_repair_attempts_are_counted(
         self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str
     ) -> None:
