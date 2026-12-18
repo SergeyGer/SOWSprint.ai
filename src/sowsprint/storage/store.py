@@ -434,6 +434,12 @@ class RunStore:
         return [RunRecord(**dict(row)) for row in rows]
 
     # -------------------------------------------------------------- revisions
+    def latest_revision_number(self, run_id: str) -> int:
+        with self._cursor() as cursor:
+            cursor.execute(self._sql("SELECT MAX(number) FROM revisions WHERE run_id = ?"), (run_id,))
+            row = cursor.fetchone()
+        return int(row[0] or 0) if row else 0
+
     def save_revision(self, revision: RevisionRecord) -> None:
         columns = [
             "run_id", "number", "snapshot_hash", "audit_passed", "audit_report",
