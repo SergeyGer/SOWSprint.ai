@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "demo"))
 from navigation import render_sidebar  # noqa: E402
 
 from sowsprint.cases import pending_approval_cases  # noqa: E402
+from sowsprint.provisioning import ProvisioningLedger  # noqa: E402
 from sowsprint.review.decisions import ACTIONS, ReviewerDecisions  # noqa: E402
 from sowsprint.review.report import ExportRow, build_export, docx_bytes, pdf_bytes  # noqa: E402
 from sowsprint.review.sow_review import workspace_review_state  # noqa: E402
@@ -146,6 +147,37 @@ else:
     st.button("Approve this revision", disabled=True)
     st.caption(f"Approval unavailable — {reason}.")
 st.caption("Approval applies to this revision only and never provisions external systems by itself.")
+
+# Separate explicit provisioning confirmation (#298): approval says the revision is fit to publish; writing to
+# external systems is a second, separate human action bound to the same revision.
+PROVISIONING_DB = ROOT / "data" / "provisioning.db"
+provisioning = ProvisioningLedger(PROVISIONING_DB)
+confirmation = provisioning.latest(run_id, revision)
+st.subheader("Provisioning")
+st.caption("Approval never writes to external systems. Provisioning requires a separate confirmation for this revision.")
+if confirmation:
+    st.success(
+        f"Provisioning confirmed for this revision by **{confirmation.reviewer}** "
+        f"to {', '.join(confirmation.destinations)}."
+    )
+elif approved_current:
+    with st.form("provisioning_confirmation"):
+        destinations = st.multiselect("Destinations", ["Jira", "Notion"], default=["Jira", "Notion"])
+        confirming = st.text_input("Confirming reviewer", placeholder="e.g. Maya Chen")
+        agree = st.checkbox("I confirm provisioning of this revision to the selected external systems.")
+        if st.form_submit_button("Confirm provisioning"):
+            if not agree:
+                st.error("Tick the confirmation box to confirm provisioning.")
+            elif not confirming.strip():
+                st.error("A named reviewer is required to confirm provisioning.")
+            elif not destinations:
+                st.error("Select at least one destination.")
+            else:
+                provisioning.confirm(run_id=run_id, revision=revision, reviewer=confirming.strip(),
+                                     destinations=destinations)
+                st.rerun()
+else:
+    st.info("Provisioning becomes available once this revision is approved.")
 
 # Manager-facing export from the same records the page shows (UX-06).
 export_rows = []

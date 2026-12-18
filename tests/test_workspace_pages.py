@@ -152,8 +152,9 @@ def test_recording_a_correction_outcome_unlocks_approval_and_persists(browser) -
 def _reset_run_ledger() -> None:
     import pathlib
 
-    for suffix in ("", "-wal", "-shm"):
-        (pathlib.Path("data") / ("review_workflow.db" + suffix)).unlink(missing_ok=True)
+    for name in ("review_workflow.db", "provisioning.db"):
+        for suffix in ("", "-wal", "-shm"):
+            (pathlib.Path("data") / (name + suffix)).unlink(missing_ok=True)
 
 
 def test_every_decision_is_recorded_in_the_browser_then_approval_makes_publication_eligible(browser) -> None:
@@ -181,6 +182,12 @@ def test_every_decision_is_recorded_in_the_browser_then_approval_makes_publicati
             page.get_by_role("button", name="Record decision").click()
             page.wait_for_timeout(3000)
 
+        # Confirming a finding leaves it awaiting correction (#297); record a verified outcome for each.
+        for _ in ids:
+            page.get_by_label("Reviewer name").last.fill("Maya Chen")
+            page.get_by_role("button", name="Record correction outcome").click()
+            page.wait_for_timeout(3000)
+
         text = page.inner_text("body")
         assert "Review complete" in text, "not every finding was recorded through the interface"
         assert page.get_by_role("button", name="Approve this revision").count() == 1
@@ -189,6 +196,16 @@ def test_every_decision_is_recorded_in_the_browser_then_approval_makes_publicati
         done = page.inner_text("body")
         assert "Publication eligible" in done
         assert "Approved for this revision" in done
+
+        # approval alone does not provision: a separate explicit confirmation is required (#298)
+        assert "Confirm provisioning" in done
+        page.get_by_label("Confirming reviewer").first.fill("Maya Chen")
+        page.locator('[data-testid="stCheckbox"]').last.click()
+        page.get_by_role("button", name="Confirm provisioning").click()
+        page.wait_for_timeout(4000)
+        confirmed = page.inner_text("body")
+        assert "Provisioning confirmed for this revision" in confirmed
+        assert "Maya Chen" in confirmed
         page.close()
     finally:
         _reset_run_ledger()
