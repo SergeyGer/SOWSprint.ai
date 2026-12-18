@@ -169,8 +169,11 @@ def test_every_decision_is_recorded_in_the_browser_then_approval_makes_publicati
         ids = sorted({int(m) for m in re.findall(r"F-(\d+)", text)})
         assert ids, "no findings shown for the pending run"
         for number in ids:
-            page.locator('[data-testid="stSelectbox"]').nth(1).click()
-            page.wait_for_timeout(2000)
+            finding_select = page.locator('[data-testid="stSelectbox"]').nth(1)
+            finding_select.scroll_into_view_if_needed()
+            page.wait_for_timeout(300)
+            finding_select.click()
+            page.wait_for_timeout(1500)
             page.locator('[role="option"]').filter(has_text=f"F-{number}").first.wait_for(timeout=15000)
             page.locator('[role="option"]').filter(has_text=f"F-{number}").first.click()
             page.wait_for_timeout(1000)
