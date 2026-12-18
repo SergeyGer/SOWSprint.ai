@@ -26,7 +26,7 @@ def test_recorded_decisions_close_findings_and_corrections_need_a_resolution(tmp
     db = tmp_path / "workflow.db"
     decisions = ReviewerDecisions(db)
     decisions.record(review_id="run-1", finding_id="F-1", revision="rev-2", reviewer="Maya Chen",
-                     action="confirm_finding")
+                     action="mark_reviewed_with_reason", reason="reviewed by legal")
     decisions.record(review_id="run-1", finding_id="F-2", revision="rev-2", reviewer="Maya Chen",
                      action="request_correction")
     decisions.record(review_id="run-1", finding_id="F-3", revision="rev-2", reviewer="Maya Chen",
@@ -46,7 +46,7 @@ def test_recorded_decisions_close_findings_and_corrections_need_a_resolution(tmp
 def test_decisions_for_another_revision_do_not_count(tmp_path) -> None:
     db = tmp_path / "workflow.db"
     ReviewerDecisions(db).record(review_id="run-1", finding_id="F-1", revision="rev-1", reviewer="Maya Chen",
-                                 action="confirm_finding")
+                                 action="mark_reviewed_with_reason", reason="reviewed by legal")
     outstanding, _ = review_outstanding_for_run(ledger_path=db, run_id="run-1", revision="rev-2",
                                                critique={"findings": [{"description": "a"}]})
     assert outstanding == 1
@@ -66,7 +66,7 @@ def test_workspace_review_state_is_zero_only_when_decided_and_approved(tmp_path)
     # decisions recorded, but no approval yet -> unknown
     decisions = ReviewerDecisions(decisions_db)
     decisions.record(review_id="SOW", finding_id="F-1", revision="rev-2", reviewer="Maya Chen",
-                     action="confirm_finding")
+                     action="mark_reviewed_with_reason", reason="reviewed by legal")
     assert workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
                                   review_id="SOW", revision="rev-2", critique=one) is None
     # approval recorded for another revision -> unknown for rev-2
@@ -91,7 +91,7 @@ def test_authorised_workspace_approval_enables_publication_subject_to_other_gate
     approvals_db = tmp_path / "approvals.db"
     critique = {"findings": [{"description": "a"}]}
     ReviewerDecisions(decisions_db).record(review_id="run-1", finding_id="F-1", revision="snap-1",
-                                           reviewer="Maya Chen", action="confirm_finding")
+                                           reviewer="Maya Chen", action="mark_reviewed_with_reason", reason="reviewed by legal")
     ApprovalLedger(approvals_db).record(review_id="run-1", revision="snap-1", reviewer="Maya Chen")
 
     state = workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
@@ -119,7 +119,7 @@ def test_an_approval_does_not_override_unresolved_findings(tmp_path) -> None:
     critique = {"findings": [{"description": "a"}, {"description": "b"}]}
     # one finding decided, one not; an approval was nevertheless recorded for the snapshot
     ReviewerDecisions(decisions_db).record(review_id="run-1", finding_id="F-1", revision="snap-1",
-                                           reviewer="Maya Chen", action="confirm_finding")
+                                           reviewer="Maya Chen", action="mark_reviewed_with_reason", reason="reviewed by legal")
     ApprovalLedger(approvals_db).record(review_id="run-1", revision="snap-1", reviewer="Maya Chen")
     state = workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
                                    review_id="run-1", revision="snap-1", critique=critique)
@@ -137,7 +137,7 @@ def test_an_approval_for_another_revision_does_not_authorise_the_current_one(tmp
     approvals_db = tmp_path / "approvals.db"
     critique = {"findings": [{"description": "a"}]}
     ReviewerDecisions(decisions_db).record(review_id="run-1", finding_id="F-1", revision="snap-2",
-                                           reviewer="Maya Chen", action="confirm_finding")
+                                           reviewer="Maya Chen", action="mark_reviewed_with_reason", reason="reviewed by legal")
     ApprovalLedger(approvals_db).record(review_id="run-1", revision="snap-1", reviewer="Maya Chen")
     stale = workspace_review_state(decisions_path=decisions_db, approvals_path=approvals_db,
                                    review_id="run-1", revision="snap-2", critique=critique)

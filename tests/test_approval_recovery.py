@@ -49,7 +49,7 @@ def test_a_pending_approval_is_recovered_through_the_workspace_and_survives_a_re
     # the reviewer decides the finding and approves this exact revision
     ReviewerDecisions(decisions_db).record(review_id=case["run_id"], finding_id="F-1",
                                            revision=case["digest"], reviewer="Maya Chen",
-                                           action="confirm_finding")
+                                           action="mark_reviewed_with_reason", reason="reviewed by legal")
     ApprovalLedger(approvals_db).record(review_id=case["run_id"], revision=case["digest"], reviewer="Maya Chen")
 
     # "restart": fresh stores on the same files, the case read again from the run store
@@ -68,7 +68,7 @@ def test_a_document_change_invalidates_the_workspace_approval(tmp_path) -> None:
     case = case_from_run(runs, "run-1")
     ReviewerDecisions(decisions_db).record(review_id=case["run_id"], finding_id="F-1",
                                            revision=case["digest"], reviewer="Maya Chen",
-                                           action="confirm_finding")
+                                           action="mark_reviewed_with_reason", reason="reviewed by legal")
     ApprovalLedger(approvals_db).record(review_id=case["run_id"], revision=case["digest"], reviewer="Maya Chen")
 
     with sqlite3.connect(runs) as c:

@@ -17,7 +17,8 @@ from sowsprint.review.workflow import (
 def test_two_outstanding_findings_are_both_counted() -> None:
     summary = summarise_workflow(finding_ids=["F-1", "F-2", "F-3"], decisions={"F-3": "confirm_finding"},
                                  resolutions={})
-    assert summary.counts == {"awaiting_decision": 2, "awaiting_correction": 0, "resolved": 1, "outstanding": 2}
+    # Confirming a finding agrees it is real; it does not resolve it -- a verified correction or an exception does.
+    assert summary.counts == {"awaiting_decision": 2, "awaiting_correction": 1, "resolved": 0, "outstanding": 3}
 
 
 def test_a_correction_request_does_not_resolve_the_finding() -> None:
@@ -45,7 +46,7 @@ def test_approval_requires_zero_outstanding_and_the_current_revision() -> None:
                                        current_revision="rev-2")
     assert allowed is False and "outstanding" in reason
 
-    closed = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"}, resolutions={})
+    closed = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"}, resolutions={"F-1": "verified"})
     allowed, _ = approval_allowed(closed, workflow="sow_draft", approved_revision="", current_revision="rev-2")
     assert allowed is True
     stale, reason = approval_allowed(closed, workflow="sow_draft", approved_revision="rev-1",
@@ -54,7 +55,7 @@ def test_approval_requires_zero_outstanding_and_the_current_revision() -> None:
 
 
 def test_a_contract_audit_is_never_approvable() -> None:
-    closed = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"}, resolutions={})
+    closed = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"}, resolutions={"F-1": "verified"})
     allowed, reason = approval_allowed(closed, workflow="contract_audit", approved_revision="",
                                        current_revision="rev-1")
     assert allowed is False and "never approves" in reason
@@ -79,7 +80,7 @@ def test_resolutions_are_revision_bound_and_exceptions_require_justification(tmp
 
 
 def test_approval_is_blocked_while_a_blocking_assessment_finding_remains() -> None:
-    closed = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"}, resolutions={})
+    closed = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"}, resolutions={"F-1": "verified"})
     allowed, reason = approval_allowed(closed, workflow="sow_draft", approved_revision="",
                                        current_revision="rev-2", automated_blocking=1)
     assert allowed is False and "blocking" in reason
@@ -95,7 +96,7 @@ def test_changed_content_creates_a_new_revision_and_invalidates_the_approval() -
     same, unchanged = revision_change(old, "retain records for 24 months")
     assert unchanged is False and same == old
 
-    closed = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"}, resolutions={})
+    closed = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"}, resolutions={"F-1": "verified"})
     allowed, reason = approval_allowed(closed, workflow="sow_draft", approved_revision=old, current_revision=new)
     assert allowed is False and "changed" in reason
 
@@ -142,3 +143,17 @@ def test_legacy_approval_cannot_bypass_the_workspace_review_requirement() -> Non
     workspace_approved = evaluate_publication(mode="live", audit_passed=True, approved=True,
                                               review_outstanding=0)
     assert workspace_approved.allowed, "a known zero review state with every other gate passed is publishable"
+
+
+def test_confirming_a_finding_leaves_it_outstanding_until_resolved() -> None:
+    confirmed = summarise_workflow(finding_ids=["F-1", "F-2"], decisions={"F-1": "confirm_finding",
+                                                                         "F-2": "confirm_finding"}, resolutions={})
+    assert confirmed.total_outstanding == 2
+    assert confirmed.counts["awaiting_correction"] == 2
+    assert confirmed.counts["resolved"] == 0
+
+    verified = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"},
+                                  resolutions={"F-1": "verified"})
+    exception = summarise_workflow(finding_ids=["F-1"], decisions={"F-1": "confirm_finding"},
+                                   resolutions={"F-1": "exception"})
+    assert verified.resolved == ("F-1",) and exception.resolved == ("F-1",)
