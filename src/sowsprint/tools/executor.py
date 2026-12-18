@@ -122,7 +122,7 @@ class ToolExecutor:
         self.dry_run = dry_run
 
     def execute(
-        self, plan: ToolCallPlan, *, decision: Any | None = None, run_id: str = ""
+        self, plan: ToolCallPlan, *, decision: Any | None = None, run_id: str = "", revision: str = ""
     ) -> IntegrationReport:
         """Execute every planned call in order, isolating failures.
 
@@ -160,6 +160,31 @@ class ToolExecutor:
                 blocked = IntegrationReport()
                 blocked.refused_reason = resolved.reason
                 blocked.refused_code = getattr(resolved.code, "value", None)
+                return blocked
+
+            # #298: an approved revision may be published, but writing to external systems needs a second,
+            # explicit confirmation bound to that same revision. Unknown state is never a confirmation.
+            import os
+
+            from ..provisioning import ProvisioningLedger
+
+            confirmed = False
+            try:
+                ledger = ProvisioningLedger(
+                    os.environ.get("SOWSPRINT_PROVISIONING_DB", "data/provisioning.db")
+                )
+                effective_run = run_id or self.run_id
+                confirmed = bool(effective_run and revision and ledger.confirmed(effective_run, revision))
+            except Exception as exc:  # unreadable ledger -> not confirmed
+                log.warning("tools.provisioning_confirmation_unavailable", error=str(exc))
+            if not confirmed:
+                log.warning("tools.provisioning_not_confirmed", run_id=effective_run, revision=revision)
+                blocked = IntegrationReport()
+                blocked.refused_reason = (
+                    "Provisioning needs an explicit confirmation for this exact revision; approval alone does not "
+                    "authorise writing to external systems."
+                )
+                blocked.refused_code = "provisioning_not_confirmed"
                 return blocked
 
         report = IntegrationReport()

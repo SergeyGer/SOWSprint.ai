@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import json
+import os
 import pathlib
 import sys
 import tempfile
@@ -123,20 +124,28 @@ def rehearsal() -> dict[str, object]:
     with tempfile.TemporaryDirectory() as directory:
         store = RunStore.sqlite(str(pathlib.Path(directory) / "rehearsal.db"))
         run_id = "resume-rehearsal"
+        revision = "rehearsal-revision"
+        # #298: live writes need an explicit provisioning confirmation bound to the revision.
+        os.environ["SOWSPRINT_PROVISIONING_DB"] = str(pathlib.Path(directory) / "provisioning.db")
+        from sowsprint.provisioning import ProvisioningLedger
+
+        ProvisioningLedger(os.environ["SOWSPRINT_PROVISIONING_DB"]).confirm(
+            run_id=run_id, revision=revision, reviewer="Rehearsal", destinations=["jira", "notion"]
+        )
         plan = _plan()
 
         # First attempt: the client dies after two successful creations.
         first = RecordingClient()
         first.fail_after = 2
         with contextlib.suppress(RuntimeError):
-            _executor(first, store, run_id=run_id).execute(plan, run_id=run_id, decision=_allowed())
+            _executor(first, store, run_id=run_id).execute(plan, run_id=run_id, decision=_allowed(), revision=revision)
         created_before = list(first.created)
 
         # Resume. The journal is reconstructed from the store, so the executor must recognise the
         # operations that already succeeded and not repeat them.
         second = RecordingClient()
         report = _executor(second, store, run_id=run_id).execute(
-            plan, run_id=run_id, decision=_allowed()
+            plan, run_id=run_id, decision=_allowed(), revision=revision
         )
 
         all_created = created_before + second.created
