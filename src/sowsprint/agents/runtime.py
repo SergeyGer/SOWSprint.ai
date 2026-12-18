@@ -427,6 +427,8 @@ class ScopingSession:
             approved=True,
             approved_snapshot=snapshot.digest,
             current_snapshot=snapshot,
+            # The same review state the approval node wrote; unknown (None) blocks.
+            review_outstanding=state.get("review_outstanding"),
         )
         if decision.blocked:
             return refuse(
