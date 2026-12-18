@@ -522,22 +522,17 @@ class AgentNodes:
         }
 
     # ------------------------------------------------------------------ critic
-    def _repair_target(self, report: Any, assessments: int) -> str:
-        """The responsible agent for the next correction, or empty when no correction is allowed now.
-
-        One decision, persisted in the state by the critic: the most severe high/critical finding owns the
-        route; the session's effective retry limit bounds it (0 = no correction, 1 = one, 3 = three).
-        """
-        if getattr(report, "passed", False) or assessments > int(self.settings.max_critic_retries):
-            return ""
-        findings = report.model_dump(mode="json").get("findings", [])
-        for finding in findings:
-            if str(finding.get("severity")) in ("high", "critical"):
-                candidate = str(finding.get("target_node") or NodeName.LEGAL.value)
-                if candidate == NodeName.ARCHITECT.value:
-                    return NodeName.ARCHITECT.value
-                return NodeName.LEGAL.value
-        return NodeName.LEGAL.value
+    def _repair_target(self, report: Any, assessments: int, current_digest: str = "",
+                       history: list[str] | None = None) -> tuple[str, list[str]]:
+        """(target, history): one decision, with progress and cycle detection (AI-REPAIR-01 AR-07/AR-08)."""
+        return _repair_decision(
+            findings=report.model_dump(mode="json").get("findings", []),
+            passed=bool(getattr(report, "passed", False)),
+            assessments=assessments,
+            limit=int(self.settings.max_critic_retries),
+            current_digest=current_digest,
+            history=list(history or []),
+        )
 
     def critic(self, state: GraphState) -> dict[str, Any]:
         """Run the adversarial quality audit."""
@@ -737,7 +732,12 @@ class AgentNodes:
         return {
             "critique": report.model_dump(mode="json"),
             "critique_attempts": attempt + 1,
-            "repair_target": self._repair_target(report, attempt + 1),
+            "repair_target": self._repair_target(
+                report, attempt + 1, _snapshot(state).digest, state.get("repair_history") or []
+            )[0],
+            "repair_history": self._repair_target(
+                report, attempt + 1, _snapshot(state).digest, state.get("repair_history") or []
+            )[1],
             "stage": Stage.CRITIC.value,
             "status": RunStatus.RUNNING.value,
             "events": [
@@ -1146,6 +1146,24 @@ def _snapshot(state: GraphState) -> Snapshot:
         version=int((state.get("draft_sow") or {}).get("revision") or 1),
         audit_id=str((state.get("critique") or {}).get("summary", ""))[:16],
     )
+
+
+def _repair_decision(*, findings: list[dict[str, Any]], passed: bool, assessments: int, limit: int,
+                     current_digest: str, history: list[str]) -> tuple[str, list[str]]:
+    """The critic's single routing decision, including the progress rule.
+
+    No correction when the audit passed, when the effective limit is reached, or when the candidate's content
+    digest was already assessed (unchanged response, or an A -> B -> A cycle). Otherwise the most severe
+    high/critical finding owns the target; a finding without a target goes to Legal.
+    """
+    updated = [*history, current_digest] if current_digest else list(history)
+    if passed or assessments > limit or (current_digest and current_digest in history):
+        return "", updated
+    for finding in findings:
+        if str(finding.get("severity")) in ("high", "critical"):
+            candidate = str(finding.get("target_node") or "legal")
+            return ("architect" if candidate == "architect" else "legal"), updated
+    return "legal", updated
 
 
 def _terminal(state: GraphState) -> bool:
