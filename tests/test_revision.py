@@ -305,6 +305,10 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         assert stored_third is not None
         assert stored_third.audit_passed is None
         assert stored_third.audit_report == {}
+        # the earlier candidate is not overwritten: each revision keeps its own number and digest
+        assert third.revision == revised.revision + 1
+        kept = store.get_revision(session.run_id, revised.revision)
+        assert kept is not None and kept.snapshot_hash == stored.snapshot_hash
 
     def test_set_locks_reports_only_real_changes(
         self, settings, mini_pipeline
