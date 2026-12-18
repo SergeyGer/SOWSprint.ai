@@ -92,16 +92,28 @@ def _plan() -> ToolCallPlan:
     )
 
 
+
+@pytest.fixture(autouse=True)
+def _confirmed_provisioning(tmp_path, monkeypatch):
+    """Live writes in these tests carry the explicit provisioning confirmation for run-1/snap-1 (#298)."""
+    monkeypatch.setenv("SOWSPRINT_PROVISIONING_DB", str(tmp_path / "provisioning.db"))
+    from sowsprint.provisioning import ProvisioningLedger
+
+    ProvisioningLedger(tmp_path / "provisioning.db").confirm(
+        run_id="run-1", revision="snap-1", reviewer="Maya Chen", destinations=["jira", "notion"]
+    )
+
+
 class TestBlockerR3TheReplaySkipsCompletedWork:
     """Addendum 01: the executor repeats a successful operation. That was the released defect."""
 
-    def test_a_replay_calls_only_the_failed_destination(self, tmp_path: Path) -> None:
+    def test_a_replay_calls_only_the_failed_destination(self, tmp_path: Path, monkeypatch) -> None:
         store = RunStore.sqlite(str(tmp_path / "runs.db"))
         allow = evaluate_publication(review_outstanding=0, mode="live", audit_passed=True, approved=True)
 
         first = FailingNotionRegistry()
         ToolExecutor(first, dry_run=False, run_id="run-1", store=store).execute(
-            _plan(), decision=allow
+            _plan(), decision=allow, revision="snap-1"
         )
         assert "create_jira_project_workspace" in first.calls
         assert "create_notion_page" in first.calls
@@ -110,7 +122,7 @@ class TestBlockerR3TheReplaySkipsCompletedWork:
         # journal and must not be created again.
         second = CountingRegistry()
         report = ToolExecutor(second, dry_run=False, run_id="run-1", store=store).execute(
-            _plan(), decision=allow
+            _plan(), decision=allow, revision="snap-1"
         )
 
         assert "create_jira_project_workspace" not in second.calls
@@ -143,12 +155,12 @@ class TestBlockerR3TheReplaySkipsCompletedWork:
         )
         first = CountingRegistry()
         ToolExecutor(first, dry_run=False, run_id="run-1", store=store).execute(
-            plan, decision=allow
+            plan, decision=allow, revision="snap-1"
         )
 
         second = CountingRegistry()
         report = ToolExecutor(second, dry_run=False, run_id="run-1", store=store).execute(
-            plan, decision=allow
+            plan, decision=allow, revision="snap-1"
         )
 
         assert second.calls == []  # both already done
@@ -297,7 +309,7 @@ class TestTheResultIsSplitByDestination:
 
         registry = FailingNotionRegistry()
         report = ToolExecutor(registry, dry_run=False, run_id="run-1", store=store).execute(
-            _plan(), decision=allow
+            _plan(), decision=allow, revision="snap-1"
         )
         breakdown = report.journal.per_destination()
 
@@ -312,7 +324,7 @@ class TestTheResultIsSplitByDestination:
         allow = evaluate_publication(review_outstanding=0, mode="live", audit_passed=True, approved=True)
         registry = FailingNotionRegistry()
         report = ToolExecutor(registry, dry_run=False, run_id="run-1", store=store).execute(
-            _plan(), decision=allow
+            _plan(), decision=allow, revision="snap-1"
         )
 
         action = report.journal.next_action(dry_run=False)

@@ -946,7 +946,7 @@ class AgentNodes:
             decision.reason = ""
 
         report = self.executor.execute(
-            plan, decision=decision, run_id=str(state.get("run_id") or "")
+            plan, decision=decision, run_id=str(state.get("run_id") or ""), revision=current.digest
         )
 
         # R3.4: the counts a reader can act on. "25 of 25" in the interface used to mean
