@@ -1,0 +1,111 @@
+{
+  "run_id": "run-6521f215cc54",
+  "revision": {
+    "number": 2,
+    "digest": "6f9d41edffcdd8a205da341333a58de6d01a30acc81449b3da78c67b1ead7e66",
+    "report": {
+      "attempt": 1,
+      "checked_clauses": 25,
+      "degradation_reason": "",
+      "degraded": false,
+      "dismissed": [
+        "16: judge reported 'draft' missing, but the document covers it (matched: service, levels)"
+      ],
+      "findings": [
+        {
+          "category": "scope_drift",
+          "description": "The draft removes AC-1 evidence from M4 acceptance and payment, although the blueprint requires the 10-day production evidence and links AC-1 through AC-4 to the handover pack. Nordwind could be required to accept and pay for handover before the principal refresh success measure is proved.",
+          "evidence": "Blueprint UAT-2 and UAT-6 require AC-1 evidence in M4; clauses 5.4 and 7.6 expressly exclude it from milestone acceptance and payment.",
+          "location": "3.6, 5.4, 7.6",
+          "remediation": "Restore AC-1 evidence and its named reviewer to the M4 handover acceptance criteria and align payment accordingly, or obtain an expressly approved blueprint and commercial change that moves them after M4.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Deemed acceptance applies only after a rejected milestone is resubmitted. If Nordwind never responds to the initial submission, the Supplier has no defined route to acceptance or payment. Separately, clause 7.2 requires written acceptance even when clause 6.4 deems acceptance.",
+          "evidence": "Clause 6.4 addresses non-response to a resubmission; clause 7.2 permits invoicing after written acceptance only.",
+          "location": "6.2-6.5, 7.2",
+          "remediation": "Provide a notice and deemed-acceptance process for non-response to an initial submission, and expressly permit invoicing after either written or deemed acceptance under clause 6.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "compliance_gap",
+          "description": "The Supplier processes staff identifiers but has no express obligation to notify Nordwind without undue delay after becoming aware of a personal-data breach. Notice that the Supplier can no longer comply with clause 9 does not clearly cover every breach, potentially delaying Nordwind's incident response.",
+          "evidence": "Clause 9.9 requires notice of inability to comply; the draft contains no express personal-data breach notification obligation.",
+          "location": "9, 11, 24",
+          "remediation": "Add processor-to-controller notification without undue delay after awareness of a personal-data breach, with available incident details and continuing assistance. Verify and cite the applicable GDPR provisions, and complete the processor agreement before processing begins.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The schedule runs from an undefined Start Date. The fixed effective date also conflicts with A9's statement that the effective date is fixed at signature. Either party could dispute when milestone deadlines begin.",
+          "evidence": "Clause 3.1 measures milestones from the Start Date; A9 says the effective date and Start Date are fixed at signature.",
+          "location": "1.11, 3.1, assumptions A9",
+          "remediation": "Define the Start Date as a specific date or an objectively documented event, reconcile it with the stated effective date, and apply it consistently to the milestone schedule.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "Clause 9.1 prohibits storing employee personal data, while clauses 9.2 and 10.1 require processing staff account identifiers as personal data for access control. The parties could dispute whether the agreed identity and role-mapping design itself breaches the SOW.",
+          "evidence": "Clause 9.1 prohibits extraction, storage, display or export of employee personal data; clauses 9.2 and 10.1 expressly permit processing staff identifiers.",
+          "location": "9.1-9.2, 10.1",
+          "remediation": "Expressly except the defined staff account identifiers and necessary access-audit records from the operational-data prohibition, while retaining their purpose limitation and security controls.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The SOW requires source extracts but says the Supplier processes only aggregated operational data and does not store row-level source records. The blueprint also calls for staging extracts and matching staging row counts. The parties could disagree whether the specified ingestion design is permitted.",
+          "evidence": "Blueprint INT-1 to INT-3 refer to staging rows and control totals; clause 9.8 prohibits storing row-level source records.",
+          "location": "3.4, 9.1, 9.8",
+          "remediation": "Reconcile the blueprint and SOW: specify whether transient row-level staging is permitted, its safeguards and deletion timing, or revise the ingestion design to avoid such storage. Obtain approval for any change to the no-row-storage requirement.",
+          "severity": "medium",
+          "target_node": "architect"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "The fixed 3.65-hour credit threshold applies to every month, although 99.5% permits different downtime in months of different lengths. Measurement also starts after go-live while the support period starts at handover, leaving the applicable period unclear if those dates differ.",
+          "evidence": "Clause 16.2 uses 3.65 hours as the allowance for a 730-hour month; clause 16.3 applies it to a month generally.",
+          "location": "16.1-16.4",
+          "remediation": "Calculate each month's allowable downtime as 0.5% of the applicable measurement hours, retain 3.65 hours only as an example, and define the SLA measurement period where handover and go-live dates differ.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "compliance_gap",
+          "description": "A five-business-day forwarding deadline alone permits delay even when a request could be forwarded sooner, whereas the available guidance calls for forwarding without undue delay.",
+          "evidence": "Evidence 44eac8566c68 requires forwarding without undue delay and suggests a contractual service level commonly of five business days.",
+          "location": "11.1",
+          "remediation": "Require forwarding without undue delay and in any event within five Business Days, retaining the citation to 44eac8566c68.",
+          "severity": "medium",
+          "target_node": "legal"
+        }
+      ],
+      "grounding_ratio": 0.65,
+      "hallucination_score": 0.0,
+      "judge_grounding_estimate": 1.0,
+      "measured_grounding": 0.65,
+      "passed": false,
+      "quality_score": 0.2,
+      "raw_quality_score": 0.39,
+      "repair_instructions": [
+        "Resolve the M4 AC-1 departure through restored acceptance criteria or an approved blueprint and commercial change.",
+        "Fix initial-submission non-response and align invoicing with deemed acceptance.",
+        "Add personal-data breach notification and complete the processor agreement before processing.",
+        "Add the required warranty, define the Start Date, and reconcile the identity-data and staging provisions.",
+        "Correct the monthly SLA calculation and clarify data-subject request forwarding."
+      ],
+      "summary": "All citation IDs exist in the evidence block. Material issues remain in milestone acceptance, the payment trigger, and data-protection incident handling.",
+      "unsupported_citations": []
+    }
+  },
+  "instruction_file": "docs/fin-509/revision-1-operation-analytics.md",
+  "audit_passed": false,
+  "findings": 8,
+  "grounding_ratio": 0.65,
+  "hallucination_score": 0.0
+}
