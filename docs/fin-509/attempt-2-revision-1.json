@@ -1,0 +1,150 @@
+{
+  "run_id": "run-7e0941225880",
+  "revision": {
+    "number": 2,
+    "digest": "d9e357e86f9669f941d190cf7b33dbad12f1516b0e759c2aeb9cc8629d49803a",
+    "report": {
+      "attempt": 0,
+      "checked_clauses": 0,
+      "degradation_reason": "",
+      "degraded": false,
+      "dismissed": [
+        "No hallucinated citation ID was identified.",
+        "The required template subjects are substantively present despite differing clause headings.",
+        "The stated payment percentages total 100%; customer-supplied fees and commercial payment mechanics are not unsupported legal claims.",
+        "The absence of a priced support period is consistent with the blueprint's stated planning assumption, apart from the unresolved post-handover and deletion interactions identified above."
+      ],
+      "findings": [
+        {
+          "category": "scope_drift",
+          "description": "The draft moves the blueprint's M4 ten-day refresh proof into a fifth milestone and splits the M4 payment, despite the recorded request to retain four milestones and make the proof a condition of M4 handover and payment. Clause 22 expressly says the affected clauses were not redrafted.",
+          "evidence": "Blueprint UAT-2 and HAND-3; clause 22 items 1 and 3; clause 15.1 pays 7.5% at M4 and 7.5% at M5.",
+          "location": "3.1\u20133.3, 5.2\u20135.3, 15.1, 22",
+          "remediation": "Remove M5 throughout; restore the 30/30/25/15 payment schedule and make the ten-business-day 06:00 proof part of M4 acceptance. Place the twelve-week reconciliation and any remaining post-handover work in an expressly defined, agreed arrangement, and reconcile its extract dependency with the schedule.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "compliance_gap",
+          "description": "The DPIA is required only before Production Go-Live, although extraction and other processing can begin earlier. This does not implement the recorded pre-processing requirement and could permit high-risk processing before a legally required DPIA or consultation.",
+          "evidence": "Evidence 44eac8566c68 and 3be448159c7a; clause 22 item 2.",
+          "location": "6.5",
+          "remediation": "Require the agreed data-protection assessment and DPIA before any in-scope processing or extraction begins. Where prior consultation is required, prohibit the affected processing until the applicable consultation requirements have been satisfied.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Acceptance and deemed acceptance depend on severity 1 and 2 defects, but those severities are not defined. A party could dispute whether a material security or functional failure prevents acceptance. Deemed acceptance can also replace M4 access-verification signatures even though the blueprint requires a signed record.",
+          "evidence": "Clauses 4.1\u20134.2; blueprint UAT-3 requires a signed access verification record.",
+          "location": "4.1\u20134.2, 5.1",
+          "remediation": "Define severity 1 and 2 objectively, including material security and access-control failures; state which acceptance criteria cannot be waived by silence; and require the signed access-verification record for M4 unless both parties expressly agree otherwise in writing.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "Deletion is triggered at the undefined 'end of the Services', while post-handover M5 work remains outstanding and logs are separately retained for 12 months. The parties could disagree whether operational data and logs must be deleted before post-delivery work or the stated retention period ends.",
+          "evidence": "Clause 20.1 requires return or deletion and deletion of copies within 30 days; clause 20.2 retains logs for 12 months; clause 19.2 disclaims support beyond M4.",
+          "location": "19.2, 20.1\u201320.2",
+          "remediation": "Define the end of processing services and any agreed hypercare period consistently with the revised milestones. Specify which data and logs remain during that period, how the 12-month retention rule interacts with termination and deletion instructions, and when deletion and certification deadlines begin.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "compliance_gap",
+          "description": "The clause purports to assign all Foreground IP under German law without an alternative licence for rights that cannot be assigned. The Client could lack an express usable licence to copyright-protected deliverables if the purported assignment is ineffective.",
+          "evidence": "Clause 17.1; the background-IP licence in clause 17.3 does not expressly cover Foreground IP.",
+          "location": "17.1",
+          "remediation": "Retain assignment where legally permitted and add an express perpetual, irrevocable, worldwide, transferable and sublicensable licence to use, modify and exploit Foreground IP to the extent assignment is unavailable; require the Supplier to secure corresponding rights from its personnel and subcontractors.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "scope_drift",
+          "description": "The draft monitors a 06:00 deadline and tests a ten-day window, but does not expressly require publication by 06:00 on every Business Day. It also omits the blueprint's alert when a run is still active at 05:30.",
+          "evidence": "Blueprint DQ-1 and refresh SLA NFR; clause 22 items 4 and 8.",
+          "location": "3.2, 5.1, 5.2",
+          "remediation": "Add the daily 06:00 Europe/Berlin publication obligation, subject to stated dependency and quality-gate exceptions, and require an on-call alert within five minutes when a run remains active at 05:30. Add corresponding acceptance tests.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "scope_drift",
+          "description": "The deliverables do not commit to most of the blueprint's principal implementation stack or identify agreed equivalents. A supplier could deliver a materially different platform with different maintenance and handover requirements.",
+          "evidence": "Blueprint tech_stack specifies Python 3.12, Airflow, PostgreSQL 16, dbt Core, Apache Superset, Prometheus and Grafana; clause 22 item 8.",
+          "location": "2.1, 3.2",
+          "remediation": "Specify the blueprint stack in the deliverables, or identify the proposed standard-stack equivalents and obtain written Client approval. Align the runbook and acceptance evidence with the agreed stack.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The prohibition on storing employee or customer identifiers conflicts with processing user account identifiers and access logs, which may identify Client employees. The DPA particulars also omit customer identifiers and customer data subjects contemplated elsewhere.",
+          "evidence": "Clause 1.1 includes customer identifiers and Client user identities; clause 6.1 lists employee and driver data subjects but not customers; clause 6.2 prohibits storing employee or customer identifiers.",
+          "location": "Executive summary, 1.1, 6.1\u20136.2, 8.2",
+          "remediation": "Expressly permit the user identity data necessary for access control and audit logging while prohibiting employee-monitoring and productivity data. Add customer identifier types and data subjects to the processing particulars, or consistently remove customer personal data from scope.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "compliance_gap",
+          "description": "Fixed maximum periods for forwarding data-subject requests and notifying inability to comply do not also require action without undue delay. A party could wait the full period even where faster notification is practicable and necessary.",
+          "evidence": "Evidence 44eac8566c68 requires forwarding without undue delay; evidence 7f7fa2b892b1 requires notification of inability to comply without undue delay.",
+          "location": "6.4, 6.6",
+          "remediation": "Require forwarding and notification without undue delay, and in any event within the existing five-Business-Day and two-Business-Day maximums respectively.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The document states a fixed effective date of 18 December 2026 but also says the effective date is the date of the last signature. The parties could disagree when contractual periods begin.",
+          "evidence": "The effective_date field states 2026-12-18; an assumption states that the effective date is the date of the last signature.",
+          "location": "effective_date, assumptions_and_dependencies",
+          "remediation": "Use the date of the last signature as the sole effective-date rule, remove the conflicting fixed date, and provide signature fields that record each signing date.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The confidentiality obligations use the defined-looking term 'Confidential Information' without defining what information it covers. A recipient could dispute protection for unmarked project or technical material.",
+          "evidence": "Clause 9.1 uses 'Confidential Information'; clause 1.2 does not define it.",
+          "location": "9.1\u20139.2",
+          "remediation": "Define Confidential Information to cover disclosed business, technical, project and data materials, whether marked or reasonably understood to be confidential, and specify the applicable exclusions and burden of proof.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The data-protection summary says any transfer requires standard contractual clauses and a transfer impact assessment, while clause 7.2 also permits transfers based on an adequacy decision. The conflicting statements could cause a dispute over transfer prerequisites.",
+          "evidence": "Clause 7.2 permits an Article 45 adequacy decision or SCCs with an assessment; the data_protection summary says any transfer requires SCCs and an assessment.",
+          "location": "7.2, data_protection",
+          "remediation": "Revise the summary to match clause 7.2, distinguishing transfers based on adequacy from those based on SCCs and the applicable documented assessment.",
+          "severity": "medium",
+          "target_node": "legal"
+        }
+      ],
+      "grounding_ratio": 0.6571,
+      "hallucination_score": 0.0,
+      "judge_grounding_estimate": 1.0,
+      "measured_grounding": 0.6571,
+      "passed": false,
+      "quality_score": 0.2,
+      "raw_quality_score": 0.38,
+      "repair_instructions": [
+        "Restore the four-milestone structure, M4 refresh acceptance gate and original payment allocation; resolve remaining reconciliation and post-handover dependencies.",
+        "Move the agreed DPIA and assessment ahead of processing and make any required prior consultation a processing gate.",
+        "Define defect severities and non-waivable acceptance evidence, and align term, support, retention and deletion provisions.",
+        "Add a German-law-compatible fallback licence for Foreground IP.",
+        "Align the daily refresh obligation, alert, stack, personal-data particulars, effective date, confidentiality definition and transfer summary."
+      ],
+      "summary": "All cited evidence IDs exist, and the required template subjects are substantively covered. The draft nevertheless retains unrevised changes that conflict with the blueprint and the parties' recorded revision request, alongside material acceptance, data-protection and intellectual-property risks.",
+      "unsupported_citations": []
+    }
+  },
+  "instruction_file": "docs/fin-509/revision-2-operation-analytics.md",
+  "audit_passed": false,
+  "findings": 12,
+  "grounding_ratio": 0.6571,
+  "hallucination_score": 0.0
+}

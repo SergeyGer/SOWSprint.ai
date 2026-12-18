@@ -703,7 +703,13 @@ class ScopingSession:
 
         # ---- the guarantee ----------------------------------------------------
         revised, restored = enforce_lock(current, revised)
-        revised.revision = current.revision + 1
+        parent_number = int(current.revision)
+        if self.store is not None:
+            try:
+                parent_number = max(parent_number, int(self.store.latest_revision_number(self.run_id) or 0))
+            except Exception as exc:
+                log.warning("revision.latest_number_unavailable", error=str(exc))
+        revised.revision = parent_number + 1
 
         diff = diff_sow(current, revised)
         duration = (time.perf_counter() - started) * 1000.0
@@ -753,6 +759,14 @@ class ScopingSession:
             "stage": Stage.LEGAL.value,
             "status": state.get("status", RunStatus.RUNNING.value),
         }
+        # Keep the graph checkpoint current so a later restore() starts from the revised document.
+        try:
+            self.graph.update_state(self._config, {
+                "draft_sow": self._last_state["draft_sow"],
+                "critique": self._last_state["critique"],
+            })
+        except Exception as exc:
+            log.warning("revision.checkpoint_not_updated", run_id=self.run_id, error=str(exc))
         self._persist_revision_candidate(self._last_state)
         artifacts = self._render_artifacts(self._last_state, diff=diff)
         self._last_state["artifacts"] = artifacts

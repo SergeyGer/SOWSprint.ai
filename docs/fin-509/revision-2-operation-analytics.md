@@ -1,0 +1,11 @@
+Apply these corrections to the Statement of Work for the Operations Analytics Dashboard. Keep every other clause, milestone, price and obligation unchanged.
+
+1. Milestone numbering and acceptance: make the milestone set and its numbering consistent everywhere. If the delivery plan has four milestones M1–M4, there is no M5; fold the ten-business-day refresh proof and any post-handover obligations into M4 (or an explicit support/hypercare clause) and ensure every milestone referenced by acceptance, payment, support and termination clauses exists and is defined.
+2. DPIA timing: require the DPIA (and the data protection assessment) before any processing or extraction begins — not only before Production Go-Live.
+3. Ten-business-day refresh proof: keep the blueprint's ten-business-day proof inside the M4 handover acceptance and payment condition; do not move it to a separate post-handover milestone, and keep the 06:00 publication requirement explicit.
+4. Daily publication: state explicitly that the dashboard publishes by 06:00 on each business day, and tie the ten-day verification to that requirement.
+5. Dashboard user accounts: allow storage of dashboard user account identifiers where necessary for role-based access control, and narrow the prohibition to employee monitoring/productivity data; align clause 1.1, 6.1–6.2 and 8.2 so they do not contradict each other.
+6. Processing particulars: include customer identifiers and customer data subjects in clause 6.1 where the SOW contemplates them, or remove customer personal data from scope in 1.1/6.2; make the processing particulars complete and consistent.
+7. End of term: align clause 20.1 (return/deletion at end of term) and clause 19.2 (support beyond M4) with the milestone set; support continues through the agreed hypercare/support period and handover obligations survive.
+8. Stack and monitoring: commit to the blueprint's principal implementation stack and the 05:30 refresh alert, or state explicitly that they are the Supplier's standard stack equivalent and describe the alert; do not silently omit blueprint NFRs.
+9. Effective date: give one unambiguous rule for the effective date (e.g., the date of last signature) and remove any fixed date or assumption that conflicts with it.
