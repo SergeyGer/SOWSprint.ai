@@ -192,3 +192,21 @@ def test_every_decision_is_recorded_in_the_browser_then_approval_makes_publicati
         page.close()
     finally:
         _reset_run_ledger()
+
+
+@pytest.mark.parametrize("width", (1440, 1024, 390))
+def test_run_approval_is_reachable_and_has_no_overflow_at_every_width(browser, width: int) -> None:
+    page = _open(browser, "/Run_Approval", width)
+    text = page.inner_text("body")
+    if "No run is waiting for approval" in text:
+        pytest.skip("NOT RUN: no pending run with a saved revision")
+    assert "Runs awaiting approval" in text
+    assert "Findings — automated assessment, reviewer decision and workflow status" in text
+    assert _overflow(page) == 0
+    keyboard_reachable = page.evaluate(
+        "() => !!document.querySelector('[data-testid=\"stSelectbox\"]') && "
+        "(() => { const el = document.querySelector('[data-testid=\"stSelectbox\"] input'); "
+        "return !el || el.tabIndex >= 0; })()"
+    )
+    assert keyboard_reachable, "the run selector is not keyboard-reachable"
+    page.close()
