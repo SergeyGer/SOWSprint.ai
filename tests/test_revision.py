@@ -260,6 +260,52 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         assert restored.body == original_body
         assert restored.locked is True
 
+    def test_a_revised_candidate_is_persisted_and_a_failed_reaudit_inherits_nothing(
+        self, settings, mini_pipeline, monkeypatch
+    ) -> None:
+        """AI-REPAIR-01 C + revision persistence: the candidate is its own revision; no inherited pass."""
+        from sowsprint.agents import ScopingSession
+        from sowsprint.telemetry import tracker
+
+        tracker.drop_ledger("pytest-revision-c")
+        offline = settings.model_copy(update={"llm_provider": "mock"})
+        session = ScopingSession("pytest-revision-c", settings=offline, pipeline=mini_pipeline)
+        session.start(
+            """# Test Platform
+Build a React dashboard for 200 warehouse staff.
+Our goal is faster monthly reporting for operations.
+Delivery in 8 weeks. Integrate with SAP for shipment events.
+Success means 20 percent faster reporting. Budget: EUR 50k.""",
+            jurisdiction="EU",
+        )
+        first = session.last_outcome.sow
+        assert first is not None
+        store = session.settings.run_store
+        for _event in session.revise("Clarify the reporting goal in clause 1."):
+            pass
+        revised = session.last_outcome.sow
+        assert revised is not None and revised.revision == first.revision + 1
+        stored = store.get_revision(session.run_id, revised.revision)
+        assert stored is not None, "the revised candidate was not saved as a revision"
+        assert stored.snapshot_hash
+        assert stored.audit_passed is not None
+        assert stored.audit_report.get("findings") is not None
+
+        # The re-audit of the next revision is unavailable: it must start unverified, with no inherited pass.
+        def unavailable(_state):
+            raise RuntimeError("critic unavailable")
+
+        monkeypatch.setattr(session.nodes, "critic", unavailable)
+        for _event in session.revise("Clarify the delivery milestone dates."):
+            pass
+        third = session.last_outcome.sow
+        assert third is not None and third.revision == revised.revision + 1
+        assert session.last_outcome.critique is None
+        stored_third = store.get_revision(session.run_id, third.revision)
+        assert stored_third is not None
+        assert stored_third.audit_passed is None
+        assert stored_third.audit_report == {}
+
     def test_set_locks_reports_only_real_changes(
         self, settings, mini_pipeline
     ) -> None:
