@@ -21,6 +21,7 @@ from navigation import render_sidebar  # noqa: E402
 
 from sowsprint.cases import pending_approval_cases  # noqa: E402
 from sowsprint.review.decisions import ACTIONS, ReviewerDecisions  # noqa: E402
+from sowsprint.review.report import ExportRow, build_export, docx_bytes, pdf_bytes  # noqa: E402
 from sowsprint.review.sow_review import workspace_review_state  # noqa: E402
 from sowsprint.review.workflow import (  # noqa: E402
     ApprovalLedger,
@@ -145,3 +146,39 @@ else:
     st.button("Approve this revision", disabled=True)
     st.caption(f"Approval unavailable — {reason}.")
 st.caption("Approval applies to this revision only and never provisions external systems by itself.")
+
+# Manager-facing export from the same records the page shows (UX-06).
+export_rows = []
+for index, raw in enumerate(raw_findings):
+    fid = finding_ids[index]
+    decision = persisted.get(fid)
+    action = decision.action if decision else None
+    status = ("Resolved" if fid in summary.resolved
+              else "Awaiting correction" if fid in summary.awaiting_correction
+              else "Awaiting reviewer decision")
+    decision_text = DECISION_LABELS.get(action, action) if action else "Not decided"
+    if decision:
+        decision_text += f" ({decision.reviewer})"
+        if decision.reason:
+            decision_text += f" — justification: {decision.reason}"
+    export_rows.append(
+        ExportRow(fid, str(raw.get("description") or raw.get("claim") or "")[:200],
+                  str(raw.get("severity") or raw.get("category") or "see report"), decision_text, status)
+    )
+export_content = build_export(
+    customer="Northwind Logistics",
+    document=case["title"],
+    revision=revision,
+    workflow="sow_draft",
+    approved=approved_current,
+    rows=export_rows,
+    outstanding=summary.counts["outstanding"],
+    limitations=list((case.get("critique") or {}).get("limitations") or []),
+)
+st.subheader("Export")
+export_word = "Approved" if approved_current else ("Completed" if summary.counts["outstanding"] == 0 else "Draft")
+st.download_button(f"Download {export_word} review — PDF", pdf_bytes(export_content),
+                   file_name="review-report.pdf", mime="application/pdf")
+st.download_button(f"Download {export_word} review — Word", docx_bytes(export_content),
+                   file_name="review-report.docx",
+                   mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document")
