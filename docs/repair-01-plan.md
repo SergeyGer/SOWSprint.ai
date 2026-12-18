@@ -46,3 +46,10 @@ Source: *SOWSprint AI-REPAIR-01 Engineering Specification v1.0* (Office copy in 
 ## Non-goals and restrictions
 
 No new verifier research, no benchmark/threshold changes (FAIL 0.643 unchanged), no critic modification to obtain a pass, no suppression/downgrade of findings, no disabling evidence verification, no fabricated clarifications/decisions/integration results, no repeated identical regeneration, preserve failed attempts, do not use `run-936e7ff18911` for new provisioning. Automatic retries never write to external systems.
+
+
+## Phase 2 update (owner decision, 2026-12-18)
+
+**Live budget actually spent:** three of three authorised additional live generation attempts (`run-6521f215cc54`, `run-7e0941225880`, `run-8edd9ef439d9`) — all audit FAIL; three revision attempts (revision 1 -> 10 findings; revision 2 -> 12; revision 3 -> 12). No external writes. **No further live generation is authorised** at this stage. Fallback report: [repair-01-fallback-report.md](fin-509/repair-01-fallback-report.md).
+
+**Phase 2 work (approved):** revision history (#322), AR-01..AR-18 (#323), Candidate Acceptance (#324), Per-Finding Edit Verification (#325), Targeted Clause Repair (#326), deterministic blueprint conformance checks (#327), audit_id + fail-closed locks + repo discrepancies (#328). Admission criteria before requesting a new live budget: 18/18 AR scenarios, green regression suite, at least three defect types repaired targetedly, one rejected worsening candidate, one correct no-progress stop, original/corrected revision comparison, confirmation of zero automatic external writes, readiness report with cost estimate.
