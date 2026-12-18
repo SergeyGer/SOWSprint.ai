@@ -1142,7 +1142,8 @@ def _snapshot(state: GraphState) -> Snapshot:
         backlog=blueprint,
         plan={"calls": calls},
         destinations=destinations,
-        version=int((state.get("critique") or {}).get("attempt", 0)) + 1,
+        # The revision number is the document's own revision -- never the audit attempt (AI-REPAIR-01 E).
+        version=int((state.get("draft_sow") or {}).get("revision") or 1),
         audit_id=str((state.get("critique") or {}).get("summary", ""))[:16],
     )
 
