@@ -49,8 +49,10 @@ def main() -> int:
         )
     pipeline = RagPipeline(settings)
     pipeline.ensure_indexed()
+    # The configured default brief is the one the earlier live journey used and passed the audit with.
+    brief = (getattr(settings, "default_brief", "") or BRIEF).strip()
     session = ScopingSession("workspace-approval-demo", settings=settings, pipeline=pipeline)
-    outcome = session.start(BRIEF, jurisdiction="EU")
+    outcome = session.start(brief, jurisdiction="EU")
     answers = [
         "Use aggregate active-user counts for adoption; team size 4 engineers and 1 delivery lead; "
         "weekly measurement.",
