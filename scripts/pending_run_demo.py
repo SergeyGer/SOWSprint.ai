@@ -32,23 +32,40 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--live", action="store_true",
                         help="create the run in live publication mode (still stops at the approval gate)")
+    parser.add_argument("--real", action="store_true",
+                        help="use the live generation providers from the environment instead of the offline mock")
     args = parser.parse_args()
-    settings = Settings(
-        vector_backend=VectorBackend.MEMORY,
-        embedding_provider="hash",
-        rerank_provider="heuristic",
-        llm_provider="mock",
-        embedding_dim=128,
-        dry_run_integrations=not args.live,
-        log_json=False,
-    )
+    if args.real:
+        settings = Settings(dry_run_integrations=not args.live, log_json=False)
+    else:
+        settings = Settings(
+            vector_backend=VectorBackend.MEMORY,
+            embedding_provider="hash",
+            rerank_provider="heuristic",
+            llm_provider="mock",
+            embedding_dim=128,
+            dry_run_integrations=not args.live,
+            log_json=False,
+        )
     pipeline = RagPipeline(settings)
     pipeline.ensure_indexed()
     session = ScopingSession("workspace-approval-demo", settings=settings, pipeline=pipeline)
     outcome = session.start(BRIEF, jurisdiction="EU")
+    answers = [
+        "Use aggregate active-user counts for adoption; team size 4 engineers and 1 delivery lead; "
+        "weekly measurement.",
+        "The dashboard is read-only for warehouse staff; the system of record stays PostgreSQL.",
+        "Go live for six distribution centres at once, with a two-week hypercare period.",
+    ]
+    rounds = 0
+    while outcome.awaiting_clarification and rounds < len(answers):
+        rounds += 1
+        outcome = session.resume_clarification(answers[rounds - 1])
+    audit = getattr(outcome.critique, "passed", None) if outcome.critique else None
     print(f"run_id={outcome.run_id} status={outcome.status} awaiting={outcome.awaiting_approval} "
           f"mode={settings.publication_mode} integrations={len(outcome.integrations)} "
-          f"findings={len(outcome.critique.findings) if outcome.critique else 0}")
+          f"findings={len(outcome.critique.findings) if outcome.critique else 0} "
+          f"audit_passed={audit} clarifications={rounds}")
     return 0 if outcome.awaiting_approval else 1
 
 
