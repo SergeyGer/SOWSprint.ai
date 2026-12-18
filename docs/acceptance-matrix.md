@@ -156,3 +156,19 @@ Recorded in `docs/adr/0002-workspace-primary-interface.md`; decision comment in 
 Release safety and verification limitations are unchanged: the verifier acceptance remains **FAIL 0.643**; no
 threshold was lowered; the legacy audit gate is retained.
 
+
+## AI-REPAIR-01 and the controlled live iteration (2026-12-18)
+
+| Item | State | Evidence |
+| :-- | :-- | :-- |
+| AI-REPAIR-01 issue and plan | tracked | #311; `docs/repair-01-plan.md`; spec Office copy in `.internal/` only |
+| Baseline checks A-E | diagnosed, A/B/C/D/E addressed or fixed | #313 (target in state, session limit), #314 (audit inheritance, revision persistence, revision number from the document), #315/#316 (critique + previous draft reach Legal; instructions reach Architect), #317 (unchanged/A->B->A stop; limits 0/1/3), #318 (locks in automatic repair), #319 (no overwrite on consecutive revisions; checkpoint kept current) |
+| Repair-request tests | PASS (deterministic) | `tests/test_repair_requests.py` (7 tests); node-level capture in `tests/test_agents_graph.py`; router tests |
+| AR-04/AR-05/AR-06, AR-10..AR-18 | **NOT RUN / not yet written** | proposed in the fallback report; AR-06 lock enforcement implemented (#318), deterministic test pending |
+| Persist the initial draft and each automatic-repair candidate as its own revision | **OPEN** | fallback report item 1; candidate currently saved only at the approval gate |
+| Controlled live attempts (3 of 3 used) | **FAIL** — audit not passed, no external writes | `run-6521f215cc54` (8 findings), `run-7e0941225880` (9 findings; auto-repair blocking 2->1), `run-8edd9ef439d9` (9 findings, brief v2; auto-repair blocking 4->3); records `docs/fin-509/attempt-{1,2,3}.json` |
+| Revision workflow attempts | **FAIL** fresh audits; workflow itself verified | revision 1: 10 findings; revision 2: 12; revision 3: 12; `docs/fin-509/revision-{1,2,3}-operation-analytics.md`; revision 2 overwrite fixed in #319 |
+| Workspace approval -> provisioning sequence (#298, #303) | **NOT DEMONSTRATED** (blocked by audit gate) | gate, confirmation ledger and UI step implemented and tested (#304, #305, #306); no live run passed the audit, so no Jira/Notion objects were created for this scenario |
+| Independent verifier acceptance | **FAIL 0.643** — unchanged | not reopened; not lowered |
+| Film FIN-509 / #272 | **not published** | V2 technical production accepted; public release withheld; V3 needs functional acceptance with real integration footage |
+| Fallback root-cause report | delivered | `docs/fin-509/repair-01-fallback-report.md` (PR #320) |
