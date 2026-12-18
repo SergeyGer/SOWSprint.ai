@@ -9,6 +9,11 @@ An autonomous multi-agent platform that reads a messy B2B requirement — a para
 bullet list, a voice note recorded on a phone — and produces a reviewable, jurisdiction-aware
 draft contract together with the delivery plan to execute it.
 
+**The Workspace is the primary interface.** It covers drafting, clarification, contract audit with evidence,
+finding resolution and reviewer decisions, revision-bound approval, delivery planning and export. Start with the
+[Workspace — Quick Start](docs/workspace-quickstart.md). **Chainlit** is retained as the legacy conversational
+interface; formal decisions and approval happen in the Workspace.
+
 [![Try the live demo](https://img.shields.io/badge/▶_try_the_live_demo-ff4b4b?style=for-the-badge)](https://sowsprintai-tr52wy95c3da5fg2ewqwj3.streamlit.app)
 
 [![CI](https://github.com/SergeyGer/SOWSprint.ai/actions/workflows/ci.yml/badge.svg)](https://github.com/SergeyGer/SOWSprint.ai/actions/workflows/ci.yml)
