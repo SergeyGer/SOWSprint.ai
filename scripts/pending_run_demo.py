@@ -7,6 +7,7 @@ provisioned (dry-run; the run stops at the approval interrupt).
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -28,13 +29,17 @@ The platform processes personal data of EU employees."""
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--live", action="store_true",
+                        help="create the run in live publication mode (still stops at the approval gate)")
+    args = parser.parse_args()
     settings = Settings(
         vector_backend=VectorBackend.MEMORY,
         embedding_provider="hash",
         rerank_provider="heuristic",
         llm_provider="mock",
         embedding_dim=128,
-        dry_run_integrations=True,
+        dry_run_integrations=not args.live,
         log_json=False,
     )
     pipeline = RagPipeline(settings)
@@ -42,6 +47,7 @@ def main() -> int:
     session = ScopingSession("workspace-approval-demo", settings=settings, pipeline=pipeline)
     outcome = session.start(BRIEF, jurisdiction="EU")
     print(f"run_id={outcome.run_id} status={outcome.status} awaiting={outcome.awaiting_approval} "
+          f"mode={settings.publication_mode} integrations={len(outcome.integrations)} "
           f"findings={len(outcome.critique.findings) if outcome.critique else 0}")
     return 0 if outcome.awaiting_approval else 1
 
