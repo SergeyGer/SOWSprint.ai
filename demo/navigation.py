@@ -14,6 +14,7 @@ PAGES = (
     ("Cases", "pages/3_Cases.py"),
     ("Delivery plan", "pages/4_Delivery_Plan.py"),
     ("Review & approval", "pages/5_Review_Approval.py"),
+    ("Run approvals", "pages/6_Run_Approval.py"),
     ("Draft a SOW", "streamlit_app.py"),
     ("Audit a contract", "pages/2_Audit_an_Existing_Contract.py"),
 )
