@@ -418,7 +418,7 @@ class ScopingSession:
                     if str(c.get("tool", "")).startswith(("create_jira", "create_notion"))
                 }
             ),
-            version=int((state.get("critique") or {}).get("attempt", 0)) + 1,
+            version=int((state.get("draft_sow") or {}).get("revision") or 1),
         )
         decision = evaluate_publication(
             mode=PublicationMode(saved_mode),
@@ -742,6 +742,8 @@ class ScopingSession:
             critique_payload = audit_update.get("critique", critique_payload)
         except Exception as exc:
             log.warning("revision.audit_failed", error=str(exc))
+            # A new revision starts unverified: an unavailable audit must never leave the previous pass on it.
+            critique_payload = None
 
         # ---- persist -----------------------------------------------------------
         self._last_state = {
@@ -751,6 +753,7 @@ class ScopingSession:
             "stage": Stage.LEGAL.value,
             "status": state.get("status", RunStatus.RUNNING.value),
         }
+        self._persist_revision_candidate(self._last_state)
         artifacts = self._render_artifacts(self._last_state, diff=diff)
         self._last_state["artifacts"] = artifacts
 
@@ -776,6 +779,32 @@ class ScopingSession:
         self._last_state = {**state, "draft_sow": document.model_dump(mode="json")}
         log.info("revision.locks_changed", locked=locked, clauses=changed)
         return changed
+
+    def _persist_revision_candidate(self, state: dict[str, Any]) -> None:
+        """Save a revised candidate as its own revision, with the fresh audit (or none) attached (§6)."""
+        store = self.store
+        if store is None:
+            return
+        from ..storage.store import RevisionRecord
+        from .nodes import _snapshot
+
+        try:
+            snapshot = _snapshot(state)
+            critique = state.get("critique") or {}
+            store.save_revision(
+                RevisionRecord(
+                    run_id=self.run_id,
+                    number=int(snapshot.version),
+                    snapshot_hash=snapshot.digest,
+                    audit_passed=bool(critique.get("passed")) if critique else None,
+                    audit_report=dict(critique),
+                    plan_hash=snapshot.plan_hash,
+                    mode=str(state.get("publication_mode") or self.settings.publication_mode),
+                    destinations=list(snapshot.destinations),
+                )
+            )
+        except Exception as exc:
+            log.error("revision.candidate_not_persisted", run_id=self.run_id, error=str(exc))
 
     def _render_artifacts(self, state: dict[str, Any], *, diff: SOWDiff | None = None) -> list[dict[str, Any]]:
         """Re-render deliverables for the current state, optionally with a diff."""
