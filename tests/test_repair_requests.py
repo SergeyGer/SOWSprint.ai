@@ -43,3 +43,53 @@ def test_architect_repair_request_carries_the_instructions() -> None:
     assert "INSTRUCTION-FIX-DEPENDENCY-ABC" in repaired
     normal = _text(build_architect_messages(SCOPE))
     assert "INSTRUCTION-FIX-DEPENDENCY-ABC" not in normal
+
+
+def _f(target: str = "legal", severity: str = "high") -> list[dict]:
+    return [{"severity": severity, "target_node": target}]
+
+
+def test_unchanged_candidate_stops_after_the_first_response() -> None:
+    from sowsprint.agents.nodes import _repair_decision
+
+    target, history = _repair_decision(findings=_f(), passed=False, assessments=1, limit=3,
+                                       current_digest="digest-A", history=[])
+    assert target == "legal" and history == ["digest-A"]
+    target, history = _repair_decision(findings=_f(), passed=False, assessments=2, limit=3,
+                                       current_digest="digest-A", history=history)
+    assert target == "", "an unchanged candidate must stop the cycle"
+    assert history == ["digest-A", "digest-A"]
+
+
+def test_an_a_b_a_cycle_is_detected() -> None:
+    from sowsprint.agents.nodes import _repair_decision
+
+    target, history = _repair_decision(findings=_f(), passed=False, assessments=1, limit=3,
+                                       current_digest="A", history=[])
+    assert target == "legal"
+    target, history = _repair_decision(findings=_f(target="architect", severity="high"), passed=False,
+                                       assessments=2, limit=3, current_digest="B", history=history)
+    assert target == "architect"
+    target, history = _repair_decision(findings=_f(), passed=False, assessments=3, limit=3,
+                                       current_digest="A", history=history)
+    assert target == "", "returning to an already assessed draft must stop the cycle"
+
+
+def test_retry_limits_allow_at_most_0_1_and_3_corrections() -> None:
+    from sowsprint.agents.nodes import _repair_decision
+
+    for limit, corrections in ((0, 0), (1, 1), (3, 3)):
+        allowed = 0
+        for assessment in range(1, 6):
+            target, _ = _repair_decision(findings=_f(), passed=False, assessments=assessment, limit=limit,
+                                         current_digest=f"digest-{assessment}", history=[])
+            allowed += bool(target)
+        assert allowed == corrections, f"limit {limit} permitted {allowed} corrections"
+
+
+def test_a_passing_audit_never_requests_a_correction() -> None:
+    from sowsprint.agents.nodes import _repair_decision
+
+    target, _ = _repair_decision(findings=_f(), passed=True, assessments=1, limit=3,
+                                 current_digest="A", history=[])
+    assert target == ""

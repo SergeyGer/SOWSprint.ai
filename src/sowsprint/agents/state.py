@@ -90,6 +90,7 @@ class GraphState(TypedDict, total=False):
     triage_rounds: int
     critique_attempts: int
     repair_target: str
+    repair_history: list[str]
     pending_questions: list[dict[str, Any]]
     approved: bool
     halt_reason: str
@@ -158,6 +159,7 @@ def initial_state(
         triage_rounds=0,
         critique_attempts=0,
         repair_target="",
+        repair_history=[],
         pending_questions=[],
         approved=False,
         halt_reason="",
