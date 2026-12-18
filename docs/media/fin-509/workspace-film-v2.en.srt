@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:05,952
+Contract work starts with a messy brief, and a reviewer who needs evidence, not a black box.
+
+2
+00:00:06,152 --> 00:00:13,064
+The Workspace keeps every case in one place: status, automated findings, and the outstanding action with its owner.
+
+3
+00:00:13,264 --> 00:00:20,464
+A delivery plan shows milestones, owners, dependencies and acceptance criteria on one twelve-week timeline.
+
+4
+00:00:20,664 --> 00:00:27,168
+Audit a contract against the approved reference documents. Every finding carries the sentence it rests on.
+
+5
+00:00:27,368 --> 00:00:35,288
+The reviewer records a decision for each finding. A correction stays open until it is resolved, or covered by an authorised exception.
+
+6
+00:00:35,488 --> 00:00:45,592
+Approval is bound to this exact revision. Nothing is provisioned; publication becomes eligible, and the review exports as PDF or editable Word.
+
+7
+00:00:45,792 --> 00:00:53,640
+SOWSprint.ai. Evidence-driven contract review, in the Workspace. Follow the project on GitHub.
