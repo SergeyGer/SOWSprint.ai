@@ -147,3 +147,45 @@ def test_recording_a_correction_outcome_unlocks_approval_and_persists(browser) -
     finally:
         for suffix in ("", "-wal", "-shm"):
             pathlib.Path(str(ledger) + suffix).unlink(missing_ok=True)
+
+
+def _reset_run_ledger() -> None:
+    import pathlib
+
+    for suffix in ("", "-wal", "-shm"):
+        (pathlib.Path("data") / ("review_workflow.db" + suffix)).unlink(missing_ok=True)
+
+
+def test_every_decision_is_recorded_in_the_browser_then_approval_makes_publication_eligible(browser) -> None:
+    """The full Workspace loop on a real pending run: decide every finding in the UI, approve, become eligible."""
+    import re
+
+    _reset_run_ledger()
+    try:
+        page = _open(browser, "/Run_Approval", 1440)
+        text = page.inner_text("body")
+        if "No run is waiting for approval" in text:
+            pytest.skip("NOT RUN: no pending run with a saved revision (run scripts/pending_run_demo.py first)")
+        ids = sorted({int(m) for m in re.findall(r"F-(\d+)", text)})
+        assert ids, "no findings shown for the pending run"
+        for number in ids:
+            page.locator('[data-testid="stSelectbox"]').nth(1).click()
+            page.wait_for_timeout(2000)
+            page.locator('[role="option"]').filter(has_text=f"F-{number}").first.wait_for(timeout=15000)
+            page.locator('[role="option"]').filter(has_text=f"F-{number}").first.click()
+            page.wait_for_timeout(1000)
+            page.get_by_label("Reviewer name").first.fill("Maya Chen")
+            page.get_by_role("button", name="Record decision").click()
+            page.wait_for_timeout(3000)
+
+        text = page.inner_text("body")
+        assert "Review complete" in text, "not every finding was recorded through the interface"
+        assert page.get_by_role("button", name="Approve this revision").count() == 1
+        page.get_by_role("button", name="Approve this revision").click()
+        page.wait_for_timeout(4000)
+        done = page.inner_text("body")
+        assert "Publication eligible" in done
+        assert "Approved for this revision" in done
+        page.close()
+    finally:
+        _reset_run_ledger()
