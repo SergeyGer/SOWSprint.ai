@@ -181,6 +181,7 @@ class TestRouting:
                 ],
             },
             "critique_attempts": 1,
+            "repair_target": NodeName.LEGAL.value,
         }
         assert routers["after_critic"](state) == "legal"
 
@@ -198,6 +199,7 @@ class TestRouting:
                 ],
             },
             "critique_attempts": 1,
+            "repair_target": NodeName.ARCHITECT.value,
         }
         assert routers["after_critic"](state) == "architect"
 
