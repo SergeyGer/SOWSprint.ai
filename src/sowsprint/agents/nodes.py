@@ -447,7 +447,7 @@ class AgentNodes:
         is_repair = (
             isinstance(critique, dict)
             and not critique.get("passed", True)
-            and str(state.get("repair_target")) == NodeName.LEGAL.value
+            and str(state.get("repair_target")) in (NodeName.LEGAL.value, NodeName.ARCHITECT.value)
         )
 
         # --- retrieval ---------------------------------------------------------
@@ -522,6 +522,23 @@ class AgentNodes:
         }
 
     # ------------------------------------------------------------------ critic
+    def _repair_target(self, report: Any, assessments: int) -> str:
+        """The responsible agent for the next correction, or empty when no correction is allowed now.
+
+        One decision, persisted in the state by the critic: the most severe high/critical finding owns the
+        route; the session's effective retry limit bounds it (0 = no correction, 1 = one, 3 = three).
+        """
+        if getattr(report, "passed", False) or assessments > int(self.settings.max_critic_retries):
+            return ""
+        findings = report.model_dump(mode="json").get("findings", [])
+        for finding in findings:
+            if str(finding.get("severity")) in ("high", "critical"):
+                candidate = str(finding.get("target_node") or NodeName.LEGAL.value)
+                if candidate == NodeName.ARCHITECT.value:
+                    return NodeName.ARCHITECT.value
+                return NodeName.LEGAL.value
+        return NodeName.LEGAL.value
+
     def critic(self, state: GraphState) -> dict[str, Any]:
         """Run the adversarial quality audit."""
         if self._halted(state):
@@ -720,6 +737,7 @@ class AgentNodes:
         return {
             "critique": report.model_dump(mode="json"),
             "critique_attempts": attempt + 1,
+            "repair_target": self._repair_target(report, attempt + 1),
             "stage": Stage.CRITIC.value,
             "status": RunStatus.RUNNING.value,
             "events": [
@@ -1161,27 +1179,20 @@ def make_routers() -> dict[str, Callable[[GraphState], str]]:
         return "end" if _terminal(state) else "critic"
 
     def after_critic(state: GraphState) -> str:
-        """Self-correction loop: failed audits bounce back to the responsible agent."""
+        """Self-correction loop: execute the target the critic already persisted in the state.
+
+        The critic decides once (with the session's retry limit) and writes `repair_target`; this router only
+        reads it -- no second decision and no global settings here.
+        """
         if _terminal(state):
             return "end"
-
-        critique = state.get("critique") or {}
-        passed = bool(critique.get("passed"))
-        attempts = int(state.get("critique_attempts", 0))
-
-        if passed:
+        if bool((state.get("critique") or {}).get("passed")):
             return "plan_tools"
-
-        if attempts <= int(get_settings().max_critic_retries):
-            # Route to the agent that owns the most severe blocking finding.
-            target = NodeName.LEGAL.value
-            for finding in critique.get("findings", []):
-                if finding.get("severity") in ("high", "critical"):
-                    target = finding.get("target_node", NodeName.LEGAL.value)
-                    break
-            return "architect" if target == NodeName.ARCHITECT.value else "legal"
-
-        # Repair budget exhausted: surface the residual risk instead of looping forever.
+        target = str(state.get("repair_target") or "")
+        if target == NodeName.ARCHITECT.value:
+            return "architect"
+        if target == NodeName.LEGAL.value:
+            return "legal"
         return "plan_tools"
 
     def after_plan_tools(state: GraphState) -> str:
