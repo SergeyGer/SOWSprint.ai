@@ -24,8 +24,10 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
-#: Decisions that close a finding without a further step.
-_RESOLVING = {"confirm_finding", "dismiss_with_reason", "mark_reviewed_with_reason"}
+#: Decisions that close a finding without a further step. **Confirming a finding is not one of them**: it agrees
+#: with the assessment and leaves the issue open until a corrected revision is verified or an authorised
+#: exception with justification is recorded.
+_RESOLVING = {"dismiss_with_reason", "mark_reviewed_with_reason"}
 
 #: The workflow kinds that may be approved. A contract audit is not one of them.
 APPROVABLE_WORKFLOWS = ("sow_draft",)
@@ -128,7 +130,9 @@ def summarise_workflow(*, finding_ids: list[str], decisions: dict[str, str],
         action = decisions.get(finding_id)
         if action is None or action == "refer_to_specialist":
             awaiting_decision.append(finding_id)
-        elif action == "request_correction":
+        elif action in ("confirm_finding", "request_correction"):
+            # Confirming or requesting a correction agrees the issue is real; it is resolved only by a verified
+            # correction or an authorised exception -- never by the decision alone.
             if finding_id in resolutions:
                 resolved.append(finding_id)
             else:
