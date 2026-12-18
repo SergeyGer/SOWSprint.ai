@@ -940,6 +940,12 @@ class ScopingSession:
         self._last_state = dict(result)
         interrupt_payload = _parse_interrupt(result) or self._pending_interrupt()
         self.last_outcome = self._to_outcome(result, interrupt_payload)
+        # R2.1: record the run as soon as it exists, so a run waiting at the approval gate (or for
+        # clarification) can be found and reviewed -- not only once a decision is taken.
+        try:
+            self._persist_run(self.last_outcome)
+        except Exception as exc:  # a store failure must not hide the outcome from the caller
+            log.error("session.run_not_persisted", run_id=self.run_id, error=str(exc))
         return self.last_outcome
 
     def _pending_interrupt(self) -> dict[str, Any] | None:
