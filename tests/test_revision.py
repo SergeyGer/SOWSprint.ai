@@ -382,3 +382,47 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         for _event in session.revise("Clarify the reporting goal."):
             pass
         assert session.last_outcome.critique is None, "an empty report must not verify a revision"
+
+
+class TestRestartAfterACorrection:
+    """AR-15: a restored session continues from the corrected revision; replay does not duplicate revisions."""
+
+    def test_a_restored_session_continues_from_the_corrected_revision(self, settings, mini_pipeline) -> None:
+        from sowsprint.agents import ScopingSession
+        from sowsprint.telemetry import tracker
+
+        session_id = "pytest-revision-restart"
+        tracker.drop_ledger(session_id)
+        offline = settings.model_copy(update={"llm_provider": "mock"})
+        session = ScopingSession(session_id, settings=offline, pipeline=mini_pipeline)
+        session.start(
+            """# Test Platform
+Build a React dashboard for 200 warehouse staff.
+Our goal is faster monthly reporting for operations.
+Delivery in 8 weeks. Integrate with SAP for shipment events.
+Success means 20 percent faster reporting. Budget: EUR 50k.""",
+            jurisdiction="EU",
+        )
+        for _event in session.revise("Clarify the reporting goal in clause 1."):
+            pass
+        corrected = session.last_outcome.sow
+        assert corrected is not None
+        store = session.settings.run_store
+
+        # a new process reads the run by its id
+        restored = ScopingSession.restore(session.run_id, settings=offline, pipeline=mini_pipeline,
+                                          session_id=session_id)
+        state = dict(restored.state)
+        assert int(state["draft_sow"]["revision"]) == int(corrected.revision), (
+            "the restored session must continue from the corrected document, not the initial draft"
+        )
+        assert state.get("critique") is not None
+
+        for _event in restored.revise("Clarify the delivery milestone dates."):
+            pass
+        next_doc = restored.last_outcome.sow
+        assert next_doc is not None and int(next_doc.revision) == int(corrected.revision) + 1
+        earlier = store.get_revision(session.run_id, corrected.revision)
+        later = store.get_revision(session.run_id, next_doc.revision)
+        assert earlier is not None and later is not None
+        assert earlier.snapshot_hash != later.snapshot_hash, "the next revision must not overwrite the earlier one"
