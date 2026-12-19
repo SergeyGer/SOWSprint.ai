@@ -1011,3 +1011,43 @@ class TestProgressStoppingEndToEnd:
         assert len(history) == 3, "A, B and the repeated A were assessed"
         assert history[0] == history[2], "the returned draft has the same content digest as A"
         assert state.get("repair_target") == "", "the cycle must not request another correction"
+
+
+class TestBudgetStopDuringRepair:
+    """AR-10: a session budget exhausted during repair stops the run within the cap (#323)."""
+
+    def test_budget_exhausted_on_the_repair_call_stops_without_approval_or_writes(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str
+    ) -> None:
+        from sowsprint.llm.base import BudgetExceededError
+
+        tracker.drop_ledger(session_id)
+        session = ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
+        critic = ScriptedCriticClient(session.nodes.critic_client, fail_times=1)
+        session.nodes.critic_client = critic
+
+        class BudgetOnRepair:
+            def __init__(self, inner) -> None:
+                self.inner = inner
+                self.legal_calls = 0
+
+            def __getattr__(self, name):
+                return getattr(self.inner, name)
+
+            def complete(self, messages, *, schema=None, **kwargs):
+                from sowsprint.models import SOWDocument
+
+                if schema is SOWDocument:
+                    self.legal_calls += 1
+                    if self.legal_calls >= 2:
+                        raise BudgetExceededError(spent=0.91, budget=0.50)
+                return self.inner.complete(messages, schema=schema, **kwargs)
+
+        session.nodes.client = BudgetOnRepair(session.nodes.client)
+        outcome = session.start(detailed_brief, jurisdiction="EU", auto_deploy=False)
+
+        assert outcome.status == RunStatus.BUDGET_EXCEEDED.value
+        assert outcome.halt_reason and "budget" in outcome.halt_reason.lower()
+        assert critic.critic_calls == 1, "the run must stop after the initial failed audit, without a further audit"
+        assert not outcome.awaiting_approval and not outcome.integrations, "no approval, no external writes"
+        assert outcome.sow is not None and outcome.critique is not None, "the last usable draft and report are kept"
