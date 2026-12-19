@@ -886,3 +886,44 @@ class TestPerNodeOutputBudgets:
 
         router = ModelRouter(session_id)
         assert router.max_tokens_for("something-new") >= router.settings.max_tokens
+
+
+class TestDeterministicConformanceInTheCritic:
+    """A passing judge cannot pass a formalisable blueprint violation (#327)."""
+
+    def test_a_generous_judge_cannot_pass_a_fifth_milestone(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str
+    ) -> None:
+        from sowsprint.review.conformance import expected_milestones
+
+        tracker.drop_ledger(session_id)
+        session = ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
+        session.start(detailed_brief, jurisdiction="EU", auto_deploy=False)
+        state = dict(session.state)
+        expected = expected_milestones(state.get("blueprint") or {})
+        assert expected, "the blueprint must define milestones for this test"
+        extra = f"M{len(expected) + 1}"
+        draft = {**state["draft_sow"], "clauses": [dict(c) for c in state["draft_sow"]["clauses"]]}
+        draft["clauses"][0]["body"] = draft["clauses"][0]["body"] + f" An additional milestone {extra} is added."
+        state["draft_sow"] = draft
+
+        class GenerousJudge:
+            def __init__(self, inner) -> None:
+                self.inner = inner
+
+            def complete(self, messages, *, schema=None, **kwargs):
+                response = self.inner.complete(messages, schema=schema, **kwargs)
+                if schema is CritiqueReport:
+                    response.parsed = CritiqueReport(
+                        passed=True, quality_score=0.95, grounding_ratio=1.0, hallucination_score=0.0,
+                        summary="Looks fine to me.", findings=[], repair_instructions=[], attempt=0,
+                    )
+                return response
+
+        session.nodes.critic_client = GenerousJudge(session.nodes.critic_client)
+        update = session.nodes.critic(state)
+        report = update["critique"]
+        assert report["passed"] is False, "a formalisable blueprint violation must fail the audit"
+        matching = [f for f in report["findings"] if extra in f["description"]]
+        assert matching, "the deterministic milestone violation is missing from the audit findings"
+        assert matching[0]["severity"] == "high" and matching[0]["category"] == "scope_drift"
