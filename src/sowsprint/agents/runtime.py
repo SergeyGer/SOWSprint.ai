@@ -780,7 +780,9 @@ class ScopingSession:
             })
         except Exception as exc:
             log.warning("revision.checkpoint_not_updated", run_id=self.run_id, error=str(exc))
-        self._persist_revision_candidate(self._last_state)
+        candidate_number = self._persist_revision_candidate(
+            self._last_state, parent_state=state, status="candidate"
+        )
         selection = select_revision(
             parent_document=state.get("draft_sow") or {},
             parent_critique=state.get("critique"),
@@ -788,6 +790,19 @@ class ScopingSession:
             candidate_critique=critique_payload,
             protected_terms_intact=True,
         )
+        if candidate_number is not None and self.store is not None:
+            try:
+                from dataclasses import replace as _replace
+
+                stored = self.store.get_revision(self.run_id, candidate_number)
+                if stored is not None:
+                    self.store.save_revision(_replace(
+                        stored,
+                        status="accepted" if selection.candidate_accepted else "rejected",
+                        reason=selection.decision.reason,
+                    ))
+            except Exception as exc:
+                log.warning("revision.status_not_recorded", run_id=self.run_id, error=str(exc))
         if not selection.candidate_accepted:
             log.warning("revision.candidate_rejected", run_id=self.run_id, reason=selection.decision.reason)
             self._last_state["draft_sow"] = selection.current_document
@@ -824,16 +839,18 @@ class ScopingSession:
         log.info("revision.locks_changed", locked=locked, clauses=changed)
         return changed
 
-    def _persist_revision_candidate(self, state: dict[str, Any]) -> None:
-        """Save a revised candidate as its own revision, with the fresh audit (or none) attached (§6)."""
+    def _persist_revision_candidate(self, state: dict[str, Any], *, parent_state: dict[str, Any] | None = None,
+                                    status: str = "audited") -> int | None:
+        """Save a revised candidate as its own revision, with the fresh audit and its lineage (§6, #322)."""
         store = self.store
         if store is None:
-            return
+            return None
         from ..storage.store import RevisionRecord
         from .nodes import _snapshot
 
         try:
             snapshot = _snapshot(state)
+            parent_digest = _snapshot(parent_state).digest if parent_state is not None else ""
             critique = state.get("critique") or {}
             store.save_revision(
                 RevisionRecord(
@@ -845,10 +862,16 @@ class ScopingSession:
                     plan_hash=snapshot.plan_hash,
                     mode=str(state.get("publication_mode") or self.settings.publication_mode),
                     destinations=list(snapshot.destinations),
+                    document=dict(state.get("draft_sow") or {}),
+                    parent_digest=parent_digest,
+                    audit_id=str(getattr(snapshot, "audit_id", "")),
+                    status=status,
                 )
             )
+            return int(snapshot.version)
         except Exception as exc:
             log.error("revision.candidate_not_persisted", run_id=self.run_id, error=str(exc))
+            return None
 
     def _render_artifacts(self, state: dict[str, Any], *, diff: SOWDiff | None = None) -> list[dict[str, Any]]:
         """Re-render deliverables for the current state, optionally with a diff."""
