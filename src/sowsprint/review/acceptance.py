@@ -79,3 +79,48 @@ def evaluate_candidate(
                                  new_findings, new_blockers)
     return CandidateDecision(True, f"removed {len(removed)} specific defect(s); no new blockers", removed,
                              persisting, new_findings, new_blockers)
+
+
+@dataclass(frozen=True)
+class RevisionSelection:
+    """Which document remains the current working revision after a candidate was audited (#322/#324)."""
+
+    decision: CandidateDecision
+    current_document: dict
+    current_critique: dict | None
+    candidate_accepted: bool
+
+
+def select_revision(
+    *,
+    parent_document: dict,
+    parent_critique: dict | None,
+    candidate_document: dict,
+    candidate_critique: dict | None,
+    protected_terms_intact: bool,
+    material_regression: bool = False,
+) -> RevisionSelection:
+    """Choose the current revision: the accepted candidate, or the parent when the candidate is rejected.
+
+    A candidate is never accepted without a fresh complete, non-degraded audit with a substantive summary. The
+    parent keeps its own critique; a rejected candidate is not made current, but the caller can still store it in
+    history with the decision's reason.
+    """
+    fresh = (
+        isinstance(candidate_critique, dict)
+        and "passed" in candidate_critique
+        and "findings" in candidate_critique
+        and not bool(candidate_critique.get("degraded"))
+        and bool(str(candidate_critique.get("summary") or "").strip())
+    )
+    decision = evaluate_candidate(
+        parent=list((parent_critique or {}).get("findings") or []),
+        candidate=list((candidate_critique or {}).get("findings") or []),
+        fresh_audit_complete=fresh,
+        audit_passed=bool((candidate_critique or {}).get("passed")) if fresh else False,
+        protected_terms_intact=protected_terms_intact,
+        material_regression=material_regression,
+    )
+    if decision.accepted:
+        return RevisionSelection(decision, candidate_document, candidate_critique, True)
+    return RevisionSelection(decision, parent_document, parent_critique, False)
