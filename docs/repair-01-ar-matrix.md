@@ -1,6 +1,6 @@
 # AI-REPAIR-01 — AR-01…AR-18 evidence matrix (#323)
 
-Statuses use PASS (observed passing assertions), PARTIAL (some required assertions covered), NOT RUN (not yet written/executed). Only observed passing assertions count. Run: `.venv/bin/python -m pytest tests/ -o addopts="" -q` (deterministic suite) — current full result: **1557 passed, 36 skipped**.
+Statuses use PASS (observed passing assertions), PARTIAL (some required assertions covered), NOT RUN (not yet written/executed). Only observed passing assertions count. Run: `.venv/bin/python -m pytest tests/ -o addopts="" -q` (deterministic suite) — current full result: **1558 passed, 36 skipped**.
 
 | ID | Requirement | Status | Evidence / gap |
 | :-- | :-- | :-- | :-- |
@@ -19,14 +19,14 @@ Statuses use PASS (observed passing assertions), PARTIAL (some required assertio
 | AR-13 | Required source absent/incompatible -> no fabricated citation; failed retrieval not silently reused | PARTIAL | grounding checks and citation verification exist and run before the verdict (#327); repair-specific missing-source scenario NOT RUN |
 | AR-14 | Edit of approved document/plan/destination invalidates stale approval and confirmation; second tab rejected | PASS | `test_review_workflow.py` (revision-bound approval, stale approval, changed content), `test_provisioning_confirmation.py` (stale confirmation), `test_release_2_1_blockers.py::test_a_stale_button_cannot_approve_a_changed_version` |
 | AR-15 | Restart after a correction and before the next audit resumes with correct target/limits; replay avoids duplicate revisions | PARTIAL | `test_revision.py` persistence and no-overwrite (#319); restart-at-that-exact-point test NOT RUN |
-| AR-16 | Repair cycle passes fresh audit -> stop at human review; no synthetic decision/approval; zero writes | PARTIAL | Candidate Acceptance separates acceptance from approval (#324); live auto-deploy never permitted by router; no full repair-pass-to-human-review end-to-end test with write counting |
+| AR-16 | Repair cycle passes fresh audit -> stop at human review; no synthetic decision/approval; zero writes | PASS | `test_agents_graph.py::TestRepairPassStopsAtHumanReview`: one failed audit, one fresh passing assessment of the repaired candidate, run stops at `awaiting_approval`; no `approved` in state, no approval in the Workspace ledger, no integrations, plan prepared for the human |
 | AR-17 | Human approval missing/stale blocks publication through Workspace, legacy Chainlit, scripts | PASS | `test_review_workflow.py`, `test_sow_review.py` (legacy cannot bypass, stale revision), `test_provisioning_resume`/`test_release_2_1_blockers` (publication decision required); Workspace UI disabled state in `test_workspace_pages.py` |
 | AR-18 | Approval without current confirmation blocks integrations; confirmation must match revision/destinations | PASS | `test_release_2_1_blockers.py::test_live_provisioning_needs_the_explicit_confirmation`; `test_provisioning_confirmation.py`; `test_workspace_pages.py` full loop (approval -> separate confirmation) |
 
 ## Summary
 
-* **PASS:** AR-01, AR-02, AR-04, AR-05, AR-07, AR-08, AR-09, AR-10, AR-11, AR-14, AR-17, AR-18 (12)
-* **PARTIAL:** AR-03, AR-06, AR-12, AR-13, AR-15, AR-16 (6)
+* **PASS:** AR-01, AR-02, AR-04, AR-05, AR-07, AR-08, AR-09, AR-10, AR-11, AR-14, AR-16, AR-17, AR-18 (13)
+* **PARTIAL:** AR-03, AR-06, AR-12, AR-13, AR-15 (5)
 * **NOT RUN:** none (0)
 
 The live-testing admission criterion is **18 of 18 PASS**; the deterministic implementation is not yet at that gate. Next: the partial/not-run items and the wiring of Targeted Clause Repair + Candidate Acceptance + revision history (#322, #325, #326, #324) into the cycle.
