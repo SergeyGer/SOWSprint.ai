@@ -1051,3 +1051,30 @@ class TestBudgetStopDuringRepair:
         assert critic.critic_calls == 1, "the run must stop after the initial failed audit, without a further audit"
         assert not outcome.awaiting_approval and not outcome.integrations, "no approval, no external writes"
         assert outcome.sow is not None and outcome.critique is not None, "the last usable draft and report are kept"
+
+
+class TestRepairPassStopsAtHumanReview:
+    """AR-16: a repair cycle that passes its fresh audit stops at human review; no synthetic approval, no writes."""
+
+    def test_a_passing_repair_cycle_stops_at_the_approval_gate_without_decisions_or_writes(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str
+    ) -> None:
+        tracker.drop_ledger(session_id)
+        session = ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
+        critic = ScriptedCriticClient(session.nodes.critic_client, fail_times=1)
+        session.nodes.critic_client = critic
+
+        outcome = session.start(detailed_brief, jurisdiction="EU", auto_deploy=False)
+
+        assert critic.critic_calls == 2, "one failed audit and one fresh assessment of the repaired candidate"
+        assert outcome.awaiting_approval, "a passing repair must stop at the human review gate"
+        assert (outcome.critique is not None and outcome.critique.passed), "the fresh audit passed the candidate"
+        state = dict(session.state)
+        assert not state.get("approved"), "no synthetic approval may be recorded by the repair cycle"
+        assert not outcome.integrations, "no external write during or after the repair cycle"
+        assert outcome.tool_calls, "the plan is prepared for the human to review"
+        from sowsprint.review.workflow import ApprovalLedger
+
+        assert ApprovalLedger(session.settings.run_store).approvals(session.run_id) == [], (
+            "the repair cycle must not write an approval for the run"
+        )
