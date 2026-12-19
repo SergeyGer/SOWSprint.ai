@@ -39,3 +39,18 @@ def test_a_legacy_revisions_table_gets_the_new_columns(tmp_path) -> None:
                                        audit_id="aud-1", status="candidate"))
     saved = store.get_revision("new", 1)
     assert saved is not None and saved.document == {"a": 1} and saved.audit_id == "aud-1"
+
+
+def test_a_later_save_without_history_fields_does_not_wipe_them(tmp_path) -> None:
+    store = RunStore.sqlite(str(tmp_path / "runs.db"))
+    store.save_revision(RevisionRecord(
+        run_id="run-1", number=1, snapshot_hash="digest-a", document={"title": "SOW"},
+        audit_id="audit-1", status="audited", reason="initial",
+    ))
+    # the approval node saves the same revision with the final snapshot digest but no history fields
+    store.save_revision(RevisionRecord(run_id="run-1", number=1, snapshot_hash="digest-b"))
+    stored = store.get_revision("run-1", 1)
+    assert stored is not None
+    assert stored.snapshot_hash == "digest-b", "the snapshot digest is updated"
+    assert stored.document == {"title": "SOW"}, "the document history is kept"
+    assert stored.audit_id == "audit-1" and stored.status == "audited" and stored.reason == "initial"
