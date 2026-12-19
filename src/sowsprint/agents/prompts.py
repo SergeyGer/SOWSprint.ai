@@ -123,13 +123,20 @@ Return only the JSON object described by the schema."""
 def build_architect_messages(
     scope: dict[str, Any],
     repair_instructions: list[str] | None = None,
+    previous_plan: dict[str, Any] | None = None,
 ) -> list[Message]:
-    """Messages for the Architect node."""
+    """Messages for the Architect node (AR-03: a repair request carries the previous plan and instructions)."""
     blocks = [
         "Design the delivery plan for this validated scope.",
         "",
         render_tagged("scope", scope),
     ]
+    if previous_plan:
+        blocks += [
+            "",
+            "Your previous plan is below. Change only what the audit requires and keep everything else:",
+            render_tagged("previous_plan", previous_plan),
+        ]
     if repair_instructions:
         blocks += [
             "",

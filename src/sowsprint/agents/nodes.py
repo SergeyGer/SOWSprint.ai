@@ -391,7 +391,10 @@ class AgentNodes:
             repair = [str(item) for item in critique.get("repair_instructions", [])]
 
         try:
-            messages = build_architect_messages(state.get("scope") or {}, repair_instructions=repair)
+            messages = build_architect_messages(
+                state.get("scope") or {}, repair_instructions=repair,
+                previous_plan=state.get("blueprint") if repair else None,
+            )
             response = self.client.complete(
                 messages,
                 schema=TechnicalBlueprint,

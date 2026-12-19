@@ -1078,3 +1078,66 @@ class TestRepairPassStopsAtHumanReview:
         assert ApprovalLedger(session.settings.run_store).approvals(session.run_id) == [], (
             "the repair cycle must not write an approval for the run"
         )
+
+
+class TestArchitectRepairCapture:
+    """AR-03: the Architect receives the previous plan and the repair instructions through the node (#323)."""
+
+    def test_the_architect_repair_call_carries_the_previous_plan_and_instructions(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str
+    ) -> None:
+        from sowsprint.models import TechnicalBlueprint
+
+        tracker.drop_ledger(session_id)
+        session = ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
+        inner = session.nodes.critic_client
+
+        class PlanDefectCritic:
+            def __init__(self, inner) -> None:
+                self.inner = inner
+                self.calls = 0
+
+            def __getattr__(self, name):
+                return getattr(self.inner, name)
+
+            def complete(self, messages, *, schema=None, **kwargs):
+                response = self.inner.complete(messages, schema=schema, **kwargs)
+                if schema is CritiqueReport and self.calls == 0:
+                    self.calls += 1
+                    response.parsed = CritiqueReport(
+                        passed=False, quality_score=0.3, grounding_ratio=0.1, hallucination_score=0.0,
+                        summary="plan defect", attempt=0,
+                        findings=[CriticFinding(
+                            category=FindingCategory.SCOPE_DRIFT, severity=Severity.HIGH,
+                            location="milestones", description="Milestone dependency conflict.",
+                            remediation="Reorder the milestones.", target_node=NodeName.ARCHITECT,
+                        )],
+                        repair_instructions=["Reorder M2 and M3 dependencies."],
+                    )
+                return response
+
+        session.nodes.critic_client = PlanDefectCritic(inner)
+
+        class Capture:
+            def __init__(self, inner) -> None:
+                self.inner = inner
+                self.calls: list[tuple[object, str]] = []
+
+            def __getattr__(self, name):
+                return getattr(self.inner, name)
+
+            def complete(self, messages, *, schema=None, **kwargs):
+                text = "\n".join(str(getattr(m, "content", m)) for m in messages)
+                self.calls.append((schema, text))
+                return self.inner.complete(messages, schema=schema, **kwargs)
+
+        capture = Capture(session.nodes.client)
+        session.nodes.client = capture
+        session.start(detailed_brief, jurisdiction="EU", auto_deploy=True)
+
+        architect = [text for schema, text in capture.calls if schema is TechnicalBlueprint]
+        assert len(architect) >= 2, "the Architect must run again after the plan defect"
+        assert "previous_plan" not in architect[0], "the initial plan is not a repair request"
+        repair = architect[1]
+        assert "previous_plan" in repair, "the repair request omits the previous plan"
+        assert "Reorder M2 and M3 dependencies." in repair, "the repair request omits the instructions"
