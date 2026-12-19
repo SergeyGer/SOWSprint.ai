@@ -745,7 +745,10 @@ class ScopingSession:
             }
             audit_update = self.nodes.critic(audited_state)
             audit_events = list(audit_update.get("events") or [])
-            critique_payload = audit_update.get("critique", critique_payload)
+            # AR-11: only a complete, non-degraded fresh report can verify the new revision; an invalid or
+            # degraded audit leaves it unverified and never inherits the previous pass.
+            fresh = audit_update.get("critique") or None
+            critique_payload = None if (fresh is not None and bool(fresh.get("degraded"))) else fresh
         except Exception as exc:
             log.warning("revision.audit_failed", error=str(exc))
             # A new revision starts unverified: an unavailable audit must never leave the previous pass on it.
