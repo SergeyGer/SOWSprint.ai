@@ -786,10 +786,10 @@ class AgentNodes:
             "critique": report.model_dump(mode="json"),
             "critique_attempts": attempt + 1,
             "repair_target": self._repair_target(
-                report, attempt + 1, _snapshot(state).digest, state.get("repair_history") or []
+                report, attempt + 1, _content_digest(state), state.get("repair_history") or []
             )[0],
             "repair_history": self._repair_target(
-                report, attempt + 1, _snapshot(state).digest, state.get("repair_history") or []
+                report, attempt + 1, _content_digest(state), state.get("repair_history") or []
             )[1],
             "stage": Stage.CRITIC.value,
             "status": RunStatus.RUNNING.value,
@@ -1172,6 +1172,22 @@ def _audit_degraded(state: GraphState) -> bool:
     """True when the audit fell back and its findings cannot be trusted."""
     critique = state.get("critique")
     return bool(isinstance(critique, dict) and critique.get("degraded"))
+
+
+def _content_digest(state: GraphState) -> str:
+    """Digest of the document content for progress/cycle detection (AI-REPAIR-01 AR-07/AR-08).
+
+    The revision counter and generation timestamp are excluded: a candidate that changes only those is the same
+    content, and an A -> B -> A cycle must be recognised even though each repair bumps the revision.
+    """
+    import hashlib
+    import json
+
+    sow = dict(state.get("draft_sow") or {})
+    sow.pop("revision", None)
+    sow.pop("generated_at", None)
+    basis = json.dumps({"sow": sow, "blueprint": state.get("blueprint") or {}}, sort_keys=True, default=str)
+    return hashlib.sha256(basis.encode("utf-8")).hexdigest()
 
 
 def _audit_id(*, sow: Any, backlog: Any, calls: list[Any], destinations: list[str], version: int) -> str:
