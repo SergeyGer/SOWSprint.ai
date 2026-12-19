@@ -91,3 +91,16 @@ def test_a_structured_edit_without_supporting_evidence_is_rejected() -> None:
             "supporting_evidence": "   ",
         }])
     assert "supporting_evidence" in str(error.value)
+
+
+def test_multiple_edits_are_verified_without_treating_each_other_as_collateral() -> None:
+    first = _edit(target_clause_id="3.1")
+    second = _edit(finding_id="F-2", target_clause_id="9.1", original_text="Personal data is not processed.",
+                   required_correction="Only aggregated data is processed.",
+                   proposed_replacement="Only aggregated operational data is processed.",
+                   supporting_evidence="Brief: aggregated reporting only.")
+    candidate, verifications = apply_edits(PARENT, [first, second])
+    assert [v.verified for v in verifications] == [True, True]
+    assert "refresh proof inside M4" in candidate["clauses"][0]["body"]
+    assert "Only aggregated operational data" in candidate["clauses"][2]["body"]
+    assert candidate["clauses"][1] == PARENT["clauses"][1]
