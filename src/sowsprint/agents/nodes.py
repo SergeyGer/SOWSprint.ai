@@ -1228,7 +1228,7 @@ def _snapshot(state: GraphState) -> Snapshot:
         }
     )
     blueprint = state.get("blueprint") or {}
-    version = int((state.get("draft_sow") or {}).get("revision") or 1)
+    version = int((state.get("draft_sow") or {}).get("revision") or 0) + 1
     return Snapshot.build(
         sow=state.get("draft_sow"),
         backlog=blueprint,
