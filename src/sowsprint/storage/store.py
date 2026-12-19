@@ -74,6 +74,11 @@ SCHEMA: tuple[str, ...] = (
         mode          TEXT NOT NULL DEFAULT 'dry_run',
         destinations  TEXT NOT NULL DEFAULT '[]',
         artifacts     TEXT NOT NULL DEFAULT '[]',
+        document      TEXT NOT NULL DEFAULT '{}',
+        parent_digest TEXT NOT NULL DEFAULT '',
+        audit_id      TEXT NOT NULL DEFAULT '',
+        status        TEXT NOT NULL DEFAULT '',
+        reason        TEXT NOT NULL DEFAULT '',
         created_at    TEXT NOT NULL,
         PRIMARY KEY (run_id, number)
     )
@@ -196,6 +201,12 @@ class RevisionRecord:
     mode: str = "dry_run"
     destinations: list[str] = field(default_factory=list)
     artifacts: list[str] = field(default_factory=list)
+    # Revision history (#322): the audited document itself, its parent and the audit/decision link.
+    document: dict[str, Any] = field(default_factory=dict)
+    parent_digest: str = ""
+    audit_id: str = ""
+    status: str = ""
+    reason: str = ""
     created_at: str = field(default_factory=utcnow)
 
 
@@ -351,6 +362,11 @@ class RunStore:
         """
         additions = (
             ("runs", "customer_scope", "TEXT NOT NULL DEFAULT ''"),
+            ("revisions", "document", "TEXT NOT NULL DEFAULT '{}'"),
+            ("revisions", "parent_digest", "TEXT NOT NULL DEFAULT ''"),
+            ("revisions", "audit_id", "TEXT NOT NULL DEFAULT ''"),
+            ("revisions", "status", "TEXT NOT NULL DEFAULT ''"),
+            ("revisions", "reason", "TEXT NOT NULL DEFAULT ''"),
         )
         for table, column, definition in additions:
             try:
@@ -443,7 +459,8 @@ class RunStore:
     def save_revision(self, revision: RevisionRecord) -> None:
         columns = [
             "run_id", "number", "snapshot_hash", "audit_passed", "audit_report",
-            "plan_hash", "mode", "destinations", "artifacts", "created_at",
+            "plan_hash", "mode", "destinations", "artifacts", "document",
+            "parent_digest", "audit_id", "status", "reason", "created_at",
         ]
         values = [
             revision.run_id,
@@ -455,12 +472,21 @@ class RunStore:
             revision.mode,
             json.dumps(revision.destinations),
             json.dumps(revision.artifacts),
+            json.dumps(revision.document, sort_keys=True, default=str),
+            revision.parent_digest,
+            revision.audit_id,
+            revision.status,
+            revision.reason,
             revision.created_at,
         ]
         placeholders = ", ".join(self._dialect.placeholder for _ in columns)
+        updates = ", ".join(
+            f"{column} = EXCLUDED.{column}" for column in columns
+            if column not in ("run_id", "number", "created_at")
+        )
         sql = self._sql(
             f"INSERT INTO revisions ({', '.join(columns)}) VALUES ({placeholders}) "
-            "ON CONFLICT (run_id, number) DO UPDATE SET snapshot_hash = EXCLUDED.snapshot_hash"
+            f"ON CONFLICT (run_id, number) DO UPDATE SET {updates}"
         )
         with self._cursor() as cursor:
             cursor.execute(sql, values)
@@ -479,6 +505,7 @@ class RunStore:
         data["audit_report"] = json.loads(data["audit_report"])
         data["destinations"] = json.loads(data["destinations"])
         data["artifacts"] = json.loads(data["artifacts"])
+        data["document"] = json.loads(data.get("document") or "{}")
         return RevisionRecord(**data)
 
     # -------------------------------------------------------------- decisions
