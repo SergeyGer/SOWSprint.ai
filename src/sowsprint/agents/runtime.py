@@ -706,7 +706,7 @@ class ScopingSession:
         parent_number = int(current.revision)
         if self.store is not None:
             try:
-                parent_number = max(parent_number, int(self.store.latest_revision_number(self.run_id) or 0))
+                parent_number = max(parent_number, int(self.store.latest_revision_number(self.run_id) or 0) - 1)
             except Exception as exc:
                 log.warning("revision.latest_number_unavailable", error=str(exc))
         revised.revision = parent_number + 1
