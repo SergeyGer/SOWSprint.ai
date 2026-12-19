@@ -64,3 +64,52 @@ def test_a_passing_fresh_audit_accepts_a_clean_candidate() -> None:
     decision = _evaluate([], audit_passed=True)
     assert decision.accepted
     assert decision.removed and decision.new_findings == ()
+
+
+def test_select_revision_keeps_the_parent_when_the_candidate_is_rejected() -> None:
+    from sowsprint.review.acceptance import select_revision
+
+    parent_doc = {"title": "parent", "revision": 1}
+    candidate_doc = {"title": "candidate", "revision": 2}
+    parent_critique = {"passed": False, "findings": PARENT, "summary": "parent audit"}
+    worse = [*FIXED, {"severity": "high", "location": "9.2", "description": "new contradiction"}]
+    selection = select_revision(
+        parent_document=parent_doc, parent_critique=parent_critique,
+        candidate_document=candidate_doc, candidate_critique={"passed": False, "findings": worse, "summary": "fresh"},
+        protected_terms_intact=True,
+    )
+    assert not selection.candidate_accepted
+    assert selection.current_document == parent_doc, "the rejected candidate must not become current"
+    assert selection.current_critique == parent_critique
+    assert selection.decision.new_blockers
+
+
+def test_select_revision_accepts_a_candidate_with_a_fresh_clean_or_improving_audit() -> None:
+    from sowsprint.review.acceptance import select_revision
+
+    parent_doc = {"title": "parent", "revision": 1}
+    candidate_doc = {"title": "candidate", "revision": 2}
+    parent_critique = {"passed": False, "findings": PARENT, "summary": "parent audit"}
+    selection = select_revision(
+        parent_document=parent_doc, parent_critique=parent_critique,
+        candidate_document=candidate_doc,
+        candidate_critique={"passed": False, "findings": FIXED, "summary": "fresh full audit"},
+        protected_terms_intact=True,
+    )
+    assert selection.candidate_accepted
+    assert selection.current_document == candidate_doc
+    assert selection.current_critique["summary"] == "fresh full audit"
+
+
+def test_select_revision_requires_a_complete_fresh_audit() -> None:
+    from sowsprint.review.acceptance import select_revision
+
+    parent_doc = {"title": "parent", "revision": 1}
+    selection = select_revision(
+        parent_document=parent_doc, parent_critique={"passed": False, "findings": PARENT, "summary": "parent"},
+        candidate_document={"title": "candidate", "revision": 2},
+        candidate_critique={"passed": True, "findings": [], "summary": "   "},
+        protected_terms_intact=True,
+    )
+    assert not selection.candidate_accepted
+    assert selection.current_document == parent_doc
