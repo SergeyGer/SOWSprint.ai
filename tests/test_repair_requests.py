@@ -98,8 +98,13 @@ def test_a_passing_audit_never_requests_a_correction() -> None:
 def test_audit_id_is_stable_for_the_same_revision_content_and_changes_with_it() -> None:
     from sowsprint.agents.nodes import _audit_id
 
-    base = dict(sow={"title": "Operations Analytics Dashboard", "revision": 1}, backlog={"milestones": ["M1"]},
-                calls=[{"tool": "create_jira_project"}], destinations=["jira"], version=1)
+    base = {
+        "sow": {"title": "Operations Analytics Dashboard", "revision": 1},
+        "backlog": {"milestones": ["M1"]},
+        "calls": [{"tool": "create_jira_project"}],
+        "destinations": ["jira"],
+        "version": 1,
+    }
     first = _audit_id(**base)
     assert first == _audit_id(**base), "the same content and revision must produce the same audit id"
     assert first.startswith("audit-") and len(first) == 22
