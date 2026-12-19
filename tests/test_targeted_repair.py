@@ -79,3 +79,15 @@ def test_per_finding_verification_detects_an_ignored_edit_and_collateral_damage(
     # a candidate that ignored the edit fails verification
     ignored = verify_edit(PARENT, PARENT, edit)
     assert not ignored.verified and "replacement is absent" in ignored.reason
+
+
+def test_a_structured_edit_without_supporting_evidence_is_rejected() -> None:
+    from sowsprint.review.repair import parse_repair_edits
+
+    with pytest.raises(RepairError) as error:
+        parse_repair_edits([{
+            "finding_id": "F-1", "target_clause_id": "3.1", "original_text": "four milestones",
+            "required_correction": "keep four", "proposed_replacement": "four milestones",
+            "supporting_evidence": "   ",
+        }])
+    assert "supporting_evidence" in str(error.value)

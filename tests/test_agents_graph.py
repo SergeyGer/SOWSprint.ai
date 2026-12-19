@@ -1211,3 +1211,43 @@ class TestMissingCommercialDecision:
         )
         state = dict(session.state)
         assert not state.get("draft_sow"), "no invented term or draft before the answer"
+
+
+class TestMissingSourceInRepair:
+    """AR-13: a failed retrieval during repair is marked unavailable; old evidence is not silently reused (#323)."""
+
+    def test_a_failed_retrieval_is_explicit_and_the_old_evidence_is_not_reused(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str, monkeypatch
+    ) -> None:
+        tracker.drop_ledger(session_id)
+        session = ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
+        session.start(detailed_brief, jurisdiction="EU", auto_deploy=False)
+        state = dict(session.state)
+        state["repair_target"] = NodeName.LEGAL.value
+        state["critique"] = {"passed": False, "findings": [], "repair_instructions": ["Fix the clause."]}
+        state["evidence"] = "OLD-EVIDENCE-MARKER that must not be reused"
+
+        class Capture:
+            def __init__(self, inner) -> None:
+                self.inner = inner
+                self.calls: list[str] = []
+
+            def __getattr__(self, name):
+                return getattr(self.inner, name)
+
+            def complete(self, messages, *, schema=None, **kwargs):
+                self.calls.append("\n".join(str(getattr(m, "content", m)) for m in messages))
+                return self.inner.complete(messages, schema=schema, **kwargs)
+
+        capture = Capture(session.nodes.client)
+        session.nodes.client = capture
+
+        def unavailable(*_args, **_kwargs):
+            raise RuntimeError("retrieval backend offline")
+
+        monkeypatch.setattr(session.nodes.pipeline, "retrieve_for_scope", unavailable)
+        update = session.nodes.legal(state)
+        assert update.get("draft_sow"), "the repair should still be attempted with an explicit unavailable marker"
+        legal_request = next(text for text in capture.calls if "Statement of Work" in text or "previous_draft" in text)
+        assert "(retrieval unavailable)" in legal_request
+        assert "OLD-EVIDENCE-MARKER" not in legal_request, "an earlier evidence block was silently reused"

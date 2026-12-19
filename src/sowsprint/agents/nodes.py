@@ -469,7 +469,9 @@ class AgentNodes:
             retrieval_diag = result.diagnostics.as_dict() if result.diagnostics else {}
         except Exception as exc:
             log.warning("legal.retrieval_failed", error=str(exc))
-            evidence = evidence or "(retrieval unavailable)"
+            # AR-13: a failed retrieval must never fall back to the evidence of an earlier step; the request
+            # carries an explicit unavailable marker instead, and no citation may be invented.
+            evidence = "(retrieval unavailable)"
 
         # --- drafting ----------------------------------------------------------
         try:

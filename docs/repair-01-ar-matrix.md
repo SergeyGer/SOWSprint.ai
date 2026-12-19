@@ -1,6 +1,6 @@
 # AI-REPAIR-01 — AR-01…AR-18 evidence matrix (#323)
 
-Statuses use PASS (observed passing assertions), PARTIAL (some required assertions covered), NOT RUN (not yet written/executed). Only observed passing assertions count. Run: `.venv/bin/python -m pytest tests/ -o addopts="" -q` (deterministic suite) — current full result: **1563 passed, 36 skipped**.
+Statuses use PASS (observed passing assertions), PARTIAL (some required assertions covered), NOT RUN (not yet written/executed). Only observed passing assertions count. Run: `.venv/bin/python -m pytest tests/ -o addopts="" -q` (deterministic suite) — current full result: **1565 passed, 36 skipped**.
 
 | ID | Requirement | Status | Evidence / gap |
 | :-- | :-- | :-- | :-- |
@@ -16,7 +16,7 @@ Statuses use PASS (observed passing assertions), PARTIAL (some required assertio
 | AR-10 | Session budget exhausted during repair | PASS | `test_agents_graph.py::TestBudgetStopDuringRepair`: the repair call raises `BudgetExceededError`; the run ends `budget_exceeded`, the initial failed audit is the only critic call, no approval, no external writes, the last usable draft and report are kept |
 | AR-11 | Edited passing draft fails audit; exception/empty/invalid/degraded fallback cannot inherit a pass | PASS | `test_revision.py::TestFailedReauditCannotInheritAPass` (exception, missing critique, degraded, empty/summaryless report); fresh report required in `revise()` |
 | AR-12 | Missing commercial or scope decision -> clarification with the disputed field identified; no invented term, no locked-clause change | PASS | `test_agents_graph.py::TestMissingCommercialDecision`: a brief without a budget stops at clarification, asks a question naming the budget/price/cost field and drafts nothing; repair can only run after the scope passed this gate |
-| AR-13 | Required source absent/incompatible -> no fabricated citation; failed retrieval not silently reused | PARTIAL | grounding checks and citation verification exist and run before the verdict (#327); repair-specific missing-source scenario NOT RUN |
+| AR-13 | Required source absent/incompatible -> no fabricated citation; failed retrieval not silently reused | PASS | node-level `test_agents_graph.py::TestMissingSourceInRepair`: retrieval raises during repair, the request carries `(retrieval unavailable)` and not the earlier evidence block; structured edits must carry non-empty supporting evidence (`test_targeted_repair.py`); grounding measured and citation checks run before the verdict (#327) |
 | AR-14 | Edit of approved document/plan/destination invalidates stale approval and confirmation; second tab rejected | PASS | `test_review_workflow.py` (revision-bound approval, stale approval, changed content), `test_provisioning_confirmation.py` (stale confirmation), `test_release_2_1_blockers.py::test_a_stale_button_cannot_approve_a_changed_version` |
 | AR-15 | Restart after a correction resumes from the corrected document with correct target/limits; replay avoids duplicate revisions | PASS | `test_revision.py::TestRestartAfterACorrection`: a restored session reads the corrected revision and its critique, the next revision is N+1, the earlier revision keeps its digest; persistence/no-overwrite from #314/#319 |
 | AR-16 | Repair cycle passes fresh audit -> stop at human review; no synthetic decision/approval; zero writes | PASS | `test_agents_graph.py::TestRepairPassStopsAtHumanReview`: one failed audit, one fresh passing assessment of the repaired candidate, run stops at `awaiting_approval`; no `approved` in state, no approval in the Workspace ledger, no integrations, plan prepared for the human |
@@ -25,8 +25,8 @@ Statuses use PASS (observed passing assertions), PARTIAL (some required assertio
 
 ## Summary
 
-* **PASS:** AR-01, AR-02, AR-03, AR-04, AR-05, AR-06, AR-07, AR-08, AR-09, AR-10, AR-11, AR-12, AR-14, AR-15, AR-16, AR-17, AR-18 (17)
-* **PARTIAL:** AR-13 (1)
+* **PASS:** AR-01..AR-18 (18 of 18)
+* **PARTIAL:** none (0)
 * **NOT RUN:** none (0)
 
-The live-testing admission criterion is **18 of 18 PASS**; the deterministic implementation is not yet at that gate. Next: the partial/not-run items and the wiring of Targeted Clause Repair + Candidate Acceptance + revision history (#322, #325, #326, #324) into the cycle.
+The deterministic suite now reports **18 of 18 PASS**. The admission criteria still include the remaining engineering work: wiring Targeted Clause Repair + Candidate Acceptance + revision history (#322, #325, #326, #324) into the cycle, the concrete examples (at least three defect types repaired targetedly, one rejected worsening candidate, one correct no-progress stop, revision comparison, zero automatic external writes) and the readiness report with a cost estimate. A new live budget has not been requested.
