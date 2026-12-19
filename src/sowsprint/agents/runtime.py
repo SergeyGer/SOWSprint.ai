@@ -748,6 +748,14 @@ class ScopingSession:
             # AR-11: only a complete, non-degraded fresh report can verify the new revision; an invalid or
             # degraded audit leaves it unverified and never inherits the previous pass.
             fresh = audit_update.get("critique") or None
+            # AR-11: an empty/incomplete report cannot verify a revision either.
+            if fresh is not None and (
+                not isinstance(fresh, dict)
+                or "passed" not in fresh
+                or "findings" not in fresh
+                or not str(fresh.get("summary") or "").strip()
+            ):
+                fresh = None
             critique_payload = None if (fresh is not None and bool(fresh.get("degraded"))) else fresh
         except Exception as exc:
             log.warning("revision.audit_failed", error=str(exc))
