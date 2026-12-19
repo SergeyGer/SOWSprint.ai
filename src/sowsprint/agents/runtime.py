@@ -763,6 +763,8 @@ class ScopingSession:
             critique_payload = None
 
         # ---- persist -----------------------------------------------------------
+        from ..review.acceptance import select_revision
+
         self._last_state = {
             **state,
             "draft_sow": revised.model_dump(mode="json"),
@@ -779,6 +781,23 @@ class ScopingSession:
         except Exception as exc:
             log.warning("revision.checkpoint_not_updated", run_id=self.run_id, error=str(exc))
         self._persist_revision_candidate(self._last_state)
+        selection = select_revision(
+            parent_document=state.get("draft_sow") or {},
+            parent_critique=state.get("critique"),
+            candidate_document=self._last_state["draft_sow"],
+            candidate_critique=critique_payload,
+            protected_terms_intact=True,
+        )
+        if not selection.candidate_accepted:
+            log.warning("revision.candidate_rejected", run_id=self.run_id, reason=selection.decision.reason)
+            self._last_state["draft_sow"] = selection.current_document
+            self._last_state["critique"] = selection.current_critique
+            self._last_state["revision_rejected_reason"] = selection.decision.reason
+            try:
+                self.graph.update_state(self._config, {"draft_sow": selection.current_document,
+                                                 "critique": selection.current_critique})
+            except Exception as exc:
+                log.warning("revision.checkpoint_not_updated", run_id=self.run_id, error=str(exc))
         artifacts = self._render_artifacts(self._last_state, diff=diff)
         self._last_state["artifacts"] = artifacts
 
