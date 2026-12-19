@@ -1189,3 +1189,25 @@ class TestLockedClauseInAutomaticRepair:
         assert "TAMPERED" not in restored["body"], "the locked clause was not restored"
         assert restored["body"] == original_body and restored["locked"] is True
         assert int(draft["revision"]) == int(state["draft_sow"]["revision"]) + 1
+
+
+class TestMissingCommercialDecision:
+    """AR-12: a missing commercial/scope decision asks a clarification question; nothing is invented (#323)."""
+
+    def test_a_brief_without_a_budget_asks_for_it_and_drafts_nothing(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline
+    ) -> None:
+        tracker.drop_ledger(session_id)
+        session = ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
+        outcome = session.start(
+            "# Test Platform\nBuild a dashboard for warehouse staff with SAP integration.", jurisdiction="EU"
+        )
+        assert outcome.awaiting_clarification, "a missing budget must stop at clarification"
+        assert not outcome.sow, "no draft may be generated while a commercial decision is missing"
+        assert outcome.pending_questions, "the clarification question must be asked"
+        text = " ".join(str(q) for q in outcome.pending_questions).lower()
+        assert "budget" in text or "price" in text or "cost" in text, (
+            "the disputed commercial field must be identified in the question"
+        )
+        state = dict(session.state)
+        assert not state.get("draft_sow"), "no invented term or draft before the answer"
