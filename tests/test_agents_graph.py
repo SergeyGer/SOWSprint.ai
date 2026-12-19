@@ -927,3 +927,87 @@ class TestDeterministicConformanceInTheCritic:
         matching = [f for f in report["findings"] if extra in f["description"]]
         assert matching, "the deterministic milestone violation is missing from the audit findings"
         assert matching[0]["severity"] == "high" and matching[0]["category"] == "scope_drift"
+
+
+class TestProgressStoppingEndToEnd:
+    """AR-07/AR-08 through the real graph: real content digest and actual critic call counts (#323)."""
+
+    def test_ar07_an_unchanged_repair_candidate_stops_after_one_correction(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str
+    ) -> None:
+        import copy
+
+        from sowsprint.models import SOWDocument
+
+        tracker.drop_ledger(session_id)
+        session = ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
+        session.nodes.critic_client = ScriptedCriticClient(session.nodes.critic_client, fail_times=99)
+
+        class SameDraft:
+            def __init__(self, inner) -> None:
+                self.inner = inner
+                self.first = None
+
+            def __getattr__(self, name):
+                return getattr(self.inner, name)
+
+            def complete(self, messages, *, schema=None, **kwargs):
+                response = self.inner.complete(messages, schema=schema, **kwargs)
+                if schema is SOWDocument:
+                    if self.first is None:
+                        self.first = copy.deepcopy(response.parsed)
+                    else:
+                        response.parsed = copy.deepcopy(self.first)
+                return response
+
+        session.nodes.client = SameDraft(session.nodes.client)
+        session.start(detailed_brief, jurisdiction="EU", auto_deploy=True)
+        state = dict(session.state)
+        assert session.cost_report().by_node["critic"]["calls"] == 2, "the unchanged candidate must not be re-audited"
+        assert state.get("repair_target") == "", "no further correction may be requested"
+        history = state.get("repair_history") or []
+        assert len(history) == 2 and len(set(history)) == 1, "the same content digest was assessed twice"
+
+    def test_ar08_an_a_b_a_cycle_stops_without_a_fourth_critic_call(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str
+    ) -> None:
+        import copy
+
+        from sowsprint.models import SOWDocument
+
+        tracker.drop_ledger(session_id)
+        offline = settings.model_copy(update={"llm_provider": "mock", "max_critic_retries": 3})
+        session = ScopingSession(session_id, settings=offline, pipeline=full_pipeline)
+        session.nodes.critic_client = ScriptedCriticClient(session.nodes.critic_client, fail_times=99)
+
+        class ABAClient:
+            def __init__(self, inner) -> None:
+                self.inner = inner
+                self.calls = 0
+                self.first = None
+
+            def __getattr__(self, name):
+                return getattr(self.inner, name)
+
+            def complete(self, messages, *, schema=None, **kwargs):
+                response = self.inner.complete(messages, schema=schema, **kwargs)
+                if schema is SOWDocument:
+                    self.calls += 1
+                    if self.calls == 1:
+                        self.first = copy.deepcopy(response.parsed)
+                    elif self.calls == 2:
+                        revised = copy.deepcopy(self.first)
+                        revised.clauses[1].body = revised.clauses[1].body + " Revision B."
+                        response.parsed = revised
+                    else:
+                        response.parsed = copy.deepcopy(self.first)
+                return response
+
+        session.nodes.client = ABAClient(session.nodes.client)
+        session.start(detailed_brief, jurisdiction="EU", auto_deploy=True)
+        state = dict(session.state)
+        history = state.get("repair_history") or []
+        assert session.cost_report().by_node["critic"]["calls"] == 3, "A -> B -> A must stop at the third assessment"
+        assert len(history) == 3, "A, B and the repeated A were assessed"
+        assert history[0] == history[2], "the returned draft has the same content digest as A"
+        assert state.get("repair_target") == "", "the cycle must not request another correction"
