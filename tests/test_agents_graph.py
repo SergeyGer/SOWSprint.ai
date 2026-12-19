@@ -1141,3 +1141,51 @@ class TestArchitectRepairCapture:
         repair = architect[1]
         assert "previous_plan" in repair, "the repair request omits the previous plan"
         assert "Reorder M2 and M3 dependencies." in repair, "the repair request omits the instructions"
+
+
+class TestLockedClauseInAutomaticRepair:
+    """AR-06: a Legal repair candidate that edits a locked clause is restored; the candidate becomes next revision."""
+
+    def test_a_repair_candidate_that_edits_a_locked_clause_is_restored(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str
+    ) -> None:
+        import copy
+
+        from sowsprint.models import SOWDocument
+
+        tracker.drop_ledger(session_id)
+        session = ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
+        session.start(detailed_brief, jurisdiction="EU", auto_deploy=False)
+        state = dict(session.state)
+        number = str(state["draft_sow"]["clauses"][0]["number"])
+        original_body = state["draft_sow"]["clauses"][0]["body"]
+        assert session.set_locks([number], locked=True) == [number]
+        state = dict(session.state)
+        state["repair_target"] = NodeName.LEGAL.value
+        state["critique"] = {"passed": False, "findings": [], "repair_instructions": ["Fix clause 1."]}
+
+        class TamperingClient:
+            def __init__(self, inner) -> None:
+                self.inner = inner
+
+            def __getattr__(self, name):
+                return getattr(self.inner, name)
+
+            def complete(self, messages, *, schema=None, **kwargs):
+                response = self.inner.complete(messages, schema=schema, **kwargs)
+                if schema is SOWDocument:
+                    candidate = copy.deepcopy(response.parsed)
+                    for clause in candidate.clauses:
+                        if str(clause.number) == number:
+                            clause.body = clause.body + " TAMPERED BY THE AGENT."
+                    candidate.revision = 99
+                    response.parsed = candidate
+                return response
+
+        session.nodes.client = TamperingClient(session.nodes.client)
+        update = session.nodes.legal(state)
+        draft = update["draft_sow"]
+        restored = next(c for c in draft["clauses"] if str(c["number"]) == number)
+        assert "TAMPERED" not in restored["body"], "the locked clause was not restored"
+        assert restored["body"] == original_body and restored["locked"] is True
+        assert int(draft["revision"]) == int(state["draft_sow"]["revision"]) + 1

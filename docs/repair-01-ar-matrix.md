@@ -1,6 +1,6 @@
 # AI-REPAIR-01 — AR-01…AR-18 evidence matrix (#323)
 
-Statuses use PASS (observed passing assertions), PARTIAL (some required assertions covered), NOT RUN (not yet written/executed). Only observed passing assertions count. Run: `.venv/bin/python -m pytest tests/ -o addopts="" -q` (deterministic suite) — current full result: **1560 passed, 36 skipped**.
+Statuses use PASS (observed passing assertions), PARTIAL (some required assertions covered), NOT RUN (not yet written/executed). Only observed passing assertions count. Run: `.venv/bin/python -m pytest tests/ -o addopts="" -q` (deterministic suite) — current full result: **1562 passed, 36 skipped**.
 
 | ID | Requirement | Status | Evidence / gap |
 | :-- | :-- | :-- | :-- |
@@ -9,7 +9,7 @@ Statuses use PASS (observed passing assertions), PARTIAL (some required assertio
 | AR-03 | Critic finds plan defect -> Architect receives previous plan + instructions; the next SOW uses the corrected plan | PASS | builder: `test_architect_repair_request_carries_the_previous_plan_and_instructions`; node-level capture: `test_agents_graph.py::TestArchitectRepairCapture` (first Architect call has no `previous_plan`; the repair call carries `previous_plan` and the instructions) |
 | AR-04 | Apply Scenario A correction | PASS | `test_repair_ar.py::test_ar04_a_structured_edit_removes_the_m5_defect_without_touching_other_clauses` (verify + conformance clean + Candidate Acceptance) |
 | AR-05 | Candidate introduces a new blocker | PASS | `test_repair_ar.py::test_ar05_a_candidate_that_adds_a_new_blocker_is_rejected_and_the_parent_stays`; unit `test_candidate_acceptance.py` |
-| AR-06 | Model edits a locked clause | PARTIAL | refusal in `test_targeted_repair.py::test_a_locked_clause_cannot_be_edited`; `enforce_lock` restoration in #318; node-level scripted Legal candidate with a locked edit is NOT RUN |
+| AR-06 | Model edits a locked clause | PASS | refusal in `test_targeted_repair.py::test_a_locked_clause_cannot_be_edited`; node-level `test_agents_graph.py::TestLockedClauseInAutomaticRepair`: a scripted Legal candidate appends TAMPERED text and sets revision 99, the node restores the locked clause verbatim and the candidate becomes parent+1 |
 | AR-07 | Unchanged content stops after first unchanged response | PASS | unit `test_repair_requests.py::test_unchanged_candidate_stops_after_the_first_response`; end-to-end `test_agents_graph.py::TestProgressStoppingEndToEnd::test_ar07_...` (2 critic calls, same digest) |
 | AR-08 | Alternating A -> B -> A stops | PASS | unit `test_an_a_b_a_cycle_is_detected`; end-to-end `test_ar08_...` (3 critic calls, history A, B, A) |
 | AR-09 | Limits 0, 1, 3 -> at most 1, 2, 4 assessments | PASS | `test_retry_limits_allow_at_most_0_1_and_3_corrections`; `test_repair_loop_is_bounded`; live session limit in #313 |
@@ -25,8 +25,8 @@ Statuses use PASS (observed passing assertions), PARTIAL (some required assertio
 
 ## Summary
 
-* **PASS:** AR-01, AR-02, AR-03, AR-04, AR-05, AR-07, AR-08, AR-09, AR-10, AR-11, AR-14, AR-15, AR-16, AR-17, AR-18 (15)
-* **PARTIAL:** AR-06, AR-12, AR-13 (3)
+* **PASS:** AR-01, AR-02, AR-03, AR-04, AR-05, AR-06, AR-07, AR-08, AR-09, AR-10, AR-11, AR-14, AR-15, AR-16, AR-17, AR-18 (16)
+* **PARTIAL:** AR-12, AR-13 (2)
 * **NOT RUN:** none (0)
 
 The live-testing admission criterion is **18 of 18 PASS**; the deterministic implementation is not yet at that gate. Next: the partial/not-run items and the wiring of Targeted Clause Repair + Candidate Acceptance + revision history (#322, #325, #326, #324) into the cycle.
