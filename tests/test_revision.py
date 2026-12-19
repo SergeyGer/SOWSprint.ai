@@ -298,15 +298,16 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         monkeypatch.setattr(session.nodes, "critic", unavailable)
         for _event in session.revise("Clarify the delivery milestone dates."):
             pass
-        third = session.last_outcome.sow
-        assert third is not None and third.revision == revised.revision + 1
-        assert session.last_outcome.critique is None
-        stored_third = store.get_revision(session.run_id, third.revision)
-        assert stored_third is not None
+        # Candidate Acceptance: an unverified candidate is stored in history but does not become current
+        candidate_number = int(revised.revision) + 1
+        stored_third = store.get_revision(session.run_id, candidate_number)
+        assert stored_third is not None, "the unverified candidate must be kept in history"
         assert stored_third.audit_passed is None
         assert stored_third.audit_report == {}
-        # the earlier candidate is not overwritten: each revision keeps its own number and digest
-        assert third.revision == revised.revision + 1
+        current = session.last_outcome.sow
+        assert current is not None and current.revision == revised.revision
+        assert session.last_outcome.critique is not None, "the parent keeps its own critique"
+        assert "revision_rejected_reason" in dict(session.state)
         kept = store.get_revision(session.run_id, revised.revision)
         assert kept is not None and kept.snapshot_hash == stored.snapshot_hash
 
@@ -360,8 +361,12 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         monkeypatch.setattr(session.nodes, "critic", lambda _state: {"events": []})
         for _event in session.revise("Clarify the reporting goal."):
             pass
-        assert session.last_outcome.sow is not None
-        assert session.last_outcome.critique is None, "the old pass was inherited by the new revision"
+        current = session.last_outcome.sow
+        assert current is not None
+        assert session.last_outcome.critique is not None, "the parent keeps its own critique, not the candidate's"
+        candidate = session.settings.run_store.get_revision(session.run_id, int(current.revision) + 1)
+        assert candidate is not None and candidate.audit_passed is None, "the new candidate is unverified"
+        assert "revision_rejected_reason" in dict(session.state), "the candidate was rejected, the parent stays current"
 
     def test_a_degraded_audit_leaves_the_new_revision_unverified(self, settings, mini_pipeline, monkeypatch) -> None:
         session = self._session(settings, mini_pipeline, "pytest-revision-ar11-degraded")
@@ -372,7 +377,11 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         })
         for _event in session.revise("Clarify the reporting goal."):
             pass
-        assert session.last_outcome.critique is None, "a degraded fallback audit must not verify a revision"
+        current = session.last_outcome.sow
+        assert current is not None
+        candidate = session.settings.run_store.get_revision(session.run_id, int(current.revision) + 1)
+        assert candidate is not None and candidate.audit_passed is None, "a degraded audit cannot verify the candidate"
+        assert "revision_rejected_reason" in dict(session.state)
 
     def test_an_empty_or_summaryless_report_cannot_verify_the_revision(self, settings, mini_pipeline, monkeypatch) -> None:
         session = self._session(settings, mini_pipeline, "pytest-revision-ar11-empty")
@@ -381,7 +390,11 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         })
         for _event in session.revise("Clarify the reporting goal."):
             pass
-        assert session.last_outcome.critique is None, "an empty report must not verify a revision"
+        current = session.last_outcome.sow
+        assert current is not None
+        candidate = session.settings.run_store.get_revision(session.run_id, int(current.revision) + 1)
+        assert candidate is not None and candidate.audit_passed is None, "an empty report cannot verify the candidate"
+        assert "revision_rejected_reason" in dict(session.state)
 
 
 class TestRestartAfterACorrection:
