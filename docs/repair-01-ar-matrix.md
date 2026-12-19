@@ -1,6 +1,6 @@
 # AI-REPAIR-01 — AR-01…AR-18 evidence matrix (#323)
 
-Statuses use PASS (observed passing assertions), PARTIAL (some required assertions covered), NOT RUN (not yet written/executed). Only observed passing assertions count. Run: `.venv/bin/python -m pytest tests/ -o addopts="" -q` (deterministic suite) — current full result: **1565 passed, 36 skipped**.
+Statuses use PASS (observed passing assertions), PARTIAL (some required assertions covered), NOT RUN (not yet written/executed). Only observed passing assertions count. Run: `.venv/bin/python -m pytest tests/ -o addopts="" -q` (deterministic suite) — current full result: **1569 passed, 36 skipped**.
 
 | ID | Requirement | Status | Evidence / gap |
 | :-- | :-- | :-- | :-- |
@@ -29,4 +29,4 @@ Statuses use PASS (observed passing assertions), PARTIAL (some required assertio
 * **PARTIAL:** none (0)
 * **NOT RUN:** none (0)
 
-The deterministic suite now reports **18 of 18 PASS**. The admission criteria still include the remaining engineering work: wiring Targeted Clause Repair + Candidate Acceptance + revision history (#322, #325, #326, #324) into the cycle, the concrete examples (at least three defect types repaired targetedly, one rejected worsening candidate, one correct no-progress stop, revision comparison, zero automatic external writes) and the readiness report with a cost estimate. A new live budget has not been requested.
+The deterministic suite reports **18 of 18 PASS**. Candidate Acceptance is wired into `revise()` (#353); the remaining engineering work: structured `RepairEdit` in the automatic repair loop, initial-draft revision 1 / full candidate history, cost ledger, the concrete examples (at least three defect types repaired targetedly, one rejected worsening candidate, one correct no-progress stop, revision comparison, zero automatic external writes) and the readiness report with a cost estimate. A new live budget has not been requested.
