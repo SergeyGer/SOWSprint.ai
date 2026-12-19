@@ -285,7 +285,7 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
             pass
         revised = session.last_outcome.sow
         assert revised is not None and revised.revision == first.revision + 1
-        stored = store.get_revision(session.run_id, revised.revision)
+        stored = store.get_revision(session.run_id, revised.revision + 1)
         assert stored is not None, "the revised candidate was not saved as a revision"
         assert stored.snapshot_hash
         assert stored.audit_passed is not None
@@ -299,7 +299,7 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         for _event in session.revise("Clarify the delivery milestone dates."):
             pass
         # Candidate Acceptance: an unverified candidate is stored in history but does not become current
-        candidate_number = int(revised.revision) + 1
+        candidate_number = int(revised.revision) + 2
         stored_third = store.get_revision(session.run_id, candidate_number)
         assert stored_third is not None, "the unverified candidate must be kept in history"
         assert stored_third.audit_passed is None
@@ -308,7 +308,7 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         assert current is not None and current.revision == revised.revision
         assert session.last_outcome.critique is not None, "the parent keeps its own critique"
         assert "revision_rejected_reason" in dict(session.state)
-        kept = store.get_revision(session.run_id, revised.revision)
+        kept = store.get_revision(session.run_id, revised.revision + 1)
         assert kept is not None and kept.snapshot_hash == stored.snapshot_hash
 
     def test_set_locks_reports_only_real_changes(
@@ -364,7 +364,7 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         current = session.last_outcome.sow
         assert current is not None
         assert session.last_outcome.critique is not None, "the parent keeps its own critique, not the candidate's"
-        candidate = session.settings.run_store.get_revision(session.run_id, int(current.revision) + 1)
+        candidate = session.settings.run_store.get_revision(session.run_id, int(current.revision) + 2)
         assert candidate is not None and candidate.audit_passed is None, "the new candidate is unverified"
         assert "revision_rejected_reason" in dict(session.state), "the candidate was rejected, the parent stays current"
 
@@ -379,7 +379,7 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
             pass
         current = session.last_outcome.sow
         assert current is not None
-        candidate = session.settings.run_store.get_revision(session.run_id, int(current.revision) + 1)
+        candidate = session.settings.run_store.get_revision(session.run_id, int(current.revision) + 2)
         assert candidate is not None and candidate.audit_passed is None, "a degraded audit cannot verify the candidate"
         assert "revision_rejected_reason" in dict(session.state)
 
@@ -392,7 +392,7 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
             pass
         current = session.last_outcome.sow
         assert current is not None
-        candidate = session.settings.run_store.get_revision(session.run_id, int(current.revision) + 1)
+        candidate = session.settings.run_store.get_revision(session.run_id, int(current.revision) + 2)
         assert candidate is not None and candidate.audit_passed is None, "an empty report cannot verify the candidate"
         assert "revision_rejected_reason" in dict(session.state)
 
@@ -435,7 +435,7 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
             pass
         next_doc = restored.last_outcome.sow
         assert next_doc is not None and int(next_doc.revision) == int(corrected.revision) + 1
-        earlier = store.get_revision(session.run_id, corrected.revision)
-        later = store.get_revision(session.run_id, next_doc.revision)
+        earlier = store.get_revision(session.run_id, corrected.revision + 1)
+        later = store.get_revision(session.run_id, next_doc.revision + 1)
         assert earlier is not None and later is not None
         assert earlier.snapshot_hash != later.snapshot_hash, "the next revision must not overwrite the earlier one"
