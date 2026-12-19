@@ -100,8 +100,9 @@ def apply_edits(parent: dict, edits: list[RepairEdit]) -> tuple[dict, list[Verif
     return candidate, verify_edits(parent, candidate, edits)
 
 
-def verify_edit(parent: dict, candidate: dict, edit: RepairEdit) -> VerificationResult:
-    """Verify one edit: the target changed as requested and every other clause is byte-identical."""
+def verify_edit(parent: dict, candidate: dict, edit: RepairEdit,
+                allowed_changes: set[str] | None = None) -> VerificationResult:
+    """Verify one edit: its target changed as requested and every clause not targeted by the edit set is intact."""
     parent_clauses = {str(c.get("number")): c for c in _clauses(parent)}
     candidate_clauses = {str(c.get("number")): c for c in _clauses(candidate)}
     if set(parent_clauses) != set(candidate_clauses):
@@ -117,8 +118,9 @@ def verify_edit(parent: dict, candidate: dict, edit: RepairEdit) -> Verification
     if edit.original_text in str(target.get("body") or ""):
         return VerificationResult(edit.finding_id, edit.target_clause_id, False,
                                   "the original text is still present in the target clause")
+    allowed = allowed_changes if allowed_changes is not None else {edit.target_clause_id}
     for number, original in parent_clauses.items():
-        if number == edit.target_clause_id:
+        if number in allowed or number == edit.target_clause_id:
             continue
         current = candidate_clauses[number]
         if current.get("heading") != original.get("heading") or current.get("body") != original.get("body"):
@@ -129,5 +131,9 @@ def verify_edit(parent: dict, candidate: dict, edit: RepairEdit) -> Verification
 
 
 def verify_edits(parent: dict, candidate: dict, edits: list[RepairEdit]) -> list[VerificationResult]:
-    """Per-finding verification for every proposed edit (a missing or ignored edit fails)."""
-    return [verify_edit(parent, candidate, edit) for edit in edits]
+    """Per-finding verification for every proposed edit (a missing or ignored edit fails).
+
+    Clauses targeted by another edit in the same candidate are not treated as unrelated collateral changes.
+    """
+    allowed = {edit.target_clause_id for edit in edits}
+    return [verify_edit(parent, candidate, edit, allowed_changes=allowed) for edit in edits]
