@@ -183,6 +183,8 @@ class RunRecord:
     customer_scope: str = ""
     brief: str = ""
     halt_reason: str = ""
+    #: Cumulative LLM spend recorded with the run, so a restored process continues the same total.
+    cost_usd: float = 0.0
     created_at: str = field(default_factory=utcnow)
     updated_at: str = field(default_factory=utcnow)
 
@@ -362,6 +364,7 @@ class RunStore:
         """
         additions = (
             ("runs", "customer_scope", "TEXT NOT NULL DEFAULT ''"),
+            ("runs", "cost_usd", "REAL NOT NULL DEFAULT 0"),
             ("revisions", "document", "TEXT NOT NULL DEFAULT '{}'"),
             ("revisions", "parent_digest", "TEXT NOT NULL DEFAULT ''"),
             ("revisions", "audit_id", "TEXT NOT NULL DEFAULT ''"),
