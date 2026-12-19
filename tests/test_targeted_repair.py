@@ -1,0 +1,81 @@
+"""Targeted clause repair and per-finding verification (#326, #325)."""
+
+from __future__ import annotations
+
+import pytest
+
+from sowsprint.review.repair import (
+    RepairEdit,
+    RepairError,
+    apply_edits,
+    parse_repair_edits,
+    validate_edit,
+    verify_edit,
+)
+
+PARENT = {
+    "clauses": [
+        {"number": "3.1", "heading": "Delivery", "body": "Delivery is in four milestones M1 to M4.", "locked": False},
+        {"number": "7.2", "heading": "Liability", "body": "Liability is capped at the contract value.", "locked": True},
+        {"number": "9.1", "heading": "Data", "body": "Personal data is not processed.", "locked": False},
+    ]
+}
+
+
+def _edit(**overrides) -> RepairEdit:
+    base = {
+        "finding_id": "F-1",
+        "target_clause_id": "3.1",
+        "original_text": "four milestones M1 to M4",
+        "required_correction": "Keep exactly the four milestones defined by the blueprint.",
+        "proposed_replacement": "exactly four milestones (M1 to M4) with the refresh proof inside M4",
+        "supporting_evidence": "Blueprint M4 acceptance requires the ten-day refresh proof.",
+    }
+    base.update(overrides)
+    return RepairEdit(**base)
+
+
+def test_an_edit_changes_only_the_target_clause() -> None:
+    candidate, verifications = apply_edits(PARENT, [_edit()])
+    assert verifications[0].verified
+    assert "refresh proof inside M4" in candidate["clauses"][0]["body"]
+    assert candidate["clauses"][1] == PARENT["clauses"][1]
+    assert candidate["clauses"][2] == PARENT["clauses"][2]
+
+
+def test_all_seven_fields_are_required() -> None:
+    with pytest.raises(RepairError):
+        parse_repair_edits([{"finding_id": "F-1", "target_clause_id": "3.1"}])
+    with pytest.raises(RepairError):
+        parse_repair_edits([])
+    parsed = parse_repair_edits([{
+        "finding_id": "F-1", "target_clause_id": "3.1", "original_text": "four milestones",
+        "required_correction": "keep four", "proposed_replacement": "four milestones",
+        "supporting_evidence": "brief",
+    }])
+    assert parsed[0].verification_result == "pending"
+
+
+def test_a_locked_clause_cannot_be_edited() -> None:
+    ok, reason = validate_edit(PARENT, _edit(target_clause_id="7.2", original_text="contract value"))
+    assert not ok and "locked" in reason
+    with pytest.raises(RepairError):
+        apply_edits(PARENT, [_edit(target_clause_id="7.2", original_text="contract value")])
+
+
+def test_an_edit_whose_original_text_is_absent_is_refused() -> None:
+    ok, reason = validate_edit(PARENT, _edit(original_text="not in the clause"))
+    assert not ok and "not present" in reason
+
+
+def test_per_finding_verification_detects_an_ignored_edit_and_collateral_damage() -> None:
+    edit = _edit()
+    candidate, _ = apply_edits(PARENT, [edit])
+    # a candidate that moved unrelated text fails verification
+    damaged = {**candidate, "clauses": [dict(c) for c in candidate["clauses"]]}
+    damaged["clauses"][2]["body"] = "Changed unrelated clause."
+    result = verify_edit(PARENT, damaged, edit)
+    assert not result.verified and "unrelated clause 9.1" in result.reason
+    # a candidate that ignored the edit fails verification
+    ignored = verify_edit(PARENT, PARENT, edit)
+    assert not ignored.verified and "replacement is absent" in ignored.reason
