@@ -15,7 +15,7 @@ together with this report. No live generation is requested now.
 | Correct stop without progress | **PASS** | examples example 4 / AR-07, AR-08 |
 | Original vs corrected revision comparison | **PASS** | unified diffs in `repair-01-examples.md`; revision records and audit reports for the 3 live attempts and 3 revisions in `docs/fin-509/attempt-*` and the local run store |
 | Zero automatic external writes | **PASS** | examples call no integration; all three live attempts recorded `integrations=0`; executor gate (#305) refuses without the provision confirmation |
-| Wiring of Targeted Clause Repair, Candidate Acceptance and revision history into the cycle | **OPEN** | modules and tests exist (#324, #325, #326, #322 helpers); the automatic repair/revise loop does not yet emit structured `RepairEdit`s, does not run `evaluate_candidate`, and does not persist the initial draft as its own revision |
+| Wiring of Targeted Clause Repair, Candidate Acceptance and revision history into the cycle | **PARTIAL** | Candidate Acceptance is wired into `revise()` (#353): the candidate is stored in history, accepted only under the rules, otherwise the parent stays current with `revision_rejected_reason`. Open: structured `RepairEdit`/`validate/apply/verify` in the automatic repair loop; initial draft as revision 1 with full candidate history (parent digest, audit ID, reason); cost ledger |
 
 ## Cost estimate for one future controlled live run
 
@@ -48,10 +48,7 @@ for the readiness work.
 
 ## Remaining work before the readiness report can be resubmitted
 
-1. **Wire #326/#325/#324/#322 into the loop**: Legal repair mode returns structured `RepairEdit`s; deterministic
-   validate/apply/verify; fresh audit; `evaluate_candidate` decides acceptance; a rejected candidate is kept in
-   history with its reason and the parent stays current; the initial draft is revision 1 and every candidate its own
-   revision (parent digest, audit ID, report).
+1. **Finish wiring #326/#325/#322**: Legal repair mode returns structured `RepairEdit`s; deterministic validate/apply/verify; fresh audit; revision choice. Candidate Acceptance is already wired into `revise()` (#353); automatic repair still regenerates the full document. Initial draft as revision 1 and a full candidate history (parent digest, audit ID, report, reason) remain.
 2. **Complete the cost ledger** so a new estimate includes both providers, or record the actual spend of the run
    from the session ledger before requesting the budget.
 3. Keep the 18/18 AR matrix and the full regression suite green after the wiring.
