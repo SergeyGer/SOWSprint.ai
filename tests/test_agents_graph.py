@@ -1248,3 +1248,27 @@ class TestMissingSourceInRepair:
         legal_request = next(text for text in capture.calls if "Statement of Work" in text or "previous_draft" in text)
         assert "(retrieval unavailable)" in legal_request
         assert "OLD-EVIDENCE-MARKER" not in legal_request, "an earlier evidence block was silently reused"
+
+
+class TestRevisionHistoryInTheRun:
+    """The audited draft and its candidate are stored with document, audit report and status (#322)."""
+
+    def test_the_initial_draft_is_revision_one_and_survives_a_repair_candidate(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str
+    ) -> None:
+        tracker.drop_ledger(session_id)
+        session = ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
+        session.nodes.critic_client = ScriptedCriticClient(session.nodes.critic_client, fail_times=1)
+        session.start(detailed_brief, jurisdiction="EU", auto_deploy=False)
+        store = session.settings.run_store
+
+        initial = store.get_revision(session.run_id, 1)
+        assert initial is not None, "the initial draft must be stored as revision 1"
+        assert initial.document and initial.audit_report, "the document and its audit report are kept"
+        assert initial.audit_passed is False, "the initial draft failed its audit"
+        assert initial.status == "audited" and initial.audit_id
+
+        candidate = store.get_revision(session.run_id, 2)
+        assert candidate is not None, "the audited repair candidate is its own revision"
+        assert candidate.document and candidate.document != initial.document
+        assert candidate.audit_passed is True, "the repaired candidate passed the fresh audit"

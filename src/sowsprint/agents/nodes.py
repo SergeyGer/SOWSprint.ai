@@ -561,6 +561,34 @@ class AgentNodes:
             history=list(history or []),
         )
 
+    def _persist_audited_revision(self, state: GraphState, report: Any) -> None:
+        """Save the audited draft as its own revision with the fresh audit (#322)."""
+        store = getattr(self.settings, "run_store", None)
+        if store is None:
+            return
+        from ..storage.store import RevisionRecord
+
+        try:
+            draft = state.get("draft_sow") or {}
+            snapshot = _snapshot(state)
+            store.save_revision(
+                RevisionRecord(
+                    run_id=str(state.get("run_id") or self.session_id),
+                    number=int(draft.get("revision") or 0) + 1,
+                    snapshot_hash=snapshot.digest,
+                    audit_passed=bool(report.passed),
+                    audit_report=report.model_dump(mode="json"),
+                    plan_hash=snapshot.plan_hash,
+                    mode=str(state.get("publication_mode") or self.settings.publication_mode),
+                    destinations=list(snapshot.destinations),
+                    document=dict(draft),
+                    audit_id=snapshot.audit_id,
+                    status="audited",
+                )
+            )
+        except Exception as exc:
+            log.warning("critic.revision_not_persisted", error=str(exc))
+
     def critic(self, state: GraphState) -> dict[str, Any]:
         """Run the adversarial quality audit."""
         if self._halted(state):
@@ -787,6 +815,7 @@ class AgentNodes:
             )
 
         duration = (time.perf_counter() - started) * 1000.0
+        self._persist_audited_revision(state, report)
         return {
             "critique": report.model_dump(mode="json"),
             "critique_attempts": attempt + 1,
@@ -893,14 +922,38 @@ class AgentNodes:
             elif existing.snapshot_hash != before.digest or (
                 existing.plan_hash and existing.plan_hash != before.plan_hash
             ):
-                # A repeat run of this node must not overwrite an existing revision with different content.
-                log.error("approval.revision_conflict", run_id=run_id)
-                return {
-                    "status": "failed",
-                    "halt_reason": "the saved revision differs from the current document; approval is blocked",
-                    "approved": False,
-                    "approved_snapshot": "",
-                }
+                # An audited revision saved before the tool plan existed has the same document but a different plan
+                # digest. If the stored document is identical to the current draft, attach the final snapshot digest to
+                # that revision instead of blocking; a changed document still blocks (AI-REPAIR-01 #322).
+                same_document = bool(existing.document) and dict(existing.document) == dict(state.get("draft_sow") or {})
+                if same_document and existing.status in ("", "audited"):
+                    store.save_revision(
+                        RevisionRecord(
+                            run_id=run_id,
+                            number=int(before.version),
+                            snapshot_hash=before.digest,
+                            audit_passed=_audit_passed(state),
+                            audit_report=dict(state.get("critique") or existing.audit_report),
+                            plan_hash=before.plan_hash,
+                            mode=str(state.get("publication_mode", "dry_run")),
+                            destinations=list(before.destinations),
+                            document=existing.document,
+                            parent_digest=existing.parent_digest,
+                            audit_id=existing.audit_id or before.audit_id,
+                            status=existing.status or "audited",
+                            reason=existing.reason,
+                        )
+                    )
+                    log.info("approval.revision_digest_updated", run_id=run_id, number=int(before.version))
+                else:
+                    # A repeat run of this node, or a changed document, must not overwrite a different revision.
+                    log.error("approval.revision_conflict", run_id=run_id)
+                    return {
+                        "status": "failed",
+                        "halt_reason": "the saved revision differs from the current document; approval is blocked",
+                        "approved": False,
+                        "approved_snapshot": "",
+                    }
         except Exception as exc:  # the approval gate must not open without a persisted revision
             log.error("approval.revision_not_persisted", run_id=run_id, error=str(exc))
             return {
