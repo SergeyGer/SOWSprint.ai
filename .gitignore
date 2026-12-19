@@ -123,3 +123,6 @@ data/public_corpus/raw_review/
 
 # Playwright browsers, installed into the workspace because the default cache is not writable here.
 .cache/
+
+# stray sqlite files created if a RunStore object is passed where a path is expected
+<sowsprint.storage.store.RunStore*
