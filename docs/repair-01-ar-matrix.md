@@ -1,6 +1,6 @@
 # AI-REPAIR-01 — AR-01…AR-18 evidence matrix (#323)
 
-Statuses use PASS (observed passing assertions), PARTIAL (some required assertions covered), NOT RUN (not yet written/executed). Only observed passing assertions count. Run: `.venv/bin/python -m pytest tests/ -o addopts="" -q` (deterministic suite) — current full result: **1556 passed, 36 skipped**.
+Statuses use PASS (observed passing assertions), PARTIAL (some required assertions covered), NOT RUN (not yet written/executed). Only observed passing assertions count. Run: `.venv/bin/python -m pytest tests/ -o addopts="" -q` (deterministic suite) — current full result: **1557 passed, 36 skipped**.
 
 | ID | Requirement | Status | Evidence / gap |
 | :-- | :-- | :-- | :-- |
@@ -13,7 +13,7 @@ Statuses use PASS (observed passing assertions), PARTIAL (some required assertio
 | AR-07 | Unchanged content stops after first unchanged response | PASS | unit `test_repair_requests.py::test_unchanged_candidate_stops_after_the_first_response`; end-to-end `test_agents_graph.py::TestProgressStoppingEndToEnd::test_ar07_...` (2 critic calls, same digest) |
 | AR-08 | Alternating A -> B -> A stops | PASS | unit `test_an_a_b_a_cycle_is_detected`; end-to-end `test_ar08_...` (3 critic calls, history A, B, A) |
 | AR-09 | Limits 0, 1, 3 -> at most 1, 2, 4 assessments | PASS | `test_retry_limits_allow_at_most_0_1_and_3_corrections`; `test_repair_loop_is_bounded`; live session limit in #313 |
-| AR-10 | Session budget exhausted during repair | NOT RUN | budget machinery exists (`BudgetExceededError`, session cap); repair-specific exhaustion test not written |
+| AR-10 | Session budget exhausted during repair | PASS | `test_agents_graph.py::TestBudgetStopDuringRepair`: the repair call raises `BudgetExceededError`; the run ends `budget_exceeded`, the initial failed audit is the only critic call, no approval, no external writes, the last usable draft and report are kept |
 | AR-11 | Edited passing draft fails audit; exception/empty/invalid/degraded fallback cannot inherit a pass | PASS | `test_revision.py::TestFailedReauditCannotInheritAPass` (exception, missing critique, degraded, empty/summaryless report); fresh report required in `revise()` |
 | AR-12 | Missing commercial/scope decision -> clarification, no invented term | PARTIAL | clarification loop and commercial-decision tests exist for drafting; repair-specific test NOT RUN |
 | AR-13 | Required source absent/incompatible -> no fabricated citation; failed retrieval not silently reused | PARTIAL | grounding checks and citation verification exist and run before the verdict (#327); repair-specific missing-source scenario NOT RUN |
@@ -25,8 +25,8 @@ Statuses use PASS (observed passing assertions), PARTIAL (some required assertio
 
 ## Summary
 
-* **PASS:** AR-01, AR-02, AR-04, AR-05, AR-07, AR-08, AR-09, AR-11, AR-14, AR-17, AR-18 (11)
+* **PASS:** AR-01, AR-02, AR-04, AR-05, AR-07, AR-08, AR-09, AR-10, AR-11, AR-14, AR-17, AR-18 (12)
 * **PARTIAL:** AR-03, AR-06, AR-12, AR-13, AR-15, AR-16 (6)
-* **NOT RUN:** AR-10 (1)
+* **NOT RUN:** none (0)
 
 The live-testing admission criterion is **18 of 18 PASS**; the deterministic implementation is not yet at that gate. Next: the partial/not-run items and the wiring of Targeted Clause Repair + Candidate Acceptance + revision history (#322, #325, #326, #324) into the cycle.
