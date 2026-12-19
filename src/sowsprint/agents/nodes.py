@@ -508,7 +508,15 @@ class AgentNodes:
                 if restored_locks:
                     log.warning("legal.locked_clause_restored", clauses=restored_locks)
             except Exception as exc:
-                log.warning("legal.lock_enforcement_failed", error=str(exc))
+                # Fail-closed (#328): if preservation of protected terms cannot be confirmed, the candidate
+                # must not proceed to review or approval.
+                log.error("legal.lock_enforcement_failed", error=str(exc))
+                return self._halt(
+                    state,
+                    LLMError(f"Lock enforcement could not be confirmed: {exc}"),
+                    "legal",
+                    Stage.LEGAL,
+                )
         duration = (time.perf_counter() - started) * 1000.0
         return {
             "draft_sow": sow.model_dump(mode="json"),
@@ -1135,6 +1143,23 @@ def _audit_degraded(state: GraphState) -> bool:
     return bool(isinstance(critique, dict) and critique.get("degraded"))
 
 
+def _audit_id(*, sow: Any, backlog: Any, calls: list[Any], destinations: list[str], version: int) -> str:
+    """A stable audit id bound to this revision's content (#328).
+
+    Unique per (content, revision): the same content and revision produce the same id on every replay; a changed
+    document, plan, backlog, destination set or revision produces a different id.
+    """
+    import hashlib
+    import json
+
+    basis = json.dumps(
+        {"sow": sow, "backlog": backlog, "calls": calls, "destinations": destinations, "version": version},
+        sort_keys=True,
+        default=str,
+    )
+    return f"audit-{hashlib.sha256(basis.encode('utf-8')).hexdigest()[:16]}"
+
+
 def _snapshot(state: GraphState) -> Snapshot:
     """The canonical snapshot of what this run would publish.
 
@@ -1151,14 +1176,16 @@ def _snapshot(state: GraphState) -> Snapshot:
         }
     )
     blueprint = state.get("blueprint") or {}
+    version = int((state.get("draft_sow") or {}).get("revision") or 1)
     return Snapshot.build(
         sow=state.get("draft_sow"),
         backlog=blueprint,
         plan={"calls": calls},
         destinations=destinations,
         # The revision number is the document's own revision -- never the audit attempt (AI-REPAIR-01 E).
-        version=int((state.get("draft_sow") or {}).get("revision") or 1),
-        audit_id=str((state.get("critique") or {}).get("summary", ""))[:16],
+        version=version,
+        audit_id=_audit_id(sow=state.get("draft_sow"), backlog=blueprint, calls=calls,
+                           destinations=destinations, version=version),
     )
 
 
