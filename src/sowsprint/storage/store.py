@@ -480,8 +480,15 @@ class RunStore:
             revision.created_at,
         ]
         placeholders = ", ".join(self._dialect.placeholder for _ in columns)
+        protected = {"document": "{}", "parent_digest": "", "audit_id": "", "status": "", "reason": ""}
         updates = ", ".join(
-            f"{column} = EXCLUDED.{column}" for column in columns
+            (
+                f"{column} = CASE WHEN EXCLUDED.{column} <> '{protected[column]}' THEN EXCLUDED.{column} "
+                f"ELSE revisions.{column} END"
+                if column in protected
+                else f"{column} = EXCLUDED.{column}"
+            )
+            for column in columns
             if column not in ("run_id", "number", "created_at")
         )
         sql = self._sql(
