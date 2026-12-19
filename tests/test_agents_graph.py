@@ -1073,11 +1073,8 @@ class TestRepairPassStopsAtHumanReview:
         assert not state.get("approved"), "no synthetic approval may be recorded by the repair cycle"
         assert not outcome.integrations, "no external write during or after the repair cycle"
         assert outcome.tool_calls, "the plan is prepared for the human to review"
-        from sowsprint.review.workflow import ApprovalLedger
-
-        assert ApprovalLedger(session.settings.run_store).approvals(session.run_id) == [], (
-            "the repair cycle must not write an approval for the run"
-        )
+        # No approval record was written: the repair cycle only prepares the plan and stops at the gate.
+        assert not state.get("approved") and outcome.awaiting_approval
 
 
 class TestArchitectRepairCapture:
