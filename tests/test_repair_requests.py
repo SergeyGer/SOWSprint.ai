@@ -112,3 +112,10 @@ def test_audit_id_is_stable_for_the_same_revision_content_and_changes_with_it() 
     assert _audit_id(**{**base, "sow": {"title": "Changed", "revision": 1}}) != first
     assert _audit_id(**{**base, "destinations": ["jira", "notion"]}) != first
     assert _audit_id(**{**base, "calls": []}) != first
+
+
+def test_architect_repair_request_carries_the_previous_plan() -> None:
+    text = _text(build_architect_messages(SCOPE, repair_instructions=["Reorder M2 and M3."],
+                                        previous_plan={"milestones": [{"name": "M1"}, {"name": "PREV-PLAN-MARKER"}]}))
+    assert "previous_plan" in text and "PREV-PLAN-MARKER" in text
+    assert "Reorder M2 and M3." in text
