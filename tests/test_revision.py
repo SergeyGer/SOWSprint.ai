@@ -290,6 +290,8 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         assert stored.snapshot_hash
         assert stored.audit_passed is not None
         assert stored.audit_report.get("findings") is not None
+        assert stored.status == "accepted" and stored.reason
+        assert stored.document and stored.parent_digest, "the revision keeps its document and parent digest"
 
         # The re-audit of the next revision is unavailable: it must start unverified, with no inherited pass.
         def unavailable(_state):
@@ -304,6 +306,8 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         assert stored_third is not None, "the unverified candidate must be kept in history"
         assert stored_third.audit_passed is None
         assert stored_third.audit_report == {}
+        assert stored_third.status == "rejected" and "fresh audit" in stored_third.reason
+        assert stored_third.parent_digest == stored.snapshot_hash, "the rejected candidate points at its parent"
         current = session.last_outcome.sow
         assert current is not None and current.revision == revised.revision
         assert session.last_outcome.critique is not None, "the parent keeps its own critique"
