@@ -701,6 +701,37 @@ class AgentNodes:
                         unsupported=len(measured.unsupported),
                     )
 
+        # Deterministic blueprint conformance checks (#327): run before the verdict is recomputed, so a
+        # formalisable blueprint violation (e.g. M5 against a four-milestone blueprint) fails the audit even if
+        # the judge missed it.
+        try:
+            from ..review.conformance import check_blueprint_conformance
+
+            deterministic = check_blueprint_conformance(
+                state.get("draft_sow") or {}, state.get("blueprint") or {}
+            )
+            known_findings = {(f.category.value, f.location, f.description) for f in report.findings}
+            added = 0
+            for item in deterministic:
+                category = FindingCategory(item["category"])
+                finding = CriticFinding(
+                    category=category,
+                    severity=Severity(item["severity"]),
+                    location=item["location"],
+                    description=item["description"],
+                    evidence="Deterministic check against the approved blueprint.",
+                    remediation=item["remediation"],
+                )
+                key = (category.value, finding.location, finding.description)
+                if key not in known_findings:
+                    report.findings.append(finding)
+                    known_findings.add(key)
+                    added += 1
+            if added:
+                log.info("critic.deterministic_conformance", added=added)
+        except Exception as exc:
+            log.warning("critic.conformance_check_failed", error=str(exc))
+
         # Recompute the score from the findings that survived, ALWAYS — not only when
         # something was dismissed.
         #
