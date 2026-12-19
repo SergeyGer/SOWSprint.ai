@@ -30,6 +30,8 @@ PARENT = {
          "locked": False},
         {"number": "7.2", "heading": "Liability", "body": "Liability is capped at the contract value.",
          "locked": True},
+        {"number": "9.1", "heading": "Confidentiality",
+         "body": "Confidential Information is not defined in this contract.", "locked": False},
     ]
 }
 
@@ -57,6 +59,15 @@ def main() -> int:
          "required_correction": "The DPIA must be signed before any extraction or processing begins.",
          "proposed_replacement": "The DPIA must be completed and signed before any extraction or processing begins.",
          "supporting_evidence": "Customer requirement: DPIA before processing."},
+        {"finding_id": "F-CONF", "target_clause_id": "9.1",
+         "original_text": "Confidential Information is not defined in this contract.",
+         "required_correction": "Define Confidential Information with the usual exclusions.",
+         "proposed_replacement": (
+             "Confidential Information means all non-public information disclosed in connection with the "
+             "engagement, excluding information that is public, already known, independently developed or "
+             "lawfully received from a third party."
+         ),
+         "supporting_evidence": "Customer requirement: Confidential Information must be defined."},
     ])
     candidate, verifications = apply_edits(PARENT, edits)
     candidate_findings = check_blueprint_conformance(candidate, BLUEPRINT)
@@ -67,7 +78,7 @@ def main() -> int:
         lines += [f"* {edit.finding_id}: target {edit.target_clause_id}; verified={result.verified} — {result.reason}"]
     lines += [f"* conformance after repair: {len(candidate_findings)} finding(s)",
               f"* Candidate Acceptance: accepted={decision.accepted} — {decision.reason}", ""]
-    for index in (0, 1):
+    for index in (0, 1, 3):
         before = PARENT["clauses"][index]["body"].splitlines(keepends=True)
         after = candidate["clauses"][index]["body"].splitlines(keepends=True)
         diff = "".join(difflib.unified_diff(before, after, fromfile=f"clause {PARENT['clauses'][index]['number']} (before)",

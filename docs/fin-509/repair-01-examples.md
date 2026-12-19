@@ -9,6 +9,7 @@ Deterministic finding before repair: `The approved blueprint defines 4 milestone
 
 * F-M5: target 3.1; verified=True — targeted change applied; all other clauses unchanged
 * F-DPIA: target 6.4; verified=True — targeted change applied; all other clauses unchanged
+* F-CONF: target 9.1; verified=True — targeted change applied; all other clauses unchanged
 * conformance after repair: 0 finding(s)
 * Candidate Acceptance: accepted=True — removed 1 specific defect(s); no new blockers
 
@@ -24,6 +25,13 @@ Deterministic finding before repair: `The approved blueprint defines 4 milestone
 +++ clause 6.4 (after)
 @@ -1 +1 @@
 -The DPIA is required only before Production Go-Live; extraction may begin earlier.+The DPIA must be completed and signed before any extraction or processing begins.
+```
+
+```diff
+--- clause 9.1 (before)
++++ clause 9.1 (after)
+@@ -1 +1 @@
+-Confidential Information is not defined in this contract.+Confidential Information means all non-public information disclosed in connection with the engagement, excluding information that is public, already known, independently developed or lawfully received from a third party.
 ```
 
 * locked clause 7.2 unchanged: `True`
