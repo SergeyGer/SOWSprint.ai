@@ -373,3 +373,12 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         for _event in session.revise("Clarify the reporting goal."):
             pass
         assert session.last_outcome.critique is None, "a degraded fallback audit must not verify a revision"
+
+    def test_an_empty_or_summaryless_report_cannot_verify_the_revision(self, settings, mini_pipeline, monkeypatch) -> None:
+        session = self._session(settings, mini_pipeline, "pytest-revision-ar11-empty")
+        monkeypatch.setattr(session.nodes, "critic", lambda _state: {
+            "critique": {"passed": True, "findings": [], "summary": ""}, "events": [],
+        })
+        for _event in session.revise("Clarify the reporting goal."):
+            pass
+        assert session.last_outcome.critique is None, "an empty report must not verify a revision"
