@@ -1272,3 +1272,94 @@ class TestRevisionHistoryInTheRun:
         assert candidate is not None, "the audited repair candidate is its own revision"
         assert candidate.document and candidate.document != initial.document
         assert candidate.audit_passed is True, "the repaired candidate passed the fresh audit"
+
+
+class TestStructuredTargetedRepair:
+    """Legal repair mode applies structured edits deterministically; full regeneration only on justified fallback."""
+
+    def _repair_state(self, session) -> tuple[dict, dict]:
+        state = dict(session.state)
+        target = next(c for c in state["draft_sow"]["clauses"] if not c.get("locked"))
+        state["repair_target"] = NodeName.LEGAL.value
+        state["critique"] = {"passed": False, "findings": [{"description": "defect"}], "repair_instructions": ["fix"]}
+        return state, target
+
+    def test_a_structured_edit_replaces_only_the_target_clause(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str
+    ) -> None:
+        import types
+
+        from sowsprint.models import RepairEditPayload, RepairProposal, SOWDocument
+
+        tracker.drop_ledger(session_id)
+        session = ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
+        session.start(detailed_brief, jurisdiction="EU", auto_deploy=False)
+        state, target = self._repair_state(session)
+        other_before = [
+            dict(c) for c in state["draft_sow"]["clauses"] if c["number"] != target["number"]
+        ]
+        parent_revision = int(state["draft_sow"]["revision"])
+        proposal = RepairProposal(edits=[RepairEditPayload(
+            finding_id="F-1", target_clause_id=target["number"], original_text=target["body"],
+            required_correction="fix the defect", proposed_replacement="REPAIRED-STRUCTURED clause text.",
+            supporting_evidence="brief",
+        )])
+        calls = {"sow": 0}
+
+        class StructuredClient:
+            def __init__(self, inner) -> None:
+                self.inner = inner
+
+            def __getattr__(self, name):
+                return getattr(self.inner, name)
+
+            def complete(self, messages, *, schema=None, **kwargs):
+                if schema is RepairProposal:
+                    return types.SimpleNamespace(parsed=proposal)
+                if schema is SOWDocument:
+                    calls["sow"] += 1
+                return self.inner.complete(messages, schema=schema, **kwargs)
+
+        session.nodes.client = StructuredClient(session.nodes.client)
+        update = session.nodes.legal(state)
+        draft = update["draft_sow"]
+        repaired = next(c for c in draft["clauses"] if c["number"] == target["number"])
+        assert "REPAIRED-STRUCTURED" in repaired["body"]
+        assert [c for c in draft["clauses"] if c["number"] != target["number"]] == other_before
+        assert int(draft["revision"]) == parent_revision + 1
+        assert calls["sow"] == 0, "targeted repair must not regenerate the whole document"
+
+    def test_structural_rework_falls_back_to_full_generation(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str
+    ) -> None:
+        import types
+
+        from sowsprint.models import RepairProposal, SOWDocument
+
+        tracker.drop_ledger(session_id)
+        session = ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
+        session.start(detailed_brief, jurisdiction="EU", auto_deploy=False)
+        state, _target = self._repair_state(session)
+        calls = {"sow": 0}
+
+        class ReworkClient:
+            def __init__(self, inner) -> None:
+                self.inner = inner
+
+            def __getattr__(self, name):
+                return getattr(self.inner, name)
+
+            def complete(self, messages, *, schema=None, **kwargs):
+                if schema is RepairProposal:
+                    return types.SimpleNamespace(parsed=RepairProposal(
+                        edits=[], structural_rework_required=True,
+                        structural_rework_reason="the plan changed fundamentally",
+                    ))
+                if schema is SOWDocument:
+                    calls["sow"] += 1
+                return self.inner.complete(messages, schema=schema, **kwargs)
+
+        session.nodes.client = ReworkClient(session.nodes.client)
+        update = session.nodes.legal(state)
+        assert update.get("draft_sow"), "the fallback full generation must produce a draft"
+        assert calls["sow"] == 1, "full regeneration happens exactly when the proposal requires it"

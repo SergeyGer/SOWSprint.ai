@@ -473,27 +473,79 @@ class AgentNodes:
             # carries an explicit unavailable marker instead, and no citation may be invented.
             evidence = "(retrieval unavailable)"
 
-        # --- drafting ----------------------------------------------------------
-        try:
-            messages = build_legal_messages(
-                scope_payload,
-                blueprint_payload,
-                evidence,
-                str(state.get("jurisdiction", "EU")),
-                critique=critique if is_repair else None,
-                previous_draft=state.get("draft_sow") if is_repair else None,
-            )
-            response = self.client.complete(
-                messages,
-                schema=SOWDocument,
-                node="legal",
-                tier=self.router.tier_for("legal"),
-                max_tokens=self.router.max_tokens_for("legal"),
-            )
-        except (BudgetExceededError, LLMError) as exc:
-            return self._halt(state, exc, "legal")
+        # --- repair: structured targeted edits first (AI-REPAIR-01 #325/#326) ---
+        structured_used = False
+        if is_repair and state.get("draft_sow"):
+            from ..models import RepairProposal
+            from ..review.repair import apply_edits, parse_repair_edits
+            from .prompts import build_repair_messages
 
-        sow = response.parsed
+            try:
+                repair_messages = build_repair_messages(
+                    scope_payload,
+                    blueprint_payload,
+                    evidence,
+                    str(state.get("jurisdiction", "EU")),
+                    critique or {},
+                    state.get("draft_sow") or {},
+                )
+                proposal_response = self.client.complete(
+                    repair_messages,
+                    schema=RepairProposal,
+                    node="legal",
+                    tier=self.router.tier_for("legal"),
+                    max_tokens=self.router.max_tokens_for("legal"),
+                )
+                proposal = proposal_response.parsed
+                if (
+                    isinstance(proposal, RepairProposal)
+                    and not proposal.structural_rework_required
+                    and proposal.edits
+                ):
+                    edits = parse_repair_edits([edit.model_dump() for edit in proposal.edits])
+                    applied, verifications = apply_edits(state.get("draft_sow") or {}, edits)
+                    if all(result.verified for result in verifications):
+                        response = proposal_response
+                        sow = SOWDocument.model_validate(applied)
+                        structured_used = True
+                        log.info("legal.structured_repair_applied", edits=len(edits))
+                    else:
+                        log.warning(
+                            "legal.repair_verification_failed",
+                            results=[result.reason for result in verifications],
+                        )
+                elif isinstance(proposal, RepairProposal):
+                    log.info(
+                        "legal.structural_rework",
+                        reason=proposal.structural_rework_reason or "no targeted edits",
+                    )
+            except (BudgetExceededError, LLMError) as exc:
+                return self._halt(state, exc, "legal")
+            except Exception as exc:
+                log.warning("legal.structured_repair_failed", error=str(exc))
+
+        # --- drafting (full regeneration: initial draft, or fallback when targeted repair cannot apply) ---
+        if not structured_used:
+            try:
+                messages = build_legal_messages(
+                    scope_payload,
+                    blueprint_payload,
+                    evidence,
+                    str(state.get("jurisdiction", "EU")),
+                    critique=critique if is_repair else None,
+                    previous_draft=state.get("draft_sow") if is_repair else None,
+                )
+                response = self.client.complete(
+                    messages,
+                    schema=SOWDocument,
+                    node="legal",
+                    tier=self.router.tier_for("legal"),
+                    max_tokens=self.router.max_tokens_for("legal"),
+                )
+            except (BudgetExceededError, LLMError) as exc:
+                return self._halt(state, exc, "legal")
+            sow = response.parsed
+
         if not isinstance(sow, SOWDocument):
             return self._halt(state, LLMError("Legal returned no valid SOWDocument"), "legal", Stage.LEGAL)
 
