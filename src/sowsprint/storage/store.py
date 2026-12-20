@@ -59,6 +59,7 @@ SCHEMA: tuple[str, ...] = (
         customer_scope    TEXT NOT NULL DEFAULT '',
         brief             TEXT NOT NULL DEFAULT '',
         halt_reason       TEXT NOT NULL DEFAULT '',
+        cost_usd      REAL NOT NULL DEFAULT 0,
         created_at        TEXT NOT NULL,
         updated_at        TEXT NOT NULL
     )
