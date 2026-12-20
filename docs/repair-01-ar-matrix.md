@@ -1,6 +1,6 @@
 # AI-REPAIR-01 — AR-01…AR-18 evidence matrix (#323)
 
-Statuses use PASS (observed passing assertions), PARTIAL (some required assertions covered), NOT RUN (not yet written/executed). Only observed passing assertions count. Run: `.venv/bin/python -m pytest tests/ -o addopts="" -q` (deterministic suite) — current full result: **1569 passed, 36 skipped**.
+Statuses use PASS (observed passing assertions), PARTIAL (some required assertions covered), NOT RUN (not yet written/executed). Only observed passing assertions count. Run: `.venv/bin/python -m pytest tests/ -o addopts="" -q` (deterministic suite) — current full result: **1575 passed, 36 skipped**.
 
 | ID | Requirement | Status | Evidence / gap |
 | :-- | :-- | :-- | :-- |
