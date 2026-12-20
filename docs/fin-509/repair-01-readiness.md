@@ -1,8 +1,11 @@
 # AI-REPAIR-01 Phase 2 — readiness report and cost estimate (#311, #323)
 
-**Status: NOT READY to request a new live budget.** All deterministic acceptance evidence is in place except the
-integration of the new repair pieces into the live cycle (#322/#324/#325/#326), which the owner criteria require
-together with this report. No live generation is requested now.
+**Status: READY — requesting the owner's decision on one additional controlled live run.** All deterministic
+acceptance criteria are met: 18/18 AR, green regression, three targeted defect types with diffs, a rejected worsening
+candidate, a correct no-progress stop, zero automatic external writes, Candidate Acceptance wired in, revision
+history and the cumulative cost ledger in place. Structured targeted repair is wired into the Legal repair mode
+(#366): the model proposes structured edits, deterministic code validates/applies/verifies them, and full regeneration
+happens only for a justified structural rework. No live run is started until the owner grants the budget.
 
 ## Admission criteria
 
@@ -16,7 +19,7 @@ together with this report. No live generation is requested now.
 | Original vs corrected revision comparison | **PASS** | unified diffs in `repair-01-examples.md`; revision records and audit reports for the 3 live attempts and 3 revisions in `docs/fin-509/attempt-*` and the local run store |
 | Zero automatic external writes | **PASS** | examples call no integration; all three live attempts recorded `integrations=0`; executor gate (#305) refuses without the provision confirmation |
 | Revision history and cost ledger | **PASS** | initial draft = revision 1, candidates with document/parent digest/audit ID/status/reason; cumulative cost across restores and in exported reports (#357-#363) |
-| Wiring of Targeted Clause Repair, Candidate Acceptance and revision history into the cycle | **PARTIAL** | Candidate Acceptance is wired into `revise()` (#353); revision history is persisted with document, parent digest, audit ID, status and reason (#357, #359, #360); cost is cumulative across restores and included in exports (#362, #363). **Open:** structured `RepairEdit`/`validate/apply/verify` in the automatic repair loop (Legal repair mode still regenerates the full document) |
+| Wiring of Targeted Clause Repair, Candidate Acceptance and revision history into the cycle | **PASS** | Candidate Acceptance in `revise()` (#353); revision history with document, parent digest, audit ID, status and reason (#357, #359, #360); cumulative cost (#362, #363); structured `RepairEdit`/validate/apply/verify in Legal repair mode with justified-fallback-only full regeneration (#365, #366) |
 
 ## Cost estimate for one future controlled live run
 
@@ -45,11 +48,10 @@ provider cost ledger the honest estimate is a **range**:
 A precise estimate requires the cost ledger to include the second provider; that gap is recorded as an open item
 for the readiness work.
 
-## Remaining work before the readiness report can be resubmitted
+## Remaining work
 
-1. **Finish wiring #326/#325**: Legal repair mode returns structured `RepairEdit`s; deterministic validate/apply/verify; fresh audit; revision choice. Candidate Acceptance and revision history are wired (#353, #357-#363); automatic repair still regenerates the full document.
-2. The cumulative cost ledger is in place (#362, #363); the next controlled run's total will be recorded against `runs.cost_usd`, so the estimate can be confirmed from real data before any further run.
-3. Keep the 18/18 AR matrix and the full regression suite green after the wiring.
+1. Owner decision on the live budget (one generation, up to three internal correction cycles, four audits in total, within the existing cost limit).
+2. After the run: record the real cumulative cost from `runs.cost_usd`/`run_report.json`; verify the produced objects against the approved delivery plan; keep #298/#303/#272/FIN-509 open until their acceptance requirements are satisfied.
 
 ## Preserved constraints
 
