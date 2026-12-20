@@ -476,3 +476,40 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         restored._persist_run(restored.snapshot())
         after = store.get_run(session.run_id, scope=getattr(session, "customer_scope", None))
         assert after is not None and after.cost_usd >= 1.25, "the restored process keeps the earlier spend"
+
+
+    def test_the_exported_report_includes_the_persisted_cost(self, settings, mini_pipeline) -> None:
+        import json
+        import shutil
+
+        from sowsprint.agents import ScopingSession
+        from sowsprint.config import ARTIFACT_DIR
+        from sowsprint.telemetry import tracker
+
+        session_id = "pytest-cost-export"
+        tracker.drop_ledger(session_id)
+        offline = settings.model_copy(update={"llm_provider": "mock"})
+        session = ScopingSession(session_id, settings=offline, pipeline=mini_pipeline)
+        session.start(
+            """# Test Platform
+Build a React dashboard for 200 warehouse staff.
+Our goal is faster monthly reporting for operations.
+Delivery in 8 weeks. Integrate with SAP for shipment events.
+Success means 20 percent faster reporting. Budget: EUR 50k.""",
+            jurisdiction="EU",
+        )
+        store = session.settings.run_store
+        record = store.get_run(session.run_id, scope=getattr(session, "customer_scope", None))
+        assert record is not None
+        record.cost_usd = 2.0
+        store.save_run(record)
+        restored = ScopingSession.restore(session.run_id, settings=offline, pipeline=mini_pipeline,
+                                          session_id=session_id)
+        try:
+            restored._render_artifacts(dict(restored.state))
+            report = json.loads((ARTIFACT_DIR / restored.run_id / "run_report.json").read_text())
+            assert float((report.get("cost") or {}).get("cost_usd") or 0.0) >= 2.0, (
+                "the exported report must include the persisted spend"
+            )
+        finally:
+            shutil.rmtree(ARTIFACT_DIR / restored.run_id, ignore_errors=True)

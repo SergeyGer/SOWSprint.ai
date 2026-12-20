@@ -883,6 +883,13 @@ class ScopingSession:
             log.error("revision.candidate_not_persisted", run_id=self.run_id, error=str(exc))
             return None
 
+    def _cost_payload(self) -> dict[str, Any]:
+        """Cost for exported reports: the persisted baseline plus this process's ledger (#328)."""
+        payload = self.cost_report().model_dump(mode="json")
+        with contextlib.suppress(Exception):
+            payload["cost_usd"] = round(self._cost_baseline + float(payload.get("cost_usd") or 0.0), 6)
+        return payload
+
     def _render_artifacts(self, state: dict[str, Any], *, diff: SOWDiff | None = None) -> list[dict[str, Any]]:
         """Re-render deliverables for the current state, optionally with a diff."""
         from ..export.bundle import render_deliverables
@@ -896,7 +903,7 @@ class ScopingSession:
                 sow=state.get("draft_sow"),
                 critique=state.get("critique"),
                 integrations=state.get("integrations"),
-                cost=self.cost_report().model_dump(mode="json"),
+                cost=self._cost_payload(),
                 diff=diff,
             )
         except Exception as exc:
