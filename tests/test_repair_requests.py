@@ -119,3 +119,27 @@ def test_architect_repair_request_carries_the_previous_plan() -> None:
                                         previous_plan={"milestones": [{"name": "M1"}, {"name": "PREV-PLAN-MARKER"}]}))
     assert "previous_plan" in text and "PREV-PLAN-MARKER" in text
     assert "Reorder M2 and M3." in text
+
+
+def test_the_repair_prompt_carries_the_draft_critique_and_targeted_edit_instruction() -> None:
+    from sowsprint.agents.prompts import build_repair_messages
+
+    text = _text(build_repair_messages(SCOPE, None, "EVIDENCE-1", "EU", CRITIQUE, DRAFT))
+    assert "FINDING-SCOPE-DRIFT-XYZ" in text and "INSTRUCTION-FIX-MILESTONE-ABC" in text
+    assert "DRAFT-TITLE-PREVIOUS-123" in text
+    assert "targeted" in text.lower() and "structural_rework_required" in text
+
+
+def test_a_repair_proposal_parses_the_structured_edits() -> None:
+    from sowsprint.models import RepairProposal
+
+    proposal = RepairProposal.model_validate({
+        "edits": [{
+            "finding_id": "F-1", "target_clause_id": "3.1", "original_text": "M5",
+            "required_correction": "keep four milestones", "proposed_replacement": "M4",
+            "supporting_evidence": "blueprint M1-M4",
+        }],
+        "structural_rework_required": False, "structural_rework_reason": "",
+    })
+    assert len(proposal.edits) == 1 and proposal.edits[0].finding_id == "F-1"
+    assert proposal.structural_rework_required is False
