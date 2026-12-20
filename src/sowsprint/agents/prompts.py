@@ -514,3 +514,42 @@ def build_tool_planner_messages(
         render_tagged("available_tools", available_tools),
     ]
     return [system(TOOL_PLANNER_SYSTEM), user("\n".join(blocks))]
+
+
+REPAIR_SYSTEM = """You are revising an existing Statement of Work after a quality audit.
+Return a structured repair proposal: one edit per actionable finding. Each edit identifies the finding, the target
+clause, the exact original text, the required correction, the proposed replacement and the supporting evidence.
+Change only the text named by original_text; do not rewrite unrelated clauses. Never edit a locked clause.
+If (and only if) the defects require a substantial structural rework instead of targeted edits, set
+structural_rework_required to true and explain why in structural_rework_reason; otherwise leave it false."""
+
+
+def build_repair_messages(
+    scope: dict[str, Any],
+    blueprint: dict[str, Any] | None,
+    evidence: str,
+    jurisdiction: str,
+    critique: dict[str, Any],
+    previous_draft: dict[str, Any],
+) -> list[Message]:
+    """Structured repair request: previous draft, critique and evidence, asking for targeted edits (AR-03/#326)."""
+    blocks = [
+        f"Repair the existing Statement of Work under {jurisdiction} law with targeted clause edits.",
+        "",
+        render_tagged("jurisdiction", jurisdiction),
+        "",
+        render_tagged("scope", scope),
+    ]
+    if blueprint:
+        blocks += ["", render_tagged("blueprint", blueprint)]
+    blocks += [
+        "",
+        render_tagged("evidence", evidence),
+        "",
+        "The quality audit raised the following findings. Address every actionable one with a targeted edit:",
+        render_tagged("critique", critique),
+        "",
+        "The current document is below. Only the clauses named by an edit may change:",
+        render_tagged("previous_draft", previous_draft),
+    ]
+    return [system(REPAIR_SYSTEM), user("\n".join(blocks))]
