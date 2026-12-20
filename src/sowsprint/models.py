@@ -959,3 +959,29 @@ def score_from_findings(report: CritiqueReport) -> float:
     # Floor the cap at 0.40: poor grounding is a serious defect, but it should not by
     # itself reduce an otherwise sound contract to zero and force a rewrite.
     return round(min(score, max(0.40, grounding)), 4)
+
+
+# --------------------------------------------------------------------------------------
+# Structured targeted repair (AI-REPAIR-01 #326)
+# --------------------------------------------------------------------------------------
+
+
+class RepairEditPayload(BaseModel):
+    """One structured, targeted correction proposed by the model (validated by deterministic code)."""
+
+    finding_id: str = Field(description="Identifier of the finding this edit addresses.")
+    target_clause_id: str = Field(description="Number of the clause to change.")
+    original_text: str = Field(description="Exact text in the target clause that must change.")
+    required_correction: str = Field(description="What the correction must achieve.")
+    proposed_replacement: str = Field(description="Text that replaces original_text in the target clause.")
+    supporting_evidence: str = Field(description="Brief passage or requirement that justifies the change.")
+
+
+class RepairProposal(BaseModel):
+    """The Legal agent's structured answer in repair mode."""
+
+    edits: list[RepairEditPayload] = Field(default_factory=list)
+    structural_rework_required: bool = Field(
+        default=False, description="True only when the defect cannot be fixed by targeted clause edits."
+    )
+    structural_rework_reason: str = Field(default="", description="Why a full regeneration is necessary.")
