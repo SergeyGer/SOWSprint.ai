@@ -13,6 +13,7 @@ The human-in-the-loop protocol is a small, explicit state machine::
 
 from __future__ import annotations
 
+import contextlib
 import time
 import uuid
 from collections.abc import Iterator, Sequence
@@ -196,6 +197,11 @@ class ScopingSession:
             checkpointer = build_checkpointer(getattr(self.settings, "checkpoint_url", "memory://"))
         self._checkpointer = checkpointer
         self.store = getattr(self.settings, "run_store", None)
+        self._cost_baseline = 0.0
+        if self.store is not None:
+            with contextlib.suppress(Exception):
+                previous = self.store.get_run(self.run_id, scope=getattr(self, "customer_scope", None))
+                self._cost_baseline = float(getattr(previous, "cost_usd", 0.0) or 0.0)
         self.graph = build_graph(self.nodes, checkpointer=checkpointer)
         self._config: dict[str, Any] = {
             "configurable": {"thread_id": thread_id(self.customer_scope, self.run_id)},
@@ -563,6 +569,9 @@ class ScopingSession:
             (outcome.publication or {}).get("mode") or self.settings.publication_mode
         )
         record.halt_reason = outcome.halt_reason or ""
+        # Cumulative spend across processes: the baseline read at load plus this process's ledger.
+        with contextlib.suppress(Exception):
+            record.cost_usd = round(self._cost_baseline + float(self.cost_report().cost_usd), 6)
         self.store.save_run(record)
 
     def _persist_decision(self, outcome: RunOutcome, approved: bool, actor_id: str) -> None:
@@ -591,6 +600,7 @@ class ScopingSession:
                 jurisdiction=str(getattr(outcome, "jurisdiction", "EU") or "EU"),
                 brief=str(getattr(outcome, "brief", "") or "")[:20000],
                 halt_reason=outcome.halt_reason,
+                  cost_usd=round(self._cost_baseline + float(self.cost_report().cost_usd), 6),
             )
         )
         store.save_revision(

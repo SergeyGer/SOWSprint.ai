@@ -443,3 +443,36 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         later = store.get_revision(session.run_id, next_doc.revision + 1)
         assert earlier is not None and later is not None
         assert earlier.snapshot_hash != later.snapshot_hash, "the next revision must not overwrite the earlier one"
+
+
+class TestCumulativeCostAcrossRestore:
+    """The run's recorded cost includes spend from a previous process and is not reset (#311)."""
+
+    def test_restored_session_continues_the_recorded_cost(self, settings, mini_pipeline) -> None:
+        from sowsprint.agents import ScopingSession
+        from sowsprint.telemetry import tracker
+
+        session_id = "pytest-cost-restore"
+        tracker.drop_ledger(session_id)
+        offline = settings.model_copy(update={"llm_provider": "mock"})
+        session = ScopingSession(session_id, settings=offline, pipeline=mini_pipeline)
+        session.start(
+            """# Test Platform
+Build a React dashboard for 200 warehouse staff.
+Our goal is faster monthly reporting for operations.
+Delivery in 8 weeks. Integrate with SAP for shipment events.
+Success means 20 percent faster reporting. Budget: EUR 50k.""",
+            jurisdiction="EU",
+        )
+        store = session.settings.run_store
+        record = store.get_run(session.run_id, scope=getattr(session, "customer_scope", None))
+        assert record is not None, "the run record is saved after start"
+        record.cost_usd = 1.25
+        store.save_run(record)
+
+        restored = ScopingSession.restore(session.run_id, settings=offline, pipeline=mini_pipeline,
+                                          session_id=session_id)
+        assert restored._cost_baseline == 1.25, "the recorded spend is loaded as the baseline"
+        restored._persist_run(restored.snapshot())
+        after = store.get_run(session.run_id, scope=getattr(session, "customer_scope", None))
+        assert after is not None and after.cost_usd >= 1.25, "the restored process keeps the earlier spend"
