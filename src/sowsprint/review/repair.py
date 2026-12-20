@@ -115,9 +115,6 @@ def verify_edit(parent: dict, candidate: dict, edit: RepairEdit,
     if edit.proposed_replacement not in str(target.get("body") or ""):
         return VerificationResult(edit.finding_id, edit.target_clause_id, False,
                                   "the proposed replacement is absent from the target clause")
-    if edit.original_text in str(target.get("body") or ""):
-        return VerificationResult(edit.finding_id, edit.target_clause_id, False,
-                                  "the original text is still present in the target clause")
     allowed = allowed_changes if allowed_changes is not None else {edit.target_clause_id}
     for number, original in parent_clauses.items():
         if number in allowed or number == edit.target_clause_id:

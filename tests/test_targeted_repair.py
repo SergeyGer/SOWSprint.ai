@@ -104,3 +104,12 @@ def test_multiple_edits_are_verified_without_treating_each_other_as_collateral()
     assert "refresh proof inside M4" in candidate["clauses"][0]["body"]
     assert "Only aggregated operational data" in candidate["clauses"][2]["body"]
     assert candidate["clauses"][1] == PARENT["clauses"][1]
+
+
+def test_a_replacement_that_retains_the_original_wording_is_still_verified() -> None:
+    """A correction often adds wording around the existing text; the target change and replacement matter."""
+    edit = _edit(proposed_replacement="four milestones M1 to M4 with the refresh proof inside M4")
+    candidate, verifications = apply_edits(PARENT, [edit])
+    assert verifications[0].verified
+    assert candidate["clauses"][0]["body"] == "Delivery is in four milestones M1 to M4 with the refresh proof inside M4."
+    assert candidate["clauses"][1:] == PARENT["clauses"][1:]
