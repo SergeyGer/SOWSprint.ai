@@ -81,12 +81,9 @@ def main() -> int:
         import subprocess
 
         commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
-        config = {}
-        for key, value in settings.model_dump().items():
-            if any(word in key.lower() for word in ("key", "token", "secret", "password", "url")):
-                continue
-            if isinstance(value, (str, int, float, bool)):
-                config[key] = value
+        from sowsprint.security.publish import public_config
+
+        config = public_config(settings.model_dump())
         meta = {
             "run_id": outcome.run_id,
             "brief_file": brief_path or str(ROOT / "demo" / "default_brief.md"),
