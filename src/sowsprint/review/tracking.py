@@ -47,7 +47,9 @@ def _similarity(a: dict, b: dict) -> float:
     ta, tb = _tokens(a.get("description")), _tokens(b.get("description"))
     if not ta or not tb:
         return 0.0
-    overlap = len(ta & tb) / min(len(ta), len(tb))
+    # Jaccard-style overlap: a short generic description must not match a different short description just because
+    # they share a couple of words; a genuine re-description still shares most of the longer description.
+    overlap = len(ta & tb) / max(len(ta), len(tb))
     loc_a, loc_b = _norm_location(a.get("location")), _norm_location(b.get("location"))
     # A changed clause number is allowed, but the description must then carry more of the match.
     if loc_a != loc_b:
@@ -71,7 +73,7 @@ class FindingOutcome:
     reason: str = ""
 
 
-def _match(finding: dict, pool: list[dict], threshold: float = 0.5) -> tuple[dict | None, float]:
+def _match(finding: dict, pool: list[dict], threshold: float = 0.4) -> tuple[dict | None, float]:
     best, best_score = None, 0.0
     for other in pool:
         if _key(other) == _key(finding):
@@ -112,7 +114,7 @@ def track_transition(previous: list[dict], current: list[dict], earlier: list[di
             continue
         # A new-looking finding that still shares substantial description tokens with a previous one is not new and
         # must not let the previous finding count as resolved.
-        loose, loose_score = _match(finding, previous, threshold=0.3)
+        loose, loose_score = _match(finding, previous, threshold=0.25)
         if loose is not None:
             outcomes.append(FindingOutcome(finding, UNCERTAIN, _key(loose), loose_score,
                                            "possible re-description of an earlier defect; needs human review"))
