@@ -1363,3 +1363,56 @@ class TestStructuredTargetedRepair:
         update = session.nodes.legal(state)
         assert update.get("draft_sow"), "the fallback full generation must produce a draft"
         assert calls["sow"] == 1, "full regeneration happens exactly when the proposal requires it"
+
+
+class TestBoundedRepairRetry:
+    """Exactly one bounded re-ask for rejected edits inside the same correction cycle (#P1)."""
+
+    def test_an_invalid_clause_id_is_reasked_once_and_then_applied(
+        self, session_id: str, settings: Settings, full_pipeline: RagPipeline, detailed_brief: str
+    ) -> None:
+        import types
+
+        from sowsprint.models import RepairEditPayload, RepairProposal
+
+        tracker.drop_ledger(session_id)
+        session = ScopingSession(session_id, settings=settings, pipeline=full_pipeline)
+        session.start(detailed_brief, jurisdiction="EU", auto_deploy=False)
+        state = dict(session.state)
+        target = next(c for c in state["draft_sow"]["clauses"] if not c.get("locked"))
+        state["repair_target"] = "legal"
+        state["critique"] = {"passed": False, "findings": [{"description": "defect"}], "repair_instructions": ["fix"]}
+        bad = RepairProposal(edits=[RepairEditPayload(
+            finding_id="F-1", target_clause_id="99.9", original_text="absent", required_correction="fix",
+            proposed_replacement="x", supporting_evidence="brief",
+        )])
+        good = RepairProposal(edits=[RepairEditPayload(
+            finding_id="F-1", target_clause_id=target["number"], original_text=target["body"],
+            required_correction="fix", proposed_replacement="RETRY-FIXED clause text.",
+            supporting_evidence="brief",
+        )])
+        calls = {"proposal": 0, "retry_text": ""}
+
+        class Client:
+            def __init__(self, inner):
+                self.inner = inner
+
+            def __getattr__(self, name):
+                return getattr(self.inner, name)
+
+            def complete(self, messages, *, schema=None, **kwargs):
+                if schema is RepairProposal:
+                    calls["proposal"] += 1
+                    text = " ".join(str(getattr(m, "content", "")) for m in messages)
+                    if calls["proposal"] == 1:
+                        return types.SimpleNamespace(parsed=bad)
+                    calls["retry_text"] = text
+                    return types.SimpleNamespace(parsed=good)
+                return self.inner.complete(messages, schema=schema, **kwargs)
+
+        session.nodes.client = Client(session.nodes.client)
+        update = session.nodes.legal(state)
+        repaired = next(c for c in update["draft_sow"]["clauses"] if c["number"] == target["number"])
+        assert "RETRY-FIXED" in repaired["body"]
+        assert calls["proposal"] == 2, "exactly one bounded retry"
+        assert "99.9" in calls["retry_text"] and "rejected" in calls["retry_text"].lower()

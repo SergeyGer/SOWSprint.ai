@@ -478,7 +478,7 @@ class AgentNodes:
         if is_repair and state.get("draft_sow"):
             from ..models import RepairProposal
             from ..review.repair import apply_proposal, parse_repair_edits
-            from .prompts import build_repair_messages
+            from .prompts import build_repair_messages, build_repair_retry_messages
 
             try:
                 repair_messages = build_repair_messages(
@@ -518,6 +518,42 @@ class AgentNodes:
                         log.warning(
                             "legal.repair_edits_rejected",
                             rejected=[(item.edit.finding_id, item.reason) for item in outcome.rejected],
+                        )
+                        # One bounded re-ask for rejected edits only, inside the same cycle (#P1).
+                        try:
+                            retry_response = self.client.complete(
+                                build_repair_retry_messages(repair_messages, list(outcome.rejected)),
+                                schema=RepairProposal,
+                                node="legal",
+                                tier=self.router.tier_for("legal"),
+                                max_tokens=self.router.max_tokens_for("legal"),
+                            )
+                        except (BudgetExceededError, LLMError) as exc:
+                            return self._halt(state, exc, "legal")
+                        retry_proposal = retry_response.parsed
+                        retry_rejected: list[Any] = []
+                        if (
+                            isinstance(retry_proposal, RepairProposal)
+                            and not retry_proposal.structural_rework_required
+                            and retry_proposal.edits
+                        ):
+                            retry_edits = parse_repair_edits([edit.model_dump() for edit in retry_proposal.edits])
+                            retry_outcome = apply_proposal(outcome.candidate, retry_edits)
+                            retry_rejected = list(retry_outcome.rejected)
+                            if retry_outcome.applied:
+                                outcome = type(outcome)(
+                                    candidate=retry_outcome.candidate,
+                                    applied=(*outcome.applied, *retry_outcome.applied),
+                                    rejected=retry_outcome.rejected,
+                                    verifications=(*outcome.verifications, *retry_outcome.verifications),
+                                )
+                                response = proposal_response
+                                sow = SOWDocument.model_validate(outcome.candidate)
+                                structured_used = True
+                        log.info(
+                            "legal.repair_retry",
+                            applied=len(outcome.applied),
+                            rejected=[(item.edit.finding_id, item.reason) for item in retry_rejected],
                         )
                 elif isinstance(proposal, RepairProposal):
                     log.info(

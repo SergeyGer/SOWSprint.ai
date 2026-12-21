@@ -558,3 +558,19 @@ def build_repair_messages(
         render_tagged("previous_draft", previous_draft),
     ]
     return [system(REPAIR_SYSTEM), user("\n".join(blocks))]
+
+
+def build_repair_retry_messages(base_messages: list[Message], rejected: list[Any]) -> list[Message]:
+    """One bounded re-ask for rejected edits (#P1): list each rejection and ask for corrected edits only."""
+    lines = [
+        "Some edits in your previous proposal were rejected. Re-propose corrected edits ONLY for these, "
+        "and do not repeat edits that were already accepted:",
+    ]
+    for item in rejected:
+        edit = item.edit
+        lines.append(f"- finding {edit.finding_id}, target clause {edit.target_clause_id}: {item.reason}")
+    lines.append(
+        "Return a RepairProposal with only the corrected edits. Every target_clause_id must be one of "
+        "allowed_clause_ids; never invent an identifier and keep the original_text exact."
+    )
+    return [*base_messages, user("\n".join(lines))]
