@@ -682,6 +682,64 @@ class AgentNodes:
         except Exception as exc:
             log.warning("critic.revision_not_persisted", error=str(exc))
 
+    def _record_candidate_acceptance(self, state: GraphState, stored: Any) -> Any:
+        """Automatic Candidate Acceptance (#P1.4) for a repair candidate at approval time.
+
+        Same rules as manual revision: fresh full audit, target defect confirmed removed, no new blocking defect,
+        protected (locked) terms intact and no material regression. The decision is written to the stored revision;
+        a rejected candidate may not be approved or published, while further repair stays possible.
+        """
+        store = getattr(self.settings, "run_store", None)
+        draft = state.get("draft_sow") or {}
+        critique = state.get("critique") or {}
+        if store is None or int(draft.get("revision") or 0) == 0 or not isinstance(critique, dict):
+            return stored
+        from dataclasses import replace
+
+        from ..review.acceptance import evaluate_candidate
+
+        run_id = str(state.get("run_id") or self.session_id)
+        try:
+            parent = store.get_revision(run_id, int(stored.number) - 1)
+            if parent is None or not parent.document:
+                return stored
+            parent_doc = dict(parent.document)
+            parent_locked = {
+                str(c.get("number")): c.get("body")
+                for c in (parent_doc.get("clauses") or []) if c.get("locked")
+            }
+            candidate_by_number = {str(c.get("number")): c for c in (draft.get("clauses") or [])}
+            protected_ok = all(
+                candidate_by_number.get(number_) is not None
+                and candidate_by_number[number_].get("body") == body
+                for number_, body in parent_locked.items()
+            )
+            decision = evaluate_candidate(
+                parent=list((parent.audit_report or {}).get("findings") or []),
+                candidate=list(critique.get("findings") or []),
+                fresh_audit_complete=bool(critique.get("summary")),
+                audit_passed=bool(critique.get("passed")),
+                protected_terms_intact=protected_ok,
+            )
+            updated = replace(
+                stored,
+                status="accepted" if decision.accepted else "rejected",
+                reason=decision.reason,
+            )
+            store.save_revision(updated)
+            log.info(
+                "critic.candidate_acceptance",
+                candidate=int(stored.number),
+                accepted=decision.accepted,
+                reason=decision.reason,
+                new_blockers=len(decision.new_blockers),
+                removed=len(decision.removed),
+            )
+            return updated
+        except Exception as exc:
+            log.warning("critic.candidate_acceptance_failed", error=str(exc))
+            return stored
+
     def critic(self, state: GraphState) -> dict[str, Any]:
         """Run the adversarial quality audit."""
         if self._halted(state):
@@ -1068,11 +1126,17 @@ class AgentNodes:
         current = _snapshot(state)
         try:
             stored = store.get_revision(run_id, int(current.version)) if store is not None else None
+            if stored is not None:
+                stored = self._record_candidate_acceptance(state, stored)
             if stored is None or stored.snapshot_hash != current.digest or (
                 stored.plan_hash and stored.plan_hash != current.plan_hash
             ):
                 # The document or plan changed after the approval request: the old approval is invalid.
                 log.warning("approval.revision_changed_after_request", run_id=run_id)
+                approved = False
+            elif stored.status == "rejected":
+                # Candidate Acceptance rejected this revision (#P1.4): it may not be approved or published.
+                log.warning("approval.candidate_rejected", run_id=run_id, reason=stored.reason)
                 approved = False
         except Exception as exc:
             log.error("approval.revision_recheck_failed", run_id=run_id, error=str(exc))

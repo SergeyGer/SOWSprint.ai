@@ -1,0 +1,82 @@
+"""Automatic Candidate Acceptance at approval time (#P1.4)."""
+
+from __future__ import annotations
+
+from sowsprint.agents import ScopingSession
+from sowsprint.storage.store import RevisionRecord
+
+PARENT_DOC = {
+    "revision": 0,
+    "clauses": [
+        {"number": "3.1", "heading": "Delivery", "body": "Delivery is in five milestones M1 to M5.", "locked": False},
+        {"number": "9.1", "heading": "Data", "body": "Personal data is not processed.", "locked": True},
+    ],
+}
+CANDIDATE_DOC = {
+    "revision": 1,
+    "clauses": [
+        {"number": "3.1", "heading": "Delivery", "body": "Delivery is in four milestones M1 to M4.", "locked": False},
+        {"number": "9.1", "heading": "Data", "body": "Personal data is not processed.", "locked": True},
+    ],
+}
+BLOCKER = {"severity": "high", "location": "Clause 3.1", "description": "M5 does not exist in the plan"}
+
+
+def _setup(settings, mini_pipeline):
+    session = ScopingSession("pytest-auto-accept", settings=settings, pipeline=mini_pipeline)
+    run_id = "run-auto-accept-test"
+    store = settings.run_store
+    store.save_revision(RevisionRecord(
+        run_id=run_id, number=1, snapshot_hash="p" * 64, audit_passed=False,
+        audit_report={"passed": False, "findings": [BLOCKER]}, document=PARENT_DOC,
+    ))
+    store.save_revision(RevisionRecord(
+        run_id=run_id, number=2, snapshot_hash="c" * 64, audit_passed=False,
+        audit_report={"passed": False, "findings": []}, document=CANDIDATE_DOC, status="audited",
+    ))
+    return session.nodes, store, run_id
+
+
+def _state(run_id: str, critique: dict, document: dict | None = None) -> dict:
+    return {"run_id": run_id, "draft_sow": document or CANDIDATE_DOC, "critique": critique}
+
+
+def _critique(passed: bool, findings: list[dict]) -> dict:
+    return {"passed": passed, "findings": findings, "summary": "fresh audit"}
+
+
+def test_a_candidate_that_removes_the_blocker_with_a_fresh_pass_is_accepted(settings, mini_pipeline) -> None:
+    nodes, store, run_id = _setup(settings, mini_pipeline)
+    stored = store.get_revision(run_id, 2)
+    updated = nodes._record_candidate_acceptance(_state(run_id, _critique(True, [])), stored)
+    assert updated is not None and updated.status == "accepted" and updated.reason
+    assert store.get_revision(run_id, 2).status == "accepted"
+
+
+def test_a_candidate_that_keeps_the_blocker_is_rejected_and_stays_in_history(settings, mini_pipeline) -> None:
+    nodes, store, run_id = _setup(settings, mini_pipeline)
+    stored = store.get_revision(run_id, 2)
+    updated = nodes._record_candidate_acceptance(_state(run_id, _critique(False, [BLOCKER])), stored)
+    assert updated is not None and updated.status == "rejected"
+    assert "blocking" in updated.reason.lower() or "defect" in updated.reason.lower()
+    parent = store.get_revision(run_id, 1)
+    assert parent is not None and parent.status != "rejected", "the parent remains the current revision"
+
+
+def test_a_candidate_that_breaks_a_locked_clause_is_rejected(settings, mini_pipeline) -> None:
+    nodes, store, run_id = _setup(settings, mini_pipeline)
+    broken = dict(CANDIDATE_DOC)
+    broken["clauses"] = [dict(CANDIDATE_DOC["clauses"][0]),
+                         {**CANDIDATE_DOC["clauses"][1], "body": "Personal data is processed."}]
+    stored = store.get_revision(run_id, 2)
+    updated = nodes._record_candidate_acceptance(_state(run_id, _critique(True, []), broken), stored)
+    assert updated is not None and updated.status == "rejected"
+    assert "protected" in updated.reason.lower() or "lock" in updated.reason.lower()
+
+
+def test_an_initial_draft_is_not_a_candidate(settings, mini_pipeline) -> None:
+    nodes, store, run_id = _setup(settings, mini_pipeline)
+    stored = store.get_revision(run_id, 2)
+    initial = _state(run_id, _critique(True, []), {**CANDIDATE_DOC, "revision": 0})
+    assert nodes._record_candidate_acceptance(initial, stored) is stored
+    assert store.get_revision(run_id, 2).status == "audited"
