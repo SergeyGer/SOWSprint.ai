@@ -152,6 +152,12 @@ class Settings(BaseSettings):
     reasoning_model: str = "gpt-4o"
     """Model used by Triage / Architect / Legal nodes (highest quality tier)."""
 
+    legal_model: str | None = None
+    """Optional model override for the Legal node only (e.g. ``claude-opus-5-5`` in a comparative experiment).
+
+    Unset inherits :attr:`reasoning_model`; Architect keeps the reasoning model in either case.
+    """
+
     critic_model: str | None = None
     """Critic runs LLM-as-a-Judge. ``None`` inherits :attr:`reasoning_model`.
 
