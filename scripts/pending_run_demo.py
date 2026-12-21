@@ -84,6 +84,11 @@ def main() -> int:
         from sowsprint.security.publish import public_config
 
         config = public_config(settings.model_dump())
+        cost = session.cost_report()
+        offline_nodes = {
+            node: names for node, names in cost.providers_by_node.items()
+            if any(name in ("offline", "mock") for name in names)
+        }
         meta = {
             "run_id": outcome.run_id,
             "brief_file": brief_path or str(ROOT / "demo" / "default_brief.md"),
@@ -95,7 +100,18 @@ def main() -> int:
             "grounding_ratio": getattr(outcome.critique, "grounding_ratio", None),
             "hallucination_score": getattr(outcome.critique, "hallucination_score", None),
             "status": outcome.status,
+            "actual_models_by_node": cost.models_by_node,
+            "actual_providers_by_node": cost.providers_by_node,
+            "cost_usd": cost.cost_usd,
+            "calls": cost.calls,
+            "prompt_tokens": cost.prompt_tokens,
+            "completion_tokens": cost.completion_tokens,
+            "budget_usd": cost.budget_usd,
+            "offline_or_mock_nodes": offline_nodes,
         }
+        if offline_nodes:
+            print("MODEL REGISTRATION FAILURE: offline/mock engine used by", sorted(offline_nodes))
+            raise SystemExit(3)
         pathlib.Path(args.record).write_text(json.dumps(meta, indent=2, default=str), encoding="utf-8")
         print("attempt metadata written to", args.record)
     return 0 if outcome.awaiting_approval else 1
