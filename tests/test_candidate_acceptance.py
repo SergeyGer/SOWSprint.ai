@@ -113,3 +113,29 @@ def test_select_revision_requires_a_complete_fresh_audit() -> None:
     )
     assert not selection.candidate_accepted
     assert selection.current_document == parent_doc
+
+
+def test_tracking_mode_does_not_count_a_reworded_defect_as_removed() -> None:
+    parent = [{"severity": "medium", "location": "Clause 6.4",
+               "description": "The agreement omits the requirement to complete a data protection impact assessment before processing."}]
+    candidate = [{"severity": "medium", "location": "Clause 14",
+                  "description": "No data protection impact assessment is required prior to any processing of personal data."}]
+    decision = evaluate_candidate(parent=parent, candidate=candidate, fresh_audit_complete=True,
+                                  audit_passed=False, protected_terms_intact=True, use_tracking=True)
+    assert not decision.accepted and "no specific defect was removed" in decision.reason
+    assert decision.removed == ()
+
+
+def test_tracking_mode_counts_an_unmatched_new_clarification_blocker_as_a_new_blocker() -> None:
+    parent = [{"severity": "medium", "location": "6.5", "description": "DPIA only before go-live"}]
+    candidate = [{"severity": "high", "location": "9.2", "description": "new contradiction"}]
+    decision = evaluate_candidate(parent=parent, candidate=candidate, fresh_audit_complete=True,
+                                  audit_passed=False, protected_terms_intact=True, use_tracking=True)
+    assert not decision.accepted and "new blocking" in decision.reason
+    assert decision.new_blockers == ("9.2 :: new contradiction",)
+
+
+def test_tracking_mode_still_accepts_a_real_removal() -> None:
+    decision = evaluate_candidate(parent=PARENT, candidate=FIXED, fresh_audit_complete=True,
+                                  audit_passed=False, protected_terms_intact=True, use_tracking=True)
+    assert decision.accepted and decision.removed == ("4.1 :: M5 appears in acceptance",)

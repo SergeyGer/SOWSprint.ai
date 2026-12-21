@@ -47,14 +47,40 @@ def evaluate_candidate(
     audit_passed: bool,
     protected_terms_intact: bool,
     material_regression: bool = False,
+    use_tracking: bool = False,
 ) -> CandidateDecision:
-    """Decide whether a candidate may replace its parent as the current working revision."""
-    parent_map = {finding_key(f): f for f in parent}
-    candidate_map = {finding_key(f): f for f in candidate}
-    removed = tuple(sorted(parent_map.keys() - candidate_map.keys()))
-    persisting = tuple(sorted(parent_map.keys() & candidate_map.keys()))
-    new_findings = tuple(sorted(candidate_map.keys() - parent_map.keys()))
-    new_blockers = tuple(sorted(_blocking(candidate) - _blocking(parent)))
+    """Decide whether a candidate may replace its parent as the current working revision.
+
+    With ``use_tracking=True`` (automatic repair loop, Phase 4), a reworded, renumbered or moved defect is the same
+    defect: it is never counted as removed and a persisting blocker is never counted as new. Without it the historical
+    exact-key comparison is used (manual revision tests rely on that behaviour).
+    """
+    if use_tracking:
+        from .tracking import NEW, REINTRODUCED, REQUIRES_CLARIFICATION, RESOLVED, track_transition
+
+        outcomes = track_transition(parent, candidate)
+
+        def _is_new(outcome) -> bool:
+            return outcome.status in (NEW, REINTRODUCED) or (
+                outcome.status == REQUIRES_CLARIFICATION and not outcome.matched_key
+            )
+
+        removed = tuple(sorted({finding_key(o.finding) for o in outcomes if o.status == RESOLVED}))
+        persisting = tuple(sorted({
+            finding_key(o.finding) for o in outcomes if o.status not in (RESOLVED, NEW, REINTRODUCED) and o.matched_key
+        }))
+        new_findings = tuple(sorted({finding_key(o.finding) for o in outcomes if _is_new(o)}))
+        new_blockers = tuple(sorted({
+            finding_key(o.finding) for o in outcomes
+            if _is_new(o) and str(o.finding.get("severity") or "").lower() in BLOCKING_SEVERITIES
+        }))
+    else:
+        parent_map = {finding_key(f): f for f in parent}
+        candidate_map = {finding_key(f): f for f in candidate}
+        removed = tuple(sorted(parent_map.keys() - candidate_map.keys()))
+        persisting = tuple(sorted(parent_map.keys() & candidate_map.keys()))
+        new_findings = tuple(sorted(candidate_map.keys() - parent_map.keys()))
+        new_blockers = tuple(sorted(_blocking(candidate) - _blocking(parent)))
 
     if not fresh_audit_complete:
         return CandidateDecision(False, "no complete fresh audit of the candidate", removed, persisting,

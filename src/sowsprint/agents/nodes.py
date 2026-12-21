@@ -738,6 +738,7 @@ class AgentNodes:
                 fresh_audit_complete=bool(critique.get("summary")),
                 audit_passed=bool(critique.get("passed")),
                 protected_terms_intact=protected_ok,
+                use_tracking=True,
             )
             updated = replace(
                 stored,
