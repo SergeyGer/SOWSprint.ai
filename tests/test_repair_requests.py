@@ -143,3 +143,12 @@ def test_a_repair_proposal_parses_the_structured_edits() -> None:
     })
     assert len(proposal.edits) == 1 and proposal.edits[0].finding_id == "F-1"
     assert proposal.structural_rework_required is False
+
+
+def test_the_repair_prompt_lists_the_only_allowed_clause_ids() -> None:
+    from sowsprint.agents.prompts import build_repair_messages
+
+    draft = {"title": "T", "clauses": [{"number": "3.1", "body": "A"}, {"number": "9.1", "body": "B"}]}
+    text = _text(build_repair_messages(SCOPE, None, "EVIDENCE-1", "EU", CRITIQUE, draft))
+    assert "allowed_clause_ids" in text and "3.1" in text and "9.1" in text
+    assert "never invent" in text.lower()

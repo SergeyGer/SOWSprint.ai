@@ -520,6 +520,7 @@ REPAIR_SYSTEM = """You are revising an existing Statement of Work after a qualit
 Return a structured repair proposal: one edit per actionable finding. Each edit identifies the finding, the target
 clause, the exact original text, the required correction, the proposed replacement and the supporting evidence.
 Change only the text named by original_text; do not rewrite unrelated clauses. Never edit a locked clause.
+Target only clause identifiers from allowed_clause_ids; an identifier that is not present will be rejected.
 If (and only if) the defects require a substantial structural rework instead of targeted edits, set
 structural_rework_required to true and explain why in structural_rework_reason; otherwise leave it false."""
 
@@ -542,7 +543,11 @@ def build_repair_messages(
     ]
     if blueprint:
         blocks += ["", render_tagged("blueprint", blueprint)]
+    clause_ids = [str(c.get("number") or "") for c in (previous_draft.get("clauses") or []) if c.get("number")]
     blocks += [
+        "",
+        render_tagged("allowed_clause_ids", clause_ids),
+        "Only these clause identifiers exist. Every target_clause_id must be one of them; never invent an identifier.",
         "",
         render_tagged("evidence", evidence),
         "",
