@@ -621,6 +621,10 @@ class CostReport(BaseModel):
     budget_usd: float = 2.50
     by_node: dict[str, dict[str, float]] = Field(default_factory=dict)
     by_model: dict[str, dict[str, float]] = Field(default_factory=dict)
+    #: Actual models per node (call counts), so a comparative experiment can prove which model each role used.
+    models_by_node: dict[str, dict[str, int]] = Field(default_factory=dict)
+    #: Actual providers per node (call counts), so a silent offline/mock fallback is visible.
+    providers_by_node: dict[str, dict[str, int]] = Field(default_factory=dict)
     #: Calls per provider, including the offline engine as `offline`.
     #:
     #: This is what makes "engine: live or offline" answerable. The per-node and per-model
