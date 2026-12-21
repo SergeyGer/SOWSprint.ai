@@ -477,7 +477,7 @@ class AgentNodes:
         structured_used = False
         if is_repair and state.get("draft_sow"):
             from ..models import RepairProposal
-            from ..review.repair import apply_proposal, parse_repair_edits
+            from ..review.repair import apply_proposal, parse_proposal_edits
             from .prompts import build_repair_messages, build_repair_retry_messages
 
             try:
@@ -502,7 +502,16 @@ class AgentNodes:
                     and not proposal.structural_rework_required
                     and proposal.edits
                 ):
-                    edits = parse_repair_edits([edit.model_dump() for edit in proposal.edits])
+                    edits, malformed = parse_proposal_edits([edit.model_dump() for edit in proposal.edits])
+                    outcome = apply_proposal(state.get("draft_sow") or {}, edits)
+                    if malformed:
+                        # A malformed element must not discard valid edits; it goes to the bounded retry (#P1).
+                        outcome = type(outcome)(
+                            candidate=outcome.candidate,
+                            applied=outcome.applied,
+                            rejected=(*outcome.rejected, *malformed),
+                            verifications=outcome.verifications,
+                        )
                     outcome = apply_proposal(state.get("draft_sow") or {}, edits)
                     if outcome.applied:
                         # Valid independent edits (or whole dependent groups) are kept even if other edits fail (#P1).
@@ -537,9 +546,9 @@ class AgentNodes:
                             and not retry_proposal.structural_rework_required
                             and retry_proposal.edits
                         ):
-                            retry_edits = parse_repair_edits([edit.model_dump() for edit in retry_proposal.edits])
+                            retry_edits, retry_malformed = parse_proposal_edits([edit.model_dump() for edit in retry_proposal.edits])
                             retry_outcome = apply_proposal(outcome.candidate, retry_edits)
-                            retry_rejected = list(retry_outcome.rejected)
+                            retry_rejected = [*retry_outcome.rejected, *retry_malformed]
                             if retry_outcome.applied:
                                 outcome = type(outcome)(
                                     candidate=retry_outcome.candidate,
