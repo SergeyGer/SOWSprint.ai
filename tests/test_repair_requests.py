@@ -152,3 +152,22 @@ def test_the_repair_prompt_lists_the_only_allowed_clause_ids() -> None:
     text = _text(build_repair_messages(SCOPE, None, "EVIDENCE-1", "EU", CRITIQUE, draft))
     assert "allowed_clause_ids" in text and "3.1" in text and "9.1" in text
     assert "never invent" in text.lower()
+
+
+def test_the_citation_prompt_lists_ungrounded_clauses_and_only_real_sources() -> None:
+    from sowsprint.agents.prompts import build_citation_messages
+    from sowsprint.models import CitationProposal
+
+    evidence = "[1] GDPR Art. 5 (jurisdiction=EU) id=gdpr-5\nPersonal data shall be processed lawfully."
+    draft = {"title": "T", "clauses": [{"number": "1", "heading": "Data", "body": "Personal data is processed lawfully.",
+                                        "citations": []}]}
+    messages = build_citation_messages(draft, [{"number": "1", "heading": "Data", "body": "Personal data is processed lawfully."}], evidence)
+    text = _text(messages)
+    assert "clauses_without_support" in text and "gdpr-5" in text
+    assert "unresolved_clause_ids" in text and "never invent" in text.lower()
+    proposal = CitationProposal.model_validate({
+        "edits": [{"finding_id": "F-1", "target_clause_id": "1", "claim_text": "Personal data is processed lawfully.",
+                   "source_ids": ["gdpr-5"], "support_text": "processed lawfully", "required_correction": "add"}],
+        "unresolved_clause_ids": ["2"],
+    })
+    assert proposal.edits[0].source_ids == ["gdpr-5"] and proposal.unresolved_clause_ids == ["2"]

@@ -574,3 +574,26 @@ def build_repair_retry_messages(base_messages: list[Message], rejected: list[Any
         "allowed_clause_ids; never invent an identifier and keep the original_text exact."
     )
     return [*base_messages, user("\n".join(lines))]
+
+
+CITATION_SYSTEM = """You are repairing citations in an existing Statement of Work.
+For each clause listed as lacking supporting citations, choose ONLY source ids that appear in the evidence block and
+whose text actually supports the clause's statement. Quote the supporting passage. Never invent an identifier, never
+cite a source that does not support the statement, and never change the clause's obligations: this repair only adds
+or corrects citations. If the evidence does not support a clause, do not cite anything for it; list its number in
+unresolved_clause_ids so a human can decide."""
+
+
+def build_citation_messages(draft: dict[str, Any], gaps: list[dict[str, Any]], evidence: str) -> list[Message]:
+    """Citation repair request: ungrounded clauses, the allowed evidence block and the current draft."""
+    blocks = [
+        "Repair the citations of the clauses below. Only citations may change.",
+        "",
+        render_tagged("clauses_without_support", gaps),
+        "",
+        "Allowed evidence sources (use only their id= values):",
+        render_tagged("evidence", evidence),
+        "",
+        render_tagged("current_draft", draft),
+    ]
+    return [system(CITATION_SYSTEM), user("\n".join(blocks))]

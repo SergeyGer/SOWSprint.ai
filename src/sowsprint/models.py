@@ -985,3 +985,23 @@ class RepairProposal(BaseModel):
         default=False, description="True only when the defect cannot be fixed by targeted clause edits."
     )
     structural_rework_reason: str = Field(default="", description="Why a full regeneration is necessary.")
+
+
+class CitationEditPayload(BaseModel):
+    """Structured citation correction proposed by the model (validated against the actual retrieval)."""
+
+    finding_id: str = Field(description="Identifier of the finding about missing or wrong citations.")
+    target_clause_id: str = Field(description="Number of the clause whose citations are corrected.")
+    claim_text: str = Field(description="The clause statement that needs supporting evidence.")
+    source_ids: list[str] = Field(description="Evidence ids from the evidence block that support the claim.")
+    support_text: str = Field(description="Quoted passage from those sources that supports the claim.")
+    required_correction: str = Field(default="add supporting citations")
+
+
+class CitationProposal(BaseModel):
+    """The Legal agent's structured answer to a citation-repair request."""
+
+    edits: list[CitationEditPayload] = Field(default_factory=list)
+    unresolved_clause_ids: list[str] = Field(
+        default_factory=list, description="Clauses the evidence does not support; leave them open for a human."
+    )
