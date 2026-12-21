@@ -118,8 +118,8 @@ class FallbackLLMClient(BaseLLMClient):
         self.provider = primary.provider
         self.degraded_calls = 0
 
-    def default_model(self, tier: str = "reasoning") -> str:
-        return self.primary.default_model(tier)
+    def default_model(self, tier: str = "reasoning", node: str = "") -> str:
+        return self.primary.default_model(tier, node=node)
 
     def _invoke(self, *args: Any, **kwargs: Any) -> Any:  # pragma: no cover
         raise NotImplementedError("FallbackLLMClient delegates complete()")

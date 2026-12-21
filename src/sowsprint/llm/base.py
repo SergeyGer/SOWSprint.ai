@@ -181,13 +181,15 @@ class BaseLLMClient(ABC):
     #: or when the configured model belongs to a different vendor.
     provider_defaults: ClassVar[dict[str, str]] = {}
 
-    def default_model(self, tier: str = "reasoning") -> str:
-        """Resolve a logical tier to a concrete model id for this provider.
+    def default_model(self, tier: str = "reasoning", node: str = "") -> str:
+        """Resolve a logical tier (and node) to a concrete model id for this provider.
 
         ``critic_model`` and ``fast_model`` are optional and inherit the reasoning
         model when unset, so a single-provider configuration needs one model id rather
-        than three.
+        than three. ``legal_model`` overrides the reasoning model for the Legal node only.
         """
+        if node == "legal" and getattr(self.settings, "legal_model", None):
+            return str(self.settings.legal_model)
         configured = (
             {
                 "fast": self.settings.fast_model,
@@ -235,7 +237,7 @@ class BaseLLMClient(ABC):
         ``schema`` requests structured output; the returned ``LLMResponse.parsed``
         holds the validated Pydantic instance.
         """
-        resolved_model = model or self.default_model(tier)
+        resolved_model = model or self.default_model(tier, node=node)
         resolved_temperature = (
             self.settings.temperature if temperature is None else temperature
         )

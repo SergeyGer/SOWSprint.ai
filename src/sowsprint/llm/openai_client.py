@@ -87,7 +87,7 @@ class OpenAIClient(BaseLLMClient):
         )
         self._client.timeout = _llm_timeout(self.settings, like=self._client.timeout)
 
-    def default_model(self, tier: str = "reasoning") -> str:
+    def default_model(self, tier: str = "reasoning", node: str = "") -> str:
         if self._default_model:
             return self._default_model
         return super().default_model(tier)
