@@ -134,3 +134,66 @@ def verify_edits(parent: dict, candidate: dict, edits: list[RepairEdit]) -> list
     """
     allowed = {edit.target_clause_id for edit in edits}
     return [verify_edit(parent, candidate, edit, allowed_changes=allowed) for edit in edits]
+
+
+@dataclass(frozen=True)
+class RejectedEdit:
+    edit: RepairEdit
+    reason: str
+
+
+@dataclass(frozen=True)
+class ProposalApplication:
+    """Outcome of applying a structured proposal: valid independent edits are kept; invalid groups are rejected."""
+
+    candidate: dict
+    applied: tuple[RepairEdit, ...]
+    rejected: tuple[RejectedEdit, ...]
+    verifications: tuple[VerificationResult, ...]
+
+
+def apply_proposal(parent: dict, edits: list[RepairEdit]) -> ProposalApplication:
+    """Apply a proposal with per-edit outcomes and atomic groups by target clause (#P1 partial application).
+
+    Edits to the same clause are one dependent group: the group is applied only when every edit in it validates and
+    the resulting clause passes verification; otherwise the whole group is rejected. Independent clauses are kept, so
+    one invalid edit never discards the valid work on other clauses.
+    """
+    candidate = copy.deepcopy(parent)
+    applied: list[RepairEdit] = []
+    rejected: list[RejectedEdit] = []
+    verifications: list[VerificationResult] = []
+    groups: dict[str, list[RepairEdit]] = {}
+    for edit in edits:
+        groups.setdefault(edit.target_clause_id, []).append(edit)
+
+    for group in groups.values():
+        trial = copy.deepcopy(candidate)
+        ok = True
+        reason = ""
+        for edit in group:
+            try:
+                trial = apply_edit(trial, edit)
+            except RepairError as exc:
+                ok = False
+                reason = str(exc)
+                break
+        if ok:
+            group_verifications = verify_edits(candidate, trial, group)
+            if all(result.verified for result in group_verifications):
+                candidate = trial
+                applied.extend(group)
+                verifications.extend(group_verifications)
+            else:
+                ok = False
+                reason = "; ".join(r.reason for r in group_verifications if not r.verified)
+        if not ok:
+            rejected.extend(RejectedEdit(edit=edit, reason=reason) for edit in group)
+            for edit in group:
+                verifications.append(VerificationResult(edit.finding_id, edit.target_clause_id, False, reason))
+    return ProposalApplication(
+        candidate=candidate,
+        applied=tuple(applied),
+        rejected=tuple(rejected),
+        verifications=tuple(verifications),
+    )

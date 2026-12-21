@@ -477,7 +477,7 @@ class AgentNodes:
         structured_used = False
         if is_repair and state.get("draft_sow"):
             from ..models import RepairProposal
-            from ..review.repair import apply_edits, parse_repair_edits
+            from ..review.repair import apply_proposal, parse_repair_edits
             from .prompts import build_repair_messages
 
             try:
@@ -503,16 +503,21 @@ class AgentNodes:
                     and proposal.edits
                 ):
                     edits = parse_repair_edits([edit.model_dump() for edit in proposal.edits])
-                    applied, verifications = apply_edits(state.get("draft_sow") or {}, edits)
-                    if all(result.verified for result in verifications):
+                    outcome = apply_proposal(state.get("draft_sow") or {}, edits)
+                    if outcome.applied:
+                        # Valid independent edits (or whole dependent groups) are kept even if other edits fail (#P1).
                         response = proposal_response
-                        sow = SOWDocument.model_validate(applied)
+                        sow = SOWDocument.model_validate(outcome.candidate)
                         structured_used = True
-                        log.info("legal.structured_repair_applied", edits=len(edits))
-                    else:
+                        log.info(
+                            "legal.structured_repair_applied",
+                            applied=len(outcome.applied),
+                            rejected=len(outcome.rejected),
+                        )
+                    if outcome.rejected:
                         log.warning(
-                            "legal.repair_verification_failed",
-                            results=[result.reason for result in verifications],
+                            "legal.repair_edits_rejected",
+                            rejected=[(item.edit.finding_id, item.reason) for item in outcome.rejected],
                         )
                 elif isinstance(proposal, RepairProposal):
                     log.info(
