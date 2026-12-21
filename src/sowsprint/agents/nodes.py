@@ -615,6 +615,15 @@ class AgentNodes:
                     "legal",
                     Stage.LEGAL,
                 )
+        citation_jurisdiction = str(state.get("jurisdiction", "EU"))
+        # Evidence Grounding & Citation Repair (#P1.3): address-specific retrieval + structured citations.
+        if is_repair and state.get("draft_sow"):
+            try:
+                sow, evidence = self._repair_citations(sow, evidence, citation_jurisdiction, state)
+            except (BudgetExceededError, LLMError) as exc:
+                return self._halt(state, exc, "legal")
+            except Exception as exc:
+                log.warning("legal.citation_repair_failed", error=str(exc))
         duration = (time.perf_counter() - started) * 1000.0
         return {
             "draft_sow": sow.model_dump(mode="json"),
@@ -739,6 +748,116 @@ class AgentNodes:
         except Exception as exc:
             log.warning("critic.candidate_acceptance_failed", error=str(exc))
             return stored
+
+    def _repair_citations(
+        self, sow: Any, evidence: str, jurisdiction: Any, state: GraphState
+    ) -> tuple[Any, str]:
+        """Address-specific retrieval and structured citation repair for ungrounded clauses (#P1.3).
+
+        One bounded proposal call per repair invocation; only ids from the actual retrieval are accepted and source
+        text must overlap the claim; clauses the evidence cannot support stay open for a human. Grounding rules are
+        unchanged.
+        """
+        from ..models import CitationProposal, SOWDocument
+        from ..review.citations import (
+            CitationEdit,
+            apply_citation_edits,
+            parse_evidence,
+            ungrounded_clauses,
+        )
+        from .prompts import build_citation_messages
+
+        draft = sow.model_dump(mode="json")
+        gaps = ungrounded_clauses(draft)
+        if not gaps or evidence == "(retrieval unavailable)":
+            return sow, evidence
+        by_number = {str(c.get("number")): c for c in draft.get("clauses") or []}
+        # Address-specific retrieval: query the retrieval pipeline with each ungrounded clause's own statement.
+        existing_ids = set(parse_evidence(evidence))
+        extra_blocks: list[str] = []
+        extra_ids: list[str] = []
+        for number in gaps[:5]:
+            clause = by_number.get(number) or {}
+            query = f"{clause.get('heading', '')}: {str(clause.get('body', ''))[:300]}"
+            try:
+                result = self.pipeline.retrieve(query, jurisdiction=jurisdiction, final_k=4)
+            except Exception as exc:
+                log.warning("legal.targeted_retrieval_failed", clause=number, error=str(exc))
+                continue
+            for chunk in result.chunks:
+                if chunk.chunk_id in existing_ids or chunk.chunk_id in extra_ids:
+                    continue
+                extra_ids.append(chunk.chunk_id)
+                extra_blocks.append(chunk.to_context_block(len(existing_ids) + len(extra_ids)))
+        evidence_for_repair = evidence
+        draft_for_repair = draft
+        if extra_blocks:
+            import copy as _copy
+
+            evidence_for_repair = evidence + "\n\n" + "\n\n".join(extra_blocks)
+            draft_for_repair = _copy.deepcopy(draft)
+            draft_for_repair["retrieved_evidence_ids"] = list(
+                dict.fromkeys([*(draft_for_repair.get("retrieved_evidence_ids") or []), *extra_ids])
+            )
+        gap_payload = [
+            {"number": n, "heading": (by_number.get(n) or {}).get("heading", ""),
+             "body": (by_number.get(n) or {}).get("body", "")}
+            for n in gaps
+        ]
+        try:
+            response = self.client.complete(
+                build_citation_messages(draft_for_repair, gap_payload, evidence_for_repair),
+                schema=CitationProposal,
+                node="legal",
+                tier=self.router.tier_for("legal"),
+                max_tokens=self.router.max_tokens_for("legal"),
+            )
+        except BudgetExceededError:
+            raise
+        except LLMError as exc:
+            # Citation repair is additive: an unavailable proposal leaves the citation gap open for a human.
+            log.warning("legal.citation_repair_unavailable", error=str(exc))
+            return sow, evidence
+        proposal = response.parsed
+        if not isinstance(proposal, CitationProposal):
+            log.info("legal.citation_repair_unavailable")
+            return sow, evidence
+        edits = [
+            CitationEdit(
+                finding_id=edit.finding_id,
+                target_clause_id=edit.target_clause_id,
+                claim_text=edit.claim_text,
+                source_ids=tuple(edit.source_ids),
+                support_text=edit.support_text,
+                required_correction=edit.required_correction,
+            )
+            for edit in proposal.edits
+        ]
+        if edits:
+            application = apply_citation_edits(draft_for_repair, edits, evidence_for_repair)
+            if application.applied:
+                sow = SOWDocument.model_validate(application.candidate)
+                sow.retrieved_evidence_ids = list(draft_for_repair.get("retrieved_evidence_ids") or [])
+                evidence = evidence_for_repair
+                log.info(
+                    "legal.citation_repair_applied",
+                    applied=len(application.applied),
+                    rejected=[(v.edit.finding_id, v.reason) for v in application.rejected],
+                    grounding_before=application.grounding_before,
+                    grounding_after=application.grounding_after,
+                )
+            else:
+                log.warning(
+                    "legal.citation_repair_rejected",
+                    rejected=[(v.edit.finding_id, v.reason) for v in application.rejected],
+                )
+            open_gaps = list(application.remaining_gaps)
+        else:
+            open_gaps = gaps
+        open_gaps = list(dict.fromkeys([*open_gaps, *proposal.unresolved_clause_ids]))
+        if open_gaps:
+            log.warning("legal.citation_repair_open", clauses=open_gaps)
+        return sow, evidence
 
     def critic(self, state: GraphState) -> dict[str, Any]:
         """Run the adversarial quality audit."""
