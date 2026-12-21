@@ -51,6 +51,8 @@ class CostLedger:
             lambda: {"calls": 0.0, "tokens": 0.0, "cost_usd": 0.0}
         )
         self._by_provider: dict[str, int] = defaultdict(int)
+        self._node_models: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
+        self._node_providers: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
         self._started_at = datetime.utcnow()
         self._last_call_at: datetime | None = None
         self._totals = {
@@ -82,6 +84,8 @@ class CostLedger:
             model_bucket["cost_usd"] += usage.cost_usd
 
             self._by_provider[usage.provider or "unknown"] += 1
+            self._node_models[usage.node][usage.model] += 1
+            self._node_providers[usage.node][usage.provider or "unknown"] += 1
 
             self._last_call_at = datetime.utcnow()
         return usage
@@ -132,6 +136,8 @@ class CostLedger:
                 by_node={k: dict(v) for k, v in self._by_node.items()},
                 by_model={k: dict(v) for k, v in self._by_model.items()},
                 by_provider=dict(self._by_provider),
+                models_by_node={k: dict(v) for k, v in self._node_models.items()},
+                providers_by_node={k: dict(v) for k, v in self._node_providers.items()},
                 latency_ms_total=self._totals["latency"],
                 started_at=self._started_at,
                 last_call_at=self._last_call_at,
