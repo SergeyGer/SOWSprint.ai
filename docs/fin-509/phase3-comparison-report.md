@@ -1,6 +1,6 @@
 # AI-REPAIR-01 Phase 3 — controlled comparative report (Run A vs Run B)
 
-Two live runs authorised after P1 completion (#372–#378): same code (`a0330a8`), same brief (`demo/operations-analytics-brief-v2.md`), same corpus/retrieval/audit rules, dry-run integrations only, max 3 automatic repairs and 4 audits per run. **Both runs failed the unchanged audit; neither was approved or published.** The independent verifier acceptance **FAIL 0.643** is unchanged; no threshold, critic rule, finding or evidence check was modified.
+Two live runs authorised after P1 completion (#372–#378): same code (`a0330a8`), same brief (`demo/operations-analytics-brief-v2.md`), same corpus/retrieval/audit rules, zero external writes, max 3 automatic repairs and 4 audits per run. **Both runs failed the unchanged audit; neither was approved or published.** The independent verifier acceptance **FAIL 0.643** is unchanged; no threshold, critic rule, finding or evidence check was modified.
 
 | Metric | Run A — Baseline | Run B — Upgrade |
 |---|---|---|
@@ -28,7 +28,8 @@ Two live runs authorised after P1 completion (#372–#378): same code (`a0330a8`
 | Actual providers by node | triage: anthropic; architect: anthropic; legal: anthropic; critic: openai; tools: anthropic | triage: anthropic; architect: anthropic; legal: anthropic; critic: openai; tools: anthropic |
 | Offline/mock nodes | none | none |
 | Publication gate | blocked — audit FAILED; no approval requested | blocked — audit FAILED; no approval requested |
-| External writes | 0 (`integrations=0`, dry-run) | 0 (`integrations=0`, dry-run) |
+| External writes | 0 (`integrations=0`; see P0 correction) | 0 (`integrations=0`; see P0 correction) |
+| Integrations mode (actual) | `dry_run_integrations=false` — live-configured; approval gate never passed | `dry_run_integrations=false` — live-configured; approval gate never passed |
 
 
 ## Run A — details

@@ -83,5 +83,10 @@
   "prompt_tokens": 562361,
   "completion_tokens": 207439,
   "budget_usd": 7.5,
-  "offline_or_mock_nodes": {}
+  "offline_or_mock_nodes": {},
+  "integrations_mode": "live (dry_run_integrations=false)",
+  "dry_run_confirmed": false,
+  "external_writes": 0,
+  "integrations_executed": 0,
+  "integrations_note": "The P2 recorder forced dry_run_integrations=not --live, so both runs were configured live despite the intended dry-run; no integration executed because the approval gate was never passed and no provisioning confirmation existed (integrations=0). Fixed in the Phase 4 guard (--experiment requires confirmed dry-run)."
 }

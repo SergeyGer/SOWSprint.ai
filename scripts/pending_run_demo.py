@@ -37,9 +37,15 @@ def main() -> int:
                         help="use the live generation providers from the environment instead of the offline mock")
     parser.add_argument("--brief", default="", help="path to the business brief file to use")
     parser.add_argument("--record", default="", help="write attempt metadata (brief, commit, config, outcome) to this JSON path")
+    parser.add_argument("--experiment", action="store_true",
+                        help="controlled experiment: refuses to start unless dry-run integrations are confirmed")
     args = parser.parse_args()
     if args.real:
-        settings = Settings(dry_run_integrations=not args.live, log_json=False)
+        from sowsprint.security.experiment import require_dry_run
+
+        # An experiment always uses confirmed dry-run integrations; the effective Settings is checked.
+        settings = Settings(dry_run_integrations=not args.live or args.experiment, log_json=False)
+        require_dry_run(settings, experiment=args.experiment)
     else:
         settings = Settings(
             vector_backend=VectorBackend.MEMORY,
@@ -50,6 +56,7 @@ def main() -> int:
             dry_run_integrations=not args.live,
             log_json=False,
         )
+    integrations_mode = require_dry_run(settings, experiment=args.experiment)
     pipeline = RagPipeline(settings)
     pipeline.ensure_indexed()
     # The configured default brief is the one the earlier live journey used and passed the audit with.
@@ -100,6 +107,8 @@ def main() -> int:
             "grounding_ratio": getattr(outcome.critique, "grounding_ratio", None),
             "hallucination_score": getattr(outcome.critique, "hallucination_score", None),
             "status": outcome.status,
+            "integrations_mode": integrations_mode,
+            "dry_run_confirmed": bool(settings.dry_run_integrations),
             "actual_models_by_node": cost.models_by_node,
             "actual_providers_by_node": cost.providers_by_node,
             "cost_usd": cost.cost_usd,
