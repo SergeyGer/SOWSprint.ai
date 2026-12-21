@@ -153,3 +153,22 @@ def test_independent_valid_groups_are_both_applied() -> None:
     assert len(result.applied) == 2 and not result.rejected
     assert "refresh proof inside M4" in result.candidate["clauses"][0]["body"]
     assert "Only aggregated data" in result.candidate["clauses"][2]["body"]
+
+
+def test_a_malformed_edit_does_not_discard_valid_edits_from_the_same_proposal() -> None:
+    from dataclasses import asdict
+
+    from sowsprint.review.repair import parse_proposal_edits
+
+    valid = asdict(_edit())
+    malformed = asdict(_edit(finding_id="F-2", target_clause_id="9.1"))
+    malformed["proposed_replacement"] = ""
+    malformed["supporting_evidence"] = ""
+    edits, rejected = parse_proposal_edits([valid, malformed])
+    assert [e.finding_id for e in edits] == ["F-1"]
+    assert len(rejected) == 1 and rejected[0].edit.finding_id == "F-2"
+    assert rejected[0].edit.target_clause_id == "9.1"
+    assert "proposed_replacement" in rejected[0].reason and "supporting_evidence" in rejected[0].reason
+    # the valid edit still applies cleanly to its clause
+    candidate, verifications = apply_edits(PARENT, edits)
+    assert verifications[0].verified and "refresh proof inside M4" in candidate["clauses"][0]["body"]

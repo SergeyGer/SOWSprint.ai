@@ -197,3 +197,28 @@ def apply_proposal(parent: dict, edits: list[RepairEdit]) -> ProposalApplication
         rejected=tuple(rejected),
         verifications=tuple(verifications),
     )
+
+
+def parse_proposal_edits(items: list[dict]) -> tuple[list[RepairEdit], list[RejectedEdit]]:
+    """Validate each proposed element independently (#P1 Structured Repair Recovery).
+
+    A malformed element (missing or empty required field) no longer discards the valid elements of the same
+    proposal: valid edits are returned for application, malformed ones are returned as rejected with a placeholder
+    edit carrying the finding and target ids so the bounded retry can ask for them again.
+    """
+    valid: list[RepairEdit] = []
+    rejected: list[RejectedEdit] = []
+    for index, item in enumerate(items, start=1):
+        try:
+            valid.extend(parse_repair_edits([item]))
+        except RepairError as exc:
+            placeholder = RepairEdit(
+                finding_id=str(item.get("finding_id") or f"edit-{index}").strip() or f"edit-{index}",
+                target_clause_id=str(item.get("target_clause_id") or "unknown").strip() or "unknown",
+                original_text=str(item.get("original_text") or ""),
+                required_correction=str(item.get("required_correction") or "").strip(),
+                proposed_replacement=str(item.get("proposed_replacement") or ""),
+                supporting_evidence=str(item.get("supporting_evidence") or "").strip(),
+            )
+            rejected.append(RejectedEdit(edit=placeholder, reason=str(exc)))
+    return valid, rejected
