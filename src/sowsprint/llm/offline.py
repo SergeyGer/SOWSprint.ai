@@ -1731,7 +1731,7 @@ class OfflineLLMClient(BaseLLMClient):
 
     provider = "offline"
 
-    def default_model(self, tier: str = "reasoning") -> str:
+    def default_model(self, tier: str = "reasoning", node: str = "") -> str:
         return OFFLINE_MODEL
 
     def _invoke(
