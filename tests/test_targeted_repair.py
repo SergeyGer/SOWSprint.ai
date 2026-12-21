@@ -113,3 +113,43 @@ def test_a_replacement_that_retains_the_original_wording_is_still_verified() -> 
     assert verifications[0].verified
     assert candidate["clauses"][0]["body"] == "Delivery is in four milestones M1 to M4 with the refresh proof inside M4."
     assert candidate["clauses"][1:] == PARENT["clauses"][1:]
+
+
+def test_one_invalid_edit_does_not_discard_a_valid_edit_on_another_clause() -> None:
+    from sowsprint.review.repair import apply_proposal
+
+    good = _edit()
+    bad = _edit(finding_id="F-2", target_clause_id="9.1", original_text="text that is not there",
+                proposed_replacement="something", required_correction="fix", supporting_evidence="brief")
+    result = apply_proposal(PARENT, [good, bad])
+    assert [e.finding_id for e in result.applied] == ["F-1"]
+    assert [r.edit.finding_id for r in result.rejected] == ["F-2"]
+    assert "not present" in result.rejected[0].reason
+    assert "refresh proof inside M4" in result.candidate["clauses"][0]["body"]
+    assert result.candidate["clauses"][2] == PARENT["clauses"][2]
+
+
+def test_edits_to_the_same_clause_are_one_atomic_group() -> None:
+    from sowsprint.review.repair import apply_proposal
+
+    first = _edit(original_text="four milestones M1 to M4",
+                  proposed_replacement="exactly four milestones (M1 to M4)")
+    second = _edit(finding_id="F-2", original_text="this text is absent from the clause",
+                   proposed_replacement="x", required_correction="fix", supporting_evidence="brief")
+    result = apply_proposal(PARENT, [first, second])
+    assert result.applied == ()
+    assert len(result.rejected) == 2
+    assert result.candidate == PARENT, "an invalid edit in the group must not leave a partial clause edit"
+
+
+def test_independent_valid_groups_are_both_applied() -> None:
+    from sowsprint.review.repair import apply_proposal
+
+    first = _edit()
+    second = _edit(finding_id="F-2", target_clause_id="9.1", original_text="Personal data is not processed.",
+                   required_correction="Only aggregated data.", proposed_replacement="Only aggregated data is processed.",
+                   supporting_evidence="brief")
+    result = apply_proposal(PARENT, [first, second])
+    assert len(result.applied) == 2 and not result.rejected
+    assert "refresh proof inside M4" in result.candidate["clauses"][0]["body"]
+    assert "Only aggregated data" in result.candidate["clauses"][2]["body"]
