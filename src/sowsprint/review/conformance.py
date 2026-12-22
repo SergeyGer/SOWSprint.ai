@@ -37,9 +37,7 @@ def _is_excluded(segment: str, match: re.Match[str]) -> bool:
     after = segment[match.end():]
     if _NEGATION_BEFORE.search(before):
         return True
-    if _NEGATION_AFTER.search(after):
-        return True
-    return False
+    return bool(_NEGATION_AFTER.search(after))
 
 
 def _obligation_references(text: str) -> set[str]:
