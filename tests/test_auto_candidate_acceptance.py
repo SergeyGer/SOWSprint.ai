@@ -121,7 +121,10 @@ def test_a_rejected_candidate_is_not_the_basis_of_the_next_repair(settings, mini
     state = {"run_id": run_id, "draft_sow": CANDIDATE_DOC, "critique": {}}
     accepted, base = nodes._record_acceptance_after_audit(state, report)
     assert accepted is False
-    assert base == PARENT_DOC, "the next repair must start from the last accepted revision, not the rejected candidate"
+    assert base is not None and base["clauses"] == PARENT_DOC["clauses"], (
+        "the next repair must start from the last accepted revision, not the rejected candidate"
+    )
+    assert base["revision"] == 1, "the repair base carries a fresh unique revision number for the next candidate"
     stored = store.get_revision(run_id, 2)
     assert stored is not None and stored.status == "rejected"
     parent = store.get_revision(run_id, 1)

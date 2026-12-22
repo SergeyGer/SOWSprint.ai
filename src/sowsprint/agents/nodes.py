@@ -754,7 +754,9 @@ class AgentNodes:
             for number in range(int(stored.number) - 1, 0, -1):
                 row = store.get_revision(run_id, number)
                 if row is not None and row.document and row.status != "rejected":
-                    base = dict(row.document)
+                    # Keep revision numbers unique: restarting content from the last accepted revision must not
+                    # reuse the number of a rejected candidate already in history.
+                    base = {**dict(row.document), "revision": int(stored.number) - 1}
                     break
             return (False, base)
         except Exception as exc:
