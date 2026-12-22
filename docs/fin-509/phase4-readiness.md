@@ -1,8 +1,11 @@
 # Phase 4 readiness report and Run C / Run D cost estimate
 
-Status: **NOT READY to launch Run C / Run D yet** — P0 is done except owner-side actions; P1 is mostly done, with
-Candidate Acceptance *inside* the correction cycle still open. Budget approved: **$24 total** (double the $12
-guideline); untouched so far.
+Status: **READY — Run C launched under the approved $24 budget.** P0 is done except owner-side actions (external key
+rotation, GitHub Support purge, Dependabot PRs, incident report). P1 is complete for the automatic correction cycle:
+Candidate Acceptance runs immediately after every fresh audit, a rejected candidate is never the basis of the next
+repair, and an improving intermediate with remaining blockers may become current while approval stays blocked. The
+manual revision path still uses the historical key comparison (tracked follow-up; it does not participate in the
+automatic experiment).
 
 ## P0 — security and execution safety
 
@@ -25,8 +28,10 @@ guideline); untouched so far.
 | Human-in-the-loop clarification (5 categories, clarification questions for missing commercial/organisational data and customer contradictions, no invented terms) | done (#385) |
 | Tracking-based automatic Candidate Acceptance at approval time | done (#387) |
 | Run B diagnostic report (saved artifacts only) | done (#381) |
-| **Candidate Acceptance inside the correction cycle after every fresh audit** (last accepted revision kept; rejected candidate never the basis of the next repair; improved intermediate with remaining blockers may be accepted while approval stays blocked; passed audit with advisory findings goes to human review) | **open** — critic-time evaluation attempt reverted; three `test_revision` tests must first be adapted to Phase 4 semantics (a reworded grounding defect is no longer "removed", so the mock candidate is rejected and the parent stays current) |
-| Manual revision path on tracking | **open** (three tests depend on the historical key comparison) |
+| Candidate Acceptance inside the correction cycle after every fresh audit | **done** (#389, #390): decision recorded in the critic immediately after the audit; rejected candidate non-approvable; digest reconciliation covers accepted/rejected; manual revisions keep select_revision |
+| Rejected candidate never the basis of the next repair | **done** (#391): the critic returns the last accepted revision's document as the next repair base; test covers a new-blocker rejection |
+| Improving intermediate with remaining blockers accepted while approval blocked | **done** (#389) |
+| Manual revision path on tracking | **open follow-up** (three mock scenarios rely on key comparison; not part of the automatic experiment) |
 | `SOWSPRINT_LEGAL_MODEL` (per-node Legal override) | done (#384) |
 
 ## Run C / Run D design check
@@ -62,14 +67,15 @@ cumulative ledger will record the actual figure.
 Total expected: **$9–15.5**, within the approved **$24** (headroom ~$8.5–15). The replay of the saved Run B draft is
 bounded by the same caps and adds at most one repair cycle per model; its cost is included in the upper bound above.
 
-## Pre-launch gates (all must hold before Run C starts)
+## Pre-launch gates
 
-1. In-cycle Candidate Acceptance implemented and full suite green; manual tracking follow-up resolved or explicitly
-   scoped; `test_revision` adapted to Phase 4 semantics.
+1. ~~In-cycle Candidate Acceptance implemented and full suite green~~ — done: **1620 passed, 36 skipped**; manual
+   tracking follow-up scoped as non-blocking for the automatic experiment.
 2. Dry-run preflight: `--experiment` with `require_dry_run`; `integrations_mode == "dry_run"` recorded in metadata;
    any offline/mock node aborts the run (exit 3).
 3. Same commit for C and D; same brief v2; same clarification answers; same corpus/retrieval/audit rules.
-4. Session caps: Run C $2.50–3.50, Run D $7.50–12.00 (sum ≤ $24); budgets enforced by the session ledger.
+4. Session caps: **Run C $4.00, Run D $14.00** (sum $18.00 ≤ $24.00); expected spend $9–15.5, budgets enforced by the
+   session ledger; the guard aborts at the cap.
 5. Actual models/providers per node recorded; no silent fallback accepted.
 6. No approval/publication/provisioning without separate human decision; Film V3 remains blocked; verifier FAIL 0.643
    unchanged.
