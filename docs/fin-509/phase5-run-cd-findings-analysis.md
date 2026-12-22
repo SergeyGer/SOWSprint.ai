@@ -1,5 +1,7 @@
 # Phase 5 — Run C remaining findings and Run D new blocking findings: detailed analysis
 
+> **Superseded classification (Phase 5.1):** removed/new counts in this file used exact key differences. See [phase5.1-run-cd-recount.md](phase5.1-run-cd-recount.md) for the recount with the unified tracking mechanism; the per-finding detail and §13.1/§19.1 findings here remain valid.
+
 Built only from saved artifacts (`data/runs.db`, run logs, `docs/fin-509/phase4-*.json`); **no new paid model call**. Run C `run-3e7295529549`: 4 audits, final stored rev 2 accepted (6 findings, 1 blocking), cost $2.657447. Run D `run-7c978b08584d`: 4 audits, final stored rev 2 rejected for a new blocking finding (9 findings, 2 blocking in candidate), cost $4.110008. Unchanged audit rules; dry-run; external writes 0.
 
 **History note:** both runs started before #393, so intermediate rejected candidates share number 2 and were overwritten in `revisions`; every in-cycle decision is in the run log (C: rejected with 2 new blockers, rejected with 1, accepted; D: rejected 1, rejected 2, rejected 1). The tables below compare the initial audit (rev 1) with the final stored candidate (rev 2).
