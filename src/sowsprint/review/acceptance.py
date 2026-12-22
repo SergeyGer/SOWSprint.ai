@@ -100,9 +100,6 @@ def evaluate_candidate(
     if audit_passed and candidate:
         return CandidateDecision(False, "the audit passed but still reports findings", removed, persisting,
                                  new_findings, new_blockers)
-    if not audit_passed and any(str(f.get("severity") or "").lower() in BLOCKING_SEVERITIES for f in candidate):
-        return CandidateDecision(False, "the candidate still fails on blocking findings", removed, persisting,
-                                 new_findings, new_blockers)
     return CandidateDecision(True, f"removed {len(removed)} specific defect(s); no new blockers", removed,
                              persisting, new_findings, new_blockers)
 

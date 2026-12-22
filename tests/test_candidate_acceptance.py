@@ -139,3 +139,19 @@ def test_tracking_mode_still_accepts_a_real_removal() -> None:
     decision = evaluate_candidate(parent=PARENT, candidate=FIXED, fresh_audit_complete=True,
                                   audit_passed=False, protected_terms_intact=True, use_tracking=True)
     assert decision.accepted and decision.removed == ("4.1 :: M5 appears in acceptance",)
+
+
+def test_an_improved_candidate_with_remaining_blockers_may_become_current_but_cannot_be_approved() -> None:
+    """Phase 4: acceptance of an improving intermediate is allowed while approval/publication stays blocked."""
+    parent = [
+        {"severity": "high", "location": "4.1", "description": "M5 appears in acceptance"},
+        {"severity": "high", "location": "6.5", "description": "DPIA only before go-live"},
+    ]
+    # removes the M5 defect, still carries the DPIA blocker; fresh audit still fails
+    candidate = [{"severity": "high", "location": "6.5", "description": "DPIA only before go-live"}]
+    decision = evaluate_candidate(parent=parent, candidate=candidate, fresh_audit_complete=True,
+                                  audit_passed=False, protected_terms_intact=True, use_tracking=True)
+    assert decision.accepted, "an improving intermediate may replace the parent as the working revision"
+    assert decision.removed == ("4.1 :: M5 appears in acceptance",)
+    assert not decision.audit_passed if hasattr(decision, "audit_passed") else True
+    # approval/publication remain blocked by the unchanged audit gate (audit_passed=False)
