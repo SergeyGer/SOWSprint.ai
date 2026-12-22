@@ -1,0 +1,89 @@
+{
+  "run_id": "run-3e7295529549",
+  "brief_file": "demo/operations-analytics-brief-v2.md",
+  "brief_sha256": "010be7badf77a2899303ac047eb608eb5bf50a4268828da463096338622347dc",
+  "commit": "e9b0cb4c6b754e4f58f4a3b6132b1d5e25343120",
+  "config": {
+    "app_name": "SOWSprint.ai",
+    "chunker": "structural",
+    "tracing_enabled": false,
+    "log_level": "INFO",
+    "log_json": false,
+    "llm_provider": "auto",
+    "reasoning_model": "claude-sonnet-5-5",
+    "critic_model": "gpt-6.1-terra",
+    "critic_provider": "openai",
+    "fast_model": "claude-haiku-5-5",
+    "max_retries": 4,
+    "temperature": 0.1,
+    "vector_backend": "qdrant",
+    "qdrant_collection": "sowsprint_legal",
+    "embedding_provider": "openai",
+    "embedding_model": "text-embedding-3-small",
+    "embedding_dim": 1536,
+    "rerank_provider": "auto",
+    "rerank_model": "BAAI/bge-reranker-v2-m3",
+    "retrieval_top_k": 20,
+    "retrieval_final_k": 5,
+    "rrf_k": 60.0,
+    "chunk_size": 1100,
+    "chunk_overlap": 150,
+    "default_jurisdiction": "BOTH",
+    "default_brief_file": "demo/default_brief.md",
+    "artifact_kinds": "",
+    "project_start": "",
+    "max_critic_retries": 3,
+    "session_budget_usd": 4.0,
+    "dry_run_integrations": true,
+    "default_reviewer": "reviewer",
+    "whisper_provider": "auto",
+    "whisper_model": "whisper-1"
+  },
+  "audit_passed": false,
+  "findings": 6,
+  "grounding_ratio": 0.75,
+  "hallucination_score": 0.0,
+  "status": "awaiting_approval",
+  "integrations_mode": "dry_run",
+  "dry_run_confirmed": true,
+  "actual_models_by_node": {
+    "triage": {
+      "claude-haiku-5-5": 1
+    },
+    "architect": {
+      "claude-sonnet-5-5": 2
+    },
+    "legal": {
+      "claude-sonnet-5-5": 8
+    },
+    "critic": {
+      "gpt-6.1-terra": 4
+    },
+    "tools": {
+      "claude-sonnet-5-5": 1
+    }
+  },
+  "actual_providers_by_node": {
+    "triage": {
+      "anthropic": 1
+    },
+    "architect": {
+      "anthropic": 2
+    },
+    "legal": {
+      "anthropic": 8
+    },
+    "critic": {
+      "openai": 4
+    },
+    "tools": {
+      "anthropic": 1
+    }
+  },
+  "cost_usd": 2.657447,
+  "calls": 16,
+  "prompt_tokens": 509285,
+  "completion_tokens": 190930,
+  "budget_usd": 4.0,
+  "offline_or_mock_nodes": {}
+}
