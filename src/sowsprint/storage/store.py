@@ -77,6 +77,8 @@ SCHEMA: tuple[str, ...] = (
         artifacts     TEXT NOT NULL DEFAULT '[]',
         document      TEXT NOT NULL DEFAULT '{}',
         parent_digest TEXT NOT NULL DEFAULT '',
+        parent_number INTEGER NOT NULL DEFAULT 0,
+        parent_audit_id TEXT NOT NULL DEFAULT '',
         audit_id      TEXT NOT NULL DEFAULT '',
         status        TEXT NOT NULL DEFAULT '',
         reason        TEXT NOT NULL DEFAULT '',
@@ -207,6 +209,8 @@ class RevisionRecord:
     # Revision history (#322): the audited document itself, its parent and the audit/decision link.
     document: dict[str, Any] = field(default_factory=dict)
     parent_digest: str = ""
+    parent_number: int = 0
+    parent_audit_id: str = ""
     audit_id: str = ""
     status: str = ""
     reason: str = ""
@@ -368,6 +372,8 @@ class RunStore:
             ("runs", "cost_usd", "REAL NOT NULL DEFAULT 0"),
             ("revisions", "document", "TEXT NOT NULL DEFAULT '{}'"),
             ("revisions", "parent_digest", "TEXT NOT NULL DEFAULT ''"),
+            ("revisions", "parent_number", "INTEGER NOT NULL DEFAULT 0"),
+            ("revisions", "parent_audit_id", "TEXT NOT NULL DEFAULT ''"),
             ("revisions", "audit_id", "TEXT NOT NULL DEFAULT ''"),
             ("revisions", "status", "TEXT NOT NULL DEFAULT ''"),
             ("revisions", "reason", "TEXT NOT NULL DEFAULT ''"),
@@ -464,7 +470,7 @@ class RunStore:
         columns = [
             "run_id", "number", "snapshot_hash", "audit_passed", "audit_report",
             "plan_hash", "mode", "destinations", "artifacts", "document",
-            "parent_digest", "audit_id", "status", "reason", "created_at",
+            "parent_digest", "parent_number", "parent_audit_id", "audit_id", "status", "reason", "created_at",
         ]
         values = [
             revision.run_id,
@@ -478,13 +484,15 @@ class RunStore:
             json.dumps(revision.artifacts),
             json.dumps(revision.document, sort_keys=True, default=str),
             revision.parent_digest,
+            revision.parent_number,
+            revision.parent_audit_id,
             revision.audit_id,
             revision.status,
             revision.reason,
             revision.created_at,
         ]
         placeholders = ", ".join(self._dialect.placeholder for _ in columns)
-        protected = {"document": "{}", "parent_digest": "", "audit_id": "", "status": "", "reason": ""}
+        protected = {"document": "{}", "parent_digest": "", "parent_audit_id": "", "audit_id": "", "status": "", "reason": ""}
         updates = ", ".join(
             (
                 f"{column} = CASE WHEN EXCLUDED.{column} <> '{protected[column]}' THEN EXCLUDED.{column} "
