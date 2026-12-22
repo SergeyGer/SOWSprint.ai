@@ -829,6 +829,9 @@ class AgentNodes:
                 stored,
                 status="accepted" if decision.accepted else "rejected",
                 reason=decision.reason,
+                parent_number=int(parent.number),
+                parent_digest=str(parent.snapshot_hash),
+                parent_audit_id=str(getattr(parent, "audit_id", "") or ""),
             )
             store.save_revision(updated)
             log.info(
@@ -1321,6 +1324,8 @@ class AgentNodes:
                             destinations=list(before.destinations),
                             document=existing.document,
                             parent_digest=existing.parent_digest,
+                            parent_number=existing.parent_number,
+                            parent_audit_id=existing.parent_audit_id,
                             audit_id=existing.audit_id or before.audit_id,
                             status=existing.status or "audited",
                             reason=existing.reason,
