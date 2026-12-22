@@ -708,13 +708,13 @@ class AgentNodes:
         and the approval gate refuses it.
         """
         if state.get("manual_revision"):
-            return
+            return (False, None)
         store = getattr(self.settings, "run_store", None)
         if store is None:
-            return
+            return (False, None)
         draft = state.get("draft_sow") or {}
         if int(draft.get("revision") or 0) == 0:
-            return
+            return (False, None)
         from dataclasses import replace
 
         from ..review.acceptance import evaluate_candidate
@@ -723,10 +723,10 @@ class AgentNodes:
         try:
             stored = store.get_revision(run_id, int(draft.get("revision") or 0) + 1)
             if stored is None:
-                return
+                return (False, None)
             parent = store.get_revision(run_id, int(stored.number) - 1)
             if parent is None or not parent.document:
-                return
+                return (False, None)
             parent_doc = dict(parent.document)
             locked = {str(c.get("number")): c.get("body") for c in (parent_doc.get("clauses") or []) if c.get("locked")}
             by_number = {str(c.get("number")): c for c in (draft.get("clauses") or [])}
@@ -747,8 +747,19 @@ class AgentNodes:
             ))
             log.info("critic.candidate_acceptance", candidate=int(stored.number), accepted=decision.accepted,
                      reason=decision.reason, new_blockers=len(decision.new_blockers), removed=len(decision.removed))
+            if decision.accepted:
+                return (True, None)
+            # Rejected: the next repair must start from the last accepted revision, never from this candidate.
+            base = None
+            for number in range(int(stored.number) - 1, 0, -1):
+                row = store.get_revision(run_id, number)
+                if row is not None and row.document and row.status != "rejected":
+                    base = dict(row.document)
+                    break
+            return (False, base)
         except Exception as exc:
             log.warning("critic.candidate_acceptance_failed", error=str(exc))
+            return (False, None)
 
     def _record_candidate_acceptance(self, state: GraphState, stored: Any) -> Any:
         """Automatic Candidate Acceptance (#P1.4) for a repair candidate at approval time.
@@ -1146,13 +1157,14 @@ class AgentNodes:
 
         duration = (time.perf_counter() - started) * 1000.0
         self._persist_audited_revision(state, report)
-        self._record_acceptance_after_audit(state, report)
-        return {
+        candidate_accepted, repair_base = self._record_acceptance_after_audit(state, report)
+        repair_target = self._repair_target(
+            report, attempt + 1, _content_digest(state), state.get("repair_history") or []
+        )[0]
+        update: dict[str, Any] = {
             "critique": report.model_dump(mode="json"),
             "critique_attempts": attempt + 1,
-            "repair_target": self._repair_target(
-                report, attempt + 1, _content_digest(state), state.get("repair_history") or []
-            )[0],
+            "repair_target": repair_target,
             "repair_history": self._repair_target(
                 report, attempt + 1, _content_digest(state), state.get("repair_history") or []
             )[1],
@@ -1187,6 +1199,10 @@ class AgentNodes:
             ],
             "cost": _cost_snapshot(self.session_id),
         }
+        if not candidate_accepted and repair_target and repair_base:
+            log.warning("critic.repair_from_last_accepted", base_revision=repair_base.get("revision"))
+            update["draft_sow"] = repair_base
+        return update
 
     # ------------------------------------------------------------------ plan tools
     def plan_tools(self, state: GraphState) -> dict[str, Any]:

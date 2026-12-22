@@ -106,3 +106,23 @@ def test_a_manual_revision_is_not_evaluated_by_the_in_cycle_hook(settings, mini_
     nodes._record_acceptance_after_audit(state, report)
     stored = store.get_revision(run_id, 2)
     assert stored is not None and stored.status == "audited", "manual revisions stay under select_revision"
+
+
+def test_a_rejected_candidate_is_not_the_basis_of_the_next_repair(settings, mini_pipeline) -> None:
+    import types
+
+    nodes, store, run_id = _setup(settings, mini_pipeline)
+    # the candidate introduces a new blocking defect beyond the parent's blocker
+    new_blocker = {"severity": "high", "location": "9.2", "description": "new contradiction about retention"}
+    report = types.SimpleNamespace(
+        passed=False,
+        model_dump=lambda mode="json": {"passed": False, "findings": [BLOCKER, new_blocker], "summary": "fresh audit"},
+    )
+    state = {"run_id": run_id, "draft_sow": CANDIDATE_DOC, "critique": {}}
+    accepted, base = nodes._record_acceptance_after_audit(state, report)
+    assert accepted is False
+    assert base == PARENT_DOC, "the next repair must start from the last accepted revision, not the rejected candidate"
+    stored = store.get_revision(run_id, 2)
+    assert stored is not None and stored.status == "rejected"
+    parent = store.get_revision(run_id, 1)
+    assert parent is not None and parent.status != "rejected"
