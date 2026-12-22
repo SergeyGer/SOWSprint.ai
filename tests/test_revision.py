@@ -226,8 +226,9 @@ class TestRevisionThroughTheSession:
     def test_revise_enforces_locks_end_to_end(
         self, settings, mini_pipeline, tmp_path
     ) -> None:
-        """The whole path: a locked clause survives an instruction aimed at it."""
+        """The whole path: a locked clause survives an instruction aimed at it (unified tracking, Phase 5)."""
         from sowsprint.agents import ScopingSession
+        from sowsprint.models import SOWDocument
         from sowsprint.telemetry import tracker
 
         tracker.drop_ledger("pytest-revision")
@@ -245,7 +246,6 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         assert session.last_outcome and session.last_outcome.sow is not None
         first = session.last_outcome.sow
 
-        # Lock the first clause, then ask for a change that would touch everything.
         locked_number = first.clauses[0].number
         assert session.set_locks([locked_number], locked=True) == [locked_number]
         original_body = first.clauses[0].body
@@ -253,18 +253,27 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         for _event in session.revise("Rewrite the entire contract from scratch."):
             pass
 
-        revised = session.last_outcome.sow
-        assert revised is not None
-        assert revised.revision == first.revision + 1
-        restored = next(c for c in revised.clauses if c.number == locked_number)
+        # Under unified tracking the mock candidate only rewords/rescores defects, so it is rejected and kept in
+        # history while the parent remains the current working revision; the lock guarantee is checked on the candidate.
+        store = session.settings.run_store
+        candidate_no = store.latest_revision_number(session.run_id)
+        stored = store.get_revision(session.run_id, candidate_no)
+        assert stored is not None
+        candidate = SOWDocument.model_validate(stored.document)
+        assert candidate.revision == first.revision + 1
+        restored = next(c for c in candidate.clauses if c.number == locked_number)
         assert restored.body == original_body
         assert restored.locked is True
+        assert stored.status == "rejected" and "no specific defect" in stored.reason
+        current = session.last_outcome.sow
+        assert current is not None and current.revision == first.revision, "a rejected candidate does not become current"
 
     def test_a_revised_candidate_is_persisted_and_a_failed_reaudit_inherits_nothing(
         self, settings, mini_pipeline, monkeypatch
     ) -> None:
-        """AI-REPAIR-01 C + revision persistence: the candidate is its own revision; no inherited pass."""
+        """AI-REPAIR-01 C + revision persistence; unified tracking rejects a reworded-only candidate (Phase 5)."""
         from sowsprint.agents import ScopingSession
+        from sowsprint.models import SOWDocument
         from sowsprint.telemetry import tracker
 
         tracker.drop_ledger("pytest-revision-c")
@@ -284,13 +293,16 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         for _event in session.revise("Clarify the reporting goal in clause 1."):
             pass
         revised = session.last_outcome.sow
-        assert revised is not None and revised.revision == first.revision + 1
-        stored = store.get_revision(session.run_id, revised.revision + 1)
+        assert revised is not None and revised.revision == first.revision, "the parent stays current"
+        candidate_no = store.latest_revision_number(session.run_id)
+        stored = store.get_revision(session.run_id, candidate_no)
         assert stored is not None, "the revised candidate was not saved as a revision"
+        candidate = SOWDocument.model_validate(stored.document)
+        assert candidate.revision == first.revision + 1
         assert stored.snapshot_hash
         assert stored.audit_passed is not None
         assert stored.audit_report.get("findings") is not None
-        assert stored.status == "accepted" and stored.reason
+        assert stored.status == "rejected" and "no specific defect" in stored.reason
         assert stored.document and stored.parent_digest, "the revision keeps its document and parent digest"
 
         # The re-audit of the next revision is unavailable: it must start unverified, with no inherited pass.
@@ -300,19 +312,21 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         monkeypatch.setattr(session.nodes, "critic", unavailable)
         for _event in session.revise("Clarify the delivery milestone dates."):
             pass
-        # Candidate Acceptance: an unverified candidate is stored in history but does not become current
-        candidate_number = int(revised.revision) + 2
-        stored_third = store.get_revision(session.run_id, candidate_number)
+        third_no = store.latest_revision_number(session.run_id)
+        assert third_no > candidate_no
+        stored_third = store.get_revision(session.run_id, third_no)
         assert stored_third is not None, "the unverified candidate must be kept in history"
         assert stored_third.audit_passed is None
         assert stored_third.audit_report == {}
         assert stored_third.status == "rejected" and "fresh audit" in stored_third.reason
-        assert stored_third.parent_digest == stored.snapshot_hash, "the rejected candidate points at its parent"
+        parent_row = store.get_revision(session.run_id, int(revised.revision) + 1)
+        assert parent_row is not None
+        assert stored_third.parent_digest == parent_row.snapshot_hash
         current = session.last_outcome.sow
         assert current is not None and current.revision == revised.revision
         assert session.last_outcome.critique is not None, "the parent keeps its own critique"
         assert "revision_rejected_reason" in dict(session.state)
-        kept = store.get_revision(session.run_id, revised.revision + 1)
+        kept = store.get_revision(session.run_id, candidate_no)
         assert kept is not None and kept.snapshot_hash == stored.snapshot_hash
 
     def test_set_locks_reports_only_real_changes(
@@ -405,7 +419,9 @@ class TestRestartAfterACorrection:
     """AR-15: a restored session continues from the corrected revision; replay does not duplicate revisions."""
 
     def test_a_restored_session_continues_from_the_corrected_revision(self, settings, mini_pipeline) -> None:
+        """After a restart the session continues from the last accepted working revision (Phase 5)."""
         from sowsprint.agents import ScopingSession
+        from sowsprint.models import SOWDocument
         from sowsprint.telemetry import tracker
 
         session_id = "pytest-revision-restart"
@@ -420,30 +436,34 @@ Delivery in 8 weeks. Integrate with SAP for shipment events.
 Success means 20 percent faster reporting. Budget: EUR 50k.""",
             jurisdiction="EU",
         )
+        store = session.settings.run_store
+        initial_revision = int(session.last_outcome.sow.revision)
         for _event in session.revise("Clarify the reporting goal in clause 1."):
             pass
         corrected = session.last_outcome.sow
-        assert corrected is not None
-        store = session.settings.run_store
+        assert corrected is not None and int(corrected.revision) == initial_revision, "parent stays current"
 
-        # a new process reads the run by its id
+        # a new process reads the run by its id and continues from the last accepted revision
         restored = ScopingSession.restore(session.run_id, settings=offline, pipeline=mini_pipeline,
                                           session_id=session_id)
         state = dict(restored.state)
-        assert int(state["draft_sow"]["revision"]) == int(corrected.revision), (
-            "the restored session must continue from the corrected document, not the initial draft"
-        )
+        assert int(state["draft_sow"]["revision"]) == int(corrected.revision)
         assert state.get("critique") is not None
 
+        latest_before = store.latest_revision_number(session.run_id)
         for _event in restored.revise("Clarify the delivery milestone dates."):
             pass
-        next_doc = restored.last_outcome.sow
-        assert next_doc is not None and int(next_doc.revision) == int(corrected.revision) + 1
-        earlier = store.get_revision(session.run_id, corrected.revision + 1)
-        later = store.get_revision(session.run_id, next_doc.revision + 1)
-        assert earlier is not None and later is not None
+        later_no = store.latest_revision_number(session.run_id)
+        assert later_no > latest_before, "the next candidate must not overwrite the earlier one"
+        later = store.get_revision(session.run_id, later_no)
+        assert later is not None
+        later_doc = SOWDocument.model_validate(later.document)
+        expected_revision = max(int(corrected.revision), latest_before - 1) + 1
+        assert int(later_doc.revision) == expected_revision, "the next candidate continues above existing history"
+        assert int(later_doc.revision) > int(corrected.revision)
+        earlier = store.get_revision(session.run_id, int(corrected.revision) + 1)
+        assert earlier is not None
         assert earlier.snapshot_hash != later.snapshot_hash, "the next revision must not overwrite the earlier one"
-
 
 class TestCumulativeCostAcrossRestore:
     """The run's recorded cost includes spend from a previous process and is not reset (#311)."""

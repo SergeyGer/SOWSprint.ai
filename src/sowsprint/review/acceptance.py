@@ -149,6 +149,7 @@ def select_revision(
         audit_passed=bool((candidate_critique or {}).get("passed")) if fresh else False,
         protected_terms_intact=protected_terms_intact,
         material_regression=material_regression,
+        use_tracking=True,
     )
     if decision.accepted:
         return RevisionSelection(decision, candidate_document, candidate_critique, True)
