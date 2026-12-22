@@ -981,6 +981,17 @@ class AgentNodes:
             return self._halt(state, exc, "critic")
 
         report = response.parsed
+        if report is not None and getattr(report, "findings", None) is not None:
+            try:
+                from ..review.locations import normalize_report_locations
+
+                draft_clauses = [str(c.get("number")) for c in (state.get("draft_sow") or {}).get("clauses") or []
+                                 if c.get("number")]
+                changed_locations = normalize_report_locations(report, draft_clauses)
+                if changed_locations:
+                    log.info("critic.locations_normalized", findings=changed_locations)
+            except Exception as exc:
+                log.warning("critic.location_normalization_failed", error=str(exc))
         if not isinstance(report, CritiqueReport):
             return self._halt(state, LLMError("Critic returned no valid CritiqueReport"), "critic")
 
