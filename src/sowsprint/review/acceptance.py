@@ -70,10 +70,16 @@ def evaluate_candidate(
             finding_key(o.finding) for o in outcomes if o.status not in (RESOLVED, NEW, REINTRODUCED) and o.matched_key
         }))
         new_findings = tuple(sorted({finding_key(o.finding) for o in outcomes if _is_new(o)}))
+        parent_by_key = {finding_key(f): f for f in parent}
+        escalated = {
+            finding_key(o.finding) for o in outcomes
+            if o.matched_key and str(o.finding.get("severity") or "").lower() in BLOCKING_SEVERITIES
+            and str((parent_by_key.get(o.matched_key) or {}).get("severity") or "").lower() not in BLOCKING_SEVERITIES
+        }
         new_blockers = tuple(sorted({
             finding_key(o.finding) for o in outcomes
             if _is_new(o) and str(o.finding.get("severity") or "").lower() in BLOCKING_SEVERITIES
-        }))
+        } | escalated))
     else:
         parent_map = {finding_key(f): f for f in parent}
         candidate_map = {finding_key(f): f for f in candidate}

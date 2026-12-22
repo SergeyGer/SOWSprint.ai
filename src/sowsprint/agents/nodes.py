@@ -700,6 +700,22 @@ class AgentNodes:
         except Exception as exc:
             log.warning("critic.revision_not_persisted", error=str(exc))
 
+    def _working_parent(self, store: Any, run_id: str, before_number: int, preferred: int = 0) -> Any:
+        """The actual working parent revision: the latest non-rejected revision before this candidate (Phase 5).
+
+        A rejected revision is kept in history but never used as the comparison base. When the candidate already
+        records its parent number, that parent is used if it is still a non-rejected revision.
+        """
+        if preferred:
+            row = store.get_revision(run_id, preferred)
+            if row is not None and row.document and row.status != "rejected":
+                return row
+        for number in range(before_number - 1, 0, -1):
+            row = store.get_revision(run_id, number)
+            if row is not None and row.document and row.status != "rejected":
+                return row
+        return None
+
     def _record_acceptance_after_audit(self, state: GraphState, report: Any) -> None:
         """Evaluate the repair candidate right after every fresh audit (Phase 4 P1, in-cycle).
 
@@ -724,7 +740,7 @@ class AgentNodes:
             stored = store.get_revision(run_id, int(draft.get("revision") or 0) + 1)
             if stored is None:
                 return (False, None)
-            parent = store.get_revision(run_id, int(stored.number) - 1)
+            parent = self._working_parent(store, run_id, int(stored.number), int(getattr(stored, "parent_number", 0) or 0))
             if parent is None or not parent.document:
                 return (False, None)
             parent_doc = dict(parent.document)
@@ -743,7 +759,12 @@ class AgentNodes:
                 use_tracking=True,
             )
             store.save_revision(replace(
-                stored, status="accepted" if decision.accepted else "rejected", reason=decision.reason,
+                stored,
+                status="accepted" if decision.accepted else "rejected",
+                reason=decision.reason,
+                parent_number=int(parent.number),
+                parent_digest=str(parent.snapshot_hash),
+                parent_audit_id=str(getattr(parent, "audit_id", "") or ""),
             ))
             log.info("critic.candidate_acceptance", candidate=int(stored.number), accepted=decision.accepted,
                      reason=decision.reason, new_blockers=len(decision.new_blockers), removed=len(decision.removed))
@@ -781,7 +802,7 @@ class AgentNodes:
 
         run_id = str(state.get("run_id") or self.session_id)
         try:
-            parent = store.get_revision(run_id, int(stored.number) - 1)
+            parent = self._working_parent(store, run_id, int(stored.number), int(getattr(stored, "parent_number", 0) or 0))
             if parent is None or not parent.document:
                 return stored
             parent_doc = dict(parent.document)

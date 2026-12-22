@@ -129,3 +129,59 @@ def test_a_rejected_candidate_is_not_the_basis_of_the_next_repair(settings, mini
     assert stored is not None and stored.status == "rejected"
     parent = store.get_revision(run_id, 1)
     assert parent is not None and parent.status != "rejected"
+
+
+def test_a_rejected_previous_revision_is_not_the_working_parent_when_a_later_candidate_is_evaluated(settings, mini_pipeline) -> None:
+    """Rejected -> Rejected -> Accepted: the comparison base is the last non-rejected revision, not number-1."""
+    import types
+
+    from sowsprint.storage.store import RevisionRecord
+
+    from sowsprint.agents import ScopingSession
+
+    session = ScopingSession("pytest-auto-accept", settings=settings, pipeline=mini_pipeline)
+    nodes, store, run_id = session.nodes, settings.run_store, "run-auto-rejected-parent"
+    store.save_revision(RevisionRecord(
+        run_id=run_id, number=1, snapshot_hash="p" * 64, audit_passed=False,
+        audit_report={"passed": False, "findings": [BLOCKER]}, document=PARENT_DOC,
+    ))
+    rejected_doc = {**CANDIDATE_DOC, "revision": 2}
+    store.save_revision(RevisionRecord(
+        run_id=run_id, number=3, snapshot_hash="r" * 64, audit_passed=False,
+        audit_report={"passed": False, "findings": [BLOCKER]}, document=rejected_doc, status="rejected",
+        parent_number=1, reason="new blocker",
+    ))
+    third_doc = {**PARENT_DOC, "revision": 3}
+    store.save_revision(RevisionRecord(
+        run_id=run_id, number=4, snapshot_hash="t" * 64, audit_passed=False,
+        audit_report={"passed": False, "findings": []}, document=third_doc, status="audited",
+    ))
+    report = types.SimpleNamespace(
+        passed=True, model_dump=lambda mode="json": {"passed": True, "findings": [], "summary": "fresh audit"}
+    )
+    accepted, base = nodes._record_acceptance_after_audit(
+        {"run_id": run_id, "draft_sow": third_doc, "critique": {}}, report
+    )
+    assert accepted is True and base is None
+    stored = store.get_revision(run_id, 4)
+    assert stored is not None and stored.status == "accepted"
+    assert stored.parent_number == 1, "the rejected revision 3 must not be used as the parent"
+    assert stored.parent_digest == "p" * 64 and stored.parent_audit_id == ""
+    assert store.get_revision(run_id, 3).status == "rejected", "the rejected revision stays in history"
+
+
+def test_an_advisory_finding_escalated_to_blocking_is_a_regression() -> None:
+    from sowsprint.review.acceptance import evaluate_candidate
+
+    parent = [
+        {"severity": "high", "location": "4.1", "description": "M5 appears in acceptance"},
+        {"severity": "medium", "location": "6.5", "description": "DPIA only before go-live"},
+    ]
+    candidate = [
+        {"severity": "high", "location": "6.5", "description": "DPIA only before go-live"},
+    ]
+    decision = evaluate_candidate(parent=parent, candidate=candidate, fresh_audit_complete=True,
+                                  audit_passed=False, protected_terms_intact=True, use_tracking=True)
+    assert not decision.accepted
+    assert "new blocking" in decision.reason
+    assert "6.5 :: DPIA only before go-live" in decision.new_blockers
