@@ -135,9 +135,8 @@ def test_a_rejected_previous_revision_is_not_the_working_parent_when_a_later_can
     """Rejected -> Rejected -> Accepted: the comparison base is the last non-rejected revision, not number-1."""
     import types
 
-    from sowsprint.storage.store import RevisionRecord
-
     from sowsprint.agents import ScopingSession
+    from sowsprint.storage.store import RevisionRecord
 
     session = ScopingSession("pytest-auto-accept", settings=settings, pipeline=mini_pipeline)
     nodes, store, run_id = session.nodes, settings.run_store, "run-auto-rejected-parent"
