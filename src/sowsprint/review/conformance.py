@@ -10,6 +10,46 @@ from __future__ import annotations
 import re
 
 _MILESTONE_ID = re.compile(r"\bM(\d+)\b")
+#: Clause-level sentence boundaries used to judge a milestone reference in its own context.
+_SENTENCE_SPLIT = re.compile(r"(?<=[.;])\s+|\n+")
+#: Explicit exclusion markers that precede a milestone reference (e.g. "There is no M5", "excluding M5").
+_NEGATION_BEFORE = re.compile(
+    r"(?:\bno\b|\bnot\b|\bwithout\b|\bnever\b|\bexclud(?:e|es|ed|ing)\b|\bexcept(?: for)?\b|"
+    r"\bother than\b|\bdoes not\b|\bdo not\b|\bis not\b|\bare not\b|\bnone of\b|\bnot include\b|"
+    r"\bdoesn't\b|\bdon't\b|\bisn't\b)[^.;]{0,60}$",
+    re.IGNORECASE,
+)
+#: Explicit exclusion markers that follow a milestone reference (e.g. "M5 does not exist", "M5 excluded").
+_NEGATION_AFTER = re.compile(
+    r"^[^.;]{0,50}?(?:\b(?:does not|doesn't|do not|don't|is not|isn't|are not|aren't)\s+"
+    r"(?:exist|apply|part of|included|required|used|defined|specified|referenced|applicable)\b|"
+    r"\bis excluded\b|\bare excluded\b|\bexcluded\b|\bout of scope\b|\bnot applicable\b|"
+    r"\bnot part of\b|\bnot included\b|\bnot required\b|\bnot defined\b|\bnot used\b)",
+    re.IGNORECASE,
+)
+#: "limited to M1-M4", "only M1 to M4" style explicit scope limits around known milestones.
+_ONLY_LIMIT = re.compile(r"\b(?:limited to|only|confined to|restricted to)\b[^.;]{0,80}", re.IGNORECASE)
+
+
+def _is_excluded(segment: str, match: re.Match[str]) -> bool:
+    """True when this milestone mention is an explicit exclusion/negation rather than an obligation."""
+    before = segment[: match.start()]
+    after = segment[match.end():]
+    if _NEGATION_BEFORE.search(before):
+        return True
+    return bool(_NEGATION_AFTER.search(after))
+
+
+def _obligation_references(text: str) -> set[str]:
+    """Milestone ids that the document actually invokes as obligations, ignoring explicit exclusions."""
+    referenced: set[str] = set()
+    for segment in _SENTENCE_SPLIT.split(text):
+        if not segment.strip():
+            continue
+        for match in _MILESTONE_ID.finditer(segment):
+            if not _is_excluded(segment, match):
+                referenced.add(f"M{match.group(1)}")
+    return referenced
 
 
 def _finding(category: str, severity: str, location: str, description: str, remediation: str) -> dict:
@@ -57,7 +97,8 @@ def check_blueprint_conformance(sow: dict, blueprint: dict) -> list[dict]:
     expected_set = set(expected)
 
     text = document_text(sow)
-    referenced = {f"M{m}" for m in _MILESTONE_ID.findall(text)}
+    # Only references used as obligations count; "There is no M5" / "M5 is excluded" is an explicit exclusion.
+    referenced = _obligation_references(text)
     unknown = sorted(referenced - expected_set, key=lambda item: int(item[1:]))
     if unknown:
         findings.append(_finding(
@@ -80,6 +121,8 @@ def check_blueprint_conformance(sow: dict, blueprint: dict) -> list[dict]:
 
     for payment in payments:
         trigger = str(payment.get("milestone") or payment.get("trigger") or "")
+        # Payment triggers are obligations in their own right: any reference to an undefined milestone is a finding,
+        # even when a clause elsewhere excludes that milestone ("There is no M5").
         refs = {f"M{m}" for m in _MILESTONE_ID.findall(trigger)}
         bad = sorted(refs - expected_set)
         if bad:
