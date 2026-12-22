@@ -700,6 +700,56 @@ class AgentNodes:
         except Exception as exc:
             log.warning("critic.revision_not_persisted", error=str(exc))
 
+    def _record_acceptance_after_audit(self, state: GraphState, report: Any) -> None:
+        """Evaluate the repair candidate right after every fresh audit (Phase 4 P1, in-cycle).
+
+        Manual revisions are evaluated by select_revision in revise(); automatic candidates are recorded here so the
+        decision exists immediately after the audit, and approval re-reads it. A rejected candidate's status is kept
+        and the approval gate refuses it.
+        """
+        if state.get("manual_revision"):
+            return
+        store = getattr(self.settings, "run_store", None)
+        if store is None:
+            return
+        draft = state.get("draft_sow") or {}
+        if int(draft.get("revision") or 0) == 0:
+            return
+        from dataclasses import replace
+
+        from ..review.acceptance import evaluate_candidate
+
+        run_id = str(state.get("run_id") or self.session_id)
+        try:
+            stored = store.get_revision(run_id, int(draft.get("revision") or 0) + 1)
+            if stored is None:
+                return
+            parent = store.get_revision(run_id, int(stored.number) - 1)
+            if parent is None or not parent.document:
+                return
+            parent_doc = dict(parent.document)
+            locked = {str(c.get("number")): c.get("body") for c in (parent_doc.get("clauses") or []) if c.get("locked")}
+            by_number = {str(c.get("number")): c for c in (draft.get("clauses") or [])}
+            protected_ok = all(
+                by_number.get(num) is not None and by_number[num].get("body") == body for num, body in locked.items()
+            )
+            critique = report.model_dump(mode="json")
+            decision = evaluate_candidate(
+                parent=list((parent.audit_report or {}).get("findings") or []),
+                candidate=list(critique.get("findings") or []),
+                fresh_audit_complete=bool(critique.get("summary")),
+                audit_passed=bool(critique.get("passed")),
+                protected_terms_intact=protected_ok,
+                use_tracking=True,
+            )
+            store.save_revision(replace(
+                stored, status="accepted" if decision.accepted else "rejected", reason=decision.reason,
+            ))
+            log.info("critic.candidate_acceptance", candidate=int(stored.number), accepted=decision.accepted,
+                     reason=decision.reason, new_blockers=len(decision.new_blockers), removed=len(decision.removed))
+        except Exception as exc:
+            log.warning("critic.candidate_acceptance_failed", error=str(exc))
+
     def _record_candidate_acceptance(self, state: GraphState, stored: Any) -> Any:
         """Automatic Candidate Acceptance (#P1.4) for a repair candidate at approval time.
 
@@ -1096,6 +1146,7 @@ class AgentNodes:
 
         duration = (time.perf_counter() - started) * 1000.0
         self._persist_audited_revision(state, report)
+        self._record_acceptance_after_audit(state, report)
         return {
             "critique": report.model_dump(mode="json"),
             "critique_attempts": attempt + 1,
@@ -1206,7 +1257,7 @@ class AgentNodes:
                 # digest. If the stored document is identical to the current draft, attach the final snapshot digest to
                 # that revision instead of blocking; a changed document still blocks (AI-REPAIR-01 #322).
                 same_document = bool(existing.document) and dict(existing.document) == dict(state.get("draft_sow") or {})
-                if same_document and existing.status in ("", "audited"):
+                if same_document and existing.status in ("", "audited", "accepted", "rejected"):
                     store.save_revision(
                         RevisionRecord(
                             run_id=run_id,
@@ -1225,6 +1276,9 @@ class AgentNodes:
                         )
                     )
                     log.info("approval.revision_digest_updated", run_id=run_id, number=int(before.version))
+                elif existing.status == "rejected":
+                    # A rejected candidate may not be approved; do not turn the missing reconciliation into a halt.
+                    log.warning("approval.rejected_candidate_not_reconciled", run_id=run_id, number=int(before.version))
                 else:
                     # A repeat run of this node, or a changed document, must not overwrite a different revision.
                     log.error("approval.revision_conflict", run_id=run_id)

@@ -80,3 +80,29 @@ def test_an_initial_draft_is_not_a_candidate(settings, mini_pipeline) -> None:
     initial = _state(run_id, _critique(True, []), {**CANDIDATE_DOC, "revision": 0})
     assert nodes._record_candidate_acceptance(initial, stored) is stored
     assert store.get_revision(run_id, 2).status == "audited"
+
+
+def test_the_decision_is_recorded_right_after_the_fresh_audit_in_the_cycle(settings, mini_pipeline) -> None:
+    import types
+
+    nodes, store, run_id = _setup(settings, mini_pipeline)
+    report = types.SimpleNamespace(
+        passed=True, model_dump=lambda mode="json": {"passed": True, "findings": [], "summary": "fresh audit"}
+    )
+    state = {"run_id": run_id, "draft_sow": CANDIDATE_DOC, "critique": {}}
+    nodes._record_acceptance_after_audit(state, report)
+    stored = store.get_revision(run_id, 2)
+    assert stored is not None and stored.status == "accepted" and stored.reason
+
+
+def test_a_manual_revision_is_not_evaluated_by_the_in_cycle_hook(settings, mini_pipeline) -> None:
+    import types
+
+    nodes, store, run_id = _setup(settings, mini_pipeline)
+    report = types.SimpleNamespace(
+        passed=True, model_dump=lambda mode="json": {"passed": True, "findings": [], "summary": "fresh audit"}
+    )
+    state = {"run_id": run_id, "draft_sow": CANDIDATE_DOC, "critique": {}, "manual_revision": True}
+    nodes._record_acceptance_after_audit(state, report)
+    stored = store.get_revision(run_id, 2)
+    assert stored is not None and stored.status == "audited", "manual revisions stay under select_revision"

@@ -752,6 +752,7 @@ class ScopingSession:
                 **state,
                 "draft_sow": revised.model_dump(mode="json"),
                 "critique_attempts": 0,
+                "manual_revision": True,
             }
             audit_update = self.nodes.critic(audited_state)
             audit_events = list(audit_update.get("events") or [])
