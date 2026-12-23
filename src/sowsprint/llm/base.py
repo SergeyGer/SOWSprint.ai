@@ -243,33 +243,36 @@ class BaseLLMClient(ABC):
         )
         resolved_max_tokens = max_tokens or self.settings.max_tokens
 
-        if check_budget:
-            ledger = tracker.get_ledger(self.session_id)
-            report = ledger.report()
-            if ledger.is_over_budget:
-                raise BudgetExceededError(report.cost_usd, report.budget_usd)
-            # Phase 5.4 pre-call worst-case guard: estimate the prompt conservatively and price the full
-            # max_tokens output budget; under the most expensive applicable rate the call must still fit.
-            # This covers repair calls, retries, citations, clarification re-audits and every other paid node.
-            from ..telemetry.pricing import SHADOW_PRICE, lookup
-
-            prompt_text = "\n".join(str(getattr(message, "content", "")) for message in messages)
-            estimated_prompt = tracker.estimate_tokens(prompt_text) + 256
-            price = lookup(resolved_model)
-            worst_case = max(
-                price.cost(estimated_prompt, resolved_max_tokens),
-                SHADOW_PRICE.cost(estimated_prompt, resolved_max_tokens),
-            )
-            if report.cost_usd + worst_case > report.budget_usd + 1e-9:
-                raise BudgetExceededError(report.cost_usd + worst_case, report.budget_usd)
-
         prepared = list(messages)
         hint = schema_hint(schema)
         if hint:
             prepared = self._append_to_system(prepared, hint)
 
+        def budget_guard(max_tokens_for_call: int) -> None:
+            """Pre-call worst-case guard for every attempt, including truncation escalation and retries."""
+            if not check_budget:
+                return
+            ledger = tracker.get_ledger(self.session_id)
+            report = ledger.report()
+            if ledger.is_over_budget:
+                raise BudgetExceededError(report.cost_usd, report.budget_usd)
+            from ..telemetry.pricing import SHADOW_PRICE, lookup
+
+            prompt_text = "\n".join(str(getattr(message, "content", "")) for message in prepared)
+            estimated_prompt = tracker.estimate_tokens(prompt_text) + 256
+            price = lookup(resolved_model)
+            worst_case = max(
+                price.cost(estimated_prompt, max_tokens_for_call),
+                SHADOW_PRICE.cost(estimated_prompt, max_tokens_for_call),
+            )
+            if report.cost_usd + worst_case > report.budget_usd + 1e-9:
+                raise BudgetExceededError(report.cost_usd + worst_case, report.budget_usd)
+
         last_error: Exception | None = None
         for attempt in range(1, self.settings.max_retries + 1):
+            # Re-check before every provider attempt: the retry may use a larger output budget (truncation
+            # escalation) or follow a failed call that still consumed spend.
+            budget_guard(resolved_max_tokens)
             started = time.perf_counter()
             try:
                 text, usage = self._invoke(
