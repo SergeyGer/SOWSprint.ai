@@ -43,6 +43,7 @@ class ClarificationRequest:
     answered_by: str = ""
     created_at: str = ""
     answered_at: str = ""
+    source_revision: int = 0
 
 
 def request_id_for(run_id: str, finding_key: str) -> str:
@@ -65,9 +66,15 @@ class ClarificationStore:
                     request_id TEXT PRIMARY KEY, run_id TEXT NOT NULL, finding_key TEXT NOT NULL,
                     category TEXT NOT NULL, location TEXT NOT NULL, question TEXT NOT NULL, why TEXT NOT NULL,
                     status TEXT NOT NULL, answer TEXT NOT NULL DEFAULT '', answered_by TEXT NOT NULL DEFAULT '',
-                    created_at TEXT NOT NULL, answered_at TEXT NOT NULL DEFAULT ''
+                    created_at TEXT NOT NULL, answered_at TEXT NOT NULL DEFAULT '',
+                    source_revision INTEGER NOT NULL DEFAULT 0
                 )"""
             )
+            columns = {row["name"] for row in self._db.execute("PRAGMA table_info(clarification_requests)")}
+            if "source_revision" not in columns:
+                self._db.execute(
+                    "ALTER TABLE clarification_requests ADD COLUMN source_revision INTEGER NOT NULL DEFAULT 0"
+                )
             self._db.commit()
 
     def close(self) -> None:
@@ -142,7 +149,9 @@ class ClarificationStore:
             ).fetchall()
         return [row["run_id"] for row in rows]
 
-    def answer(self, request_id: str, answer: str, *, answered_by: str = "", complete: bool = True) -> ClarificationRequest:
+    def answer(
+        self, request_id: str, answer: str, *, answered_by: str = "", complete: bool = True, revision: int = 0
+    ) -> ClarificationRequest:
         """Store the customer's answer verbatim; an empty answer is refused, never invented.
 
         ``complete=False`` stores a partially answered question: it remains open for approval and automatic repair.
@@ -157,9 +166,9 @@ class ClarificationStore:
             if row is None:
                 raise KeyError(f"clarification request {request_id} does not exist")
             self._db.execute(
-                "UPDATE clarification_requests SET status = ?, answer = ?, answered_by = ?, answered_at = ? "
-                "WHERE request_id = ?",
-                (ANSWERED if complete else PARTIAL, text, answered_by, _now(), request_id),
+                "UPDATE clarification_requests SET status = ?, answer = ?, answered_by = ?, answered_at = ?, "
+                "source_revision = ? WHERE request_id = ?",
+                (ANSWERED if complete else PARTIAL, text, answered_by, _now(), int(revision), request_id),
             )
             self._db.commit()
             updated = self._db.execute(
@@ -183,7 +192,9 @@ class ClarificationStore:
             return ""
         lines = ["Customer clarifications (verbatim answers; no terms were inferred):"]
         for r in answered:
-            lines.append(f"- [{r.location}] {r.question}\n  Customer answer: {r.answer}")
+            lines.append(
+                f"- [{r.location}] {r.question} (source revision {r.source_revision})\n  Customer answer: {r.answer}"
+            )
         return "\n".join(lines)
 
 

@@ -1,0 +1,59 @@
+{
+  "run_id": "run-0627ffc6a2ac",
+  "source_revision": 1,
+  "author": "Product Owner — Nordwind Logistics GmbH (synthetic customer)",
+  "answers": [
+    {
+      "question_id": "clar-323b50ff0748e6ea",
+      "run_id": "run-0627ffc6a2ac",
+      "location": "6",
+      "category": "missing_commercial_or_organisational_data",
+      "question": "The contract cannot state the commercial or organisational terms at 6 without customer input. Please provide the missing data the audit asks for: Business use of any one deliverable constitutes acceptance of the entire milestone, even if other deliverables fail or have not been supplied. The Vendor could claim milestone payment based on use of a minor component.",
+      "why": "the required commercial or organisational data is not in the brief",
+      "answer": "Acceptance shall be assessed separately for each milestone against its agreed acceptance criteria and required deliverables.\n\nAll mandatory deliverables must have been supplied and all material acceptance criteria satisfied before the milestone can be accepted.\n\nTesting, pilot deployment, partial operational use or business use of an individual deliverable shall not, by itself, constitute acceptance of the entire milestone or trigger the corresponding milestone payment.\n\nAcceptance shall normally be documented by written confirmation from an authorised Customer representative. Minor defects that do not materially impair the agreed functionality may be recorded for subsequent correction without preventing acceptance.\n\nAny deemed acceptance mechanism must comply with applicable mandatory law and require completion of the milestone and an appropriate opportunity for Customer review.\n\nThe existing milestone payment amounts and overall contract value remain unchanged.",
+      "author": "Product Owner — Nordwind Logistics GmbH (synthetic customer)",
+      "answered_at": "2026-12-23T15:35:56.341068Z",
+      "source_revision": 1,
+      "status": "answered"
+    },
+    {
+      "question_id": "clar-9bbfd39d702b5748",
+      "run_id": "run-0627ffc6a2ac",
+      "location": "2, 13, 14; Schedule 2",
+      "category": "customer_contradiction",
+      "question": "Which requirement should the contract follow at 2, 13, 14; Schedule 2? The audit reports a contradiction that needs the customer's decision: The blanket prohibition on identifying an employee in any API response or export conflicts with the required individual data-subject access export. A party could refuse the export as prohibited or treat its delivery as a breach.",
+      "why": "two requirements or clauses need a customer decision",
+      "answer": "Both requirements shall be retained with clearly separated processing purposes and access controls.\n\nStandard analytics dashboards, operational reports, business-facing API responses and ordinary exports must contain aggregate information only and must prevent identification or reasonable re-identification of individual employees.\n\nData subject access requests shall be handled through a separate, restricted GDPR compliance workflow under the Customer's documented instructions.\n\nThis workflow may provide the requesting individual with their own personal data actually processed by the system, subject to appropriate identity verification, role-based access control, secure delivery, audit logging and protection of third-party rights.\n\nThe system shall not collect additional employee identifiers solely to enable re-identification of anonymous analytics data.\n\nThe GDPR compliance workflow must not create an employee monitoring or individual performance reporting capability. All affected clauses and schedules shall be aligned with this distinction.",
+      "author": "Product Owner — Nordwind Logistics GmbH (synthetic customer)",
+      "answered_at": "2026-12-23T15:35:56.346855Z",
+      "source_revision": 1,
+      "status": "answered"
+    },
+    {
+      "question_id": "clar-cfe3a5c23ef78b56",
+      "run_id": "run-0627ffc6a2ac",
+      "location": "20",
+      "category": "missing_commercial_or_organisational_data",
+      "question": "The contract cannot state the commercial or organisational terms at 20 without customer input. Please provide the missing data the audit asks for: The German-law foreground IP clause relies on outright assignment of all IP rights and provides no express licence for foreground works if copyright itself cannot be assigned. The Customer's rights to use and modify the delivered software could therefore be disputed.",
+      "why": "the required commercial or organisational data is not in the brief",
+      "answer": "For all bespoke deliverables created specifically for this project, including source code, documentation, configurations and technical designs, the Customer shall receive exclusive, worldwide rights of use for the full duration of the applicable intellectual property rights, with no additional licence fees beyond the agreed contract price.\n\nThese rights shall include operation, reproduction, modification, adaptation, further development, distribution, maintenance, transfer and sublicensing to the extent legally permissible.\n\nThe Supplier shall obtain all necessary permissions from its employees, authors and subcontractors to grant these rights.\n\nPre-existing Supplier intellectual property shall remain with the Supplier. Where incorporated into the deliverables, the Customer shall receive a non-exclusive, worldwide, royalty-free licence for the full period necessary to operate, maintain and further develop the solution.\n\nThird-party and open-source components shall be disclosed and remain subject to their applicable licence terms. Mandatory statutory rights of authors shall remain unaffected.",
+      "author": "Product Owner — Nordwind Logistics GmbH (synthetic customer)",
+      "answered_at": "2026-12-23T15:35:56.349804Z",
+      "source_revision": 1,
+      "status": "answered"
+    },
+    {
+      "question_id": "clar-afed73dfe80e95a5",
+      "run_id": "run-0627ffc6a2ac",
+      "location": "19",
+      "category": "missing_commercial_or_organisational_data",
+      "question": "The contract cannot state the commercial or organisational terms at 19 without customer input. Please provide the missing data the audit asks for: The confidentiality clause uses 'Confidential Information' without defining it. A recipient could dispute whether unmarked commercial, technical or operational information is protected.",
+      "why": "the required commercial or organisational data is not in the brief",
+      "answer": "Confidential Information means all non-public information disclosed by either party in connection with the project that is identified as confidential or that a reasonable recipient would understand to be confidential given its nature or the circumstances of disclosure, regardless of whether it is marked as confidential.\n\nThis includes commercial terms, pricing, business processes, operational data, technical architecture, source code, security information, credentials, customer information, personal data and project documentation.\n\nEach party shall use Confidential Information solely for the purposes of performing this agreement and restrict disclosure to authorised personnel and subcontractors with a genuine need to know and equivalent confidentiality obligations.\n\nStandard exclusions shall apply to information lawfully in the public domain, previously lawfully known, independently developed or lawfully obtained from a third party without confidentiality restrictions.\n\nLegally required disclosures shall be permitted subject to prior notification where legally permissible and disclosure of only the necessary information.\n\nConfidentiality obligations shall survive termination for five years. Trade secrets shall remain protected for as long as they qualify as trade secrets. Applicable data protection obligations shall remain unaffected.",
+      "author": "Product Owner — Nordwind Logistics GmbH (synthetic customer)",
+      "answered_at": "2026-12-23T15:35:56.352685Z",
+      "source_revision": 1,
+      "status": "answered"
+    }
+  ]
+}
