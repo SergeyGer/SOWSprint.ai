@@ -25,7 +25,8 @@ def test_open_questions_are_persisted_with_reason_and_clause(tmp_path) -> None:
     # persisted across a fresh store instance
     reopened = ClarificationStore(tmp_path / "clarifications.db")
     assert len(reopened.open_requests("run-a")) == 2
-    store.close(); reopened.close()
+    store.close()
+    reopened.close()
 
 
 def test_auto_repair_of_affected_conditions_stops_while_question_is_open(tmp_path) -> None:
