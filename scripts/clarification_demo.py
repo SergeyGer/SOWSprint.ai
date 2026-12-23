@@ -122,8 +122,14 @@ def main() -> int:
                   f"- answer applied to the affected clauses in the stored candidate: `{bool(applied)}`",
                   f"- fresh audit verdict (offline scripted): **{'PASS' if (latest and latest.audit_passed) else 'FAIL'}**; "
                   f"audit report summary: {(latest.audit_report or {}).get('summary') if latest else None}",
-                  f"- working revision after Candidate Acceptance: "
-                  f"{revised.revision if revised is not None else 'n/a'} (status `{latest.status if latest else None}`)",
+                  f"- working revision after Candidate Acceptance: **Revision {session.working_revision_number}** "
+                  f"(canonical store row; document index {revised.revision if revised is not None else 'n/a'}; "
+                  f"status `{latest.status if latest else None}`)",
+                  f"- checkpoint document revision index: "
+                  f"{(dict(session.state).get('draft_sow') or {}).get('revision')}; stored row "
+                  f"{latest.number if latest else None}; outcome document index "
+                  f"{revised.revision if revised is not None else None} — canonical Revision "
+                  f"{session.working_revision_number} is the accepted candidate and is what Workspace/export use",
                   "- approval/publication were not granted automatically; approval still requires the human reviewer "
                   "decision, and no external write occurred.\n",
                   "## Result\n",

@@ -24,12 +24,12 @@
 
 - complete answer stored verbatim: "Payment is 40% on signature and 60% on final acceptance; fees are EUR 120,000."
 - status: `answered`; approval blocked: `True`
-- Workspace `answered_run_ids()`: ['run-511b2f11d91a']
+- Workspace `answered_run_ids()`: ['run-fd1dae35f4be']
 - requirements addendum:
 
 ```text
 Customer clarifications (verbatim answers; no terms were inferred):
-- [Clause 5.2] The contract cannot state the commercial or organisational terms at Clause 5.2 without customer input. Please provide the missing data the audit asks for: The payment schedule and commercial fee are missing.
+- [Clause 5.2] The contract cannot state the commercial or organisational terms at Clause 5.2 without customer input. Please provide the missing data the audit asks for: The payment schedule and commercial fee are missing. (source revision 0)
   Customer answer: Payment is 40% on signature and 60% on final acceptance; fees are EUR 120,000.
 ```
 
@@ -40,7 +40,8 @@ Customer clarifications (verbatim answers; no terms were inferred):
 - revision rows before: 1; after: 2; new revision stored: `2`
 - answer applied to the affected clauses in the stored candidate: `True`
 - fresh audit verdict (offline scripted): **PASS**; audit report summary: Offline scripted fresh audit: PASS (not a live model verdict).
-- working revision after Candidate Acceptance: 1 (status `accepted`)
+- working revision after Candidate Acceptance: **Revision 2** (canonical store row; document index 1; status `accepted`)
+- checkpoint document revision index: 1; stored row 2; outcome document index 1 — canonical Revision 2 is the accepted candidate and is what Workspace/export use
 - approval/publication were not granted automatically; approval still requires the human reviewer decision, and no external write occurred.
 
 ## Result

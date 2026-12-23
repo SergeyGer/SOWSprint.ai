@@ -466,6 +466,23 @@ class RunStore:
             row = cursor.fetchone()
         return int(row[0] or 0) if row else 0
 
+    def working_revision_number(self, run_id: str, document: dict | None = None) -> int:
+        """Canonical (1-based) revision number of the working document.
+
+        Store rows are 1-based while ``SOWDocument.revision`` is the 0-based document index (attached Phase 4/5
+        tests fix that convention: row N carries revision N-1). This helper reports the canonical revision used in
+        reports, Workspace and exports: the newest non-rejected row whose document equals the working document, or
+        the newest non-rejected row when no document is given.
+        """
+        latest = self.latest_revision_number(run_id)
+        for number in range(latest, 0, -1):
+            row = self.get_revision(run_id, number)
+            if row is None or row.status == "rejected":
+                continue
+            if document is None or row.document == document:
+                return number
+        return max(1, int((document or {}).get("revision") or 0) + 1)
+
     def save_revision(self, revision: RevisionRecord) -> None:
         columns = [
             "run_id", "number", "snapshot_hash", "audit_passed", "audit_report",
