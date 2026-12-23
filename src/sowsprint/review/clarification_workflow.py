@@ -217,3 +217,13 @@ def question_payloads(requests: list[ClarificationRequest]) -> list[dict]:
 def clarification_blocks_approval(run_id: str, path: str | Path | None = None) -> bool:
     """True while any clarification question for the run is unanswered."""
     return bool(open_questions_for(run_id, path))
+
+
+def requirements_with_clarifications(scope: dict, addendum: str) -> dict:
+    """Return a copy of the requirements scope with the customer's verbatim answers included as constraints."""
+    enriched = dict(scope)
+    constraints = list(enriched.get("constraints") or [])
+    if addendum and addendum not in constraints:
+        constraints.append(addendum)
+    enriched["constraints"] = constraints
+    return enriched
