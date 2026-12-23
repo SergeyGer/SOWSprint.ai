@@ -94,3 +94,21 @@ def test_open_questions_stop_repair_and_block_approval_until_answered(tmp_path, 
     store.answer(created[0].request_id, "Payment 40/60 agreed by the customer.", answered_by="Maya")
     assert clarification_blocks_approval("run-gate") is False
     store.close()
+
+
+def test_a_partial_answer_keeps_the_question_open_for_repair_and_approval(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("SOWSPRINT_CLARIFICATION_DB", str(tmp_path / "clarifications.db"))
+    from sowsprint.review.clarification_workflow import clarification_blocks_approval
+
+    store = ClarificationStore(tmp_path / "clarifications.db")
+    req = store.requests_from_findings("run-partial", [PAYMENT])[0]
+    partial = store.answer(req.request_id, "Payment split 40/60; fee amount still to confirm.", complete=False)
+    assert partial.status == "partially_answered"
+    assert clarification_blocks_approval("run-partial") is True
+    assert store.auto_repair_allowed("run-partial", req.finding_key) is False
+    assert store.requirements_addendum("run-partial") == "", "an incomplete answer is not an addendum"
+    assert len(store.all_open()) == 1
+    complete = store.answer(req.request_id, "Payment 40/60; fees EUR 120,000.", complete=True)
+    assert complete.status == "answered" and clarification_blocks_approval("run-partial") is False
+    assert "EUR 120,000" in store.requirements_addendum("run-partial")
+    store.close()

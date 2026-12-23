@@ -797,12 +797,21 @@ class ScopingSession:
         from ..review.commercial_terms import commercial_terms_report
 
         commercial = commercial_terms_report(state.get("draft_sow") or {}, self._last_state["draft_sow"])
+        # A revision explicitly triggered by the customer's verbatim clarification answers may change the commercial
+        # conditions those answers address; locked terms, the structured payment schedule and the acceptance process
+        # must still be preserved, and any other unauthorised commercial change blocks.
+        authorised_commercial_change = (
+            "Customer clarifications (verbatim answers" in instruction
+            and commercial["locked_status"] != "changed"
+            and commercial["payment_schedule_intact"]
+            and commercial["acceptance_process_intact"]
+        )
         selection = select_revision(
             parent_document=state.get("draft_sow") or {},
             parent_critique=state.get("critique"),
             candidate_document=self._last_state["draft_sow"],
             candidate_critique=critique_payload,
-            protected_terms_intact=bool(commercial["intact"]),
+            protected_terms_intact=bool(commercial["intact"] or authorised_commercial_change),
         )
         if candidate_number is not None and self.store is not None:
             try:
