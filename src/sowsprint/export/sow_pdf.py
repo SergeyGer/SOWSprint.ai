@@ -198,6 +198,16 @@ def render_sow_pdf(sow: SOWDocument, path: Path) -> Path:
     )
     story.append(signature)
 
+    if sow.schedules:
+        story.append(Spacer(1, 8 * mm))
+        story.append(Paragraph("Attached schedules", heading_style))
+        for schedule in sow.schedules:
+            story.append(Paragraph(_esc(f"{schedule.get('id', 'Schedule')} — {schedule.get('title', '')}"), heading_style))
+            for milestone in schedule.get("milestones") or []:
+                story.append(Paragraph(_esc(f"{milestone.get('id', '')} — {milestone.get('name', '')}"), body_style))
+                for epic in milestone.get("epics") or []:
+                    story.append(Paragraph(_esc(f"• {epic.get('key', '')}: {epic.get('name', '')}"), body_style))
+
     story.append(Spacer(1, 6 * mm))
     story.append(
         Paragraph(
