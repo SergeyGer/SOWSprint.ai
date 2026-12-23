@@ -12,11 +12,14 @@ import re
 _MILESTONE_ID = re.compile(r"\bM(\d+)\b")
 #: Clause-level sentence boundaries used to judge a milestone reference in its own context.
 _SENTENCE_SPLIT = re.compile(r"(?<=[.;])\s+|\n+")
-#: Explicit exclusion markers that precede a milestone reference (e.g. "There is no M5", "excluding M5").
+#: Explicit exclusion markers that stand immediately before a milestone reference (e.g. "There is no M5",
+#: "excluding M5", "does not include M5"). A negation that belongs to another verb ("no payment is due until M5",
+#: "must not start M5 before") is not adjacency and does not make the milestone an exclusion.
 _NEGATION_BEFORE = re.compile(
     r"(?:\bno\b|\bnot\b|\bwithout\b|\bnever\b|\bexclud(?:e|es|ed|ing)\b|\bexcept(?: for)?\b|"
-    r"\bother than\b|\bdoes not\b|\bdo not\b|\bis not\b|\bare not\b|\bnone of\b|\bnot include\b|"
-    r"\bdoesn't\b|\bdon't\b|\bisn't\b)[^.;]{0,60}$",
+    r"\bother than\b|\bnone of\b|\b(?:does|do|is|are)\s+not\s+(?:include|contain|define|have|use|reference|part of|included|required|applicable)\b|"
+    r"\b(?:doesn't|don't|isn't|aren't)\s+(?:include|contain|define|have|use|reference|part of|included|required|applicable)\b)"
+    r"\s+(?:(?:the|a|an|any|this|that|milestone|phase|stage|of)\s+){0,3}$",
     re.IGNORECASE,
 )
 #: Explicit exclusion markers that follow a milestone reference (e.g. "M5 does not exist", "M5 excluded").
@@ -121,9 +124,12 @@ def check_blueprint_conformance(sow: dict, blueprint: dict) -> list[dict]:
 
     for payment in payments:
         trigger = str(payment.get("milestone") or payment.get("trigger") or "")
-        # Payment triggers are obligations in their own right: any reference to an undefined milestone is a finding,
-        # even when a clause elsewhere excludes that milestone ("There is no M5").
-        refs = {f"M{m}" for m in _MILESTONE_ID.findall(trigger)}
+        # A payment condition is an obligation in its own right: an undefined milestone in the trigger is a finding
+        # even when a clause elsewhere excludes that milestone ("There is no M5"). A negation inside the trigger that
+        # explicitly excludes the milestone ("Payment excludes M5") is not an obligation.
+        refs = {
+            f"M{match.group(1)}" for match in _MILESTONE_ID.finditer(trigger) if not _is_excluded(trigger, match)
+        }
         bad = sorted(refs - expected_set)
         if bad:
             findings.append(_finding(
