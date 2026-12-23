@@ -62,3 +62,14 @@ def test_empty_answer_is_refused_and_unknown_request_is_an_error(tmp_path) -> No
     with pytest.raises(KeyError):
         store.answer("clar-missing", "something")
     store.close()
+
+
+def test_workspace_queries_list_all_open_questions_and_answered_runs(tmp_path) -> None:
+    store = _store(tmp_path)
+    first = store.requests_from_findings("run-ws", [PAYMENT, DOC])
+    store.requests_from_findings("run-other", [CONFLICT])
+    assert {r.run_id for r in store.all_open()} == {"run-ws", "run-other"}
+    store.answer(first[0].request_id, "Payment 40/60; fees set by the customer.", answered_by="Maya")
+    assert store.answered_run_ids() == ["run-ws"]
+    assert len(store.open_requests("run-ws")) == 0 and store.all_open()[0].run_id == "run-other"
+    store.close()

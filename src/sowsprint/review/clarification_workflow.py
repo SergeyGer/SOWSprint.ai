@@ -123,6 +123,22 @@ class ClarificationStore:
     def open_requests(self, run_id: str) -> list[ClarificationRequest]:
         return [r for r in self.list_requests(run_id) if r.status == OPEN]
 
+    def all_open(self) -> list[ClarificationRequest]:
+        """Every open question across runs, oldest first (Workspace list)."""
+        with self._lock:
+            rows = self._db.execute(
+                "SELECT * FROM clarification_requests WHERE status = ? ORDER BY created_at, request_id", (OPEN,)
+            ).fetchall()
+        return [self._row(row) for row in rows]
+
+    def answered_run_ids(self) -> list[str]:
+        """Runs that have at least one answered question, for addendum display and revision follow-up."""
+        with self._lock:
+            rows = self._db.execute(
+                "SELECT DISTINCT run_id FROM clarification_requests WHERE status = ? ORDER BY run_id", (ANSWERED,)
+            ).fetchall()
+        return [row["run_id"] for row in rows]
+
     def answer(self, request_id: str, answer: str, *, answered_by: str = "") -> ClarificationRequest:
         """Store the customer's answer verbatim; an empty answer is refused, never invented."""
         text = str(answer or "").strip()
