@@ -1,0 +1,180 @@
+"""Clarification Questions workflow state (Phase 5.1, P1.1).
+
+Persists the questions a run must ask the customer before any commercial or organisational term can be written,
+stores the customer's answer verbatim, and builds a requirements addendum from the answers. It never invents prices,
+payment terms, requisites or obligations: only the customer's own words are recorded and fed back to the requirements.
+The Workspace UI and the correction-cycle hook call this store; the deterministic gate stops automatic repair of the
+affected findings while a question is open.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import sqlite3
+import threading
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+
+from .clarification import build_clarification_questions, classify_finding
+
+DEFAULT_DB = "data/clarifications.db"
+OPEN = "open"
+ANSWERED = "answered"
+
+
+def _now() -> str:
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+
+
+@dataclass(frozen=True)
+class ClarificationRequest:
+    request_id: str
+    run_id: str
+    finding_key: str
+    category: str
+    location: str
+    question: str
+    why: str
+    status: str = OPEN
+    answer: str = ""
+    answered_by: str = ""
+    created_at: str = ""
+    answered_at: str = ""
+
+
+def request_id_for(run_id: str, finding_key: str) -> str:
+    return "clar-" + hashlib.sha256(f"{run_id}|{finding_key}".encode()).hexdigest()[:16]
+
+
+class ClarificationStore:
+    """SQLite persistence for clarification requests and answers, one row per (run, finding)."""
+
+    def __init__(self, path: str | Path | None = None) -> None:
+        self.path = str(path or os.environ.get("SOWSPRINT_CLARIFICATION_DB", DEFAULT_DB))
+        self._lock = threading.Lock()
+        if self.path != ":memory:":
+            Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+        self._db = sqlite3.connect(self.path, check_same_thread=False)
+        self._db.row_factory = sqlite3.Row
+        with self._lock:
+            self._db.execute(
+                """CREATE TABLE IF NOT EXISTS clarification_requests (
+                    request_id TEXT PRIMARY KEY, run_id TEXT NOT NULL, finding_key TEXT NOT NULL,
+                    category TEXT NOT NULL, location TEXT NOT NULL, question TEXT NOT NULL, why TEXT NOT NULL,
+                    status TEXT NOT NULL, answer TEXT NOT NULL DEFAULT '', answered_by TEXT NOT NULL DEFAULT '',
+                    created_at TEXT NOT NULL, answered_at TEXT NOT NULL DEFAULT ''
+                )"""
+            )
+            self._db.commit()
+
+    def close(self) -> None:
+        self._db.close()
+
+    @staticmethod
+    def _row(row: sqlite3.Row) -> ClarificationRequest:
+        return ClarificationRequest(**dict(row))
+
+    def request_from_finding(self, run_id: str, finding: dict, finding_key: str) -> ClarificationRequest:
+        """Create (or return the existing) question for a finding that needs a customer answer."""
+        questions = build_clarification_questions([finding])
+        if not questions:
+            raise ValueError("the finding does not require a customer clarification")
+        q = questions[0]
+        request_id = request_id_for(run_id, finding_key)
+        with self._lock:
+            existing = self._db.execute(
+                "SELECT * FROM clarification_requests WHERE request_id = ?", (request_id,)
+            ).fetchone()
+            if existing is not None:
+                return self._row(existing)
+            self._db.execute(
+                "INSERT INTO clarification_requests (request_id, run_id, finding_key, category, location, question, why, status, created_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (request_id, run_id, finding_key, q.category, str(finding.get("location") or ""),
+                 q.question, q.why, OPEN, _now()),
+            )
+            self._db.commit()
+            row = self._db.execute(
+                "SELECT * FROM clarification_requests WHERE request_id = ?", (request_id,)
+            ).fetchone()
+            return self._row(row)
+
+    def requests_from_findings(self, run_id: str, findings: list[dict], keys: list[str] | None = None) -> list[ClarificationRequest]:
+        """Persist one question per human-category finding; other findings are ignored."""
+        out: list[ClarificationRequest] = []
+        for index, finding in enumerate(findings):
+            if not classify_finding(finding).needs_human:
+                continue
+            key = keys[index] if keys and index < len(keys) else (
+                f"{str(finding.get('location') or '').strip()} :: {str(finding.get('description') or '').strip()}"
+            )
+            out.append(self.request_from_finding(run_id, finding, key))
+        return out
+
+    def list_requests(self, run_id: str) -> list[ClarificationRequest]:
+        with self._lock:
+            rows = self._db.execute(
+                "SELECT * FROM clarification_requests WHERE run_id = ? ORDER BY created_at, request_id", (run_id,)
+            ).fetchall()
+        return [self._row(row) for row in rows]
+
+    def open_requests(self, run_id: str) -> list[ClarificationRequest]:
+        return [r for r in self.list_requests(run_id) if r.status == OPEN]
+
+    def answer(self, request_id: str, answer: str, *, answered_by: str = "") -> ClarificationRequest:
+        """Store the customer's answer verbatim; an empty answer is refused, never invented."""
+        text = str(answer or "").strip()
+        if not text:
+            raise ValueError("a clarification answer cannot be empty")
+        with self._lock:
+            row = self._db.execute(
+                "SELECT * FROM clarification_requests WHERE request_id = ?", (request_id,)
+            ).fetchone()
+            if row is None:
+                raise KeyError(f"clarification request {request_id} does not exist")
+            self._db.execute(
+                "UPDATE clarification_requests SET status = ?, answer = ?, answered_by = ?, answered_at = ? "
+                "WHERE request_id = ?",
+                (ANSWERED, text, answered_by, _now(), request_id),
+            )
+            self._db.commit()
+            updated = self._db.execute(
+                "SELECT * FROM clarification_requests WHERE request_id = ?", (request_id,)
+            ).fetchone()
+            return self._row(updated)
+
+    def auto_repair_allowed(self, run_id: str, finding_key: str) -> bool:
+        """Automatic repair of a question's affected findings stops while its answer is open."""
+        with self._lock:
+            row = self._db.execute(
+                "SELECT status FROM clarification_requests WHERE request_id = ?",
+                (request_id_for(run_id, finding_key),),
+            ).fetchone()
+        return row is None or row["status"] == ANSWERED
+
+    def requirements_addendum(self, run_id: str) -> str:
+        """Customer answers in their own words, ready to update the requirements and trigger a new revision."""
+        answered = [r for r in self.list_requests(run_id) if r.status == ANSWERED]
+        if not answered:
+            return ""
+        lines = ["Customer clarifications (verbatim answers; no terms were inferred):"]
+        for r in answered:
+            lines.append(f"- [{r.location}] {r.question}\n  Customer answer: {r.answer}")
+        return "\n".join(lines)
+
+
+def clarification_gate(store: ClarificationStore, run_id: str, findings: list[dict]) -> dict:
+    """Stop automatic repair of human-category findings while their question is unanswered; raise new questions."""
+    created = store.requests_from_findings(run_id, findings)
+    open_requests = store.open_requests(run_id)
+    blocked = {r.finding_key for r in open_requests}
+    auto = [f for f in findings if classify_finding(f).category not in ("missing_commercial_or_organisational_data", "customer_contradiction")]
+    return {
+        "created": created,
+        "open": open_requests,
+        "blocked_finding_keys": sorted(blocked),
+        "auto_repair_findings": auto,
+        "requires_customer_answer": bool(open_requests),
+    }
