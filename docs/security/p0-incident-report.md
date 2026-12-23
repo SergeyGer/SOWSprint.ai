@@ -8,7 +8,7 @@ The attempt-metadata recorder wrote a filtered settings dump to `docs/fin-509/at
 `phase2-attempt-1.json` and `phase2-attempt-2.json`. The filter excluded keys containing `key`, `token`, `secret`,
 `password` or `url`, but not `auth_users`, `jira_email` or `notion_parent_page_id`. Those four public JSON files
 therefore contained auth user records with password hashes, the Jira account email and the Notion parent page id.
-The files were published by PRs #312, #319, #368 and #369 and removed from the current tree by #370.
+The files were published by PRs #312, #319, #368 and #369 and removed from the current tree by #370. Only these three fields were exposed; provider API keys and tokens were filtered out by the recorder and were not in the published files. The owner checklist marks provider-key rotation as precautionary and auth_user hashes / Jira email / Notion parent page id as exposed.
 
 ## Impact
 

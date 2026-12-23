@@ -1,0 +1,1240 @@
+{
+  "status": "ok",
+  "inputs_sha256": {
+    "instruction": "23632aa263cc62f725230f0f5420359c8b2cac74a267d6c0d4eb559a2af5507b",
+    "initial_document": "130a15602635a967789c50bf9badda6b3c7556986c1ea62857559d09244b5d3d",
+    "critique": "335bc24dda9249d045056dfb3b4e4bdf6fe7ca00b7c81f96ceb9112bc4b71ace",
+    "blueprint": "d26ed4165ae7856e981e4588a63908fdcd3aa4745c30e2b69e0bd34460227105",
+    "scope": "d4326163da26816fdcd699a43f47f03f73e97d05657a864466f71d809d64057f",
+    "evidence": "ec06967111eefc01e943e454e41f7fec99ebc7758cc36002ddbc37720f94f143",
+    "jurisdiction": "9170a8b2fb3234baa721bf8b3de5935d8d160f6f987215b83b07a49a403e5e74",
+    "derived_critique": "21ae7c82243bac73d30c206ada3688a0d4584674b4521da22d9272270a13cd04",
+    "derived_diff": "94d8b6b9e6808b552fe354d88cccfa263235968b633c138bb7431ec5cb0add2c"
+  },
+  "arms": [
+    {
+      "arm": "sonnet",
+      "model": "claude-sonnet-5-5",
+      "status": "ok",
+      "reasons": [],
+      "fatal_reasons": [],
+      "candidate": {
+        "acceptance_process": "For each milestone the Vendor submits an Acceptance Pack with a written notice. The Nordwind Sponsor has 10 Business Days to accept or reject in writing, citing failed criteria. If there is no response, the Vendor sends a second acceptance notice and Nordwind has a 5-Business-Day cure period; if it still does not respond, the milestone is deemed accepted, but only where the pack shows on its face that every criterion is met. Deemed acceptance does not replace the signature of the DPIA or of the Hypercare Terms Document and does not lift the DPIA Gate. Rejected milestones are corrected and resubmitted within 10 Business Days. M4 requires AC-1 to AC-4, UAT with no open Severity 1 or 2 defects, and the signed Hypercare Terms Document. Payment follows acceptance as set out in clause 6; availability during hypercare is not an acceptance condition.",
+        "assumptions_and_dependencies": [
+          "Assumption: the Effective Date is the date of last signature; no calendar date is inserted. Week 1 starts on the Effective Date, so M1 covers Days 1-14, M2 Days 15-35, M3 Days 36-63 and M4 Days 64-84.",
+          "Assumption: the 12-week timeline (M1 weeks 1-2, M2 weeks 3-5, M3 weeks 6-9, M4 weeks 10-12) is achievable with the Vendor's team. Team size is not stated in the scope and is not committed to in this SOW.",
+          "Assumption: the 10-Business-Day refresh proof (AC-1) falls within M4 (Weeks 10-12), starting on the first day of Week 10; the production pipeline must therefore be live by the end of Week 9. A restart of the counter caused by Vendor-side failure does not extend the M4 price; if caused by Nordwind or source-system unavailability, the schedule is adjusted under clause 8.",
+          "Assumption: '06:00 CET' and '05:30 CET' mean Berlin local time (CET or CEST); Business Days exclude the public holidays configured by Nordwind in the pipeline calendar.",
+          "Assumption: the fixed price of EUR 120,000 is exclusive of VAT and includes expenses.",
+          "Assumption: the source systems can supply, via read-only access, the data needed for the daily aggregated metrics; the refresh window and refresh rule are fixed in the signed data dictionary.",
+          "Dependency (Nordwind): the DPIA is signed by the Nordwind DPO by the end of Week 2; if M1 mapping would need extraction, the timeline is at risk and clause 13.6 applies.",
+          "Dependency (Nordwind): read-only credentials for the WMS, TMS and ERP are issued within 3 Business Days of the DPIA Gate being cleared, and source systems are available for read-only queries during the refresh window.",
+          "Dependency (Nordwind): 12 consecutive closed weeks of historical data for all six DCs, and closed accounting weeks in the ERP, are available to the Vendor for AC-2, and the 12 weeks are closed before the AC-2 report is run.",
+          "Dependency (Nordwind): an OIDC/OAuth2-capable identity provider is available; otherwise the Keycloak fallback is used. Nordwind provides the on-call email and chat channel for alerts, the public-holiday calendar and the dashboard test users for each role.",
+          "Dependency (Nordwind DPO): written authorisation of each sub-processor and hosting location listed in the register by the end of Week 2; the access-log retention period set in writing before the start of Week 6.",
+          "Dependency (Nordwind): participation of the Nordwind Sponsor, UAT Lead and Operations Engineer in UAT, handover and the failed-refresh runbook exercise during Weeks 10-12.",
+          "Open item: hypercare duration, availability measurement window, Severity 1/Severity 2 response and fix times, and service-credit rates are not stated in the scope. They are fixed in the Hypercare Terms Document (clause 22.2), which must be signed before M4 acceptance.",
+          "Assumption: the hosting provider and other third-party services are identified in the sub-processor register in M1; all are in EU/EEA regions unless the SCC and TIA conditions of clause 15 are met.",
+          "Assumption: the separate liability cap of EUR 360,000 in clause 24.2 and the acceptance periods in clause 7 are proposed terms to be confirmed by the parties at signature.",
+          "Stack equivalents: only the equivalents named in clause 3.1 are agreed (Great Expectations or equivalent declarative checks; Keycloak as identity fallback)."
+        ],
+        "change_control": "Any change to scope, schedule, price, stack or data categories requires a written change request signed by the Nordwind Sponsor and the Vendor Authorised Signatory. The Vendor delivers an impact assessment within 5 Business Days covering scope, schedule per milestone, price in euro, stack and data protection. Nothing is implemented or payable before signature. Changes that add data categories or any out-of-scope item require the DPIA to be reviewed and re-signed first. Employee monitoring and re-identification cannot be added by change request. There is no M5; changes are absorbed into M1-M4.",
+        "clauses": [
+          {
+            "body": "1.1 'Effective Date' means the date of the last signature of this SOW. 1.2 'Week n' means the seven-day period n counted from the Effective Date; Week 1 begins on the Effective Date. Day 1 is the Effective Date. 1.3 'Business Day' means Monday to Friday, excluding the public holidays configured by Nordwind in the pipeline calendar. 1.4 '06:00 CET' and '05:30 CET' mean those times in the local time prevailing in Berlin on the day concerned. 1.5 'DC' means each of Nordwind's six distribution centres. 1.6 'Aggregated Data' means operational metrics aggregated at DC and ISO-week level. 1.7 'In-Scope Personal Data' means (a) user account identifiers and access logs of dashboard users (GDPR Art. 4(1)) and (b) any Transient Personal Data as defined in clause 12.5, and nothing else. 1.8 'DPIA Gate' means the technical and contractual block on any connection to, or extraction from, the WMS, TMS or finance ERP until the DPIA is signed. 1.9 'Acceptance Pack' means the written evidence the Vendor submits for a milestone under clause 7. 1.10 'Hypercare Terms Document' means the document described in clause 22.2. 1.11 'Severity 1 defect' means any of: the dashboard is unavailable to all users; the daily publication for one or more DCs is missing after 06:00 CET; a user can see data outside their role; or a personal data breach has occurred. 'Severity 2 defect' means a metric, view or the data-quality status is unavailable or shows a value outside the tolerance in the signed data dictionary and no workaround exists, and the defect is not a Severity 1 defect. 1.12 'Nordwind' is Nordwind Logistics GmbH; 'Vendor' is the SOWSprint Delivery Team.",
+            "citations": [],
+            "heading": "Definitions and Interpretation",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "1"
+          },
+          {
+            "body": "2.1 The Vendor shall deliver: (a) read-only integrations with the WMS, TMS and finance ERP; (b) a daily refresh pipeline with automated data-quality checks (completeness, freshness, duplicates, range validity); (c) a dashboard showing volumes handled, on-time dispatch, dock utilisation and cost per shipment by DC and by ISO week; (d) role-based access for operations leadership, centre managers and finance analysts; (e) a signed data dictionary (M1); (f) user acceptance testing (UAT), documentation, a runbook and handover (M4); and (g) a hypercare period after M4 acceptance under clause 22. 2.2 Out of scope: write-back to, or any change of data in, any source system; predictive analytics and forecasting models; individual employee monitoring or productivity scoring; reporting below DC level; and re-identification of any individual. Items in this clause 2.2 may be added only under clause 8, and clause 19.3 prohibits employee monitoring and re-identification absolutely. 2.3 Delivery is limited to four milestones (M1-M4). There is no M5.",
+            "citations": [],
+            "heading": "Scope of Services and Deliverables",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "2"
+          },
+          {
+            "body": "3.1 The Vendor shall build the platform on: React 18 with TypeScript and Apache ECharts (frontend); Python 3.12 with FastAPI and SQLAlchemy (backend); PostgreSQL 16 as system of record with Alembic migrations; Apache Airflow, self-hosted and containerised (orchestration); Great Expectations or equivalent declarative checks run as pipeline tasks (data quality); OIDC/OAuth2 against Nordwind's identity provider, with Keycloak as the fallback (identity); Docker containers on an EU-region cloud with Terraform and GitHub Actions CI/CD (infrastructure); and Prometheus, Grafana, Alertmanager and structured JSON logging (observability). 3.2 The components named in clause 3.1 as 'or equivalent' or 'fallback' are the only agreed equivalents. Any other substitution requires a change request under clause 8 and, where it adds a third-party service, prior written authorisation under clause 14. 3.3 All environments (development, test, production) shall be hosted in EU regions; 100% of provisioned resources shall be in EU regions, verified from the infrastructure code at M1 acceptance.",
+            "citations": [],
+            "heading": "Technology Stack",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "3"
+          },
+          {
+            "body": "4.1 M1 - Governance, data dictionary and platform foundation (Weeks 1-2, Days 1-14): signed DPIA; signed data dictionary v1.0; sub-processor register; CI/CD with a deployed skeleton whose health endpoint returns HTTP 200 in the test environment within 15 minutes of merge; PostgreSQL baseline schema. M1 mapping uses schema documentation and metadata only. 4.2 M2 - Read-only integrations and daily refresh pipeline (Weeks 3-5, Days 15-35): WMS, TMS and ERP read-only connectors; aggregation of the four metrics by DC and ISO week; data-quality checks; scheduler with 06:00 CET publication and 05:30 CET alert, running end to end in the test environment. 4.3 M3 - Dashboard and role-based access (Weeks 6-9, Days 36-63): four metric views; filters, freshness indicator and data-quality status; role-based access control; minimum-group-size suppression; access logging and data-subject-request procedure; deployment to the test environment for UAT and to production for the refresh proof. 4.4 M4 - Reconciliation, acceptance, handover and start of hypercare (Weeks 10-12, Days 64-84): AC-1 to AC-4, UAT, runbook, handover, signed Hypercare Terms Document and the M4 acceptance pack. 4.5 Acceptance criteria. AC-1: the pipeline log shows a published-at timestamp at or before 06:00 CET for all six DCs on 10 consecutive Business Days, with the production pipeline running from the first day of Week 10. A missed day restarts the 10-day counter and the incident is recorded with its root cause. AC-2: the 12-week dashboard cost report reconciles to the finance ERP with a variance of at most 1.0% per DC and in total; any DC-week above 1.0% is flagged with its variance and a root-cause note, and AC-2 is not accepted until resolved. AC-3: role-based access is verified for all three roles, every allowed action succeeds and every denied action returns HTTP 403, with results signed by the Nordwind UAT Lead. AC-4: the data dictionary and the runbook are signed by the Nordwind Sponsor at the handover meeting. 4.6 Measurements that can be taken only after M4 acceptance, namely monthly availability under clause 22, are not conditions of any milestone or of any payment in clauses 4 and 6.",
+            "citations": [],
+            "heading": "Milestone Schedule",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "4"
+          },
+          {
+            "body": "5.1 Refresh: the published-at timestamp for all six DCs shall be at or before 06:00 CET on each Business Day. If the refresh is incomplete at 05:30 CET, the system shall send an alert to the on-call email and chat channel configured by Nordwind within 2 minutes, naming the incomplete DCs. No refresh or alert is triggered on weekends or configured public holidays. 5.2 Failed runs shall never overwrite the last good published data. 5.3 Performance, with 12 weeks of data for six DCs: first render under 3 seconds and filter interactions under 2 seconds at the 95th percentile. 5.4 Data-quality check results, pipeline run logs and reconciliation reports shall be retained for at least 13 months. 5.5 PostgreSQL shall have daily backups with 14-day retention and a restore tested before M4 acceptance. 5.6 Secrets shall be held in a secrets manager and rotated at least every 90 days. 5.7 The Vendor shall demonstrate at least 80% unit-test coverage on new backend code and no high or critical findings in dependency and secrets scans before each milestone submission.",
+            "citations": [],
+            "heading": "Technical and Service-Level Requirements",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "5"
+          },
+          {
+            "body": "6.1 Fixed price: EUR 120,000, in euro, covering all Services and the Vendor's expenses. No separate expenses are payable. 6.2 The Vendor shall invoice each milestone only after the Nordwind Sponsor has accepted it in writing or it is deemed accepted under clause 7: M1 30% (EUR 36,000); M2 30% (EUR 36,000); M3 25% (EUR 30,000); M4 15% (EUR 18,000). The percentages total 100%. 6.3 Nordwind shall pay each undisputed invoice within 30 days of receipt of a valid invoice, by bank transfer in euro, without set-off or deduction except deductions required by law. 6.4 Nordwind may withhold only amounts it disputes in good faith and shall notify the Vendor of the dispute, with reasons, before the due date. 6.5 If Nordwind fails to pay an undisputed amount by the due date, the Vendor may charge interest at the rate provided by Directive 2011/7/EU (eight percentage points above the European Central Bank reference rate), or the statutory rate if lower, together with fixed compensation of EUR 40 and the documented costs of recovery. 6.6 Fees are exclusive of value added tax, which Nordwind shall pay against a valid tax invoice; each party bears its own corporate income taxes. 6.7 The price changes only by a change request signed under clause 8.",
+            "citations": [
+              "b87a1eb1b9b0",
+              "12d141c21872"
+            ],
+            "heading": "Fees, Invoicing and Payment",
+            "jurisdiction_tags": [
+              "EU",
+              "DE"
+            ],
+            "locked": false,
+            "number": "6"
+          },
+          {
+            "body": "7.1 On completing a milestone the Vendor shall deliver the Acceptance Pack with a written submission notice to the Nordwind Sponsor. The pack contains one artefact per acceptance criterion listed for that milestone in Schedule 1 (Blueprint, the versioned document identified on its cover page and initialled by both parties at signature, which is incorporated into this SOW; where Schedule 1 conflicts with the clauses of this SOW, the clauses prevail) and, for M4, one artefact per criterion AC-1 to AC-4. 7.2 The Nordwind Sponsor shall within 10 Business Days of the submission notice either accept in writing, or reject in writing stating each failed acceptance criterion by its identifier. 7.3 Non-response: if no written response is received within the 10 Business Days, the Vendor shall send a further written notice marked 'second acceptance notice'. Nordwind then has a cure period of 5 Business Days from that notice to accept or reject in writing. If it does neither, the milestone is deemed accepted at the end of the cure period. 7.4 Deemed acceptance applies only if the Acceptance Pack shows on its face that each criterion is met. It does not apply to (a) the signature of the DPIA, which must be actually signed under clause 13, or (b) the signature of the Hypercare Terms Document under clause 22.2. Deemed acceptance does not lift the DPIA Gate. 7.5 On rejection, the Vendor shall correct the failed criteria and resubmit within 10 Business Days, and Nordwind shall accept or reject in writing within 5 Business Days of resubmission, with review limited to the previously failed criteria and any criteria affected by the correction. The 10-Business-Day period in clause 7.2 does not apply to resubmissions. If Nordwind does not respond within those 5 Business Days, the Vendor may send the second acceptance notice on the next Business Day. The 5-Business-Day cure period and the deemed-acceptance rule in clauses 7.3 and 7.4 then apply from the date of that notice. After three rejected submissions of the same milestone, Nordwind may escalate under clause 25.2. 7.6 UAT passes only if 100% of test cases are recorded as pass or fail with evidence and no Severity 1 or Severity 2 defect is open. 7.7 Each milestone acceptance certificate is dated. The M4 acceptance certificate date starts hypercare.",
+            "citations": [
+              "fd9b26a56d42",
+              "6e572775f45a"
+            ],
+            "heading": "Acceptance",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "7"
+          },
+          {
+            "body": "8.1 Any change to scope, schedule, price, technology stack or the categories of data processed requires a written change request signed by the Nordwind Sponsor and the Vendor Authorised Signatory. 8.2 The Vendor shall deliver a written impact assessment within 5 Business Days of a change request, stating the effect on scope, the schedule per milestone, the price in euro, the technology stack and data protection (including whether the DPIA must be reviewed). 8.3 No change takes effect, and no work on it starts, until signed. Work performed before signature is not payable. 8.4 A change that adds processing of any data category beyond In-Scope Personal Data and Aggregated Data, or that adds any item in clause 2.2, requires the DPIA to be reviewed and re-signed under clause 13 before the change is implemented. 8.5 Changes shall be absorbed into milestones M1-M4; no additional milestone is created.",
+            "citations": [],
+            "heading": "Change Control",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "8"
+          },
+          {
+            "body": "9.1 The following are the only roles named in this SOW and their permissions. Any permission not listed is denied. (a) Operations Leadership (Nordwind dashboard role): read-only access to all four metric views for all six DCs, with DC and week filters; no access to raw source data, access logs or administration. (b) Centre Manager (Nordwind dashboard role): read-only access to all four metric views for the manager's own DC only; any request for another DC returns HTTP 403 with no data. (c) Finance Analyst (Nordwind dashboard role): read-only access to the cost views only (cost per shipment, total cost, shipment count) for all DCs; requests for volume, dispatch or dock-utilisation endpoints return HTTP 403. (d) Nordwind Sponsor: signs the data dictionary, runbook, acceptance certificates and change requests; accepts or rejects Acceptance Packs under clause 7; has no additional data permissions. (e) Nordwind DPO: signs the DPIA; receives and authorises the sub-processor register in writing; sets the access-log retention period; receives breach notifications; may read the access logs and the data-subject-request records. (f) Nordwind UAT Lead: executes and signs UAT and role-based access test results in the test and production-like environments with test users; no access to production personal data. (g) Nordwind Operations Engineer: assigns dashboard roles in Nordwind's identity provider; operates the runbook procedures after handover, including the failed-refresh procedure, credential rotation and restore from backup; may read pipeline run logs and configuration; no write access to source systems. (h) Nordwind Service Owner: signs the Hypercare Terms Document; raises and classifies incidents during hypercare. (i) Nordwind On-Call Contact: receives the 05:30 CET refresh alert. (j) Vendor Project Lead: sets the DPIA gate flag only after the signed DPIA is recorded in the change log; approves production deployments; is the contact for incidents. (k) Vendor Authorised Signatory: signs the DPIA, change requests and the Hypercare Terms Document for the Vendor. (l) Vendor Engineer: works in the development and test environments; holds read-only service credentials for the WMS, TMS and ERP only after the DPIA Gate is cleared; has named-account access to production for deployment and for the incident support described in clause 22 only; may access In-Scope Personal Data only to execute a data-subject request or breach investigation on Nordwind's written instruction. 9.2 Service accounts for the WMS, TMS and ERP are read-only and are rotated under clause 5.6. 9.3 The Vendor shall keep the matrix and the identity-provider role mapping consistent and shall report any discrepancy to the Nordwind DPO within 1 Business Day of detecting it.",
+            "citations": [],
+            "heading": "Roles and Access Matrix",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "9"
+          },
+          {
+            "body": "10.1 Each party shall keep the other's Confidential Information confidential, use it solely to perform this SOW, and disclose it only to employees, officers, professional advisers and subcontractors who need to know it and are bound by written confidentiality obligations no less protective than this clause. 10.2 The receiving party shall protect Confidential Information with at least the degree of care it applies to its own confidential information of like importance, including encryption in transit (TLS 1.2 or higher) and at rest and role-based access controls. 10.3 Confidential Information excludes information that is or becomes public through no breach of this clause, was lawfully known to the receiving party without a duty of confidence, is independently developed without use of the disclosing party's information, or is lawfully received from a third party without restriction. 10.4 Where disclosure is required by law, regulation or a competent authority, the receiving party shall, where lawfully permitted, notify the disclosing party within 2 Business Days, provide the assistance the disclosing party requests in writing to seek protective relief at the disclosing party's cost, and disclose only the minimum required. 10.5 Confidential Information may constitute a trade secret within the meaning of Directive (EU) 2016/943, and this clause applies without time limit for as long as the information retains that character. 10.6 This clause survives for five years after termination, and indefinitely for trade secrets and personal data. 10.7 Liability for breach of this clause is governed by clause 24.",
+            "citations": [
+              "b00e68518616",
+              "f120c604fb6f"
+            ],
+            "heading": "Confidentiality",
+            "jurisdiction_tags": [
+              "EU",
+              "DE"
+            ],
+            "locked": false,
+            "number": "10"
+          },
+          {
+            "body": "11.1 Each party retains all rights in its Background IP. Nordwind grants the Vendor a non-exclusive, royalty-free licence to use Nordwind's Background IP and Nordwind materials, including source-system schema documentation, solely as necessary to perform the Services. 11.2 All intellectual property rights in the Deliverables created by the Vendor specifically for Nordwind under this SOW vest in Nordwind on payment of the fees for the milestone to which the Deliverable belongs. The Vendor hereby assigns those rights to the extent they are assignable. To the extent any right, in particular copyright under the German Urheberrechtsgesetz, cannot be assigned, the Vendor grants Nordwind, with effect from the vesting date, the exclusive, perpetual, irrevocable, worldwide, transferable and sublicensable right to use, reproduce, modify, adapt, maintain, further develop and otherwise exploit the Deliverables, including their source code, in all types of use, known or unknown. To the extent permitted by law the Vendor shall not assert moral rights in a way that impairs that use. The Vendor shall procure all rights of its employees and subcontractors needed to grant these rights, and shall execute the documents Nordwind requests in writing to perfect them. 11.3 Vendor Background IP and general-purpose tools embedded in a Deliverable remain with the Vendor, which grants Nordwind a perpetual, irrevocable, worldwide, non-exclusive, royalty-free licence, transferable to Nordwind's successors and sublicensable to Nordwind's affiliates and service providers, to use, run, reproduce, modify, adapt and maintain them as part of the Deliverables, including to the extent needed to modify and maintain the Deliverables after handover. 11.4 Nordwind's data, Aggregated Data and In-Scope Personal Data remain the property and under the control of Nordwind; the Vendor takes no right in them and shall not use them for its own purposes, including benchmarking or model training. 11.5 Liability for infringement of third-party intellectual property rights by a Deliverable sits inside the aggregate cap in clause 24.1.",
+            "citations": [
+              "d4921d32aebd"
+            ],
+            "heading": "Intellectual Property",
+            "jurisdiction_tags": [
+              "EU",
+              "DE"
+            ],
+            "locked": false,
+            "number": "11"
+          },
+          {
+            "body": "12.1 Nordwind is the controller and the Vendor is the processor of In-Scope Personal Data (GDPR Art. 4(1)). Processing is limited to (a) dashboard user account identifiers and access logs, for the purpose of authentication, role-based access and audit, and (b) Transient Personal Data (clause 12.5), which is received only incidentally from source systems and handled in memory solely so that it can be dropped before persistence. Processing is for the duration of this SOW and hypercare. 12.2 The Vendor shall: (a) process In-Scope Personal Data only on Nordwind's documented instructions, including on transfers to third countries, and shall inform Nordwind immediately if it considers an instruction infringes Regulation (EU) 2016/679 or other Union or Member State data protection law; (b) ensure persons authorised to process it are bound by confidentiality; (c) implement the Article 32 measures listed in clause 18; (d) assist Nordwind with data-subject requests under clause 16; (e) assist Nordwind in complying with Arts. 32 to 36 GDPR; (f) at Nordwind's choice, delete or return all In-Scope Personal Data after the end of the services and delete existing copies unless Union or Member State law requires storage; and (g) make available to Nordwind all information needed to demonstrate compliance with Art. 28 and allow and contribute to audits and inspections by Nordwind or an auditor it mandates, on 10 Business Days' written notice. 12.3 The Vendor shall notify Nordwind without undue delay if it becomes aware that it can no longer comply with this clause. 12.4 The Vendor shall not process any data for its own purposes. If it does, it becomes a controller for that processing (GDPR Art. 28(10)) and is in material breach of this SOW. 12.5 Connectors shall request only the source fields named in the signed data dictionary. If a source returns a personal field about an employee, driver or customer (identifiers or attributes of those persons, 'Transient Personal Data'), the connector shall drop it in memory before persistence and shall not log it. Transient Personal Data is personal data processed by the Vendor on behalf of Nordwind as processor. Clauses 12.2 and 14 to 18 apply to it, including the Art. 32 measures, assistance with data-subject requests and Arts. 32 to 36, deletion or return, and breach notification. The DPIA shall document these categories and the transient handling. Any Transient Personal Data found persisted, logged or disclosed contrary to this clause shall be reported to Nordwind under clause 17 and deleted on Nordwind's instruction. Staging and aggregation tables shall contain zero such columns, verified by automated test.",
+            "citations": [
+              "881f0c3b186b",
+              "7f7fa2b892b1",
+              "f90ad9d10ecc"
+            ],
+            "heading": "Data Protection \u2014 Roles and Processor Obligations",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "12"
+          },
+          {
+            "body": "13.1 No extraction or processing of source data, in any environment, shall take place until the DPIA is signed by the Nordwind DPO and the Vendor Authorised Signatory. The DPIA shall cover purposes, data categories, risks and mitigations, including the transient handling in clause 12.5. 13.2 The Vendor shall assist Nordwind in preparing the DPIA and any prior consultation under Arts. 35-36 GDPR, and shall deliver its draft contributions within the first 5 Business Days of Week 1. 13.3 Until the DPIA is signed: (a) M1 mapping uses schema documentation and metadata only; (b) any pipeline task that connects to the WMS, TMS or ERP shall fail with the error 'DPIA gate not cleared' and read zero rows. 13.4 After signature, the Vendor Project Lead shall set the gate flag and record the signature date in the change log; the signature date shall precede the first extraction timestamp in the source-system access logs. 13.5 The DPIA shall be reviewed again, and re-signed before implementation, if the scope or the categories of data processed change. 13.6 Nordwind's DPO shall sign or return the DPIA with written comments by the end of Week 2. A later signature moves the start of M2 and every later milestone by the number of days of delay, recorded in a change request under clause 8, and is not a Vendor delay.",
+            "citations": [
+              "7f7fa2b892b1"
+            ],
+            "heading": "DPIA Gate (GDPR Art. 35)",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "13"
+          },
+          {
+            "body": "14.1 The Vendor shall not use any sub-processor, including hosting, monitoring or CI/CD providers, without Nordwind's prior written authorisation. 14.2 Before authorisation the Vendor shall provide the provider, processing location, data categories and the data-protection terms that bind the sub-processor. Those terms shall impose obligations equivalent to this SOW and clause 12.2. 14.3 The Vendor shall keep a sub-processor register showing for each service the provider, processing location, data categories and a reference to Nordwind's written authorisation, and shall deliver it at the end of M1. A service marked 'not authorised' shall not be deployed. 14.4 The Vendor shall give Nordwind 20 Business Days' prior written notice of any proposed new or replacement sub-processor and shall not engage it until Nordwind has authorised it in writing. 14.5 The Vendor remains liable to Nordwind for the acts and omissions of its sub-processors as for its own. 14.6 Nordwind may audit sub-processor compliance through the Vendor under clause 12.2(g).",
+            "citations": [
+              "7f7fa2b892b1"
+            ],
+            "heading": "Sub-processors (GDPR Art. 28)",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "14"
+          },
+          {
+            "body": "15.1 All hosting and processing of In-Scope Personal Data shall take place in EU/EEA regions. 15.2 No transfer of personal data outside the EU/EEA shall occur, and no sub-processor outside the EU/EEA shall be authorised, unless before the transfer (a) the exporter and importer have executed the standard contractual clauses adopted by Commission Implementing Decision (EU) 2021/914 in the applicable module, and (b) a transfer impact assessment documenting the Clause 14 assessment is completed and approved in writing by the Nordwind DPO. 15.3 The importer shall notify the exporter of any government access request and, where legally permitted, the legal basis relied on, and shall challenge unlawful requests (SCC Clause 15). 15.4 If a transfer or the processing it supports is or becomes unlawful, including through loss of the SCC or TIA basis, the Vendor shall stop the affected processing and the transfer immediately and notify Nordwind within 24 hours. No grace period applies. 15.5 The Vendor shall not suspend the unaffected parts of the Services; the schedule is adjusted through clause 8 only to the extent the stopped processing is on the critical path.",
+            "citations": [
+              "dbac3ab782d4",
+              "881f0c3b186b"
+            ],
+            "heading": "International Transfers (GDPR Chapter V)",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "15"
+          },
+          {
+            "body": "16.1 The Vendor shall assist Nordwind, by technical and organisational measures, in responding to data-subject requests concerning user identifiers and access logs. 16.2 The Vendor shall deliver, before M3 acceptance, a documented procedure stored in the project repository, under which all records tied to a user identifier are exported or erased within 1 hour of the request being logged, tested in the test environment. 16.3 If the Vendor receives a request directly, it shall forward it to the Nordwind DPO within 1 Business Day and shall not respond to the data subject. 16.4 Access-log records shall carry the user identifier, a UTC timestamp and the resource accessed, written within 5 seconds of the event and containing no metric values. 16.5 Access-log retention is set by the Nordwind DPO in writing before the start of Week 6; an automated purge job shall delete records older than that period, and the setting shall be verified at M3 acceptance. 16.6 The Vendor shall include the DSR procedure in the runbook.",
+            "citations": [
+              "881f0c3b186b"
+            ],
+            "heading": "Data-Subject Requests (GDPR Arts. 12-22)",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "16"
+          },
+          {
+            "body": "17.1 The Vendor shall notify the Nordwind DPO in writing without undue delay and in any event within 24 hours after becoming aware of a personal data breach affecting In-Scope Personal Data, including any Transient Personal Data that is persisted, logged or disclosed contrary to clause 12.5 (GDPR Art. 28(3)(f)). 17.2 The notice shall state, as far as known, the nature of the breach, the categories and approximate number of data subjects and records concerned, the contact point of the Vendor, the likely consequences and the measures taken or proposed to mitigate it; missing information shall be supplied in stages, each within 24 hours of becoming available. 17.3 Nordwind, as controller, decides on notification to the supervisory authority, which it shall make without undue delay and, where feasible, within 72 hours of becoming aware (Art. 33(1)); a late notification shall state reasons for the delay. The Vendor shall give Nordwind the information it needs for that notification and for any communication under Art. 34. 17.4 The Vendor shall contain the breach, preserve logs and cooperate with Nordwind's investigation. A personal data breach is a Severity 1 defect.",
+            "citations": [
+              "4f9483fda419"
+            ],
+            "heading": "Personal Data Breach Notification (GDPR Arts. 33-34)",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "17"
+          },
+          {
+            "body": "18.1 The Vendor shall implement: encryption of personal data in transit (TLS 1.2 or higher) and at rest; OIDC authentication, so that the platform stores no passwords; least-privilege role-based access control; read-only service accounts for the WMS, TMS and ERP; secrets rotation at least every 90 days; and pseudonymisation where feasible, with user identifiers pseudonymous where the identity provider supports it. 18.2 Authentication shall use Nordwind's identity provider; the Keycloak fallback is used only if that provider does not support OIDC/OAuth2, and is then self-hosted in an EU region. 18.3 Unauthenticated requests to any data endpoint shall return HTTP 401, and requests outside a user's role shall return HTTP 403 with no data in the body. 18.4 The Vendor shall give Nordwind the evidence of these measures needed under clause 12.2(g).",
+            "citations": [
+              "881f0c3b186b"
+            ],
+            "heading": "Security Measures (GDPR Art. 32)",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "18"
+          },
+          {
+            "body": "19.1 The platform shall process only aggregated operational data. The finest grain of any published aggregate, dashboard view, API response or export is DC and ISO week; no dimension below DC level shall be published or exposed to any dashboard user. Source-level records may be held only as permitted transient and staging fields, meaning only the source fields named in the signed data dictionary, held in the staging schema, used solely to compute and quality-check the Aggregated Data (including duplicate-shipment detection on shipment identifiers). They shall not be exposed to any dashboard user and shall be deleted after successful aggregation and data-quality checks, and in any event within the retention period fixed in the signed data dictionary. 19.2 Every reported cell shall be backed by at least ten underlying records. A cell with fewer than ten records shall be withheld and shown as 'suppressed (n<10)'; a cell backed by ten or more records shall be shown, unless complementary suppression under this clause requires it to be withheld; complementary suppression takes precedence over the display rule. Complementary values from which a suppressed cell could be derived shall also be suppressed, even if backed by ten or more records. This is verified by an automated test of at least 5 fixture scenarios, including at least one in which a cell with exactly ten records is withheld as a complementary value. 19.3 No metric, view, export or log shall report employee-level productivity or performance. The Vendor shall not attempt to re-identify any individual from the data and shall not permit others to do so. These prohibitions cannot be lifted by a change request. 19.4 The data dictionary shall (a) list the permitted transient and staging source fields separately, with their purpose and retention period, none of which may be an employee-, driver- or customer-level personal field; and (b) list zero published fields below DC level or at employee level. It shall state that reporting below DC level is out of scope. Acceptance tests shall verify that the published layer is at DC and ISO-week grain and that the staging schema contains only fields listed in the data dictionary. 19.5 Nordwind shall not use the platform for employee monitoring or productivity scoring, and shall not request exports that circumvent clause 19.2.",
+            "citations": [],
+            "heading": "Aggregation, Minimum Group Size, No Employee Monitoring and No Re-identification",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "19"
+          },
+          {
+            "body": "20.1 The Services contain no artificial intelligence system. Predictive analytics and forecasting models are out of scope, and the platform makes no automated decision about any natural person. 20.2 The Vendor shall not add any machine-learning or generative feature to the platform, and shall not use Nordwind data for benchmarking, analytics for its own purposes or model training, without a change request under clause 8. Before approving such a change request the parties shall (a) reassess the controller-processor allocation in clause 12, because a processor that determines purposes and means becomes a controller under GDPR Art. 28(10), (b) reassess the DPIA, and (c) assess the duties of Regulation (EU) 2024/1689, including the Art. 50 transparency duties and, for high-risk systems, the Art. 14 human-oversight duties. 20.3 Employee monitoring, productivity scoring, emotion recognition and biometric categorisation are prohibited under this SOW.",
+            "citations": [
+              "30f3c2403f26",
+              "f90ad9d10ecc"
+            ],
+            "heading": "AI-Specific Provisions",
+            "jurisdiction_tags": [
+              "EU",
+              "AI-Act"
+            ],
+            "locked": false,
+            "number": "20"
+          },
+          {
+            "body": "21.1 The finance ERP is the source of cost data and is read-only. 21.2 The ERP connector shall load cost totals per DC for one closed accounting week at M2, and those DC-level totals shall equal the ERP report for the same week to the cent. 21.3 For AC-2, the Vendor shall reconcile 12 consecutive closed weeks of dashboard cost data for all six DCs to the ERP, with a variance of at most 1.0% per DC and in total, and shall save the report as a signed-off artefact. 21.4 Reconciliation evidence shall be retained for at least 13 months. 21.5 The Vendor is not responsible for the accuracy of data in the ERP, only for the correct extraction, aggregation and display of data supplied by it.",
+            "citations": [],
+            "heading": "Financial Reporting and ERP Reconciliation",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "21"
+          },
+          {
+            "body": "22.1 Hypercare starts on the date of the M4 acceptance certificate. 22.2 The Hypercare Terms Document is attached to this SOW as Schedule 2 and is agreed, completed and signed by the Nordwind Sponsor and the Vendor Authorised Signatory at or before signature of this SOW. It states: the hypercare duration in whole weeks [to be inserted by the parties]; the availability measurement window [to be inserted]; the response time and fix time, in hours, for Severity 1 [to be inserted] and Severity 2 [to be inserted] defects; and the service-credit rates [to be inserted] and the way credits are applied. No bracketed item may remain open at signature. The condition in clauses 4.4 and 7 that the Hypercare Terms Document is signed before M4 acceptance is satisfied by Schedule 2 as signed at signature. Any later change to Schedule 2 requires a change request under clause 8 and does not condition M4 acceptance or payment. 22.3 During hypercare the Vendor shall provide 99.5% availability of the dashboard and API, measured per calendar month by a synthetic probe calling the dashboard and API health endpoints every 60 seconds. Availability equals successful probes divided by total probes. The monthly report shall state the measurement window and exclusions, which are limited to scheduled maintenance announced to Nordwind at least 5 Business Days in advance and outages caused by Nordwind or its source systems. 22.4 Three consecutive failed probes shall produce an alert on the on-call channel within 5 minutes. 22.5 If monthly availability is below 99.5%, Nordwind is entitled to the service credit at the rates set in Schedule 2 (Hypercare Terms Document), applied automatically to the next invoice or, where none is due, paid within 30 days, on the basis of the monthly availability report. Credits are the sole financial remedy for the availability shortfall and count towards the cap in clause 24.1. 22.6 Defects shall be logged with a severity and a timestamp in the support channel, and response time is measured against the signed values. 22.7 Neither availability nor service credits is a condition of any milestone or payment in clause 6.",
+            "citations": [
+              "884cdc7eefd9"
+            ],
+            "heading": "Hypercare, Availability and Service Credits",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "22"
+          },
+          {
+            "body": "23.1 Every Vendor employee or subcontractor working on the Services shall hold a valid work authorisation for the European Union at all times while working on the Services. 23.2 The Vendor shall give Nordwind, before each person starts, a written confirmation that the person holds that authorisation, and shall give Nordwind the evidence within 5 Business Days of a request. 23.3 Each such person shall be bound by confidentiality under clause 10 and clause 12.2(b). 23.4 The Vendor shall remove a person from the Services within 2 Business Days of Nordwind's written notice that the person's authorisation is not evidenced.",
+            "citations": [],
+            "heading": "Personnel and Work Authorisation",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "23"
+          },
+          {
+            "body": "24.1 General cap. Each party's total aggregate liability to the other arising out of or in connection with this SOW, whether in contract, tort or otherwise, is limited to EUR 120,000 (the contract value). Nordwind's obligation to pay the fees in clause 6 does not count towards this cap. Liability for infringement of intellectual property rights (clause 11.5) and service credits (clause 22.5) sit inside this cap. 24.2 Separate cap for confidentiality and data protection. Liability for breach of clause 10 (confidentiality) and for data-protection and international-transfer breaches (clauses 12 to 18) is not subject to clause 24.1 but is limited to a separate aggregate cap of EUR 360,000 per party, which is additional to and does not erode the cap in clause 24.1. 24.3 An incident that is both a confidentiality breach and a data-protection breach is allocated to the cap in clause 24.2 only, once; no amount is counted against both caps and no loss is recovered twice. 24.4 Wilful misconduct and any other liability that cannot be limited under mandatory German law, including liability for intent, for injury to life, body or health and under the Produkthaftungsgesetz, is unlimited and does not count against either cap. 24.5 Liability of either party to data subjects under GDPR Art. 82 is unaffected, but as between the parties the allocation in this clause applies to the extent the law permits. 24.6 Neither party is liable for loss of profit or indirect loss, except in the cases in clause 24.4.",
+            "citations": [],
+            "heading": "Limitation of Liability",
+            "jurisdiction_tags": [
+              "EU",
+              "DE"
+            ],
+            "locked": false,
+            "number": "24"
+          },
+          {
+            "body": "25.1 Termination for convenience: either party may terminate this SOW for convenience on 30 days' written notice. On such termination Nordwind shall pay (a) the fee of every accepted or deemed-accepted milestone and (b) for the milestone in progress, its fee multiplied by the percentage of that milestone's story points (as listed in Schedule 1 (Blueprint), incorporated under clause 7.1) whose acceptance criteria have been demonstrated, as certified by the Vendor Project Lead and the Nordwind Sponsor. 25.2 Termination for cause: a party may terminate for material breach only after written notice identifying the breach and 30 days to cure. The cure period is 10 days for payment default. No cure period applies to insolvency, fraud, wilful misconduct, breach of confidentiality or a repeated breach of the same obligation after prior notice. Termination for breach of this SOW does not terminate other agreements between the parties. 25.3 Before terminating for a milestone rejected three times under clause 7.5, the Nordwind Sponsor and Vendor Authorised Signatory shall meet within 5 Business Days. 25.4 On termination or expiry the Vendor shall within 10 Business Days, at Nordwind's choice, return or delete In-Scope Personal Data and all Nordwind data and existing copies, unless law requires storage, shall hand over the source code, infrastructure code, data dictionary and runbook created to date, and shall confirm deletion in writing. 25.5 Clauses 10, 11, 12, 15, 17, 24, 25 and 26 survive termination; clause 10 survives for the period in clause 10.6.",
+            "citations": [
+              "6f8b880dd29a",
+              "7f7fa2b892b1",
+              "f120c604fb6f"
+            ],
+            "heading": "Term and Termination",
+            "jurisdiction_tags": [
+              "EU",
+              "DE"
+            ],
+            "locked": false,
+            "number": "25"
+          },
+          {
+            "body": "26.1 This SOW and all non-contractual obligations arising from it are governed by German law, excluding its conflict-of-laws rules. 26.2 The courts of Berlin have exclusive jurisdiction over any dispute arising from or in connection with this SOW, without prejudice to the mandatory jurisdiction rules of the GDPR for claims by data subjects and supervisory authorities. 26.3 The Effective Date is the date of the last signature of this SOW. No other date stated on the cover, in any header or metadata field, or elsewhere in this SOW's records, including any pre-populated date, affects the Effective Date, the milestone periods in clause 4 or any payment or notice period, unless both parties expressly agree that date in a signed change request.",
+            "citations": [],
+            "heading": "Governing Law and Jurisdiction",
+            "jurisdiction_tags": [
+              "EU",
+              "DE"
+            ],
+            "locked": false,
+            "number": "26"
+          }
+        ],
+        "client_name": "Nordwind Logistics GmbH",
+        "compliance_notes": [
+          "Currency: the contract price is EUR 120,000 fixed. The schema fields amount_usd and total_value_usd are left null because no exchange rate is in the scope; the euro amounts are stated in clause 6 and in each payment trigger (36,000 / 36,000 / 30,000 / 18,000). Percentages sum to 100.",
+          "Citation gap \u2014 clause 2/3/4/5 (scope, stack, schedule, service levels): framing and technical clauses; the obligations rest on the scope and blueprint, and no retrieved passage supports them.",
+          "Citation gap \u2014 clause 7 (Acceptance, including the non-response mechanism of further notice, 5-Business-Day cure period and deemed acceptance): no retrieved passage on acceptance procedure. The periods of 10 and 5 Business Days are drafting proposals, not sourced.",
+          "Citation gap \u2014 clause 8 (Change Control) and clause 9 (Roles and Access Matrix): no retrieved passage supports them.",
+          "Citation gap \u2014 clause 13 (DPIA, GDPR Art. 35): no retrieved passage on Art. 35. Only the assistance duty in 7f7fa2b892b1 (processor assists with Arts. 32-36) is cited. Evidence of the DPIA content and signature requirements is missing.",
+          "Citation gap \u2014 clause 14 (Sub-processors, Art. 28): no retrieved passage states the prior-written-authorisation and flow-down rule (Art. 28(2) and (4)). 7f7fa2b892b1 is cited only for the Art. 28 information and audit duty. Evidence missing for the authorisation, notice and flow-down obligations in clauses 14.1, 14.2 and 14.4.",
+          "Citation gap \u2014 clause 19 (minimum group size, no employee monitoring, no re-identification): no retrieved passage supports these. Evidence missing on aggregation thresholds and re-identification.",
+          "Citation gap \u2014 clause 21 (financial reporting and ERP reconciliation): no retrieved passage supports it; it rests on the scope and blueprint (AC-2).",
+          "Citation gap \u2014 clause 22 (hypercare, availability, service credits): no retrieved passage. The hypercare duration, Severity 1/2 response and fix times, and credit rates are not in the scope or evidence and are therefore not invented; they are fixed in the Hypercare Terms Document that must be signed before M4 acceptance.",
+          "Citation gap \u2014 clause 23 (EU work authorisation): no retrieved passage supports it.",
+          "Citation gap \u2014 clause 24 (liability): no retrieved passage supports the caps. EUR 120,000 comes from the scope (contract value). The separate cap of EUR 360,000 for confidentiality and data-protection breaches is a drafting assumption (3x the contract value) that needs Nordwind and Vendor confirmation. The scope's 'carve-outs' for confidentiality and data protection have been implemented as a separate cap so that no liability is uncapped, other than wilful misconduct and non-excludable liability under German law.",
+          "Citation gap \u2014 clause 25.1 (termination for convenience on 30 days' notice and the pro rata payment formula) and clause 26 (German law, courts of Berlin): no retrieved passage. 25.2 is supported by the playbook 6f8b880dd29a, which is a negotiation playbook, not law.",
+          "Citation gap \u2014 clause 11.3 (Vendor Background IP and tools licence): the retrieved Development Agreement passage ends at clause 8.4 'Supplier Tools' without its text. The licence-back in 8.3 was deliberately not adopted because it conflicts with the processor limits in clause 12.4 and with the prohibition on using Nordwind data for the Vendor's own purposes (f90ad9d10ecc).",
+          "Evidence not adopted: the MSA passage b87a1eb1b9b0 provides for annual advance and monthly arrears invoicing and non-refundable fees; this SOW invoices per milestone on acceptance as the scope requires. Clause 6.6 (expenses, 12d141c21872) is not adopted because the price is fixed and includes expenses.",
+          "Compliance flag \u2014 personal data (Art. 4(1)): addressed in clauses 12, 16 and 18; only user identifiers and access logs are processed, and personal fields returned by the TMS are dropped before persistence. The DPIA must cover that transient in-memory handling.",
+          "Compliance flag \u2014 employee data and monitoring prohibition: clauses 2.2, 19.3, 20.3. Re-identification prohibition: clause 19.3. DPIA before processing: clause 13. Sub-processors: clause 14. Transfers and SCCs/TIA: clause 15, with immediate stop and no grace period. Data-subject requests: clause 16. Financial reporting and ERP reconciliation: clause 21.",
+          "AI Act: 30f3c2403f26 is cited only as the trigger for review if an AI feature is ever proposed. The delivered system contains no AI system, so no Art. 50 or Art. 14 duty applies to it as scoped.",
+          "Consistency checks: every role in the contract appears in clause 9; acceptance that gates payment has the further-notice, cure-period and deemed-acceptance mechanism (clause 7.3); post-go-live availability is separated from all milestone payments (clauses 4.6, 22.7); confidentiality, IP and data-protection liability each have a stated cap and an allocation rule (clause 24)."
+        ],
+        "data_protection": "Nordwind is controller and the Vendor is processor of In-Scope Personal Data only (user account identifiers and access logs; GDPR Art. 4(1)). The Vendor processes only on documented instructions, applies Art. 32 measures (TLS 1.2+, encryption at rest, RBAC, read-only service accounts, secrets rotation every 90 days), assists with data-subject requests (export or erasure within 1 hour of a logged request) and with Arts. 32-36, notifies Nordwind of a personal data breach within 24 hours, and returns or deletes data on exit. No extraction or processing may start before the DPIA is signed (Art. 35). Sub-processors need Nordwind's prior written authorisation and equivalent obligations (Art. 28). Hosting is in the EU/EEA; any transfer outside it requires executed EU SCCs (Decision (EU) 2021/914) and a transfer impact assessment, and unlawful processing or transfer stops immediately. Aggregation is limited to DC and ISO-week level with a minimum group size of ten, complementary suppression, no employee monitoring and no re-identification.",
+        "effective_date": "2026-12-21",
+        "executive_summary": "The Vendor will replace Nordwind's monthly spreadsheet pack with a read-only analytics platform that reports volumes handled, on-time dispatch, dock utilisation and cost per shipment for six distribution centres, by distribution centre and ISO week. The platform is refreshed and published by 06:00 CET on each Business Day, with an alert at 05:30 CET if the refresh is incomplete. Delivery runs in four milestones (M1-M4) over 12 weeks for a fixed price of EUR 120,000, invoiced 30% / 30% / 25% / 15% on written acceptance. No source data is extracted until the Data Protection Impact Assessment (DPIA) is signed. Processing is limited to aggregated operational data plus user access identifiers and access logs. Employee monitoring, reporting below distribution-centre level and re-identification are prohibited. The agreement is governed by German law with the courts of Berlin as the place of jurisdiction.",
+        "generated_at": "2026-12-21T09:37:00.390100",
+        "governing_law": "German law, excluding its conflict-of-laws rules; exclusive place of jurisdiction: the courts of Berlin",
+        "intellectual_property": "Each party keeps its Background IP. Intellectual property rights in the Deliverables created specifically for Nordwind vest in Nordwind on payment of the fees for the relevant milestone, and the Vendor assigns them and signs documents to perfect the assignment. Vendor Background IP and tools embedded in a Deliverable stay with the Vendor, with a perpetual, worldwide, non-exclusive, royalty-free licence to Nordwind to use and maintain them as part of the Deliverables. Nordwind's data remains Nordwind's, and the Vendor may not use it for its own purposes or model training. IP-infringement liability sits inside the EUR 120,000 aggregate cap.",
+        "jurisdiction": "EU",
+        "payment_schedule": [
+          {
+            "amount_usd": null,
+            "name": "M1 \u2014 Governance, data dictionary and platform foundation",
+            "percentage": 30.0,
+            "trigger": "Written acceptance (or deemed acceptance under clause 7.3) of the M1 Acceptance Pack: signed DPIA, signed data dictionary v1.0 referenced by version in the acceptance certificate, sub-processor register, CI/CD skeleton, baseline schema. Amount: EUR 36,000."
+          },
+          {
+            "amount_usd": null,
+            "name": "M2 \u2014 Read-only integrations and daily refresh pipeline",
+            "percentage": 30.0,
+            "trigger": "Written acceptance (or deemed acceptance under clause 7.3) of the M2 Acceptance Pack: WMS, TMS and ERP read-only connectors and the aggregation, data-quality and scheduling pipeline running end to end in the test environment. Amount: EUR 36,000."
+          },
+          {
+            "amount_usd": null,
+            "name": "M3 \u2014 Dashboard and role-based access",
+            "percentage": 25.0,
+            "trigger": "Written acceptance (or deemed acceptance under clause 7.3) of the M3 Acceptance Pack: four metric views, role-based access, minimum-group-size suppression, access logging and DSR procedure, deployed to the test environment for UAT. Amount: EUR 30,000."
+          },
+          {
+            "amount_usd": null,
+            "name": "M4 \u2014 Reconciliation, acceptance, handover and start of hypercare",
+            "percentage": 15.0,
+            "trigger": "Written acceptance (or deemed acceptance under clause 7.3) of the M4 Acceptance Pack covering AC-1 to AC-4, UAT, runbook, handover and the signed Hypercare Terms Document. Not conditioned on post-go-live availability. Amount: EUR 18,000."
+          }
+        ],
+        "retrieved_evidence_ids": [
+          "f120c604fb6f",
+          "b87a1eb1b9b0",
+          "881f0c3b186b",
+          "6f8b880dd29a",
+          "b00e68518616",
+          "d4921d32aebd",
+          "f90ad9d10ecc",
+          "4f9483fda419",
+          "dbac3ab782d4",
+          "7f7fa2b892b1",
+          "30f3c2403f26",
+          "12d141c21872",
+          "e0f312e9b2e9",
+          "747869768deb",
+          "8429b442c5a6",
+          "fb536b3f9634",
+          "396fe37e72cf",
+          "884cdc7eefd9",
+          "276495471eb7",
+          "fd9b26a56d42",
+          "6e572775f45a",
+          "7fff5f8a27c9",
+          "dc39b96932fb",
+          "9b17fcf36e86",
+          "22a07e719f0a",
+          "3be448159c7a",
+          "44eac8566c68"
+        ],
+        "revision": 0,
+        "termination": "Either party may terminate for convenience on 30 days' written notice; Nordwind then pays accepted milestones plus the milestone in progress pro rata to the share of story points whose acceptance criteria are demonstrated. For material breach, termination requires written notice and a 30-day cure period (10 days for payment default); no cure period applies to insolvency, fraud, wilful misconduct, breach of confidentiality or a repeated breach of the same obligation after prior notice. On termination the Vendor returns or deletes Nordwind data and personal data within 10 Business Days at Nordwind's choice and hands over the work product; confidentiality survives for five years and indefinitely for trade secrets and personal data.",
+        "title": "Statement of Work \u2014 Operations Analytics Dashboard \u2014 Nordwind Logistics GmbH",
+        "total_value_usd": null,
+        "vendor_name": "SOWSprint Delivery Team"
+      },
+      "audit": {
+        "passed": false,
+        "quality_score": 0.0,
+        "hallucination_score": 0.0,
+        "grounding_ratio": 0.6667,
+        "summary": "All cited evidence IDs exist, but the draft has material pre-signature defects concerning party identity, the DPIA gate and hypercare. The required warranty provisions are also absent.",
+        "findings": [
+          {
+            "category": "commercial_risk",
+            "severity": "high",
+            "location": "1",
+            "description": "The Vendor is identified only as the \u201cSOWSprint Delivery Team,\u201d not as an identifiable legal person. A counterparty could dispute who is bound by the obligations or entitled to payment.",
+            "evidence": "Clause 1.12: \u201c\u2018Vendor\u2019 is the SOWSprint Delivery Team.\u201d",
+            "remediation": "Replace the team name with the Vendor\u2019s full legal name, legal form, registration details and address, and use that entity consistently in the signature block.",
+            "target_node": "legal"
+          },
+          {
+            "category": "compliance_gap",
+            "severity": "medium",
+            "location": "13",
+            "description": "The gate permits source processing immediately after DPIA signature without addressing mandatory prior consultation when the assessment identifies high residual risk. Nordwind could clear the contractual gate while a legal prerequisite remains unmet.",
+            "evidence": "3be448159c7a: where the assessment indicates high residual risk, the controller must consult the supervisory authority before processing.",
+            "remediation": "Keep the gate closed where the DPIA identifies high residual risk until Nordwind has completed any required Article 36 prior consultation and recorded the resulting authorisation or other basis to proceed. Add the consultation status to the gate record.",
+            "target_node": "legal"
+          },
+          {
+            "category": "commercial_risk",
+            "severity": "high",
+            "location": "7; 22",
+            "description": "M4 can be deemed accepted without a signed acceptance certificate, but hypercare starts only on the certificate date. The Vendor could invoice M4 while the hypercare start date remains undefined.",
+            "evidence": "Clause 7.3 permits deemed acceptance; clauses 7.7 and 22.1 start hypercare on the M4 acceptance certificate date.",
+            "remediation": "State that hypercare starts on the date of written M4 acceptance or, if M4 is deemed accepted, on the deemed-acceptance date; require that date to be recorded and notified to both parties.",
+            "target_node": "legal"
+          },
+          {
+            "category": "commercial_risk",
+            "severity": "high",
+            "location": "22; Schedule 2",
+            "description": "The draft refers to an attached, completed Schedule 2, but none is provided and the clause retains placeholders for duration, response and fix times, measurement window and credit rates. The support commitment and its financial remedy are therefore unresolved in the submitted pre-signature draft.",
+            "evidence": "Clause 22.2 contains \u201c[to be inserted]\u201d items and states that no bracketed item may remain open at signature.",
+            "remediation": "Attach Schedule 2 and obtain agreement on every listed term, including the credit calculation and application, before signature. Remove the placeholders and align the clause and assumptions with the completed schedule.",
+            "target_node": "legal"
+          },
+          {
+            "category": "scope_drift",
+            "severity": "medium",
+            "location": "6; 7",
+            "description": "The draft permits invoicing after deemed acceptance without written acceptance, whereas the blueprint\u2019s definition of done requires written acceptance before invoicing. This changes the agreed payment gate.",
+            "evidence": "Blueprint definition of done: \u201ca written acceptance is obtained before invoicing.\u201d",
+            "remediation": "Require written milestone acceptance before invoicing, or obtain an expressly signed change to the blueprint authorising the deemed-acceptance invoicing mechanism.",
+            "target_node": "legal"
+          },
+          {
+            "category": "ambiguity",
+            "severity": "medium",
+            "location": "12; 19; data_protection; executive_summary",
+            "description": "The summaries say processing is limited to aggregated data, user identifiers and access logs, while clauses 12.5 and 19.1 permit transient personal data and source-level staging. The inconsistent descriptions could cause a dispute over permitted processing and incomplete privacy documentation.",
+            "evidence": "Clause 12.5 describes transient personal data; clause 19.1 permits source-level staging fields.",
+            "remediation": "Align the summaries, data dictionary and DPIA with the transient and staging processing expressly permitted in clauses 12.5 and 19.1, including the applicable field restrictions, purposes and retention.",
+            "target_node": "legal"
+          },
+          {
+            "category": "ambiguity",
+            "severity": "medium",
+            "location": "22",
+            "description": "Availability is defined as successful probes divided by total probes, while the clause also lists excluded outages without saying how their probes affect the calculation. The parties could calculate different service credits for the same month.",
+            "evidence": "Clause 22.3 states both the probe ratio and exclusions for scheduled maintenance and Nordwind-caused outages.",
+            "remediation": "Define the eligible-probe numerator and denominator, expressly state how excluded periods are removed, and include a worked monthly calculation in Schedule 2.",
+            "target_node": "legal"
+          },
+          {
+            "category": "compliance_gap",
+            "severity": "medium",
+            "location": "17",
+            "description": "The clause presents supervisory-authority notification as required under Article 33(1) for every breach, omitting the statutory exception for breaches unlikely to risk individuals\u2019 rights and freedoms.",
+            "evidence": "4f9483fda419 states the exception to the Article 33(1) notification requirement.",
+            "remediation": "State that Nordwind assesses whether notification is required and include the unlikely-to-result-in-risk exception, retaining the applicable timing and documentation requirements.",
+            "target_node": "legal"
+          },
+          {
+            "category": "ambiguity",
+            "severity": "medium",
+            "location": "8; 13",
+            "description": "Clause 13.6 says a late DPIA signature moves later milestones, but also requires the adjustment to be recorded in a signed change request under clause 8. If a party refuses to sign, the operative schedule is disputed.",
+            "evidence": "Clause 13.6 says the schedule moves by the delay; clause 8 requires a signed change request for schedule changes.",
+            "remediation": "State whether the specified delay automatically adjusts affected milestones, with the change request serving only as a record, or provide an objective adjustment and escalation procedure if signatures are withheld.",
+            "target_node": "legal"
+          }
+        ],
+        "degraded": false,
+        "degradation_reason": "",
+        "dismissed": [
+          "global: judge reported 'service' missing, but the document covers it (matched: service)"
+        ],
+        "raw_quality_score": 0.35,
+        "measured_grounding": 0.6667,
+        "judge_grounding_estimate": 1.0,
+        "checked_clauses": 12,
+        "unsupported_citations": [],
+        "repair_instructions": [
+          "Identify the Vendor as a legal entity and correct the signature block.",
+          "Complete and attach Schedule 2, and define hypercare commencement after deemed M4 acceptance.",
+          "Add the Article 36 prior-consultation condition to the DPIA gate.",
+          "Add the required Warranties and Service Levels provisions.",
+          "Resolve the blueprint\u2019s written-acceptance payment requirement and the DPIA-delay schedule mechanism.",
+          "Align processing descriptions, clarify the availability calculation and correct the Article 33 notification wording."
+        ],
+        "attempt": 0
+      },
+      "cost_usd": 0.381852,
+      "calls": 4,
+      "prompt_tokens": 146219,
+      "completion_tokens": 18296,
+      "budget_usd": 2.0,
+      "within_budget": true,
+      "actual_models_by_node": {
+        "legal": {
+          "claude-sonnet-5-5": 2
+        },
+        "critic": {
+          "gpt-6.1-terra": 2
+        }
+      },
+      "providers_by_node": {
+        "legal": {
+          "anthropic": 2
+        },
+        "critic": {
+          "openai": 2
+        }
+      },
+      "input_sha256": {
+        "instruction": "23632aa263cc62f725230f0f5420359c8b2cac74a267d6c0d4eb559a2af5507b",
+        "initial_document": "130a15602635a967789c50bf9badda6b3c7556986c1ea62857559d09244b5d3d",
+        "critique": "335bc24dda9249d045056dfb3b4e4bdf6fe7ca00b7c81f96ceb9112bc4b71ace",
+        "blueprint": "d26ed4165ae7856e981e4588a63908fdcd3aa4745c30e2b69e0bd34460227105",
+        "scope": "d4326163da26816fdcd699a43f47f03f73e97d05657a864466f71d809d64057f",
+        "evidence": "ec06967111eefc01e943e454e41f7fec99ebc7758cc36002ddbc37720f94f143",
+        "jurisdiction": "9170a8b2fb3234baa721bf8b3de5935d8d160f6f987215b83b07a49a403e5e74",
+        "derived_critique": "21ae7c82243bac73d30c206ada3688a0d4584674b4521da22d9272270a13cd04",
+        "derived_diff": "94d8b6b9e6808b552fe354d88cccfa263235968b633c138bb7431ec5cb0add2c"
+      },
+      "citation_repair": {
+        "applied": 2,
+        "rejected": 0,
+        "grounding_before": 0.5714,
+        "grounding_after": 0.6667,
+        "remaining_gaps": [
+          "3",
+          "5",
+          "9",
+          "19",
+          "21",
+          "23",
+          "24"
+        ]
+      },
+      "derived_critique": {
+        "removed_count": 1,
+        "removed_findings": [
+          {
+            "category": "scope_drift",
+            "description": "The approved blueprint defines 4 milestone(s) (M1, M2, M3, M4), but the document references M5, which do not exist in the blueprint.",
+            "evidence": "Deterministic check against the approved blueprint.",
+            "location": "milestones",
+            "remediation": "Remove every reference to M5 and map the affected obligations to the defined milestones M1, M2, M3, M4.",
+            "severity": "high",
+            "target_node": "legal"
+          }
+        ],
+        "reason": "deterministic conformance M5 false positive on an explicit exclusion (fixed in Phase 5.1; the historical finding is preserved in critique and is not counted as an LLM achievement)",
+        "historical_critique_sha256": "335bc24dda9249d045056dfb3b4e4bdf6fe7ca00b7c81f96ceb9112bc4b71ace",
+        "derived_critique_sha256": "21ae7c82243bac73d30c206ada3688a0d4584674b4521da22d9272270a13cd04"
+      }
+    },
+    {
+      "arm": "opus",
+      "model": "claude-opus-5-5",
+      "status": "ok",
+      "reasons": [],
+      "fatal_reasons": [],
+      "candidate": {
+        "acceptance_process": "For each milestone the Vendor submits an Acceptance Pack with a written notice. The Nordwind Sponsor has 10 Business Days to accept or reject in writing, citing failed criteria. If there is no response, the Vendor sends a second acceptance notice and Nordwind has a 5-Business-Day cure period; if it still does not respond, the milestone is deemed accepted, but only where the pack shows on its face that every criterion is met. Deemed acceptance does not replace the signature of the DPIA or of the Hypercare Terms Document and does not lift the DPIA Gate. Rejected milestones are corrected and resubmitted within 10 Business Days. M4 requires AC-1 to AC-4, UAT with no open Severity 1 or 2 defects, and the signed Hypercare Terms Document. Payment follows acceptance as set out in clause 6; availability during hypercare is not an acceptance condition.",
+        "assumptions_and_dependencies": [
+          "Assumption: the Effective Date is the date of last signature; no calendar date is inserted. Week 1 starts on the Effective Date, so M1 covers Days 1-14, M2 Days 15-35, M3 Days 36-63 and M4 Days 64-84.",
+          "Assumption: the 12-week timeline (M1 weeks 1-2, M2 weeks 3-5, M3 weeks 6-9, M4 weeks 10-12) is achievable with the Vendor's team. Team size is not stated in the scope and is not committed to in this SOW.",
+          "Assumption: the 10-Business-Day refresh proof (AC-1) falls within M4 (Weeks 10-12), starting on the first day of Week 10; the production pipeline must therefore be live by the end of Week 9. A restart of the counter caused by Vendor-side failure does not extend the M4 price; if caused by Nordwind or source-system unavailability, the schedule is adjusted under clause 8.",
+          "Assumption: '06:00 CET' and '05:30 CET' mean Berlin local time (CET or CEST); Business Days exclude the public holidays configured by Nordwind in the pipeline calendar.",
+          "Assumption: the fixed price of EUR 120,000 is exclusive of VAT and includes expenses.",
+          "Assumption: the source systems can supply, via read-only access, the data needed for the daily aggregated metrics; the refresh window and refresh rule are fixed in the signed data dictionary.",
+          "Dependency (Nordwind): the DPIA is signed by the Nordwind DPO by the end of Week 2; if M1 mapping would need extraction, the timeline is at risk and clause 13.6 applies.",
+          "Dependency (Nordwind): read-only credentials for the WMS, TMS and ERP are issued within 3 Business Days of the DPIA Gate being cleared, and source systems are available for read-only queries during the refresh window.",
+          "Dependency (Nordwind): 12 consecutive closed weeks of historical data for all six DCs, and closed accounting weeks in the ERP, are available to the Vendor for AC-2, and the 12 weeks are closed before the AC-2 report is run.",
+          "Dependency (Nordwind): an OIDC/OAuth2-capable identity provider is available; otherwise the Keycloak fallback is used. Nordwind provides the on-call email and chat channel for alerts, the public-holiday calendar and the dashboard test users for each role.",
+          "Dependency (Nordwind DPO): written authorisation of each sub-processor and hosting location listed in the register by the end of Week 2; the access-log retention period set in writing before the start of Week 6.",
+          "Dependency (Nordwind): participation of the Nordwind Sponsor, UAT Lead and Operations Engineer in UAT, handover and the failed-refresh runbook exercise during Weeks 10-12.",
+          "Open item: hypercare duration, availability measurement window, Severity 1/Severity 2 response and fix times, and service-credit rates are not stated in the scope. They are fixed in the Hypercare Terms Document (clause 22.2), which must be signed before M4 acceptance.",
+          "Assumption: the hosting provider and other third-party services are identified in the sub-processor register in M1; all are in EU/EEA regions unless the SCC and TIA conditions of clause 15 are met.",
+          "Assumption: the separate liability cap of EUR 360,000 in clause 24.2 and the acceptance periods in clause 7 are proposed terms to be confirmed by the parties at signature.",
+          "Stack equivalents: only the equivalents named in clause 3.1 are agreed (Great Expectations or equivalent declarative checks; Keycloak as identity fallback)."
+        ],
+        "change_control": "Any change to scope, schedule, price, stack or data categories requires a written change request signed by the Nordwind Sponsor and the Vendor Authorised Signatory. The Vendor delivers an impact assessment within 5 Business Days covering scope, schedule per milestone, price in euro, stack and data protection. Nothing is implemented or payable before signature. Changes that add data categories or any out-of-scope item require the DPIA to be reviewed and re-signed first. Employee monitoring and re-identification cannot be added by change request. There is no M5; changes are absorbed into M1-M4.",
+        "clauses": [
+          {
+            "body": "1.1 'Effective Date' means the date of the last signature of this SOW. No fixed calendar date applies. A date shown in any header, metadata or generation field of this document is not the Effective Date and does not affect any milestone, payment or other period calculated under this SOW. 1.2 'Week n' means the seven-day period n counted from the Effective Date; Week 1 begins on the Effective Date. Day 1 is the Effective Date. 1.3 'Business Day' means Monday to Friday, excluding the public holidays configured by Nordwind in the pipeline calendar. 1.4 '06:00 CET' and '05:30 CET' mean those times in the local time prevailing in Berlin on the day concerned. 1.5 'DC' means each of Nordwind's six distribution centres. 1.6 'Aggregated Data' means operational metrics aggregated at DC and ISO-week level. 1.7 'In-Scope Personal Data' means user account identifiers and access logs of dashboard users (GDPR Art. 4(1)). 1.7A 'Transient Personal Data' means any personal data about employees, drivers, customers or other individuals that a source system returns to a connector, held only in memory until dropped under clause 12.5. 'Covered Personal Data' means In-Scope Personal Data and Transient Personal Data together. 1.8 'DPIA Gate' means the technical and contractual block on any connection to, or extraction from, the WMS, TMS or finance ERP until the DPIA is signed. 1.9 'Acceptance Pack' means the written evidence the Vendor submits for a milestone under clause 7. 1.10 'Hypercare Terms Document' means the document described in clause 22.2. 1.11 'Severity 1 defect' means any of: the dashboard is unavailable to all users; the daily publication for one or more DCs is missing after 06:00 CET; a user can see data outside their role; or a personal data breach has occurred. 'Severity 2 defect' means a metric, view or the data-quality status is unavailable or shows a value outside the tolerance in the signed data dictionary and no workaround exists, and the defect is not a Severity 1 defect. 1.12 'Nordwind' is Nordwind Logistics GmbH; 'Vendor' is the SOWSprint Delivery Team.",
+            "citations": [],
+            "heading": "Definitions and Interpretation",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "1"
+          },
+          {
+            "body": "2.1 The Vendor shall deliver: (a) read-only integrations with the WMS, TMS and finance ERP; (b) a daily refresh pipeline with automated data-quality checks (completeness, freshness, duplicates, range validity); (c) a dashboard showing volumes handled, on-time dispatch, dock utilisation and cost per shipment by DC and by ISO week; (d) role-based access for operations leadership, centre managers and finance analysts; (e) a signed data dictionary (M1); (f) user acceptance testing (UAT), documentation, a runbook and handover (M4); and (g) a hypercare period after M4 acceptance under clause 22. 2.2 Out of scope: write-back to, or any change of data in, any source system; predictive analytics and forecasting models; individual employee monitoring or productivity scoring; reporting below DC level; and re-identification of any individual. Items in this clause 2.2 may be added only under clause 8, and clause 19.3 prohibits employee monitoring and re-identification absolutely. 2.3 Delivery is limited to four milestones (M1-M4). There is no M5.",
+            "citations": [],
+            "heading": "Scope of Services and Deliverables",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "2"
+          },
+          {
+            "body": "3.1 The Vendor shall build the platform on: React 18 with TypeScript and Apache ECharts (frontend); Python 3.12 with FastAPI and SQLAlchemy (backend); PostgreSQL 16 as system of record with Alembic migrations; Apache Airflow, self-hosted and containerised (orchestration); Great Expectations or equivalent declarative checks run as pipeline tasks (data quality); OIDC/OAuth2 against Nordwind's identity provider, with Keycloak as the fallback (identity); Docker containers on an EU-region cloud with Terraform and GitHub Actions CI/CD (infrastructure); and Prometheus, Grafana, Alertmanager and structured JSON logging (observability). 3.2 The components named in clause 3.1 as 'or equivalent' or 'fallback' are the only agreed equivalents. Any other substitution requires a change request under clause 8 and, where it adds a third-party service, prior written authorisation under clause 14. 3.3 All environments (development, test, production) shall be hosted in EU regions; 100% of provisioned resources shall be in EU regions, verified from the infrastructure code at M1 acceptance.",
+            "citations": [],
+            "heading": "Technology Stack",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "3"
+          },
+          {
+            "body": "4.1 M1 - Governance, data dictionary and platform foundation (Weeks 1-2, Days 1-14): signed DPIA; signed data dictionary v1.0; sub-processor register; CI/CD with a deployed skeleton whose health endpoint returns HTTP 200 in the test environment within 15 minutes of merge; PostgreSQL baseline schema. M1 mapping uses schema documentation and metadata only. 4.2 M2 - Read-only integrations and daily refresh pipeline (Weeks 3-5, Days 15-35): WMS, TMS and ERP read-only connectors; aggregation of the four metrics by DC and ISO week; data-quality checks; scheduler with 06:00 CET publication and 05:30 CET alert, running end to end in the test environment. 4.3 M3 - Dashboard and role-based access (Weeks 6-9, Days 36-63): four metric views; filters, freshness indicator and data-quality status; role-based access control; minimum-group-size suppression; access logging and data-subject-request procedure; deployment to the test environment for UAT and to production for the refresh proof. 4.4 M4 - Reconciliation, acceptance, handover and start of hypercare (Weeks 10-12, Days 64-84): AC-1 to AC-4, UAT, runbook, handover, signed Hypercare Terms Document and the M4 acceptance pack. 4.5 Acceptance criteria. AC-1: the pipeline log shows a published-at timestamp at or before 06:00 CET for all six DCs on 10 consecutive Business Days, with the production pipeline running from the first day of Week 10. A missed day restarts the 10-day counter and the incident is recorded with its root cause. AC-2: the 12-week dashboard cost report reconciles to the finance ERP with a variance of at most 1.0% per DC and in total; any DC-week above 1.0% is flagged with its variance and a root-cause note, and AC-2 is not accepted until resolved. AC-3: role-based access is verified for all three roles, every allowed action succeeds and every denied action returns HTTP 403, with results signed by the Nordwind UAT Lead. AC-4: the data dictionary and the runbook are signed by the Nordwind Sponsor at the handover meeting. 4.6 Measurements that can be taken only after M4 acceptance, namely monthly availability under clause 22, are not conditions of any milestone or of any payment in clauses 4 and 6.",
+            "citations": [],
+            "heading": "Milestone Schedule",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "4"
+          },
+          {
+            "body": "5.1 Refresh: the published-at timestamp for all six DCs shall be at or before 06:00 CET on each Business Day. If the refresh is incomplete at 05:30 CET, the system shall send an alert to the on-call email and chat channel configured by Nordwind within 2 minutes, naming the incomplete DCs. No refresh or alert is triggered on weekends or configured public holidays. 5.2 Failed runs shall never overwrite the last good published data. 5.3 Performance, with 12 weeks of data for six DCs: first render under 3 seconds and filter interactions under 2 seconds at the 95th percentile. 5.4 Data-quality check results, pipeline run logs and reconciliation reports shall be retained for at least 13 months. 5.5 PostgreSQL shall have daily backups with 14-day retention and a restore tested before M4 acceptance. 5.6 Secrets shall be held in a secrets manager and rotated at least every 90 days. 5.7 The Vendor shall demonstrate at least 80% unit-test coverage on new backend code and no high or critical findings in dependency and secrets scans before each milestone submission.",
+            "citations": [],
+            "heading": "Technical and Service-Level Requirements",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "5"
+          },
+          {
+            "body": "6.1 Fixed price: EUR 120,000, in euro, covering all Services and the Vendor's expenses. No separate expenses are payable. 6.2 The Vendor shall invoice each milestone only after the Nordwind Sponsor has accepted it in writing or it is deemed accepted under clause 7: M1 30% (EUR 36,000); M2 30% (EUR 36,000); M3 25% (EUR 30,000); M4 15% (EUR 18,000). The percentages total 100%. 6.3 Nordwind shall pay each undisputed invoice within 30 days of receipt of a valid invoice, by bank transfer in euro, without set-off or deduction except deductions required by law. 6.4 Nordwind may withhold only amounts it disputes in good faith and shall notify the Vendor of the dispute, with reasons, before the due date. 6.5 If Nordwind fails to pay an undisputed amount by the due date, the Vendor may charge interest at the rate provided by Directive 2011/7/EU (eight percentage points above the European Central Bank reference rate), or the statutory rate if lower, together with fixed compensation of EUR 40 and the documented costs of recovery. 6.6 Fees are exclusive of value added tax, which Nordwind shall pay against a valid tax invoice; each party bears its own corporate income taxes. 6.7 The price changes only by a change request signed under clause 8.",
+            "citations": [
+              "b87a1eb1b9b0",
+              "12d141c21872"
+            ],
+            "heading": "Fees, Invoicing and Payment",
+            "jurisdiction_tags": [
+              "EU",
+              "DE"
+            ],
+            "locked": false,
+            "number": "6"
+          },
+          {
+            "body": "7.1 On completing a milestone the Vendor shall deliver the Acceptance Pack with a written submission notice to the Nordwind Sponsor. The pack contains one artefact per acceptance criterion listed for that milestone in Schedule 1 and, for M4, one artefact per criterion AC-1 to AC-4. Schedule 1 is the delivery blueprint, version 1.0, attached to and incorporated in this SOW. It contains milestones M1 to M4, their stories, acceptance criteria and story points (114 points in total). If Schedule 1 conflicts with the clauses of this SOW, the clauses prevail. Schedule 1 may be changed only under clause 8. 7.2 The Nordwind Sponsor shall within 10 Business Days of the submission notice either accept in writing, or reject in writing stating each failed acceptance criterion by its identifier. 7.3 Non-response: if no written response is received within the 10 Business Days, the Vendor shall send a further written notice marked 'second acceptance notice'. Nordwind then has a cure period of 5 Business Days from that notice to accept or reject in writing. If it does neither, the milestone is deemed accepted at the end of the cure period. 7.4 Deemed acceptance applies only if the Acceptance Pack shows on its face that each criterion is met. It does not apply to (a) the signature of the DPIA, which must be actually signed under clause 13, or (b) the signature of the Hypercare Terms Document under clause 22.2. Deemed acceptance does not lift the DPIA Gate. 7.5 On rejection, the Vendor shall correct the failed criteria and resubmit within 10 Business Days, and Nordwind shall accept or reject the resubmission in writing within 5 Business Days of the resubmission notice, stating any failed criterion as in clause 7.2. For resubmissions, this 5-Business-Day period replaces the 10-Business-Day period in clause 7.2. If no written response is received within that period, the Vendor may send a second acceptance notice on any later Business Day. The 5-Business-Day cure period and deemed acceptance under clauses 7.3 and 7.4 then run from that second notice. After three rejected submissions of the same milestone, Nordwind may escalate under clause 25.2. 7.6 UAT passes only if 100% of test cases are recorded as pass or fail with evidence and no Severity 1 or Severity 2 defect is open. 7.7 Each milestone acceptance certificate is dated. The M4 acceptance certificate date starts hypercare.",
+            "citations": [
+              "fd9b26a56d42",
+              "6e572775f45a"
+            ],
+            "heading": "Acceptance",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "7"
+          },
+          {
+            "body": "8.1 Any change to scope, schedule, price, technology stack or the categories of data processed requires a written change request signed by the Nordwind Sponsor and the Vendor Authorised Signatory. 8.2 The Vendor shall deliver a written impact assessment within 5 Business Days of a change request, stating the effect on scope, the schedule per milestone, the price in euro, the technology stack and data protection (including whether the DPIA must be reviewed). 8.3 No change takes effect, and no work on it starts, until signed. Work performed before signature is not payable. 8.4 A change that adds processing of any data category beyond In-Scope Personal Data and Aggregated Data, or that adds any item in clause 2.2, requires the DPIA to be reviewed and re-signed under clause 13 before the change is implemented. 8.5 Changes shall be absorbed into milestones M1-M4; no additional milestone is created.",
+            "citations": [],
+            "heading": "Change Control",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "8"
+          },
+          {
+            "body": "9.1 The following are the only roles named in this SOW and their permissions. Any permission not listed is denied. (a) Operations Leadership (Nordwind dashboard role): read-only access to all four metric views for all six DCs, with DC and week filters; no access to raw source data, access logs or administration. (b) Centre Manager (Nordwind dashboard role): read-only access to all four metric views for the manager's own DC only; any request for another DC returns HTTP 403 with no data. (c) Finance Analyst (Nordwind dashboard role): read-only access to the cost views only (cost per shipment, total cost, shipment count) for all DCs; requests for volume, dispatch or dock-utilisation endpoints return HTTP 403. (d) Nordwind Sponsor: signs the data dictionary, runbook, acceptance certificates and change requests; accepts or rejects Acceptance Packs under clause 7; has no additional data permissions. (e) Nordwind DPO: signs the DPIA; receives and authorises the sub-processor register in writing; sets the access-log retention period; receives breach notifications; may read the access logs and the data-subject-request records. (f) Nordwind UAT Lead: executes and signs UAT and role-based access test results in the test and production-like environments with test users; no access to production personal data. (g) Nordwind Operations Engineer: assigns dashboard roles in Nordwind's identity provider; operates the runbook procedures after handover, including the failed-refresh procedure, credential rotation and restore from backup; may read pipeline run logs and configuration; no write access to source systems. (h) Nordwind Service Owner: signs the Hypercare Terms Document; raises and classifies incidents during hypercare. (i) Nordwind On-Call Contact: receives the 05:30 CET refresh alert. (j) Vendor Project Lead: sets the DPIA gate flag only after the signed DPIA is recorded in the change log; approves production deployments; is the contact for incidents. (k) Vendor Authorised Signatory: signs the DPIA, change requests and the Hypercare Terms Document for the Vendor. (l) Vendor Engineer: works in the development and test environments; holds read-only service credentials for the WMS, TMS and ERP only after the DPIA Gate is cleared; has named-account access to production for deployment and for the incident support described in clause 22 only; may access In-Scope Personal Data only to execute a data-subject request or breach investigation on Nordwind's written instruction. 9.2 Service accounts for the WMS, TMS and ERP are read-only and are rotated under clause 5.6. 9.3 The Vendor shall keep the matrix and the identity-provider role mapping consistent and shall report any discrepancy to the Nordwind DPO within 1 Business Day of detecting it.",
+            "citations": [
+              "881f0c3b186b"
+            ],
+            "heading": "Roles and Access Matrix",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "9"
+          },
+          {
+            "body": "10.1 Each party shall keep the other's Confidential Information confidential, use it solely to perform this SOW, and disclose it only to employees, officers, professional advisers and subcontractors who need to know it and are bound by written confidentiality obligations no less protective than this clause. 10.2 The receiving party shall protect Confidential Information with at least the degree of care it applies to its own confidential information of like importance, including encryption in transit (TLS 1.2 or higher) and at rest and role-based access controls. 10.3 Confidential Information excludes information that is or becomes public through no breach of this clause, was lawfully known to the receiving party without a duty of confidence, is independently developed without use of the disclosing party's information, or is lawfully received from a third party without restriction. 10.4 Where disclosure is required by law, regulation or a competent authority, the receiving party shall, where lawfully permitted, notify the disclosing party within 2 Business Days, provide the assistance the disclosing party requests in writing to seek protective relief at the disclosing party's cost, and disclose only the minimum required. 10.5 Confidential Information may constitute a trade secret within the meaning of Directive (EU) 2016/943, and this clause applies without time limit for as long as the information retains that character. 10.6 This clause survives for five years after termination, and indefinitely for trade secrets and personal data. 10.7 Liability for breach of this clause is governed by clause 24.",
+            "citations": [
+              "b00e68518616",
+              "f120c604fb6f"
+            ],
+            "heading": "Confidentiality",
+            "jurisdiction_tags": [
+              "EU",
+              "DE"
+            ],
+            "locked": false,
+            "number": "10"
+          },
+          {
+            "body": "11.1 Each party retains all rights in its Background IP. Nordwind grants the Vendor a non-exclusive, royalty-free licence to use Nordwind's Background IP and Nordwind materials, including source-system schema documentation, solely as necessary to perform the Services. 11.2 For the Deliverables created by the Vendor specifically for Nordwind under this SOW, including source code, object code, infrastructure code, documentation and the data dictionary: (a) the Vendor assigns all assignable intellectual property rights to Nordwind; and (b) for rights that cannot be assigned under German law, in particular copyright (\u00a7 29 UrhG), the Vendor grants Nordwind an exclusive, perpetual, irrevocable, transferable and sublicensable right of use. This right is unrestricted in territory and content and covers all known types of use. It includes the rights under \u00a7 69c UrhG to reproduce, run, translate, edit, adapt, modify, maintain, correct errors in, further develop and distribute the software, in source and object code, and to have these acts performed by third parties. Both (a) and (b) take effect on payment of the fees for the milestone to which the Deliverable belongs. Until then, Nordwind holds a non-exclusive, revocable right to use and test the Deliverable for acceptance. The Vendor shall secure from its employees, subcontractors and other contributors all rights needed to grant these rights, including a waiver, to the extent legally permitted, of the right to be named and of the right to object to modifications. The Vendor shall execute the documents Nordwind requests in writing to perfect these rights. 11.3 Vendor Background IP and general-purpose tools embedded in a Deliverable remain with the Vendor. The Vendor grants Nordwind a perpetual, irrevocable, worldwide, non-exclusive, royalty-free right to use, run, reproduce, modify, maintain and further develop them as part of the Deliverables, and to have third-party service providers do so on Nordwind's behalf. This right is transferable and sublicensable together with the Deliverables. Open-source components are licensed under their own licences, which the Vendor shall list for Nordwind at M4 handover. 11.4 Nordwind's data, Aggregated Data and In-Scope Personal Data remain the property and under the control of Nordwind; the Vendor takes no right in them and shall not use them for its own purposes, including benchmarking or model training. 11.5 Liability for infringement of third-party intellectual property rights by a Deliverable sits inside the aggregate cap in clause 24.1.",
+            "citations": [
+              "d4921d32aebd"
+            ],
+            "heading": "Intellectual Property",
+            "jurisdiction_tags": [
+              "EU",
+              "DE"
+            ],
+            "locked": false,
+            "number": "11"
+          },
+          {
+            "body": "12.1 Nordwind is the controller and the Vendor is the processor of Covered Personal Data (GDPR Art. 4(1)). Processing of In-Scope Personal Data is limited to dashboard user account identifiers and access logs, for the purpose of authentication, role-based access and audit, for the duration of this SOW and hypercare. Processing of Transient Personal Data (employee, driver and customer identifiers, names and contact fields returned by the WMS, TMS or ERP) is limited to receipt by a connector and deletion in memory before persistence under clause 12.5. It has no other purpose. 12.2 The Vendor shall: (a) process Covered Personal Data only on Nordwind's documented instructions, including on transfers to third countries, and shall inform Nordwind immediately if it considers an instruction infringes Regulation (EU) 2016/679 or other Union or Member State data protection law; (b) ensure persons authorised to process it are bound by confidentiality; (c) implement the Article 32 measures listed in clause 18; (d) assist Nordwind with data-subject requests under clause 16; (e) assist Nordwind in complying with Arts. 32 to 36 GDPR; (f) at Nordwind's choice, delete or return all Covered Personal Data (Transient Personal Data being deleted in any event under clause 12.5) after the end of the services and delete existing copies unless Union or Member State law requires storage; and (g) make available to Nordwind all information needed to demonstrate compliance with Art. 28 and allow and contribute to audits and inspections by Nordwind or an auditor it mandates, on 10 Business Days' written notice. 12.3 The Vendor shall notify Nordwind without undue delay if it becomes aware that it can no longer comply with this clause. 12.4 The Vendor shall not process any data for its own purposes. If it does, it becomes a controller for that processing (GDPR Art. 28(10)) and is in material breach of this SOW. 12.5 Connectors shall request only the source fields listed as staging fields in the signed data dictionary under clause 19.4. If a source returns a personal field about an employee, driver, customer or other individual, that field is Transient Personal Data. The connector shall drop it in memory before persistence and shall not log, cache or write it to disk. Clauses 12.2, 14, 15, 17 and 18 apply to that data while it is held. The DPIA shall identify the categories concerned (employee, driver and customer identifiers, names and contact fields) and describe this transient handling. Staging and aggregation tables shall contain zero such columns, verified by automated test. Staging tables may hold only the operational fields permitted by clause 19.1.",
+            "citations": [
+              "881f0c3b186b",
+              "7f7fa2b892b1",
+              "f90ad9d10ecc"
+            ],
+            "heading": "Data Protection \u2014 Roles and Processor Obligations",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "12"
+          },
+          {
+            "body": "13.1 No extraction or processing of source data, in any environment, shall take place until the DPIA is signed by the Nordwind DPO and the Vendor Authorised Signatory. The DPIA shall cover purposes, data categories, risks and mitigations, including the transient handling in clause 12.5. 13.2 The Vendor shall assist Nordwind in preparing the DPIA and any prior consultation under Arts. 35-36 GDPR, and shall deliver its draft contributions within the first 5 Business Days of Week 1. 13.3 Until the DPIA is signed: (a) M1 mapping uses schema documentation and metadata only; (b) any pipeline task that connects to the WMS, TMS or ERP shall fail with the error 'DPIA gate not cleared' and read zero rows. 13.4 After signature, the Vendor Project Lead shall set the gate flag and record the signature date in the change log; the signature date shall precede the first extraction timestamp in the source-system access logs. 13.5 The DPIA shall be reviewed again, and re-signed before implementation, if the scope or the categories of data processed change. 13.6 Nordwind's DPO shall sign or return the DPIA with written comments by the end of Week 2. A later signature moves the start of M2 and every later milestone by the number of days of delay, recorded in a change request under clause 8, and is not a Vendor delay.",
+            "citations": [
+              "7f7fa2b892b1"
+            ],
+            "heading": "DPIA Gate (GDPR Art. 35)",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "13"
+          },
+          {
+            "body": "14.1 The Vendor shall not use any sub-processor, including hosting, monitoring or CI/CD providers, without Nordwind's prior written authorisation. 14.2 Before authorisation the Vendor shall provide the provider, processing location, data categories and the data-protection terms that bind the sub-processor. Those terms shall impose obligations equivalent to this SOW and clause 12.2. 14.3 The Vendor shall keep a sub-processor register showing for each service the provider, processing location, data categories and a reference to Nordwind's written authorisation, and shall deliver it at the end of M1. A service marked 'not authorised' shall not be deployed. 14.4 The Vendor shall give Nordwind 20 Business Days' prior written notice of any proposed new or replacement sub-processor and shall not engage it until Nordwind has authorised it in writing. 14.5 The Vendor remains liable to Nordwind for the acts and omissions of its sub-processors as for its own. 14.6 Nordwind may audit sub-processor compliance through the Vendor under clause 12.2(g).",
+            "citations": [
+              "7f7fa2b892b1"
+            ],
+            "heading": "Sub-processors (GDPR Art. 28)",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "14"
+          },
+          {
+            "body": "15.1 All hosting and processing of In-Scope Personal Data shall take place in EU/EEA regions. 15.2 No transfer of personal data outside the EU/EEA shall occur, and no sub-processor outside the EU/EEA shall be authorised, unless before the transfer (a) the exporter and importer have executed the standard contractual clauses adopted by Commission Implementing Decision (EU) 2021/914 in the applicable module, and (b) a transfer impact assessment documenting the Clause 14 assessment is completed and approved in writing by the Nordwind DPO. 15.3 The importer shall notify the exporter of any government access request and, where legally permitted, the legal basis relied on, and shall challenge unlawful requests (SCC Clause 15). 15.4 If a transfer or the processing it supports is or becomes unlawful, including through loss of the SCC or TIA basis, the Vendor shall stop the affected processing and the transfer immediately and notify Nordwind within 24 hours. No grace period applies. 15.5 The Vendor shall not suspend the unaffected parts of the Services; the schedule is adjusted through clause 8 only to the extent the stopped processing is on the critical path.",
+            "citations": [
+              "dbac3ab782d4",
+              "881f0c3b186b"
+            ],
+            "heading": "International Transfers (GDPR Chapter V)",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "15"
+          },
+          {
+            "body": "16.1 The Vendor shall assist Nordwind, by technical and organisational measures, in responding to data-subject requests concerning user identifiers and access logs. 16.2 The Vendor shall deliver, before M3 acceptance, a documented procedure stored in the project repository, under which all records tied to a user identifier are exported or erased within 1 hour of the request being logged, tested in the test environment. 16.3 If the Vendor receives a request directly, it shall forward it to the Nordwind DPO within 1 Business Day and shall not respond to the data subject. 16.4 Access-log records shall carry the user identifier, a UTC timestamp and the resource accessed, written within 5 seconds of the event and containing no metric values. 16.5 Access-log retention is set by the Nordwind DPO in writing before the start of Week 6; an automated purge job shall delete records older than that period, and the setting shall be verified at M3 acceptance. 16.6 The Vendor shall include the DSR procedure in the runbook.",
+            "citations": [
+              "881f0c3b186b"
+            ],
+            "heading": "Data-Subject Requests (GDPR Arts. 12-22)",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "16"
+          },
+          {
+            "body": "17.1 The Vendor shall notify the Nordwind DPO in writing without undue delay and in any event within 24 hours after becoming aware of a personal data breach affecting Covered Personal Data, including any Transient Personal Data that is persisted, logged or disclosed contrary to clause 12.5 (GDPR Art. 28(3)(f)). 17.2 The notice shall state, as far as known, the nature of the breach, the categories and approximate number of data subjects and records concerned, the contact point of the Vendor, the likely consequences and the measures taken or proposed to mitigate it; missing information shall be supplied in stages, each within 24 hours of becoming available. 17.3 Nordwind, as controller, decides on notification to the supervisory authority, which it shall make without undue delay and, where feasible, within 72 hours of becoming aware (Art. 33(1)); a late notification shall state reasons for the delay. The Vendor shall give Nordwind the information it needs for that notification and for any communication under Art. 34. 17.4 The Vendor shall contain the breach, preserve logs and cooperate with Nordwind's investigation. A personal data breach is a Severity 1 defect.",
+            "citations": [
+              "4f9483fda419"
+            ],
+            "heading": "Personal Data Breach Notification (GDPR Arts. 33-34)",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "17"
+          },
+          {
+            "body": "18.1 The Vendor shall implement: encryption of personal data in transit (TLS 1.2 or higher) and at rest; OIDC authentication, so that the platform stores no passwords; least-privilege role-based access control; read-only service accounts for the WMS, TMS and ERP; secrets rotation at least every 90 days; and pseudonymisation where feasible, with user identifiers pseudonymous where the identity provider supports it. 18.2 Authentication shall use Nordwind's identity provider; the Keycloak fallback is used only if that provider does not support OIDC/OAuth2, and is then self-hosted in an EU region. 18.3 Unauthenticated requests to any data endpoint shall return HTTP 401, and requests outside a user's role shall return HTTP 403 with no data in the body. 18.4 The Vendor shall give Nordwind the evidence of these measures needed under clause 12.2(g).",
+            "citations": [
+              "881f0c3b186b"
+            ],
+            "heading": "Security Measures (GDPR Art. 32)",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "18"
+          },
+          {
+            "body": "19.1 The platform shall publish only aggregated operational data. 'Published Aggregates' are aggregation tables exposed to the API, dashboard views and exports. Their finest grain is DC and ISO week, and no Published Aggregate shall contain a dimension below DC level. Staging tables may hold record-level operational fields (such as shipment identifiers, dispatch and dock event timestamps, and cost lines) only where (a) the signed data dictionary lists the field as a staging field, (b) the field is used solely to compute Published Aggregates and run the data-quality checks in clause 5 and blueprint PIPE-2, and (c) the field contains no personal data. Staging tables are not accessible to any dashboard role or API endpoint. An automated purge deletes staging records no later than 14 days after the run that loaded them, or within any shorter period recorded in the DPIA. Processing of staging fields on these terms does not breach clauses 2.2, 19.3 or 19.4. 19.2 Every reported cell shall be backed by at least ten underlying records. A cell with fewer than ten records shall be withheld and shown as 'suppressed (n<10)'. Subject to the next sentence, a cell with ten or more records shall be shown. Complementary values from which a suppressed cell could be derived, including cells with ten or more records and totals, shall also be withheld and shown as 'suppressed (complementary)'. Complementary suppression takes precedence over the rule that cells with ten or more records are shown. Compliance is verified by an automated test of at least 5 fixture scenarios. At least one scenario shall include a cell with exactly ten records that must be suppressed because it would reveal a suppressed cell. 19.3 No metric, view, export or log shall report employee-level productivity or performance. The Vendor shall not attempt to re-identify any individual from the data and shall not permit others to do so. These prohibitions cannot be lifted by a change request. 19.4 The data dictionary shall have two parts. Part (a), Staging Fields, lists each permitted staging field with its source system, purpose and retention under clause 19.1. Part (b), Published Metrics and Dimensions, shall list zero fields below DC level. Neither part shall list any field at employee level or any personal field. The dictionary shall state that reporting below DC level is out of scope. Acceptance tests on grain apply to Published Aggregates. Acceptance tests on the absence of personal and employee-level fields apply to both staging tables and Published Aggregates. 19.5 Nordwind shall not use the platform for employee monitoring or productivity scoring, and shall not request exports that circumvent clause 19.2.",
+            "citations": [],
+            "heading": "Aggregation, Minimum Group Size, No Employee Monitoring and No Re-identification",
+            "jurisdiction_tags": [
+              "EU",
+              "GDPR"
+            ],
+            "locked": false,
+            "number": "19"
+          },
+          {
+            "body": "20.1 The Services contain no artificial intelligence system. Predictive analytics and forecasting models are out of scope, and the platform makes no automated decision about any natural person. 20.2 The Vendor shall not add any machine-learning or generative feature to the platform, and shall not use Nordwind data for benchmarking, analytics for its own purposes or model training, without a change request under clause 8. Before approving such a change request the parties shall (a) reassess the controller-processor allocation in clause 12, because a processor that determines purposes and means becomes a controller under GDPR Art. 28(10), (b) reassess the DPIA, and (c) assess the duties of Regulation (EU) 2024/1689, including the Art. 50 transparency duties and, for high-risk systems, the Art. 14 human-oversight duties. 20.3 Employee monitoring, productivity scoring, emotion recognition and biometric categorisation are prohibited under this SOW.",
+            "citations": [
+              "30f3c2403f26",
+              "f90ad9d10ecc"
+            ],
+            "heading": "AI-Specific Provisions",
+            "jurisdiction_tags": [
+              "EU",
+              "AI-Act"
+            ],
+            "locked": false,
+            "number": "20"
+          },
+          {
+            "body": "21.1 The finance ERP is the source of cost data and is read-only. 21.2 The ERP connector shall load cost totals per DC for one closed accounting week at M2, and those DC-level totals shall equal the ERP report for the same week to the cent. 21.3 For AC-2, the Vendor shall reconcile 12 consecutive closed weeks of dashboard cost data for all six DCs to the ERP, with a variance of at most 1.0% per DC and in total, and shall save the report as a signed-off artefact. 21.4 Reconciliation evidence shall be retained for at least 13 months. 21.5 The Vendor is not responsible for the accuracy of data in the ERP, only for the correct extraction, aggregation and display of data supplied by it.",
+            "citations": [],
+            "heading": "Financial Reporting and ERP Reconciliation",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "21"
+          },
+          {
+            "body": "22.1 Hypercare starts on the date of the M4 acceptance certificate. 22.2 The hypercare terms are fixed in this SOW as follows. (a) Duration: [\u25cf] whole weeks from the date of the M4 acceptance certificate. (b) Availability measurement window: each calendar month or part month during hypercare, 24 hours a day, 7 days a week, measured under clause 22.3. (c) Severity 1 defects: response within 1 hour and restoration within 4 hours. Severity 2 defects: response within [\u25cf] hours and fix within [\u25cf] hours. All times run from logging in the support channel. (d) Service credits: [\u25cf]% of the M4 fee for each calendar month in which availability is below 99.5%, up to a total of [\u25cf]% of the M4 fee, deducted from the next amount payable or refunded within 30 days if none is payable. The parties shall complete every bracketed value before signature, and this SOW shall not be signed with any bracketed value blank. The Hypercare Terms Document is an operational support plan, delivered by the Vendor by the end of Week 9 (Day 63). It restates clauses 22.2(a) to (d) without change and names the support channel and the contacts. It cannot vary this clause. Nordwind shall not withhold signature of a plan that restates these terms accurately; if it does, the M4 condition relating to that document is treated as met. 22.3 During hypercare the Vendor shall provide 99.5% availability of the dashboard and API, measured per calendar month by a synthetic probe calling the dashboard and API health endpoints every 60 seconds. Availability equals successful probes divided by total probes. The monthly report shall state the measurement window and exclusions, which are limited to scheduled maintenance announced to Nordwind at least 5 Business Days in advance and outages caused by Nordwind or its source systems. 22.4 Three consecutive failed probes shall produce an alert on the on-call channel within 5 minutes. 22.5 If monthly availability is below 99.5%, Nordwind is entitled to the service credit set in clause 22.2(d). Credits are the sole financial remedy for the availability shortfall and count towards the cap in clause 24.1. 22.6 Defects shall be logged with a severity and a timestamp in the support channel, and response time is measured against the signed values. 22.7 Neither availability nor service credits is a condition of any milestone or payment in clause 6.",
+            "citations": [
+              "884cdc7eefd9"
+            ],
+            "heading": "Hypercare, Availability and Service Credits",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "22"
+          },
+          {
+            "body": "23.1 Every Vendor employee or subcontractor working on the Services shall hold a valid work authorisation for the European Union at all times while working on the Services. 23.2 The Vendor shall give Nordwind, before each person starts, a written confirmation that the person holds that authorisation, and shall give Nordwind the evidence within 5 Business Days of a request. 23.3 Each such person shall be bound by confidentiality under clause 10 and clause 12.2(b). 23.4 The Vendor shall remove a person from the Services within 2 Business Days of Nordwind's written notice that the person's authorisation is not evidenced.",
+            "citations": [
+              "881f0c3b186b",
+              "b00e68518616"
+            ],
+            "heading": "Personnel and Work Authorisation",
+            "jurisdiction_tags": [
+              "EU"
+            ],
+            "locked": false,
+            "number": "23"
+          },
+          {
+            "body": "24.1 General cap. Each party's total aggregate liability to the other arising out of or in connection with this SOW, whether in contract, tort or otherwise, is limited to EUR 120,000 (the contract value). Nordwind's obligation to pay the fees in clause 6 does not count towards this cap. Liability for infringement of intellectual property rights (clause 11.5) and service credits (clause 22.5) sit inside this cap. 24.2 Separate cap for confidentiality and data protection. Liability for breach of clause 10 (confidentiality) and for data-protection and international-transfer breaches (clauses 12 to 18) is not subject to clause 24.1 but is limited to a separate aggregate cap of EUR 360,000 per party, which is additional to and does not erode the cap in clause 24.1. 24.3 An incident that is both a confidentiality breach and a data-protection breach is allocated to the cap in clause 24.2 only, once; no amount is counted against both caps and no loss is recovered twice. 24.4 Wilful misconduct and any other liability that cannot be limited under mandatory German law, including liability for intent, for injury to life, body or health and under the Produkthaftungsgesetz, is unlimited and does not count against either cap. 24.5 Liability of either party to data subjects under GDPR Art. 82 is unaffected, but as between the parties the allocation in this clause applies to the extent the law permits. 24.6 Neither party is liable for loss of profit or indirect loss, except in the cases in clause 24.4.",
+            "citations": [],
+            "heading": "Limitation of Liability",
+            "jurisdiction_tags": [
+              "EU",
+              "DE"
+            ],
+            "locked": false,
+            "number": "24"
+          },
+          {
+            "body": "25.1 Termination for convenience: either party may terminate this SOW for convenience on 30 days' written notice. On such termination Nordwind shall pay (a) the fee of every accepted or deemed-accepted milestone and (b) for the milestone in progress, its fee multiplied by the percentage of that milestone's story points (as listed in Schedule 1, version 1.0, incorporated under clause 7.1) whose acceptance criteria have been demonstrated, as certified by the Vendor Project Lead and the Nordwind Sponsor. 25.2 Termination for cause: a party may terminate for material breach only after written notice identifying the breach and 30 days to cure. The cure period is 10 days for payment default. No cure period applies to insolvency, fraud, wilful misconduct, breach of confidentiality or a repeated breach of the same obligation after prior notice. Termination for breach of this SOW does not terminate other agreements between the parties. 25.3 Before terminating for a milestone rejected three times under clause 7.5, the Nordwind Sponsor and Vendor Authorised Signatory shall meet within 5 Business Days. 25.4 On termination or expiry the Vendor shall within 10 Business Days, at Nordwind's choice, return or delete In-Scope Personal Data and all Nordwind data and existing copies, unless law requires storage, shall hand over the source code, infrastructure code, data dictionary and runbook created to date, and shall confirm deletion in writing. 25.5 Clauses 10, 11, 12, 15, 17, 24, 25 and 26 survive termination; clause 10 survives for the period in clause 10.6.",
+            "citations": [
+              "6f8b880dd29a",
+              "7f7fa2b892b1",
+              "f120c604fb6f"
+            ],
+            "heading": "Term and Termination",
+            "jurisdiction_tags": [
+              "EU",
+              "DE"
+            ],
+            "locked": false,
+            "number": "25"
+          },
+          {
+            "body": "26.1 This SOW and all non-contractual obligations arising from it are governed by German law, excluding its conflict-of-laws rules. 26.2 The courts of Berlin have exclusive jurisdiction over any dispute arising from or in connection with this SOW, without prejudice to the mandatory jurisdiction rules of the GDPR for claims by data subjects and supervisory authorities. 26.3 The Effective Date is the date of the last signature of this SOW.",
+            "citations": [],
+            "heading": "Governing Law and Jurisdiction",
+            "jurisdiction_tags": [
+              "EU",
+              "DE"
+            ],
+            "locked": false,
+            "number": "26"
+          }
+        ],
+        "client_name": "Nordwind Logistics GmbH",
+        "compliance_notes": [
+          "Currency: the contract price is EUR 120,000 fixed. The schema fields amount_usd and total_value_usd are left null because no exchange rate is in the scope; the euro amounts are stated in clause 6 and in each payment trigger (36,000 / 36,000 / 30,000 / 18,000). Percentages sum to 100.",
+          "Citation gap \u2014 clause 2/3/4/5 (scope, stack, schedule, service levels): framing and technical clauses; the obligations rest on the scope and blueprint, and no retrieved passage supports them.",
+          "Citation gap \u2014 clause 7 (Acceptance, including the non-response mechanism of further notice, 5-Business-Day cure period and deemed acceptance): no retrieved passage on acceptance procedure. The periods of 10 and 5 Business Days are drafting proposals, not sourced.",
+          "Citation gap \u2014 clause 8 (Change Control) and clause 9 (Roles and Access Matrix): no retrieved passage supports them.",
+          "Citation gap \u2014 clause 13 (DPIA, GDPR Art. 35): no retrieved passage on Art. 35. Only the assistance duty in 7f7fa2b892b1 (processor assists with Arts. 32-36) is cited. Evidence of the DPIA content and signature requirements is missing.",
+          "Citation gap \u2014 clause 14 (Sub-processors, Art. 28): no retrieved passage states the prior-written-authorisation and flow-down rule (Art. 28(2) and (4)). 7f7fa2b892b1 is cited only for the Art. 28 information and audit duty. Evidence missing for the authorisation, notice and flow-down obligations in clauses 14.1, 14.2 and 14.4.",
+          "Citation gap \u2014 clause 19 (minimum group size, no employee monitoring, no re-identification): no retrieved passage supports these. Evidence missing on aggregation thresholds and re-identification.",
+          "Citation gap \u2014 clause 21 (financial reporting and ERP reconciliation): no retrieved passage supports it; it rests on the scope and blueprint (AC-2).",
+          "Citation gap \u2014 clause 22 (hypercare, availability, service credits): no retrieved passage. The hypercare duration, Severity 1/2 response and fix times, and credit rates are not in the scope or evidence and are therefore not invented; they are fixed in the Hypercare Terms Document that must be signed before M4 acceptance.",
+          "Citation gap \u2014 clause 23 (EU work authorisation): no retrieved passage supports it.",
+          "Citation gap \u2014 clause 24 (liability): no retrieved passage supports the caps. EUR 120,000 comes from the scope (contract value). The separate cap of EUR 360,000 for confidentiality and data-protection breaches is a drafting assumption (3x the contract value) that needs Nordwind and Vendor confirmation. The scope's 'carve-outs' for confidentiality and data protection have been implemented as a separate cap so that no liability is uncapped, other than wilful misconduct and non-excludable liability under German law.",
+          "Citation gap \u2014 clause 25.1 (termination for convenience on 30 days' notice and the pro rata payment formula) and clause 26 (German law, courts of Berlin): no retrieved passage. 25.2 is supported by the playbook 6f8b880dd29a, which is a negotiation playbook, not law.",
+          "Citation gap \u2014 clause 11.3 (Vendor Background IP and tools licence): the retrieved Development Agreement passage ends at clause 8.4 'Supplier Tools' without its text. The licence-back in 8.3 was deliberately not adopted because it conflicts with the processor limits in clause 12.4 and with the prohibition on using Nordwind data for the Vendor's own purposes (f90ad9d10ecc).",
+          "Evidence not adopted: the MSA passage b87a1eb1b9b0 provides for annual advance and monthly arrears invoicing and non-refundable fees; this SOW invoices per milestone on acceptance as the scope requires. Clause 6.6 (expenses, 12d141c21872) is not adopted because the price is fixed and includes expenses.",
+          "Compliance flag \u2014 personal data (Art. 4(1)): addressed in clauses 12, 16 and 18; only user identifiers and access logs are processed, and personal fields returned by the TMS are dropped before persistence. The DPIA must cover that transient in-memory handling.",
+          "Compliance flag \u2014 employee data and monitoring prohibition: clauses 2.2, 19.3, 20.3. Re-identification prohibition: clause 19.3. DPIA before processing: clause 13. Sub-processors: clause 14. Transfers and SCCs/TIA: clause 15, with immediate stop and no grace period. Data-subject requests: clause 16. Financial reporting and ERP reconciliation: clause 21.",
+          "AI Act: 30f3c2403f26 is cited only as the trigger for review if an AI feature is ever proposed. The delivered system contains no AI system, so no Art. 50 or Art. 14 duty applies to it as scoped.",
+          "Consistency checks: every role in the contract appears in clause 9; acceptance that gates payment has the further-notice, cure-period and deemed-acceptance mechanism (clause 7.3); post-go-live availability is separated from all milestone payments (clauses 4.6, 22.7); confidentiality, IP and data-protection liability each have a stated cap and an allocation rule (clause 24)."
+        ],
+        "data_protection": "Nordwind is controller and the Vendor is processor of In-Scope Personal Data only (user account identifiers and access logs; GDPR Art. 4(1)). The Vendor processes only on documented instructions, applies Art. 32 measures (TLS 1.2+, encryption at rest, RBAC, read-only service accounts, secrets rotation every 90 days), assists with data-subject requests (export or erasure within 1 hour of a logged request) and with Arts. 32-36, notifies Nordwind of a personal data breach within 24 hours, and returns or deletes data on exit. No extraction or processing may start before the DPIA is signed (Art. 35). Sub-processors need Nordwind's prior written authorisation and equivalent obligations (Art. 28). Hosting is in the EU/EEA; any transfer outside it requires executed EU SCCs (Decision (EU) 2021/914) and a transfer impact assessment, and unlawful processing or transfer stops immediately. Aggregation is limited to DC and ISO-week level with a minimum group size of ten, complementary suppression, no employee monitoring and no re-identification.",
+        "effective_date": "2026-12-21",
+        "executive_summary": "The Vendor will replace Nordwind's monthly spreadsheet pack with a read-only analytics platform that reports volumes handled, on-time dispatch, dock utilisation and cost per shipment for six distribution centres, by distribution centre and ISO week. The platform is refreshed and published by 06:00 CET on each Business Day, with an alert at 05:30 CET if the refresh is incomplete. Delivery runs in four milestones (M1-M4) over 12 weeks for a fixed price of EUR 120,000, invoiced 30% / 30% / 25% / 15% on written acceptance. No source data is extracted until the Data Protection Impact Assessment (DPIA) is signed. Processing is limited to aggregated operational data plus user access identifiers and access logs. Employee monitoring, reporting below distribution-centre level and re-identification are prohibited. The agreement is governed by German law with the courts of Berlin as the place of jurisdiction.",
+        "generated_at": "2026-12-21T09:37:00.390100",
+        "governing_law": "German law, excluding its conflict-of-laws rules; exclusive place of jurisdiction: the courts of Berlin",
+        "intellectual_property": "Each party keeps its Background IP. Intellectual property rights in the Deliverables created specifically for Nordwind vest in Nordwind on payment of the fees for the relevant milestone, and the Vendor assigns them and signs documents to perfect the assignment. Vendor Background IP and tools embedded in a Deliverable stay with the Vendor, with a perpetual, worldwide, non-exclusive, royalty-free licence to Nordwind to use and maintain them as part of the Deliverables. Nordwind's data remains Nordwind's, and the Vendor may not use it for its own purposes or model training. IP-infringement liability sits inside the EUR 120,000 aggregate cap.",
+        "jurisdiction": "EU",
+        "payment_schedule": [
+          {
+            "amount_usd": null,
+            "name": "M1 \u2014 Governance, data dictionary and platform foundation",
+            "percentage": 30.0,
+            "trigger": "Written acceptance (or deemed acceptance under clause 7.3) of the M1 Acceptance Pack: signed DPIA, signed data dictionary v1.0 referenced by version in the acceptance certificate, sub-processor register, CI/CD skeleton, baseline schema. Amount: EUR 36,000."
+          },
+          {
+            "amount_usd": null,
+            "name": "M2 \u2014 Read-only integrations and daily refresh pipeline",
+            "percentage": 30.0,
+            "trigger": "Written acceptance (or deemed acceptance under clause 7.3) of the M2 Acceptance Pack: WMS, TMS and ERP read-only connectors and the aggregation, data-quality and scheduling pipeline running end to end in the test environment. Amount: EUR 36,000."
+          },
+          {
+            "amount_usd": null,
+            "name": "M3 \u2014 Dashboard and role-based access",
+            "percentage": 25.0,
+            "trigger": "Written acceptance (or deemed acceptance under clause 7.3) of the M3 Acceptance Pack: four metric views, role-based access, minimum-group-size suppression, access logging and DSR procedure, deployed to the test environment for UAT. Amount: EUR 30,000."
+          },
+          {
+            "amount_usd": null,
+            "name": "M4 \u2014 Reconciliation, acceptance, handover and start of hypercare",
+            "percentage": 15.0,
+            "trigger": "Written acceptance (or deemed acceptance under clause 7.3) of the M4 Acceptance Pack covering AC-1 to AC-4, UAT, runbook, handover and the signed Hypercare Terms Document. Not conditioned on post-go-live availability. Amount: EUR 18,000."
+          }
+        ],
+        "retrieved_evidence_ids": [
+          "f120c604fb6f",
+          "b87a1eb1b9b0",
+          "881f0c3b186b",
+          "6f8b880dd29a",
+          "b00e68518616",
+          "d4921d32aebd",
+          "f90ad9d10ecc",
+          "4f9483fda419",
+          "dbac3ab782d4",
+          "7f7fa2b892b1",
+          "30f3c2403f26",
+          "12d141c21872",
+          "e0f312e9b2e9",
+          "747869768deb",
+          "8429b442c5a6",
+          "fb536b3f9634",
+          "396fe37e72cf",
+          "884cdc7eefd9",
+          "276495471eb7",
+          "fd9b26a56d42",
+          "6e572775f45a",
+          "7fff5f8a27c9",
+          "dc39b96932fb",
+          "9b17fcf36e86",
+          "22a07e719f0a",
+          "3be448159c7a",
+          "44eac8566c68"
+        ],
+        "revision": 0,
+        "termination": "Either party may terminate for convenience on 30 days' written notice; Nordwind then pays accepted milestones plus the milestone in progress pro rata to the share of story points whose acceptance criteria are demonstrated. For material breach, termination requires written notice and a 30-day cure period (10 days for payment default); no cure period applies to insolvency, fraud, wilful misconduct, breach of confidentiality or a repeated breach of the same obligation after prior notice. On termination the Vendor returns or deletes Nordwind data and personal data within 10 Business Days at Nordwind's choice and hands over the work product; confidentiality survives for five years and indefinitely for trade secrets and personal data.",
+        "title": "Statement of Work \u2014 Operations Analytics Dashboard \u2014 Nordwind Logistics GmbH",
+        "total_value_usd": null,
+        "vendor_name": "SOWSprint Delivery Team"
+      },
+      "audit": {
+        "passed": false,
+        "quality_score": 0.2,
+        "hallucination_score": 0.0,
+        "grounding_ratio": 0.7619,
+        "summary": "All cited IDs exist in the evidence. The draft nevertheless has material pre-signature gaps in hypercare terms, DPIA safeguards, party identification and the incorporated acceptance schedule.",
+        "findings": [
+          {
+            "category": "commercial_risk",
+            "severity": "high",
+            "location": "22",
+            "description": "Hypercare duration, Severity 2 response and fix times, and service-credit rates and cap remain blank. If signed as presented, the parties could dispute the duration and value of the post-acceptance support remedy.",
+            "evidence": "Clause 22.2 contains five [\u25cf] values and says the SOW must not be signed while they remain blank.",
+            "remediation": "Obtain party agreement on every bracketed value, insert the agreed figures in clause 22.2, and reconcile the hypercare summaries before signature.",
+            "target_node": "legal"
+          },
+          {
+            "category": "compliance_gap",
+            "severity": "medium",
+            "location": "13",
+            "description": "The DPIA gate permits processing once the DPIA is signed, even if it identifies high residual risk requiring prior supervisory consultation. The listed DPIA contents also omit the necessity and proportionality assessment.",
+            "evidence": "Evidence 3be448159c7a requires consultation before processing where the assessment indicates high residual risk; 44eac8566c68 identifies necessity and proportionality as DPIA content.",
+            "remediation": "Require the DPIA to assess necessity and proportionality. If it identifies high residual risk, keep affected processing blocked pending required prior supervisory consultation and resolution of the applicable conditions; record the outcome before clearing the gate.",
+            "target_node": "legal"
+          },
+          {
+            "category": "ambiguity",
+            "severity": "medium",
+            "location": "1; vendor_name",
+            "description": "The vendor is identified only as the 'SOWSprint Delivery Team'. The draft does not establish whether that is a legal entity or identify the person or entity against which obligations can be enforced.",
+            "evidence": "Clause 1.12: 'Vendor' is the SOWSprint Delivery Team.",
+            "remediation": "Replace the team name with the vendor's verified legal name, entity type, registration details and registered address, and provide an authorised signature block.",
+            "target_node": "legal"
+          },
+          {
+            "category": "commercial_risk",
+            "severity": "high",
+            "location": "7; 25",
+            "description": "The draft says Schedule 1 is attached and incorporates its story-level criteria and points, but no Schedule 1 is included in the draft SOW. Without it, milestone acceptance and the termination payment formula could be disputed.",
+            "evidence": "Clause 7.1 makes Schedule 1 the source of milestone criteria; clause 25.1 uses its story points for pro rata payment.",
+            "remediation": "Attach and incorporate the complete agreed blueprint as Schedule 1, including version, story criteria and points, and resolve conflicts with the operative clauses before signature.",
+            "target_node": "legal"
+          },
+          {
+            "category": "scope_drift",
+            "severity": "medium",
+            "location": "19; 19; Schedule 1 GOV-2 and PLAT-2",
+            "description": "The SOW expressly permits record-level staging fields in the dictionary, while blueprint GOV-2 requires zero fields below DC level in the signed dictionary. The SOW's precedence rule resolves which text controls but leaves an incorporated acceptance criterion inconsistent with the permitted design.",
+            "evidence": "Clause 19.4 requires a staging-fields section; GOV-2 requires that zero fields below DC level be listed in the dictionary.",
+            "remediation": "Agree and document a change to Schedule 1 that distinguishes permitted staging fields from published dimensions, and align the dictionary and schema acceptance tests with the resulting privacy controls.",
+            "target_node": "architect"
+          },
+          {
+            "category": "ambiguity",
+            "severity": "medium",
+            "location": "7; 22; payment_schedule M4",
+            "description": "Clause 7.4 and the M4 payment trigger require an actually signed Hypercare Terms Document, but clause 22.2 treats that condition as met if Nordwind withholds signature of an accurate plan. The parties could disagree whether M4 and the final invoice are due.",
+            "evidence": "Clause 7.4 excludes the document's signature from deemed acceptance; clause 22.2 treats the M4 condition as met without that signature.",
+            "remediation": "Choose one rule for the Hypercare Terms Document, obtain party agreement, and make clauses 7.4 and 22.2, the M4 trigger and blueprint HO-2 consistent with it.",
+            "target_node": "legal"
+          },
+          {
+            "category": "ambiguity",
+            "severity": "medium",
+            "location": "7; 22",
+            "description": "Hypercare starts on the M4 acceptance certificate date, but the deemed-acceptance procedure does not require a certificate to be issued or specify its date. A non-response could therefore leave the support period and credit measurements in dispute.",
+            "evidence": "Clause 7.3 permits deemed acceptance; clauses 7.7 and 22.1 start hypercare on the M4 acceptance certificate date.",
+            "remediation": "State that, on deemed M4 acceptance, hypercare starts on the date deemed acceptance takes effect, and require that date to be recorded in a certificate or written notice.",
+            "target_node": "legal"
+          },
+          {
+            "category": "ambiguity",
+            "severity": "medium",
+            "location": "data_protection; executive_summary; 12",
+            "description": "The summaries say the vendor processes only user identifiers and access logs as personal data, whereas clause 12 also permits transient processing of employee, driver and customer data. The conflicting descriptions could affect reliance on the agreed processing scope.",
+            "evidence": "The data_protection summary says 'In-Scope Personal Data only'; clause 12.1 includes Transient Personal Data in Covered Personal Data.",
+            "remediation": "Revise the summaries and compliance notes to disclose the transient categories and their in-memory deletion controls consistently with clause 12 and the DPIA.",
+            "target_node": "legal"
+          }
+        ],
+        "degraded": false,
+        "degradation_reason": "",
+        "dismissed": [
+          "global: judge reported 'draft' missing, but the document covers it (matched: service)"
+        ],
+        "raw_quality_score": 0.38,
+        "measured_grounding": 0.7619,
+        "judge_grounding_estimate": 1.0,
+        "checked_clauses": 26,
+        "unsupported_citations": [],
+        "repair_instructions": [
+          "Complete and agree all hypercare values before signature.",
+          "Strengthen the DPIA gate for high residual risk and complete its required assessment contents.",
+          "Identify the vendor's contracting legal entity and authorised signatory.",
+          "Attach the agreed Schedule 1 and reconcile its acceptance criteria with the SOW.",
+          "Add the Warranties and Service Levels template clause.",
+          "Resolve hypercare signature and deemed-acceptance start-date conflicts.",
+          "Align the personal-data summaries with transient processing."
+        ],
+        "attempt": 0
+      },
+      "cost_usd": 0.672582,
+      "calls": 3,
+      "prompt_tokens": 116149,
+      "completion_tokens": 17621,
+      "budget_usd": 3.5,
+      "within_budget": true,
+      "actual_models_by_node": {
+        "legal": {
+          "claude-opus-5-5": 2
+        },
+        "critic": {
+          "gpt-6.1-terra": 1
+        }
+      },
+      "providers_by_node": {
+        "legal": {
+          "anthropic": 2
+        },
+        "critic": {
+          "openai": 1
+        }
+      },
+      "input_sha256": {
+        "instruction": "23632aa263cc62f725230f0f5420359c8b2cac74a267d6c0d4eb559a2af5507b",
+        "initial_document": "130a15602635a967789c50bf9badda6b3c7556986c1ea62857559d09244b5d3d",
+        "critique": "335bc24dda9249d045056dfb3b4e4bdf6fe7ca00b7c81f96ceb9112bc4b71ace",
+        "blueprint": "d26ed4165ae7856e981e4588a63908fdcd3aa4745c30e2b69e0bd34460227105",
+        "scope": "d4326163da26816fdcd699a43f47f03f73e97d05657a864466f71d809d64057f",
+        "evidence": "ec06967111eefc01e943e454e41f7fec99ebc7758cc36002ddbc37720f94f143",
+        "jurisdiction": "9170a8b2fb3234baa721bf8b3de5935d8d160f6f987215b83b07a49a403e5e74",
+        "derived_critique": "21ae7c82243bac73d30c206ada3688a0d4584674b4521da22d9272270a13cd04",
+        "derived_diff": "94d8b6b9e6808b552fe354d88cccfa263235968b633c138bb7431ec5cb0add2c"
+      },
+      "citation_repair": {
+        "applied": 4,
+        "rejected": 0,
+        "grounding_before": 0.5714,
+        "grounding_after": 0.7619,
+        "remaining_gaps": [
+          "3",
+          "5",
+          "19",
+          "21",
+          "24"
+        ]
+      },
+      "derived_critique": {
+        "removed_count": 1,
+        "removed_findings": [
+          {
+            "category": "scope_drift",
+            "description": "The approved blueprint defines 4 milestone(s) (M1, M2, M3, M4), but the document references M5, which do not exist in the blueprint.",
+            "evidence": "Deterministic check against the approved blueprint.",
+            "location": "milestones",
+            "remediation": "Remove every reference to M5 and map the affected obligations to the defined milestones M1, M2, M3, M4.",
+            "severity": "high",
+            "target_node": "legal"
+          }
+        ],
+        "reason": "deterministic conformance M5 false positive on an explicit exclusion (fixed in Phase 5.1; the historical finding is preserved in critique and is not counted as an LLM achievement)",
+        "historical_critique_sha256": "335bc24dda9249d045056dfb3b4e4bdf6fe7ca00b7c81f96ceb9112bc4b71ace",
+        "derived_critique_sha256": "21ae7c82243bac73d30c206ada3688a0d4584674b4521da22d9272270a13cd04"
+      }
+    }
+  ],
+  "derived_diff": {
+    "removed_count": 1,
+    "removed_findings": [
+      {
+        "category": "scope_drift",
+        "description": "The approved blueprint defines 4 milestone(s) (M1, M2, M3, M4), but the document references M5, which do not exist in the blueprint.",
+        "evidence": "Deterministic check against the approved blueprint.",
+        "location": "milestones",
+        "remediation": "Remove every reference to M5 and map the affected obligations to the defined milestones M1, M2, M3, M4.",
+        "severity": "high",
+        "target_node": "legal"
+      }
+    ],
+    "reason": "deterministic conformance M5 false positive on an explicit exclusion (fixed in Phase 5.1; the historical finding is preserved in critique and is not counted as an LLM achievement)",
+    "historical_critique_sha256": "335bc24dda9249d045056dfb3b4e4bdf6fe7ca00b7c81f96ceb9112bc4b71ace",
+    "derived_critique_sha256": "21ae7c82243bac73d30c206ada3688a0d4584674b4521da22d9272270a13cd04"
+  },
+  "total_cost_usd": 1.054434,
+  "total_cap_usd": 5.5
+}
