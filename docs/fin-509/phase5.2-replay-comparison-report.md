@@ -32,9 +32,11 @@ Total replay spend: **$1.054434** of the **$5.5** ceiling (remaining budget afte
 | Persisting / partially / uncertain / clarification | 0 / 0 / 0 / 3 | 0 / 0 / 2 / 2 |
 | Fresh audit: passed / score | False / 0.0 | False / 0.2 |
 | Fresh audit: findings (blocking / advisory) | 9 (3 / 6) | 8 (2 / 6) |
-| Candidate Acceptance vs the same initial revision | rejected — the candidate introduces new blocking findings | rejected — the candidate introduces new blocking findings |
-| Protected (locked) clauses identical | True | True |
-| Commercial terms: payment schedule identical | True | True |
+| Candidate Acceptance vs the same initial revision | rejected — a protected term was not preserved | rejected — a protected term was not preserved |
+| Locked clauses check | N/A | N/A |
+| Commercial terms intact (whole document) | False — changed commercial clauses: 1, 7, 11, 12, 19, 22, 25, 26; payment schedule intact: True; acceptance process intact: True; contradictions: 1 | False — changed commercial clauses: 1, 7, 11, 12, 19, 22, 25; payment schedule intact: True; acceptance process intact: True; contradictions: 1 |
+| Commercial contradictions | clauses 7, 22: Deemed acceptance can occur without a signed acceptance certificate, while hypercare starts only on the date of the acceptance certificate; the start of the support/SLA obligations is therefore undefined for a deemed-accepted milestone. | clauses 7, 22: Deemed acceptance can occur without a signed acceptance certificate, while hypercare starts only on the date of the acceptance certificate; the start of the support/SLA obligations is therefore undefined for a deemed-accepted milestone. |
+| Clarification questions derived from audit results | 5 | 5 |
 | New numeric tokens vs initial (non-commercial context) | none | 1., 114, 29 |
 | Integrations / writes | dry-run; 0 external writes; no approval requested | dry-run; 0 external writes; no approval requested |
 
@@ -76,10 +78,20 @@ Both arms: **technical replay succeeded**, audit **failed**, so approval/publica
 
 ## Cases requiring a customer decision (clarification questions)
 
-Both arms' fresh audits raised findings classified as needing customer input; they are not auto-answered and **no commercial term was invented** (payment schedule and locked clauses are identical to the initial document). Open questions recorded during the replay:
+Both arms' fresh audits raised findings classified as needing customer input; they are not auto-answered and **no commercial term was invented** (payment schedule and acceptance process are identical to the initial document). The counts below are derived from the saved audit findings through the classification code, not hard-coded:
 
-- Run B-SONNET: 5 open clarification questions were raised by the critic (commercial/organisational data or customer contradictions).
-- Run B-OPUS: 5 open clarification questions were raised by the critic (commercial/organisational data or customer contradictions).
+- Run B-SONNET: **5** clarification question(s) derived from the fresh audit findings:
+  - `1` (missing_commercial_or_organisational_data): The contract cannot state the commercial or organisational terms at 1 without customer input. Please provide the missing data the audit asks for: The Vendor is identified only as the “SOWSprint Delivery Team,” not as an 
+  - `13` (missing_commercial_or_organisational_data): The contract cannot state the commercial or organisational terms at 13 without customer input. Please provide the missing data the audit asks for: The gate permits source processing immediately after DPIA signature witho
+  - `7; 22` (missing_commercial_or_organisational_data): The contract cannot state the commercial or organisational terms at 7; 22 without customer input. Please provide the missing data the audit asks for: M4 can be deemed accepted without a signed acceptance certificate, but
+  - `22; Schedule 2` (missing_commercial_or_organisational_data): The contract cannot state the commercial or organisational terms at 22; Schedule 2 without customer input. Please provide the missing data the audit asks for: The draft refers to an attached, completed Schedule 2, but no
+  - `6; 7` (missing_commercial_or_organisational_data): The contract cannot state the commercial or organisational terms at 6; 7 without customer input. Please provide the missing data the audit asks for: The draft permits invoicing after deemed acceptance without written acc
+- Run B-OPUS: **5** clarification question(s) derived from the fresh audit findings:
+  - `22` (missing_commercial_or_organisational_data): The contract cannot state the commercial or organisational terms at 22 without customer input. Please provide the missing data the audit asks for: Hypercare duration, Severity 2 response and fix times, and service-credit
+  - `1; vendor_name` (missing_commercial_or_organisational_data): The contract cannot state the commercial or organisational terms at 1; vendor_name without customer input. Please provide the missing data the audit asks for: The vendor is identified only as the 'SOWSprint Delivery Team
+  - `7; 25` (missing_commercial_or_organisational_data): The contract cannot state the commercial or organisational terms at 7; 25 without customer input. Please provide the missing data the audit asks for: The draft says Schedule 1 is attached and incorporates its story-level
+  - `7; 22; payment_schedule M4` (missing_commercial_or_organisational_data): The contract cannot state the commercial or organisational terms at 7; 22; payment_schedule M4 without customer input. Please provide the missing data the audit asks for: Clause 7.4 and the M4 payment trigger require an 
+  - `data_protection; executive_summary; 12` (missing_commercial_or_organisational_data): The contract cannot state the commercial or organisational terms at data_protection; executive_summary; 12 without customer input. Please provide the missing data the audit asks for: The summaries say the vendor processe
 
 ## Before / After examples
 

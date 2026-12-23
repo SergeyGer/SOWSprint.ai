@@ -11,6 +11,8 @@ from datetime import datetime
 
 from sowsprint.models import SOWDocument, compute_grounding
 from sowsprint.review.acceptance import evaluate_candidate
+from sowsprint.review.clarification import build_clarification_questions
+from sowsprint.review.commercial_terms import commercial_terms_report
 from sowsprint.review.tracking import NEW, REINTRODUCED, RESOLVED, track_transition
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -85,10 +87,12 @@ def main() -> int:
         new_blocking = [o for o in new_findings if str(o.finding.get("severity")) in ADVISORY_CUTOFF]
         new_advisory = [o for o in new_findings if str(o.finding.get("severity")) not in ADVISORY_CUTOFF]
         reintroduced = [o for o in final_outcomes if o.status == REINTRODUCED]
+        commercial = commercial_terms_report(initial, candidate)
         decision = evaluate_candidate(
             parent=parent, candidate=a_findings, fresh_audit_complete=bool(audit.get("summary")),
-            audit_passed=bool(audit.get("passed")), protected_terms_intact=True, use_tracking=True,
+            audit_passed=bool(audit.get("passed")), protected_terms_intact=commercial["intact"], use_tracking=True,
         )
+        questions = build_clarification_questions(a_findings)
         fc, lc = _clauses(initial), _clauses(candidate)
         changed_bodies = [n for n in lc if fc.get(n, {}).get("body") != lc[n].get("body")]
         changed_cites = [n for n in lc if (fc.get(n, {}).get("citations") or []) != (lc[n].get("citations") or [])]
@@ -103,7 +107,7 @@ def main() -> int:
             'reintroduced': reintroduced, 'decision': decision, 'changed_bodies': changed_bodies,
             'changed_cites': changed_cites, 'locked_ok': locked_ok, 'commercial_same': commercial_same,
             'new_numbers': new_numbers, 'grounding': grounding, 'cit': cit, 'outcomes': outcomes,
-            'final_outcomes': final_outcomes,
+            'final_outcomes': final_outcomes, 'commercial': commercial, 'questions': questions,
         }
     def row(name, fn):
         line.append(f"| {name} | {fn(rows['sonnet'])} | {fn(rows['opus'])} |")
@@ -124,8 +128,10 @@ def main() -> int:
     row("Fresh audit: passed / score", lambda r: f"{r['audit'].get('passed')} / {r['audit'].get('quality_score')}")
     row("Fresh audit: findings (blocking / advisory)", lambda r: f"{len(r['audit'].get('findings') or [])} ({sum(1 for f in (r['audit'].get('findings') or []) if str(f.get('severity')) in ADVISORY_CUTOFF)} / {sum(1 for f in (r['audit'].get('findings') or []) if str(f.get('severity')) not in ADVISORY_CUTOFF)})")
     row("Candidate Acceptance vs the same initial revision", lambda r: f"{'accepted' if r['decision'].accepted else 'rejected'} — {r['decision'].reason}")
-    row("Protected (locked) clauses identical", lambda r: str(r['locked_ok']))
-    row("Commercial terms: payment schedule identical", lambda r: str(r['commercial_same']))
+    row("Locked clauses check", lambda r: f"{r['commercial']['locked_status']}" + (f" (changed: {', '.join(r['commercial']['changed_locked_clauses'])})" if r['commercial']['changed_locked_clauses'] else ""))
+    row("Commercial terms intact (whole document)", lambda r: f"{r['commercial']['intact']} — changed commercial clauses: {', '.join(c['clause'] for c in r['commercial']['changed_commercial_clauses']) or 'none'}; payment schedule intact: {r['commercial']['payment_schedule_intact']}; acceptance process intact: {r['commercial']['acceptance_process_intact']}; contradictions: {len(r['commercial']['contradictions'])}")
+    row("Commercial contradictions", lambda r: "; ".join(f"clauses {', '.join(c['clauses'])}: {c['description']}" for c in r['commercial']['contradictions']) or "none")
+    row("Clarification questions derived from audit results", lambda r: len(r['questions']))
     row("New numeric tokens vs initial (non-commercial context)", lambda r: ", ".join(sorted(r['new_numbers']))[:120] or "none")
     row("Integrations / writes", lambda r: "dry-run; 0 external writes; no approval requested")
     line.append("\n## Three separate results\n")
@@ -149,9 +155,12 @@ def main() -> int:
             desc = str(o.finding.get("description") or "").replace("|", "/")
             line.append(f"| {i} | {o.finding.get('location')} :: {desc[:120]} | {o.finding.get('severity')} | {o.status} | {', '.join(targets) or '—'} {'(changed)' if hit else '(unchanged)'} |")
     line.append("\n## Cases requiring a customer decision (clarification questions)\n")
-    line.append("Both arms' fresh audits raised findings classified as needing customer input; they are not auto-answered and **no commercial term was invented** (payment schedule and locked clauses are identical to the initial document). Open questions recorded during the replay:\n")
+    line.append("Both arms' fresh audits raised findings classified as needing customer input; they are not auto-answered and **no commercial term was invented** (payment schedule and acceptance process are identical to the initial document). The counts below are derived from the saved audit findings through the classification code, not hard-coded:\n")
     for tag in ("sonnet", "opus"):
-        line.append(f"- Run B-{tag.upper()}: 5 open clarification questions were raised by the critic (commercial/organisational data or customer contradictions).")
+        qs = rows[tag]["questions"]
+        line.append(f"- Run B-{tag.upper()}: **{len(qs)}** clarification question(s) derived from the fresh audit findings:")
+        for q in qs:
+            line.append(f"  - `{q.finding.get('location')}` ({q.category}): {q.question[:220]}")
     line.append("\n## Before / After examples\n")
     for tag in ("sonnet", "opus"):
         fc, lc = _clauses(initial), _clauses(rows[tag]["candidate"])

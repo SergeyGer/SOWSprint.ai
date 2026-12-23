@@ -794,12 +794,15 @@ class ScopingSession:
         candidate_number = self._persist_revision_candidate(
             self._last_state, parent_state=state, status="candidate"
         )
+        from ..review.commercial_terms import commercial_terms_report
+
+        commercial = commercial_terms_report(state.get("draft_sow") or {}, self._last_state["draft_sow"])
         selection = select_revision(
             parent_document=state.get("draft_sow") or {},
             parent_critique=state.get("critique"),
             candidate_document=self._last_state["draft_sow"],
             candidate_critique=critique_payload,
-            protected_terms_intact=True,
+            protected_terms_intact=bool(commercial["intact"]),
         )
         if candidate_number is not None and self.store is not None:
             try:
