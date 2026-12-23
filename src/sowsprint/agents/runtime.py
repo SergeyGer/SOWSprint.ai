@@ -1144,6 +1144,17 @@ class ScopingSession:
 
     # ------------------------------------------------------------------ inspection
     @property
+    def working_revision_number(self) -> int:
+        """Canonical 1-based revision number of the current working document (store row number)."""
+        document = dict(self.state).get("draft_sow") or {}
+        if self.store is not None:
+            try:
+                return int(self.store.working_revision_number(self.run_id, document))
+            except Exception:
+                pass
+        return max(1, int(document.get("revision") or 0) + 1)
+
+    @property
     def state(self) -> GraphState:
         """Latest graph state snapshot."""
         if not self._last_state:
