@@ -369,6 +369,8 @@ class SOWDocument(BaseModel):
     termination: str = ""
     data_protection: str = ""
     intellectual_property: str = ""
+    #: Schedules/annexes attached to this SOW (Phase 5.3): the same set is given to Critic, Workspace and Export.
+    schedules: list[dict[str, Any]] = Field(default_factory=list)
     retrieved_evidence_ids: list[str] = Field(default_factory=list)
     revision: int = Field(default=0, ge=0, description="Incremented by each revision.")
     generated_at: datetime = Field(default_factory=datetime.utcnow)

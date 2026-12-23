@@ -650,6 +650,16 @@ class AgentNodes:
                 return self._halt(state, exc, "legal")
             except Exception as exc:
                 log.warning("legal.citation_repair_failed", error=str(exc))
+        # Deterministic completeness (Phase 5.3): attach Schedule 1 from the approved delivery blueprint when the
+        # document references it; other missing schedules stay missing and are reported by the critic.
+        try:
+            from ..review.completeness import attach_generated_schedules
+
+            enriched = attach_generated_schedules(sow.model_dump(mode="json"), blueprint_payload)
+            if enriched.get("schedules") != (sow.model_dump(mode="json").get("schedules") or []):
+                sow = SOWDocument.model_validate(enriched)
+        except Exception as exc:
+            log.warning("legal.schedule_attachment_failed", error=str(exc))
         duration = (time.perf_counter() - started) * 1000.0
         return {
             "draft_sow": sow.model_dump(mode="json"),
@@ -1122,6 +1132,9 @@ class AgentNodes:
             deterministic = check_blueprint_conformance(
                 state.get("draft_sow") or {}, state.get("blueprint") or {}
             )
+            from ..review.completeness import schedule_completeness_findings
+
+            deterministic = list(deterministic) + schedule_completeness_findings(state.get("draft_sow") or {})
             known_findings = {(f.category.value, f.location, f.description) for f in report.findings}
             added = 0
             for item in deterministic:
