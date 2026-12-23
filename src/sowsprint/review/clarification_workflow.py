@@ -21,6 +21,7 @@ from .clarification import build_clarification_questions, classify_finding
 
 DEFAULT_DB = "data/clarifications.db"
 OPEN = "open"
+PARTIAL = "partially_answered"
 ANSWERED = "answered"
 
 
@@ -121,13 +122,15 @@ class ClarificationStore:
         return [self._row(row) for row in rows]
 
     def open_requests(self, run_id: str) -> list[ClarificationRequest]:
-        return [r for r in self.list_requests(run_id) if r.status == OPEN]
+        """Open and partially answered questions: both continue to block approval and automatic repair."""
+        return [r for r in self.list_requests(run_id) if r.status in (OPEN, PARTIAL)]
 
     def all_open(self) -> list[ClarificationRequest]:
         """Every open question across runs, oldest first (Workspace list)."""
         with self._lock:
             rows = self._db.execute(
-                "SELECT * FROM clarification_requests WHERE status = ? ORDER BY created_at, request_id", (OPEN,)
+                "SELECT * FROM clarification_requests WHERE status IN (?, ?) ORDER BY created_at, request_id",
+                (OPEN, PARTIAL),
             ).fetchall()
         return [self._row(row) for row in rows]
 
@@ -139,8 +142,11 @@ class ClarificationStore:
             ).fetchall()
         return [row["run_id"] for row in rows]
 
-    def answer(self, request_id: str, answer: str, *, answered_by: str = "") -> ClarificationRequest:
-        """Store the customer's answer verbatim; an empty answer is refused, never invented."""
+    def answer(self, request_id: str, answer: str, *, answered_by: str = "", complete: bool = True) -> ClarificationRequest:
+        """Store the customer's answer verbatim; an empty answer is refused, never invented.
+
+        ``complete=False`` stores a partially answered question: it remains open for approval and automatic repair.
+        """
         text = str(answer or "").strip()
         if not text:
             raise ValueError("a clarification answer cannot be empty")
@@ -153,7 +159,7 @@ class ClarificationStore:
             self._db.execute(
                 "UPDATE clarification_requests SET status = ?, answer = ?, answered_by = ?, answered_at = ? "
                 "WHERE request_id = ?",
-                (ANSWERED, text, answered_by, _now(), request_id),
+                (ANSWERED if complete else PARTIAL, text, answered_by, _now(), request_id),
             )
             self._db.commit()
             updated = self._db.execute(
