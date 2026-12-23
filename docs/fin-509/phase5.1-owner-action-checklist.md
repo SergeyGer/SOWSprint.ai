@@ -6,23 +6,25 @@ tree and history are clean; the six attached Phase 5.1 controls and the 14 repla
 
 ## 1. Rotate the credentials exposed in the published configuration dump
 
-The four pre-rewrite attempt JSON files under `docs/fin-509/` carried a settings dump with `auth_users` (password
-hashes), `jira_email` and `notion_parent_page_id`. The files are scrubbed in the current tree and removed from the
-rewritten history, but the values must be treated as compromised until rotated.
+The four pre-rewrite attempt JSON files under `docs/fin-509/` carried a settings dump with **`auth_users` (password
+hashes), `jira_email` and `notion_parent_page_id` only**. Provider API keys and tokens were **not** in the published
+files: the recorder filtered keys containing `key`, `token`, `secret`, `password` or `url`. Rotation of the provider
+keys below is precautionary hygiene (the keys existed in the same settings object), not a confirmed exposure; the
+values known to be exposed are the auth-user hashes, the Jira account email and the Notion parent page id.
 
-| Secret | Where to rotate | Done |
+| Secret | Exposure status | Where to rotate | Done |
 |---|---|---|
-| `SOWSPRINT_OPENAI_API_KEY` | OpenAI dashboard | [ ] |
-| `SOWSPRINT_ANTHROPIC_API_KEY` | Anthropic console | [ ] |
-| `SOWSPRINT_GROQ_API_KEY` | Groq console | [ ] |
-| `SOWSPRINT_GEMINI_API_KEY` | Google AI Studio | [ ] |
-| `SOWSPRINT_COHERE_API_KEY` | Cohere dashboard | [ ] |
-| `SOWSPRINT_QDRANT_API_KEY` | Qdrant Cloud | [ ] |
-| `SOWSPRINT_WHISPER_API_KEY` | provider console | [ ] |
-| `SOWSPRINT_JIRA_API_TOKEN` (+ `jira_email`) | Atlassian API tokens; verify the account email | [ ] |
-| `SOWSPRINT_NOTION_API_KEY` (+ `notion_parent_page_id`) | Notion integrations; verify the parent page id | [ ] |
-| `SOWSPRINT_AUTH_USERS` local password hashes | replace with new hashes; force re-login | [ ] |
-| `SOWSPRINT_AUTH_API_KEYS` local API keys | revoke and reissue | [ ] |
+| `SOWSPRINT_OPENAI_API_KEY` | not in published JSON (precautionary) | OpenAI dashboard | [ ] |
+| `SOWSPRINT_ANTHROPIC_API_KEY` | not in published JSON (precautionary) | Anthropic console | [ ] |
+| `SOWSPRINT_GROQ_API_KEY` | not in published JSON (precautionary) | Groq console | [ ] |
+| `SOWSPRINT_GEMINI_API_KEY` | not in published JSON (precautionary) | Google AI Studio | [ ] |
+| `SOWSPRINT_COHERE_API_KEY` | not in published JSON (precautionary) | Cohere dashboard | [ ] |
+| `SOWSPRINT_QDRANT_API_KEY` | not in published JSON (precautionary) | Qdrant Cloud | [ ] |
+| `SOWSPRINT_WHISPER_API_KEY` | not in published JSON (precautionary) | provider console | [ ] |
+| `SOWSPRINT_JIRA_API_TOKEN` (+ `jira_email`) | **jira_email exposed**; token not in JSON (precautionary) | Atlassian API tokens; verify the account email | [ ] |
+| `SOWSPRINT_NOTION_API_KEY` (+ `notion_parent_page_id`) | **parent page id exposed**; API key not in JSON (precautionary) | Notion integrations; verify the parent page id | [ ] |
+| `SOWSPRINT_AUTH_USERS` local password hashes | **exposed** | replace with new hashes; force re-login | [ ] |
+| `SOWSPRINT_AUTH_API_KEYS` local API keys | not in published JSON (precautionary) | revoke and reissue | [ ] |
 
 After rotation: restart the app, invalidate sessions, update `.env` (never commit it), and confirm no old key is used
 by checking provider audit logs. The local rotation helper can generate new `auth_users`/`auth_api_keys` hashes and
