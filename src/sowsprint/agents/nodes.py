@@ -1199,6 +1199,28 @@ class AgentNodes:
         repair_target = self._repair_target(
             report, attempt + 1, _content_digest(state), state.get("repair_history") or []
         )[0]
+        clarification_payloads: list[dict[str, Any]] = []
+        try:
+            from ..review.acceptance import finding_key
+            from ..review.clarification_workflow import ClarificationStore, question_payloads
+
+            run_id_for_clar = str(state.get("run_id") or self.session_id)
+            findings_json = report.model_dump(mode="json").get("findings") or []
+            store_clar = ClarificationStore()
+            try:
+                store_clar.requests_from_findings(run_id_for_clar, findings_json,
+                                                  [finding_key(f) for f in findings_json])
+                open_clar = store_clar.open_requests(run_id_for_clar)
+            finally:
+                store_clar.close()
+            if open_clar:
+                clarification_payloads = question_payloads(open_clar)
+                # Stop automatic repair while the customer's answer is outstanding, rather than inventing terms.
+                repair_target = ""
+                log.warning("critic.clarification_required", run_id=run_id_for_clar,
+                            open_questions=len(clarification_payloads))
+        except Exception as exc:
+            log.warning("critic.clarification_workflow_failed", error=str(exc))
         update: dict[str, Any] = {
             "critique": report.model_dump(mode="json"),
             "critique_attempts": attempt + 1,
@@ -1237,6 +1259,8 @@ class AgentNodes:
             ],
             "cost": _cost_snapshot(self.session_id),
         }
+        if clarification_payloads:
+            update["pending_questions"] = clarification_payloads
         if not candidate_accepted and repair_target and repair_base:
             log.warning("critic.repair_from_last_accepted", base_revision=repair_base.get("revision"))
             update["draft_sow"] = repair_base
@@ -1361,6 +1385,16 @@ class AgentNodes:
             }
         )
         approved = bool(decision)
+        # Open clarification questions block approval and publication until the customer answers (Phase 5.1 P1.1).
+        try:
+            from ..review.clarification_workflow import clarification_blocks_approval
+
+            if clarification_blocks_approval(run_id):
+                log.warning("approval.clarification_open", run_id=run_id)
+                approved = False
+        except Exception as exc:
+            log.warning("approval.clarification_check_failed", run_id=run_id, error=str(exc))
+            approved = False
 
         current = _snapshot(state)
         try:

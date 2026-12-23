@@ -58,14 +58,18 @@ def _text(finding: dict) -> str:
 def classify_finding(finding: dict) -> Classification:
     """Classify a finding by the way it must be resolved; human categories are never auto-answered."""
     text = _text(finding)
-    if any(word in text for word in _CONTRADICTION_WORDS):
-        return Classification(finding, CUSTOMER_CONTRADICTION, True, "two requirements or clauses need a customer decision")
-    if any(word in text for word in _COMMERCIAL_WORDS):
+    category = str(finding.get("category") or "").strip().lower()
+    # Commercial data and contradictions that need the customer come first: they must never be auto-answered.
+    if category == "commercial_risk" or any(word in text for word in _COMMERCIAL_WORDS):
         return Classification(finding, MISSING_COMMERCIAL_OR_ORG_DATA, True, "the required commercial or organisational data is not in the brief")
     if any(word in text for word in _SOURCE_WORDS):
         return Classification(finding, INSUFFICIENT_SOURCES, False, "a document statement lacks supporting evidence")
     if any(word in text for word in _BLUEPRINT_WORDS):
         return Classification(finding, BLUEPRINT_ERROR, False, "the defect is in the blueprint the document follows")
+    # A scope-drift finding that "contradicts the approved plan" is a document defect against the blueprint, not a
+    # customer contradiction; only consistency/commercial findings can require a customer decision.
+    if category != "scope_drift" and any(word in text for word in _CONTRADICTION_WORDS):
+        return Classification(finding, CUSTOMER_CONTRADICTION, True, "two requirements or clauses need a customer decision")
     return Classification(finding, AUTO_FIXABLE_DOCUMENT, False, "a document defect the repair loop can correct")
 
 

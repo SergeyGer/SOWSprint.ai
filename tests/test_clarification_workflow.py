@@ -73,3 +73,24 @@ def test_workspace_queries_list_all_open_questions_and_answered_runs(tmp_path) -
     assert store.answered_run_ids() == ["run-ws"]
     assert len(store.open_requests("run-ws")) == 0 and store.all_open()[0].run_id == "run-other"
     store.close()
+
+
+def test_open_questions_stop_repair_and_block_approval_until_answered(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("SOWSPRINT_CLARIFICATION_DB", str(tmp_path / "clarifications.db"))
+    from sowsprint.review.clarification_workflow import (
+        clarification_blocks_approval,
+        open_questions_for,
+        question_payloads,
+    )
+
+    store = ClarificationStore(tmp_path / "clarifications.db")
+    created = store.requests_from_findings("run-gate", [PAYMENT, DOC])
+    assert clarification_blocks_approval("run-gate") is True
+    assert clarification_blocks_approval("run-other") is False
+    open_now = open_questions_for("run-gate")
+    assert len(open_now) == 1 and open_now[0].location == "Clause 5.2"
+    payload = question_payloads(open_now)[0]
+    assert payload["question"] and payload["why"] and payload["category"] == "missing_commercial_or_organisational_data"
+    store.answer(created[0].request_id, "Payment 40/60 agreed by the customer.", answered_by="Maya")
+    assert clarification_blocks_approval("run-gate") is False
+    store.close()

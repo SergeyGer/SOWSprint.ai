@@ -194,3 +194,26 @@ def clarification_gate(store: ClarificationStore, run_id: str, findings: list[di
         "auto_repair_findings": auto,
         "requires_customer_answer": bool(open_requests),
     }
+
+
+def open_questions_for(run_id: str, path: str | Path | None = None) -> list[ClarificationRequest]:
+    """Open questions for a run, read through a short-lived store connection."""
+    store = ClarificationStore(path)
+    try:
+        return store.open_requests(run_id)
+    finally:
+        store.close()
+
+
+def question_payloads(requests: list[ClarificationRequest]) -> list[dict]:
+    """JSON-serialisable question payloads for graph state and the Workspace."""
+    return [
+        {"request_id": r.request_id, "run_id": r.run_id, "finding_key": r.finding_key, "category": r.category,
+         "location": r.location, "question": r.question, "why": r.why, "status": r.status}
+        for r in requests
+    ]
+
+
+def clarification_blocks_approval(run_id: str, path: str | Path | None = None) -> bool:
+    """True while any clarification question for the run is unanswered."""
+    return bool(open_questions_for(run_id, path))
