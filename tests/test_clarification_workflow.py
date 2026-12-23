@@ -1,0 +1,64 @@
+"""Clarification Questions workflow: persist questions, customer answers, requirements addendum (Phase 5.1 P1.1)."""
+
+from __future__ import annotations
+
+from sowsprint.review.clarification_workflow import ClarificationStore, clarification_gate
+
+PAYMENT = {"location": "Clause 5.2", "description": "The payment schedule and commercial fee are missing.", "category": "completeness"}
+CONFLICT = {"location": "Clauses 4.2 and 9.3", "description": "The two clauses contradict each other on data retention.", "category": "consistency"}
+DOC = {"location": "Clause 9.1", "description": "The confidentiality definition is incomplete and lacks a survival period.", "category": "completeness"}
+
+
+def _store(tmp_path) -> ClarificationStore:
+    return ClarificationStore(tmp_path / "clarifications.db")
+
+
+def test_open_questions_are_persisted_with_reason_and_clause(tmp_path) -> None:
+    store = _store(tmp_path)
+    created = store.requests_from_findings("run-a", [PAYMENT, CONFLICT, DOC])
+    assert len(created) == 2
+    assert all(r.status == "open" and r.answer == "" for r in created)
+    assert {r.location for r in created} == {"Clause 5.2", "Clauses 4.2 and 9.3"}
+    assert all(r.question and r.why for r in created)
+    # no invented commercial values in the question
+    assert "EUR" not in created[0].question and "30 days" not in created[0].question
+    # persisted across a fresh store instance
+    reopened = ClarificationStore(tmp_path / "clarifications.db")
+    assert len(reopened.open_requests("run-a")) == 2
+    store.close()
+    reopened.close()
+
+
+def test_auto_repair_of_affected_conditions_stops_while_question_is_open(tmp_path) -> None:
+    store = _store(tmp_path)
+    gate = clarification_gate(store, "run-a", [PAYMENT, DOC])
+    assert gate["requires_customer_answer"] is True
+    assert len(gate["open"]) == 1
+    key = gate["open"][0].finding_key
+    assert store.auto_repair_allowed("run-a", key) is False
+    assert [f["location"] for f in gate["auto_repair_findings"]] == ["Clause 9.1"]
+
+
+def test_answer_is_stored_verbatim_and_unblocks_with_requirements_addendum(tmp_path) -> None:
+    store = _store(tmp_path)
+    request = store.requests_from_findings("run-a", [PAYMENT])[0]
+    answer = "Payment is 40% on signature and 60% on final acceptance; fees are EUR 120,000."
+    updated = store.answer(request.request_id, answer, answered_by="customer@nordwind.test")
+    assert updated.status == "answered" and updated.answer == answer
+    assert updated.answered_by == "customer@nordwind.test" and updated.answered_at
+    assert store.auto_repair_allowed("run-a", request.finding_key) is True
+    addendum = store.requirements_addendum("run-a")
+    assert "Customer clarifications" in addendum and answer in addendum and "Clause 5.2" in addendum
+    store.close()
+
+
+def test_empty_answer_is_refused_and_unknown_request_is_an_error(tmp_path) -> None:
+    import pytest
+
+    store = _store(tmp_path)
+    request = store.requests_from_findings("run-a", [CONFLICT])[0]
+    with pytest.raises(ValueError):
+        store.answer(request.request_id, "   ")
+    with pytest.raises(KeyError):
+        store.answer("clar-missing", "something")
+    store.close()
