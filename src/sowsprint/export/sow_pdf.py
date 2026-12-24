@@ -19,7 +19,23 @@ RULE = "#D1D5DB"
 SURFACE = "#F3F4F6"
 
 
-def render_sow_pdf(sow: SOWDocument, path: Path) -> Path:
+def revision_status_note(sow: dict | None, critique: dict | None) -> str:
+    """Status marker printed on the PDF so a working revision is never mistaken for an approved contract."""
+    revision = int((sow or {}).get("revision") or 0) + 1
+    if not isinstance(critique, dict) or "passed" not in critique:
+        audit = "not audited"
+    else:
+        audit = "PASS" if critique.get("passed") else "FAIL"
+    if audit == "PASS":
+        state = "audit passed — awaiting human approval; not published"
+    elif audit == "FAIL":
+        state = "audit failed — not approved; not published"
+    else:
+        state = "unverified — not approved; not published"
+    return f"Revision {revision} · Audit: {audit} · Status: {state}"
+
+
+def render_sow_pdf(sow: SOWDocument, path: Path, *, status_note: str = "") -> Path:
     """Write the Statement of Work as a print-ready PDF and return the path."""
     from reportlab.lib import colors
     from reportlab.lib.enums import TA_JUSTIFY
@@ -89,6 +105,8 @@ def render_sow_pdf(sow: SOWDocument, path: Path) -> Path:
             subtitle_style,
         )
     )
+    if status_note:
+        story.append(Paragraph(_esc(status_note), subtitle_style))
     story.append(Spacer(1, 7 * mm))
 
     story.append(Paragraph("Executive summary", heading_style))

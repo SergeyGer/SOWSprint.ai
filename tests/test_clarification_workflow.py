@@ -112,3 +112,26 @@ def test_a_partial_answer_keeps_the_question_open_for_repair_and_approval(tmp_pa
     assert complete.status == "answered" and clarification_blocks_approval("run-partial") is False
     assert "EUR 120,000" in store.requirements_addendum("run-partial")
     store.close()
+
+
+def test_partial_answer_survives_reload_and_keeps_approval_blocked(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("SOWSPRINT_CLARIFICATION_DB", str(tmp_path / "clarifications.db"))
+    from sowsprint.review.clarification_workflow import clarification_blocks_approval
+
+    first = ClarificationStore(tmp_path / "clarifications.db")
+    req = first.requests_from_findings("run-reload", [PAYMENT])[0]
+    first.answer(req.request_id, "Payment split 40/60; final fee pending.", complete=False, revision=1)
+    first.close()
+    reloaded = ClarificationStore(tmp_path / "clarifications.db")
+    records = reloaded.list_requests("run-reload")
+    assert len(records) == 1 and records[0].status == "partially_answered"
+    assert records[0].answer == "Payment split 40/60; final fee pending."
+    assert reloaded.auto_repair_allowed("run-reload", records[0].finding_key) is False
+    assert clarification_blocks_approval("run-reload") is True
+    assert reloaded.requirements_addendum("run-reload") == ""
+    reloaded.answer(req.request_id, "Payment 40/60; fees EUR 120,000.", complete=True, revision=1)
+    reloaded.close()
+    again = ClarificationStore(tmp_path / "clarifications.db")
+    assert again.list_requests("run-reload")[0].status == "answered"
+    assert clarification_blocks_approval("run-reload") is False
+    again.close()

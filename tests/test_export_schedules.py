@@ -26,3 +26,16 @@ def test_markdown_and_pdf_include_the_attached_schedule(tmp_path) -> None:
     assert "M1 — Foundation" in markdown and "GOV: Governance" in markdown
     pdf = render_sow_pdf(doc, tmp_path / "sow.pdf")
     assert pdf.exists() and pdf.stat().st_size > 0
+
+
+def test_pdf_status_marker_distinguishes_failed_passed_and_unaudited_revisions() -> None:
+    from sowsprint.export.sow_pdf import revision_status_note
+
+    assert revision_status_note({"revision": 1}, {"passed": False}) == (
+        "Revision 2 · Audit: FAIL · Status: audit failed — not approved; not published"
+    )
+    assert "Audit: PASS" in revision_status_note({"revision": 0}, {"passed": True})
+    assert "awaiting human approval; not published" in revision_status_note({"revision": 0}, {"passed": True})
+    assert "Audit: not audited" in revision_status_note({"revision": 0}, None)
+    pdf = render_sow_pdf(_doc(None), Path("/tmp/sow-status-test.pdf"), status_note=revision_status_note({"revision": 1}, {"passed": False}))
+    assert pdf.exists() and pdf.stat().st_size > 0
