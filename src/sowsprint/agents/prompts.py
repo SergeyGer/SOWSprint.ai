@@ -597,3 +597,12 @@ def build_citation_messages(draft: dict[str, Any], gaps: list[dict[str, Any]], e
         render_tagged("current_draft", draft),
     ]
     return [system(CITATION_SYSTEM), user("\n".join(blocks))]
+
+
+def build_targeted_revision_messages(
+    plan: dict[str, Any], current_document: dict[str, Any]
+) -> list[Message]:
+    """Prompt for the structured targeted revision path (Phase 5.6A); the authoritative plan is shared."""
+    from .targeted import build_targeted_revision_messages as _build
+
+    return _build(plan, current_document)
