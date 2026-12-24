@@ -646,6 +646,7 @@ class ScopingSession:
         *,
         lock: Sequence[str] = (),
         unlock: Sequence[str] = (),
+        repair_citations: bool = False,
     ) -> Iterator[StepEvent]:
         """Apply a targeted change to the current contract.
 
@@ -721,6 +722,23 @@ class ScopingSession:
             except Exception as exc:
                 log.warning("revision.latest_number_unavailable", error=str(exc))
         revised.revision = parent_number + 1
+
+        # Optional structured citation repair (Phase 5.5B): one bounded proposal over the evidence actually
+        # available in the restored state, checked for source overlap before any citation is applied.
+        if repair_citations:
+            from ..llm.base import BudgetExceededError, LLMError
+
+            try:
+                evidence_text = str(state.get("evidence") or "")
+                if evidence_text:
+                    revised, evidence_text = self.nodes._repair_citations(
+                        revised, evidence_text, str(state.get("jurisdiction", "EU")), state
+                    )
+                    state = {**state, "evidence": evidence_text}
+            except (BudgetExceededError, LLMError) as exc:
+                log.warning("revision.citation_repair_failed", run_id=self.run_id, error=str(exc))
+            except Exception as exc:
+                log.warning("revision.citation_repair_failed", run_id=self.run_id, error=f"{type(exc).__name__}: {exc}")
 
         diff = diff_sow(current, revised)
         duration = (time.perf_counter() - started) * 1000.0
