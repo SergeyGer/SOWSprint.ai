@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from sowsprint.export.sow_markdown import render_sow_markdown
 from sowsprint.export.sow_pdf import render_sow_pdf
 from sowsprint.models import SOWDocument
