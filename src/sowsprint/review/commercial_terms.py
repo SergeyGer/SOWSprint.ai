@@ -98,8 +98,14 @@ def commercial_terms_report(parent: dict, candidate: dict) -> dict:
         "locked_status": locked_status,
         "changed_locked_clauses": changed_locked,
         "payment_schedule_intact": payment_intact,
+        "total_value_intact": total_value_intact(parent, candidate),
         "acceptance_process_intact": acceptance_intact,
         "changed_commercial_clauses": changed_commercial,
         "contradictions": contradictions,
         "commercial_clause_numbers": sorted(set(parent_commercial) | set(candidate_commercial)),
     }
+
+
+def total_value_intact(parent: dict, candidate: dict) -> bool:
+    """The total contract value must never change through a clarification-driven revision."""
+    return parent.get("total_value_usd") == candidate.get("total_value_usd")

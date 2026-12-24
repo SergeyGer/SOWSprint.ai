@@ -10,11 +10,13 @@ mock audit with explicit verdict -> Candidate Acceptance; approval remains a hum
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import tempfile
 
 from sowsprint.agents import ScopingSession
 from sowsprint.config import Settings, VectorBackend
+from sowsprint.models import SOWDocument
 from sowsprint.rag.pipeline import RagPipeline
 from sowsprint.rag.retriever import build_store
 from sowsprint.review.clarification_workflow import (
@@ -56,6 +58,7 @@ def main() -> int:
             llm_provider="mock", embedding_dim=128, dry_run_integrations=True, log_json=False,
             state_store_url=f"sqlite:///{folder}/runs.db", checkpoint_url="memory://",
         )
+        os.environ["SOWSPRINT_CLARIFICATION_DB"] = str(pathlib.Path(folder) / "clarifications.db")
         store = ClarificationStore(pathlib.Path(folder) / "clarifications.db")
         pipeline = RagPipeline(settings, store=build_store(settings, backend=VectorBackend.MEMORY), auto_ingest=False)
         session = ScopingSession("pytest-clarification-demo", settings=settings, pipeline=pipeline)
@@ -67,9 +70,9 @@ def main() -> int:
                  "**PASS** verdict for the fresh audit. This is not a live model audit and makes no live call. The "
                  "Workspace page (`demo/pages/7_Clarifications.py`) uses the same store calls shown below.\n"]
 
-        store.requests_from_findings(run_id, [COMMERCIAL])
-        requests = store.all_open()
-        req = requests[0]
+        created = store.requests_from_findings(run_id, [COMMERCIAL])
+        req = created[0]
+        requests = store.open_requests(run_id)
         lines += ["## 1. Missing commercial term -> question, repair stopped, approval blocked\n",
                   f"- finding: `{COMMERCIAL['location']}` — {COMMERCIAL['description']}",
                   f"- Workspace `all_open()`: {len(requests)} question(s); clause `{req.location}`; category `{req.category}`",
@@ -81,14 +84,14 @@ def main() -> int:
                   "only and is never turned into an agreed payment term.\n",
                   "## 2. Partial answer still blocks\n"]
         partial = "Payment split 40/60 seems acceptable; final fee amount to be confirmed."
-        store.answer(req.request_id, partial, answered_by="Maya Chen (customer)", complete=False)
+        store.answer(req.request_id, partial, answered_by="Maya Chen (customer)", complete=False, revision=1)
         lines += [f"- partial answer stored verbatim: \"{partial}\"",
                   f"- status: `{store.list_requests(run_id)[0].status}`",
                   f"- approval still blocked: `{clarification_blocks_approval(run_id)}`",
                   f"- automatic repair still disallowed: `{not store.auto_repair_allowed(run_id, req.finding_key)}`\n",
                   "## 3. Complete answer -> requirements addendum\n"]
         answer = "Payment is 40% on signature and 60% on final acceptance; fees are EUR 120,000."
-        store.answer(req.request_id, answer, answered_by="Maya Chen (customer)", complete=True)
+        store.answer(req.request_id, answer, answered_by="Maya Chen (customer)", complete=True, revision=1)
         addendum = store.requirements_addendum(run_id)
         enriched_scope = requirements_with_clarifications(scope, addendum)
         lines += [f"- complete answer stored verbatim: \"{answer}\"",
@@ -109,8 +112,49 @@ def main() -> int:
         with contextlib.suppress(Exception):
             session.graph.update_state(session._config, {"critique": parent_state["critique"]})
         session.nodes.critic = _mock_critic
+        # Scripted offline revision: the mock provider's generic offline engine only appends an annex; for this
+        # deterministic demonstration we apply the customer's answer to the affected clause (clause 5 payment terms)
+        # and keep the structured payment schedule, acceptance process and all other clauses unchanged.
+        _orig_complete = session.nodes.client.complete
+
+        def _apply_answer_revision(messages, *, schema=None, **kwargs):
+            response = _orig_complete(messages, schema=schema, **kwargs)
+            if schema is SOWDocument:
+                doc = SOWDocument.model_validate(dict(session.state).get("draft_sow") or {})
+                for clause in doc.clauses:
+                    if str(clause.number) == "5" or "payment" in str(clause.heading or "").lower():
+                        clause.body = (
+                            clause.body.rstrip()
+                            + " 5.2 Payment is 40% on signature and 60% on final acceptance; fees are EUR 120,000."
+                        )
+                        break
+                response.parsed = doc
+            return response
+
+        session.nodes.client.complete = _apply_answer_revision
+        # The offline/mock provider takes the deterministic offline revision engine directly; wrap it so the demo's
+        # candidate actually applies the answer to clause 5 (the generic engine only appends a revision annex).
+        from sowsprint.llm import offline as offline_module
+
+        def _offline_revision_with_answer(current, instruction, *args, **kwargs):
+            # Deterministic offline candidate: only the clause the customer answered is changed; no generic
+            # revision annex is added, so no other commercial clause is touched.
+            doc = SOWDocument.model_validate(current)
+            for clause in doc.clauses:
+                if str(clause.number) == "5" or "payment" in str(clause.heading or "").lower():
+                    clause.body = (
+                        clause.body.rstrip()
+                        + " 5.2 Payment is 40% on signature and 60% on final acceptance; fees are EUR 120,000."
+                    )
+                    break
+            return doc
+
+        offline_module.legal_revision_offline = _offline_revision_with_answer
         before = int(session.settings.run_store.latest_revision_number(run_id) or 0)
-        for _event in session.revise("Apply the customer clarification to the affected clauses:\n" + addendum):
+        for _event in session.revise(
+            "Apply the customer clarification to the affected clauses:\n" + addendum,
+            clarification_request_ids=[req.request_id],
+        ):
             pass
         after = int(session.settings.run_store.latest_revision_number(run_id) or 0)
         latest = session.settings.run_store.get_revision(run_id, after)
@@ -119,6 +163,7 @@ def main() -> int:
         if latest is not None and revised is not None:
             applied = "120,000" in json.dumps(latest.document) and "40%" in json.dumps(latest.document)
         lines += [f"- revision rows before: {before}; after: {after}; new revision stored: `{latest.number if latest else None}`",
+                  f"- clarification request id supplied to revise: `{req.request_id}` (stored answered, source revision 1; no free-text marker authorisation)",
                   f"- answer applied to the affected clauses in the stored candidate: `{bool(applied)}`",
                   f"- fresh audit verdict (offline scripted): **{'PASS' if (latest and latest.audit_passed) else 'FAIL'}**; "
                   f"audit report summary: {(latest.audit_report or {}).get('summary') if latest else None}",

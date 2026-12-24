@@ -642,6 +642,7 @@ class ScopingSession:
     def revise(
         self,
         instruction: str,
+        clarification_request_ids: Sequence[str] | None = None,
         *,
         lock: Sequence[str] = (),
         unlock: Sequence[str] = (),
@@ -797,15 +798,34 @@ class ScopingSession:
         from ..review.commercial_terms import commercial_terms_report
 
         commercial = commercial_terms_report(state.get("draft_sow") or {}, self._last_state["draft_sow"])
-        # A revision explicitly triggered by the customer's verbatim clarification answers may change the commercial
-        # conditions those answers address; locked terms, the structured payment schedule and the acceptance process
-        # must still be preserved, and any other unauthorised commercial change blocks.
-        authorised_commercial_change = (
-            "Customer clarifications (verbatim answers" in instruction
-            and commercial["locked_status"] != "changed"
-            and commercial["payment_schedule_intact"]
-            and commercial["acceptance_process_intact"]
-        )
+        # Commercial changes are authorised only by concrete stored customer answers selected by id (the Workspace
+        # passes clarification_request_ids). Free text in the instruction authorises nothing; price, payment schedule,
+        # locked terms and commercial clauses without a matching answer stay protected.
+        authorised_commercial_change = False
+        if clarification_request_ids:
+            from ..review.clarification_authorisation import authorise_clarification_changes
+            from ..review.clarification_workflow import ClarificationStore
+
+            wanted = [str(item) for item in clarification_request_ids]
+            clar_store = ClarificationStore()
+            try:
+                requests = [r for r in clar_store.list_requests(self.run_id) if r.request_id in set(wanted)]
+            finally:
+                clar_store.close()
+            if len(requests) != len(set(wanted)):
+                log.warning("revision.clarification_change_denied", run_id=self.run_id,
+                            reasons=["unknown clarification request id"])
+            else:
+                authorisation = authorise_clarification_changes(
+                    parent=state.get("draft_sow") or {}, candidate=self._last_state["draft_sow"],
+                    requests=requests, run_id=self.run_id,
+                    working_revision=max(1, int(self.working_revision_number)),
+                )
+                authorised_commercial_change = bool(authorisation["authorised"])
+                if not authorised_commercial_change:
+                    log.warning("revision.clarification_change_denied", run_id=self.run_id,
+                                reasons=authorisation["reasons"],
+                                allowed_clauses=authorisation.get("allowed_clauses"))
         selection = select_revision(
             parent_document=state.get("draft_sow") or {},
             parent_critique=state.get("critique"),

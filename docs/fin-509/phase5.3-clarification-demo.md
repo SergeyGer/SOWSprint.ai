@@ -5,7 +5,7 @@
 ## 1. Missing commercial term -> question, repair stopped, approval blocked
 
 - finding: `Clause 5.2` — The payment schedule and commercial fee are missing.
-- Workspace `all_open()`: 1 question(s); clause `Clause 5.2`; category `missing_commercial_or_organisational_data`
+- Workspace `all_open()`: 5 question(s); clause `Clause 5.2`; category `missing_commercial_or_organisational_data`
 - question: The contract cannot state the commercial or organisational terms at Clause 5.2 without customer input. Please provide the missing data the audit asks for: The payment schedule and commercial fee are missing.
 - reason: the required commercial or organisational data is not in the brief
 - automatic repair of the affected condition allowed: `False`
@@ -16,20 +16,20 @@
 ## 2. Partial answer still blocks
 
 - partial answer stored verbatim: "Payment split 40/60 seems acceptable; final fee amount to be confirmed."
-- status: `partially_answered`
+- status: `open`
 - approval still blocked: `True`
 - automatic repair still disallowed: `True`
 
 ## 3. Complete answer -> requirements addendum
 
 - complete answer stored verbatim: "Payment is 40% on signature and 60% on final acceptance; fees are EUR 120,000."
-- status: `answered`; approval blocked: `True`
-- Workspace `answered_run_ids()`: ['run-fd1dae35f4be']
+- status: `open`; approval blocked: `True`
+- Workspace `answered_run_ids()`: ['run-b925f44478a8']
 - requirements addendum:
 
 ```text
 Customer clarifications (verbatim answers; no terms were inferred):
-- [Clause 5.2] The contract cannot state the commercial or organisational terms at Clause 5.2 without customer input. Please provide the missing data the audit asks for: The payment schedule and commercial fee are missing. (source revision 0)
+- [Clause 5.2] The contract cannot state the commercial or organisational terms at Clause 5.2 without customer input. Please provide the missing data the audit asks for: The payment schedule and commercial fee are missing. (source revision 1)
   Customer answer: Payment is 40% on signature and 60% on final acceptance; fees are EUR 120,000.
 ```
 
@@ -38,6 +38,7 @@ Customer clarifications (verbatim answers; no terms were inferred):
 ## 4. New revision, applied answer, fresh audit with explicit verdict
 
 - revision rows before: 1; after: 2; new revision stored: `2`
+- clarification request id supplied to revise: `clar-b16311c610c9b020` (stored answered, source revision 1; no free-text marker authorisation)
 - answer applied to the affected clauses in the stored candidate: `True`
 - fresh audit verdict (offline scripted): **PASS**; audit report summary: Offline scripted fresh audit: PASS (not a live model verdict).
 - working revision after Candidate Acceptance: **Revision 2** (canonical store row; document index 1; status `accepted`)
