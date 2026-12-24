@@ -33,7 +33,7 @@ from .sow_markdown import (
     render_sow_diff,
     render_sow_markdown,
 )
-from .sow_pdf import render_sow_pdf
+from .sow_pdf import render_sow_pdf, revision_status_note
 
 log = get_logger(__name__)
 
@@ -174,7 +174,10 @@ def render_deliverables(
             filename="statement_of_work.pdf",
             label="Statement of Work (PDF)",
             event="export.pdf_failed",
-            body=lambda: render_sow_pdf(parsed_sow, target / "statement_of_work.pdf"),
+            body=lambda: render_sow_pdf(
+                parsed_sow, target / "statement_of_work.pdf",
+                status_note=revision_status_note(parsed_sow.model_dump(mode="json"), critique),
+            ),
             text=False,
         )
 
