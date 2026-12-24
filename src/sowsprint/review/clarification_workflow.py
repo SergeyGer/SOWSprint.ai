@@ -44,6 +44,7 @@ class ClarificationRequest:
     created_at: str = ""
     answered_at: str = ""
     source_revision: int = 0
+    origin: str = ""
 
 
 def request_id_for(run_id: str, finding_key: str) -> str:
@@ -67,7 +68,7 @@ class ClarificationStore:
                     category TEXT NOT NULL, location TEXT NOT NULL, question TEXT NOT NULL, why TEXT NOT NULL,
                     status TEXT NOT NULL, answer TEXT NOT NULL DEFAULT '', answered_by TEXT NOT NULL DEFAULT '',
                     created_at TEXT NOT NULL, answered_at TEXT NOT NULL DEFAULT '',
-                    source_revision INTEGER NOT NULL DEFAULT 0
+                    source_revision INTEGER NOT NULL DEFAULT 0, origin TEXT NOT NULL DEFAULT ''
                 )"""
             )
             columns = {row["name"] for row in self._db.execute("PRAGMA table_info(clarification_requests)")}
@@ -75,6 +76,8 @@ class ClarificationStore:
                 self._db.execute(
                     "ALTER TABLE clarification_requests ADD COLUMN source_revision INTEGER NOT NULL DEFAULT 0"
                 )
+            if "origin" not in columns:
+                self._db.execute("ALTER TABLE clarification_requests ADD COLUMN origin TEXT NOT NULL DEFAULT ''")
             self._db.commit()
 
     def close(self) -> None:
@@ -150,7 +153,14 @@ class ClarificationStore:
         return [row["run_id"] for row in rows]
 
     def answer(
-        self, request_id: str, answer: str, *, answered_by: str = "", complete: bool = True, revision: int = 0
+        self,
+        request_id: str,
+        answer: str,
+        *,
+        answered_by: str = "",
+        complete: bool = True,
+        revision: int = 0,
+        origin: str = "",
     ) -> ClarificationRequest:
         """Store the customer's answer verbatim; an empty answer is refused, never invented.
 
@@ -167,8 +177,8 @@ class ClarificationStore:
                 raise KeyError(f"clarification request {request_id} does not exist")
             self._db.execute(
                 "UPDATE clarification_requests SET status = ?, answer = ?, answered_by = ?, answered_at = ?, "
-                "source_revision = ? WHERE request_id = ?",
-                (ANSWERED if complete else PARTIAL, text, answered_by, _now(), int(revision), request_id),
+                "source_revision = ?, origin = ? WHERE request_id = ?",
+                (ANSWERED if complete else PARTIAL, text, answered_by, _now(), int(revision), origin, request_id),
             )
             self._db.commit()
             updated = self._db.execute(
