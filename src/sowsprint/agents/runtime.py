@@ -881,6 +881,296 @@ class ScopingSession:
         yield from audit_events
         self.last_outcome = self._to_outcome(self._last_state, None)
 
+    def revise_targeted(
+        self,
+        plan: dict[str, Any],
+        *,
+        clarification_request_ids: Sequence[str] | None = None,
+        repair_citations: bool = True,
+    ) -> Iterator[StepEvent]:
+        """Apply only the change plan's authorised edits, then audit once (Phase 5.6A).
+
+        Unlike :meth:`revise`, this path never asks Legal for a full SOWDocument and never falls back to full
+        regeneration.  A RepairProposal is filtered through the deterministic change plan, applied atomically, and
+        validated before a single paid Critic call.  A rejected candidate remains in history as rejected and the
+        current working document/checkpoint stays on the parent revision.
+        """
+        from ..llm.base import BudgetExceededError, LLMError
+        from ..models import RepairProposal
+        from ..review.acceptance import select_revision
+        from ..review.change_plan import (
+            commercial_terms_intact_for_plan,
+            validate_targeted_changes,
+        )
+        from .nodes import _event
+        from .state import Stage
+        from .targeted import (
+            apply_targeted_proposal,
+            build_targeted_revision_messages,
+            plan_answer_ids,
+        )
+
+        state = dict(self.state)
+        current = _validate(SOWDocument, state.get("draft_sow"))
+        if current is None:
+            raise RuntimeError("There is no contract to revise yet.")
+        parent_document = current.model_dump(mode="json")
+
+        answered = set(plan_answer_ids(plan))
+        wanted = {str(item) for item in (clarification_request_ids or answered)}
+        missing = wanted - answered
+        if missing:
+            raise ValueError(
+                "clarification_request_ids are not answered in the change plan: " + ", ".join(sorted(missing))
+            )
+
+        assert self.nodes is not None
+        client = self.nodes.client
+        started = time.perf_counter()
+        messages = build_targeted_revision_messages(plan, parent_document)
+        try:
+            response = client.complete(
+                messages,
+                schema=RepairProposal,
+                node="legal",
+                tier=self.nodes.router.tier_for("legal"),
+                max_tokens=self.nodes.router.max_tokens_for("legal"),
+            )
+        except (BudgetExceededError, LLMError) as exc:
+            log.warning("targeted_revision.legal_failed", run_id=self.run_id, error=str(exc))
+            self.last_outcome = self._to_outcome(state, None)
+            return
+
+        proposal = response.parsed
+        if not isinstance(proposal, RepairProposal):
+            log.warning("targeted_revision.no_repair_proposal", run_id=self.run_id)
+            self.last_outcome = self._to_outcome(state, None)
+            return
+        if proposal.structural_rework_required:
+            log.warning(
+                "targeted_revision.structural_rework_refused",
+                run_id=self.run_id,
+                reason=proposal.structural_rework_reason,
+            )
+            self.last_outcome = self._to_outcome(state, None)
+            return
+
+        application = apply_targeted_proposal(parent_document, proposal.edits, plan)
+        if not application.ok or not application.candidate:
+            log.warning(
+                "targeted_revision.no_authorised_change",
+                run_id=self.run_id,
+                reasons=application.validation.get("reasons"),
+                rejected=[(item.edit.finding_id, item.reason) for item in application.rejected],
+            )
+            self.last_outcome = self._to_outcome(state, None)
+            return
+
+        revised = SOWDocument.model_validate(application.candidate)
+        parent_number = int(current.revision)
+        if self.store is not None:
+            try:
+                parent_number = max(
+                    parent_number, int(self.store.latest_revision_number(self.run_id) or 0) - 1
+                )
+            except Exception as exc:
+                log.warning("targeted_revision.latest_number_unavailable", error=str(exc))
+        revised.revision = parent_number + 1
+
+        # Optional structured citation repair.  It is additive, but it must still pass the same plan validator;
+        # if it would leave the authorised surface, the pre-citation candidate is kept.
+        if repair_citations:
+            try:
+                evidence_text = str(state.get("evidence") or "")
+                if evidence_text:
+                    repaired, evidence_text = self.nodes._repair_citations(
+                        revised, evidence_text, str(state.get("jurisdiction", "EU")), state
+                    )
+                    repaired_document = repaired.model_dump(mode="json")
+                    citation_validation = validate_targeted_changes(parent_document, repaired_document, plan)
+                    if citation_validation.get("ok"):
+                        revised = repaired
+                        state = {**state, "evidence": evidence_text}
+                    else:
+                        log.warning(
+                            "targeted_revision.citation_repair_rejected",
+                            run_id=self.run_id,
+                            reasons=citation_validation.get("reasons"),
+                        )
+            except (BudgetExceededError, LLMError) as exc:
+                log.warning("targeted_revision.citation_repair_failed", run_id=self.run_id, error=str(exc))
+            except Exception as exc:
+                log.warning(
+                    "targeted_revision.citation_repair_failed",
+                    run_id=self.run_id,
+                    error=f"{type(exc).__name__}: {exc}",
+                )
+
+        candidate_document = revised.model_dump(mode="json")
+        validation = validate_targeted_changes(parent_document, candidate_document, plan)
+        if not validation.get("ok"):
+            log.warning(
+                "targeted_revision.validation_failed",
+                run_id=self.run_id,
+                reasons=validation.get("reasons"),
+            )
+            self.last_outcome = self._to_outcome(state, None)
+            return
+
+        # One fresh audit, with the same completeness/degradation rules as the manual revision path (AR-11).
+        audit_events: list[StepEvent] = []
+        critique_payload = state.get("critique")
+        try:
+            audited_state = {
+                **state,
+                "draft_sow": candidate_document,
+                "critique_attempts": 0,
+                "manual_revision": True,
+            }
+            audit_update = self.nodes.critic(audited_state)
+            audit_events = list(audit_update.get("events") or [])
+            fresh = audit_update.get("critique") or None
+            if fresh is not None and (
+                not isinstance(fresh, dict)
+                or "passed" not in fresh
+                or "findings" not in fresh
+                or not str(fresh.get("summary") or "").strip()
+            ):
+                fresh = None
+            critique_payload = None if (fresh is not None and bool(fresh.get("degraded"))) else fresh
+        except Exception as exc:
+            log.warning("targeted_revision.audit_failed", run_id=self.run_id, error=str(exc))
+            critique_payload = None
+
+        candidate_state = {
+            **state,
+            "draft_sow": candidate_document,
+            "critique": critique_payload,
+            "stage": Stage.LEGAL.value,
+            "status": state.get("status", RunStatus.RUNNING.value),
+        }
+        parent_row_number = self.working_revision_number
+        parent_row = None
+        if self.store is not None:
+            try:
+                parent_row = self.store.get_revision(self.run_id, int(parent_row_number))
+            except Exception as exc:
+                log.warning("targeted_revision.parent_row_unavailable", error=str(exc))
+        candidate_number = self._persist_revision_candidate(
+            candidate_state, parent_state=state, status="candidate"
+        )
+        if candidate_number is not None and self.store is not None:
+            try:
+                from dataclasses import replace as _replace
+
+                stored = self.store.get_revision(self.run_id, candidate_number)
+                if stored is not None and parent_row is not None:
+                    stored = _replace(
+                        stored,
+                        parent_number=int(parent_row.number),
+                        parent_digest=str(parent_row.snapshot_hash) or stored.parent_digest,
+                        parent_audit_id=str(getattr(parent_row, "audit_id", "") or ""),
+                    )
+                    self.store.save_revision(stored)
+            except Exception as exc:
+                log.warning("targeted_revision.parent_link_not_recorded", error=str(exc))
+
+        # Real commercial integrity plus Candidate Acceptance: the plan authorises the changes, but the
+        # commercial report must confirm that price, locked terms, payments and acceptance stayed intact or are
+        # covered by exactly the plan's structured-field authorisations.
+        protected_terms_intact = commercial_terms_intact_for_plan(
+            parent_document, candidate_document, plan
+        )
+        selection = select_revision(
+            parent_document=parent_document,
+            parent_critique=state.get("critique"),
+            candidate_document=candidate_document,
+            candidate_critique=critique_payload,
+            protected_terms_intact=protected_terms_intact,
+        )
+        if candidate_number is not None and self.store is not None:
+            try:
+                from dataclasses import replace as _replace
+
+                stored = self.store.get_revision(self.run_id, candidate_number)
+                if stored is not None:
+                    self.store.save_revision(
+                        _replace(
+                            stored,
+                            status="accepted" if selection.candidate_accepted else "rejected",
+                            reason=selection.decision.reason,
+                        )
+                    )
+            except Exception as exc:
+                log.warning("targeted_revision.status_not_recorded", error=str(exc))
+
+        if selection.candidate_accepted:
+            self._last_state = {
+                **candidate_state,
+                "draft_sow": selection.current_document,
+                "critique": selection.current_critique,
+            }
+        else:
+            self._last_state = {
+                **state,
+                "draft_sow": selection.current_document,
+                "critique": selection.current_critique,
+                "revision_rejected_reason": selection.decision.reason,
+            }
+            log.warning(
+                "targeted_revision.candidate_rejected",
+                run_id=self.run_id,
+                reason=selection.decision.reason,
+            )
+        try:
+            self.graph.update_state(
+                self._config,
+                {
+                    "draft_sow": selection.current_document,
+                    "critique": selection.current_critique,
+                },
+            )
+        except Exception as exc:
+            log.warning("targeted_revision.checkpoint_not_updated", run_id=self.run_id, error=str(exc))
+
+        diff = diff_sow(current, revised) if selection.candidate_accepted else None
+        artifacts = self._render_artifacts(self._last_state, diff=diff)
+        self._last_state["artifacts"] = artifacts
+        duration = (time.perf_counter() - started) * 1000.0
+        event = _event(
+            "revision",
+            Stage.LEGAL,
+            f"Targeted revision {revised.revision} — {len(application.applied)} authorised edit(s)",
+            detail=(
+                f"{len(application.applied)} applied edit(s), {len(application.rejected)} rejected; "
+                f"candidate {'accepted' if selection.candidate_accepted else 'rejected'}: "
+                f"{selection.decision.reason}"
+            ),
+            duration_ms=duration,
+            response=response,
+            payload={
+                "plan_id": plan.get("plan_id", ""),
+                "clarification_request_ids": sorted(wanted),
+                "applied": [
+                    {"finding_id": edit.finding_id, "target": edit.target_clause_id}
+                    for edit in application.applied
+                ],
+                "rejected": [
+                    {"finding_id": item.edit.finding_id, "target": item.edit.target_clause_id, "reason": item.reason}
+                    for item in application.rejected
+                ],
+                "validation": {
+                    "ok": validation.get("ok"),
+                    "changed_clauses": validation.get("changed_clauses"),
+                    "payment_trigger_changes": validation.get("payment_trigger_changes"),
+                },
+                "candidate_accepted": selection.candidate_accepted,
+            },
+        )
+        yield event
+        yield from audit_events
+        self.last_outcome = self._to_outcome(self._last_state, None)
+
     def set_locks(self, numbers: Sequence[str], *, locked: bool) -> list[str]:
         """Lock or unlock clauses by number. Returns the numbers actually changed."""
 
