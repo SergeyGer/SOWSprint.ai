@@ -1,0 +1,52 @@
+{
+  "run_id": "run-0627ffc6a2ac",
+  "decision": "Phase 5.6",
+  "author": "Product Owner — Nordwind Logistics GmbH (synthetic customer)",
+  "origin": "question raised by the audit of rejected Revision 2; decision applies to working Revision 1; Revision 2 unauthorised changes are not carried forward",
+  "applies_to_working_revision": 1,
+  "previous_answers_file": "docs/fin-509/phase5.5-customer-answers.json",
+  "answers": [
+    {
+      "question_id": "clar-ad69c1e5bea8c09c",
+      "run_id": "run-0627ffc6a2ac",
+      "location": "3, 6 and payment_schedule",
+      "category": "missing_commercial_or_organisational_data",
+      "question": "The contract cannot state the commercial or organisational terms at 3, 6 and payment_schedule without customer input. Please provide the missing data the audit asks for: Deemed acceptance under Clause 6.4 requires supplied deliverables and a held or offered demo, while Clause 6.5 requires completion and satisfaction of all material acceptance criteria. The parties could dispute whether silence triggers payment despite a material failure.",
+      "why": "the required commercial or organisational data is not in the brief",
+      "answer": "The Customer confirms that satisfaction of all material acceptance criteria and delivery of all mandatory deliverables are prerequisites for both explicit and contractual deemed acceptance of each milestone.\n\nCompletion and acceptance shall be separate events. Completion means that the Vendor has delivered the required work and demonstrated conformity with the agreed material acceptance criteria. Acceptance is the subsequent Customer decision or the outcome of the applicable deemed acceptance procedure.\n\nThe existing 10-Business-Day review period and additional 5-Business-Day reminder period shall be retained. These periods shall commence only after a valid completion notice, delivery of the required evidence and a reasonable opportunity to inspect the completed work.\n\nSilence, an offered demonstration, partial delivery or operational use alone shall not establish contractual deemed acceptance where material acceptance criteria remain unsatisfied. Minor defects that do not materially impair the agreed functionality may be recorded for subsequent correction.\n\nAll applicable mandatory statutory provisions remain unaffected.\n\nClauses 3 and 6, the acceptance process summary and the payment triggers shall be consistent with these rules. M5 additionally requires the agreed Go-Live condition. The separate Success Measurement Report payment remains governed by Clause 4.\n\nThe existing payment amounts, percentages, currency and total contract value shall remain unchanged.",
+      "author": "Product Owner — Nordwind Logistics GmbH (synthetic customer)",
+      "answered_at": "2026-12-24T19:33:45.316324Z",
+      "source_revision": 1,
+      "origin": "question raised by the audit of rejected Revision 2; decision applies to working Revision 1; Revision 2 unauthorised changes are not carried forward",
+      "status": "answered"
+    },
+    {
+      "question_id": "clar-80d62c766a0c9674",
+      "run_id": "run-0627ffc6a2ac",
+      "location": "2 and 3",
+      "category": "missing_commercial_or_organisational_data",
+      "question": "The contract cannot state the commercial or organisational terms at 2 and 3 without customer input. Please provide the missing data the audit asks for: Clause 2.3 requires a paid Change Order for work not listed in Clause 2.1, although the milestone stories expressly include work not individually listed there, such as six-site training. The Vendor could invoke Clause 2.3 to seek additional fees for blueprint work.",
+      "why": "the required commercial or organisational data is not in the brief",
+      "answer": "The agreed fixed contract price of EUR 120,000 covers the complete delivery scope defined by Clause 2, the approved Technical Blueprint, all M1–M5 milestones, associated epics and stories, acceptance criteria, non-functional requirements and the Definition of Done.\n\nThis includes all expressly agreed training, documentation, testing, integration, deployment and handover activities, including the six distribution-centre training sessions and the bilingual user guide required by REL-6.\n\nClause 2.1 is a high-level scope summary. Omission of an individual activity from that summary shall not exclude an obligation expressly included in the approved Technical Blueprint.\n\nThe detailed Blueprint requirements shall prevail over omissions in the high-level scope summary. Any direct contradiction with an express contractual exclusion shall be escalated for written resolution before the affected work proceeds.\n\nA paid Change Order is required only for genuinely additional or changed requirements outside the agreed baseline scope. Correction of defects, completion of agreed deliverables and remediation of failures against existing acceptance criteria shall not constitute additional chargeable work.\n\nAny Change Order affecting price, scope or delivery dates requires prior written approval by authorised representatives of both parties.",
+      "author": "Product Owner — Nordwind Logistics GmbH (synthetic customer)",
+      "answered_at": "2026-12-24T19:33:45.320968Z",
+      "source_revision": 1,
+      "origin": "question raised by the audit of rejected Revision 2; decision applies to working Revision 1; Revision 2 unauthorised changes are not carried forward",
+      "status": "answered"
+    },
+    {
+      "question_id": "clar-cc97f81c4a5bbb0d",
+      "run_id": "run-0627ffc6a2ac",
+      "location": "4",
+      "category": "missing_commercial_or_organisational_data",
+      "question": "The contract cannot state the commercial or organisational terms at 4 without customer input. Please provide the missing data the audit asks for: If the measurement-month close is not recorded by the long-stop, the report must label every unmeasurable metric as a Customer dependency outstanding, even if Vendor failure caused the missing data. The Vendor could deliver that report and claim payment on a disputed factual basis.",
+      "why": "the required commercial or organisational data is not in the brief",
+      "answer": "The existing long-stop shall remain the 20th Business Day following the end of the Measurement Month. If close_completed_at has not been recorded by that date, the Vendor shall submit the Success Measurement Report within the following five Business Days using all available reliable data.\n\nFor each unavailable or unmeasurable metric, the report shall identify the actual documented cause, supporting evidence, responsible party, remediation action and expected resolution date.\n\nCauses shall be classified as Customer dependency, Vendor failure, shared responsibility, external dependency or unresolved cause. Missing information shall never automatically be attributed to the Customer.\n\nWhere measurement is prevented solely by a documented Customer dependency and the Vendor has fulfilled its obligations, delivery of a compliant report shall release the EUR 6,000 report payment.\n\nWhere Vendor failure prevents measurement, the affected payment shall remain pending until the Vendor remedies the failure and submits a compliant report, at no additional cost to the Customer.\n\nShared, external or disputed causes shall be escalated for documented resolution by the Steering Committee. Any undisputed amount remains payable under the agreed payment terms.\n\nPayment shall not depend on achieving the 40% monthly-close improvement or adoption by 150 of 200 staff. These remain business success targets.\n\nClause 4 and the corresponding payment schedule trigger shall be aligned with this decision. All other milestone payments remain unaffected.",
+      "author": "Product Owner — Nordwind Logistics GmbH (synthetic customer)",
+      "answered_at": "2026-12-24T19:33:45.324257Z",
+      "source_revision": 1,
+      "origin": "question raised by the audit of rejected Revision 2; decision applies to working Revision 1; Revision 2 unauthorised changes are not carried forward",
+      "status": "answered"
+    }
+  ]
+}
