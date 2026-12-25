@@ -1,0 +1,783 @@
+{
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "synthetic": true,
+  "label": "SYNTHETIC TEST FIXTURE — SEMANTIC SUPPORT MATRIX — CITATION RELEVANCE, NOT REAL ADVICE",
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+  "semantic_verification_version": "scenario-b-semantic-support-5.12B-1",
+  "grounding_formula": "compute_grounding (unchanged; existence of cited evidence only)",
+  "method": "For every material claim, at least one citation in the clause must belong to the claim's supporting chunks, and every citation in the clause must be allowed support for that clause. An existing but substantively irrelevant citation id is rejected.",
+  "clauses": [
+    {
+      "number": "1",
+      "heading": "Parties and Synthetic Fixture Notice",
+      "claims": [
+        {
+          "claim_id": "SB-C01-1",
+          "clause_number": "1",
+          "claim": "The SOW is a synthetic test fixture; it is not an offer, a real agreement, or legal advice.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-LEGAL-REVIEW-01-C1",
+            "SYN-COMPLIANCE-01-C1"
+          ],
+          "supporting_requirement": "synthetic scenario fixture metadata"
+        }
+      ]
+    },
+    {
+      "number": "2",
+      "heading": "Scope and Deliverables",
+      "claims": [
+        {
+          "claim_id": "SB-C02-1",
+          "clause_number": "2",
+          "claim": "The Supplier delivers the platform described in the fixed Blueprint and Schedule 1.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-GOVERNANCE-01-C1"
+          ],
+          "supporting_requirement": "approved fixed Blueprint SOWB-BLUEPRINT-001"
+        },
+        {
+          "claim_id": "SB-C02-2",
+          "clause_number": "2",
+          "claim": "Real customer data, production integrations, live credential use and external writes are out of scope.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-COMPLIANCE-01-C1"
+          ],
+          "supporting_requirement": "approved business brief"
+        }
+      ]
+    },
+    {
+      "number": "3",
+      "heading": "Delivery Governance and Milestones",
+      "claims": [
+        {
+          "claim_id": "SB-C03-1",
+          "clause_number": "3",
+          "claim": "The engagement uses the fixed four-milestone Blueprint M1 to M4 and no M5.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-GOVERNANCE-01-C1"
+          ],
+          "supporting_requirement": "approved fixed Blueprint SOWB-BLUEPRINT-001"
+        }
+      ]
+    },
+    {
+      "number": "4",
+      "heading": "Fees, Payment Schedule and Currency",
+      "claims": [
+        {
+          "claim_id": "SB-C04-1",
+          "clause_number": "4",
+          "claim": "The total fixed fee is USD 480,000.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-COMMERCIAL-01-C1"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        },
+        {
+          "claim_id": "SB-C04-2",
+          "clause_number": "4",
+          "claim": "Six milestone payments sum to 100% and are invoiced net 30 days from a valid invoice.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-PAYMENTS-01-C1",
+            "SYN-PAYMENTS-01-C2"
+          ],
+          "supporting_requirement": "agreed synthetic payment schedule"
+        },
+        {
+          "claim_id": "SB-C04-3",
+          "clause_number": "4",
+          "claim": "Payment triggers are objective, reference only M1 to M4, and release the final payment on Final Acceptance.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-PAYMENTS-01-C2"
+          ],
+          "supporting_requirement": "agreed synthetic payment schedule"
+        }
+      ]
+    },
+    {
+      "number": "5",
+      "heading": "Acceptance and Final Acceptance",
+      "claims": [
+        {
+          "claim_id": "SB-C05-1",
+          "clause_number": "5",
+          "claim": "Each milestone requires a complete acceptance pack and a ten-business-day accept/reject review with deemed acceptance only after that period.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-ACCEPTANCE-01-C1"
+          ],
+          "supporting_requirement": "approved acceptance procedure"
+        },
+        {
+          "claim_id": "SB-C05-2",
+          "clause_number": "5",
+          "claim": "A reasoned rejection identifies non-conforming items; the Supplier may remediate and resubmit to a new review period.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-ACCEPTANCE-01-C3"
+          ],
+          "supporting_requirement": "approved acceptance procedure"
+        },
+        {
+          "claim_id": "SB-C05-3",
+          "clause_number": "5",
+          "claim": "Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-ACCEPTANCE-01-C2"
+          ],
+          "supporting_requirement": "approved acceptance procedure"
+        },
+        {
+          "claim_id": "SB-C05-4",
+          "clause_number": "5",
+          "claim": "Final Acceptance starts hypercare and the warranty and releases the final payment.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-ACCEPTANCE-01-C2",
+            "SYN-WARRANTY-01-C1",
+            "SYN-SLA-HYPERCARE-01-C1",
+            "SYN-PAYMENTS-01-C2"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        },
+        {
+          "claim_id": "SB-C05-5",
+          "clause_number": "5",
+          "claim": "Intermediate milestone acceptance does not start hypercare or the warranty.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-ACCEPTANCE-01-C2",
+            "SYN-WARRANTY-01-C1"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        }
+      ]
+    },
+    {
+      "number": "6",
+      "heading": "Service Levels and Hypercare",
+      "claims": [
+        {
+          "claim_id": "SB-C06-1",
+          "clause_number": "6",
+          "claim": "Hypercare starts on Final Acceptance and lasts 30 calendar days with the stated SLA targets.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-SLA-HYPERCARE-01-C1"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        },
+        {
+          "claim_id": "SB-C06-2",
+          "clause_number": "6",
+          "claim": "No monetary service credits apply because no separate monthly run fee is defined; SLA, incident-response, restoration and defect-remediation obligations remain.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-SLA-HYPERCARE-01-C2",
+            "SYN-WARRANTY-01-C2"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        }
+      ]
+    },
+    {
+      "number": "7",
+      "heading": "Change Control",
+      "claims": [
+        {
+          "claim_id": "SB-C07-1",
+          "clause_number": "7",
+          "claim": "No change to protected terms is effective without a written change request and an explicit written variation.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-COMMERCIAL-01-C2",
+            "SYN-GOVERNANCE-01-C2"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        }
+      ]
+    },
+    {
+      "number": "8",
+      "heading": "Warranty",
+      "claims": [
+        {
+          "claim_id": "SB-C08-1",
+          "clause_number": "8",
+          "claim": "The warranty runs for 90 calendar days from Final Acceptance and intermediate milestone acceptance does not start it.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-WARRANTY-01-C1"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        },
+        {
+          "claim_id": "SB-C08-2",
+          "clause_number": "8",
+          "claim": "The Supplier repairs or re-performs a notified non-conformity at no additional charge, separately from the liability clause.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-WARRANTY-01-C2"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        }
+      ]
+    },
+    {
+      "number": "9",
+      "heading": "Limitation of Liability",
+      "claims": [
+        {
+          "claim_id": "SB-C09-1",
+          "clause_number": "9",
+          "claim": "Aggregate liability is fixed at USD 480,000.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-LIABILITY-CAP-01-C1"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        },
+        {
+          "claim_id": "SB-C09-2",
+          "clause_number": "9",
+          "claim": "The excluded heads and the non-excluded indirect/consequential loss rule are stated.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-LIABILITY-CAP-01-C2"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        },
+        {
+          "claim_id": "SB-C09-3",
+          "clause_number": "9",
+          "claim": "The liability-cap position is a synthetic confirmation and not a real legal opinion.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-COMPLIANCE-01-C2",
+            "SYN-LIABILITY-CAP-01-C1"
+          ],
+          "supporting_requirement": "synthetic scenario fixture metadata"
+        }
+      ]
+    },
+    {
+      "number": "10",
+      "heading": "Data Protection, DPO and Records",
+      "claims": [
+        {
+          "claim_id": "SB-C10-1",
+          "clause_number": "10",
+          "claim": "The DPO is consulted before synthetic go-live, a DPIA is completed, and DPO input is a synthetic confirmation.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-DPO-01-C1"
+          ],
+          "supporting_requirement": "approved business brief"
+        },
+        {
+          "claim_id": "SB-C10-2",
+          "clause_number": "10",
+          "claim": "Only synthetic records are used with data minimisation, processing records, and a test retention window.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-DPO-01-C2",
+            "SYN-COMPLIANCE-01-C1"
+          ],
+          "supporting_requirement": "approved business brief"
+        }
+      ]
+    },
+    {
+      "number": "11",
+      "heading": "Works Council Consultation",
+      "claims": [
+        {
+          "claim_id": "SB-C11-1",
+          "clause_number": "11",
+          "claim": "The synthetic fact pattern assumes works council consultation under BetrVG and records it only as a synthetic confirmation.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-WORKS-COUNCIL-01-C1",
+            "SYN-WORKS-COUNCIL-01-C2"
+          ],
+          "supporting_requirement": "synthetic scenario fixture metadata"
+        }
+      ]
+    },
+    {
+      "number": "12",
+      "heading": "Compliance Lead and Evidence",
+      "claims": [
+        {
+          "claim_id": "SB-C12-1",
+          "clause_number": "12",
+          "claim": "The Compliance Lead reviews the synthetic evidence manifest before final acceptance and confirmations carry the synthetic marker.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-COMPLIANCE-01-C1",
+            "SYN-COMPLIANCE-01-C2"
+          ],
+          "supporting_requirement": "synthetic scenario fixture metadata"
+        }
+      ]
+    },
+    {
+      "number": "13",
+      "heading": "Confidentiality",
+      "claims": [
+        {
+          "claim_id": "SB-C13-1",
+          "clause_number": "13",
+          "claim": "Confidentiality lasts five years after termination and does not apply to the listed synthetic/public/legal-disclosure exceptions.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-CONFIDENTIALITY-01-C1",
+            "SYN-CONFIDENTIALITY-01-C2"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        }
+      ]
+    },
+    {
+      "number": "14",
+      "heading": "Intellectual Property",
+      "claims": [
+        {
+          "claim_id": "SB-C14-1",
+          "clause_number": "14",
+          "claim": "Foreground IP is assigned on milestone payment, the Customer has a perpetual licence, and the Supplier retains pre-existing tools.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-IP-01-C1"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        },
+        {
+          "claim_id": "SB-C14-2",
+          "clause_number": "14",
+          "claim": "Licences for accepted milestones survive termination and the pro-rata fee rule is unaffected.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-IP-01-C2"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        }
+      ]
+    },
+    {
+      "number": "15",
+      "heading": "Termination and Pro-Rata",
+      "claims": [
+        {
+          "claim_id": "SB-C15-1",
+          "clause_number": "15",
+          "claim": "Termination for material breach requires a 30-day cure and convenience termination requires 30 days' notice.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-TERMINATION-01-C1"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        },
+        {
+          "claim_id": "SB-C15-2",
+          "clause_number": "15",
+          "claim": "The pro-rata rule, third-party costs, invoice cap and non-crediting of earned fees are stated and match Schedule 2.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-TERMINATION-01-C2"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        }
+      ]
+    },
+    {
+      "number": "16",
+      "heading": "Governing Law and Jurisdiction",
+      "claims": [
+        {
+          "claim_id": "SB-C16-1",
+          "clause_number": "16",
+          "claim": "German law applies excluding CISG and conflict-of-laws rules, with Berlin jurisdiction.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-LEGAL-REVIEW-01-C1"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        }
+      ]
+    },
+    {
+      "number": "17",
+      "heading": "Order of Precedence and Entire Agreement",
+      "claims": [
+        {
+          "claim_id": "SB-C17-1",
+          "clause_number": "17",
+          "claim": "The order of precedence is signature page, Schedule 2, Schedule 1, then the fixed Blueprint.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-COMMERCIAL-01-C2"
+          ],
+          "supporting_requirement": "agreed synthetic commercial parameters"
+        },
+        {
+          "claim_id": "SB-C17-2",
+          "clause_number": "17",
+          "claim": "All documents are synthetic test fixtures and create no real legal obligation.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-COMPLIANCE-01-C1",
+            "SYN-LEGAL-REVIEW-01-C1"
+          ],
+          "supporting_requirement": "synthetic scenario fixture metadata"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "SB-C01-1",
+      "clause_number": "1",
+      "claim": "The SOW is a synthetic test fixture; it is not an offer, a real agreement, or legal advice.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-LEGAL-REVIEW-01-C1",
+        "SYN-COMPLIANCE-01-C1"
+      ],
+      "supporting_requirement": "synthetic scenario fixture metadata"
+    },
+    {
+      "claim_id": "SB-C02-1",
+      "clause_number": "2",
+      "claim": "The Supplier delivers the platform described in the fixed Blueprint and Schedule 1.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-GOVERNANCE-01-C1"
+      ],
+      "supporting_requirement": "approved fixed Blueprint SOWB-BLUEPRINT-001"
+    },
+    {
+      "claim_id": "SB-C02-2",
+      "clause_number": "2",
+      "claim": "Real customer data, production integrations, live credential use and external writes are out of scope.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-COMPLIANCE-01-C1"
+      ],
+      "supporting_requirement": "approved business brief"
+    },
+    {
+      "claim_id": "SB-C03-1",
+      "clause_number": "3",
+      "claim": "The engagement uses the fixed four-milestone Blueprint M1 to M4 and no M5.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-GOVERNANCE-01-C1"
+      ],
+      "supporting_requirement": "approved fixed Blueprint SOWB-BLUEPRINT-001"
+    },
+    {
+      "claim_id": "SB-C04-1",
+      "clause_number": "4",
+      "claim": "The total fixed fee is USD 480,000.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-COMMERCIAL-01-C1"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C04-2",
+      "clause_number": "4",
+      "claim": "Six milestone payments sum to 100% and are invoiced net 30 days from a valid invoice.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-PAYMENTS-01-C1",
+        "SYN-PAYMENTS-01-C2"
+      ],
+      "supporting_requirement": "agreed synthetic payment schedule"
+    },
+    {
+      "claim_id": "SB-C04-3",
+      "clause_number": "4",
+      "claim": "Payment triggers are objective, reference only M1 to M4, and release the final payment on Final Acceptance.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-PAYMENTS-01-C2"
+      ],
+      "supporting_requirement": "agreed synthetic payment schedule"
+    },
+    {
+      "claim_id": "SB-C05-1",
+      "clause_number": "5",
+      "claim": "Each milestone requires a complete acceptance pack and a ten-business-day accept/reject review with deemed acceptance only after that period.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-ACCEPTANCE-01-C1"
+      ],
+      "supporting_requirement": "approved acceptance procedure"
+    },
+    {
+      "claim_id": "SB-C05-2",
+      "clause_number": "5",
+      "claim": "A reasoned rejection identifies non-conforming items; the Supplier may remediate and resubmit to a new review period.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-ACCEPTANCE-01-C3"
+      ],
+      "supporting_requirement": "approved acceptance procedure"
+    },
+    {
+      "claim_id": "SB-C05-3",
+      "clause_number": "5",
+      "claim": "Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-ACCEPTANCE-01-C2"
+      ],
+      "supporting_requirement": "approved acceptance procedure"
+    },
+    {
+      "claim_id": "SB-C05-4",
+      "clause_number": "5",
+      "claim": "Final Acceptance starts hypercare and the warranty and releases the final payment.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-ACCEPTANCE-01-C2",
+        "SYN-WARRANTY-01-C1",
+        "SYN-SLA-HYPERCARE-01-C1",
+        "SYN-PAYMENTS-01-C2"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C05-5",
+      "clause_number": "5",
+      "claim": "Intermediate milestone acceptance does not start hypercare or the warranty.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-ACCEPTANCE-01-C2",
+        "SYN-WARRANTY-01-C1"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C06-1",
+      "clause_number": "6",
+      "claim": "Hypercare starts on Final Acceptance and lasts 30 calendar days with the stated SLA targets.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-SLA-HYPERCARE-01-C1"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C06-2",
+      "clause_number": "6",
+      "claim": "No monetary service credits apply because no separate monthly run fee is defined; SLA, incident-response, restoration and defect-remediation obligations remain.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-SLA-HYPERCARE-01-C2",
+        "SYN-WARRANTY-01-C2"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C07-1",
+      "clause_number": "7",
+      "claim": "No change to protected terms is effective without a written change request and an explicit written variation.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-COMMERCIAL-01-C2",
+        "SYN-GOVERNANCE-01-C2"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C08-1",
+      "clause_number": "8",
+      "claim": "The warranty runs for 90 calendar days from Final Acceptance and intermediate milestone acceptance does not start it.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-WARRANTY-01-C1"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C08-2",
+      "clause_number": "8",
+      "claim": "The Supplier repairs or re-performs a notified non-conformity at no additional charge, separately from the liability clause.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-WARRANTY-01-C2"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C09-1",
+      "clause_number": "9",
+      "claim": "Aggregate liability is fixed at USD 480,000.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-LIABILITY-CAP-01-C1"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C09-2",
+      "clause_number": "9",
+      "claim": "The excluded heads and the non-excluded indirect/consequential loss rule are stated.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-LIABILITY-CAP-01-C2"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C09-3",
+      "clause_number": "9",
+      "claim": "The liability-cap position is a synthetic confirmation and not a real legal opinion.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-COMPLIANCE-01-C2",
+        "SYN-LIABILITY-CAP-01-C1"
+      ],
+      "supporting_requirement": "synthetic scenario fixture metadata"
+    },
+    {
+      "claim_id": "SB-C10-1",
+      "clause_number": "10",
+      "claim": "The DPO is consulted before synthetic go-live, a DPIA is completed, and DPO input is a synthetic confirmation.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-DPO-01-C1"
+      ],
+      "supporting_requirement": "approved business brief"
+    },
+    {
+      "claim_id": "SB-C10-2",
+      "clause_number": "10",
+      "claim": "Only synthetic records are used with data minimisation, processing records, and a test retention window.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-DPO-01-C2",
+        "SYN-COMPLIANCE-01-C1"
+      ],
+      "supporting_requirement": "approved business brief"
+    },
+    {
+      "claim_id": "SB-C11-1",
+      "clause_number": "11",
+      "claim": "The synthetic fact pattern assumes works council consultation under BetrVG and records it only as a synthetic confirmation.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-WORKS-COUNCIL-01-C1",
+        "SYN-WORKS-COUNCIL-01-C2"
+      ],
+      "supporting_requirement": "synthetic scenario fixture metadata"
+    },
+    {
+      "claim_id": "SB-C12-1",
+      "clause_number": "12",
+      "claim": "The Compliance Lead reviews the synthetic evidence manifest before final acceptance and confirmations carry the synthetic marker.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-COMPLIANCE-01-C1",
+        "SYN-COMPLIANCE-01-C2"
+      ],
+      "supporting_requirement": "synthetic scenario fixture metadata"
+    },
+    {
+      "claim_id": "SB-C13-1",
+      "clause_number": "13",
+      "claim": "Confidentiality lasts five years after termination and does not apply to the listed synthetic/public/legal-disclosure exceptions.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-CONFIDENTIALITY-01-C1",
+        "SYN-CONFIDENTIALITY-01-C2"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C14-1",
+      "clause_number": "14",
+      "claim": "Foreground IP is assigned on milestone payment, the Customer has a perpetual licence, and the Supplier retains pre-existing tools.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-IP-01-C1"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C14-2",
+      "clause_number": "14",
+      "claim": "Licences for accepted milestones survive termination and the pro-rata fee rule is unaffected.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-IP-01-C2"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C15-1",
+      "clause_number": "15",
+      "claim": "Termination for material breach requires a 30-day cure and convenience termination requires 30 days' notice.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-TERMINATION-01-C1"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C15-2",
+      "clause_number": "15",
+      "claim": "The pro-rata rule, third-party costs, invoice cap and non-crediting of earned fees are stated and match Schedule 2.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-TERMINATION-01-C2"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C16-1",
+      "clause_number": "16",
+      "claim": "German law applies excluding CISG and conflict-of-laws rules, with Berlin jurisdiction.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-LEGAL-REVIEW-01-C1"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C17-1",
+      "clause_number": "17",
+      "claim": "The order of precedence is signature page, Schedule 2, Schedule 1, then the fixed Blueprint.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-COMMERCIAL-01-C2"
+      ],
+      "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C17-2",
+      "clause_number": "17",
+      "claim": "All documents are synthetic test fixtures and create no real legal obligation.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-COMPLIANCE-01-C1",
+        "SYN-LEGAL-REVIEW-01-C1"
+      ],
+      "supporting_requirement": "synthetic scenario fixture metadata"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ This is a fabricated offline test fixture. It records no advice from a real prof
 
 ## SYN-PAYMENTS-01-C1
 
-The fixed fee is paid in six payments: 10%, 15%, 20%, 20%, 20% and 15%, summing to 100% of USD 480,000. P1 is payable on synthetic project kick-off; P2 to P5 are payable on M1 to M4 acceptance; P6 is payable on Final Acceptance.
+The fixed fee is paid in six payments: 10%, 15%, 20%, 20%, 20% and 15%, summing to 100% of USD 480,000. P1 is a standalone mobilisation fee of USD 48,000 that becomes fully earned only once both the project kick-off has been held and the initial version of the agreed Blueprint has been recorded. P2 to P5 are payable on M1 to M4 acceptance; P6 is payable on Final Acceptance.
 
 ## SYN-PAYMENTS-01-C2
 

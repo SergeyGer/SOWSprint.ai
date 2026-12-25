@@ -61,6 +61,9 @@ from ..review.scenario_b import (
     SCENARIO_B_CONSISTENCY_CHECKS as _CONSISTENCY_CHECKS,
 )
 from ..review.scenario_b import (
+    SCENARIO_B_RULES_VERSION as _SCENARIO_B_RULES_VERSION,
+)
+from ..review.scenario_b import (
     locked_terms_intact,
     scenario_b_consistency_findings,
     semantic_verification_report,
@@ -72,7 +75,7 @@ from ..review.scenario_b_fixtures import (
 from ..telemetry.pricing import SHADOW_PRICE, lookup
 from ..telemetry.tracker import estimate_tokens
 
-SCENARIO_B_RULES_VERSION = "5.12B-1"
+SCENARIO_B_RULES_VERSION = _SCENARIO_B_RULES_VERSION
 LIVE_LEGAL_MAX_TOKENS = 24_000
 LIVE_CRITIC_MAX_TOKENS = 12_000
 LIVE_ESCALATED_MAX_TOKENS = 48_000
@@ -300,8 +303,13 @@ def _binding_rules() -> str:
         [
             "## Binding Scenario B rules (approved inputs; not a reference answer)",
             "",
-            "B2 — Liability: the general liability cap is fixed at USD 480,000. Do not create or",
-            "  repeat any alternative formula based on fees paid or payable in a prior period.",
+            "B2/B7 — Liability: the fixed general aggregate cap is USD 480,000. The increased",
+            "  aggregate cap for data-protection, IP and confidentiality breaches is USD 960,000",
+            "  as one combined aggregate; total limited liability across all categories does not",
+            "  exceed USD 960,000, the caps do not add to USD 1,440,000, the same damage is counted",
+            "  once and the fixed amounts are independent of payments made. Keep the exceptions for",
+            "  gross negligence, wilful misconduct, death/personal injury and mandatory law.",
+            "  Do not create or repeat any alternative formula based on fees paid or payable.",
             "B3 — Service credits: no monetary service credits apply during the synthetic hypercare",
             "  period because no separate monthly run fee is defined. Keep SLA, incident-response,",
             "  restoration and defect-remediation obligations.",
@@ -313,6 +321,28 @@ def _binding_rules() -> str:
             "B5 — Evidence integrity: every substantive clause must cite only synthetic evidence",
             "  chunk ids that substantively support its material claims. An id that exists in the",
             "  manifest but is irrelevant to the statement is a defect.",
+            "B8 — Termination reconciliation: P1 is a standalone USD 48,000 mobilisation fee,",
+            "  earned only once both kick-off has been held and the initial Blueprint version has",
+            "  been recorded; after that it is non-refundable solely due to early termination. The",
+            "  earned total includes P1 if earned, fully accepted milestones, the pro-rata in-flight",
+            "  milestone value, P6 only on Final Acceptance and acceptance-pack transfer, and",
+            "  documented non-refundable third-party costs at actual cost; maximum aggregate earned",
+            "  is USD 480,000 with no double counting. Final reconciliation tracks earned, invoiced,",
+            "  credited, paid and refunded separately; positive balance is additionally invoiced,",
+            "  zero is not invoiced, negative produces a Credit Note, and overpayments actually",
+            "  received above earned are refunded within 30 calendar days after final reconciliation",
+            "  with no carry-forward.",
+            "B9 — Retention, Severity 1 and precedence: delete synthetic test data 90 calendar days",
+            "  after Final Acceptance or 30 calendar days after early termination, whichever is",
+            "  earlier; archiving is only transitional before mandatory deletion and deletions are",
+            "  logged. Define Severity 1 as total system unavailability, critical data loss or",
+            "  corruption, or unavailability of a critical function with no acceptable workaround;",
+            "  the responsible Service Manager classifies initially and the higher criticality",
+            "  applies in dispute pending agreement; keep 4-hour response and 1-Business-Day",
+            "  restoration from incident registration. Precedence is Signature Page, Schedule 2,",
+            "  substantive SOW clauses, Schedule 1, then the fixed Blueprint. Keep 99.0%",
+            "  availability, 30-day hypercare, 90-day warranty, no monetary service credits and one",
+            "  Final Acceptance start point.",
             "The synthetic confirmations are test fixtures, not real legal opinions or approvals.",
             "This is TEST ONLY: no external write, no real Jira/Notion object, no approval, no",
             "publication and no provisioning.",
@@ -384,12 +414,18 @@ def build_audit_context(live_inputs: dict[str, Any]) -> str:
             _json_block(live_inputs["commercial"]),
             "",
             "Audit these Scenario B constraints explicitly:",
-            "- the general liability cap is fixed at USD 480,000 with no fees-based alternative;",
+            "- the general liability cap is fixed at USD 480,000 and the combined increased",
+            "  aggregate cap for data-protection, IP and confidentiality is USD 960,000, with a",
+            "  non-additive total ceiling of USD 960,000 and no fees-based alternative;",
             "- no monetary service credits and no undefined monthly run fee;",
             "- hypercare (30 calendar days) and warranty (90 calendar days) start only on Final",
             "  Acceptance, and intermediate milestone acceptance starts neither;",
             "- Final Acceptance, the acceptance pack, reasoned rejection, defect remediation and",
             "  final-payment conditions are defined without circularity;",
+            "- P1 is earned only after kick-off and initial Blueprint recording, and termination",
+            "  reconciliation applies the B8 positive/zero/negative balance rules;",
+            "- retention, Severity 1 classification, precedence and the one-start-point position",
+            "  follow the B9 structured parameters;",
             "- each citation substantively supports the statement in its clause; an existing but",
             "  irrelevant evidence id is not substantiation.",
             "The synthetic confirmations are test fixtures, not real legal opinions or approvals.",
@@ -1369,8 +1405,14 @@ def candidate_acceptance(
     candidate_audit: dict[str, Any],
     live_inputs: dict[str, Any],
     expected_changed_clauses: set[str],
+    expected_changed_fields: set[str] | None = None,
 ) -> dict[str, Any]:
-    """Apply the unchanged Candidate Acceptance rule to a repaired live candidate."""
+    """Apply the unchanged Candidate Acceptance rule to a repaired live candidate.
+
+    ``expected_changed_fields`` lets the caller bind an authorised commercial variation (for
+    example the B8 P1 trigger and Schedule 2) to exact expected field changes.  It does not
+    loosen the rule: any other changed field remains a material regression.
+    """
     from .scenario_b import sow_change_summary
 
     protected_terms_intact = bool(
@@ -1384,11 +1426,9 @@ def candidate_acceptance(
         live_schedule_1(live_inputs["blueprint"]),
         _schedule_2(live_inputs["commercial"]),
     ]
-    expected_fields = (
-        {"schedules"}
-        if candidate_document.get("schedules") == expected_schedules
-        else set()
-    )
+    expected_fields = set(expected_changed_fields or ())
+    if candidate_document.get("schedules") == expected_schedules:
+        expected_fields.add("schedules")
     change_summary = sow_change_summary(
         parent_document,
         candidate_document,
@@ -1416,10 +1456,13 @@ def candidate_acceptance(
         "protected_terms_intact": protected_terms_intact,
         "material_regression": bool(change_summary.get("material_regression")),
         "commercial_terms_report": {
-            "intact": bool(
-                (change_summary.get("payment_schedule_identical") is True)
-                and (change_summary.get("acceptance_process_identical") is True)
-            )
+            "intact": bool(protected_terms_intact),
+            "payment_schedule_identical_to_parent": (
+                change_summary.get("payment_schedule_identical") is True
+            ),
+            "acceptance_process_identical": (
+                change_summary.get("acceptance_process_identical") is True
+            ),
         },
         "change_summary": change_summary,
         "candidate_acceptance_status": "ACCEPTED" if decision.accepted else "REJECTED",

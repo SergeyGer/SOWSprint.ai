@@ -10,7 +10,7 @@ Either party may terminate for material breach after a 30-day cure period. The C
 
 ## SYN-TERMINATION-01-C2
 
-On termination for convenience, the Supplier invoices accepted milestones plus a pro-rata share of the in-flight milestone based on accepted story points divided by the milestone's total story points, and documented non-cancellable third-party costs at cost. Fees already earned on accepted milestones are not credited. The total of all invoices may not exceed USD 480,000.
+On termination for convenience, the earned total includes P1 of USD 48,000 only after kick-off and initial Blueprint recording, the value of fully accepted milestones, the pro-rata value of the unfinished milestone using accepted story points over total story points, P6 only after Final Acceptance and acceptance-pack transfer, and documented non-refundable third-party costs at actual cost. The maximum aggregate earned and total invoices are USD 480,000. A final reconciliation tracks earned, invoiced, credited, paid and refunded separately; a positive balance is additionally invoiced, a zero balance is not invoiced, and a negative balance produces a Credit Note. Overpayments actually received above earned are returned within 30 calendar days after final reconciliation, with no carry-forward.
 
 ## Fixture status
 

@@ -1,7 +1,7 @@
 {
   "scenario_id": "scenario-b-positive-complete-v1",
   "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
-  "live_config_version": "1.0.0",
+  "live_config_version": "1.1.0",
   "synthetic": true,
   "label": "SYNTHETIC TEST FIXTURE — SCENARIO B CONTROLLED-LIVE CONFIGURATION — TEST ONLY, NO EXTERNAL WRITES",
   "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
@@ -162,7 +162,7 @@
     "no_mock_conclusion_to_critic": true,
     "no_artificial_m5_defect": true,
     "live_business_brief_view": "derived deterministically from business-brief.json: offline-only execution constraints, mock-audit success criteria and the offline-demonstration-only assumption are replaced; substantive scope, requirements and commercial parameters are preserved",
-    "semantic_verification_version": "scenario-b-semantic-support-5.12B-1",
+    "semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
     "clause_outline_exact": true,
     "grounding_formula": "unchanged",
     "commercial_parameters": {
@@ -175,6 +175,26 @@
       "hypercare_start": "Final Acceptance",
       "liability_cap_usd": 480000.0,
       "liability_cap_fixed": true,
+      "liability_increased_aggregate_cap_usd": 960000.0,
+      "liability_total_limited_liability_cap_usd": 960000.0,
+      "liability_caps_additive": false,
+      "p1_mobilisation_fee_usd": 48000.0,
+      "maximum_aggregate_earned_usd": 480000.0,
+      "retention": {
+        "synthetic_test_data": true,
+        "final_acceptance_days": 90,
+        "early_termination_days": 30,
+        "earlier_period_applies": true,
+        "archiving_intermediate_only": true,
+        "deletion_logged_in_audit_trail": true
+      },
+      "precedence": [
+        "signature page",
+        "Schedule 2 (Commercial Terms)",
+        "substantive SOW clauses",
+        "Schedule 1 (Delivery Blueprint)",
+        "fixed Blueprint SOWB-BLUEPRINT-001"
+      ],
       "service_credits": "No monetary service credits apply during the synthetic hypercare period because no separate monthly run fee is defined. SLA, incident-response, restoration and defect-remediation obligations remain in force."
     }
   },

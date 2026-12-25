@@ -1,0 +1,135 @@
+{
+  "record": "phase5.13a-owner-decisions.json",
+  "record_version": "5.13A-1",
+  "phase": "5.13A",
+  "scenario": "B",
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "synthetic_demo_only": true,
+  "not_legal_advice": true,
+  "is_real_signature": false,
+  "is_real_approval": false,
+  "is_real_legal_opinion": false,
+  "decision_procedure": {
+    "clause": "7",
+    "method": "synthetic written variation for the offline demonstration",
+    "variation_record_id": "SYN-COMMERCIAL-VARIATION-01",
+    "synthetic_decision": true,
+    "real_signatures": false,
+    "real_legal_opinion": false,
+    "note": "B7 to B9 are recorded as a synthetic Clause 7 variation. No real signature, approval or legal opinion is represented or imitated."
+  },
+  "prior_history": {
+    "phase": "5.12B",
+    "commercial_record_version": "5.12B-1",
+    "commercial_archive_file": "docs/fin-509/scenario-b/archive/commercial-terms-v5.12B-1.json",
+    "commercial_archive_sha256": "3ff5c453e3b4abb574228a1ae16081c0ada3adc06f9a5d5340cfb23b9dc16458",
+    "semantic_archive_file": "docs/fin-509/scenario-b/archive/semantic-support-matrix-v5.12B-1.json",
+    "semantic_archive_sha256": "a67a5859facfd50cf2e34d53dd12dca3e261520d92ed4211e0a8b6d0d63b2c26",
+    "previous_decisions": "B1 to B6 as reported in docs/fin-509/phase5.12b-report.md and the live audit trail",
+    "all_previous_decisions_remain_valid": true,
+    "historical_revisions": "Revisions 1 and 2 and their audits/statuses are preserved unchanged in the Phase 5.12B artifacts and private audit trail"
+  },
+  "commercial_requirements_record": {
+    "version": "5.13A-2",
+    "file": "docs/fin-509/scenario-b/commercial-terms.json",
+    "sha256": "6ebde018eac48ee18c3f5024e6b3c0151271c1c907fda5757b01875dd7e16c16",
+    "previous_version": "5.12B-1",
+    "previous_file": "docs/fin-509/scenario-b/archive/commercial-terms-v5.12B-1.json",
+    "rules_version": "5.13B-1",
+    "semantic_verification_version": "scenario-b-semantic-support-5.13B-1"
+  },
+  "decision_count": 3,
+  "decision_ids": [
+    "B7",
+    "B8",
+    "B9"
+  ],
+  "decisions": [
+    {
+      "id": "B7",
+      "title": "Liability caps: combined increased aggregate cap",
+      "linked_requirements": [
+        "Clause 9",
+        "Schedule 2",
+        "commercial liability parameters",
+        "synthetic liability evidence"
+      ],
+      "decision": "Each Party's limited liability: general aggregate cap USD 480,000; one combined increased aggregate cap of USD 960,000 for data-protection breaches, intellectual-property infringement and confidentiality breaches. Total limited liability across ALL categories is at most USD 960,000. The caps do not add to USD 1,440,000. The same damage is counted once. The fixed amounts are independent of payments made. Exceptions remain gross negligence, wilful misconduct, death or personal injury, and where limitation is prohibited by applicable law. Project price and payment schedule are unchanged.",
+      "implementation": "Clause 9; Schedule 2; commercial-terms liability object (general_cap_usd, increased_aggregate_cap_usd, increased_aggregate_categories, total_limited_liability_cap_usd, caps_additive=false, same_damage_counted_once, caps_fixed_independent_of_payments, excluded_heads exceptions); SYN-LIABILITY-CAP-01 and SYN-COMMERCIAL-VARIATION-01-C1; semantic-support clause 9 claims; parameter-driven consistency checks and negative/equivalence tests.",
+      "recorded_under_clause_7": true,
+      "status": "implemented_in_fixtures_and_revision_3_candidate_not_yet_live_audited",
+      "verification": [
+        "structured parameter validation",
+        "clause 9 text-to-parameter check",
+        "Schedule 2 check",
+        "negative wrong-amount/additive-total/missing-cap tests"
+      ]
+    },
+    {
+      "id": "B8",
+      "title": "Termination reconciliation and P1",
+      "linked_requirements": [
+        "Clause 15",
+        "Schedule 2",
+        "P1 payment trigger",
+        "commercial termination_reconciliation parameters",
+        "termination and payment evidence"
+      ],
+      "decision": "P1 USD 48,000 is a standalone mobilisation fee, fully earned once BOTH the project kick-off has been held AND the initial version of the agreed Blueprint has been recorded. After both, P1 is non-refundable solely due to early termination. On termination for convenience, earned includes P1 if earned, fully accepted milestones, the pro-rata value of the unfinished milestone under the accepted-story-points rule, P6 only on Final Acceptance and acceptance-pack transfer conditions, and documented non-refundable third-party costs at actual cost. Maximum aggregate earned remains USD 480,000 with no double counting. Final reconciliation: positive balance -> additional invoice for the difference; zero -> no invoice; negative -> Credit Note reducing unpaid debt; overpayment actually received above earned returned within 30 calendar days after final reconciliation; no carry-forward to future projects. Earned, invoiced, credited, paid and refunded are tracked separately. Automatic offline tests cover the seven required B8 scenarios.",
+      "implementation": "Clause 15; Schedule 2; commercial termination_reconciliation object; P1 trigger in commercial terms and SOW payment schedule; pro_rata fields; SYN-TERMINATION-01, SYN-PAYMENTS-01 and SYN-COMMERCIAL-VARIATION-01-C2; semantic-support clause 15 claims; scenario_b_rules.termination_reconciliation calculator; automatic tests in tests/test_phase513_scenario_b_owner_decisions.py.",
+      "recorded_under_clause_7": true,
+      "status": "implemented_in_fixtures_and_revision_3_candidate_not_yet_live_audited",
+      "verification": [
+        "P1 paid with no accepted story points -> refund 0",
+        "P1 paid before conditions -> refund 48,000",
+        "P1 invoiced before conditions and unpaid -> Credit Note 48,000, refund 0",
+        "P1 paid plus M1 accepted and P2 not invoiced -> additional invoice 72,000",
+        "all obligations complete and paid -> balance 0",
+        "earned above 480,000 -> cap applies",
+        "separate earned/invoiced/credited/paid/refunded tracking and pro-rata calculation"
+      ]
+    },
+    {
+      "id": "B9",
+      "title": "Retention, Severity 1 classification and order of precedence",
+      "linked_requirements": [
+        "Clause 10",
+        "Clause 6",
+        "Clause 17",
+        "commercial retention/service_levels/precedence parameters",
+        "evidence sources"
+      ],
+      "decision": "Synthetic test data is deleted 90 calendar days after Final Acceptance or 30 calendar days after early termination, whichever applicable period occurs earlier. Archiving is allowed only as an intermediate operation before mandatory deletion and deletion is logged in the audit trail. Severity 1 is total system unavailability, critical data loss or corruption, or unavailability of a critical function with no acceptable workaround. The responsible Service Manager classifies initially, and in dispute pending agreement the higher criticality applies. Severity 1 SLA remains 4 hours response and 1 Business Day restoration from incident registration. Order of precedence: Signature Page -> Schedule 2 -> substantive SOW clauses -> Schedule 1 -> fixed Blueprint. Availability 99.0%, hypercare 30 days, warranty 90 days, no monetary service credits and the single Final Acceptance start point are unchanged.",
+      "implementation": "Clauses 10, 6 and 17; commercial retention/service_levels/precedence objects; SYN-DPO-01, SYN-SLA-HYPERCARE-01, SYN-COMMERCIAL-01 and SYN-COMMERCIAL-VARIATION-01-C3; semantic-support claims; parameter-driven consistency checks and negative/missing-obligation tests.",
+      "recorded_under_clause_7": true,
+      "status": "implemented_in_fixtures_and_revision_3_candidate_not_yet_live_audited",
+      "verification": [
+        "retention periods and earlier-period check",
+        "Severity 1 definition/classification/SLA-from-registration check",
+        "precedence order check",
+        "unchanged 99.0% availability, 30-day hypercare, 90-day warranty, no monetary credits and single start point"
+      ]
+    }
+  ],
+  "artifacts": {
+    "owner_decisions_md": "docs/fin-509/phase5.13a-owner-decisions.md",
+    "commercial_terms": "docs/fin-509/scenario-b/commercial-terms.json",
+    "commercial_history_archive": "docs/fin-509/scenario-b/archive/commercial-terms-v5.12B-1.json",
+    "rules_module": "src/sowsprint/review/scenario_b_rules.py",
+    "recompute_report": "docs/fin-509/phase5.13b-rules-recompute.json",
+    "revision_3_candidate": "docs/fin-509/phase5.13a-revision-3-candidate.json",
+    "revision_3_candidate_sha256": "6ed02ae1d0357ae7cbf5e56f65374d7592610dcc3d1f5591c7992e307cbb4940"
+  },
+  "boundaries": {
+    "paid_or_live_llm_calls": 0,
+    "network_calls": 0,
+    "external_writes": 0,
+    "scenario_a_files_modified": 0,
+    "historical_revision_1_2_audits_modified": 0,
+    "commits_created": 0,
+    "approval_recorded": false,
+    "publication": false,
+    "provisioning": false,
+    "jira_notion_film_verifier_customer_contact": false
+  }
+}

@@ -49,11 +49,11 @@ def test_generation_and_audit_contexts_do_not_contain_offline_reference_sow_or_m
     ]
 
 
-def test_evidence_is_built_deterministically_with_all_twenty_nine_chunks() -> None:
+def test_evidence_is_built_deterministically_with_all_thirty_three_chunks() -> None:
     inputs = _inputs()
     block, result, chunks = sbl.build_evidence(inputs)
-    assert len(result.chunks) == 29
-    assert len(chunks) == 29
+    assert len(result.chunks) == 33
+    assert len(chunks) == 33
     assert block
     manifest_ids = {
         chunk_id
@@ -64,6 +64,7 @@ def test_evidence_is_built_deterministically_with_all_twenty_nine_chunks() -> No
     assert "id=SYN-WARRANTY-01-C1" in block
     assert "id=SYN-SLA-HYPERCARE-01-C1" in block
     assert "id=SYN-ACCEPTANCE-01-C2" in block
+    assert "id=SYN-COMMERCIAL-VARIATION-01-C1" in block
     again = sbl.build_evidence(inputs)
     assert again[0] == block
     assert [chunk.chunk_id for chunk in again[1].chunks] == [

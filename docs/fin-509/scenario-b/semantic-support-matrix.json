@@ -3,7 +3,7 @@
   "synthetic": true,
   "label": "SYNTHETIC TEST FIXTURE — SEMANTIC SUPPORT MATRIX — CITATION RELEVANCE, NOT REAL ADVICE",
   "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
-  "semantic_verification_version": "scenario-b-semantic-support-5.12B-1",
+  "semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
   "grounding_formula": "compute_grounding (unchanged; existence of cited evidence only)",
   "method": "For every material claim, at least one citation in the clause must belong to the claim's supporting chunks, and every citation in the clause must be allowed support for that clause. An existing but substantively irrelevant citation id is rejected.",
   "clauses": [
@@ -187,6 +187,17 @@
             "SYN-WARRANTY-01-C2"
           ],
           "supporting_requirement": "agreed synthetic commercial parameters"
+        },
+        {
+          "claim_id": "SB-C06-3",
+          "clause_number": "6",
+          "claim": "Severity 1 is defined; the Service Manager classifies initially and the higher criticality applies in dispute; the SLA runs from incident registration.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-SLA-HYPERCARE-01-C1",
+            "SYN-COMMERCIAL-VARIATION-01-C3"
+          ],
+          "supporting_requirement": "B9 synthetic owner decision"
         }
       ]
     },
@@ -204,6 +215,18 @@
             "SYN-GOVERNANCE-01-C2"
           ],
           "supporting_requirement": "agreed synthetic commercial parameters"
+        },
+        {
+          "claim_id": "SB-C07-2",
+          "clause_number": "7",
+          "claim": "Synthetic owner decisions B7 to B9 are recorded as a synthetic Clause 7 variation and are not real signatures, approvals or legal opinions.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-COMMERCIAL-01-C2",
+            "SYN-GOVERNANCE-01-C2",
+            "SYN-COMMERCIAL-VARIATION-01-C4"
+          ],
+          "supporting_requirement": "B7-B9 synthetic owner decision record"
         }
       ]
     },
@@ -240,22 +263,24 @@
         {
           "claim_id": "SB-C09-1",
           "clause_number": "9",
-          "claim": "Aggregate liability is fixed at USD 480,000.",
+          "claim": "The general aggregate liability cap is fixed at USD 480,000, independent of payments made.",
           "material": true,
           "supporting_chunk_ids": [
-            "SYN-LIABILITY-CAP-01-C1"
+            "SYN-LIABILITY-CAP-01-C1",
+            "SYN-COMMERCIAL-VARIATION-01-C1"
           ],
-          "supporting_requirement": "agreed synthetic commercial parameters"
+          "supporting_requirement": "B7 synthetic owner decision"
         },
         {
           "claim_id": "SB-C09-2",
           "clause_number": "9",
-          "claim": "The excluded heads and the non-excluded indirect/consequential loss rule are stated.",
+          "claim": "The exceptions and the indirect/consequential loss rule are stated.",
           "material": true,
           "supporting_chunk_ids": [
-            "SYN-LIABILITY-CAP-01-C2"
+            "SYN-LIABILITY-CAP-01-C2",
+            "SYN-COMMERCIAL-VARIATION-01-C1"
           ],
-          "supporting_requirement": "agreed synthetic commercial parameters"
+          "supporting_requirement": "B7 synthetic owner decision"
         },
         {
           "claim_id": "SB-C09-3",
@@ -264,9 +289,21 @@
           "material": true,
           "supporting_chunk_ids": [
             "SYN-COMPLIANCE-01-C2",
-            "SYN-LIABILITY-CAP-01-C1"
+            "SYN-LIABILITY-CAP-01-C1",
+            "SYN-COMMERCIAL-VARIATION-01-C1"
           ],
           "supporting_requirement": "synthetic scenario fixture metadata"
+        },
+        {
+          "claim_id": "SB-C09-4",
+          "clause_number": "9",
+          "claim": "The combined increased aggregate cap of USD 960,000 is not additive, the same damage is counted once, and the total limited liability across all categories is at most USD 960,000.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-LIABILITY-CAP-01-C1",
+            "SYN-COMMERCIAL-VARIATION-01-C1"
+          ],
+          "supporting_requirement": "B7 synthetic owner decision"
         }
       ]
     },
@@ -291,9 +328,21 @@
           "material": true,
           "supporting_chunk_ids": [
             "SYN-DPO-01-C2",
-            "SYN-COMPLIANCE-01-C1"
+            "SYN-COMPLIANCE-01-C1",
+            "SYN-COMMERCIAL-VARIATION-01-C3"
           ],
           "supporting_requirement": "approved business brief"
+        },
+        {
+          "claim_id": "SB-C10-3",
+          "clause_number": "10",
+          "claim": "Synthetic test data is deleted 90 days after Final Acceptance or 30 days after early termination, whichever is earlier; archiving is transitional and deletions are logged.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-DPO-01-C2",
+            "SYN-COMMERCIAL-VARIATION-01-C3"
+          ],
+          "supporting_requirement": "B9 synthetic owner decision"
         }
       ]
     },
@@ -391,12 +440,24 @@
         {
           "claim_id": "SB-C15-2",
           "clause_number": "15",
-          "claim": "The pro-rata rule, third-party costs, invoice cap and non-crediting of earned fees are stated and match Schedule 2.",
+          "claim": "The pro-rata rule, earned components, third-party costs and USD 480,000 cap are stated and match Schedule 2.",
           "material": true,
           "supporting_chunk_ids": [
-            "SYN-TERMINATION-01-C2"
+            "SYN-TERMINATION-01-C2",
+            "SYN-COMMERCIAL-VARIATION-01-C2"
           ],
-          "supporting_requirement": "agreed synthetic commercial parameters"
+          "supporting_requirement": "B8 synthetic owner decision"
+        },
+        {
+          "claim_id": "SB-C15-3",
+          "clause_number": "15",
+          "claim": "P1 is earned only after kick-off and initial Blueprint recording; the final reconciliation tracks earned, invoiced, credited, paid and refunded and applies the credit-note and 30-day refund rules.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-TERMINATION-01-C2",
+            "SYN-COMMERCIAL-VARIATION-01-C2"
+          ],
+          "supporting_requirement": "B8 synthetic owner decision"
         }
       ]
     },
@@ -423,12 +484,13 @@
         {
           "claim_id": "SB-C17-1",
           "clause_number": "17",
-          "claim": "The order of precedence is signature page, Schedule 2, Schedule 1, then the fixed Blueprint.",
+          "claim": "The order of precedence is signature page, Schedule 2, substantive SOW clauses, Schedule 1, then the fixed Blueprint.",
           "material": true,
           "supporting_chunk_ids": [
-            "SYN-COMMERCIAL-01-C2"
+            "SYN-COMMERCIAL-01-C2",
+            "SYN-COMMERCIAL-VARIATION-01-C3"
           ],
-          "supporting_requirement": "agreed synthetic commercial parameters"
+          "supporting_requirement": "B9 synthetic owner decision"
         },
         {
           "claim_id": "SB-C17-2",
@@ -593,6 +655,17 @@
       "supporting_requirement": "agreed synthetic commercial parameters"
     },
     {
+      "claim_id": "SB-C06-3",
+      "clause_number": "6",
+      "claim": "Severity 1 is defined; the Service Manager classifies initially and the higher criticality applies in dispute; the SLA runs from incident registration.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-SLA-HYPERCARE-01-C1",
+        "SYN-COMMERCIAL-VARIATION-01-C3"
+      ],
+      "supporting_requirement": "B9 synthetic owner decision"
+    },
+    {
       "claim_id": "SB-C07-1",
       "clause_number": "7",
       "claim": "No change to protected terms is effective without a written change request and an explicit written variation.",
@@ -602,6 +675,18 @@
         "SYN-GOVERNANCE-01-C2"
       ],
       "supporting_requirement": "agreed synthetic commercial parameters"
+    },
+    {
+      "claim_id": "SB-C07-2",
+      "clause_number": "7",
+      "claim": "Synthetic owner decisions B7 to B9 are recorded as a synthetic Clause 7 variation and are not real signatures, approvals or legal opinions.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-COMMERCIAL-01-C2",
+        "SYN-GOVERNANCE-01-C2",
+        "SYN-COMMERCIAL-VARIATION-01-C4"
+      ],
+      "supporting_requirement": "B7-B9 synthetic owner decision record"
     },
     {
       "claim_id": "SB-C08-1",
@@ -626,22 +711,24 @@
     {
       "claim_id": "SB-C09-1",
       "clause_number": "9",
-      "claim": "Aggregate liability is fixed at USD 480,000.",
+      "claim": "The general aggregate liability cap is fixed at USD 480,000, independent of payments made.",
       "material": true,
       "supporting_chunk_ids": [
-        "SYN-LIABILITY-CAP-01-C1"
+        "SYN-LIABILITY-CAP-01-C1",
+        "SYN-COMMERCIAL-VARIATION-01-C1"
       ],
-      "supporting_requirement": "agreed synthetic commercial parameters"
+      "supporting_requirement": "B7 synthetic owner decision"
     },
     {
       "claim_id": "SB-C09-2",
       "clause_number": "9",
-      "claim": "The excluded heads and the non-excluded indirect/consequential loss rule are stated.",
+      "claim": "The exceptions and the indirect/consequential loss rule are stated.",
       "material": true,
       "supporting_chunk_ids": [
-        "SYN-LIABILITY-CAP-01-C2"
+        "SYN-LIABILITY-CAP-01-C2",
+        "SYN-COMMERCIAL-VARIATION-01-C1"
       ],
-      "supporting_requirement": "agreed synthetic commercial parameters"
+      "supporting_requirement": "B7 synthetic owner decision"
     },
     {
       "claim_id": "SB-C09-3",
@@ -650,9 +737,21 @@
       "material": true,
       "supporting_chunk_ids": [
         "SYN-COMPLIANCE-01-C2",
-        "SYN-LIABILITY-CAP-01-C1"
+        "SYN-LIABILITY-CAP-01-C1",
+        "SYN-COMMERCIAL-VARIATION-01-C1"
       ],
       "supporting_requirement": "synthetic scenario fixture metadata"
+    },
+    {
+      "claim_id": "SB-C09-4",
+      "clause_number": "9",
+      "claim": "The combined increased aggregate cap of USD 960,000 is not additive, the same damage is counted once, and the total limited liability across all categories is at most USD 960,000.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-LIABILITY-CAP-01-C1",
+        "SYN-COMMERCIAL-VARIATION-01-C1"
+      ],
+      "supporting_requirement": "B7 synthetic owner decision"
     },
     {
       "claim_id": "SB-C10-1",
@@ -671,9 +770,21 @@
       "material": true,
       "supporting_chunk_ids": [
         "SYN-DPO-01-C2",
-        "SYN-COMPLIANCE-01-C1"
+        "SYN-COMPLIANCE-01-C1",
+        "SYN-COMMERCIAL-VARIATION-01-C3"
       ],
       "supporting_requirement": "approved business brief"
+    },
+    {
+      "claim_id": "SB-C10-3",
+      "clause_number": "10",
+      "claim": "Synthetic test data is deleted 90 days after Final Acceptance or 30 days after early termination, whichever is earlier; archiving is transitional and deletions are logged.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-DPO-01-C2",
+        "SYN-COMMERCIAL-VARIATION-01-C3"
+      ],
+      "supporting_requirement": "B9 synthetic owner decision"
     },
     {
       "claim_id": "SB-C11-1",
@@ -741,12 +852,24 @@
     {
       "claim_id": "SB-C15-2",
       "clause_number": "15",
-      "claim": "The pro-rata rule, third-party costs, invoice cap and non-crediting of earned fees are stated and match Schedule 2.",
+      "claim": "The pro-rata rule, earned components, third-party costs and USD 480,000 cap are stated and match Schedule 2.",
       "material": true,
       "supporting_chunk_ids": [
-        "SYN-TERMINATION-01-C2"
+        "SYN-TERMINATION-01-C2",
+        "SYN-COMMERCIAL-VARIATION-01-C2"
       ],
-      "supporting_requirement": "agreed synthetic commercial parameters"
+      "supporting_requirement": "B8 synthetic owner decision"
+    },
+    {
+      "claim_id": "SB-C15-3",
+      "clause_number": "15",
+      "claim": "P1 is earned only after kick-off and initial Blueprint recording; the final reconciliation tracks earned, invoiced, credited, paid and refunded and applies the credit-note and 30-day refund rules.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-TERMINATION-01-C2",
+        "SYN-COMMERCIAL-VARIATION-01-C2"
+      ],
+      "supporting_requirement": "B8 synthetic owner decision"
     },
     {
       "claim_id": "SB-C16-1",
@@ -761,12 +884,13 @@
     {
       "claim_id": "SB-C17-1",
       "clause_number": "17",
-      "claim": "The order of precedence is signature page, Schedule 2, Schedule 1, then the fixed Blueprint.",
+      "claim": "The order of precedence is signature page, Schedule 2, substantive SOW clauses, Schedule 1, then the fixed Blueprint.",
       "material": true,
       "supporting_chunk_ids": [
-        "SYN-COMMERCIAL-01-C2"
+        "SYN-COMMERCIAL-01-C2",
+        "SYN-COMMERCIAL-VARIATION-01-C3"
       ],
-      "supporting_requirement": "agreed synthetic commercial parameters"
+      "supporting_requirement": "B9 synthetic owner decision"
     },
     {
       "claim_id": "SB-C17-2",
