@@ -1,0 +1,3096 @@
+{
+  "phase": "5.11",
+  "rules_version": "5.11A-F-1",
+  "attempt": 2,
+  "run_id": "run-0627ffc6a2ac",
+  "candidate_revision": 6,
+  "model": "gpt-6.1-terra",
+  "provider": "openai",
+  "input_artifact": "docs/fin-509/phase5.11-revision-6-audit2-input.json",
+  "input_artifact_sha256": "55ec15e277b0b9bf933a2641b8e92f5895b919ed0bbfdedbf1db2ace2b33635b",
+  "input_document_sha256": "c502ace9af7e0f78e34929fc28f7f59df6ed303e1598c77d889654fe9a096e6c",
+  "input_blueprint_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+  "input_evidence_block_sha256": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91",
+  "prepared_prompt_sha256": "355b8f323d00e123cc9026dd3bc50916d2f25b4fa93f5f78d014af68a553ddae",
+  "prepared_prompt_characters": 271364,
+  "call": {
+    "attempt": 2,
+    "input_artifact": "docs/fin-509/phase5.11-revision-6-audit2-input.json",
+    "input_artifact_sha256": "55ec15e277b0b9bf933a2641b8e92f5895b919ed0bbfdedbf1db2ace2b33635b",
+    "input_document_sha256": "c502ace9af7e0f78e34929fc28f7f59df6ed303e1598c77d889654fe9a096e6c",
+    "input_blueprint_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+    "input_evidence_block_sha256": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91",
+    "attempted_at_utc": "2026-12-25T13:47:13.818706+00:00",
+    "model": "gpt-6.1-terra",
+    "provider": "openai",
+    "pre_call": {
+      "final_input_characters": 271364,
+      "final_input_sha256": "355b8f323d00e123cc9026dd3bc50916d2f25b4fa93f5f78d014af68a553ddae",
+      "raw_estimator_prompt_tokens": 68097,
+      "calibrated_prompt_tokens": 58276,
+      "anchor_prompt_tokens": 42320,
+      "model": "gpt-6.1-terra",
+      "provider": "openai",
+      "price_book_usd_per_mtok": {
+        "input": 1.0,
+        "output": 5.0,
+        "cached_input": 0.05
+      },
+      "max_tokens": 12000,
+      "expected_completion_tokens": 2440,
+      "expected_cost_usd": 0.070476,
+      "max_cost_actual_price_usd": 0.118276,
+      "max_cost_pre_call_guard_usd": 0.290243,
+      "phase_5_11_remaining_before_usd": 2.930077,
+      "overall_remaining_before_usd": 10.3083,
+      "fits_remaining": true,
+      "method": "Final input characters include the JSON-schema hint appended by the client. The raw estimator is chars/4 + 256; the calibrated estimate scales the saved actual Phase 5.10 prompt tokens by prompt characters. The pre-call guard prices the greater of the model price and the shadow price at max_tokens."
+    },
+    "called": true,
+    "phase_5_11_spent_before_usd": 0.069923,
+    "phase_5_11_remaining_before_usd": 2.930077,
+    "actual_prompt_tokens": 56516,
+    "actual_completion_tokens": 2614,
+    "actual_cost_usd": 0.067697,
+    "phase_5_11_spent_after_usd": 0.13762,
+    "phase_5_11_remaining_after_usd": 2.86238,
+    "ledger_report": {
+      "session_id": "phase511-audit-2",
+      "calls": 1,
+      "prompt_tokens": 56516,
+      "completion_tokens": 2614,
+      "total_tokens": 59130,
+      "cost_usd": 0.067697,
+      "cached_tokens": 1988,
+      "cache_savings_usd": 0.001889,
+      "budget_usd": 2.930077,
+      "by_node": {
+        "critic": {
+          "calls": 1.0,
+          "tokens": 59130.0,
+          "cost_usd": 0.067697
+        }
+      },
+      "by_model": {
+        "gpt-6.1-terra": {
+          "calls": 1.0,
+          "tokens": 59130.0,
+          "cost_usd": 0.067697
+        }
+      },
+      "models_by_node": {
+        "critic": {
+          "gpt-6.1-terra": 1
+        }
+      },
+      "providers_by_node": {
+        "critic": {
+          "openai": 1
+        }
+      },
+      "by_provider": {
+        "openai": 1
+      },
+      "latency_ms_total": 39309.682299382985,
+      "started_at": "2026-12-25T13:47:14.090557",
+      "last_call_at": "2026-12-25T13:47:53.411485"
+    },
+    "runtime_ms": 39360.5,
+    "node_error": ""
+  },
+  "budget": {
+    "phase": "5.11",
+    "rules_version": "5.11A-F-1",
+    "cap_usd": 3.0,
+    "spent_usd": 0.13762,
+    "remaining_usd": 2.86238,
+    "prior_total_spent_usd": 13.621777,
+    "prior_remaining_usd": 10.378223,
+    "approved_budget_usd": 24.0,
+    "attempts": [
+      {
+        "attempt": 1,
+        "input_artifact": "docs/fin-509/phase5.11-revision-6-audited-input.json",
+        "input_artifact_sha256": "247e6b005d2c070bf3a5ab2af3913d38b1e668d99d0a5f16569dfea2791c9be4",
+        "input_document_sha256": "91d838fb39380c653871a424ae13a208e4d461e468b22c4f2829f61b94bcf536",
+        "input_blueprint_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+        "input_evidence_block_sha256": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91",
+        "attempted_at_utc": "2026-12-25T13:39:09.963237+00:00",
+        "model": "gpt-6.1-terra",
+        "provider": "openai",
+        "pre_call": {
+          "final_input_characters": 267243,
+          "final_input_sha256": "93ea3c2af8defaa3cedca419c06e270d282e56aaa49dd7ac1324ad144295af55",
+          "raw_estimator_prompt_tokens": 67067,
+          "calibrated_prompt_tokens": 57391,
+          "anchor_prompt_tokens": 42320,
+          "model": "gpt-6.1-terra",
+          "provider": "openai",
+          "price_book_usd_per_mtok": {
+            "input": 1.0,
+            "output": 5.0,
+            "cached_input": 0.05
+          },
+          "max_tokens": 12000,
+          "expected_completion_tokens": 2440,
+          "expected_cost_usd": 0.069591,
+          "max_cost_actual_price_usd": 0.117391,
+          "max_cost_pre_call_guard_usd": 0.287668,
+          "phase_5_11_remaining_before_usd": 3.0,
+          "overall_remaining_before_usd": 10.378223,
+          "fits_remaining": true,
+          "method": "Final input characters include the JSON-schema hint appended by the client. The raw estimator is chars/4 + 256; the calibrated estimate scales the saved actual Phase 5.10 prompt tokens by prompt characters. The pre-call guard prices the greater of the model price and the shadow price at max_tokens."
+        },
+        "called": true,
+        "phase_5_11_spent_before_usd": 0.0,
+        "phase_5_11_remaining_before_usd": 3.0,
+        "actual_prompt_tokens": 55743,
+        "actual_completion_tokens": 2836,
+        "actual_cost_usd": 0.069923,
+        "phase_5_11_spent_after_usd": 0.069923,
+        "phase_5_11_remaining_after_usd": 2.930077,
+        "ledger_report": {
+          "session_id": "phase511-audit-1",
+          "calls": 1,
+          "prompt_tokens": 55743,
+          "completion_tokens": 2836,
+          "total_tokens": 58579,
+          "cost_usd": 0.069923,
+          "cached_tokens": 0,
+          "cache_savings_usd": 0.0,
+          "budget_usd": 3.0,
+          "by_node": {
+            "critic": {
+              "calls": 1.0,
+              "tokens": 58579.0,
+              "cost_usd": 0.069923
+            }
+          },
+          "by_model": {
+            "gpt-6.1-terra": {
+              "calls": 1.0,
+              "tokens": 58579.0,
+              "cost_usd": 0.069923
+            }
+          },
+          "models_by_node": {
+            "critic": {
+              "gpt-6.1-terra": 1
+            }
+          },
+          "providers_by_node": {
+            "critic": {
+              "openai": 1
+            }
+          },
+          "by_provider": {
+            "openai": 1
+          },
+          "latency_ms_total": 43880.75140770525,
+          "started_at": "2026-12-25T13:39:10.276024",
+          "last_call_at": "2026-12-25T13:39:54.171461"
+        },
+        "runtime_ms": 43933.0,
+        "node_error": ""
+      },
+      {
+        "attempt": 2,
+        "input_artifact": "docs/fin-509/phase5.11-revision-6-audit2-input.json",
+        "input_artifact_sha256": "55ec15e277b0b9bf933a2641b8e92f5895b919ed0bbfdedbf1db2ace2b33635b",
+        "input_document_sha256": "c502ace9af7e0f78e34929fc28f7f59df6ed303e1598c77d889654fe9a096e6c",
+        "input_blueprint_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+        "input_evidence_block_sha256": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91",
+        "attempted_at_utc": "2026-12-25T13:47:13.818706+00:00",
+        "model": "gpt-6.1-terra",
+        "provider": "openai",
+        "pre_call": {
+          "final_input_characters": 271364,
+          "final_input_sha256": "355b8f323d00e123cc9026dd3bc50916d2f25b4fa93f5f78d014af68a553ddae",
+          "raw_estimator_prompt_tokens": 68097,
+          "calibrated_prompt_tokens": 58276,
+          "anchor_prompt_tokens": 42320,
+          "model": "gpt-6.1-terra",
+          "provider": "openai",
+          "price_book_usd_per_mtok": {
+            "input": 1.0,
+            "output": 5.0,
+            "cached_input": 0.05
+          },
+          "max_tokens": 12000,
+          "expected_completion_tokens": 2440,
+          "expected_cost_usd": 0.070476,
+          "max_cost_actual_price_usd": 0.118276,
+          "max_cost_pre_call_guard_usd": 0.290243,
+          "phase_5_11_remaining_before_usd": 2.930077,
+          "overall_remaining_before_usd": 10.3083,
+          "fits_remaining": true,
+          "method": "Final input characters include the JSON-schema hint appended by the client. The raw estimator is chars/4 + 256; the calibrated estimate scales the saved actual Phase 5.10 prompt tokens by prompt characters. The pre-call guard prices the greater of the model price and the shadow price at max_tokens."
+        },
+        "called": true,
+        "phase_5_11_spent_before_usd": 0.069923,
+        "phase_5_11_remaining_before_usd": 2.930077,
+        "actual_prompt_tokens": 56516,
+        "actual_completion_tokens": 2614,
+        "actual_cost_usd": 0.067697,
+        "phase_5_11_spent_after_usd": 0.13762,
+        "phase_5_11_remaining_after_usd": 2.86238,
+        "ledger_report": {
+          "session_id": "phase511-audit-2",
+          "calls": 1,
+          "prompt_tokens": 56516,
+          "completion_tokens": 2614,
+          "total_tokens": 59130,
+          "cost_usd": 0.067697,
+          "cached_tokens": 1988,
+          "cache_savings_usd": 0.001889,
+          "budget_usd": 2.930077,
+          "by_node": {
+            "critic": {
+              "calls": 1.0,
+              "tokens": 59130.0,
+              "cost_usd": 0.067697
+            }
+          },
+          "by_model": {
+            "gpt-6.1-terra": {
+              "calls": 1.0,
+              "tokens": 59130.0,
+              "cost_usd": 0.067697
+            }
+          },
+          "models_by_node": {
+            "critic": {
+              "gpt-6.1-terra": 1
+            }
+          },
+          "providers_by_node": {
+            "critic": {
+              "openai": 1
+            }
+          },
+          "by_provider": {
+            "openai": 1
+          },
+          "latency_ms_total": 39309.682299382985,
+          "started_at": "2026-12-25T13:47:14.090557",
+          "last_call_at": "2026-12-25T13:47:53.411485"
+        },
+        "runtime_ms": 39360.5,
+        "node_error": ""
+      }
+    ],
+    "deterministic_preparation_cost_usd": 0.0,
+    "total_approved_spent_usd": 13.759397,
+    "total_approved_remaining_usd": 10.240603
+  },
+  "raw_structured_response": {
+    "passed": false,
+    "quality_score": 0.62,
+    "hallucination_score": 0.0,
+    "grounding_ratio": 1.0,
+    "summary": "The draft has conflicting milestone-acceptance requirements and unresolved delivery and payment risks. All cited evidence IDs exist.",
+    "findings": [
+      {
+        "category": "scope_drift",
+        "severity": "high",
+        "location": "6.9; Schedule 6, Definition of Done",
+        "description": "Clause 6.9 treats silence after a reminder as story-level acceptance and permits the decision after the demo. The incorporated Definition of Done instead requires the product owner to have accepted the story in the milestone demo. The parties could dispute whether a milestone is complete and its payment due without that decision.",
+        "evidence": "Schedule 6: 'The product owner has accepted the story in the milestone demo.' Clause 6.9 treats silence as acceptance.",
+        "remediation": "Require and document product-owner acceptance at the milestone demo as the Definition of Done specifies, and remove the silence substitute. If a different procedure is desired, obtain an authorized, versioned Blueprint change before relying on it.",
+        "target_node": "legal"
+      },
+      {
+        "category": "scope_drift",
+        "severity": "medium",
+        "location": "5(g)(ii), 18.2; REL-3",
+        "description": "The contract makes 99.5% binding by default without customer confirmation, while the Blueprint identifies that figure as proposed pending confirmation and makes the confirmed percentage part of the REL-3 acceptance criterion. This leaves the applicable target and M5 acceptance open to dispute if the Customer remains silent.",
+        "evidence": "REL-3: 'availability percentage confirmed by the client (a 99.5% monthly target is proposed as a starting point until confirmed)'.",
+        "remediation": "Obtain and record the Customer's written target confirmation, or keep the target pending and reconcile the SLA and M5 acceptance terms through an authorized Blueprint revision.",
+        "target_node": "legal"
+      },
+      {
+        "category": "compliance_gap",
+        "severity": "medium",
+        "location": "10.2(h)",
+        "description": "The audit right is limited to one annual audit plus audits after a personal data breach, without an exception for an additional audit needed to demonstrate Article 28 compliance. The Vendor could invoke the limit to refuse a necessary audit in another circumstance.",
+        "evidence": "Clause 10.2(h); 7f7fa2b892b1 requires the processor to allow and contribute to controller or mandated-auditor audits.",
+        "remediation": "Retain the ordinary audit schedule but expressly permit additional audits where reasonably necessary to demonstrate Article 28 compliance or satisfy a competent authority's requirement.",
+        "target_node": "legal"
+      },
+      {
+        "category": "commercial_risk",
+        "severity": "medium",
+        "location": "4.6(d); post-go-live payment",
+        "description": "For shared, external or disputed causes preventing measurement, the clause requires escalation but does not say when or how the disputed report payment becomes payable if the Steering Committee cannot agree. Either party could use the unresolved cause to delay settlement of the EUR 6,000 payment.",
+        "evidence": "Clause 4.6(d): 'Shared, external or disputed causes shall be escalated for documented resolution by the Steering Committee.'",
+        "remediation": "Specify a deadline for Steering Committee resolution and an objective fallback allocation or independent determination of the affected payment if agreement is not reached; preserve payment of undisputed amounts.",
+        "target_node": "legal"
+      },
+      {
+        "category": "commercial_risk",
+        "severity": "medium",
+        "location": "23.3; post-go-live payment",
+        "description": "The convenience-termination payment formula covers accepted milestones and the milestone in progress, but does not expressly address the separate success-report fee. If termination occurs after M5, the parties could dispute payment for a delivered or partly completed report.",
+        "evidence": "Clause 23.3(a)-(b); Schedule 1 identifies the EUR 6,000 Success Measurement Report as post-delivery work.",
+        "remediation": "State the amount payable for a compliant report delivered before termination and an objective pro-rata or other agreed basis for report work in progress, with no double recovery.",
+        "target_node": "legal"
+      }
+    ],
+    "degraded": false,
+    "degradation_reason": "",
+    "dismissed": [],
+    "raw_quality_score": null,
+    "measured_grounding": null,
+    "judge_grounding_estimate": null,
+    "checked_clauses": 24,
+    "unsupported_citations": [],
+    "repair_instructions": [
+      "Align story-level acceptance with the incorporated Definition of Done or approve a versioned Blueprint change.",
+      "Resolve the availability-target confirmation requirement before M5 acceptance.",
+      "Add an exception for additional audits needed for Article 28 compliance.",
+      "Define a payment-resolution fallback for disputed success-report measurement causes.",
+      "Address the success-report fee expressly on termination for convenience."
+    ],
+    "attempt": 0,
+    "audit_execution_status": "",
+    "document_quality_status": "",
+    "candidate_acceptance_status": "",
+    "human_approval_status": "",
+    "publication_eligibility": "",
+    "raw_audit_verdict": {},
+    "calibration_record": {},
+    "final_audit_verdict": {}
+  },
+  "normalization": {
+    "changed": 5,
+    "error": "",
+    "moved_locations": [
+      {
+        "before": "6.9; Schedule 6, Definition of Done",
+        "after": "6; Schedule 6, Definition of Done"
+      },
+      {
+        "before": "5(g)(ii), 18.2; REL-3",
+        "after": "5(ii), 18; REL-3"
+      },
+      {
+        "before": "10.2(h)",
+        "after": "10"
+      },
+      {
+        "before": "4.6(d); post-go-live payment",
+        "after": "4; post-go-live payment"
+      },
+      {
+        "before": "23.3; post-go-live payment",
+        "after": "23; post-go-live payment"
+      }
+    ]
+  },
+  "calibration": {
+    "judge_findings": 5,
+    "judge_blocking": 1,
+    "judge_quality_score": 0.62,
+    "judge_grounding_estimate": 1.0,
+    "findings_after_calibration": 5,
+    "blocking_after_calibration": 1,
+    "dismissed": 0,
+    "measured_grounding": 0.7895,
+    "final_findings": 5,
+    "final_blocking": 1,
+    "final_quality_score": 0.5,
+    "verdict_before_status_gate": false,
+    "severity_rules_version": "5.8B-1",
+    "severity_decisions": [
+      {
+        "location": "6; Schedule 6, Definition of Done",
+        "category": "scope_drift",
+        "before": "high",
+        "after": "high",
+        "action": "retained",
+        "rule_id": "blocking_category",
+        "rationale": "the finding category is blocking; the model's severity is retained"
+      },
+      {
+        "location": "5(ii), 18; REL-3",
+        "category": "scope_drift",
+        "before": "medium",
+        "after": "medium",
+        "action": "retained",
+        "rule_id": "blocking_category",
+        "rationale": "the finding category is blocking; the model's severity is retained"
+      },
+      {
+        "location": "10",
+        "category": "compliance_gap",
+        "before": "medium",
+        "after": "medium",
+        "action": "retained",
+        "rule_id": "advisory_below_ceiling",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling"
+      },
+      {
+        "location": "4; post-go-live payment",
+        "category": "commercial_risk",
+        "before": "medium",
+        "after": "medium",
+        "action": "retained",
+        "rule_id": "blocking_category",
+        "rationale": "the finding category is blocking; the model's severity is retained"
+      },
+      {
+        "location": "23; post-go-live payment",
+        "category": "commercial_risk",
+        "before": "medium",
+        "after": "medium",
+        "action": "retained",
+        "rule_id": "blocking_category",
+        "rationale": "the finding category is blocking; the model's severity is retained"
+      }
+    ]
+  },
+  "deterministic_checks": {
+    "critic": [
+      {
+        "name": "blueprint_conformance",
+        "status": "completed",
+        "findings": [],
+        "added": 0,
+        "error": ""
+      },
+      {
+        "name": "schedule_completeness",
+        "status": "completed",
+        "findings": [],
+        "added": 0,
+        "error": ""
+      },
+      {
+        "name": "phase511_phase511_targets",
+        "status": "completed",
+        "ok": true,
+        "findings": [],
+        "added": 0,
+        "error": "",
+        "detail": ""
+      },
+      {
+        "name": "phase511_recurrence_control",
+        "status": "completed",
+        "ok": true,
+        "findings": [],
+        "added": 0,
+        "error": "",
+        "detail": ""
+      },
+      {
+        "name": "phase511_commercial_integrity",
+        "status": "completed",
+        "ok": true,
+        "findings": [],
+        "added": 0,
+        "error": "",
+        "detail": ""
+      },
+      {
+        "name": "phase511_compliance_notes_consistent",
+        "status": "completed",
+        "ok": true,
+        "findings": [],
+        "added": 0,
+        "error": "",
+        "detail": ""
+      },
+      {
+        "name": "phase511_evidence_provenance",
+        "status": "completed",
+        "ok": true,
+        "findings": [],
+        "added": 0,
+        "error": "",
+        "detail": "official source provenance and content terms verified"
+      },
+      {
+        "name": "phase511_pdf_consistency",
+        "status": "completed",
+        "ok": true,
+        "findings": [],
+        "added": 0,
+        "error": "",
+        "detail": ""
+      },
+      {
+        "name": "phase511_model_validation",
+        "status": "completed",
+        "ok": true,
+        "findings": [],
+        "added": 0,
+        "error": "",
+        "detail": ""
+      },
+      {
+        "name": "phase511_historical_integrity",
+        "status": "completed",
+        "ok": true,
+        "findings": [],
+        "added": 0,
+        "error": "",
+        "detail": "Revision 1–5 and the nine answers are unchanged"
+      }
+    ],
+    "phase511": [
+      {
+        "name": "phase511_targets",
+        "status": "completed",
+        "ok": true,
+        "detail": "",
+        "result": {
+          "rules_version": "5.11A-F-1",
+          "ok": true,
+          "checks": [
+            {
+              "name": "blueprint_baseline_and_allowed_change",
+              "ok": true,
+              "detail": "only REL-4/REL-5 acceptance criteria and the employment-data NFR changed; points, dependencies, DoD and totals unchanged"
+            },
+            {
+              "name": "schedule6_blueprint_completeness",
+              "ok": true,
+              "detail": "30 stories, 163 points, all criteria / NFR / DoD present"
+            },
+            {
+              "name": "schedule6_identity",
+              "ok": true,
+              "detail": "stable identifier, version and SHA-256 agree across the document and Schedule 6"
+            },
+            {
+              "name": "blueprint_references_synchronised",
+              "ok": true,
+              "detail": "Clauses 1, 2, 3, 6, 8 and 23 reference the Blueprint version and change rule"
+            },
+            {
+              "name": "acceptance_all_mandatory_criteria",
+              "ok": true,
+              "detail": "Clause 6 fixes acceptance, minor observations, exceptions, deemed acceptance and no acceptance by use"
+            },
+            {
+              "name": "clause3_acceptance_alignment",
+              "ok": true,
+              "detail": "Clause 3 completion/acceptance and post-go-live separation align with Clause 6"
+            },
+            {
+              "name": "payment_triggers_m1_to_m5",
+              "ok": true,
+              "detail": "M1–M5 payment triggers require all mandatory deliverables, all story Acceptance Criteria and all applicable Definition of Done requirements"
+            },
+            {
+              "name": "acceptance_process_consistent",
+              "ok": true,
+              "detail": "structured acceptance_process mirrors Clause 6"
+            },
+            {
+              "name": "schedule1_acceptance_basis",
+              "ok": true,
+              "detail": "Schedule 1 carries the acceptance basis and relative-week schedule basis"
+            },
+            {
+              "name": "commercial_confirmation_separate_from_legal_review",
+              "ok": true,
+              "detail": "Schedule 5 and Clause 22 record commercial confirmation, pending legal review and blocked signature eligibility"
+            },
+            {
+              "name": "liability_legal_blocks_preserved",
+              "ok": true,
+              "detail": "responsibility allocation, combined-incident, no-double-recovery and unlimited-liability carve-outs are preserved"
+            },
+            {
+              "name": "old_liability_marker_removed_consistently",
+              "ok": true,
+              "detail": "the superseded unconfirmed-cap marker is gone from clauses, structured fields and notes"
+            },
+            {
+              "name": "production_usage_analytics_block",
+              "ok": true,
+              "detail": "Clause 13.5 implements the LG-4 works-council gate"
+            },
+            {
+              "name": "works_council_references_synced",
+              "ok": true,
+              "detail": "Clauses 4 and 5, structured field, Schedule 1 and Schedule 6 reference the same gate"
+            },
+            {
+              "name": "unlawful_instruction_immediate",
+              "ok": true,
+              "detail": "Clause 10.2(b) and 10.5 use immediate notification with 24 hours as a maximum and a lawful resumption condition"
+            },
+            {
+              "name": "effective_date_not_prefilled",
+              "ok": true,
+              "detail": "Revision 6 leaves effective_date null and uses relative weeks from the last signature date"
+            },
+            {
+              "name": "financial_reporting_controls",
+              "ok": true,
+              "detail": "Clause 16 confirms the synthetic Customer/Blueprint controls without inventing a normative origin"
+            },
+            {
+              "name": "warranty_and_governing_law_status",
+              "ok": true,
+              "detail": "Warranty and governing-law confirmations keep the legal-review status separate and Schedule 4 distinguishes confirmed support terms from proposed availability/credits"
+            },
+            {
+              "name": "schedule2_role_matrix_synchronised",
+              "ok": true,
+              "detail": "Schedule 2 role permissions reflect the works-council, AI and legal-review gates"
+            },
+            {
+              "name": "gates_and_dpo_not_simulated",
+              "ok": true,
+              "detail": "Customer DPO/Compliance Lead approvals are not simulated"
+            },
+            {
+              "name": "no_invented_subprocessors",
+              "ok": true,
+              "detail": "no sub-processor name was invented"
+            },
+            {
+              "name": "story_level_dod_procedure",
+              "ok": true,
+              "detail": "Clause 6.9 gives a time-bound story-level review and non-response procedure that aligns with the Definition of Done and milestone deemed acceptance"
+            },
+            {
+              "name": "erasure_preserves_legal_retention",
+              "ok": true,
+              "detail": "Clause 14.2(b) aligns the erasure test with the GDPR-2 legal-retention qualifier"
+            },
+            {
+              "name": "direct_data_subject_request_forwarding",
+              "ok": true,
+              "detail": "Clauses 10.2(e) and 14.2 require direct data subject requests to be forwarded without undue delay"
+            },
+            {
+              "name": "availability_default_and_service_credit_fallback",
+              "ok": true,
+              "detail": "Clause 18 states the 99.5% availability default and the no-service-credit fallback until confirmation"
+            },
+            {
+              "name": "legacy_phase59_targets_preserved",
+              "ok": true,
+              "detail": "P58-01=ok; P58-02=ok; P58-03=ok; P58-04=ok; P58-05=ok; P58-06=ok; P58-07=ok"
+            },
+            {
+              "name": "commercial_integrity",
+              "ok": true,
+              "detail": "commercial terms and caps unchanged; Schedule 6 excluded from commercial scans"
+            },
+            {
+              "name": "no_old_acceptance_regression",
+              "ok": true,
+              "detail": "the Phase 5.10 Clause 6 material-criteria regression is removed"
+            },
+            {
+              "name": "rev5_useful_changes_carried",
+              "ok": true,
+              "detail": "the useful Phase 5.9/5.10 content remains carried into Revision 6"
+            },
+            {
+              "name": "statuses_structured",
+              "ok": true,
+              "detail": "the three LG-3 status fields are present on Schedule 5"
+            }
+          ],
+          "blueprint_change": {
+            "ok": true,
+            "checks": {
+              "baseline_sha_known": true,
+              "only_allowed_paths_changed": true,
+              "story_points_unchanged": true,
+              "dependencies_unchanged": true,
+              "solution_overview_only_owner_sync": true,
+              "definition_of_done_unchanged": true,
+              "estimated_totals_unchanged": true
+            },
+            "baseline_sha256": "e456fe3bc03d8830156e1df0f9c29433f69f233b5b76b93ad283a4a7b91818b2",
+            "candidate_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+            "changed_paths": [
+              "milestones[4].epics[0].stories[3].acceptance_criteria[1].then",
+              "milestones[4].epics[0].stories[4].acceptance_criteria[1].given",
+              "milestones[4].epics[0].stories[4].acceptance_criteria[1].then",
+              "non_functional_requirements[2]",
+              "solution_overview"
+            ],
+            "unauthorised_changed_paths": []
+          },
+          "blueprint_schedule": {
+            "ok": true,
+            "story_count": 30,
+            "expected_story_count": 30,
+            "story_points": 163,
+            "expected_story_points": 163,
+            "missing_criteria": []
+          },
+          "commercial_integrity": {
+            "ok": true,
+            "checks": [
+              {
+                "name": "six_payments",
+                "ok": true,
+                "detail": "count=6; percentages=[15.0, 20.0, 25.0, 15.0, 20.0, 5.0]; amounts-from-names=[18000, 24000, 30000, 18000, 24000, 6000]"
+              },
+              {
+                "name": "percentages_sum_100",
+                "ok": true,
+                "detail": "sum=100.0"
+              },
+              {
+                "name": "total_value_eur_120000",
+                "ok": true,
+                "detail": "Schedule 1 total_eur=120000; schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; name amounts=[18000, 24000, 30000, 18000, 24000, 6000]"
+              },
+              {
+                "name": "schedule1_amounts_and_percentages_match_payments",
+                "ok": true,
+                "detail": "schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; schedule percentages=[15, 20, 25, 15, 20, 5]"
+              },
+              {
+                "name": "amounts_equal_percentage_of_total",
+                "ok": true,
+                "detail": "pairs=[(18000, 15.0), (24000, 20.0), (30000, 25.0), (18000, 15.0), (24000, 20.0), (6000, 5.0)]"
+              },
+              {
+                "name": "payment_names_and_order_preserved",
+                "ok": true,
+                "detail": "payment names and order are identical to Revision 1"
+              },
+              {
+                "name": "payment_non_trigger_fields_preserved",
+                "ok": true,
+                "detail": "all non-trigger payment fields byte-identical"
+              },
+              {
+                "name": "payment_trigger_mechanics_present",
+                "ok": true,
+                "detail": "M1–M5 triggers remain acceptance-bound; the report trigger remains Clause 4/4.6-bound"
+              },
+              {
+                "name": "clause_7_total_value",
+                "ok": true,
+                "detail": "Clause 7.1 and the executive summary state EUR 120,000"
+              },
+              {
+                "name": "liability_caps_unchanged",
+                "ok": true,
+                "detail": "Schedule 5 cap values are unchanged from Revision 1"
+              },
+              {
+                "name": "clause_22_liability_amounts_unchanged",
+                "ok": true,
+                "detail": "Clause 22 monetary figures unchanged"
+              },
+              {
+                "name": "service_credit_amounts_unchanged",
+                "ok": true,
+                "detail": "Clause 18.8 and Schedule 4 service-credit amounts unchanged"
+              },
+              {
+                "name": "currency_eur_only",
+                "ok": true,
+                "detail": "no non-EUR monetary amount; currency field unchanged/absent"
+              },
+              {
+                "name": "distinct_eur_amounts_unchanged",
+                "ok": true,
+                "detail": "parent=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]; candidate=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]"
+              },
+              {
+                "name": "distinct_percentages_unchanged",
+                "ok": true,
+                "detail": "parent=[40.0, 99.5, 100.0]; candidate=[40.0, 99.5, 100.0]"
+              },
+              {
+                "name": "pro_rata_methodology_preserved",
+                "ok": true,
+                "detail": "Clause 23 pro-rata basis and 15-Business-Day notice preserved"
+              },
+              {
+                "name": "amount_usd_remains_null",
+                "ok": true,
+                "detail": "amount_usd fields remain null; EUR amounts are checked from Schedule 1 and payment names"
+              },
+              {
+                "name": "total_value_usd_schema_field_unchanged",
+                "ok": true,
+                "detail": "the null total_value_usd field is unchanged; this is a schema check, not evidence of the EUR 120,000 value"
+              },
+              {
+                "name": "schedule6_is_technical_blueprint",
+                "ok": true,
+                "detail": "Schedule 6 is present and holds no payment, cap or amount fields."
+              },
+              {
+                "name": "schedule6_identity_present",
+                "ok": true,
+                "detail": "Schedule 6 carries the stable Blueprint identifier, version and SHA-256."
+              }
+            ],
+            "expected_total_eur": 120000,
+            "expected_payment_amounts": [
+              18000,
+              24000,
+              30000,
+              18000,
+              24000,
+              6000
+            ],
+            "expected_payment_percentages": [
+              15.0,
+              20.0,
+              25.0,
+              15.0,
+              20.0,
+              5.0
+            ],
+            "observed_payment_amounts": [
+              18000,
+              24000,
+              30000,
+              18000,
+              24000,
+              6000
+            ],
+            "observed_payment_percentages": [
+              15.0,
+              20.0,
+              25.0,
+              15.0,
+              20.0,
+              5.0
+            ],
+            "schedule1_total_eur": 120000,
+            "total_value_usd": null,
+            "total_value_usd_is_evidence": false,
+            "total_value_eur_evidence": "Schedule 1 total_eur=120000 and six payment amounts sum to 120000 EUR",
+            "phase511_excluded_schedule": "Schedule 6 (technical Blueprint; checked separately)"
+          }
+        }
+      },
+      {
+        "name": "recurrence_control",
+        "status": "completed",
+        "ok": true,
+        "detail": "",
+        "result": {
+          "rules_version": "5.11A-F-1",
+          "ok": true,
+          "probes": [
+            {
+              "requirement": "R1 — completion and acceptance separated; all AC plus DoD required",
+              "ok": true,
+              "detail": "Clause 3 carries the completion/acceptance separation and the mandatory criteria."
+            },
+            {
+              "requirement": "R2 — per-milestone acceptance; business use is not acceptance",
+              "ok": true,
+              "detail": "Clause 6 keeps the per-milestone decision and rejects acceptance by use."
+            },
+            {
+              "requirement": "R3 — employee identification prohibition reconciled with the GDPR access workflow",
+              "ok": true,
+              "detail": "Clause 13.8 and Clause 2.2 preserve the restricted access workflow."
+            },
+            {
+              "requirement": "R4 — bespoke foreground IP rights with an assignment/rights-of-use fallback",
+              "ok": true,
+              "detail": "Clause 20.2 keeps the exclusive rights and the assignment fallback."
+            },
+            {
+              "requirement": "R5 — DPO/Compliance Lead approvals remain; commercial cap confirmation does not close legal review",
+              "ok": true,
+              "detail": "The approval elements remain; LG-3 legal review and signature eligibility remain open.",
+              "open": true
+            },
+            {
+              "requirement": "R6 — Confidential Information defined by nature/circumstances",
+              "ok": true,
+              "detail": "Clause 19.1 keeps the definition and exclusions."
+            },
+            {
+              "requirement": "R7 — Clause 6 no material-criteria regression",
+              "ok": true,
+              "detail": "Clause 6 now requires all mandatory criteria and only records minor observations after they are met."
+            },
+            {
+              "requirement": "R8 — Blueprint version bound and change-controlled",
+              "ok": true,
+              "detail": "The Blueprint is attached as Schedule 6 and bound to the pro-rata calculation."
+            },
+            {
+              "requirement": "R9 — LG-4 usage analytics gate",
+              "ok": true,
+              "detail": "Clause 13.5 keeps production usage analytics disabled until the applicable confirmation."
+            },
+            {
+              "requirement": "R10 — Effective Date is the last signature date, not generation",
+              "ok": true,
+              "detail": "No date is assigned before signature."
+            },
+            {
+              "requirement": "R11 — Clause 10.2(b) immediate notification and lawful resumption",
+              "ok": true,
+              "detail": "24 hours is a maximum, not permission to delay."
+            },
+            {
+              "requirement": "R12 — LG-1 / LG-2 / GDPR approvals remain open and not simulated",
+              "ok": true,
+              "detail": "Customer approvals remain real gates.",
+              "open": true
+            }
+          ],
+          "resolved_requirements_checked": 12,
+          "requirement_identity_note": "R5 and R12 are intentionally retained as open legal/regulatory gates; a stale 'resolved' label is not used for them."
+        }
+      },
+      {
+        "name": "commercial_integrity",
+        "status": "completed",
+        "ok": true,
+        "detail": "",
+        "result": {
+          "ok": true,
+          "checks": [
+            {
+              "name": "six_payments",
+              "ok": true,
+              "detail": "count=6; percentages=[15.0, 20.0, 25.0, 15.0, 20.0, 5.0]; amounts-from-names=[18000, 24000, 30000, 18000, 24000, 6000]"
+            },
+            {
+              "name": "percentages_sum_100",
+              "ok": true,
+              "detail": "sum=100.0"
+            },
+            {
+              "name": "total_value_eur_120000",
+              "ok": true,
+              "detail": "Schedule 1 total_eur=120000; schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; name amounts=[18000, 24000, 30000, 18000, 24000, 6000]"
+            },
+            {
+              "name": "schedule1_amounts_and_percentages_match_payments",
+              "ok": true,
+              "detail": "schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; schedule percentages=[15, 20, 25, 15, 20, 5]"
+            },
+            {
+              "name": "amounts_equal_percentage_of_total",
+              "ok": true,
+              "detail": "pairs=[(18000, 15.0), (24000, 20.0), (30000, 25.0), (18000, 15.0), (24000, 20.0), (6000, 5.0)]"
+            },
+            {
+              "name": "payment_names_and_order_preserved",
+              "ok": true,
+              "detail": "payment names and order are identical to Revision 1"
+            },
+            {
+              "name": "payment_non_trigger_fields_preserved",
+              "ok": true,
+              "detail": "all non-trigger payment fields byte-identical"
+            },
+            {
+              "name": "payment_trigger_mechanics_present",
+              "ok": true,
+              "detail": "M1–M5 triggers remain acceptance-bound; the report trigger remains Clause 4/4.6-bound"
+            },
+            {
+              "name": "clause_7_total_value",
+              "ok": true,
+              "detail": "Clause 7.1 and the executive summary state EUR 120,000"
+            },
+            {
+              "name": "liability_caps_unchanged",
+              "ok": true,
+              "detail": "Schedule 5 cap values are unchanged from Revision 1"
+            },
+            {
+              "name": "clause_22_liability_amounts_unchanged",
+              "ok": true,
+              "detail": "Clause 22 monetary figures unchanged"
+            },
+            {
+              "name": "service_credit_amounts_unchanged",
+              "ok": true,
+              "detail": "Clause 18.8 and Schedule 4 service-credit amounts unchanged"
+            },
+            {
+              "name": "currency_eur_only",
+              "ok": true,
+              "detail": "no non-EUR monetary amount; currency field unchanged/absent"
+            },
+            {
+              "name": "distinct_eur_amounts_unchanged",
+              "ok": true,
+              "detail": "parent=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]; candidate=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]"
+            },
+            {
+              "name": "distinct_percentages_unchanged",
+              "ok": true,
+              "detail": "parent=[40.0, 99.5, 100.0]; candidate=[40.0, 99.5, 100.0]"
+            },
+            {
+              "name": "pro_rata_methodology_preserved",
+              "ok": true,
+              "detail": "Clause 23 pro-rata basis and 15-Business-Day notice preserved"
+            },
+            {
+              "name": "amount_usd_remains_null",
+              "ok": true,
+              "detail": "amount_usd fields remain null; EUR amounts are checked from Schedule 1 and payment names"
+            },
+            {
+              "name": "total_value_usd_schema_field_unchanged",
+              "ok": true,
+              "detail": "the null total_value_usd field is unchanged; this is a schema check, not evidence of the EUR 120,000 value"
+            },
+            {
+              "name": "schedule6_is_technical_blueprint",
+              "ok": true,
+              "detail": "Schedule 6 is present and holds no payment, cap or amount fields."
+            },
+            {
+              "name": "schedule6_identity_present",
+              "ok": true,
+              "detail": "Schedule 6 carries the stable Blueprint identifier, version and SHA-256."
+            }
+          ],
+          "expected_total_eur": 120000,
+          "expected_payment_amounts": [
+            18000,
+            24000,
+            30000,
+            18000,
+            24000,
+            6000
+          ],
+          "expected_payment_percentages": [
+            15.0,
+            20.0,
+            25.0,
+            15.0,
+            20.0,
+            5.0
+          ],
+          "observed_payment_amounts": [
+            18000,
+            24000,
+            30000,
+            18000,
+            24000,
+            6000
+          ],
+          "observed_payment_percentages": [
+            15.0,
+            20.0,
+            25.0,
+            15.0,
+            20.0,
+            5.0
+          ],
+          "schedule1_total_eur": 120000,
+          "total_value_usd": null,
+          "total_value_usd_is_evidence": false,
+          "total_value_eur_evidence": "Schedule 1 total_eur=120000 and six payment amounts sum to 120000 EUR",
+          "phase511_excluded_schedule": "Schedule 6 (technical Blueprint; checked separately)"
+        }
+      },
+      {
+        "name": "compliance_notes_consistent",
+        "status": "completed",
+        "ok": true,
+        "detail": "",
+        "result": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      {
+        "name": "evidence_provenance",
+        "status": "completed",
+        "ok": true,
+        "detail": "official source provenance and content terms verified",
+        "result": {
+          "ok": true,
+          "detail": "official source provenance and content terms verified"
+        }
+      },
+      {
+        "name": "pdf_consistency",
+        "status": "completed",
+        "ok": true,
+        "detail": "",
+        "result": {
+          "ok": true,
+          "checks": [
+            {
+              "name": "clauses_present",
+              "ok": true,
+              "detail": "all clause headings and bodies present"
+            },
+            {
+              "name": "structured_fields_present",
+              "ok": true,
+              "detail": "all structured fields present"
+            },
+            {
+              "name": "notes_present",
+              "ok": true,
+              "detail": "all compliance notes and assumptions present"
+            },
+            {
+              "name": "payment_schedule_present",
+              "ok": true,
+              "detail": "all payment names, triggers and percentages present"
+            },
+            {
+              "name": "attached_schedules_present",
+              "ok": true,
+              "detail": "all 6 attached schedule(s) present with every leaf value"
+            }
+          ],
+          "schedules_checked": 6,
+          "pdf_characters": 138384
+        }
+      },
+      {
+        "name": "model_validation",
+        "status": "completed",
+        "ok": true,
+        "detail": "",
+        "result": {
+          "ok": true,
+          "detail": ""
+        }
+      },
+      {
+        "name": "historical_integrity",
+        "status": "completed",
+        "ok": true,
+        "detail": "Revision 1–5 and the nine answers are unchanged",
+        "result": {
+          "ok": true,
+          "detail": "Revision 1–5 and the nine answers are unchanged"
+        }
+      }
+    ]
+  },
+  "audit_report": {
+    "passed": false,
+    "quality_score": 0.5,
+    "hallucination_score": 0.0,
+    "grounding_ratio": 0.7895,
+    "summary": "The draft has conflicting milestone-acceptance requirements and unresolved delivery and payment risks. All cited evidence IDs exist.",
+    "findings": [
+      {
+        "category": "scope_drift",
+        "severity": "high",
+        "location": "6; Schedule 6, Definition of Done",
+        "description": "Clause 6.9 treats silence after a reminder as story-level acceptance and permits the decision after the demo. The incorporated Definition of Done instead requires the product owner to have accepted the story in the milestone demo. The parties could dispute whether a milestone is complete and its payment due without that decision.",
+        "evidence": "Schedule 6: 'The product owner has accepted the story in the milestone demo.' Clause 6.9 treats silence as acceptance.",
+        "remediation": "Require and document product-owner acceptance at the milestone demo as the Definition of Done specifies, and remove the silence substitute. If a different procedure is desired, obtain an authorized, versioned Blueprint change before relying on it.",
+        "target_node": "legal"
+      },
+      {
+        "category": "scope_drift",
+        "severity": "medium",
+        "location": "5(ii), 18; REL-3",
+        "description": "The contract makes 99.5% binding by default without customer confirmation, while the Blueprint identifies that figure as proposed pending confirmation and makes the confirmed percentage part of the REL-3 acceptance criterion. This leaves the applicable target and M5 acceptance open to dispute if the Customer remains silent.",
+        "evidence": "REL-3: 'availability percentage confirmed by the client (a 99.5% monthly target is proposed as a starting point until confirmed)'.",
+        "remediation": "Obtain and record the Customer's written target confirmation, or keep the target pending and reconcile the SLA and M5 acceptance terms through an authorized Blueprint revision.",
+        "target_node": "legal"
+      },
+      {
+        "category": "compliance_gap",
+        "severity": "medium",
+        "location": "10",
+        "description": "The audit right is limited to one annual audit plus audits after a personal data breach, without an exception for an additional audit needed to demonstrate Article 28 compliance. The Vendor could invoke the limit to refuse a necessary audit in another circumstance.",
+        "evidence": "Clause 10.2(h); 7f7fa2b892b1 requires the processor to allow and contribute to controller or mandated-auditor audits.",
+        "remediation": "Retain the ordinary audit schedule but expressly permit additional audits where reasonably necessary to demonstrate Article 28 compliance or satisfy a competent authority's requirement.",
+        "target_node": "legal"
+      },
+      {
+        "category": "commercial_risk",
+        "severity": "medium",
+        "location": "4; post-go-live payment",
+        "description": "For shared, external or disputed causes preventing measurement, the clause requires escalation but does not say when or how the disputed report payment becomes payable if the Steering Committee cannot agree. Either party could use the unresolved cause to delay settlement of the EUR 6,000 payment.",
+        "evidence": "Clause 4.6(d): 'Shared, external or disputed causes shall be escalated for documented resolution by the Steering Committee.'",
+        "remediation": "Specify a deadline for Steering Committee resolution and an objective fallback allocation or independent determination of the affected payment if agreement is not reached; preserve payment of undisputed amounts.",
+        "target_node": "legal"
+      },
+      {
+        "category": "commercial_risk",
+        "severity": "medium",
+        "location": "23; post-go-live payment",
+        "description": "The convenience-termination payment formula covers accepted milestones and the milestone in progress, but does not expressly address the separate success-report fee. If termination occurs after M5, the parties could dispute payment for a delivered or partly completed report.",
+        "evidence": "Clause 23.3(a)-(b); Schedule 1 identifies the EUR 6,000 Success Measurement Report as post-delivery work.",
+        "remediation": "State the amount payable for a compliant report delivered before termination and an objective pro-rata or other agreed basis for report work in progress, with no double recovery.",
+        "target_node": "legal"
+      }
+    ],
+    "degraded": false,
+    "degradation_reason": "",
+    "dismissed": [],
+    "raw_quality_score": 0.62,
+    "measured_grounding": 0.7895,
+    "judge_grounding_estimate": 1.0,
+    "checked_clauses": 24,
+    "unsupported_citations": [],
+    "repair_instructions": [
+      "Align story-level acceptance with the incorporated Definition of Done or approve a versioned Blueprint change.",
+      "Resolve the availability-target confirmation requirement before M5 acceptance.",
+      "Add an exception for additional audits needed for Article 28 compliance.",
+      "Define a payment-resolution fallback for disputed success-report measurement causes.",
+      "Address the success-report fee expressly on termination for convenience."
+    ],
+    "attempt": 0,
+    "audit_status": "FAIL",
+    "audit_status_reason": "all mandatory checks completed; active findings remain",
+    "audit_error": "",
+    "findings_complete": true,
+    "audit_identifiers": {
+      "run_id": "run-0627ffc6a2ac",
+      "session_id": "phase511-audit-2",
+      "revision": 6,
+      "audit_id": "audit-9eac1dbb2c7a3c80",
+      "snapshot_hash": "9245146ee8d101f5e9db6d4c3f1de98250ee018307b4bbc52736e77cd84ea595",
+      "model": "gpt-6.1-terra",
+      "provider": "openai",
+      "configured_provider": "openai",
+      "used_provider": "openai",
+      "prompt_tokens": 56516,
+      "completion_tokens": 2614,
+      "cost_usd": 0.067697
+    },
+    "audit_trace": {
+      "audit_status": "FAIL",
+      "audit_status_reason": "all mandatory checks completed; active findings remain",
+      "raw_structured_response": {
+        "passed": false,
+        "quality_score": 0.62,
+        "hallucination_score": 0.0,
+        "grounding_ratio": 1.0,
+        "summary": "The draft has conflicting milestone-acceptance requirements and unresolved delivery and payment risks. All cited evidence IDs exist.",
+        "findings": [
+          {
+            "category": "scope_drift",
+            "severity": "high",
+            "location": "6.9; Schedule 6, Definition of Done",
+            "description": "Clause 6.9 treats silence after a reminder as story-level acceptance and permits the decision after the demo. The incorporated Definition of Done instead requires the product owner to have accepted the story in the milestone demo. The parties could dispute whether a milestone is complete and its payment due without that decision.",
+            "evidence": "Schedule 6: 'The product owner has accepted the story in the milestone demo.' Clause 6.9 treats silence as acceptance.",
+            "remediation": "Require and document product-owner acceptance at the milestone demo as the Definition of Done specifies, and remove the silence substitute. If a different procedure is desired, obtain an authorized, versioned Blueprint change before relying on it.",
+            "target_node": "legal"
+          },
+          {
+            "category": "scope_drift",
+            "severity": "medium",
+            "location": "5(g)(ii), 18.2; REL-3",
+            "description": "The contract makes 99.5% binding by default without customer confirmation, while the Blueprint identifies that figure as proposed pending confirmation and makes the confirmed percentage part of the REL-3 acceptance criterion. This leaves the applicable target and M5 acceptance open to dispute if the Customer remains silent.",
+            "evidence": "REL-3: 'availability percentage confirmed by the client (a 99.5% monthly target is proposed as a starting point until confirmed)'.",
+            "remediation": "Obtain and record the Customer's written target confirmation, or keep the target pending and reconcile the SLA and M5 acceptance terms through an authorized Blueprint revision.",
+            "target_node": "legal"
+          },
+          {
+            "category": "compliance_gap",
+            "severity": "medium",
+            "location": "10.2(h)",
+            "description": "The audit right is limited to one annual audit plus audits after a personal data breach, without an exception for an additional audit needed to demonstrate Article 28 compliance. The Vendor could invoke the limit to refuse a necessary audit in another circumstance.",
+            "evidence": "Clause 10.2(h); 7f7fa2b892b1 requires the processor to allow and contribute to controller or mandated-auditor audits.",
+            "remediation": "Retain the ordinary audit schedule but expressly permit additional audits where reasonably necessary to demonstrate Article 28 compliance or satisfy a competent authority's requirement.",
+            "target_node": "legal"
+          },
+          {
+            "category": "commercial_risk",
+            "severity": "medium",
+            "location": "4.6(d); post-go-live payment",
+            "description": "For shared, external or disputed causes preventing measurement, the clause requires escalation but does not say when or how the disputed report payment becomes payable if the Steering Committee cannot agree. Either party could use the unresolved cause to delay settlement of the EUR 6,000 payment.",
+            "evidence": "Clause 4.6(d): 'Shared, external or disputed causes shall be escalated for documented resolution by the Steering Committee.'",
+            "remediation": "Specify a deadline for Steering Committee resolution and an objective fallback allocation or independent determination of the affected payment if agreement is not reached; preserve payment of undisputed amounts.",
+            "target_node": "legal"
+          },
+          {
+            "category": "commercial_risk",
+            "severity": "medium",
+            "location": "23.3; post-go-live payment",
+            "description": "The convenience-termination payment formula covers accepted milestones and the milestone in progress, but does not expressly address the separate success-report fee. If termination occurs after M5, the parties could dispute payment for a delivered or partly completed report.",
+            "evidence": "Clause 23.3(a)-(b); Schedule 1 identifies the EUR 6,000 Success Measurement Report as post-delivery work.",
+            "remediation": "State the amount payable for a compliant report delivered before termination and an objective pro-rata or other agreed basis for report work in progress, with no double recovery.",
+            "target_node": "legal"
+          }
+        ],
+        "degraded": false,
+        "degradation_reason": "",
+        "dismissed": [],
+        "raw_quality_score": null,
+        "measured_grounding": null,
+        "judge_grounding_estimate": null,
+        "checked_clauses": 24,
+        "unsupported_citations": [],
+        "repair_instructions": [
+          "Align story-level acceptance with the incorporated Definition of Done or approve a versioned Blueprint change.",
+          "Resolve the availability-target confirmation requirement before M5 acceptance.",
+          "Add an exception for additional audits needed for Article 28 compliance.",
+          "Define a payment-resolution fallback for disputed success-report measurement causes.",
+          "Address the success-report fee expressly on termination for convenience."
+        ],
+        "attempt": 0,
+        "audit_execution_status": "",
+        "document_quality_status": "",
+        "candidate_acceptance_status": "",
+        "human_approval_status": "",
+        "publication_eligibility": "",
+        "raw_audit_verdict": {},
+        "calibration_record": {},
+        "final_audit_verdict": {}
+      },
+      "raw_response_text": "{\n  \"passed\": false,\n  \"quality_score\": 0.62,\n  \"hallucination_score\": 0.0,\n  \"grounding_ratio\": 1.0,\n  \"summary\": \"The draft has conflicting milestone-acceptance requirements and unresolved delivery and payment risks. All cited evidence IDs exist.\",\n  \"findings\": [\n    {\n      \"category\": \"scope_drift\",\n      \"severity\": \"high\",\n      \"location\": \"6.9; Schedule 6, Definition of Done\",\n      \"description\": \"Clause 6.9 treats silence after a reminder as story-level acceptance and permits the decision after the demo. The incorporated Definition of Done instead requires the product owner to have accepted the story in the milestone demo. The parties could dispute whether a milestone is complete and its payment due without that decision.\",\n      \"evidence\": \"Schedule 6: 'The product owner has accepted the story in the milestone demo.' Clause 6.9 treats silence as acceptance.\",\n      \"remediation\": \"Require and document product-owner acceptance at the milestone demo as the Definition of Done specifies, and remove the silence substitute. If a different procedure is desired, obtain an authorized, versioned Blueprint change before relying on it.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"scope_drift\",\n      \"severity\": \"medium\",\n      \"location\": \"5(g)(ii), 18.2; REL-3\",\n      \"description\": \"The contract makes 99.5% binding by default without customer confirmation, while the Blueprint identifies that figure as proposed pending confirmation and makes the confirmed percentage part of the REL-3 acceptance criterion. This leaves the applicable target and M5 acceptance open to dispute if the Customer remains silent.\",\n      \"evidence\": \"REL-3: 'availability percentage confirmed by the client (a 99.5% monthly target is proposed as a starting point until confirmed)'.\",\n      \"remediation\": \"Obtain and record the Customer's written target confirmation, or keep the target pending and reconcile the SLA and M5 acceptance terms through an authorized Blueprint revision.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"compliance_gap\",\n      \"severity\": \"medium\",\n      \"location\": \"10.2(h)\",\n      \"description\": \"The audit right is limited to one annual audit plus audits after a personal data breach, without an exception for an additional audit needed to demonstrate Article 28 compliance. The Vendor could invoke the limit to refuse a necessary audit in another circumstance.\",\n      \"evidence\": \"Clause 10.2(h); 7f7fa2b892b1 requires the processor to allow and contribute to controller or mandated-auditor audits.\",\n      \"remediation\": \"Retain the ordinary audit schedule but expressly permit additional audits where reasonably necessary to demonstrate Article 28 compliance or satisfy a competent authority's requirement.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"medium\",\n      \"location\": \"4.6(d); post-go-live payment\",\n      \"description\": \"For shared, external or disputed causes preventing measurement, the clause requires escalation but does not say when or how the disputed report payment becomes payable if the Steering Committee cannot agree. Either party could use the unresolved cause to delay settlement of the EUR 6,000 payment.\",\n      \"evidence\": \"Clause 4.6(d): 'Shared, external or disputed causes shall be escalated for documented resolution by the Steering Committee.'\",\n      \"remediation\": \"Specify a deadline for Steering Committee resolution and an objective fallback allocation or independent determination of the affected payment if agreement is not reached; preserve payment of undisputed amounts.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"medium\",\n      \"location\": \"23.3; post-go-live payment\",\n      \"description\": \"The convenience-termination payment formula covers accepted milestones and the milestone in progress, but does not expressly address the separate success-report fee. If termination occurs after M5, the parties could dispute payment for a delivered or partly completed report.\",\n      \"evidence\": \"Clause 23.3(a)-(b); Schedule 1 identifies the EUR 6,000 Success Measurement Report as post-delivery work.\",\n      \"remediation\": \"State the amount payable for a compliant report delivered before termination and an objective pro-rata or other agreed basis for report work in progress, with no double recovery.\",\n      \"target_node\": \"legal\"\n    }\n  ],\n  \"checked_clauses\": 24,\n  \"unsupported_citations\": [],\n  \"repair_instructions\": [\n    \"Align story-level acceptance with the incorporated Definition of Done or approve a versioned Blueprint change.\",\n    \"Resolve the availability-target confirmation requirement before M5 acceptance.\",\n    \"Add an exception for additional audits needed for Article 28 compliance.\",\n    \"Define a payment-resolution fallback for disputed success-report measurement causes.\",\n    \"Address the success-report fee expressly on termination for convenience.\"\n  ],\n  \"attempt\": 0\n}",
+      "raw_finish_reason": "stop",
+      "normalization": {
+        "changed": 5,
+        "error": "",
+        "moved_locations": [
+          {
+            "before": "6.9; Schedule 6, Definition of Done",
+            "after": "6; Schedule 6, Definition of Done"
+          },
+          {
+            "before": "5(g)(ii), 18.2; REL-3",
+            "after": "5(ii), 18; REL-3"
+          },
+          {
+            "before": "10.2(h)",
+            "after": "10"
+          },
+          {
+            "before": "4.6(d); post-go-live payment",
+            "after": "4; post-go-live payment"
+          },
+          {
+            "before": "23.3; post-go-live payment",
+            "after": "23; post-go-live payment"
+          }
+        ]
+      },
+      "calibration": {
+        "judge_findings": 5,
+        "judge_blocking": 1,
+        "judge_quality_score": 0.62,
+        "judge_grounding_estimate": 1.0,
+        "findings_after_calibration": 5,
+        "blocking_after_calibration": 1,
+        "dismissed": 0,
+        "measured_grounding": 0.7895,
+        "final_findings": 5,
+        "final_blocking": 1,
+        "final_quality_score": 0.5,
+        "verdict_before_status_gate": false,
+        "severity_rules_version": "5.8B-1",
+        "severity_decisions": [
+          {
+            "location": "6; Schedule 6, Definition of Done",
+            "category": "scope_drift",
+            "before": "high",
+            "after": "high",
+            "action": "retained",
+            "rule_id": "blocking_category",
+            "rationale": "the finding category is blocking; the model's severity is retained"
+          },
+          {
+            "location": "5(ii), 18; REL-3",
+            "category": "scope_drift",
+            "before": "medium",
+            "after": "medium",
+            "action": "retained",
+            "rule_id": "blocking_category",
+            "rationale": "the finding category is blocking; the model's severity is retained"
+          },
+          {
+            "location": "10",
+            "category": "compliance_gap",
+            "before": "medium",
+            "after": "medium",
+            "action": "retained",
+            "rule_id": "advisory_below_ceiling",
+            "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling"
+          },
+          {
+            "location": "4; post-go-live payment",
+            "category": "commercial_risk",
+            "before": "medium",
+            "after": "medium",
+            "action": "retained",
+            "rule_id": "blocking_category",
+            "rationale": "the finding category is blocking; the model's severity is retained"
+          },
+          {
+            "location": "23; post-go-live payment",
+            "category": "commercial_risk",
+            "before": "medium",
+            "after": "medium",
+            "action": "retained",
+            "rule_id": "blocking_category",
+            "rationale": "the finding category is blocking; the model's severity is retained"
+          }
+        ]
+      },
+      "deterministic_checks": [
+        {
+          "name": "blueprint_conformance",
+          "status": "completed",
+          "findings": [],
+          "added": 0,
+          "error": ""
+        },
+        {
+          "name": "schedule_completeness",
+          "status": "completed",
+          "findings": [],
+          "added": 0,
+          "error": ""
+        },
+        {
+          "name": "phase511_phase511_targets",
+          "status": "completed",
+          "ok": true,
+          "findings": [],
+          "added": 0,
+          "error": "",
+          "detail": ""
+        },
+        {
+          "name": "phase511_recurrence_control",
+          "status": "completed",
+          "ok": true,
+          "findings": [],
+          "added": 0,
+          "error": "",
+          "detail": ""
+        },
+        {
+          "name": "phase511_commercial_integrity",
+          "status": "completed",
+          "ok": true,
+          "findings": [],
+          "added": 0,
+          "error": "",
+          "detail": ""
+        },
+        {
+          "name": "phase511_compliance_notes_consistent",
+          "status": "completed",
+          "ok": true,
+          "findings": [],
+          "added": 0,
+          "error": "",
+          "detail": ""
+        },
+        {
+          "name": "phase511_evidence_provenance",
+          "status": "completed",
+          "ok": true,
+          "findings": [],
+          "added": 0,
+          "error": "",
+          "detail": "official source provenance and content terms verified"
+        },
+        {
+          "name": "phase511_pdf_consistency",
+          "status": "completed",
+          "ok": true,
+          "findings": [],
+          "added": 0,
+          "error": "",
+          "detail": ""
+        },
+        {
+          "name": "phase511_model_validation",
+          "status": "completed",
+          "ok": true,
+          "findings": [],
+          "added": 0,
+          "error": "",
+          "detail": ""
+        },
+        {
+          "name": "phase511_historical_integrity",
+          "status": "completed",
+          "ok": true,
+          "findings": [],
+          "added": 0,
+          "error": "",
+          "detail": "Revision 1–5 and the nine answers are unchanged"
+        }
+      ],
+      "mandatory_checks_complete": true,
+      "errors": [],
+      "identifiers": {
+        "run_id": "run-0627ffc6a2ac",
+        "session_id": "phase511-audit-2",
+        "revision": 6,
+        "audit_id": "audit-9eac1dbb2c7a3c80",
+        "snapshot_hash": "9245146ee8d101f5e9db6d4c3f1de98250ee018307b4bbc52736e77cd84ea595",
+        "model": "gpt-6.1-terra",
+        "provider": "openai",
+        "configured_provider": "openai",
+        "used_provider": "openai",
+        "prompt_tokens": 56516,
+        "completion_tokens": 2614,
+        "cost_usd": 0.067697
+      }
+    },
+    "candidate_acceptance": {
+      "accepted": false,
+      "reason": "document quality is FAIL; the candidate introduces new blocking findings",
+      "canonical_accepted": false,
+      "canonical_reason": "the candidate introduces new blocking findings",
+      "removed": [
+        "14, 15; REL-5 :: The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+        "15 :: The high-risk production gate requires closure only of gaps assigned to the Customer. Predictions could be enabled with Vendor-assigned gaps unresolved. The draft also lacks an express production gate while the classification remains undetermined.",
+        "19 :: The confidentiality clause uses 'Confidential Information' without defining it. A recipient could dispute whether unmarked commercial, technical or operational information is protected.",
+        "2, 13, 14; Schedule 2 :: The blanket prohibition on identifying an employee in any API response or export conflicts with the required individual data-subject access export. A party could refuse the export as prohibited or treat its delivery as a breach.",
+        "20 :: The German-law foreground IP clause relies on outright assignment of all IP rights and provides no express licence for foreground works if copyright itself cannot be assigned. The Customer's rights to use and modify the delivered software could therefore be disputed.",
+        "3 :: Clause 3.2 requires every story to pass, but Clause 3.3 says the M3 and M5 Acceptance Criteria require only two measurement capabilities. A party could argue that the remaining dashboard, security, UAT and rollout criteria are not conditions of acceptance.",
+        "6 :: Business use of any one deliverable constitutes acceptance of the entire milestone, even if other deliverables fail or have not been supplied. The Vendor could claim milestone payment based on use of a minor component."
+      ],
+      "persisting": [
+        "10; Schedule 3 :: The interim processor terms do not require Article 28 data protection obligations to be imposed on sub-processors by contract. They also restrict audits to annual or post-breach audits, although the supplied processor evidence provides an audit right without those limits. The sub-processor list is deferred to the later DPA even though processing is planned beforehand."
+      ],
+      "new_findings": [
+        "10 :: The audit right is limited to one annual audit plus audits after a personal data breach, without an exception for an additional audit needed to demonstrate Article 28 compliance. The Vendor could invoke the limit to refuse a necessary audit in another circumstance.",
+        "23; post-go-live payment :: The convenience-termination payment formula covers accepted milestones and the milestone in progress, but does not expressly address the separate success-report fee. If termination occurs after M5, the parties could dispute payment for a delivered or partly completed report.",
+        "4; post-go-live payment :: For shared, external or disputed causes preventing measurement, the clause requires escalation but does not say when or how the disputed report payment becomes payable if the Steering Committee cannot agree. Either party could use the unresolved cause to delay settlement of the EUR 6,000 payment.",
+        "5(ii), 18; REL-3 :: The contract makes 99.5% binding by default without customer confirmation, while the Blueprint identifies that figure as proposed pending confirmation and makes the confirmed percentage part of the REL-3 acceptance criterion. This leaves the applicable target and M5 acceptance open to dispute if the Customer remains silent.",
+        "6; Schedule 6, Definition of Done :: Clause 6.9 treats silence after a reminder as story-level acceptance and permits the decision after the demo. The incorporated Definition of Done instead requires the product owner to have accepted the story in the milestone demo. The parties could dispute whether a milestone is complete and its payment due without that decision."
+      ],
+      "new_blockers": [
+        "6; Schedule 6, Definition of Done :: Clause 6.9 treats silence after a reminder as story-level acceptance and permits the decision after the demo. The incorporated Definition of Done instead requires the product owner to have accepted the story in the milestone demo. The parties could dispute whether a milestone is complete and its payment due without that decision."
+      ],
+      "promotion_precondition": "fresh audit passes and Candidate Acceptance accepts",
+      "commercial_integrity_ok": true,
+      "protected_terms_intact": true,
+      "material_regression": false
+    },
+    "audit_execution_status": "PASS",
+    "document_quality_status": "FAIL",
+    "candidate_acceptance_status": "REJECTED",
+    "human_approval_status": "NOT_REQUESTED",
+    "publication_eligibility": "NOT_ELIGIBLE",
+    "raw_audit_verdict": {
+      "passed": false,
+      "quality_score": 0.62,
+      "findings_count": 5,
+      "blocking_findings": 1,
+      "source": "raw_structured_response"
+    },
+    "calibration_record": {
+      "judge_findings": 5,
+      "judge_blocking": 1,
+      "judge_quality_score": 0.62,
+      "judge_grounding_estimate": 1.0,
+      "findings_after_calibration": 5,
+      "blocking_after_calibration": 1,
+      "dismissed": 0,
+      "measured_grounding": 0.7895,
+      "final_findings": 5,
+      "final_blocking": 1,
+      "final_quality_score": 0.5,
+      "verdict_before_status_gate": false,
+      "severity_rules_version": "5.8B-1",
+      "severity_decisions": [
+        {
+          "location": "6; Schedule 6, Definition of Done",
+          "category": "scope_drift",
+          "before": "high",
+          "after": "high",
+          "action": "retained",
+          "rule_id": "blocking_category",
+          "rationale": "the finding category is blocking; the model's severity is retained"
+        },
+        {
+          "location": "5(ii), 18; REL-3",
+          "category": "scope_drift",
+          "before": "medium",
+          "after": "medium",
+          "action": "retained",
+          "rule_id": "blocking_category",
+          "rationale": "the finding category is blocking; the model's severity is retained"
+        },
+        {
+          "location": "10",
+          "category": "compliance_gap",
+          "before": "medium",
+          "after": "medium",
+          "action": "retained",
+          "rule_id": "advisory_below_ceiling",
+          "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling"
+        },
+        {
+          "location": "4; post-go-live payment",
+          "category": "commercial_risk",
+          "before": "medium",
+          "after": "medium",
+          "action": "retained",
+          "rule_id": "blocking_category",
+          "rationale": "the finding category is blocking; the model's severity is retained"
+        },
+        {
+          "location": "23; post-go-live payment",
+          "category": "commercial_risk",
+          "before": "medium",
+          "after": "medium",
+          "action": "retained",
+          "rule_id": "blocking_category",
+          "rationale": "the finding category is blocking; the model's severity is retained"
+        }
+      ]
+    },
+    "final_audit_verdict": {
+      "passed": false,
+      "quality_score": 0.5,
+      "findings_count": 5,
+      "audit_execution_status": "PASS",
+      "document_quality_status": "FAIL"
+    },
+    "phase511": {
+      "rules_version": "5.11A-F-1",
+      "attempt": 2,
+      "all_mandatory_checks_passed": true,
+      "mandatory_checks": [
+        {
+          "name": "phase511_targets",
+          "status": "completed",
+          "ok": true,
+          "detail": "",
+          "result": {
+            "rules_version": "5.11A-F-1",
+            "ok": true,
+            "checks": [
+              {
+                "name": "blueprint_baseline_and_allowed_change",
+                "ok": true,
+                "detail": "only REL-4/REL-5 acceptance criteria and the employment-data NFR changed; points, dependencies, DoD and totals unchanged"
+              },
+              {
+                "name": "schedule6_blueprint_completeness",
+                "ok": true,
+                "detail": "30 stories, 163 points, all criteria / NFR / DoD present"
+              },
+              {
+                "name": "schedule6_identity",
+                "ok": true,
+                "detail": "stable identifier, version and SHA-256 agree across the document and Schedule 6"
+              },
+              {
+                "name": "blueprint_references_synchronised",
+                "ok": true,
+                "detail": "Clauses 1, 2, 3, 6, 8 and 23 reference the Blueprint version and change rule"
+              },
+              {
+                "name": "acceptance_all_mandatory_criteria",
+                "ok": true,
+                "detail": "Clause 6 fixes acceptance, minor observations, exceptions, deemed acceptance and no acceptance by use"
+              },
+              {
+                "name": "clause3_acceptance_alignment",
+                "ok": true,
+                "detail": "Clause 3 completion/acceptance and post-go-live separation align with Clause 6"
+              },
+              {
+                "name": "payment_triggers_m1_to_m5",
+                "ok": true,
+                "detail": "M1–M5 payment triggers require all mandatory deliverables, all story Acceptance Criteria and all applicable Definition of Done requirements"
+              },
+              {
+                "name": "acceptance_process_consistent",
+                "ok": true,
+                "detail": "structured acceptance_process mirrors Clause 6"
+              },
+              {
+                "name": "schedule1_acceptance_basis",
+                "ok": true,
+                "detail": "Schedule 1 carries the acceptance basis and relative-week schedule basis"
+              },
+              {
+                "name": "commercial_confirmation_separate_from_legal_review",
+                "ok": true,
+                "detail": "Schedule 5 and Clause 22 record commercial confirmation, pending legal review and blocked signature eligibility"
+              },
+              {
+                "name": "liability_legal_blocks_preserved",
+                "ok": true,
+                "detail": "responsibility allocation, combined-incident, no-double-recovery and unlimited-liability carve-outs are preserved"
+              },
+              {
+                "name": "old_liability_marker_removed_consistently",
+                "ok": true,
+                "detail": "the superseded unconfirmed-cap marker is gone from clauses, structured fields and notes"
+              },
+              {
+                "name": "production_usage_analytics_block",
+                "ok": true,
+                "detail": "Clause 13.5 implements the LG-4 works-council gate"
+              },
+              {
+                "name": "works_council_references_synced",
+                "ok": true,
+                "detail": "Clauses 4 and 5, structured field, Schedule 1 and Schedule 6 reference the same gate"
+              },
+              {
+                "name": "unlawful_instruction_immediate",
+                "ok": true,
+                "detail": "Clause 10.2(b) and 10.5 use immediate notification with 24 hours as a maximum and a lawful resumption condition"
+              },
+              {
+                "name": "effective_date_not_prefilled",
+                "ok": true,
+                "detail": "Revision 6 leaves effective_date null and uses relative weeks from the last signature date"
+              },
+              {
+                "name": "financial_reporting_controls",
+                "ok": true,
+                "detail": "Clause 16 confirms the synthetic Customer/Blueprint controls without inventing a normative origin"
+              },
+              {
+                "name": "warranty_and_governing_law_status",
+                "ok": true,
+                "detail": "Warranty and governing-law confirmations keep the legal-review status separate and Schedule 4 distinguishes confirmed support terms from proposed availability/credits"
+              },
+              {
+                "name": "schedule2_role_matrix_synchronised",
+                "ok": true,
+                "detail": "Schedule 2 role permissions reflect the works-council, AI and legal-review gates"
+              },
+              {
+                "name": "gates_and_dpo_not_simulated",
+                "ok": true,
+                "detail": "Customer DPO/Compliance Lead approvals are not simulated"
+              },
+              {
+                "name": "no_invented_subprocessors",
+                "ok": true,
+                "detail": "no sub-processor name was invented"
+              },
+              {
+                "name": "story_level_dod_procedure",
+                "ok": true,
+                "detail": "Clause 6.9 gives a time-bound story-level review and non-response procedure that aligns with the Definition of Done and milestone deemed acceptance"
+              },
+              {
+                "name": "erasure_preserves_legal_retention",
+                "ok": true,
+                "detail": "Clause 14.2(b) aligns the erasure test with the GDPR-2 legal-retention qualifier"
+              },
+              {
+                "name": "direct_data_subject_request_forwarding",
+                "ok": true,
+                "detail": "Clauses 10.2(e) and 14.2 require direct data subject requests to be forwarded without undue delay"
+              },
+              {
+                "name": "availability_default_and_service_credit_fallback",
+                "ok": true,
+                "detail": "Clause 18 states the 99.5% availability default and the no-service-credit fallback until confirmation"
+              },
+              {
+                "name": "legacy_phase59_targets_preserved",
+                "ok": true,
+                "detail": "P58-01=ok; P58-02=ok; P58-03=ok; P58-04=ok; P58-05=ok; P58-06=ok; P58-07=ok"
+              },
+              {
+                "name": "commercial_integrity",
+                "ok": true,
+                "detail": "commercial terms and caps unchanged; Schedule 6 excluded from commercial scans"
+              },
+              {
+                "name": "no_old_acceptance_regression",
+                "ok": true,
+                "detail": "the Phase 5.10 Clause 6 material-criteria regression is removed"
+              },
+              {
+                "name": "rev5_useful_changes_carried",
+                "ok": true,
+                "detail": "the useful Phase 5.9/5.10 content remains carried into Revision 6"
+              },
+              {
+                "name": "statuses_structured",
+                "ok": true,
+                "detail": "the three LG-3 status fields are present on Schedule 5"
+              }
+            ],
+            "blueprint_change": {
+              "ok": true,
+              "checks": {
+                "baseline_sha_known": true,
+                "only_allowed_paths_changed": true,
+                "story_points_unchanged": true,
+                "dependencies_unchanged": true,
+                "solution_overview_only_owner_sync": true,
+                "definition_of_done_unchanged": true,
+                "estimated_totals_unchanged": true
+              },
+              "baseline_sha256": "e456fe3bc03d8830156e1df0f9c29433f69f233b5b76b93ad283a4a7b91818b2",
+              "candidate_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+              "changed_paths": [
+                "milestones[4].epics[0].stories[3].acceptance_criteria[1].then",
+                "milestones[4].epics[0].stories[4].acceptance_criteria[1].given",
+                "milestones[4].epics[0].stories[4].acceptance_criteria[1].then",
+                "non_functional_requirements[2]",
+                "solution_overview"
+              ],
+              "unauthorised_changed_paths": []
+            },
+            "blueprint_schedule": {
+              "ok": true,
+              "story_count": 30,
+              "expected_story_count": 30,
+              "story_points": 163,
+              "expected_story_points": 163,
+              "missing_criteria": []
+            },
+            "commercial_integrity": {
+              "ok": true,
+              "checks": [
+                {
+                  "name": "six_payments",
+                  "ok": true,
+                  "detail": "count=6; percentages=[15.0, 20.0, 25.0, 15.0, 20.0, 5.0]; amounts-from-names=[18000, 24000, 30000, 18000, 24000, 6000]"
+                },
+                {
+                  "name": "percentages_sum_100",
+                  "ok": true,
+                  "detail": "sum=100.0"
+                },
+                {
+                  "name": "total_value_eur_120000",
+                  "ok": true,
+                  "detail": "Schedule 1 total_eur=120000; schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; name amounts=[18000, 24000, 30000, 18000, 24000, 6000]"
+                },
+                {
+                  "name": "schedule1_amounts_and_percentages_match_payments",
+                  "ok": true,
+                  "detail": "schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; schedule percentages=[15, 20, 25, 15, 20, 5]"
+                },
+                {
+                  "name": "amounts_equal_percentage_of_total",
+                  "ok": true,
+                  "detail": "pairs=[(18000, 15.0), (24000, 20.0), (30000, 25.0), (18000, 15.0), (24000, 20.0), (6000, 5.0)]"
+                },
+                {
+                  "name": "payment_names_and_order_preserved",
+                  "ok": true,
+                  "detail": "payment names and order are identical to Revision 1"
+                },
+                {
+                  "name": "payment_non_trigger_fields_preserved",
+                  "ok": true,
+                  "detail": "all non-trigger payment fields byte-identical"
+                },
+                {
+                  "name": "payment_trigger_mechanics_present",
+                  "ok": true,
+                  "detail": "M1–M5 triggers remain acceptance-bound; the report trigger remains Clause 4/4.6-bound"
+                },
+                {
+                  "name": "clause_7_total_value",
+                  "ok": true,
+                  "detail": "Clause 7.1 and the executive summary state EUR 120,000"
+                },
+                {
+                  "name": "liability_caps_unchanged",
+                  "ok": true,
+                  "detail": "Schedule 5 cap values are unchanged from Revision 1"
+                },
+                {
+                  "name": "clause_22_liability_amounts_unchanged",
+                  "ok": true,
+                  "detail": "Clause 22 monetary figures unchanged"
+                },
+                {
+                  "name": "service_credit_amounts_unchanged",
+                  "ok": true,
+                  "detail": "Clause 18.8 and Schedule 4 service-credit amounts unchanged"
+                },
+                {
+                  "name": "currency_eur_only",
+                  "ok": true,
+                  "detail": "no non-EUR monetary amount; currency field unchanged/absent"
+                },
+                {
+                  "name": "distinct_eur_amounts_unchanged",
+                  "ok": true,
+                  "detail": "parent=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]; candidate=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]"
+                },
+                {
+                  "name": "distinct_percentages_unchanged",
+                  "ok": true,
+                  "detail": "parent=[40.0, 99.5, 100.0]; candidate=[40.0, 99.5, 100.0]"
+                },
+                {
+                  "name": "pro_rata_methodology_preserved",
+                  "ok": true,
+                  "detail": "Clause 23 pro-rata basis and 15-Business-Day notice preserved"
+                },
+                {
+                  "name": "amount_usd_remains_null",
+                  "ok": true,
+                  "detail": "amount_usd fields remain null; EUR amounts are checked from Schedule 1 and payment names"
+                },
+                {
+                  "name": "total_value_usd_schema_field_unchanged",
+                  "ok": true,
+                  "detail": "the null total_value_usd field is unchanged; this is a schema check, not evidence of the EUR 120,000 value"
+                },
+                {
+                  "name": "schedule6_is_technical_blueprint",
+                  "ok": true,
+                  "detail": "Schedule 6 is present and holds no payment, cap or amount fields."
+                },
+                {
+                  "name": "schedule6_identity_present",
+                  "ok": true,
+                  "detail": "Schedule 6 carries the stable Blueprint identifier, version and SHA-256."
+                }
+              ],
+              "expected_total_eur": 120000,
+              "expected_payment_amounts": [
+                18000,
+                24000,
+                30000,
+                18000,
+                24000,
+                6000
+              ],
+              "expected_payment_percentages": [
+                15.0,
+                20.0,
+                25.0,
+                15.0,
+                20.0,
+                5.0
+              ],
+              "observed_payment_amounts": [
+                18000,
+                24000,
+                30000,
+                18000,
+                24000,
+                6000
+              ],
+              "observed_payment_percentages": [
+                15.0,
+                20.0,
+                25.0,
+                15.0,
+                20.0,
+                5.0
+              ],
+              "schedule1_total_eur": 120000,
+              "total_value_usd": null,
+              "total_value_usd_is_evidence": false,
+              "total_value_eur_evidence": "Schedule 1 total_eur=120000 and six payment amounts sum to 120000 EUR",
+              "phase511_excluded_schedule": "Schedule 6 (technical Blueprint; checked separately)"
+            }
+          }
+        },
+        {
+          "name": "recurrence_control",
+          "status": "completed",
+          "ok": true,
+          "detail": "",
+          "result": {
+            "rules_version": "5.11A-F-1",
+            "ok": true,
+            "probes": [
+              {
+                "requirement": "R1 — completion and acceptance separated; all AC plus DoD required",
+                "ok": true,
+                "detail": "Clause 3 carries the completion/acceptance separation and the mandatory criteria."
+              },
+              {
+                "requirement": "R2 — per-milestone acceptance; business use is not acceptance",
+                "ok": true,
+                "detail": "Clause 6 keeps the per-milestone decision and rejects acceptance by use."
+              },
+              {
+                "requirement": "R3 — employee identification prohibition reconciled with the GDPR access workflow",
+                "ok": true,
+                "detail": "Clause 13.8 and Clause 2.2 preserve the restricted access workflow."
+              },
+              {
+                "requirement": "R4 — bespoke foreground IP rights with an assignment/rights-of-use fallback",
+                "ok": true,
+                "detail": "Clause 20.2 keeps the exclusive rights and the assignment fallback."
+              },
+              {
+                "requirement": "R5 — DPO/Compliance Lead approvals remain; commercial cap confirmation does not close legal review",
+                "ok": true,
+                "detail": "The approval elements remain; LG-3 legal review and signature eligibility remain open.",
+                "open": true
+              },
+              {
+                "requirement": "R6 — Confidential Information defined by nature/circumstances",
+                "ok": true,
+                "detail": "Clause 19.1 keeps the definition and exclusions."
+              },
+              {
+                "requirement": "R7 — Clause 6 no material-criteria regression",
+                "ok": true,
+                "detail": "Clause 6 now requires all mandatory criteria and only records minor observations after they are met."
+              },
+              {
+                "requirement": "R8 — Blueprint version bound and change-controlled",
+                "ok": true,
+                "detail": "The Blueprint is attached as Schedule 6 and bound to the pro-rata calculation."
+              },
+              {
+                "requirement": "R9 — LG-4 usage analytics gate",
+                "ok": true,
+                "detail": "Clause 13.5 keeps production usage analytics disabled until the applicable confirmation."
+              },
+              {
+                "requirement": "R10 — Effective Date is the last signature date, not generation",
+                "ok": true,
+                "detail": "No date is assigned before signature."
+              },
+              {
+                "requirement": "R11 — Clause 10.2(b) immediate notification and lawful resumption",
+                "ok": true,
+                "detail": "24 hours is a maximum, not permission to delay."
+              },
+              {
+                "requirement": "R12 — LG-1 / LG-2 / GDPR approvals remain open and not simulated",
+                "ok": true,
+                "detail": "Customer approvals remain real gates.",
+                "open": true
+              }
+            ],
+            "resolved_requirements_checked": 12,
+            "requirement_identity_note": "R5 and R12 are intentionally retained as open legal/regulatory gates; a stale 'resolved' label is not used for them."
+          }
+        },
+        {
+          "name": "commercial_integrity",
+          "status": "completed",
+          "ok": true,
+          "detail": "",
+          "result": {
+            "ok": true,
+            "checks": [
+              {
+                "name": "six_payments",
+                "ok": true,
+                "detail": "count=6; percentages=[15.0, 20.0, 25.0, 15.0, 20.0, 5.0]; amounts-from-names=[18000, 24000, 30000, 18000, 24000, 6000]"
+              },
+              {
+                "name": "percentages_sum_100",
+                "ok": true,
+                "detail": "sum=100.0"
+              },
+              {
+                "name": "total_value_eur_120000",
+                "ok": true,
+                "detail": "Schedule 1 total_eur=120000; schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; name amounts=[18000, 24000, 30000, 18000, 24000, 6000]"
+              },
+              {
+                "name": "schedule1_amounts_and_percentages_match_payments",
+                "ok": true,
+                "detail": "schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; schedule percentages=[15, 20, 25, 15, 20, 5]"
+              },
+              {
+                "name": "amounts_equal_percentage_of_total",
+                "ok": true,
+                "detail": "pairs=[(18000, 15.0), (24000, 20.0), (30000, 25.0), (18000, 15.0), (24000, 20.0), (6000, 5.0)]"
+              },
+              {
+                "name": "payment_names_and_order_preserved",
+                "ok": true,
+                "detail": "payment names and order are identical to Revision 1"
+              },
+              {
+                "name": "payment_non_trigger_fields_preserved",
+                "ok": true,
+                "detail": "all non-trigger payment fields byte-identical"
+              },
+              {
+                "name": "payment_trigger_mechanics_present",
+                "ok": true,
+                "detail": "M1–M5 triggers remain acceptance-bound; the report trigger remains Clause 4/4.6-bound"
+              },
+              {
+                "name": "clause_7_total_value",
+                "ok": true,
+                "detail": "Clause 7.1 and the executive summary state EUR 120,000"
+              },
+              {
+                "name": "liability_caps_unchanged",
+                "ok": true,
+                "detail": "Schedule 5 cap values are unchanged from Revision 1"
+              },
+              {
+                "name": "clause_22_liability_amounts_unchanged",
+                "ok": true,
+                "detail": "Clause 22 monetary figures unchanged"
+              },
+              {
+                "name": "service_credit_amounts_unchanged",
+                "ok": true,
+                "detail": "Clause 18.8 and Schedule 4 service-credit amounts unchanged"
+              },
+              {
+                "name": "currency_eur_only",
+                "ok": true,
+                "detail": "no non-EUR monetary amount; currency field unchanged/absent"
+              },
+              {
+                "name": "distinct_eur_amounts_unchanged",
+                "ok": true,
+                "detail": "parent=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]; candidate=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]"
+              },
+              {
+                "name": "distinct_percentages_unchanged",
+                "ok": true,
+                "detail": "parent=[40.0, 99.5, 100.0]; candidate=[40.0, 99.5, 100.0]"
+              },
+              {
+                "name": "pro_rata_methodology_preserved",
+                "ok": true,
+                "detail": "Clause 23 pro-rata basis and 15-Business-Day notice preserved"
+              },
+              {
+                "name": "amount_usd_remains_null",
+                "ok": true,
+                "detail": "amount_usd fields remain null; EUR amounts are checked from Schedule 1 and payment names"
+              },
+              {
+                "name": "total_value_usd_schema_field_unchanged",
+                "ok": true,
+                "detail": "the null total_value_usd field is unchanged; this is a schema check, not evidence of the EUR 120,000 value"
+              },
+              {
+                "name": "schedule6_is_technical_blueprint",
+                "ok": true,
+                "detail": "Schedule 6 is present and holds no payment, cap or amount fields."
+              },
+              {
+                "name": "schedule6_identity_present",
+                "ok": true,
+                "detail": "Schedule 6 carries the stable Blueprint identifier, version and SHA-256."
+              }
+            ],
+            "expected_total_eur": 120000,
+            "expected_payment_amounts": [
+              18000,
+              24000,
+              30000,
+              18000,
+              24000,
+              6000
+            ],
+            "expected_payment_percentages": [
+              15.0,
+              20.0,
+              25.0,
+              15.0,
+              20.0,
+              5.0
+            ],
+            "observed_payment_amounts": [
+              18000,
+              24000,
+              30000,
+              18000,
+              24000,
+              6000
+            ],
+            "observed_payment_percentages": [
+              15.0,
+              20.0,
+              25.0,
+              15.0,
+              20.0,
+              5.0
+            ],
+            "schedule1_total_eur": 120000,
+            "total_value_usd": null,
+            "total_value_usd_is_evidence": false,
+            "total_value_eur_evidence": "Schedule 1 total_eur=120000 and six payment amounts sum to 120000 EUR",
+            "phase511_excluded_schedule": "Schedule 6 (technical Blueprint; checked separately)"
+          }
+        },
+        {
+          "name": "compliance_notes_consistent",
+          "status": "completed",
+          "ok": true,
+          "detail": "",
+          "result": {
+            "ok": true,
+            "detail": ""
+          }
+        },
+        {
+          "name": "evidence_provenance",
+          "status": "completed",
+          "ok": true,
+          "detail": "official source provenance and content terms verified",
+          "result": {
+            "ok": true,
+            "detail": "official source provenance and content terms verified"
+          }
+        },
+        {
+          "name": "pdf_consistency",
+          "status": "completed",
+          "ok": true,
+          "detail": "",
+          "result": {
+            "ok": true,
+            "checks": [
+              {
+                "name": "clauses_present",
+                "ok": true,
+                "detail": "all clause headings and bodies present"
+              },
+              {
+                "name": "structured_fields_present",
+                "ok": true,
+                "detail": "all structured fields present"
+              },
+              {
+                "name": "notes_present",
+                "ok": true,
+                "detail": "all compliance notes and assumptions present"
+              },
+              {
+                "name": "payment_schedule_present",
+                "ok": true,
+                "detail": "all payment names, triggers and percentages present"
+              },
+              {
+                "name": "attached_schedules_present",
+                "ok": true,
+                "detail": "all 6 attached schedule(s) present with every leaf value"
+              }
+            ],
+            "schedules_checked": 6,
+            "pdf_characters": 138384
+          }
+        },
+        {
+          "name": "model_validation",
+          "status": "completed",
+          "ok": true,
+          "detail": "",
+          "result": {
+            "ok": true,
+            "detail": ""
+          }
+        },
+        {
+          "name": "historical_integrity",
+          "status": "completed",
+          "ok": true,
+          "detail": "Revision 1–5 and the nine answers are unchanged",
+          "result": {
+            "ok": true,
+            "detail": "Revision 1–5 and the nine answers are unchanged"
+          }
+        }
+      ],
+      "candidate_acceptance_canonical": {
+        "accepted": false,
+        "reason": "the candidate introduces new blocking findings",
+        "removed": [
+          "14, 15; REL-5 :: The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+          "15 :: The high-risk production gate requires closure only of gaps assigned to the Customer. Predictions could be enabled with Vendor-assigned gaps unresolved. The draft also lacks an express production gate while the classification remains undetermined.",
+          "19 :: The confidentiality clause uses 'Confidential Information' without defining it. A recipient could dispute whether unmarked commercial, technical or operational information is protected.",
+          "2, 13, 14; Schedule 2 :: The blanket prohibition on identifying an employee in any API response or export conflicts with the required individual data-subject access export. A party could refuse the export as prohibited or treat its delivery as a breach.",
+          "20 :: The German-law foreground IP clause relies on outright assignment of all IP rights and provides no express licence for foreground works if copyright itself cannot be assigned. The Customer's rights to use and modify the delivered software could therefore be disputed.",
+          "3 :: Clause 3.2 requires every story to pass, but Clause 3.3 says the M3 and M5 Acceptance Criteria require only two measurement capabilities. A party could argue that the remaining dashboard, security, UAT and rollout criteria are not conditions of acceptance.",
+          "6 :: Business use of any one deliverable constitutes acceptance of the entire milestone, even if other deliverables fail or have not been supplied. The Vendor could claim milestone payment based on use of a minor component."
+        ],
+        "persisting": [
+          "10; Schedule 3 :: The interim processor terms do not require Article 28 data protection obligations to be imposed on sub-processors by contract. They also restrict audits to annual or post-breach audits, although the supplied processor evidence provides an audit right without those limits. The sub-processor list is deferred to the later DPA even though processing is planned beforehand."
+        ],
+        "new_findings": [
+          "10 :: The audit right is limited to one annual audit plus audits after a personal data breach, without an exception for an additional audit needed to demonstrate Article 28 compliance. The Vendor could invoke the limit to refuse a necessary audit in another circumstance.",
+          "23; post-go-live payment :: The convenience-termination payment formula covers accepted milestones and the milestone in progress, but does not expressly address the separate success-report fee. If termination occurs after M5, the parties could dispute payment for a delivered or partly completed report.",
+          "4; post-go-live payment :: For shared, external or disputed causes preventing measurement, the clause requires escalation but does not say when or how the disputed report payment becomes payable if the Steering Committee cannot agree. Either party could use the unresolved cause to delay settlement of the EUR 6,000 payment.",
+          "5(ii), 18; REL-3 :: The contract makes 99.5% binding by default without customer confirmation, while the Blueprint identifies that figure as proposed pending confirmation and makes the confirmed percentage part of the REL-3 acceptance criterion. This leaves the applicable target and M5 acceptance open to dispute if the Customer remains silent.",
+          "6; Schedule 6, Definition of Done :: Clause 6.9 treats silence after a reminder as story-level acceptance and permits the decision after the demo. The incorporated Definition of Done instead requires the product owner to have accepted the story in the milestone demo. The parties could dispute whether a milestone is complete and its payment due without that decision."
+        ],
+        "new_blockers": [
+          "6; Schedule 6, Definition of Done :: Clause 6.9 treats silence after a reminder as story-level acceptance and permits the decision after the demo. The incorporated Definition of Done instead requires the product owner to have accepted the story in the milestone demo. The parties could dispute whether a milestone is complete and its payment due without that decision."
+        ]
+      },
+      "promotion_decision": {
+        "accepted": false,
+        "reason": "document quality is FAIL; the candidate introduces new blocking findings"
+      }
+    }
+  },
+  "raw_audit_verdict": {
+    "passed": false,
+    "quality_score": 0.62,
+    "findings_count": 5,
+    "blocking_findings": 1,
+    "source": "raw_structured_response"
+  },
+  "final_audit_verdict": {
+    "passed": false,
+    "quality_score": 0.5,
+    "findings_count": 5,
+    "audit_execution_status": "PASS",
+    "document_quality_status": "FAIL"
+  },
+  "statuses": {
+    "audit_execution_status": "PASS",
+    "document_quality_status": "FAIL",
+    "candidate_acceptance_status": "REJECTED",
+    "human_approval_status": "NOT_REQUESTED",
+    "publication_eligibility": "NOT_ELIGIBLE"
+  },
+  "quality": {
+    "quality_score": 0.5,
+    "grounding_ratio": 0.7895,
+    "hallucination_score": 0.0,
+    "blocking_findings": 1,
+    "advisory_findings": 4,
+    "findings_count": 5
+  },
+  "candidate_acceptance": {
+    "accepted": false,
+    "reason": "document quality is FAIL; the candidate introduces new blocking findings",
+    "canonical_accepted": false,
+    "canonical_reason": "the candidate introduces new blocking findings",
+    "removed": [
+      "14, 15; REL-5 :: The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+      "15 :: The high-risk production gate requires closure only of gaps assigned to the Customer. Predictions could be enabled with Vendor-assigned gaps unresolved. The draft also lacks an express production gate while the classification remains undetermined.",
+      "19 :: The confidentiality clause uses 'Confidential Information' without defining it. A recipient could dispute whether unmarked commercial, technical or operational information is protected.",
+      "2, 13, 14; Schedule 2 :: The blanket prohibition on identifying an employee in any API response or export conflicts with the required individual data-subject access export. A party could refuse the export as prohibited or treat its delivery as a breach.",
+      "20 :: The German-law foreground IP clause relies on outright assignment of all IP rights and provides no express licence for foreground works if copyright itself cannot be assigned. The Customer's rights to use and modify the delivered software could therefore be disputed.",
+      "3 :: Clause 3.2 requires every story to pass, but Clause 3.3 says the M3 and M5 Acceptance Criteria require only two measurement capabilities. A party could argue that the remaining dashboard, security, UAT and rollout criteria are not conditions of acceptance.",
+      "6 :: Business use of any one deliverable constitutes acceptance of the entire milestone, even if other deliverables fail or have not been supplied. The Vendor could claim milestone payment based on use of a minor component."
+    ],
+    "persisting": [
+      "10; Schedule 3 :: The interim processor terms do not require Article 28 data protection obligations to be imposed on sub-processors by contract. They also restrict audits to annual or post-breach audits, although the supplied processor evidence provides an audit right without those limits. The sub-processor list is deferred to the later DPA even though processing is planned beforehand."
+    ],
+    "new_findings": [
+      "10 :: The audit right is limited to one annual audit plus audits after a personal data breach, without an exception for an additional audit needed to demonstrate Article 28 compliance. The Vendor could invoke the limit to refuse a necessary audit in another circumstance.",
+      "23; post-go-live payment :: The convenience-termination payment formula covers accepted milestones and the milestone in progress, but does not expressly address the separate success-report fee. If termination occurs after M5, the parties could dispute payment for a delivered or partly completed report.",
+      "4; post-go-live payment :: For shared, external or disputed causes preventing measurement, the clause requires escalation but does not say when or how the disputed report payment becomes payable if the Steering Committee cannot agree. Either party could use the unresolved cause to delay settlement of the EUR 6,000 payment.",
+      "5(ii), 18; REL-3 :: The contract makes 99.5% binding by default without customer confirmation, while the Blueprint identifies that figure as proposed pending confirmation and makes the confirmed percentage part of the REL-3 acceptance criterion. This leaves the applicable target and M5 acceptance open to dispute if the Customer remains silent.",
+      "6; Schedule 6, Definition of Done :: Clause 6.9 treats silence after a reminder as story-level acceptance and permits the decision after the demo. The incorporated Definition of Done instead requires the product owner to have accepted the story in the milestone demo. The parties could dispute whether a milestone is complete and its payment due without that decision."
+    ],
+    "new_blockers": [
+      "6; Schedule 6, Definition of Done :: Clause 6.9 treats silence after a reminder as story-level acceptance and permits the decision after the demo. The incorporated Definition of Done instead requires the product owner to have accepted the story in the milestone demo. The parties could dispute whether a milestone is complete and its payment due without that decision."
+    ],
+    "promotion_precondition": "fresh audit passes and Candidate Acceptance accepts",
+    "commercial_integrity_ok": true,
+    "protected_terms_intact": true,
+    "material_regression": false
+  },
+  "all_mandatory_checks_passed": true,
+  "mandatory_checks": [
+    {
+      "name": "phase511_targets",
+      "status": "completed",
+      "ok": true,
+      "detail": "",
+      "result": {
+        "rules_version": "5.11A-F-1",
+        "ok": true,
+        "checks": [
+          {
+            "name": "blueprint_baseline_and_allowed_change",
+            "ok": true,
+            "detail": "only REL-4/REL-5 acceptance criteria and the employment-data NFR changed; points, dependencies, DoD and totals unchanged"
+          },
+          {
+            "name": "schedule6_blueprint_completeness",
+            "ok": true,
+            "detail": "30 stories, 163 points, all criteria / NFR / DoD present"
+          },
+          {
+            "name": "schedule6_identity",
+            "ok": true,
+            "detail": "stable identifier, version and SHA-256 agree across the document and Schedule 6"
+          },
+          {
+            "name": "blueprint_references_synchronised",
+            "ok": true,
+            "detail": "Clauses 1, 2, 3, 6, 8 and 23 reference the Blueprint version and change rule"
+          },
+          {
+            "name": "acceptance_all_mandatory_criteria",
+            "ok": true,
+            "detail": "Clause 6 fixes acceptance, minor observations, exceptions, deemed acceptance and no acceptance by use"
+          },
+          {
+            "name": "clause3_acceptance_alignment",
+            "ok": true,
+            "detail": "Clause 3 completion/acceptance and post-go-live separation align with Clause 6"
+          },
+          {
+            "name": "payment_triggers_m1_to_m5",
+            "ok": true,
+            "detail": "M1–M5 payment triggers require all mandatory deliverables, all story Acceptance Criteria and all applicable Definition of Done requirements"
+          },
+          {
+            "name": "acceptance_process_consistent",
+            "ok": true,
+            "detail": "structured acceptance_process mirrors Clause 6"
+          },
+          {
+            "name": "schedule1_acceptance_basis",
+            "ok": true,
+            "detail": "Schedule 1 carries the acceptance basis and relative-week schedule basis"
+          },
+          {
+            "name": "commercial_confirmation_separate_from_legal_review",
+            "ok": true,
+            "detail": "Schedule 5 and Clause 22 record commercial confirmation, pending legal review and blocked signature eligibility"
+          },
+          {
+            "name": "liability_legal_blocks_preserved",
+            "ok": true,
+            "detail": "responsibility allocation, combined-incident, no-double-recovery and unlimited-liability carve-outs are preserved"
+          },
+          {
+            "name": "old_liability_marker_removed_consistently",
+            "ok": true,
+            "detail": "the superseded unconfirmed-cap marker is gone from clauses, structured fields and notes"
+          },
+          {
+            "name": "production_usage_analytics_block",
+            "ok": true,
+            "detail": "Clause 13.5 implements the LG-4 works-council gate"
+          },
+          {
+            "name": "works_council_references_synced",
+            "ok": true,
+            "detail": "Clauses 4 and 5, structured field, Schedule 1 and Schedule 6 reference the same gate"
+          },
+          {
+            "name": "unlawful_instruction_immediate",
+            "ok": true,
+            "detail": "Clause 10.2(b) and 10.5 use immediate notification with 24 hours as a maximum and a lawful resumption condition"
+          },
+          {
+            "name": "effective_date_not_prefilled",
+            "ok": true,
+            "detail": "Revision 6 leaves effective_date null and uses relative weeks from the last signature date"
+          },
+          {
+            "name": "financial_reporting_controls",
+            "ok": true,
+            "detail": "Clause 16 confirms the synthetic Customer/Blueprint controls without inventing a normative origin"
+          },
+          {
+            "name": "warranty_and_governing_law_status",
+            "ok": true,
+            "detail": "Warranty and governing-law confirmations keep the legal-review status separate and Schedule 4 distinguishes confirmed support terms from proposed availability/credits"
+          },
+          {
+            "name": "schedule2_role_matrix_synchronised",
+            "ok": true,
+            "detail": "Schedule 2 role permissions reflect the works-council, AI and legal-review gates"
+          },
+          {
+            "name": "gates_and_dpo_not_simulated",
+            "ok": true,
+            "detail": "Customer DPO/Compliance Lead approvals are not simulated"
+          },
+          {
+            "name": "no_invented_subprocessors",
+            "ok": true,
+            "detail": "no sub-processor name was invented"
+          },
+          {
+            "name": "story_level_dod_procedure",
+            "ok": true,
+            "detail": "Clause 6.9 gives a time-bound story-level review and non-response procedure that aligns with the Definition of Done and milestone deemed acceptance"
+          },
+          {
+            "name": "erasure_preserves_legal_retention",
+            "ok": true,
+            "detail": "Clause 14.2(b) aligns the erasure test with the GDPR-2 legal-retention qualifier"
+          },
+          {
+            "name": "direct_data_subject_request_forwarding",
+            "ok": true,
+            "detail": "Clauses 10.2(e) and 14.2 require direct data subject requests to be forwarded without undue delay"
+          },
+          {
+            "name": "availability_default_and_service_credit_fallback",
+            "ok": true,
+            "detail": "Clause 18 states the 99.5% availability default and the no-service-credit fallback until confirmation"
+          },
+          {
+            "name": "legacy_phase59_targets_preserved",
+            "ok": true,
+            "detail": "P58-01=ok; P58-02=ok; P58-03=ok; P58-04=ok; P58-05=ok; P58-06=ok; P58-07=ok"
+          },
+          {
+            "name": "commercial_integrity",
+            "ok": true,
+            "detail": "commercial terms and caps unchanged; Schedule 6 excluded from commercial scans"
+          },
+          {
+            "name": "no_old_acceptance_regression",
+            "ok": true,
+            "detail": "the Phase 5.10 Clause 6 material-criteria regression is removed"
+          },
+          {
+            "name": "rev5_useful_changes_carried",
+            "ok": true,
+            "detail": "the useful Phase 5.9/5.10 content remains carried into Revision 6"
+          },
+          {
+            "name": "statuses_structured",
+            "ok": true,
+            "detail": "the three LG-3 status fields are present on Schedule 5"
+          }
+        ],
+        "blueprint_change": {
+          "ok": true,
+          "checks": {
+            "baseline_sha_known": true,
+            "only_allowed_paths_changed": true,
+            "story_points_unchanged": true,
+            "dependencies_unchanged": true,
+            "solution_overview_only_owner_sync": true,
+            "definition_of_done_unchanged": true,
+            "estimated_totals_unchanged": true
+          },
+          "baseline_sha256": "e456fe3bc03d8830156e1df0f9c29433f69f233b5b76b93ad283a4a7b91818b2",
+          "candidate_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+          "changed_paths": [
+            "milestones[4].epics[0].stories[3].acceptance_criteria[1].then",
+            "milestones[4].epics[0].stories[4].acceptance_criteria[1].given",
+            "milestones[4].epics[0].stories[4].acceptance_criteria[1].then",
+            "non_functional_requirements[2]",
+            "solution_overview"
+          ],
+          "unauthorised_changed_paths": []
+        },
+        "blueprint_schedule": {
+          "ok": true,
+          "story_count": 30,
+          "expected_story_count": 30,
+          "story_points": 163,
+          "expected_story_points": 163,
+          "missing_criteria": []
+        },
+        "commercial_integrity": {
+          "ok": true,
+          "checks": [
+            {
+              "name": "six_payments",
+              "ok": true,
+              "detail": "count=6; percentages=[15.0, 20.0, 25.0, 15.0, 20.0, 5.0]; amounts-from-names=[18000, 24000, 30000, 18000, 24000, 6000]"
+            },
+            {
+              "name": "percentages_sum_100",
+              "ok": true,
+              "detail": "sum=100.0"
+            },
+            {
+              "name": "total_value_eur_120000",
+              "ok": true,
+              "detail": "Schedule 1 total_eur=120000; schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; name amounts=[18000, 24000, 30000, 18000, 24000, 6000]"
+            },
+            {
+              "name": "schedule1_amounts_and_percentages_match_payments",
+              "ok": true,
+              "detail": "schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; schedule percentages=[15, 20, 25, 15, 20, 5]"
+            },
+            {
+              "name": "amounts_equal_percentage_of_total",
+              "ok": true,
+              "detail": "pairs=[(18000, 15.0), (24000, 20.0), (30000, 25.0), (18000, 15.0), (24000, 20.0), (6000, 5.0)]"
+            },
+            {
+              "name": "payment_names_and_order_preserved",
+              "ok": true,
+              "detail": "payment names and order are identical to Revision 1"
+            },
+            {
+              "name": "payment_non_trigger_fields_preserved",
+              "ok": true,
+              "detail": "all non-trigger payment fields byte-identical"
+            },
+            {
+              "name": "payment_trigger_mechanics_present",
+              "ok": true,
+              "detail": "M1–M5 triggers remain acceptance-bound; the report trigger remains Clause 4/4.6-bound"
+            },
+            {
+              "name": "clause_7_total_value",
+              "ok": true,
+              "detail": "Clause 7.1 and the executive summary state EUR 120,000"
+            },
+            {
+              "name": "liability_caps_unchanged",
+              "ok": true,
+              "detail": "Schedule 5 cap values are unchanged from Revision 1"
+            },
+            {
+              "name": "clause_22_liability_amounts_unchanged",
+              "ok": true,
+              "detail": "Clause 22 monetary figures unchanged"
+            },
+            {
+              "name": "service_credit_amounts_unchanged",
+              "ok": true,
+              "detail": "Clause 18.8 and Schedule 4 service-credit amounts unchanged"
+            },
+            {
+              "name": "currency_eur_only",
+              "ok": true,
+              "detail": "no non-EUR monetary amount; currency field unchanged/absent"
+            },
+            {
+              "name": "distinct_eur_amounts_unchanged",
+              "ok": true,
+              "detail": "parent=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]; candidate=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]"
+            },
+            {
+              "name": "distinct_percentages_unchanged",
+              "ok": true,
+              "detail": "parent=[40.0, 99.5, 100.0]; candidate=[40.0, 99.5, 100.0]"
+            },
+            {
+              "name": "pro_rata_methodology_preserved",
+              "ok": true,
+              "detail": "Clause 23 pro-rata basis and 15-Business-Day notice preserved"
+            },
+            {
+              "name": "amount_usd_remains_null",
+              "ok": true,
+              "detail": "amount_usd fields remain null; EUR amounts are checked from Schedule 1 and payment names"
+            },
+            {
+              "name": "total_value_usd_schema_field_unchanged",
+              "ok": true,
+              "detail": "the null total_value_usd field is unchanged; this is a schema check, not evidence of the EUR 120,000 value"
+            },
+            {
+              "name": "schedule6_is_technical_blueprint",
+              "ok": true,
+              "detail": "Schedule 6 is present and holds no payment, cap or amount fields."
+            },
+            {
+              "name": "schedule6_identity_present",
+              "ok": true,
+              "detail": "Schedule 6 carries the stable Blueprint identifier, version and SHA-256."
+            }
+          ],
+          "expected_total_eur": 120000,
+          "expected_payment_amounts": [
+            18000,
+            24000,
+            30000,
+            18000,
+            24000,
+            6000
+          ],
+          "expected_payment_percentages": [
+            15.0,
+            20.0,
+            25.0,
+            15.0,
+            20.0,
+            5.0
+          ],
+          "observed_payment_amounts": [
+            18000,
+            24000,
+            30000,
+            18000,
+            24000,
+            6000
+          ],
+          "observed_payment_percentages": [
+            15.0,
+            20.0,
+            25.0,
+            15.0,
+            20.0,
+            5.0
+          ],
+          "schedule1_total_eur": 120000,
+          "total_value_usd": null,
+          "total_value_usd_is_evidence": false,
+          "total_value_eur_evidence": "Schedule 1 total_eur=120000 and six payment amounts sum to 120000 EUR",
+          "phase511_excluded_schedule": "Schedule 6 (technical Blueprint; checked separately)"
+        }
+      }
+    },
+    {
+      "name": "recurrence_control",
+      "status": "completed",
+      "ok": true,
+      "detail": "",
+      "result": {
+        "rules_version": "5.11A-F-1",
+        "ok": true,
+        "probes": [
+          {
+            "requirement": "R1 — completion and acceptance separated; all AC plus DoD required",
+            "ok": true,
+            "detail": "Clause 3 carries the completion/acceptance separation and the mandatory criteria."
+          },
+          {
+            "requirement": "R2 — per-milestone acceptance; business use is not acceptance",
+            "ok": true,
+            "detail": "Clause 6 keeps the per-milestone decision and rejects acceptance by use."
+          },
+          {
+            "requirement": "R3 — employee identification prohibition reconciled with the GDPR access workflow",
+            "ok": true,
+            "detail": "Clause 13.8 and Clause 2.2 preserve the restricted access workflow."
+          },
+          {
+            "requirement": "R4 — bespoke foreground IP rights with an assignment/rights-of-use fallback",
+            "ok": true,
+            "detail": "Clause 20.2 keeps the exclusive rights and the assignment fallback."
+          },
+          {
+            "requirement": "R5 — DPO/Compliance Lead approvals remain; commercial cap confirmation does not close legal review",
+            "ok": true,
+            "detail": "The approval elements remain; LG-3 legal review and signature eligibility remain open.",
+            "open": true
+          },
+          {
+            "requirement": "R6 — Confidential Information defined by nature/circumstances",
+            "ok": true,
+            "detail": "Clause 19.1 keeps the definition and exclusions."
+          },
+          {
+            "requirement": "R7 — Clause 6 no material-criteria regression",
+            "ok": true,
+            "detail": "Clause 6 now requires all mandatory criteria and only records minor observations after they are met."
+          },
+          {
+            "requirement": "R8 — Blueprint version bound and change-controlled",
+            "ok": true,
+            "detail": "The Blueprint is attached as Schedule 6 and bound to the pro-rata calculation."
+          },
+          {
+            "requirement": "R9 — LG-4 usage analytics gate",
+            "ok": true,
+            "detail": "Clause 13.5 keeps production usage analytics disabled until the applicable confirmation."
+          },
+          {
+            "requirement": "R10 — Effective Date is the last signature date, not generation",
+            "ok": true,
+            "detail": "No date is assigned before signature."
+          },
+          {
+            "requirement": "R11 — Clause 10.2(b) immediate notification and lawful resumption",
+            "ok": true,
+            "detail": "24 hours is a maximum, not permission to delay."
+          },
+          {
+            "requirement": "R12 — LG-1 / LG-2 / GDPR approvals remain open and not simulated",
+            "ok": true,
+            "detail": "Customer approvals remain real gates.",
+            "open": true
+          }
+        ],
+        "resolved_requirements_checked": 12,
+        "requirement_identity_note": "R5 and R12 are intentionally retained as open legal/regulatory gates; a stale 'resolved' label is not used for them."
+      }
+    },
+    {
+      "name": "commercial_integrity",
+      "status": "completed",
+      "ok": true,
+      "detail": "",
+      "result": {
+        "ok": true,
+        "checks": [
+          {
+            "name": "six_payments",
+            "ok": true,
+            "detail": "count=6; percentages=[15.0, 20.0, 25.0, 15.0, 20.0, 5.0]; amounts-from-names=[18000, 24000, 30000, 18000, 24000, 6000]"
+          },
+          {
+            "name": "percentages_sum_100",
+            "ok": true,
+            "detail": "sum=100.0"
+          },
+          {
+            "name": "total_value_eur_120000",
+            "ok": true,
+            "detail": "Schedule 1 total_eur=120000; schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; name amounts=[18000, 24000, 30000, 18000, 24000, 6000]"
+          },
+          {
+            "name": "schedule1_amounts_and_percentages_match_payments",
+            "ok": true,
+            "detail": "schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; schedule percentages=[15, 20, 25, 15, 20, 5]"
+          },
+          {
+            "name": "amounts_equal_percentage_of_total",
+            "ok": true,
+            "detail": "pairs=[(18000, 15.0), (24000, 20.0), (30000, 25.0), (18000, 15.0), (24000, 20.0), (6000, 5.0)]"
+          },
+          {
+            "name": "payment_names_and_order_preserved",
+            "ok": true,
+            "detail": "payment names and order are identical to Revision 1"
+          },
+          {
+            "name": "payment_non_trigger_fields_preserved",
+            "ok": true,
+            "detail": "all non-trigger payment fields byte-identical"
+          },
+          {
+            "name": "payment_trigger_mechanics_present",
+            "ok": true,
+            "detail": "M1–M5 triggers remain acceptance-bound; the report trigger remains Clause 4/4.6-bound"
+          },
+          {
+            "name": "clause_7_total_value",
+            "ok": true,
+            "detail": "Clause 7.1 and the executive summary state EUR 120,000"
+          },
+          {
+            "name": "liability_caps_unchanged",
+            "ok": true,
+            "detail": "Schedule 5 cap values are unchanged from Revision 1"
+          },
+          {
+            "name": "clause_22_liability_amounts_unchanged",
+            "ok": true,
+            "detail": "Clause 22 monetary figures unchanged"
+          },
+          {
+            "name": "service_credit_amounts_unchanged",
+            "ok": true,
+            "detail": "Clause 18.8 and Schedule 4 service-credit amounts unchanged"
+          },
+          {
+            "name": "currency_eur_only",
+            "ok": true,
+            "detail": "no non-EUR monetary amount; currency field unchanged/absent"
+          },
+          {
+            "name": "distinct_eur_amounts_unchanged",
+            "ok": true,
+            "detail": "parent=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]; candidate=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]"
+          },
+          {
+            "name": "distinct_percentages_unchanged",
+            "ok": true,
+            "detail": "parent=[40.0, 99.5, 100.0]; candidate=[40.0, 99.5, 100.0]"
+          },
+          {
+            "name": "pro_rata_methodology_preserved",
+            "ok": true,
+            "detail": "Clause 23 pro-rata basis and 15-Business-Day notice preserved"
+          },
+          {
+            "name": "amount_usd_remains_null",
+            "ok": true,
+            "detail": "amount_usd fields remain null; EUR amounts are checked from Schedule 1 and payment names"
+          },
+          {
+            "name": "total_value_usd_schema_field_unchanged",
+            "ok": true,
+            "detail": "the null total_value_usd field is unchanged; this is a schema check, not evidence of the EUR 120,000 value"
+          },
+          {
+            "name": "schedule6_is_technical_blueprint",
+            "ok": true,
+            "detail": "Schedule 6 is present and holds no payment, cap or amount fields."
+          },
+          {
+            "name": "schedule6_identity_present",
+            "ok": true,
+            "detail": "Schedule 6 carries the stable Blueprint identifier, version and SHA-256."
+          }
+        ],
+        "expected_total_eur": 120000,
+        "expected_payment_amounts": [
+          18000,
+          24000,
+          30000,
+          18000,
+          24000,
+          6000
+        ],
+        "expected_payment_percentages": [
+          15.0,
+          20.0,
+          25.0,
+          15.0,
+          20.0,
+          5.0
+        ],
+        "observed_payment_amounts": [
+          18000,
+          24000,
+          30000,
+          18000,
+          24000,
+          6000
+        ],
+        "observed_payment_percentages": [
+          15.0,
+          20.0,
+          25.0,
+          15.0,
+          20.0,
+          5.0
+        ],
+        "schedule1_total_eur": 120000,
+        "total_value_usd": null,
+        "total_value_usd_is_evidence": false,
+        "total_value_eur_evidence": "Schedule 1 total_eur=120000 and six payment amounts sum to 120000 EUR",
+        "phase511_excluded_schedule": "Schedule 6 (technical Blueprint; checked separately)"
+      }
+    },
+    {
+      "name": "compliance_notes_consistent",
+      "status": "completed",
+      "ok": true,
+      "detail": "",
+      "result": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    {
+      "name": "evidence_provenance",
+      "status": "completed",
+      "ok": true,
+      "detail": "official source provenance and content terms verified",
+      "result": {
+        "ok": true,
+        "detail": "official source provenance and content terms verified"
+      }
+    },
+    {
+      "name": "pdf_consistency",
+      "status": "completed",
+      "ok": true,
+      "detail": "",
+      "result": {
+        "ok": true,
+        "checks": [
+          {
+            "name": "clauses_present",
+            "ok": true,
+            "detail": "all clause headings and bodies present"
+          },
+          {
+            "name": "structured_fields_present",
+            "ok": true,
+            "detail": "all structured fields present"
+          },
+          {
+            "name": "notes_present",
+            "ok": true,
+            "detail": "all compliance notes and assumptions present"
+          },
+          {
+            "name": "payment_schedule_present",
+            "ok": true,
+            "detail": "all payment names, triggers and percentages present"
+          },
+          {
+            "name": "attached_schedules_present",
+            "ok": true,
+            "detail": "all 6 attached schedule(s) present with every leaf value"
+          }
+        ],
+        "schedules_checked": 6,
+        "pdf_characters": 138384
+      }
+    },
+    {
+      "name": "model_validation",
+      "status": "completed",
+      "ok": true,
+      "detail": "",
+      "result": {
+        "ok": true,
+        "detail": ""
+      }
+    },
+    {
+      "name": "historical_integrity",
+      "status": "completed",
+      "ok": true,
+      "detail": "Revision 1–5 and the nine answers are unchanged",
+      "result": {
+        "ok": true,
+        "detail": "Revision 1–5 and the nine answers are unchanged"
+      }
+    }
+  ],
+  "final_decision": {
+    "accepted": false,
+    "reason": "document quality is FAIL; the candidate introduces new blocking findings"
+  },
+  "audit_id": "audit-9eac1dbb2c7a3c80",
+  "snapshot_hash": "9245146ee8d101f5e9db6d4c3f1de98250ee018307b4bbc52736e77cd84ea595",
+  "prepared_snapshot": {
+    "snapshot_hash": "9245146ee8d101f5e9db6d4c3f1de98250ee018307b4bbc52736e77cd84ea595",
+    "audit_id": "audit-9eac1dbb2c7a3c80",
+    "parent_revision": 1,
+    "parent_digest": "d9fbbed1180ec8612d4042b20108786bc8f5ab91042811abc170b1031c0d12b4",
+    "parent_audit_id": "audit-f066654e7476edcb"
+  },
+  "historical_integrity_before": {
+    "revision_hashes": {
+      "1": "d20885035d57079c05e73d6497db38d9a2757c50cf8cf045a5d0bdc1965ecd99",
+      "2": "e6649cda4cdc4bb35f157dd3332a696f7b0d5d0e944e3c368e01223d3ce1c03e",
+      "3": "8057c9ecb0af713fe3d6aad64ebb3680e5d4ccdfb5c30a461badaa8f157194fc",
+      "4": "836ccc46997cb72f142117ac0c79c5f35f448b334614b7a742f76024580ec6a6",
+      "5": "5b7a99878232fcae69fd8d05918e9ddabafebc778f2923bf2492f54b5fd2cc13"
+    },
+    "answer_hashes": {
+      "clar-0ebadc4b9000ef47": "0103aa44da3ba4c898a34cc391c49863eb538e8b769b1f5628da2d7c20ddaf6e",
+      "clar-2f49050f177f1b51": "64a34efb5a0f59c1eef815b23fa5c1a76d11dd4086bc66838729ab21d788ef47",
+      "clar-323b50ff0748e6ea": "4824a29dd32419e0e57de1d585b5edda24a7505e4134079a9d054e58aaf04fdc",
+      "clar-80d62c766a0c9674": "6506077eef237cf2662d63ce9c97c200bd9b38d3d0073f0c9de252f34744d7cd",
+      "clar-9bbfd39d702b5748": "594211489cdc2c8b993d5d140bfa6c6a5c327047501dc849e950957390b97561",
+      "clar-ad69c1e5bea8c09c": "11990807dbbda553ff38b50c257366a43456d73867bb1b10bc90b881cab4477e",
+      "clar-afed73dfe80e95a5": "3e6fbb8d2effa524aae228f7d883867ca214e837adf935d491ccffb1aa86120c",
+      "clar-cc97f81c4a5bbb0d": "05ee312d25c5004b43d7a9d935f9f9a248b9da20396ef441398cc3e8da27dbb4",
+      "clar-cfe3a5c23ef78b56": "8c80e5856422a376d5ee84e2b24d4226b469a0212c49a2e24ff1a5a8ba97842e"
+    },
+    "revision_count": 5,
+    "answer_count": 9,
+    "combined_sha256": "fd1e585e724fea986fcef3f9382a38359d74369746a362705d6104a4e6342cd5"
+  },
+  "historical_integrity_after": {
+    "revision_hashes": {
+      "1": "d20885035d57079c05e73d6497db38d9a2757c50cf8cf045a5d0bdc1965ecd99",
+      "2": "e6649cda4cdc4bb35f157dd3332a696f7b0d5d0e944e3c368e01223d3ce1c03e",
+      "3": "8057c9ecb0af713fe3d6aad64ebb3680e5d4ccdfb5c30a461badaa8f157194fc",
+      "4": "836ccc46997cb72f142117ac0c79c5f35f448b334614b7a742f76024580ec6a6",
+      "5": "5b7a99878232fcae69fd8d05918e9ddabafebc778f2923bf2492f54b5fd2cc13"
+    },
+    "answer_hashes": {
+      "clar-0ebadc4b9000ef47": "0103aa44da3ba4c898a34cc391c49863eb538e8b769b1f5628da2d7c20ddaf6e",
+      "clar-2f49050f177f1b51": "64a34efb5a0f59c1eef815b23fa5c1a76d11dd4086bc66838729ab21d788ef47",
+      "clar-323b50ff0748e6ea": "4824a29dd32419e0e57de1d585b5edda24a7505e4134079a9d054e58aaf04fdc",
+      "clar-80d62c766a0c9674": "6506077eef237cf2662d63ce9c97c200bd9b38d3d0073f0c9de252f34744d7cd",
+      "clar-9bbfd39d702b5748": "594211489cdc2c8b993d5d140bfa6c6a5c327047501dc849e950957390b97561",
+      "clar-ad69c1e5bea8c09c": "11990807dbbda553ff38b50c257366a43456d73867bb1b10bc90b881cab4477e",
+      "clar-afed73dfe80e95a5": "3e6fbb8d2effa524aae228f7d883867ca214e837adf935d491ccffb1aa86120c",
+      "clar-cc97f81c4a5bbb0d": "05ee312d25c5004b43d7a9d935f9f9a248b9da20396ef441398cc3e8da27dbb4",
+      "clar-cfe3a5c23ef78b56": "8c80e5856422a376d5ee84e2b24d4226b469a0212c49a2e24ff1a5a8ba97842e"
+    },
+    "revision_count": 5,
+    "answer_count": 9,
+    "combined_sha256": "fd1e585e724fea986fcef3f9382a38359d74369746a362705d6104a4e6342cd5"
+  },
+  "created_at_utc": "2026-12-25T13:47:54.290978+00:00"
+}

@@ -1,0 +1,336 @@
+"""Scenario B fixture tests: completeness, synthetic labels, dry-run plan, independence."""
+
+from __future__ import annotations
+
+import copy
+import shutil
+import socket
+
+import pytest
+
+from sowsprint.review import scenario_b as sb
+from sowsprint.review.scenario_b_fixtures import blueprint_digest
+
+EXPECTED_BLUEPRINT_SHA256 = "a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd"
+
+
+@pytest.fixture(scope="module")
+def scenario() -> dict:
+    return sb.load_scenario_b()
+
+
+# --------------------------------------------------------------------------------------
+# (a) Fully specified requirements and a fixed Blueprint
+# --------------------------------------------------------------------------------------
+
+
+def test_blueprint_has_a_stable_id_version_and_sha256(scenario: dict) -> None:
+    fixture = scenario["blueprint"]
+    assert fixture["id"] == "SOWB-BLUEPRINT-001"
+    assert fixture["version"] == "1.0.0"
+    assert fixture["status"] == "FIXED_BASELINE"
+    assert fixture["synthetic"] is True
+    assert fixture["sha256"] == EXPECTED_BLUEPRINT_SHA256
+    assert fixture["sha256"] == blueprint_digest(fixture)
+    assert len(fixture["sha256"]) == 64
+    assert sb.validate_blueprint(fixture) == []
+
+
+def test_blueprint_fully_specifies_milestones_epics_stories_points_ac_nfr_and_dod(
+    scenario: dict,
+) -> None:
+    blueprint = scenario["blueprint"]["blueprint"]
+    stories = [
+        story
+        for milestone in blueprint["milestones"]
+        for epic in milestone["epics"]
+        for story in epic["stories"]
+    ]
+    assert len(blueprint["milestones"]) == 4
+    assert len(stories) == 13
+    assert blueprint["estimated_total_points"] == 73
+    assert blueprint["estimated_duration_weeks"] == 16
+    assert len(blueprint["non_functional_requirements"]) == 8
+    assert len(blueprint["definition_of_done"]) == 10
+    assert blueprint["tech_stack"]
+    story_keys = {story["key"] for story in stories}
+    assert len(story_keys) == 13
+    for story in stories:
+        assert story["title"]
+        assert story["as_a"] and story["i_want"] and story["so_that"]
+        assert story["story_points"] > 0
+        assert story["acceptance_criteria"]
+        for criterion in story["acceptance_criteria"]:
+            assert criterion["given"] and criterion["when"] and criterion["then"]
+        for dependency in story["depends_on"]:
+            assert dependency in story_keys
+    assert all(blueprint["non_functional_requirements"])
+    assert all(blueprint["definition_of_done"])
+
+
+def test_business_brief_has_fully_specified_requirements_with_no_open_questions(
+    scenario: dict,
+) -> None:
+    brief = scenario["business_brief"]
+    blueprint = scenario["blueprint"]["blueprint"]
+    story_keys = {
+        story["key"]
+        for milestone in blueprint["milestones"]
+        for epic in milestone["epics"]
+        for story in epic["stories"]
+    }
+    assert brief["synthetic"] is True
+    assert brief["synthetic_marker"] == sb.SYNTHETIC_MARKER
+    assert brief["scenario_id"] == sb.SCENARIO_ID
+    assert brief["scenario_family"] == "B"
+    assert not brief["open_questions"]
+    scope = brief["requirement_scope"]
+    assert scope["status"] == "COMPLETE"
+    assert scope["confidence"] == 1.0
+    assert scope["clarifying_questions"] == []
+    assert scope["missing_variables"] == []
+    assert scope["jurisdiction"] == "EU"
+    assert scope["timeline_weeks"] == 16
+    assert scope["team_size"] == 8
+    for field in (
+        "deliverables",
+        "out_of_scope",
+        "constraints",
+        "integrations",
+        "target_users",
+        "success_metrics",
+        "assumptions",
+        "risks",
+        "compliance_flags",
+    ):
+        assert scope[field], f"requirement_scope.{field} must be populated"
+    requirements = brief["requirements"]
+    assert len(requirements) >= 5
+    mapped: set[str] = set()
+    for item in requirements:
+        assert item["id"] and item["statement"] and item["priority"]
+        assert item["acceptance_criteria"] and item["verification"]
+        mapped.update(item["mapped_stories"])
+    assert mapped == story_keys
+    assert sb.validate_requirements(brief, blueprint) == []
+
+
+def test_schedule_1_preserves_every_blueprint_story_point_and_criterion(
+    scenario: dict,
+) -> None:
+    blueprint = scenario["blueprint"]["blueprint"]
+    document = scenario["candidate_artifact"]["document"]
+    schedule = next(
+        item for item in document["schedules"] if str(item.get("schedule") or item.get("id")) == "1"
+    )
+    assert schedule["estimated_total_points"] == blueprint["estimated_total_points"]
+    assert schedule["estimated_duration_weeks"] == blueprint["estimated_duration_weeks"]
+    assert schedule["non_functional_requirements"] == blueprint["non_functional_requirements"]
+    assert schedule["definition_of_done"] == blueprint["definition_of_done"]
+    by_milestone = {milestone["id"]: milestone for milestone in schedule["milestones"]}
+    for milestone in blueprint["milestones"]:
+        milestone_id = milestone["name"].split(" ", 1)[0]
+        scheduled_milestone = by_milestone[milestone_id]
+        by_epic = {epic["key"]: epic for epic in scheduled_milestone["epics"]}
+        for epic in milestone["epics"]:
+            scheduled_epic = by_epic[epic["key"]]
+            by_title = {story["title"]: story for story in scheduled_epic["stories"]}
+            for story in epic["stories"]:
+                scheduled_story = by_title[f"{story['key']} - {story['title']}"]
+                assert scheduled_story["points"] == story["story_points"]
+                statement = (
+                    f"As a {story['as_a']}, I want {story['i_want']}, so that {story['so_that']}."
+                )
+                expected = [statement]
+                expected.extend(
+                    f"GIVEN {criterion['given']} WHEN {criterion['when']} THEN {criterion['then']}."
+                    for criterion in story["acceptance_criteria"]
+                )
+                assert scheduled_story["acceptance_criteria"] == expected
+
+
+# --------------------------------------------------------------------------------------
+# (b) Commercial terms
+# --------------------------------------------------------------------------------------
+
+
+def test_commercial_terms_are_complete_and_reconcile_to_the_sow(scenario: dict) -> None:
+    commercial = scenario["commercial"]
+    assert commercial["is_real_agreement"] is False
+    assert "NOT A REAL AGREEMENT" in commercial["baseline_status"]
+    assert commercial["currency"] == "USD"
+    assert commercial["total_value_usd"] == 480000.0
+    assert commercial["payment_count"] == 6
+    payments = commercial["payments"]
+    assert len(payments) == 6
+    assert [payment["percentage"] for payment in payments] == [10.0, 15.0, 20.0, 20.0, 20.0, 15.0]
+    assert sum(payment["percentage"] for payment in payments) == 100.0
+    assert sum(payment["amount_usd"] for payment in payments) == 480000.0
+    assert all(payment["trigger"] and payment["name"] for payment in payments)
+    assert commercial["warranty_days"] == 90
+    assert "Federal Republic of Germany" in commercial["governing_law"]
+    assert commercial["place_of_jurisdiction"] == "Berlin, Germany"
+    assert commercial["jurisdiction_city"] == "Berlin"
+    assert commercial["liability"]["general_cap_usd"] == 480000.0
+    assert commercial["liability"]["confirmation_status"] == sb.SYNTHETIC_MARKER
+    assert commercial["liability"]["is_real_legal_opinion"] is False
+    assert commercial["liability"]["is_real_approval"] is False
+    assert commercial["pro_rata"]["partial_milestone_basis"]
+    assert sb.validate_commercial_terms(commercial, scenario["blueprint"]["blueprint"]) == []
+    for artifact_key in ("parent_artifact", "candidate_artifact"):
+        payment_schedule = scenario[artifact_key]["document"]["payment_schedule"]
+        assert len(payment_schedule) == 6
+        assert payment_schedule == [
+            {
+                "name": payment["name"],
+                "trigger": payment["trigger"],
+                "percentage": payment["percentage"],
+                "amount_usd": payment["amount_usd"],
+            }
+            for payment in payments
+        ]
+
+
+# --------------------------------------------------------------------------------------
+# (c) Synthetic evidence and confirmations
+# --------------------------------------------------------------------------------------
+
+
+def test_synthetic_confirmations_are_unambiguous_test_fixtures(scenario: dict) -> None:
+    confirmations = scenario["confirmations"]
+    records = confirmations["confirmations"]
+    assert len(records) == 5
+    assert {record["role"] for record in records} == set(sb.REQUIRED_CONFIRMATION_ROLES)
+    assert (
+        sb.validate_synthetic_evidence(scenario["evidence"], confirmations, sb.scenario_b_dir())
+        == []
+    )
+    for record in records:
+        assert record["status"] == sb.SYNTHETIC_MARKER
+        assert record["label"] == sb.SYNTHETIC_MARKER
+        assert "SYNTHETIC" in record["confirming_party"].upper()
+        assert record["is_real_legal_opinion"] is False
+        assert record["is_real_approval"] is False
+        assert record["usable_as_real_confirmation"] is False
+        assert "NOT A REAL LEGAL OPINION" in record["label"]
+        assert "NOT REAL APPROVAL" in record["label"]
+    manifest = scenario["evidence"]
+    for source in manifest["sources"]:
+        path = sb.scenario_b_dir() / source["file"]
+        text = path.read_text(encoding="utf-8")
+        assert text.startswith(sb.SYNTHETIC_MARKER)
+        assert source["is_real_legal_source"] is False
+        assert source["is_real_legal_opinion"] is False
+        assert source["synthetic"] is True
+
+
+def test_tampering_with_a_confirmation_label_is_detected(scenario: dict) -> None:
+    confirmations = copy.deepcopy(scenario["confirmations"])
+    target = confirmations["confirmations"][0]
+    target["label"] = "Real approval"
+    target["status"] = "APPROVED"
+    target["is_real_approval"] = True
+    errors = sb.validate_confirmations(confirmations, scenario["evidence"])
+    assert errors
+    assert any("status" in error or "label" in error for error in errors)
+    assert any("real opinion or approval" in error for error in errors)
+
+
+def test_tampering_with_a_synthetic_source_file_is_detected(scenario: dict, tmp_path) -> None:
+    copied = tmp_path / "scenario-b"
+    shutil.copytree(sb.scenario_b_dir(), copied)
+    source = copied / "synthetic-sources" / "SYN-DPO-01.md"
+    source.write_text(
+        "This is a real legal opinion from a real DPO.\n",
+        encoding="utf-8",
+    )
+    errors = sb.validate_synthetic_evidence(scenario["evidence"], scenario["confirmations"], copied)
+    assert errors
+    assert any("sha256 does not match" in error for error in errors)
+    assert any("must start with the synthetic marker" in error for error in errors)
+
+
+# --------------------------------------------------------------------------------------
+# (f) Jira / Notion payload plan: dry-run only and no external calls
+# --------------------------------------------------------------------------------------
+
+
+def test_jira_notion_plan_is_test_only_and_dry_run(scenario: dict) -> None:
+    plan = scenario["test_plan"]
+    assert plan["environment"] == "TEST_ONLY"
+    assert plan["dry_run"] is True
+    assert plan["live_execution_allowed"] is False
+    assert plan["external_calls_executed"] == 0
+    assert plan["owner_authorisation_required"] is True
+    assert plan["target"]["credentials_used"] is False
+    assert plan["target"]["jira"]["project_key"] == "SOWBTEST"
+    assert plan["target"]["notion"]["parent_page_id"] == "TEST-ONLY-NOTION-PARENT-PLACEHOLDER"
+    assert plan["counts"] == {
+        "jira_projects": 1,
+        "jira_epics": 4,
+        "jira_stories": 13,
+        "notion_pages": 1,
+        "total_calls": 19,
+    }
+    assert sb.validate_jira_notion_plan(plan, scenario["blueprint"]["blueprint"]) == []
+    preview = sb.dry_run_preview(plan)
+    assert len(preview) == 19
+    assert preview[0]["tool"] == "create_jira_project_workspace"
+    assert preview[-1]["tool"] == "create_notion_page"
+
+
+def test_jira_notion_plan_rejects_a_live_switch_and_unknown_tools(scenario: dict) -> None:
+    plan = copy.deepcopy(scenario["test_plan"])
+    plan["environment"] = "PRODUCTION"
+    plan["dry_run"] = False
+    plan["live_execution_allowed"] = True
+    plan["external_calls_executed"] = 1
+    plan["plan"]["calls"].append(
+        {"tool": "update_jira_issue", "arguments": {"issue_key": "SOWBTEST-1", "fields": {}}}
+    )
+    errors = sb.validate_jira_notion_plan(plan, scenario["blueprint"]["blueprint"])
+    assert errors
+    assert any("TEST_ONLY" in error for error in errors)
+    assert any("dry-run" in error for error in errors)
+    assert any("live execution" in error for error in errors)
+    assert any("zero external calls" in error for error in errors)
+    assert any("unknown tools" in error for error in errors)
+
+
+def test_plan_validation_and_preview_make_no_network_calls(scenario: dict, monkeypatch) -> None:
+    def no_network(*_args, **_kwargs):
+        raise AssertionError("a network call was attempted")
+
+    monkeypatch.setattr(socket.socket, "connect", no_network)
+    monkeypatch.setattr(socket, "create_connection", no_network)
+    assert (
+        sb.validate_jira_notion_plan(scenario["test_plan"], scenario["blueprint"]["blueprint"])
+        == []
+    )
+    assert len(sb.dry_run_preview(scenario["test_plan"])) == 19
+
+
+# --------------------------------------------------------------------------------------
+# (g) Scenario A and B stay independent
+# --------------------------------------------------------------------------------------
+
+
+def test_scenario_b_identifiers_and_fixtures_do_not_reference_scenario_a(
+    scenario: dict,
+) -> None:
+    assert scenario["business_brief"]["scenario_id"].startswith("scenario-b")
+    assert scenario["business_brief"]["scenario_family"] == "B"
+    assert scenario["trail"]["run_id"].startswith("run-scenario-b")
+    assert scenario["approval"]["review_id"].startswith("run-scenario-b")
+    assert sb.SCENARIO_ID.startswith("scenario-b")
+    base = sb.scenario_b_dir()
+    assert base.name == "scenario-b"
+    assert not (base / "scenario-a").exists()
+    for path in base.rglob("*.json"):
+        lowered = path.read_text(encoding="utf-8").lower()
+        assert "scenario-a" not in lowered, f"{path} references Scenario A state"
+        assert "scenario_a" not in lowered, f"{path} references Scenario A state"
+    for path in (base / "synthetic-sources").glob("*.md"):
+        lowered = path.read_text(encoding="utf-8").lower()
+        assert "scenario-a" not in lowered
+        assert "scenario_a" not in lowered

@@ -377,7 +377,22 @@ class SOWDocument(BaseModel):
     title: str
     client_name: str
     vendor_name: str
-    effective_date: date = Field(default_factory=date.today)
+    #: The date of the last signature.  An unsigned draft must not silently acquire today's date, so the
+    #: default is ``None`` (not yet effective).  Historical documents that stored a concrete date still parse.
+    effective_date: date | None = Field(
+        default=None,
+        description="Date of the last signature; null until the agreement is signed.",
+    )
+    #: How the Effective Date is determined.  Revision 6 uses ``date_of_last_signature``.
+    effective_date_basis: str = ""
+    #: A planned start date is a separate planning input and never becomes the Effective Date by itself.
+    planned_project_start_date: date | None = None
+    #: Whether milestone periods are relative weeks or fixed calendar dates.  Revision 6 uses relative weeks.
+    schedule_basis: str = ""
+    #: The approved Technical Blueprint identity attached as Schedule 6 (Phase 5.11).
+    blueprint_id: str = ""
+    blueprint_version: str = ""
+    blueprint_sha256: str = ""
     jurisdiction: Jurisdiction = Jurisdiction.EU
     governing_law: str = ""
     executive_summary: str = ""

@@ -1,0 +1,185 @@
+{
+  "phase": "5.11",
+  "rules_version": "5.11A-F-1",
+  "cap_usd": 3.0,
+  "spent_usd": 0.13762,
+  "remaining_usd": 2.86238,
+  "prior_total_spent_usd": 13.621777,
+  "prior_remaining_usd": 10.378223,
+  "approved_budget_usd": 24.0,
+  "attempts": [
+    {
+      "attempt": 1,
+      "input_artifact": "docs/fin-509/phase5.11-revision-6-audited-input.json",
+      "input_artifact_sha256": "247e6b005d2c070bf3a5ab2af3913d38b1e668d99d0a5f16569dfea2791c9be4",
+      "input_document_sha256": "91d838fb39380c653871a424ae13a208e4d461e468b22c4f2829f61b94bcf536",
+      "input_blueprint_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+      "input_evidence_block_sha256": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91",
+      "attempted_at_utc": "2026-12-25T13:39:09.963237+00:00",
+      "model": "gpt-6.1-terra",
+      "provider": "openai",
+      "pre_call": {
+        "final_input_characters": 267243,
+        "final_input_sha256": "93ea3c2af8defaa3cedca419c06e270d282e56aaa49dd7ac1324ad144295af55",
+        "raw_estimator_prompt_tokens": 67067,
+        "calibrated_prompt_tokens": 57391,
+        "anchor_prompt_tokens": 42320,
+        "model": "gpt-6.1-terra",
+        "provider": "openai",
+        "price_book_usd_per_mtok": {
+          "input": 1.0,
+          "output": 5.0,
+          "cached_input": 0.05
+        },
+        "max_tokens": 12000,
+        "expected_completion_tokens": 2440,
+        "expected_cost_usd": 0.069591,
+        "max_cost_actual_price_usd": 0.117391,
+        "max_cost_pre_call_guard_usd": 0.287668,
+        "phase_5_11_remaining_before_usd": 3.0,
+        "overall_remaining_before_usd": 10.378223,
+        "fits_remaining": true,
+        "method": "Final input characters include the JSON-schema hint appended by the client. The raw estimator is chars/4 + 256; the calibrated estimate scales the saved actual Phase 5.10 prompt tokens by prompt characters. The pre-call guard prices the greater of the model price and the shadow price at max_tokens."
+      },
+      "called": true,
+      "phase_5_11_spent_before_usd": 0.0,
+      "phase_5_11_remaining_before_usd": 3.0,
+      "actual_prompt_tokens": 55743,
+      "actual_completion_tokens": 2836,
+      "actual_cost_usd": 0.069923,
+      "phase_5_11_spent_after_usd": 0.069923,
+      "phase_5_11_remaining_after_usd": 2.930077,
+      "ledger_report": {
+        "session_id": "phase511-audit-1",
+        "calls": 1,
+        "prompt_tokens": 55743,
+        "completion_tokens": 2836,
+        "total_tokens": 58579,
+        "cost_usd": 0.069923,
+        "cached_tokens": 0,
+        "cache_savings_usd": 0.0,
+        "budget_usd": 3.0,
+        "by_node": {
+          "critic": {
+            "calls": 1.0,
+            "tokens": 58579.0,
+            "cost_usd": 0.069923
+          }
+        },
+        "by_model": {
+          "gpt-6.1-terra": {
+            "calls": 1.0,
+            "tokens": 58579.0,
+            "cost_usd": 0.069923
+          }
+        },
+        "models_by_node": {
+          "critic": {
+            "gpt-6.1-terra": 1
+          }
+        },
+        "providers_by_node": {
+          "critic": {
+            "openai": 1
+          }
+        },
+        "by_provider": {
+          "openai": 1
+        },
+        "latency_ms_total": 43880.75140770525,
+        "started_at": "2026-12-25T13:39:10.276024",
+        "last_call_at": "2026-12-25T13:39:54.171461"
+      },
+      "runtime_ms": 43933.0,
+      "node_error": ""
+    },
+    {
+      "attempt": 2,
+      "input_artifact": "docs/fin-509/phase5.11-revision-6-audit2-input.json",
+      "input_artifact_sha256": "55ec15e277b0b9bf933a2641b8e92f5895b919ed0bbfdedbf1db2ace2b33635b",
+      "input_document_sha256": "c502ace9af7e0f78e34929fc28f7f59df6ed303e1598c77d889654fe9a096e6c",
+      "input_blueprint_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+      "input_evidence_block_sha256": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91",
+      "attempted_at_utc": "2026-12-25T13:47:13.818706+00:00",
+      "model": "gpt-6.1-terra",
+      "provider": "openai",
+      "pre_call": {
+        "final_input_characters": 271364,
+        "final_input_sha256": "355b8f323d00e123cc9026dd3bc50916d2f25b4fa93f5f78d014af68a553ddae",
+        "raw_estimator_prompt_tokens": 68097,
+        "calibrated_prompt_tokens": 58276,
+        "anchor_prompt_tokens": 42320,
+        "model": "gpt-6.1-terra",
+        "provider": "openai",
+        "price_book_usd_per_mtok": {
+          "input": 1.0,
+          "output": 5.0,
+          "cached_input": 0.05
+        },
+        "max_tokens": 12000,
+        "expected_completion_tokens": 2440,
+        "expected_cost_usd": 0.070476,
+        "max_cost_actual_price_usd": 0.118276,
+        "max_cost_pre_call_guard_usd": 0.290243,
+        "phase_5_11_remaining_before_usd": 2.930077,
+        "overall_remaining_before_usd": 10.3083,
+        "fits_remaining": true,
+        "method": "Final input characters include the JSON-schema hint appended by the client. The raw estimator is chars/4 + 256; the calibrated estimate scales the saved actual Phase 5.10 prompt tokens by prompt characters. The pre-call guard prices the greater of the model price and the shadow price at max_tokens."
+      },
+      "called": true,
+      "phase_5_11_spent_before_usd": 0.069923,
+      "phase_5_11_remaining_before_usd": 2.930077,
+      "actual_prompt_tokens": 56516,
+      "actual_completion_tokens": 2614,
+      "actual_cost_usd": 0.067697,
+      "phase_5_11_spent_after_usd": 0.13762,
+      "phase_5_11_remaining_after_usd": 2.86238,
+      "ledger_report": {
+        "session_id": "phase511-audit-2",
+        "calls": 1,
+        "prompt_tokens": 56516,
+        "completion_tokens": 2614,
+        "total_tokens": 59130,
+        "cost_usd": 0.067697,
+        "cached_tokens": 1988,
+        "cache_savings_usd": 0.001889,
+        "budget_usd": 2.930077,
+        "by_node": {
+          "critic": {
+            "calls": 1.0,
+            "tokens": 59130.0,
+            "cost_usd": 0.067697
+          }
+        },
+        "by_model": {
+          "gpt-6.1-terra": {
+            "calls": 1.0,
+            "tokens": 59130.0,
+            "cost_usd": 0.067697
+          }
+        },
+        "models_by_node": {
+          "critic": {
+            "gpt-6.1-terra": 1
+          }
+        },
+        "providers_by_node": {
+          "critic": {
+            "openai": 1
+          }
+        },
+        "by_provider": {
+          "openai": 1
+        },
+        "latency_ms_total": 39309.682299382985,
+        "started_at": "2026-12-25T13:47:14.090557",
+        "last_call_at": "2026-12-25T13:47:53.411485"
+      },
+      "runtime_ms": 39360.5,
+      "node_error": ""
+    }
+  ],
+  "deterministic_preparation_cost_usd": 0.0,
+  "total_approved_spent_usd": 13.759397,
+  "total_approved_remaining_usd": 10.240603
+}

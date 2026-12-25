@@ -1,0 +1,205 @@
+{
+  "phase": "5.11",
+  "run_id": "run-0627ffc6a2ac",
+  "candidate_revision": 6,
+  "final_status": "rejected",
+  "working_revision": 1,
+  "revision_1_is_working": true,
+  "revision_6": {
+    "number": 6,
+    "status": "rejected",
+    "audit_passed": false,
+    "parent_number": 1,
+    "parent_digest": "d9fbbed1180ec8612d4042b20108786bc8f5ab91042811abc170b1031c0d12b4",
+    "parent_audit_id": "audit-f066654e7476edcb",
+    "audit_id": "audit-9eac1dbb2c7a3c80",
+    "snapshot_hash": "9245146ee8d101f5e9db6d4c3f1de98250ee018307b4bbc52736e77cd84ea595",
+    "reason": "document quality is FAIL; the candidate introduces new blocking findings"
+  },
+  "statuses": {
+    "audit_execution_status": "PASS",
+    "document_quality_status": "FAIL",
+    "candidate_acceptance_status": "REJECTED",
+    "human_approval_status": "NOT_REQUESTED",
+    "publication_eligibility": "NOT_ELIGIBLE"
+  },
+  "final_decision": {
+    "accepted": false,
+    "reason": "document quality is FAIL; the candidate introduces new blocking findings"
+  },
+  "audit_results": {
+    "attempt_1": {
+      "path": "docs/fin-509/phase5.11-audit-result.json",
+      "sha256": "35688de1fd6396e69bc9cd20241503a32044bddb8ab665a448dc6b38f05e7156",
+      "attempt": 1,
+      "audit_id": "audit-e2280fd805545889",
+      "snapshot_hash": "8b1ce293e07df7763342d71c9ba03410c72873247ab17429a1c59573d1d158ef",
+      "input_artifact_sha256": "247e6b005d2c070bf3a5ab2af3913d38b1e668d99d0a5f16569dfea2791c9be4",
+      "input_document_sha256": "91d838fb39380c653871a424ae13a208e4d461e468b22c4f2829f61b94bcf536",
+      "statuses": {
+        "audit_execution_status": "PASS",
+        "document_quality_status": "FAIL",
+        "candidate_acceptance_status": "REJECTED",
+        "human_approval_status": "NOT_REQUESTED",
+        "publication_eligibility": "NOT_ELIGIBLE"
+      },
+      "quality": {
+        "quality_score": 0.55,
+        "grounding_ratio": 0.7895,
+        "hallucination_score": 0.0,
+        "blocking_findings": 1,
+        "advisory_findings": 3,
+        "findings_count": 4
+      },
+      "cost_usd": 0.069923
+    },
+    "attempt_2": {
+      "path": "docs/fin-509/phase5.11-audit-result-2.json",
+      "sha256": "dc782d9ef57a330f3f820ecf163f5edec997ec9a3db75db5dfc3a492f4568612",
+      "attempt": 2,
+      "audit_id": "audit-9eac1dbb2c7a3c80",
+      "snapshot_hash": "9245146ee8d101f5e9db6d4c3f1de98250ee018307b4bbc52736e77cd84ea595",
+      "input_artifact_sha256": "55ec15e277b0b9bf933a2641b8e92f5895b919ed0bbfdedbf1db2ace2b33635b",
+      "input_document_sha256": "c502ace9af7e0f78e34929fc28f7f59df6ed303e1598c77d889654fe9a096e6c",
+      "statuses": {
+        "audit_execution_status": "PASS",
+        "document_quality_status": "FAIL",
+        "candidate_acceptance_status": "REJECTED",
+        "human_approval_status": "NOT_REQUESTED",
+        "publication_eligibility": "NOT_ELIGIBLE"
+      },
+      "quality": {
+        "quality_score": 0.5,
+        "grounding_ratio": 0.7895,
+        "hallucination_score": 0.0,
+        "blocking_findings": 1,
+        "advisory_findings": 4,
+        "findings_count": 5
+      },
+      "cost_usd": 0.067697
+    }
+  },
+  "audited_input": {
+    "path": "docs/fin-509/phase5.11-revision-6-audit2-input.json",
+    "sha256": "55ec15e277b0b9bf933a2641b8e92f5895b919ed0bbfdedbf1db2ace2b33635b",
+    "document_sha256": "c502ace9af7e0f78e34929fc28f7f59df6ed303e1598c77d889654fe9a096e6c",
+    "blueprint_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+    "evidence_block_sha256": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91"
+  },
+  "blueprint": {
+    "blueprint_id": "TECH-BLUEPRINT-DEMO-FIN-001",
+    "blueprint_version": "1.1",
+    "blueprint_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae"
+  },
+  "owner_decisions": {
+    "path": "docs/fin-509/phase5.11-owner-decisions.json",
+    "sha256": "0271a9a822d01517a7a6431fe6760dd9cf0d8ad7bc3d3652f6dcb20c18e10c27",
+    "record_version": "5.11-1",
+    "decision_count": 9
+  },
+  "final_pdf": {
+    "path": "docs/fin-509/phase5.11-revision-6-final.pdf",
+    "sha256": "3bdf96fd70efe2cd78d2ef4e01a6d9b39e97fa6037c6e4fad2ebcc0c7975dc98",
+    "pages": 38,
+    "status_note": "Revision 6 · Audit: FAIL · Status: audit failed — not approved; not published",
+    "pdf_consistency_ok": true,
+    "schedules_checked": 6
+  },
+  "budget": {
+    "phase_5_11_cap_usd": 3.0,
+    "phase_5_11_spent_usd": 0.13762,
+    "phase_5_11_remaining_usd": 2.86238,
+    "total_approved_spent_usd": 13.759397,
+    "total_approved_remaining_usd": 10.240603,
+    "attempts": 2,
+    "actual_calls": 2,
+    "additional_audits_used": 1,
+    "additional_audits_authorized": 2,
+    "additional_audits_remaining": 1
+  },
+  "historical_integrity": {
+    "revisions_1_5_unchanged": true,
+    "answers_unchanged": true,
+    "phase5_9_5_10_artifacts_unchanged": true,
+    "answer_count": 9,
+    "revision_hashes": {
+      "1": "d20885035d57079c05e73d6497db38d9a2757c50cf8cf045a5d0bdc1965ecd99",
+      "2": "e6649cda4cdc4bb35f157dd3332a696f7b0d5d0e944e3c368e01223d3ce1c03e",
+      "3": "8057c9ecb0af713fe3d6aad64ebb3680e5d4ccdfb5c30a461badaa8f157194fc",
+      "4": "836ccc46997cb72f142117ac0c79c5f35f448b334614b7a742f76024580ec6a6",
+      "5": "5b7a99878232fcae69fd8d05918e9ddabafebc778f2923bf2492f54b5fd2cc13"
+    },
+    "answer_hashes": {
+      "clar-0ebadc4b9000ef47": "0103aa44da3ba4c898a34cc391c49863eb538e8b769b1f5628da2d7c20ddaf6e",
+      "clar-2f49050f177f1b51": "64a34efb5a0f59c1eef815b23fa5c1a76d11dd4086bc66838729ab21d788ef47",
+      "clar-323b50ff0748e6ea": "4824a29dd32419e0e57de1d585b5edda24a7505e4134079a9d054e58aaf04fdc",
+      "clar-80d62c766a0c9674": "6506077eef237cf2662d63ce9c97c200bd9b38d3d0073f0c9de252f34744d7cd",
+      "clar-9bbfd39d702b5748": "594211489cdc2c8b993d5d140bfa6c6a5c327047501dc849e950957390b97561",
+      "clar-ad69c1e5bea8c09c": "11990807dbbda553ff38b50c257366a43456d73867bb1b10bc90b881cab4477e",
+      "clar-afed73dfe80e95a5": "3e6fbb8d2effa524aae228f7d883867ca214e837adf935d491ccffb1aa86120c",
+      "clar-cc97f81c4a5bbb0d": "05ee312d25c5004b43d7a9d935f9f9a248b9da20396ef441398cc3e8da27dbb4",
+      "clar-cfe3a5c23ef78b56": "8c80e5856422a376d5ee84e2b24d4226b469a0212c49a2e24ff1a5a8ba97842e"
+    },
+    "phase5_10_artifacts_sha256": {
+      "phase5.5-customer-answers.json": "30cdab8b75426f499d33882a3d791bb0fa80e65431c861fd2f71b24cba5aa887",
+      "phase5.6-customer-answers.json": "2ae382f9bacd32584d73a54ef27f03374b010e3cec6472838ec89491a6d5e0b0",
+      "phase5.7-customer-answers.json": "0ada27de072efa66c350cf3eae1a82d5b875cbc2a58d1f777a77cada044ad4dd",
+      "phase5.8-customer-answers.json": "b4219186b5af797c97f2ba82fe94fdabd7930b2d59e8db36b62df0d7e2fac81a",
+      "phase5.9-owner-decisions.md": "7bc7bea682c88c450f23509e8b0c01129c3ffc3f735a79e975c54c32770f8bec",
+      "phase5.9-readiness-report.md": "14814c7176e3428d27a60490f420f36f150aadf1bd95953e0839a10e9605881d",
+      "phase5.9-revision-5-candidate.json": "da30d3c5d72b33eef1919873ff6fa7ac6a557d36329b1582b8abaf1dfc20fa05",
+      "phase5.9-revision-5-candidate.pdf": "81a85c440b8efd3985c2dd1d4424273f406efed5c4c272d3ee3ee378e89df5c4",
+      "phase5.9-revision-5-diff.md": "73e5d76e1177cac7f32a1e83166ceb3f23c6e3c1a2a77365f7dcf7d0c45e25b8",
+      "phase5.10-audit-input-files.json": "594abc87f6189f86aa8746cc782feb647b382ed9c11ae15f4e8cc0fe63eca247",
+      "phase5.10-audit-report.md": "62a956a2513ae3034f7bad5ecd42aa31d8c065d14bcd62bcf3e13ff5f58b7792",
+      "phase5.10-audit-result.json": "6eaabca3c9e263b03eb18c2500bc645707cd870a9cdba6d52ba29d8d7d1778bc",
+      "phase5.10-budget.json": "28a2a0aa6a8d43e1a50fd106a025e2984c61173bc39e669f5f95ba6e971242f0",
+      "phase5.10-evidence-block.txt": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91",
+      "phase5.10-evidence-provenance.json": "06182cab33428b7d3b6707c669f15e5fa39092b6efba3b2b8e6b959c7fda97f9",
+      "phase5.10-final-state.json": "d444b654c0388e9ee983860eaec06b10d7d4cae7073d6e8303e9fa1e26df711c",
+      "phase5.10-pre-audit-estimate.json": "dce86ee77ec4706ea633a5077c1fe4a84695f34e46f75c7f4f3f3c30930a5668",
+      "phase5.10-revision-5-audited-input.json": "70d8dfa5bbb7aa48cf7890ca30f0e9d22fe81b73a9fe7455cb4c034d3eb182c2",
+      "phase5.10-revision-5-audited-input.pdf": "8388d1e661828cf29e1c858bc1d9b9eb8f499ba57ed2034c3db21182515fa656",
+      "phase5.10-revision-5-evidence-diff.md": "9d29f6972b0a27902bd33defec8442d061614af286f1cdf3e20c9ea55c575484",
+      "phase5.10-revision-5-final.pdf": "b069b8f31fd33a12aa2f31ce703ff48092d0c4bad72e56088e2a6392769188b2",
+      "phase5.10-source-verification.json": "cf39d355cc6015934851c4574ca9fbc7eb51218c3595a79fd2d190c6abcd0ce6"
+    }
+  },
+  "approval_publication": {
+    "human_approval_status": "NOT_REQUESTED",
+    "publication_eligibility": "NOT_ELIGIBLE",
+    "approved": false,
+    "note": "Approval and publication were not requested or performed."
+  },
+  "run_row_unchanged": {
+    "status": "awaiting_approval",
+    "cost_usd": 1.997427,
+    "current_version": 1,
+    "operations": 90615,
+    "decisions": 1690
+  },
+  "deterministic_fixes_between_audits": [
+    "Clause 6.9 story-level Definition of Done procedure added (audit 1 finding 1).",
+    "Clause 14.2(b) erasure qualified for legally required retention (audit 1 finding 2).",
+    "Clauses 10.2(e) and 14.2 direct data-subject request forwarding added (audit 1 finding 3).",
+    "Clauses 5(g)(v), 18.2 and 18.8 and Schedule 4 availability / service-credit fallback clarified (audit 1 finding 4)."
+  ],
+  "remaining_owner_decisions": [
+    "Definition of Done product-owner acceptance vs milestone deemed acceptance: audit 2 blocking finding. Requires an authorized versioned Blueprint change or a revised acceptance procedure.",
+    "Availability target: Clause 18.2/Schedule 4 and Blueprint REL-3 still disagree on whether 99.5% is a default or requires Customer confirmation. Requires a Customer confirmation or authorized Blueprint reconciliation.",
+    "Clause 4.6(d): shared/external/disputed causes need a Steering Committee deadline and an objective fallback allocation or independent determination for the EUR 6,000 report payment.",
+    "Clause 23.3: convenience termination should address the separate EUR 6,000 success-report fee and report work in progress, with no double recovery.",
+    "Service-credit terms: explicit no-credit fallback until Customer confirmation; confirmation still outstanding."
+  ],
+  "remaining_legal_gates": [
+    "LG-1 sub-processor authorisation.",
+    "LG-2 AI Act risk classification, responsibility allocation and production approval.",
+    "LG-3 qualified legal review of the liability caps (commercial parameters confirmed for the synthetic demo only).",
+    "LG-4 Works Council agreement, conciliation-committee decision or legally reviewed non-applicability justification.",
+    "Warranty and statutory limitation interaction legal review.",
+    "Governing-law and mandatory-law applicability legal review.",
+    "Customer DPO approval of the Article 30 register and retention schedule (Customer decision, not simulated)."
+  ],
+  "additional_audit_not_run": "One authorized additional audit was left unused. The remaining audit-2 findings require owner decisions or an authorized versioned Blueprint change (DoD/acceptance, availability, payment allocation and termination fee). Spending the remaining budget on a re-audit without those decisions would not be a concrete deterministic fix.",
+  "created_at_utc": "2026-12-25T13:49:30.227560+00:00"
+}

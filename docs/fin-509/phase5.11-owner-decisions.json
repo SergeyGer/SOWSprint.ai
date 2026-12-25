@@ -1,0 +1,224 @@
+{
+  "record": "phase5.11-owner-decisions.json",
+  "record_version": "5.11-1",
+  "phase": "5.11A",
+  "rules_version": "5.11A-F-1",
+  "run_id": "run-0627ffc6a2ac",
+  "synthetic_demo_only": true,
+  "not_legal_advice": true,
+  "refines": [
+    "docs/fin-509/phase5.9-owner-decisions.md"
+  ],
+  "all_previous_decisions_remain_valid": true,
+  "decision_count": 9,
+  "decisions": [
+    {
+      "id": "OD-7",
+      "record_version": "5.11-1",
+      "title": "LG-3 liability caps — commercial parameter confirmation",
+      "refines_answers": [],
+      "refines_owner_decisions": [
+        "OD-4"
+      ],
+      "decision": "Confirm for the synthetic demonstration the commercial parameters General aggregate EUR 120,000, Data protection & international transfers EUR 240,000, and Confidentiality & IP EUR 240,000. Keep the existing responsibility allocation, combined-incident rules, no double recovery and exclusions/limitations carve-outs. Record commercial_confirmation_status = confirmed by synthetic owner, legal_review_status = pending and signature_eligibility = blocked until mandatory conditions met. This closes commercial-parameter uncertainty for the demo but does not confirm legal applicability or replace qualified legal review.",
+      "implementation": "Clause 22, Schedule 5, Clauses 19.7 and 20.6, REL-5, structured data_protection and intellectual_property summaries, compliance notes and PDF.",
+      "legal_gate": "LG-3 qualified legal review remains pending; signature eligibility remains blocked.",
+      "commercial_change": false,
+      "status": "commercially_confirmed_for_synthetic_demo_legal_review_pending"
+    },
+    {
+      "id": "OD-8",
+      "record_version": "5.11-1",
+      "title": "Clause 6 acceptance and Definition of Done",
+      "refines_answers": [
+        "clar-323b50ff0748e6ea",
+        "clar-ad69c1e5bea8c09c"
+      ],
+      "refines_owner_decisions": [],
+      "decision": "Acceptance requires all mandatory milestone deliverables supplied, all Acceptance Criteria of the relevant stories met and all applicable Definition of Done requirements met. Minor observations may be recorded for later correction only when all mandatory criteria are met. Any exception to an agreed criterion requires a prior written change by authorised representatives and cannot override mandatory legal or regulatory requirements. Deemed acceptance only after all mandatory criteria and the previously agreed notice procedure; deemed acceptance does not replace mandatory regulatory approvals. Customer use of an individual deliverable is not acceptance of the whole milestone. Keep the 10-Business-Day review, 5-Business-Day reminder and pro-rata methodology; post-go-live success targets remain separate.",
+      "implementation": "Clause 3.2, Clauses 6.2–6.4 and 6.8, structured acceptance_process, payment triggers M1–M5, Schedule 1 and related representations.",
+      "legal_gate": "None added; mandatory legal and regulatory approvals remain unaffected.",
+      "commercial_change": false,
+      "status": "implemented"
+    },
+    {
+      "id": "OD-9",
+      "record_version": "5.11-1",
+      "title": "Technical Blueprint attachment and versioning",
+      "refines_answers": [
+        "clar-80d62c766a0c9674",
+        "clar-2f49050f177f1b51"
+      ],
+      "refines_owner_decisions": [],
+      "decision": "Approve the Phase 5.10 Technical Blueprint as the baseline specification. Assign stable identifier TECH-BLUEPRINT-DEMO-FIN-001, version 1.1 and SHA-256, and attach the full Blueprint as Schedule 6 with all milestones, epics, stories, story points, dependencies, Acceptance Criteria, NFRs and Definition of Done. Synchronise references in Clauses 1, 2, 3, 6 and 23 and bind the pro-rata calculation to the Blueprint version. Any Blueprint change creates a new revision and invalidates the relevant prior approval.",
+      "implementation": "Schedule 6 — Technical Blueprint; document blueprint_id/version/SHA-256 fields; Clauses 1.4, 2.3, 2.5, 3.1, 3.2, 6.1, 8, 23.3; structured change_control, termination and compliance notes; all supported exports.",
+      "legal_gate": "Blueprint is a technical baseline, not a legal opinion. The owner-decision synchronisation of REL-4 and REL-5 is recorded; no legal approval is simulated.",
+      "commercial_change": false,
+      "status": "implemented"
+    },
+    {
+      "id": "OD-10",
+      "record_version": "5.11-1",
+      "title": "LG-4 works council gate",
+      "refines_answers": [
+        "clar-323b50ff0748e6ea"
+      ],
+      "refines_owner_decisions": [
+        "OD-6"
+      ],
+      "decision": "Amend Clause 13.5: where co-determination law applies, production usage analytics is allowed only after a documented Works Council agreement or an applicable conciliation-committee decision; where it does not apply, a documented and legally reviewed justification is required; until the applicable confirmation, usage analytics stays disabled in production. Sync Clause 13.5, REL-4, go-live checklist, compliance notes and statuses. Never invent actual agreements or present synthetic test records as real documents.",
+      "implementation": "Clause 13.5, Clause 4.4(c), Clause 5(h), Blueprint REL-4 and employment NFR, Schedule 1 post-delivery dependencies, structured data_protection, compliance notes.",
+      "legal_gate": "LG-4 remains open: Customer-specific agreement, conciliation-committee decision or legally reviewed non-applicability justification.",
+      "commercial_change": false,
+      "status": "implemented_legal_gate_open"
+    },
+    {
+      "id": "OD-11",
+      "record_version": "5.11-1",
+      "title": "Clause 10.2(b) unlawful-instruction notification",
+      "refines_answers": [
+        "clar-9bbfd39d702b5748"
+      ],
+      "refines_owner_decisions": [],
+      "decision": "Notification to the controller of a suspected unlawful instruction must be immediate; 24 hours may remain only as a maximum contractual limit, never permission to delay. Customer confirmation of an instruction is not permission for unlawful processing. Resume processing only after the unlawfulness is removed and an applicable documented instruction is received. Align Clause 10.5.",
+      "implementation": "Clause 10.2(b), Clause 10.5(b)-(c), structured data_protection, compliance notes.",
+      "legal_gate": "LG-1 sub-processor authorisation remains open; no sub-processor is authorised.",
+      "commercial_change": false,
+      "status": "implemented"
+    },
+    {
+      "id": "OD-12",
+      "record_version": "5.11-1",
+      "title": "Effective Date",
+      "refines_answers": [],
+      "refines_owner_decisions": [],
+      "decision": "The Effective Date is the last signature date. An unsigned contract must not automatically receive today's date. A planned project start date may be stored separately. The actual Effective Date is set only by the relevant signature event. Relative milestone periods and calendar dates are clearly distinguished. A date change must not silently alter the approved schedule. Preserve backward compatibility for historical revisions and fix model, serialization, Workspace and export.",
+      "implementation": "SOWDocument effective_date nullable with no date default; effective_date_basis, planned_project_start_date and schedule_basis fields; clauses 1.1, 1.2, 3.1, 3.5; PDF, Markdown, structured exports and Workspace serialization.",
+      "legal_gate": "None added; the date is a factual signature event.",
+      "commercial_change": false,
+      "status": "implemented"
+    },
+    {
+      "id": "OD-13",
+      "record_version": "5.11-1",
+      "title": "Financial reporting controls",
+      "refines_answers": [
+        "clar-80d62c766a0c9674"
+      ],
+      "refines_owner_decisions": [],
+      "decision": "Confirm Clause 16 technical requirements as synthetic Customer/Blueprint requirements (SAP reconciliation, unreconciled-period flags, variance reporting, export reproducibility, screen-versus-export parity and audit trail), linked to relevant stories and Acceptance Criteria. Do not attribute a normative origin without a supporting source. Accounting decisions and financial reporting responsibility remain with the Customer.",
+      "implementation": "Clause 16.6; Blueprint NFR and stories INT-3, MET-3, DASH-3 and SEC-2; compliance notes.",
+      "legal_gate": "No normative origin asserted; HGB evidence gap remains recorded.",
+      "commercial_change": false,
+      "status": "implemented"
+    },
+    {
+      "id": "OD-14",
+      "record_version": "5.11-1",
+      "title": "Warranty and governing law",
+      "refines_answers": [],
+      "refines_owner_decisions": [
+        "OD-4"
+      ],
+      "decision": "Confirm for the demo the 90-day contractual Warranty Period, existing severity-based fix times, existing commercial warranty-support terms, German law and Berlin court jurisdiction subject to mandatory law. The 90-day contractual support period must not be presented as automatically shortening statutory rights or limitation periods. Legal review of applicability remains a separate mandatory status.",
+      "implementation": "Clauses 21.5–21.6, 24.2, 24.4, governing_law summary, assumptions, warranty/governing-law compliance notes.",
+      "legal_gate": "Qualified legal review of warranty/statutory limitation interaction and governing-law applicability remains pending.",
+      "commercial_change": false,
+      "status": "confirmed_for_synthetic_demo_legal_review_pending"
+    },
+    {
+      "id": "OD-15",
+      "record_version": "5.11-1",
+      "title": "LG-1, LG-2 and GDPR deliverables — prior rules stand",
+      "refines_answers": [
+        "clar-9bbfd39d702b5748"
+      ],
+      "refines_owner_decisions": [
+        "OD-1",
+        "OD-2",
+        "OD-3",
+        "OD-6"
+      ],
+      "decision": "Prior rules stand: no fictitious sub-processors; no production AI activation until mandatory conditions are met; do not simulate Customer DPO or Compliance Lead approval; the Article 30 processing register and retention schedule remain contractual project deliverables with an agreed review and approval procedure.",
+      "implementation": "Clauses 10.3, 14.1, 14.3, 14.4 and 15.6; structured data_protection; compliance notes; gate ledger.",
+      "legal_gate": "LG-1 sub-processor authorisation, LG-2 AI risk classification and production approval, and Customer DPO/Compliance Lead approvals remain open.",
+      "commercial_change": false,
+      "status": "unchanged_gates_open"
+    }
+  ],
+  "blueprint": {
+    "blueprint_id": "TECH-BLUEPRINT-DEMO-FIN-001",
+    "blueprint_version": "1.1",
+    "blueprint_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+    "baseline_blueprint_version": "1.0",
+    "baseline_blueprint_sha256": "e456fe3bc03d8830156e1df0f9c29433f69f233b5b76b93ad283a4a7b91818b2"
+  },
+  "legal_gates": [
+    {
+      "id": "LG-1",
+      "requirement": "Sub-processor authorisation",
+      "status": "OPEN",
+      "detail": "No sub-processor is authorised. Prior written Customer approval with legal name, location, purposes, data categories and authority is required before any sub-processor handles Customer Personal Data."
+    },
+    {
+      "id": "LG-2",
+      "requirement": "AI Act risk classification and production approval",
+      "status": "OPEN",
+      "detail": "The risk classification, responsibility allocation, blocker closure evidence and written Compliance Lead confirmation remain outstanding; production usage remains blocked."
+    },
+    {
+      "id": "LG-3",
+      "requirement": "Liability-cap commercial confirmation and legal applicability",
+      "status": "OPEN_LEGAL_REVIEW",
+      "commercial_confirmation_status": "confirmed by synthetic owner",
+      "legal_review_status": "pending",
+      "signature_eligibility": "blocked until mandatory conditions met",
+      "detail": "Commercial parameters are confirmed by the synthetic owner for this synthetic demonstration only. Qualified legal review of applicability remains pending and signature eligibility remains blocked until mandatory conditions are met."
+    },
+    {
+      "id": "LG-4",
+      "requirement": "Works council agreement, conciliation-committee decision or legally reviewed non-applicability justification",
+      "status": "OPEN",
+      "detail": "Usage analytics remains disabled in production until the Customer provides the applicable agreement, decision or documented and legally reviewed justification. No agreement or decision is invented or simulated."
+    },
+    {
+      "id": "LG-5",
+      "requirement": "Warranty and statutory limitation interaction",
+      "status": "OPEN_LEGAL_REVIEW",
+      "detail": "The 90-day contractual Warranty Period and severity-based fix times are confirmed commercial terms for the demo. Qualified legal review of their interaction with statutory rights and limitation periods remains pending."
+    },
+    {
+      "id": "LG-6",
+      "requirement": "Governing-law and mandatory-law applicability",
+      "status": "OPEN_LEGAL_REVIEW",
+      "detail": "German law and Berlin court jurisdiction are confirmed demo parameters subject to mandatory law. Qualified legal review of applicability, including mandatory-law questions, remains pending."
+    }
+  ],
+  "commercial_integrity": {
+    "total_eur": 120000,
+    "payment_amounts_eur": [
+      18000,
+      24000,
+      30000,
+      18000,
+      24000,
+      6000
+    ],
+    "payment_percentages": [
+      15.0,
+      20.0,
+      25.0,
+      15.0,
+      20.0,
+      5.0
+    ],
+    "liability_caps_eur": {
+      "general": 120000,
+      "data_protection_and_transfers": 240000,
+      "confidentiality_and_ip": 240000
+    },
+    "commercial_confirmation_status": "confirmed by synthetic owner",
+    "legal_review_status": "pending",
+    "signature_eligibility": "blocked until mandatory conditions met"
+  }
+}

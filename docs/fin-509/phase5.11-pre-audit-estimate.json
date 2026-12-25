@@ -1,0 +1,36 @@
+{
+  "rules_version": "5.11-pre-audit-estimate-1",
+  "scope": "one fresh full Critic audit of prepared Revision 6; no Legal or citation-repair call",
+  "live_call_made": false,
+  "model": "gpt-6.1-terra",
+  "provider": "openai",
+  "price_book_usd_per_mtok": {
+    "input": 1.0,
+    "output": 5.0,
+    "cached_input": 0.05
+  },
+  "price_note": "Price book unchanged from Phase 5.10; OpenAI base rate $1/$5 per 1M tokens.",
+  "prompt": {
+    "reference_prompt_characters": 197066,
+    "candidate_prompt_characters": 271364,
+    "raw_estimator_prompt_tokens": 68097,
+    "calibrated_prompt_tokens": 58276,
+    "anchor_actual_prompt_tokens": 42320,
+    "method": "Candidate prompt characters are scaled by the saved actual Phase 5.10 Critic prompt token count; the prepared prompt includes the JSON-schema hint appended by the client."
+  },
+  "max_tokens": 12000,
+  "expected_completion_tokens": 2440,
+  "expected_cost_usd": 0.070476,
+  "max_cost_actual_price_usd": 0.118276,
+  "max_cost_pre_call_guard_usd": 0.290243,
+  "budget": {
+    "phase_5_11_cap_usd": 3.0,
+    "phase_5_11_spent_usd": 0.0,
+    "phase_5_11_remaining_usd": 3.0,
+    "overall_approved_budget_usd": 24.0,
+    "overall_prior_spent_usd": 13.621777,
+    "overall_remaining_usd": 10.378223,
+    "fits_phase_cap": true,
+    "fits_overall_budget": true
+  }
+}

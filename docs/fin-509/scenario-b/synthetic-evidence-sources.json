@@ -1,0 +1,111 @@
+{
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "synthetic": true,
+  "label": "SYNTHETIC TEST FIXTURE — EVIDENCE SOURCES — NOT REAL LEGAL SOURCES OR OPINIONS",
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+  "synthetic_disclaimer": "Every source below is fabricated for the offline demonstration. None is a real legal source, legal opinion, or compliance approval.",
+  "required_roles": [
+    "dpo",
+    "compliance_lead",
+    "works_council",
+    "liability_cap_confirmation",
+    "legal_review"
+  ],
+  "sources": [
+    {
+      "id": "SYN-DPO-01",
+      "role": "dpo",
+      "role_label": "DPO",
+      "title": "Synthetic DPO Consultation Record",
+      "file": "synthetic-sources/SYN-DPO-01.md",
+      "sha256": "89c725f89397e749d421afdae69e0ab7c6ba110148a2128826a5aaf2b06d241c",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-DPO-01-C1",
+        "SYN-DPO-01-C2"
+      ],
+      "confirmation_id": "CONF-B-DPO"
+    },
+    {
+      "id": "SYN-COMPLIANCE-01",
+      "role": "compliance_lead",
+      "role_label": "Compliance Lead",
+      "title": "Synthetic Compliance Lead Review Record",
+      "file": "synthetic-sources/SYN-COMPLIANCE-01.md",
+      "sha256": "0de7e5c6b360d38c16b5db0ae330add235ad26915a1c92ff0f823a6f6115b1bf",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-COMPLIANCE-01-C1",
+        "SYN-COMPLIANCE-01-C2"
+      ],
+      "confirmation_id": "CONF-B-COMPLIANCE"
+    },
+    {
+      "id": "SYN-WORKS-COUNCIL-01",
+      "role": "works_council",
+      "role_label": "Works Council",
+      "title": "Synthetic Works Council Consultation Record",
+      "file": "synthetic-sources/SYN-WORKS-COUNCIL-01.md",
+      "sha256": "71bdc991a57ffeae3775be4c04e8c3940d51cdfcd3addcd00eee78b773fa24af",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-WORKS-COUNCIL-01-C1",
+        "SYN-WORKS-COUNCIL-01-C2"
+      ],
+      "confirmation_id": "CONF-B-WORKS-COUNCIL"
+    },
+    {
+      "id": "SYN-LIABILITY-CAP-01",
+      "role": "liability_cap_confirmation",
+      "role_label": "Liability-cap confirmation",
+      "title": "Synthetic Liability-cap Confirmation",
+      "file": "synthetic-sources/SYN-LIABILITY-CAP-01.md",
+      "sha256": "259029459dcb1feb4556c305663f3e9eb91f4722c9824ea888d47d7958e008ea",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-LIABILITY-CAP-01-C1",
+        "SYN-LIABILITY-CAP-01-C2"
+      ],
+      "confirmation_id": "CONF-B-LIABILITY-CAP"
+    },
+    {
+      "id": "SYN-LEGAL-REVIEW-01",
+      "role": "legal_review",
+      "role_label": "Legal review",
+      "title": "Synthetic Legal Review Record",
+      "file": "synthetic-sources/SYN-LEGAL-REVIEW-01.md",
+      "sha256": "d7a997e9e6912a0c88bcfbf6aea993649a5509dabf0a28c77d56312b726a70ca",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-LEGAL-REVIEW-01-C1",
+        "SYN-LEGAL-REVIEW-01-C2"
+      ],
+      "confirmation_id": "CONF-B-LEGAL-REVIEW"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "synthetic": true,
+  "label": "SYNTHETIC TEST FIXTURE — APPROVAL-BINDING EXPECTATION — NO REAL APPROVAL RECORDED",
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+  "review_id": "run-scenario-b-synthetic-001",
+  "revision_number": 2,
+  "document_revision_field": 1,
+  "document_sha256": "6be7dcaf07031ee3fd566ad0013213cb4f256205a3644b28d43ba9e5679ee251",
+  "snapshot": {
+    "digest": "a6fe41904d56f0b1291950189917de46c02f78ff31e4189387087e2a4743030c",
+    "short": "a6fe41904d56",
+    "version": 2,
+    "audit_id": "audit-scenario-b-rev2-mock-001",
+    "plan_hash": "f39691f50ed2",
+    "destinations": [
+      "jira",
+      "notion"
+    ]
+  },
+  "approval_revision": "a6fe41904d56f0b1291950189917de46c02f78ff31e4189387087e2a4743030c",
+  "audit_id": "audit-scenario-b-rev2-mock-001",
+  "approval_status": "PENDING_REAL_HUMAN_APPROVAL",
+  "approval_recorded": false,
+  "recorded_approvals": [],
+  "real_human_approval_required": true,
+  "not_auto_approved": true,
+  "binding_rule": "A real reviewer records approval in the Workspace against this exact snapshot digest. Any edit, plan change, or destination change produces a different digest and makes the approval stale. A passing audit alone does not approve or publish.",
+  "workspace_flow": {
+    "author_cannot_approve": true,
+    "review_decisions_required_for_remaining_findings": true,
+    "approval_ledger": "not written by this fixture",
+    "provisioning_confirmation": "A separate explicit confirmation bound to the same revision is required before any external write."
+  },
+  "test_only_simulation": "Tests may use temporary SQLite ledgers and a synthetic test reviewer to demonstrate the flow. No production store is written and no real human decision is fabricated.",
+  "expected_after_real_workspace_approval": {
+    "human_approval_status": "APPROVED",
+    "review_outstanding": 0,
+    "publication_eligibility": "ELIGIBLE"
+  }
+}

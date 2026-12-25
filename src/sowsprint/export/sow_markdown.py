@@ -7,6 +7,46 @@ response all derive from it, so the three can never drift apart.
 from __future__ import annotations
 
 from ..models import CritiqueReport, SOWDiff, SOWDocument, TechnicalBlueprint
+from .sow_pdf import (
+    effective_date_metadata,
+    format_schedule_value,
+    schedule_field_label,
+    schedule_identifier,
+)
+
+
+def _md_field(key: object, value: object, *, depth: int = 0) -> list[str]:
+    """Render every schedule value, recursively, so no appendix leaf is silently dropped."""
+    prefix = "  " * depth
+    label = schedule_field_label(key)
+    if isinstance(value, dict):
+        lines = [f"{prefix}- **{label}:**"]
+        for nested_key, nested_value in value.items():
+            lines += _md_field(nested_key, nested_value, depth=depth + 1)
+        return lines
+    if isinstance(value, (list, tuple)):
+        if not value:
+            return [f"{prefix}- **{label}:** none"]
+        lines = []
+        if all(not isinstance(item, (dict, list, tuple)) for item in value):
+            lines.append(f"{prefix}- **{label}:**")
+            for item in value:
+                lines.append(f"{prefix}  - {format_schedule_value(key, item)}")
+            return lines
+        lines.append(f"{prefix}- **{label}:**")
+        for item in value:
+            if isinstance(item, dict):
+                heading = item.get("key") or item.get("name") or item.get("title") or item.get("id")
+                if heading:
+                    lines.append(f"{prefix}  - **{heading}**")
+                for nested_key, nested_value in item.items():
+                    lines += _md_field(nested_key, nested_value, depth=depth + 2)
+            elif isinstance(item, (list, tuple)):
+                lines += _md_field(key, item, depth=depth + 1)
+            else:
+                lines.append(f"{prefix}  - {format_schedule_value(key, item)}")
+        return lines
+    return [f"{prefix}- **{label}:** {format_schedule_value(key, value)}"]
 
 
 def render_sow_markdown(sow: SOWDocument) -> str:
@@ -16,9 +56,16 @@ def render_sow_markdown(sow: SOWDocument) -> str:
         "",
         f"**Client:** {sow.client_name}  ",
         f"**Supplier:** {sow.vendor_name}  ",
-        f"**Effective date:** {sow.effective_date.isoformat()}  ",
+        "**Effective date:** "
+        + (
+            sow.effective_date.isoformat()
+            if sow.effective_date is not None
+            else "date of last signature (not yet signed)"
+        )
+        + "  ",
         f"**Governing law:** {sow.governing_law}  ",
         f"**Jurisdiction regime:** {sow.jurisdiction.label}",
+        *[f"**{part.split(':', 1)[0]}:**{part.split(':', 1)[1]}  " for part in effective_date_metadata(sow)],
         "",
         "## Executive summary",
         "",
@@ -95,15 +142,48 @@ def render_sow_markdown(sow: SOWDocument) -> str:
     if sow.schedules:
         lines += ["## Appendix — Attached schedules", ""]
         for schedule in sow.schedules:
-            lines += [f"### {schedule.get('id', 'Schedule')} — {schedule.get('title', '')}", ""]
+            identifier = schedule_identifier(schedule)
+            lines += [f"### {identifier} — {schedule.get('title', '')}", ""]
             if schedule.get("source"):
                 lines += [f"_Source: {schedule['source']}_", ""]
+            handled: set[str] = {"schedule", "id", "title", "source", "milestones"}
             for milestone in schedule.get("milestones") or []:
                 lines += [f"**{milestone.get('id', '')} — {milestone.get('name', '')}**", ""]
-                if milestone.get("objective"):
-                    lines += [str(milestone["objective"]), ""]
+                for key, value in milestone.items():
+                    if key in {"id", "name", "epics"}:
+                        continue
+                    lines += _md_field(key, value, depth=0)
                 for epic in milestone.get("epics") or []:
                     lines += [f"- {epic.get('key', '')}: {epic.get('name', '')}".rstrip(), ""]
+                    for key, value in epic.items():
+                        if key in {"key", "name", "stories"}:
+                            continue
+                        lines += _md_field(key, value, depth=1)
+                    for story in epic.get("stories") or []:
+                        title = story.get("title") or story.get("name") or ""
+                        key = story.get("key") or ""
+                        points = story.get("points", story.get("story_points"))
+                        head = f"{key} — {title}" if key else str(title)
+                        lines += [
+                            f"  - {head}"
+                            + (f" ({points} points)" if points is not None else ""),
+                        ]
+                        for field, value in story.items():
+                            if field in {"key", "title", "name", "points", "story_points", "acceptance_criteria", "criteria"}:
+                                continue
+                            lines += _md_field(field, value, depth=2)
+                        for criterion in story.get("acceptance_criteria") or story.get("criteria") or []:
+                            if isinstance(criterion, dict):
+                                criterion = (
+                                    f"GIVEN {criterion.get('given', '')} WHEN {criterion.get('when', '')} "
+                                    f"THEN {criterion.get('then', '')}"
+                                )
+                            lines += [f"    - {criterion}"]
+                    lines += [""]
+            for key, value in schedule.items():
+                if key in handled:
+                    continue
+                lines += _md_field(key, value, depth=0)
             lines += [""]
     lines += [
         "---",

@@ -1,0 +1,12 @@
+{
+  "candidate_json_sha256": "55ec15e277b0b9bf933a2641b8e92f5895b919ed0bbfdedbf1db2ace2b33635b",
+  "candidate_pdf_sha256": "8957ba19d9a94984ccf011e4b4160334d4e7ef0348f27bf4c486e13d145181c6",
+  "evidence_block_file_sha256": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91",
+  "blueprint_file_sha256": "eaaaa5e8d3a231589090e10e854c03b0a3f8ee5aba7aac69066d680210ab02b9",
+  "owner_decisions_sha256": "0271a9a822d01517a7a6431fe6760dd9cf0d8ad7bc3d3652f6dcb20c18e10c27",
+  "owner_decisions_markdown_sha256": "d41b19842afd85f7b7b03b19c19ca4647fcaddb0826cce92a01114feb0b1620a",
+  "diff_sha256": "adf32628d589a4e70a8c67e79d4f320c877a77d614e644894e04008785e40062",
+  "input_document_sha256": "c502ace9af7e0f78e34929fc28f7f59df6ed303e1598c77d889654fe9a096e6c",
+  "evidence_block_sha256": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91",
+  "prepared_prompt_sha256": "355b8f323d00e123cc9026dd3bc50916d2f25b4fa93f5f78d014af68a553ddae"
+}
