@@ -1,0 +1,66 @@
+{
+  "phase": "5.11",
+  "run_id": "run-0627ffc6a2ac",
+  "candidate_revision": 6,
+  "attempts": [
+    {
+      "attempt": 1,
+      "result_path": "docs/fin-509/phase5.11-audit-result.json",
+      "result_sha256": "35688de1fd6396e69bc9cd20241503a32044bddb8ab665a448dc6b38f05e7156",
+      "input_artifact_sha256": "247e6b005d2c070bf3a5ab2af3913d38b1e668d99d0a5f16569dfea2791c9be4",
+      "input_document_sha256": "91d838fb39380c653871a424ae13a208e4d461e468b22c4f2829f61b94bcf536",
+      "snapshot_hash": "8b1ce293e07df7763342d71c9ba03410c72873247ab17429a1c59573d1d158ef",
+      "audit_id": "audit-e2280fd805545889",
+      "statuses": {
+        "audit_execution_status": "PASS",
+        "document_quality_status": "FAIL",
+        "candidate_acceptance_status": "REJECTED",
+        "human_approval_status": "NOT_REQUESTED",
+        "publication_eligibility": "NOT_ELIGIBLE"
+      },
+      "quality": {
+        "quality_score": 0.55,
+        "grounding_ratio": 0.7895,
+        "hallucination_score": 0.0,
+        "blocking_findings": 1,
+        "advisory_findings": 3,
+        "findings_count": 4
+      },
+      "cost_usd": 0.069923,
+      "note": "The first audit's input artifact file was superseded during deterministic fix preparation; its SHA-256 values and full raw response remain archived in the audit result. No historical revision row or Phase 5.9/5.10 report was changed."
+    },
+    {
+      "attempt": 2,
+      "result_path": "docs/fin-509/phase5.11-audit-result-2.json",
+      "result_sha256": "dc782d9ef57a330f3f820ecf163f5edec997ec9a3db75db5dfc3a492f4568612",
+      "input_artifact": "docs/fin-509/phase5.11-revision-6-audit2-input.json",
+      "input_artifact_sha256": "55ec15e277b0b9bf933a2641b8e92f5895b919ed0bbfdedbf1db2ace2b33635b",
+      "input_artifact_file_sha256": "55ec15e277b0b9bf933a2641b8e92f5895b919ed0bbfdedbf1db2ace2b33635b",
+      "input_document_sha256": "c502ace9af7e0f78e34929fc28f7f59df6ed303e1598c77d889654fe9a096e6c",
+      "snapshot_hash": "9245146ee8d101f5e9db6d4c3f1de98250ee018307b4bbc52736e77cd84ea595",
+      "audit_id": "audit-9eac1dbb2c7a3c80",
+      "statuses": {
+        "audit_execution_status": "PASS",
+        "document_quality_status": "FAIL",
+        "candidate_acceptance_status": "REJECTED",
+        "human_approval_status": "NOT_REQUESTED",
+        "publication_eligibility": "NOT_ELIGIBLE"
+      },
+      "quality": {
+        "quality_score": 0.5,
+        "grounding_ratio": 0.7895,
+        "hallucination_score": 0.0,
+        "blocking_findings": 1,
+        "advisory_findings": 4,
+        "findings_count": 5
+      },
+      "cost_usd": 0.067697,
+      "note": "Audited candidate persisted as rejected Revision 6 with parent Revision 1."
+    }
+  ],
+  "additional_audits_used": 1,
+  "additional_audits_authorized": 2,
+  "additional_audits_remaining": 1,
+  "additional_audit_not_run": "One authorized additional audit was left unused. The remaining audit-2 findings require owner decisions or an authorized versioned Blueprint change (DoD/acceptance, availability, payment allocation and termination fee). Spending the remaining budget on a re-audit without those decisions would not be a concrete deterministic fix.",
+  "created_at_utc": "2026-12-25T13:49:30.230883+00:00"
+}

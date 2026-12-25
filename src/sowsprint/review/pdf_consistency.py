@@ -9,6 +9,7 @@ structured SOW.  It is deliberately deterministic and does not replace the Criti
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from typing import Any
 
 from ..export.sow_pdf import format_schedule_value, schedule_identifier
@@ -40,6 +41,7 @@ def verify_pdf_consistency(
     pdf_text: str,
     *,
     require_all_schedules: bool = False,
+    expected_schedules: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     """Return an explicit check list proving the PDF contains the structured document.
 
@@ -139,9 +141,14 @@ def verify_pdf_consistency(
                     missing_schedules.append(f"{identifier} {key}: {str(leaf)[:80]}")
     if not schedules:
         missing_schedules.append("no attached schedules")
-    if require_all_schedules:
+    if require_all_schedules or expected_schedules is not None:
         labels = [schedule_identifier(item) for item in schedules]
-        for expected in ("Schedule 1", "Schedule 2", "Schedule 3", "Schedule 4", "Schedule 5"):
+        required = (
+            tuple(expected_schedules)
+            if expected_schedules is not None
+            else ("Schedule 1", "Schedule 2", "Schedule 3", "Schedule 4", "Schedule 5")
+        )
+        for expected in required:
             if expected not in labels:
                 missing_schedules.append(f"{expected} not attached")
     check(

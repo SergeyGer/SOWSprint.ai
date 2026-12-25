@@ -59,7 +59,16 @@ def revision_status_note(sow: dict | None, critique: dict | None) -> str:
 #: is still printed rather than silently dropped.
 _SCHEDULE_LABELS: dict[str, str] = {
     "amount_eur": "Amount",
+    "approval_rule": "Approval rule",
+    "availability_status": "Availability status",
     "availability_target": "Availability target",
+    "baseline_blueprint_sha256": "Baseline blueprint SHA-256",
+    "baseline_blueprint_version": "Baseline blueprint version",
+    "blueprint_id": "Blueprint identifier",
+    "blueprint_sha256": "Blueprint SHA-256",
+    "blueprint_version": "Blueprint version",
+    "canonicalization": "Canonicalization",
+    "change_summary": "Change summary",
     "combined_incident_rule": "Combined incident rule",
     "confidentiality_and_ip_cap_eur": "Confidentiality and IP cap",
     "confirmation_status": "Confirmation status",
@@ -68,6 +77,7 @@ _SCHEDULE_LABELS: dict[str, str] = {
     "data_protection_and_transfer_cap_eur": "Data protection and transfer cap",
     "data_subjects": "Data subjects",
     "definition_of_done": "Definition of Done",
+    "depends_on": "Depends on",
     "due": "Due",
     "duration_weeks": "Duration (weeks)",
     "estimated_duration_weeks": "Estimated duration (weeks)",
@@ -81,18 +91,24 @@ _SCHEDULE_LABELS: dict[str, str] = {
     "payment_percentage": "Payment percentage",
     "period": "Period",
     "permissions": "Permissions",
+    "priority": "Priority",
     "post_delivery": "Post-delivery",
     "role": "Role",
     "rpo": "Recovery point objective (RPO)",
     "rto": "Recovery time objective (RTO)",
     "response_times": "Response times",
     "service_credit": "Service credit",
+    "service_credit_status": "Service-credit status",
+    "statement": "Story statement",
+    "story_points": "Story points",
     "subject_matter_and_duration": "Subject matter and duration",
     "sub_processors": "Sub-processors",
     "support_hours": "Support hours",
     "system_roles": "System roles",
     "total_eur": "Total contract value",
     "unlimited": "Unlimited liability carve-outs",
+    "warranty_legal_review_status": "Warranty legal review status",
+    "warranty_support_confirmation_status": "Warranty-support confirmation status",
     "weeks": "Weeks",
 }
 
@@ -133,6 +149,47 @@ def schedule_identifier(schedule: dict) -> str:
     if raw.casefold().startswith("schedule"):
         return raw
     return f"Schedule {raw}"
+
+
+def effective_date_text(sow: SOWDocument) -> str:
+    """The Effective Date line: never present an unsigned draft as effective today."""
+    if sow.effective_date is not None:
+        return f"Effective {sow.effective_date.isoformat()}"
+    return "Effective date: date of last signature (not yet signed)"
+
+
+def effective_date_metadata(sow: SOWDocument) -> list[str]:
+    """Human-readable metadata for the effective-date and blueprint bases."""
+    parts: list[str] = []
+    if sow.effective_date_basis:
+        basis = {
+            "date_of_last_signature": "date of last signature",
+            "fixed": "fixed date",
+        }.get(sow.effective_date_basis, sow.effective_date_basis)
+        parts.append(f"Effective date basis: {basis}")
+    if sow.schedule_basis:
+        basis = {
+            "relative_weeks_from_effective_date": "relative weeks from the Effective Date",
+            "calendar_dates": "fixed calendar dates",
+        }.get(sow.schedule_basis, sow.schedule_basis)
+        parts.append(f"Schedule basis: {basis}")
+    if sow.planned_project_start_date is not None:
+        parts.append(
+            f"Planned project start: {sow.planned_project_start_date.isoformat()} "
+            "(separate from the Effective Date)"
+        )
+    if sow.blueprint_id or sow.blueprint_version:
+        identity = " ".join(
+            part
+            for part in (
+                sow.blueprint_id,
+                f"version {sow.blueprint_version}" if sow.blueprint_version else "",
+                f"SHA-256 {sow.blueprint_sha256}" if sow.blueprint_sha256 else "",
+            )
+            if part
+        )
+        parts.append(f"Technical Blueprint: {identity}")
+    return parts
 
 
 def render_sow_pdf(sow: SOWDocument, path: Path, *, status_note: str = "") -> Path:
@@ -194,7 +251,7 @@ def render_sow_pdf(sow: SOWDocument, path: Path, *, status_note: str = "") -> Pa
     story.append(
         Paragraph(
             f"{_esc(sow.client_name)} &nbsp;·&nbsp; {_esc(sow.vendor_name)} &nbsp;·&nbsp; "
-            f"Effective {sow.effective_date.isoformat()}",
+            f"{_esc(effective_date_text(sow))}",
             subtitle_style,
         )
     )
@@ -205,6 +262,8 @@ def render_sow_pdf(sow: SOWDocument, path: Path, *, status_note: str = "") -> Pa
             subtitle_style,
         )
     )
+    for meta in effective_date_metadata(sow):
+        story.append(Paragraph(_esc(meta), subtitle_style))
     if status_note:
         story.append(Paragraph(_esc(status_note), subtitle_style))
     story.append(Spacer(1, 7 * mm))
@@ -449,6 +508,8 @@ def render_sow_pdf(sow: SOWDocument, path: Path, *, status_note: str = "") -> Pa
                         story.append(Paragraph(_esc(f"Duration: {milestone['duration_weeks']} week(s)"), small_style))
                     if milestone.get("weeks"):
                         story.append(Paragraph(_esc(f"Weeks: {milestone['weeks']}"), small_style))
+                    if milestone.get("story_points") is not None:
+                        story.append(Paragraph(_esc(f"Story points: {milestone['story_points']}"), small_style))
                     amount = milestone.get("amount_eur")
                     percentage = milestone.get("payment_percentage")
                     if amount is not None or percentage is not None:
@@ -469,17 +530,53 @@ def render_sow_pdf(sow: SOWDocument, path: Path, *, status_note: str = "") -> Pa
                         ))
                         if epic.get("objective"):
                             story.append(Paragraph(_esc(str(epic["objective"])), small_style))
+                        if epic.get("story_points") is not None:
+                            story.append(Paragraph(_esc(f"Epic story points: {epic['story_points']}"), small_style))
                         for work_item in epic.get("stories") or []:
                             title = work_item.get("title") or work_item.get("name") or work_item.get("id") or ""
-                            points = work_item.get("points")
+                            if not title and work_item.get("key"):
+                                title = str(work_item.get("key"))
+                            points = work_item.get("points", work_item.get("story_points"))
                             story.append(Paragraph(
-                                _esc(f"• {title}" + (f" ({points} points)" if points is not None else "")),
+                                _esc(
+                                    f"• {title}"
+                                    + (f" ({points} points)" if points is not None else "")
+                                    + (
+                                        f" [{work_item.get('key')}]"
+                                        if work_item.get("key") and str(work_item.get("key")) not in str(title)
+                                        else ""
+                                    )
+                                ),
                                 small_style,
                             ))
+                            if work_item.get("statement"):
+                                story.append(Paragraph(_esc(str(work_item["statement"])), small_style))
+                            if work_item.get("priority") is not None:
+                                story.append(Paragraph(_esc(f"Priority: {work_item['priority']}"), small_style))
+                            if work_item.get("labels"):
+                                labels = ", ".join(str(item) for item in work_item.get("labels") or [])
+                                story.append(Paragraph(_esc(f"Labels: {labels}"), small_style))
+                            if "depends_on" in work_item:
+                                dependencies = work_item.get("depends_on") or []
+                                story.append(Paragraph(
+                                    _esc(
+                                        "Depends on: "
+                                        + (", ".join(str(item) for item in dependencies) if dependencies else "none")
+                                    ),
+                                    small_style,
+                                ))
                             for criterion in work_item.get("acceptance_criteria") or work_item.get(
                                 "criteria"
                             ) or []:
-                                story.append(Paragraph(_esc(f"– {criterion}"), small_style))
+                                if isinstance(criterion, dict):
+                                    text = (
+                                        f"GIVEN {criterion.get('given', '')} "
+                                        f"WHEN {criterion.get('when', '')} "
+                                        f"THEN {criterion.get('then', '')}"
+                                    )
+                                else:
+                                    text = str(criterion)
+                                story.append(Paragraph(_esc(f"– {text}"), small_style))
                 handled.add("milestones")
                 for label, key in (
                     ("Non-functional requirements", "non_functional_requirements"),

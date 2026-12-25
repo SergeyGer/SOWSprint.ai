@@ -1,0 +1,553 @@
+{
+  "artifact_type": "scenario_b_synthetic_sow_revision",
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "synthetic": true,
+  "label": "SYNTHETIC TEST FIXTURE — SOW REVISION 2 CANDIDATE — NOT A REAL CONTRACT",
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+  "revision_number": 2,
+  "document_revision_field": 1,
+  "fix": "Clause 3 now references only M1 through M4 and no longer introduces the undefined M5.",
+  "document": {
+    "title": "Statement of Work - Synthetic Customer Operations Platform (Scenario B Test Fixture)",
+    "client_name": "SYNTHETIC TEST CUSTOMER GmbH — NOT A REAL CUSTOMER",
+    "vendor_name": "SYNTHETIC TEST VENDOR — SOWSprint Demo",
+    "effective_date": "2027-01-04",
+    "effective_date_basis": "",
+    "planned_project_start_date": null,
+    "schedule_basis": "",
+    "blueprint_id": "",
+    "blueprint_version": "",
+    "blueprint_sha256": "",
+    "jurisdiction": "EU",
+    "governing_law": "Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods (CISG) and conflict-of-laws rules.",
+    "executive_summary": "Synthetic positive Scenario B: a fixed four-milestone Blueprint, six agreed payments totalling USD 480,000, German law and Berlin jurisdiction, and clearly labelled synthetic test confirmations. Not a real contract, legal opinion, or approval.",
+    "clauses": [
+      {
+        "number": "1",
+        "heading": "Parties and Synthetic Fixture Notice",
+        "body": "This Statement of Work is a SYNTHETIC TEST FIXTURE prepared for an offline demonstration. The client and supplier names are fictitious. It is not an offer, not a real agreement, and not legal advice.",
+        "citations": [
+          "SYN-LEGAL-REVIEW-01-C1"
+        ],
+        "jurisdiction_tags": [
+          "EU"
+        ],
+        "locked": true
+      },
+      {
+        "number": "2",
+        "heading": "Scope and Deliverables",
+        "body": "The Supplier delivers the synthetic customer-operations platform described in the fixed Blueprint SOWB-BLUEPRINT-001, including case intake, assignment, SLA tracking, template-versioned document automation, evidence-linked PDF output, and TEST ONLY Jira and Notion payload planning. The delivery backlog in Schedule 1 is the fixed baseline. Real customer data, production integrations, live credential use, and any external write are out of scope.",
+        "citations": [
+          "SYN-COMPLIANCE-01-C1",
+          "SYN-LEGAL-REVIEW-01-C1"
+        ],
+        "jurisdiction_tags": [
+          "EU"
+        ],
+        "locked": true
+      },
+      {
+        "number": "3",
+        "heading": "Delivery Governance and Milestones",
+        "body": "The engagement is organised into four milestones, M1 through M4, exactly as defined in the fixed Blueprint SOWB-BLUEPRINT-001. Milestones follow the sequencing and dependencies in Schedule 1.",
+        "citations": [
+          "SYN-COMPLIANCE-01-C1"
+        ],
+        "jurisdiction_tags": [
+          "EU"
+        ],
+        "locked": false
+      },
+      {
+        "number": "4",
+        "heading": "Fees, Payment Schedule and Currency",
+        "body": "The total fixed fee is USD 480,000. The six milestone payments in Schedule 2 sum to 100% of that total and are invoiced net 30 days from a valid invoice. Payment triggers are objective and reference only M1 to M4.",
+        "citations": [
+          "SYN-LEGAL-REVIEW-01-C2"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      },
+      {
+        "number": "5",
+        "heading": "Acceptance and Deemed Acceptance",
+        "body": "The Customer accepts each milestone by issuing a written acceptance certificate within ten business days after the Supplier's acceptance pack. If the Customer does not respond within that period, the milestone is deemed accepted. The Acceptance Date is the date of the acceptance certificate or the deemed acceptance date. Final acceptance releases the final payment under Schedule 2 and starts the 90-day warranty.",
+        "citations": [
+          "SYN-COMPLIANCE-01-C2"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      },
+      {
+        "number": "6",
+        "heading": "Service Levels and Hypercare",
+        "body": "Hypercare starts on the Acceptance Date and lasts 30 days. During hypercare the test environment targets 99.0% availability, a 4-hour response for severity 1 incidents, and 1-business-day restoration for severity 1 incidents. Service credits are limited to 10% of the synthetic monthly run fee.",
+        "citations": [
+          "SYN-COMPLIANCE-01-C2"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      },
+      {
+        "number": "7",
+        "heading": "Change Control",
+        "body": "No change to scope, total value, payment schedule, warranty, liability cap, or other protected terms is effective without a written change request and an explicit written variation. The fixed Blueprint and Schedule 2 may be changed only through that process.",
+        "citations": [
+          "SYN-LEGAL-REVIEW-01-C2"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      },
+      {
+        "number": "8",
+        "heading": "Warranty",
+        "body": "The Supplier warrants for 90 days from final acceptance that the delivered synthetic platform conforms to the fixed Blueprint and this Statement of Work. The Supplier will repair or re-perform a notified non-conformity at no additional charge. This warranty is separate from the limitation of liability in clause 9.",
+        "citations": [
+          "SYN-LIABILITY-CAP-01-C1"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      },
+      {
+        "number": "9",
+        "heading": "Limitation of Liability",
+        "body": "The aggregate liability of each party is capped at USD 480,000, equal to 100% of the fees paid or payable in the twelve months preceding the claim. The cap does not apply to synthetic gross negligence, wilful misconduct, death or personal injury, data-protection breach, intellectual-property infringement, or confidentiality breach. Neither party is liable for indirect or consequential loss except where mandatory German law prevents that exclusion. The liability-cap position is recorded only as synthetic confirmation CONF-B-LIABILITY-CAP and is not a real legal opinion.",
+        "citations": [
+          "SYN-LIABILITY-CAP-01-C1",
+          "SYN-LIABILITY-CAP-01-C2"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      },
+      {
+        "number": "10",
+        "heading": "Data Protection, DPO and Records",
+        "body": "The synthetic processing uses only synthetic records and a test retention window. The DPO is consulted before synthetic go-live, a DPIA is completed, processing records are maintained, and data is deleted at the end of the test retention period. The DPO input is recorded only as synthetic confirmation CONF-B-DPO and is not real legal advice.",
+        "citations": [
+          "SYN-DPO-01-C1",
+          "SYN-DPO-01-C2",
+          "SYN-COMPLIANCE-01-C1"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      },
+      {
+        "number": "11",
+        "heading": "Works Council Consultation",
+        "body": "The synthetic fact pattern assumes consultation with a works council under the German Works Council Constitution Act (BetrVG), section 87(1)(6), before the synthetic go-live. The consultation record is recorded only as synthetic confirmation CONF-B-WORKS-COUNCIL and must not be presented as a real works council opinion or approval.",
+        "citations": [
+          "SYN-WORKS-COUNCIL-01-C1",
+          "SYN-WORKS-COUNCIL-01-C2"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      },
+      {
+        "number": "12",
+        "heading": "Compliance Lead and Evidence",
+        "body": "The Compliance Lead reviews the synthetic evidence manifest before final acceptance. Every substantive clause cites only synthetic evidence chunk ids from the fixture manifest, and each confirmation is marked 'SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL'.",
+        "citations": [
+          "SYN-COMPLIANCE-01-C1",
+          "SYN-COMPLIANCE-01-C2"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      },
+      {
+        "number": "13",
+        "heading": "Confidentiality",
+        "body": "Each party treats the other's non-public information as confidential for five years after termination. This obligation does not apply to synthetic test fixtures, public information, or information required to be disclosed by law or a competent authority.",
+        "citations": [
+          "SYN-LEGAL-REVIEW-01-C2"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      },
+      {
+        "number": "14",
+        "heading": "Intellectual Property",
+        "body": "The Customer receives a perpetual licence to the synthetic deliverables for evaluation. Foreground intellectual property in the synthetic deliverables is assigned to the Customer on payment of the fees for the relevant milestone. The Supplier retains its pre-existing tools and test fixtures. On termination for convenience, licences for accepted milestones remain and fees are pro-rated only under clause 15.",
+        "citations": [
+          "SYN-LEGAL-REVIEW-01-C2"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      },
+      {
+        "number": "15",
+        "heading": "Termination and Pro-Rata",
+        "body": "Either party may terminate for material breach after a 30-day cure period. The Customer may terminate for convenience on 30 days' written notice. On convenience termination, the Supplier invoices accepted milestones plus a pro-rata share of the in-flight milestone based on accepted story points divided by the milestone's total story points, and documented non-cancellable third-party costs at cost. The total of all invoices may not exceed USD 480,000. Fees already earned on accepted milestones are not credited. Schedule 2 states the same pro-rata rule.",
+        "citations": [
+          "SYN-LEGAL-REVIEW-01-C2"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      },
+      {
+        "number": "16",
+        "heading": "Governing Law and Jurisdiction",
+        "body": "This Statement of Work is governed by the laws of the Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods (CISG) and conflict-of-laws rules. The exclusive place of jurisdiction is Berlin, Germany.",
+        "citations": [
+          "SYN-LEGAL-REVIEW-01-C1"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      },
+      {
+        "number": "17",
+        "heading": "Order of Precedence and Entire Agreement",
+        "body": "If there is a conflict, the order of precedence is: this Statement of Work's signature page, Schedule 2 (Commercial Terms), Schedule 1 (Delivery Blueprint), then the fixed Blueprint SOWB-BLUEPRINT-001. All documents are synthetic test fixtures and create no real legal obligation.",
+        "citations": [
+          "SYN-LEGAL-REVIEW-01-C1"
+        ],
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": true
+      }
+    ],
+    "payment_schedule": [
+      {
+        "name": "P1 Synthetic kick-off and test baseline",
+        "trigger": "Synthetic project kick-off with the fixed Blueprint baseline recorded in the offline demonstration.",
+        "percentage": 10.0,
+        "amount_usd": 48000.0
+      },
+      {
+        "name": "P2 M1 Foundation acceptance",
+        "trigger": "M1 acceptance certificate issued under clause 5, or M1 deemed acceptance under clause 5.",
+        "percentage": 15.0,
+        "amount_usd": 72000.0
+      },
+      {
+        "name": "P3 M2 Core case management acceptance",
+        "trigger": "M2 acceptance certificate issued under clause 5, or M2 deemed acceptance under clause 5.",
+        "percentage": 20.0,
+        "amount_usd": 96000.0
+      },
+      {
+        "name": "P4 M3 Document automation and integrations acceptance",
+        "trigger": "M3 acceptance certificate issued under clause 5, or M3 deemed acceptance under clause 5.",
+        "percentage": 20.0,
+        "amount_usd": 96000.0
+      },
+      {
+        "name": "P5 M4 Functional acceptance",
+        "trigger": "M4 acceptance certificate issued under clause 5, or M4 deemed acceptance under clause 5.",
+        "percentage": 20.0,
+        "amount_usd": 96000.0
+      },
+      {
+        "name": "P6 Final handover and warranty start",
+        "trigger": "Final acceptance certificate or final deemed acceptance, complete acceptance-pack handover, and start of the 90-day warranty.",
+        "percentage": 15.0,
+        "amount_usd": 72000.0
+      }
+    ],
+    "total_value_usd": 480000.0,
+    "compliance_notes": [
+      "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+      "All evidence citations refer only to synthetic sources listed in synthetic-evidence-sources.json.",
+      "GDPR and German Works Council items are simulated for the offline demo and are not legal advice or real approvals.",
+      "No real customer data, production credential, or external write is used.",
+      "All confirmations, including DPO, Compliance Lead, works council, liability cap, and legal review, are synthetic test fixtures."
+    ],
+    "assumptions_and_dependencies": [
+      "All customer, supplier, evidence, and confirmation content is a SYNTHETIC TEST FIXTURE and is not real.",
+      "The fixed Blueprint SOWB-BLUEPRINT-001 v1.0.0 is the baseline for this scenario; no real client sign-off is claimed.",
+      "Works Council consultation, DPO input, liability-cap confirmation, and legal review are synthetic fixtures only.",
+      "Jira and Notion payloads target a TEST ONLY environment; no live credentials or external writes are authorised.",
+      "A real human approval for the exact Workspace revision remains required before any live provisioning.",
+      "The 90-day warranty and pro-rata rule use the same commercial terms as Schedule 2.",
+      "Payment amounts are in USD and inclusive of the fixed fee; any tax value is a synthetic placeholder."
+    ],
+    "acceptance_process": "Acceptance follows clause 5: a written acceptance certificate within ten business days, otherwise deemed acceptance. The Acceptance Date starts hypercare and the 90-day warranty.",
+    "change_control": "Changes require a written change request and an explicit written variation and may not alter the fixed Blueprint, total value, payment schedule, warranty, liability cap, or pro-rata rule without explicit agreement.",
+    "termination": "Terminate for material breach after a 30-day cure, or for convenience on 30 days' notice. The pro-rata share of the in-flight milestone is based on accepted story points over total story points, plus documented non-cancellable third-party costs at cost. Total invoices are capped at USD 480,000 and earned fees are not credited.",
+    "data_protection": "Synthetic records only; DPO consultation and DPIA before synthetic go-live; test retention; no real personal data. DPO input is the synthetic fixture CONF-B-DPO, not real legal advice.",
+    "intellectual_property": "Foreground IP in synthetic deliverables is assigned on milestone payment. The Supplier retains pre-existing tools. Accepted-milestone licences survive termination.",
+    "schedules": [
+      {
+        "schedule": "1",
+        "title": "Delivery Blueprint",
+        "source": "approved_delivery_blueprint",
+        "milestones": [
+          {
+            "id": "M1",
+            "name": "M1 Foundation and Discovery",
+            "objective": "Establish the synthetic test stack, identity baseline, audit-event backbone, and delivery governance.",
+            "duration_weeks": 3,
+            "epics": [
+              {
+                "key": "SOWB-E1",
+                "name": "Platform Foundation",
+                "objective": "Secure, observable, reproducible foundation for the demo.",
+                "stories": [
+                  {
+                    "title": "SOWB-1 - Identity and SSO baseline",
+                    "points": 5,
+                    "acceptance_criteria": [
+                      "As a synthetic operations administrator, I want single sign-on and role-based access for test users, so that only authorised synthetic personas can access test case data.",
+                      "GIVEN synthetic test users WHEN they sign in through the synthetic identity provider THEN role-based access is enforced and audited.",
+                      "GIVEN an unauthenticated request WHEN it reaches a protected endpoint THEN access is denied and logged."
+                    ]
+                  },
+                  {
+                    "title": "SOWB-2 - Audit event backbone",
+                    "points": 5,
+                    "acceptance_criteria": [
+                      "As a synthetic compliance lead, I want an immutable audit trail, so that test evidence can be reconstructed in order.",
+                      "GIVEN a synthetic case or document action WHEN it succeeds or fails THEN an immutable audit event records actor, time, and target.",
+                      "GIVEN audit events are searched by synthetic case WHEN the query is executed THEN all related events are returned in order."
+                    ]
+                  },
+                  {
+                    "title": "SOWB-3 - Test environment and CI baseline",
+                    "points": 3,
+                    "acceptance_criteria": [
+                      "As a synthetic delivery lead, I want a reproducible offline test environment, so that the demo can be validated without external writes.",
+                      "GIVEN the repository WHEN CI runs THEN lint, unit tests, and synthetic smoke checks execute without live credentials.",
+                      "GIVEN the test environment WHEN it is provisioned THEN it is labelled TEST ONLY and contains no production data."
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "M2",
+            "name": "M2 Core Case Management",
+            "objective": "Deliver synthetic case intake, assignment, and SLA handling.",
+            "duration_weeks": 4,
+            "epics": [
+              {
+                "key": "SOWB-E2",
+                "name": "Case Lifecycle",
+                "objective": "Deterministic lifecycle for synthetic customer operations.",
+                "stories": [
+                  {
+                    "title": "SOWB-4 - Case intake and validation",
+                    "points": 8,
+                    "acceptance_criteria": [
+                      "As a synthetic case worker, I want to submit and validate synthetic cases, so that only complete cases enter the workflow.",
+                      "GIVEN a synthetic case payload WHEN required fields are valid THEN a case is created with a generated id and status New.",
+                      "GIVEN a synthetic case payload with missing required fields WHEN it is submitted THEN clear errors are returned and no case is created."
+                    ]
+                  },
+                  {
+                    "title": "SOWB-5 - Assignment workflow",
+                    "points": 5,
+                    "acceptance_criteria": [
+                      "As a synthetic delivery lead, I want to assign an eligible synthetic case worker, so that work is owned and auditable.",
+                      "GIVEN an unassigned synthetic case WHEN it is assigned to an eligible test user THEN status becomes Assigned and an audit event is recorded.",
+                      "GIVEN an ineligible synthetic user WHEN assignment is attempted THEN the assignment is rejected."
+                    ]
+                  },
+                  {
+                    "title": "SOWB-6 - SLA clock and alerts",
+                    "points": 5,
+                    "acceptance_criteria": [
+                      "As a synthetic case worker, I want deterministic SLA clocks and alerts, so that synthetic deadlines are transparent.",
+                      "GIVEN an active synthetic case WHEN its synthetic due date is reached THEN an alert is raised with the case id.",
+                      "GIVEN a customer dependency pauses a synthetic case WHEN the dependency is resolved THEN the SLA clock resumes with the configured calendar."
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "M3",
+            "name": "M3 Document Automation and Integrations",
+            "objective": "Deliver template versioning, evidence-linked PDF output, and a TEST ONLY Jira/Notion payload adapter.",
+            "duration_weeks": 5,
+            "epics": [
+              {
+                "key": "SOWB-E3",
+                "name": "Document Automation",
+                "objective": "Controlled synthetic documents and integration payloads.",
+                "stories": [
+                  {
+                    "title": "SOWB-7 - Template versioning",
+                    "points": 5,
+                    "acceptance_criteria": [
+                      "As a synthetic compliance lead, I want immutable approved template versions, so that documents always reference a known template.",
+                      "GIVEN an approved synthetic template WHEN a newer version is published THEN new documents use the new version and existing documents keep the original.",
+                      "GIVEN a template version change WHEN it is published THEN the new version is audited."
+                    ]
+                  },
+                  {
+                    "title": "SOWB-8 - Evidence-linked PDF generation",
+                    "points": 8,
+                    "acceptance_criteria": [
+                      "As a synthetic case worker, I want a PDF whose clauses and citations match the synthetic structure, so that the demo proves deterministic document consistency.",
+                      "GIVEN a synthetic case with citations WHEN its PDF is generated THEN every rendered clause, field, payment, and attached schedule appears.",
+                      "GIVEN a synthetic citation WHEN it is not present in the evidence manifest THEN generation fails with a clear error."
+                    ]
+                  },
+                  {
+                    "title": "SOWB-9 - Jira and Notion test-environment adapter",
+                    "points": 8,
+                    "acceptance_criteria": [
+                      "As a synthetic delivery lead, I want a dry-run payload plan for TEST ONLY Jira and Notion placeholders, so that integration structure is validated without external writes.",
+                      "GIVEN a dry-run payload plan WHEN it is validated in TEST ONLY mode THEN every call matches the tool schema and zero external writes occur.",
+                      "GIVEN the adapter is asked to run live WHEN the test-only guard is absent THEN the operation is refused."
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "M4",
+            "name": "M4 Compliance, Hardening and Acceptance",
+            "objective": "Complete synthetic compliance fixtures, hardening, cutover, hypercare, and the acceptance pack.",
+            "duration_weeks": 4,
+            "epics": [
+              {
+                "key": "SOWB-E4",
+                "name": "Production Readiness",
+                "objective": "Evidence-backed readiness under synthetic constraints.",
+                "stories": [
+                  {
+                    "title": "SOWB-10 - GDPR retention and data-minimisation controls",
+                    "points": 5,
+                    "acceptance_criteria": [
+                      "As a synthetic DPO persona, I want test-only retention and minimisation controls, so that the synthetic processing record is coherent.",
+                      "GIVEN synthetic personal data WHEN the test retention period elapses THEN data is purged or archived and an audit event is recorded.",
+                      "GIVEN the synthetic processing record WHEN it is reviewed THEN the data inventory matches the synthetic DPO fixture."
+                    ]
+                  },
+                  {
+                    "title": "SOWB-11 - Works Council consultation record",
+                    "points": 3,
+                    "acceptance_criteria": [
+                      "As a synthetic delivery lead, I want a clearly labelled synthetic Works Council record, so that the demo never claims a real consultation.",
+                      "GIVEN the synthetic consultation fixture WHEN consultation status is checked THEN the record carries the synthetic marker and makes no real-approval claim.",
+                      "GIVEN the consultation record WHEN it is updated THEN its version and change are audited."
+                    ]
+                  },
+                  {
+                    "title": "SOWB-12 - Security and performance hardening",
+                    "points": 8,
+                    "acceptance_criteria": [
+                      "As a synthetic delivery lead, I want the synthetic platform to meet its test security and latency profile, so that the acceptance pack has deterministic performance evidence.",
+                      "GIVEN the synthetic test load profile WHEN the p95 API latency check runs THEN latency is at most 400 ms.",
+                      "GIVEN the synthetic repository and test output WHEN the security scan runs THEN no critical vulnerability, secret, or live credential is present."
+                    ]
+                  },
+                  {
+                    "title": "SOWB-13 - Cutover, hypercare and acceptance pack",
+                    "points": 5,
+                    "acceptance_criteria": [
+                      "As a synthetic delivery lead, I want an acceptance pack and cutover plan with a TEST ONLY notice, so that the final candidate can be reviewed deterministically.",
+                      "GIVEN all prior synthetic stories are accepted WHEN the acceptance pack is assembled THEN it contains test results, open risks, synthetic confirmations, and a TEST ONLY notice.",
+                      "GIVEN cutover is complete WHEN hypercare begins THEN the 30-day hypercare and 90-day warranty terms are visible."
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "non_functional_requirements": [
+          "Synthetic test-environment availability is at least 99.0% during the acceptance window.",
+          "p95 API latency is at most 400 ms for the synthetic test profile.",
+          "All substantive SOW clauses cite a synthetic evidence chunk id from the fixture manifest.",
+          "Audit events are append-only and retained for the synthetic test period.",
+          "No real personal data, production credential, or real customer record is used.",
+          "Generated documents carry the synthetic fixture marker and a TEST ONLY notice.",
+          "Synthetic UI flows target WCAG 2.2 AA for the tested views.",
+          "Every synthetic run emits structured logs with a trace id."
+        ],
+        "definition_of_done": [
+          "All 13 stories are demonstrated with synthetic test evidence.",
+          "Lint, unit tests, and synthetic smoke tests pass without live credentials or network calls.",
+          "Blueprint conformance and schedule completeness deterministic checks pass on the final candidate.",
+          "Commercial terms, payment schedule, and PDF consistency checks pass.",
+          "No high or critical findings remain in the final mock audit.",
+          "DPO, Compliance Lead, Works Council, liability-cap, and legal-review items are present only as clearly labelled synthetic test fixtures.",
+          "The test environment and generated documents are labelled TEST ONLY.",
+          "The 90-day warranty, liability cap, and pro-rata termination terms are documented.",
+          "No external Jira or Notion write occurs without separate owner authorisation and test-environment credentials.",
+          "A real human approval for the exact final revision is recorded in the Workspace before any live provisioning."
+        ],
+        "estimated_total_points": 73,
+        "estimated_duration_weeks": 16
+      },
+      {
+        "schedule": "2",
+        "title": "Commercial Terms",
+        "currency": "USD",
+        "total_value_usd": 480000.0,
+        "payment_count": 6,
+        "payment_percentage_total": 100.0,
+        "payment_terms": "Each milestone payment is invoiced after its objective trigger is satisfied and is payable net 30 days from a valid invoice. Amounts are fixed and exclusive of any synthetic tax placeholder.",
+        "pro_rata_rule": "The Customer may terminate for convenience on 30 days' written notice. For the in-flight milestone, the Supplier invoices the milestone fee multiplied by accepted story points divided by the milestone's total story points. Documented non-cancellable third-party costs are reimbursed at cost. Fees already earned by an accepted milestone are not credited or re-opened. The total of all invoices under this fixture may not exceed USD 480,000.",
+        "liability_cap_usd": 480000.0,
+        "liability_cap_basis": "100% of fees paid or payable in the twelve months preceding the claim.",
+        "liability_cap_confirmation_status": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+        "liability_cap_confirmation": "CONF-B-LIABILITY-CAP — synthetic test fixture only",
+        "warranty_days": 90,
+        "governing_law": "Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods (CISG) and conflict-of-laws rules.",
+        "place_of_jurisdiction": "Berlin, Germany",
+        "confirmation_note": "All DPO, Compliance Lead, Works Council, liability-cap, and legal-review confirmations are synthetic test fixtures and not real opinions or approvals."
+      }
+    ],
+    "retrieved_evidence_ids": [
+      "SYN-DPO-01-C1",
+      "SYN-DPO-01-C2",
+      "SYN-COMPLIANCE-01-C1",
+      "SYN-COMPLIANCE-01-C2",
+      "SYN-WORKS-COUNCIL-01-C1",
+      "SYN-WORKS-COUNCIL-01-C2",
+      "SYN-LIABILITY-CAP-01-C1",
+      "SYN-LIABILITY-CAP-01-C2",
+      "SYN-LEGAL-REVIEW-01-C1",
+      "SYN-LEGAL-REVIEW-01-C2"
+    ],
+    "revision": 1,
+    "generated_at": "2027-01-05T09:00:00"
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "synthetic": true,
+  "label": "SYNTHETIC TEST FIXTURE — JIRA/NOTION TEST-ENVIRONMENT DRY-RUN PLAN — NO REAL WRITES",
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+  "environment": "TEST_ONLY",
+  "dry_run": true,
+  "live_execution_allowed": false,
+  "external_calls_executed": 0,
+  "owner_authorisation_required": true,
+  "destinations": [
+    "jira",
+    "notion"
+  ],
+  "target": {
+    "jira": {
+      "environment": "TEST_ONLY",
+      "project_key": "SOWBTEST",
+      "name": "SOWBTEST Synthetic Scenario B - TEST ONLY",
+      "note": "Placeholder only; no real Jira project exists for this fixture."
+    },
+    "notion": {
+      "environment": "TEST_ONLY",
+      "parent_page_id": "TEST-ONLY-NOTION-PARENT-PLACEHOLDER",
+      "note": "Placeholder only; no real Notion page exists for this fixture."
+    },
+    "credentials_used": false,
+    "note": "No network call, credential, or external write is part of this fixture."
+  },
+  "project_start_date": "2027-01-04",
+  "counts": {
+    "jira_projects": 1,
+    "jira_epics": 4,
+    "jira_stories": 13,
+    "notion_pages": 1,
+    "total_calls": 19
+  },
+  "dry_run_guardrails": {
+    "schema": "ToolCallPlan (sowsprint.tools.planner)",
+    "execution": "preview only; ToolExecutor.execute is not called",
+    "network": "forbidden; TEST_ONLY .invalid placeholders only",
+    "live_switch": "requires a later owner decision, test credentials, and a separate dry-run-to-live review"
+  },
+  "plan": {
+    "summary": "TEST ONLY dry-run plan for Scenario B: 1 Jira project, 4 epics, 13 stories, 1 Notion page. No external calls.",
+    "calls": [
+      {
+        "tool": "create_jira_project_workspace",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "name": "SOWBTEST Synthetic Scenario B - TEST ONLY",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. Test-only Jira project placeholder for Scenario B. No real project is created by this fixture."
+        },
+        "rationale": "Create a TEST ONLY Jira project placeholder for the dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "[M1] Platform Foundation",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY epic. Objective: Secure, observable, reproducible foundation for the demo. Blueprint: SOWB-BLUEPRINT-001 v1.0.0.",
+          "issue_type": "Epic",
+          "priority": "High",
+          "labels": [
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "client_ref": "SOWB-E1",
+          "start_date": "2027-01-04",
+          "due_date": "2027-01-22"
+        },
+        "rationale": "Epic for M1 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "Identity and SSO baseline",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-1.\n\nAs a synthetic operations administrator, I want single sign-on and role-based access for test users, so that only authorised synthetic personas can access test case data.\n\nAcceptance Criteria:\n- GIVEN synthetic test users WHEN they sign in through the synthetic identity provider THEN role-based access is enforced and audited.\n- GIVEN an unauthenticated request WHEN it reaches a protected endpoint THEN access is denied and logged.",
+          "issue_type": "Story",
+          "story_points": 5,
+          "priority": "Highest",
+          "labels": [
+            "foundation",
+            "identity",
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "parent_key": "SOWB-E1",
+          "client_ref": "SOWB-1",
+          "start_date": "2027-01-04",
+          "due_date": "2027-01-22"
+        },
+        "rationale": "Story SOWB-1 under SOWB-E1 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "Audit event backbone",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-2.\n\nAs a synthetic compliance lead, I want an immutable audit trail, so that test evidence can be reconstructed in order.\n\nAcceptance Criteria:\n- GIVEN a synthetic case or document action WHEN it succeeds or fails THEN an immutable audit event records actor, time, and target.\n- GIVEN audit events are searched by synthetic case WHEN the query is executed THEN all related events are returned in order.",
+          "issue_type": "Story",
+          "story_points": 5,
+          "priority": "High",
+          "labels": [
+            "foundation",
+            "audit",
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "parent_key": "SOWB-E1",
+          "client_ref": "SOWB-2",
+          "start_date": "2027-01-04",
+          "due_date": "2027-01-22"
+        },
+        "rationale": "Story SOWB-2 under SOWB-E1 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "Test environment and CI baseline",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-3.\n\nAs a synthetic delivery lead, I want a reproducible offline test environment, so that the demo can be validated without external writes.\n\nAcceptance Criteria:\n- GIVEN the repository WHEN CI runs THEN lint, unit tests, and synthetic smoke checks execute without live credentials.\n- GIVEN the test environment WHEN it is provisioned THEN it is labelled TEST ONLY and contains no production data.",
+          "issue_type": "Story",
+          "story_points": 3,
+          "priority": "High",
+          "labels": [
+            "foundation",
+            "ci",
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "parent_key": "SOWB-E1",
+          "client_ref": "SOWB-3",
+          "start_date": "2027-01-04",
+          "due_date": "2027-01-22"
+        },
+        "rationale": "Story SOWB-3 under SOWB-E1 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "[M2] Case Lifecycle",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY epic. Objective: Deterministic lifecycle for synthetic customer operations. Blueprint: SOWB-BLUEPRINT-001 v1.0.0.",
+          "issue_type": "Epic",
+          "priority": "High",
+          "labels": [
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "client_ref": "SOWB-E2",
+          "start_date": "2027-01-25",
+          "due_date": "2027-02-19"
+        },
+        "rationale": "Epic for M2 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "Case intake and validation",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-4.\n\nAs a synthetic case worker, I want to submit and validate synthetic cases, so that only complete cases enter the workflow.\n\nAcceptance Criteria:\n- GIVEN a synthetic case payload WHEN required fields are valid THEN a case is created with a generated id and status New.\n- GIVEN a synthetic case payload with missing required fields WHEN it is submitted THEN clear errors are returned and no case is created.",
+          "issue_type": "Story",
+          "story_points": 8,
+          "priority": "Highest",
+          "labels": [
+            "case",
+            "validation",
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "parent_key": "SOWB-E2",
+          "client_ref": "SOWB-4",
+          "start_date": "2027-01-25",
+          "due_date": "2027-02-19"
+        },
+        "rationale": "Story SOWB-4 under SOWB-E2 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "Assignment workflow",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-5.\n\nAs a synthetic delivery lead, I want to assign an eligible synthetic case worker, so that work is owned and auditable.\n\nAcceptance Criteria:\n- GIVEN an unassigned synthetic case WHEN it is assigned to an eligible test user THEN status becomes Assigned and an audit event is recorded.\n- GIVEN an ineligible synthetic user WHEN assignment is attempted THEN the assignment is rejected.",
+          "issue_type": "Story",
+          "story_points": 5,
+          "priority": "High",
+          "labels": [
+            "case",
+            "assignment",
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "parent_key": "SOWB-E2",
+          "client_ref": "SOWB-5",
+          "start_date": "2027-01-25",
+          "due_date": "2027-02-19"
+        },
+        "rationale": "Story SOWB-5 under SOWB-E2 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "SLA clock and alerts",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-6.\n\nAs a synthetic case worker, I want deterministic SLA clocks and alerts, so that synthetic deadlines are transparent.\n\nAcceptance Criteria:\n- GIVEN an active synthetic case WHEN its synthetic due date is reached THEN an alert is raised with the case id.\n- GIVEN a customer dependency pauses a synthetic case WHEN the dependency is resolved THEN the SLA clock resumes with the configured calendar.",
+          "issue_type": "Story",
+          "story_points": 5,
+          "priority": "High",
+          "labels": [
+            "case",
+            "sla",
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "parent_key": "SOWB-E2",
+          "client_ref": "SOWB-6",
+          "start_date": "2027-01-25",
+          "due_date": "2027-02-19"
+        },
+        "rationale": "Story SOWB-6 under SOWB-E2 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "[M3] Document Automation",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY epic. Objective: Controlled synthetic documents and integration payloads. Blueprint: SOWB-BLUEPRINT-001 v1.0.0.",
+          "issue_type": "Epic",
+          "priority": "High",
+          "labels": [
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "client_ref": "SOWB-E3",
+          "start_date": "2027-02-22",
+          "due_date": "2027-03-26"
+        },
+        "rationale": "Epic for M3 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "Template versioning",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-7.\n\nAs a synthetic compliance lead, I want immutable approved template versions, so that documents always reference a known template.\n\nAcceptance Criteria:\n- GIVEN an approved synthetic template WHEN a newer version is published THEN new documents use the new version and existing documents keep the original.\n- GIVEN a template version change WHEN it is published THEN the new version is audited.",
+          "issue_type": "Story",
+          "story_points": 5,
+          "priority": "High",
+          "labels": [
+            "document",
+            "versioning",
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "parent_key": "SOWB-E3",
+          "client_ref": "SOWB-7",
+          "start_date": "2027-02-22",
+          "due_date": "2027-03-26"
+        },
+        "rationale": "Story SOWB-7 under SOWB-E3 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "Evidence-linked PDF generation",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-8.\n\nAs a synthetic case worker, I want a PDF whose clauses and citations match the synthetic structure, so that the demo proves deterministic document consistency.\n\nAcceptance Criteria:\n- GIVEN a synthetic case with citations WHEN its PDF is generated THEN every rendered clause, field, payment, and attached schedule appears.\n- GIVEN a synthetic citation WHEN it is not present in the evidence manifest THEN generation fails with a clear error.",
+          "issue_type": "Story",
+          "story_points": 8,
+          "priority": "Highest",
+          "labels": [
+            "document",
+            "pdf",
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "parent_key": "SOWB-E3",
+          "client_ref": "SOWB-8",
+          "start_date": "2027-02-22",
+          "due_date": "2027-03-26"
+        },
+        "rationale": "Story SOWB-8 under SOWB-E3 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "Jira and Notion test-environment adapter",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-9.\n\nAs a synthetic delivery lead, I want a dry-run payload plan for TEST ONLY Jira and Notion placeholders, so that integration structure is validated without external writes.\n\nAcceptance Criteria:\n- GIVEN a dry-run payload plan WHEN it is validated in TEST ONLY mode THEN every call matches the tool schema and zero external writes occur.\n- GIVEN the adapter is asked to run live WHEN the test-only guard is absent THEN the operation is refused.",
+          "issue_type": "Story",
+          "story_points": 8,
+          "priority": "High",
+          "labels": [
+            "integration",
+            "test-only",
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "parent_key": "SOWB-E3",
+          "client_ref": "SOWB-9",
+          "start_date": "2027-02-22",
+          "due_date": "2027-03-26"
+        },
+        "rationale": "Story SOWB-9 under SOWB-E3 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "[M4] Production Readiness",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY epic. Objective: Evidence-backed readiness under synthetic constraints. Blueprint: SOWB-BLUEPRINT-001 v1.0.0.",
+          "issue_type": "Epic",
+          "priority": "High",
+          "labels": [
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "client_ref": "SOWB-E4",
+          "start_date": "2027-03-29",
+          "due_date": "2027-04-23"
+        },
+        "rationale": "Epic for M4 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "GDPR retention and data-minimisation controls",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-10.\n\nAs a synthetic DPO persona, I want test-only retention and minimisation controls, so that the synthetic processing record is coherent.\n\nAcceptance Criteria:\n- GIVEN synthetic personal data WHEN the test retention period elapses THEN data is purged or archived and an audit event is recorded.\n- GIVEN the synthetic processing record WHEN it is reviewed THEN the data inventory matches the synthetic DPO fixture.",
+          "issue_type": "Story",
+          "story_points": 5,
+          "priority": "High",
+          "labels": [
+            "compliance",
+            "retention",
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "parent_key": "SOWB-E4",
+          "client_ref": "SOWB-10",
+          "start_date": "2027-03-29",
+          "due_date": "2027-04-23"
+        },
+        "rationale": "Story SOWB-10 under SOWB-E4 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "Works Council consultation record",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-11.\n\nAs a synthetic delivery lead, I want a clearly labelled synthetic Works Council record, so that the demo never claims a real consultation.\n\nAcceptance Criteria:\n- GIVEN the synthetic consultation fixture WHEN consultation status is checked THEN the record carries the synthetic marker and makes no real-approval claim.\n- GIVEN the consultation record WHEN it is updated THEN its version and change are audited.",
+          "issue_type": "Story",
+          "story_points": 3,
+          "priority": "Medium",
+          "labels": [
+            "compliance",
+            "works-council",
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "parent_key": "SOWB-E4",
+          "client_ref": "SOWB-11",
+          "start_date": "2027-03-29",
+          "due_date": "2027-04-23"
+        },
+        "rationale": "Story SOWB-11 under SOWB-E4 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "Security and performance hardening",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-12.\n\nAs a synthetic delivery lead, I want the synthetic platform to meet its test security and latency profile, so that the acceptance pack has deterministic performance evidence.\n\nAcceptance Criteria:\n- GIVEN the synthetic test load profile WHEN the p95 API latency check runs THEN latency is at most 400 ms.\n- GIVEN the synthetic repository and test output WHEN the security scan runs THEN no critical vulnerability, secret, or live credential is present.",
+          "issue_type": "Story",
+          "story_points": 8,
+          "priority": "Highest",
+          "labels": [
+            "hardening",
+            "security",
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "parent_key": "SOWB-E4",
+          "client_ref": "SOWB-12",
+          "start_date": "2027-03-29",
+          "due_date": "2027-04-23"
+        },
+        "rationale": "Story SOWB-12 under SOWB-E4 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_jira_issue",
+        "arguments": {
+          "project_key": "SOWBTEST",
+          "summary": "Cutover, hypercare and acceptance pack",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-13.\n\nAs a synthetic delivery lead, I want an acceptance pack and cutover plan with a TEST ONLY notice, so that the final candidate can be reviewed deterministically.\n\nAcceptance Criteria:\n- GIVEN all prior synthetic stories are accepted WHEN the acceptance pack is assembled THEN it contains test results, open risks, synthetic confirmations, and a TEST ONLY notice.\n- GIVEN cutover is complete WHEN hypercare begins THEN the 30-day hypercare and 90-day warranty terms are visible.",
+          "issue_type": "Story",
+          "story_points": 5,
+          "priority": "High",
+          "labels": [
+            "acceptance",
+            "handover",
+            "scenario-b",
+            "synthetic-test-fixture"
+          ],
+          "parent_key": "SOWB-E4",
+          "client_ref": "SOWB-13",
+          "start_date": "2027-03-29",
+          "due_date": "2027-04-23"
+        },
+        "rationale": "Story SOWB-13 under SOWB-E4 in the TEST ONLY dry-run plan."
+      },
+      {
+        "tool": "create_notion_page",
+        "arguments": {
+          "title": "Scenario B Synthetic Engagement Summary - TEST ONLY",
+          "content_markdown": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL\n\n# Scenario B Synthetic Engagement Summary - TEST ONLY\n\nThis page is a dry-run payload fixture. No Notion API call has been made.\n\n## Fixed Blueprint\n\n- Id: SOWB-BLUEPRINT-001\n- Version: 1.0.0\n- SHA-256: a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd\n\n## Milestones\n\n- M1 Foundation and Discovery (3 weeks, 13 points)\n- M2 Core Case Management (4 weeks, 18 points)\n- M3 Document Automation and Integrations (5 weeks, 21 points)\n- M4 Compliance, Hardening and Acceptance (4 weeks, 21 points)\n\n## Commercial summary\n\n- Currency: USD\n- Total: USD 480,000\n- Payments: 6 (100%)\n- P1 Synthetic kick-off and test baseline: 10% / USD 48,000\n- P2 M1 Foundation acceptance: 15% / USD 72,000\n- P3 M2 Core case management acceptance: 20% / USD 96,000\n- P4 M3 Document automation and integrations acceptance: 20% / USD 96,000\n- P5 M4 Functional acceptance: 20% / USD 96,000\n- P6 Final handover and warranty start: 15% / USD 72,000\n\n## Compliance and confirmation status\n\n- All DPO, Compliance Lead, Works Council, liability-cap, and legal-review confirmations are SYNTHETIC TEST FIXTURES.\n- No real legal opinion, real approval, real customer, or real external write is represented.\n- A real human approval for the exact Workspace revision is still required before any controlled live run.\n\n## Test-environment guardrails\n\n- Environment: TEST ONLY\n- Dry-run: true\n- External writes: none",
+          "parent_page_id": "TEST-ONLY-NOTION-PARENT-PLACEHOLDER"
+        },
+        "rationale": "Create a TEST ONLY Notion page placeholder for the dry-run plan."
+      }
+    ]
+  }
+}

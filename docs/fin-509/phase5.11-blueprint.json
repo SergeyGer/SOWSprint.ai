@@ -1,0 +1,1149 @@
+{
+  "payload": {
+    "solution_overview": "A cloud-hosted (EU region) customer analytics platform for Nordwind Logistics that consolidates Salesforce account data and SAP shipment events into a PostgreSQL system of record and exposes aggregate-only operational metrics to warehouse and operations staff at six distribution centres through a React dashboard backed by a Python FastAPI service. A monthly close view reconciles figures to source systems to meet the 40% close-time reduction target, and adoption is measured in aggregate against the 150-of-200 target. Privacy by design is central: the reporting schema contains no employee identifiers, small-cell suppression prevents re-identification at single-site level, and RBAC plus append-only audit logging protect access. GDPR artefacts (ROPA, Art. 28 DPA, DSAR/erasure procedures, retention schedule) and an EU AI Act assessment with transparency and human-oversight controls for planning predictions are delivered as engineered, testable features. SLA, confidentiality, IP, warranty, liability, termination and governing-law schedules are produced as drafts for counsel review. Assumptions: team size is unspecified, so the plan assumes a team of about 5-6 engineers plus part-time compliance and legal support. Planning predictions are consumed from the client's planning model via a defined interface (no new ML model development is in the deliverables). Open items that need further input are the availability percentage and the AI Act risk classification; the liability caps are commercially confirmed for this synthetic demonstration with legal review pending. Each open parameter is modelled as an explicit configurable or flagged field rather than guessed.",
+    "architecture_style": "Modular monolith (FastAPI) with event-driven background workers for integrations, deployed as containers in an EU region",
+    "tech_stack": [
+      {
+        "layer": "frontend",
+        "technology": "React 18 + TypeScript + Vite, Apache ECharts, react-i18next",
+        "rationale": "Named in scope (React). TypeScript and ECharts give typed, testable, accessible-capable dashboards. i18next supports the EN/DE UI needed for German sites.",
+        "alternatives_considered": [
+          "Angular",
+          "Vue",
+          "Recharts"
+        ]
+      },
+      {
+        "layer": "backend",
+        "technology": "Python 3.12 + FastAPI, SQLAlchemy 2, Alembic, Pydantic v2",
+        "rationale": "Named in scope (FastAPI). Auto-generated OpenAPI contract enables contract testing. Alembic provides reversible migrations.",
+        "alternatives_considered": [
+          "Django REST Framework",
+          "Flask"
+        ]
+      },
+      {
+        "layer": "data",
+        "technology": "PostgreSQL 16 (managed, Multi-AZ, encrypted)",
+        "rationale": "Named in scope as system of record. Row-level security, schemas for raw/canonical/reporting separation, and point-in-time recovery.",
+        "alternatives_considered": [
+          "Dedicated warehouse (Snowflake/BigQuery) - rejected for cost and 12-week timeline"
+        ]
+      },
+      {
+        "layer": "integration",
+        "technology": "Background workers (Celery + Redis) with scheduled jobs; simple-salesforce / Salesforce Bulk API 2.0; SAP OData API client (fallback: scheduled file extract)",
+        "rationale": "Scope is silent on SAP interface. OData is the mainstream SAP-supported option. Celery gives retries, back-off and scheduling. Interface choice to be confirmed in INT-2 discovery.",
+        "alternatives_considered": [
+          "Airflow",
+          "SAP IDoc/RFC",
+          "Kafka Connect"
+        ]
+      },
+      {
+        "layer": "identity",
+        "technology": "OIDC against the client's existing identity provider, with RBAC enforced in FastAPI",
+        "rationale": "Avoids new credential stores, enables SSO for 200 staff and centralised joiner/leaver handling.",
+        "alternatives_considered": [
+          "Self-hosted Keycloak",
+          "Local username/password"
+        ]
+      },
+      {
+        "layer": "infrastructure",
+        "technology": "Docker, Terraform, AWS eu-central-1 (Frankfurt) with managed PostgreSQL, ECS Fargate and KMS; equivalent Azure EU region acceptable",
+        "rationale": "EU data residency for GDPR, mainstream and well supported, infrastructure as code for reproducible environments.",
+        "alternatives_considered": [
+          "Kubernetes (EKS)",
+          "Azure West Europe"
+        ]
+      },
+      {
+        "layer": "observability",
+        "technology": "OpenTelemetry, Prometheus, Grafana, Sentry, synthetic probes",
+        "rationale": "Needed to evidence SLA availability, integration freshness and alerting.",
+        "alternatives_considered": [
+          "Datadog",
+          "ELK"
+        ]
+      },
+      {
+        "layer": "quality",
+        "technology": "pytest, Playwright, k6, axe-core, OWASP ZAP, pip-audit, gitleaks, GitHub Actions",
+        "rationale": "Open, mainstream tooling that makes the acceptance criteria automatically verifiable in CI.",
+        "alternatives_considered": [
+          "Cypress",
+          "JMeter",
+          "GitLab CI"
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "name": "M1 - Foundation, Security and Audit Baseline",
+        "objective": "A deployed walking skeleton in EU-hosted dev/staging/prod with CI/CD, a migrated database schema, SSO login, role-based access control and audit logging. Demo: log in as each role and show enforced permissions and audit entries.",
+        "duration_weeks": 2,
+        "epics": [
+          {
+            "key": "PLAT",
+            "name": "Platform foundation",
+            "objective": "Reproducible EU-hosted environments, delivery pipeline and privacy-by-design database baseline.",
+            "stories": [
+              {
+                "key": "PLAT-1",
+                "title": "Provision EU-hosted environments with infrastructure as code",
+                "as_a": "DevOps engineer",
+                "i_want": "dev, staging and production provisioned from Terraform in an EU region",
+                "so_that": "environments are reproducible and meet data residency requirements",
+                "acceptance_criteria": [
+                  {
+                    "given": "the Terraform code is merged to main",
+                    "when": "terraform apply is run for dev, staging and prod",
+                    "then": "three isolated environments exist and an immediate terraform plan reports 0 changes"
+                  },
+                  {
+                    "given": "the environments are deployed",
+                    "when": "the cloud resource inventory is exported and checked by an automated script",
+                    "then": "100% of data-bearing resources (database, object storage, backups) are in EU regions, the database is encrypted at rest with KMS-managed keys and TLS 1.2 or higher is enforced on all public endpoints"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "Highest",
+                "labels": [
+                  "infrastructure",
+                  "gdpr"
+                ],
+                "depends_on": []
+              },
+              {
+                "key": "PLAT-2",
+                "title": "CI/CD pipeline with quality gates",
+                "as_a": "Developer",
+                "i_want": "an automated build, test and deploy pipeline",
+                "so_that": "every change is verified and deployed consistently",
+                "acceptance_criteria": [
+                  {
+                    "given": "a pull request is opened against main",
+                    "when": "the pipeline runs",
+                    "then": "lint, unit tests and container build execute, backend line coverage is at least 80%, and merge is blocked if any step fails"
+                  },
+                  {
+                    "given": "a commit is merged to main",
+                    "when": "the pipeline completes",
+                    "then": "the build is deployed to staging within 15 minutes and a smoke test on GET /health returns HTTP 200"
+                  }
+                ],
+                "story_points": 3,
+                "priority": "Highest",
+                "labels": [
+                  "devops"
+                ],
+                "depends_on": [
+                  "PLAT-1"
+                ]
+              },
+              {
+                "key": "PLAT-3",
+                "title": "PostgreSQL baseline schema with raw, canonical and reporting separation",
+                "as_a": "Backend developer",
+                "i_want": "versioned migrations that create separate schemas for raw, canonical and reporting data",
+                "so_that": "reporting structurally cannot expose individual-level data",
+                "acceptance_criteria": [
+                  {
+                    "given": "an empty PostgreSQL database",
+                    "when": "alembic upgrade head is executed and then each migration is downgraded by one step in a test run",
+                    "then": "all commands exit with code 0 and the tables accounts, sites, shipment_events, daily_site_metrics, predictions and audit_log exist after upgrade"
+                  },
+                  {
+                    "given": "the migrated reporting schema",
+                    "when": "an automated schema test scans all column names and comments against a deny-list (employee_id, staff_id, user_id, worker_name, badge_number)",
+                    "then": "0 matches are found and the CI job fails if any are introduced"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "Highest",
+                "labels": [
+                  "data",
+                  "gdpr"
+                ],
+                "depends_on": [
+                  "PLAT-1"
+                ]
+              }
+            ]
+          },
+          {
+            "key": "SEC",
+            "name": "Access control and audit",
+            "objective": "Authenticated, role-restricted access and tamper-resistant audit logging.",
+            "stories": [
+              {
+                "key": "SEC-1",
+                "title": "OIDC authentication and role-based access control",
+                "as_a": "Operations administrator",
+                "i_want": "users to sign in via SSO and receive permissions according to their role and site",
+                "so_that": "staff only see data they are entitled to",
+                "acceptance_criteria": [
+                  {
+                    "given": "a request without a valid bearer token or with an expired token",
+                    "when": "any /api/v1 endpoint other than /health is called",
+                    "then": "the API returns HTTP 401 and no data in the body"
+                  },
+                  {
+                    "given": "a user with role warehouse_viewer assigned to site A",
+                    "when": "they call GET /api/v1/admin/users or request metrics for site B",
+                    "then": "the API returns HTTP 403 in both cases"
+                  },
+                  {
+                    "given": "roles warehouse_viewer, operations_analyst, admin and auditor are defined in a permission matrix",
+                    "when": "the automated RBAC test suite runs every endpoint for every role",
+                    "then": "100% of matrix cells (allowed or denied) match the documented matrix"
+                  }
+                ],
+                "story_points": 8,
+                "priority": "Highest",
+                "labels": [
+                  "security",
+                  "rbac"
+                ],
+                "depends_on": [
+                  "PLAT-2",
+                  "PLAT-3"
+                ]
+              },
+              {
+                "key": "SEC-2",
+                "title": "Append-only audit logging",
+                "as_a": "Auditor",
+                "i_want": "security-relevant actions recorded in a tamper-resistant log",
+                "so_that": "access and changes to data can be evidenced for GDPR and financial reporting controls",
+                "acceptance_criteria": [
+                  {
+                    "given": "an authenticated user",
+                    "when": "they log in, export a report, change a role, or trigger a data subject request",
+                    "then": "within 1 second a row is written to audit_log with UTC timestamp, pseudonymous actor ID, action, resource, outcome and request ID"
+                  },
+                  {
+                    "given": "the application database role",
+                    "when": "an UPDATE or DELETE statement is executed against audit_log",
+                    "then": "PostgreSQL returns a permission-denied error and the row is unchanged"
+                  },
+                  {
+                    "given": "a user with role auditor",
+                    "when": "they call GET /api/v1/audit-events with a date filter",
+                    "then": "only events in that range are returned, and a user without the auditor role receives HTTP 403"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "security",
+                  "audit",
+                  "gdpr"
+                ],
+                "depends_on": [
+                  "SEC-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "M2 - Salesforce and SAP Data Integration",
+        "objective": "Automated, monitored, reconciled ingestion of Salesforce account data and SAP shipment events into PostgreSQL. Demo: run both syncs against client sandboxes, show reconciliation report and a failure alert.",
+        "duration_weeks": 3,
+        "epics": [
+          {
+            "key": "INT",
+            "name": "System integrations",
+            "objective": "Reliable, idempotent and observable data pipelines from Salesforce and SAP.",
+            "stories": [
+              {
+                "key": "INT-5",
+                "title": "Canonical data model and field allow-list",
+                "as_a": "Data owner at Nordwind",
+                "i_want": "an approved mapping from Salesforce and SAP fields to the canonical model",
+                "so_that": "only necessary data is stored and its meaning is agreed",
+                "acceptance_criteria": [
+                  {
+                    "given": "a mapping specification signed off by the client data owner",
+                    "when": "the transformation runs on a sample of 500 Salesforce accounts and 1,000 SAP events",
+                    "then": "100% of records are either mapped to the canonical schema or rejected with a stored reason code"
+                  },
+                  {
+                    "given": "a source payload containing fields that are not on the approved allow-list",
+                    "when": "the record is persisted",
+                    "then": "the non-allow-listed fields are absent from every database table, verified by an automated test"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "Highest",
+                "labels": [
+                  "data",
+                  "gdpr"
+                ],
+                "depends_on": [
+                  "PLAT-3"
+                ]
+              },
+              {
+                "key": "INT-1",
+                "title": "Salesforce account data synchronisation",
+                "as_a": "Operations analyst",
+                "i_want": "Salesforce account data synchronised into the platform every night",
+                "so_that": "account-level aggregates are available without manual consolidation",
+                "acceptance_criteria": [
+                  {
+                    "given": "valid OAuth connected-app credentials stored in the secrets manager",
+                    "when": "the nightly sync runs at 02:00 CET against the Salesforce sandbox",
+                    "then": "all Account records modified since the last watermark are upserted and the run record shows a record count equal to the count returned by a direct Salesforce query"
+                  },
+                  {
+                    "given": "Salesforce returns HTTP 503 or a rate-limit error",
+                    "when": "the sync runs",
+                    "then": "it retries up to 5 times with exponential back-off, and if it still fails the watermark is not advanced and an alert is raised"
+                  },
+                  {
+                    "given": "the sync has completed twice with unchanged source data",
+                    "when": "row counts and checksums are compared between runs",
+                    "then": "they are identical (idempotent)"
+                  }
+                ],
+                "story_points": 8,
+                "priority": "Highest",
+                "labels": [
+                  "integration",
+                  "salesforce"
+                ],
+                "depends_on": [
+                  "INT-5"
+                ]
+              },
+              {
+                "key": "INT-2",
+                "title": "SAP shipment event ingestion",
+                "as_a": "Operations analyst",
+                "i_want": "SAP shipment events ingested near real time for all six distribution centres",
+                "so_that": "operational metrics reflect current shipment activity",
+                "acceptance_criteria": [
+                  {
+                    "given": "the SAP sandbox interface agreed in discovery (OData, or scheduled file extract as fallback)",
+                    "when": "the ingestion job runs every 15 minutes",
+                    "then": "in a test of 1,000 events at least 95% appear in shipment_events within 20 minutes of source creation"
+                  },
+                  {
+                    "given": "the same SAP event ID is delivered twice",
+                    "when": "it is ingested",
+                    "then": "exactly one row exists for that event ID"
+                  },
+                  {
+                    "given": "a malformed event that fails schema validation",
+                    "when": "it is ingested",
+                    "then": "it is written to the dead-letter table with a reason code, and processing of the remaining events in the batch continues"
+                  },
+                  {
+                    "given": "12 months of historical events for six sites",
+                    "when": "the backfill job is run",
+                    "then": "it completes within 4 hours and per-site row counts match the source extract"
+                  }
+                ],
+                "story_points": 13,
+                "priority": "Highest",
+                "labels": [
+                  "integration",
+                  "sap"
+                ],
+                "depends_on": [
+                  "INT-5"
+                ]
+              },
+              {
+                "key": "INT-3",
+                "title": "Source-to-platform reconciliation",
+                "as_a": "Finance controller",
+                "i_want": "automated reconciliation between source systems and the platform",
+                "so_that": "monthly close figures can be trusted",
+                "acceptance_criteria": [
+                  {
+                    "given": "a closed calendar month",
+                    "when": "the reconciliation job runs",
+                    "then": "per-site shipment counts in PostgreSQL match the SAP extract with 0 variance, or a report lists every variance by source record ID"
+                  },
+                  {
+                    "given": "a variance is detected",
+                    "when": "reconciliation completes",
+                    "then": "the month is flagged reconciled=false and any export for that month carries a visible 'unreconciled' marker"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "integration",
+                  "financial-reporting"
+                ],
+                "depends_on": [
+                  "INT-1",
+                  "INT-2"
+                ]
+              },
+              {
+                "key": "INT-4",
+                "title": "Integration monitoring and alerting",
+                "as_a": "Support engineer",
+                "i_want": "alerts and freshness indicators for each integration",
+                "so_that": "failures are detected before they affect reporting",
+                "acceptance_criteria": [
+                  {
+                    "given": "an integration job fails",
+                    "when": "the failure is recorded",
+                    "then": "an alert with job name, error summary and run ID is delivered to the configured email or Teams channel within 5 minutes"
+                  },
+                  {
+                    "given": "the Grafana operations dashboard",
+                    "when": "it is opened",
+                    "then": "it shows last successful sync timestamp, last run duration and dead-letter count per integration"
+                  }
+                ],
+                "story_points": 3,
+                "priority": "Medium",
+                "labels": [
+                  "observability",
+                  "integration"
+                ],
+                "depends_on": [
+                  "INT-1",
+                  "INT-2"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "M3 - Aggregate Metrics, Dashboard and Monthly Close",
+        "objective": "Staff can use the React dashboard to view aggregate-only operational metrics for their sites and run a reconciled monthly close report. Demo: end-to-end use by a warehouse viewer and an operations analyst, including small-cell suppression.",
+        "duration_weeks": 3,
+        "epics": [
+          {
+            "key": "MET",
+            "name": "Aggregate metrics and monthly close",
+            "objective": "Compute and serve aggregate operational metrics that cannot identify individuals, and support the monthly close.",
+            "stories": [
+              {
+                "key": "MET-1",
+                "title": "Aggregate operational metrics API",
+                "as_a": "Operations analyst",
+                "i_want": "an API serving aggregate metrics by site and period",
+                "so_that": "dashboards and reports use one governed source of truth",
+                "acceptance_criteria": [
+                  {
+                    "given": "12 months of loaded data for six sites",
+                    "when": "GET /api/v1/metrics is called with site, from, to and granularity (day, week, month) parameters",
+                    "then": "the response validates against the published OpenAPI schema and includes shipments processed, on-time delivery rate and average dwell time"
+                  },
+                  {
+                    "given": "a fixture dataset with hand-calculated expected values",
+                    "when": "the metrics are computed",
+                    "then": "every returned value equals the expected value to 2 decimal places"
+                  },
+                  {
+                    "given": "50 concurrent users calling the endpoint for 10 minutes",
+                    "when": "response times are measured",
+                    "then": "p95 latency is at most 800 ms"
+                  }
+                ],
+                "story_points": 8,
+                "priority": "Highest",
+                "labels": [
+                  "backend",
+                  "metrics"
+                ],
+                "depends_on": [
+                  "INT-2",
+                  "SEC-1"
+                ]
+              },
+              {
+                "key": "MET-2",
+                "title": "Small-cell suppression and no-individual-identification guard",
+                "as_a": "Data protection officer",
+                "i_want": "metrics suppressed where they could identify individual staff",
+                "so_that": "the platform never identifies an individual employee, including at single-site level",
+                "acceptance_criteria": [
+                  {
+                    "given": "a metric cell derived from fewer than 5 distinct underlying records or staff (threshold configurable, default 5, to be confirmed by DPO)",
+                    "when": "the API returns the cell",
+                    "then": "the value is null and suppressed=true is set"
+                  },
+                  {
+                    "given": "a fixture where a suppressed site value could be derived by subtracting visible sites from a visible total",
+                    "when": "the API response is generated",
+                    "then": "secondary suppression is applied so the suppressed value cannot be derived, verified by an automated test"
+                  },
+                  {
+                    "given": "all API response schemas and export templates",
+                    "when": "an automated scan checks field names and values for employee identifiers",
+                    "then": "0 identifiers are found and CI fails if one is added"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "Highest",
+                "labels": [
+                  "gdpr",
+                  "privacy",
+                  "metrics"
+                ],
+                "depends_on": [
+                  "MET-1"
+                ]
+              },
+              {
+                "key": "MET-3",
+                "title": "Monthly close report",
+                "as_a": "Finance controller",
+                "i_want": "a reconciled monthly close report generated from the platform",
+                "so_that": "the close is faster than the current manual consolidation",
+                "acceptance_criteria": [
+                  {
+                    "given": "a month with reconciled=true",
+                    "when": "an operations analyst requests the monthly close report",
+                    "then": "the report is generated in under 60 seconds with shipment totals per site and account-level aggregates"
+                  },
+                  {
+                    "given": "the baseline close duration measured in working days and signed off by the client before go-live",
+                    "when": "each close is run on the platform",
+                    "then": "close_started_at and close_completed_at are recorded so the percentage reduction against the 40% target can be calculated"
+                  },
+                  {
+                    "given": "a month with reconciled=false",
+                    "when": "the report is requested",
+                    "then": "it is produced with a visible 'unreconciled' banner and the unreconciled variances are listed"
+                  }
+                ],
+                "story_points": 8,
+                "priority": "High",
+                "labels": [
+                  "financial-reporting",
+                  "backend"
+                ],
+                "depends_on": [
+                  "MET-2",
+                  "INT-3",
+                  "INT-1"
+                ]
+              }
+            ]
+          },
+          {
+            "key": "DASH",
+            "name": "React analytics dashboard",
+            "objective": "An accessible, bilingual dashboard for warehouse and operations staff.",
+            "stories": [
+              {
+                "key": "DASH-1",
+                "title": "Application shell with SSO and role-based navigation",
+                "as_a": "Warehouse staff member",
+                "i_want": "to sign in once and see only the sections I am permitted to use",
+                "so_that": "the tool is simple and secure",
+                "acceptance_criteria": [
+                  {
+                    "given": "a signed-in user with role warehouse_viewer",
+                    "when": "the navigation renders",
+                    "then": "only the menu items permitted for that role are shown, and navigating directly to a forbidden URL shows a 403 page"
+                  },
+                  {
+                    "given": "an access token that has expired",
+                    "when": "the user performs any action",
+                    "then": "they are redirected to the login page within 5 seconds and no previously loaded data remains in browser storage"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "Highest",
+                "labels": [
+                  "frontend",
+                  "rbac"
+                ],
+                "depends_on": [
+                  "SEC-1"
+                ]
+              },
+              {
+                "key": "DASH-2",
+                "title": "Operational metrics dashboard",
+                "as_a": "Operations staff member",
+                "i_want": "charts of aggregate metrics with site and date filters",
+                "so_that": "I have a shared view of operational performance",
+                "acceptance_criteria": [
+                  {
+                    "given": "a warehouse_viewer assigned to one site",
+                    "when": "they open the dashboard",
+                    "then": "only that site's metrics are displayed and no site selector for other sites is shown"
+                  },
+                  {
+                    "given": "an operations_analyst",
+                    "when": "they filter by any of the six sites and a date range of up to 12 months",
+                    "then": "charts update and the p95 time to render over a 10 Mbps connection is at most 3 seconds"
+                  },
+                  {
+                    "given": "a metric returned with suppressed=true",
+                    "when": "it is displayed",
+                    "then": "the UI shows the label 'Suppressed: fewer than 5 records' instead of a zero or blank"
+                  }
+                ],
+                "story_points": 8,
+                "priority": "Highest",
+                "labels": [
+                  "frontend",
+                  "metrics"
+                ],
+                "depends_on": [
+                  "DASH-1",
+                  "MET-2"
+                ]
+              },
+              {
+                "key": "DASH-3",
+                "title": "Monthly close view and export",
+                "as_a": "Finance controller",
+                "i_want": "to view and export the monthly close report from the dashboard",
+                "so_that": "I can complete the close without manual spreadsheet consolidation",
+                "acceptance_criteria": [
+                  {
+                    "given": "a generated monthly close report",
+                    "when": "the user clicks Export",
+                    "then": "CSV and XLSX files are downloaded whose totals are identical to the on-screen totals"
+                  },
+                  {
+                    "given": "any export action",
+                    "when": "it completes",
+                    "then": "an audit_log entry is created with actor, report ID, format and timestamp"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "frontend",
+                  "financial-reporting"
+                ],
+                "depends_on": [
+                  "DASH-1",
+                  "MET-3",
+                  "SEC-2"
+                ]
+              },
+              {
+                "key": "DASH-4",
+                "title": "Accessibility and German/English localisation",
+                "as_a": "Warehouse staff member",
+                "i_want": "the dashboard in German or English and usable with assistive technology",
+                "so_that": "all 200 staff can adopt it",
+                "acceptance_criteria": [
+                  {
+                    "given": "each dashboard page",
+                    "when": "axe-core is run in CI",
+                    "then": "0 critical or serious violations are reported"
+                  },
+                  {
+                    "given": "the locale is switched to German",
+                    "when": "all pages are rendered in an automated test",
+                    "then": "100% of UI strings come from the translation catalogue and no missing-key warnings occur"
+                  }
+                ],
+                "story_points": 3,
+                "priority": "Medium",
+                "labels": [
+                  "frontend",
+                  "accessibility",
+                  "i18n"
+                ],
+                "depends_on": [
+                  "DASH-2"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "M4 - GDPR and EU AI Act Compliance Controls",
+        "objective": "Documented and technically enforced GDPR processes plus an AI Act assessment, with transparency and human oversight for planning predictions. Demo: execute a DSAR export and erasure, run the retention purge, and walk through a prediction review.",
+        "duration_weeks": 2,
+        "epics": [
+          {
+            "key": "GDPR",
+            "name": "GDPR compliance",
+            "objective": "Evidence-ready GDPR documentation and working data subject rights and retention mechanisms.",
+            "stories": [
+              {
+                "key": "GDPR-1",
+                "title": "Records of processing activities (Art. 30)",
+                "as_a": "Data protection officer",
+                "i_want": "a complete register of processing activities",
+                "so_that": "Nordwind can demonstrate accountability to a supervisory authority",
+                "acceptance_criteria": [
+                  {
+                    "given": "the platform's processing activities (Salesforce sync, SAP ingestion, audit logging, usage and adoption analytics, planning predictions)",
+                    "when": "the register is reviewed",
+                    "then": "each activity has an entry with purpose, data categories, data subject categories, recipients, third-country transfers (or 'none'), retention period and security measures"
+                  },
+                  {
+                    "given": "the register is complete",
+                    "when": "it is submitted for approval",
+                    "then": "a versioned document is stored in the repository and approval by the named client DPO is recorded"
+                  }
+                ],
+                "story_points": 3,
+                "priority": "High",
+                "labels": [
+                  "gdpr",
+                  "documentation"
+                ],
+                "depends_on": [
+                  "INT-5"
+                ]
+              },
+              {
+                "key": "GDPR-2",
+                "title": "Data subject access and erasure procedures",
+                "as_a": "Data protection officer",
+                "i_want": "documented procedures and tooling to fulfil access and erasure requests",
+                "so_that": "data subject rights are met within the statutory one month",
+                "acceptance_criteria": [
+                  {
+                    "given": "a verified access request for a data subject",
+                    "when": "an admin triggers the export",
+                    "then": "a machine-readable JSON or CSV bundle of all personal data held about that subject is produced within 5 minutes and the action is audit-logged"
+                  },
+                  {
+                    "given": "a verified erasure request with no legal retention obligation",
+                    "when": "the erasure is executed",
+                    "then": "queries across all schemas for the subject return 0 identifying rows, audit_log retains only a pseudonymous reference, and backup expiry (maximum 35 days) is documented"
+                  },
+                  {
+                    "given": "the procedure document",
+                    "when": "it is reviewed",
+                    "then": "it defines the one-month response deadline, identity verification steps, owner role and escalation path"
+                  }
+                ],
+                "story_points": 8,
+                "priority": "High",
+                "labels": [
+                  "gdpr",
+                  "backend"
+                ],
+                "depends_on": [
+                  "SEC-2",
+                  "INT-5"
+                ]
+              },
+              {
+                "key": "GDPR-3",
+                "title": "Retention schedule and automated purge",
+                "as_a": "Data protection officer",
+                "i_want": "a documented retention schedule enforced by an automated job",
+                "so_that": "data is not kept longer than necessary",
+                "acceptance_criteria": [
+                  {
+                    "given": "the retention schedule",
+                    "when": "it is reviewed",
+                    "then": "every data category (accounts, shipment events, metrics, predictions, audit logs, usage events) has a retention period, rationale and deletion method"
+                  },
+                  {
+                    "given": "a test fixture with one record 1 day past its retention date and one 1 day before",
+                    "when": "the daily purge job runs",
+                    "then": "the expired record is deleted, the other is retained, and the run log records the number of deleted rows per table"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "gdpr",
+                  "backend"
+                ],
+                "depends_on": [
+                  "GDPR-1"
+                ]
+              },
+              {
+                "key": "GDPR-4",
+                "title": "Article 28 data processing agreement",
+                "as_a": "Legal counsel for Nordwind",
+                "i_want": "a data processing agreement meeting Art. 28 GDPR",
+                "so_that": "the processor relationship is lawful before personal data is processed",
+                "acceptance_criteria": [
+                  {
+                    "given": "the DPA draft",
+                    "when": "it is checked against the Art. 28(3)(a)-(h) checklist",
+                    "then": "all 8 required elements are present and mapped to clause numbers"
+                  },
+                  {
+                    "given": "the DPA draft",
+                    "when": "it is issued for review",
+                    "then": "it includes a sub-processor list, a technical and organisational measures annex consistent with the NFRs, and its status 'ready for signature' is recorded after both legal teams have commented"
+                  }
+                ],
+                "story_points": 3,
+                "priority": "High",
+                "labels": [
+                  "gdpr",
+                  "legal"
+                ],
+                "depends_on": [
+                  "GDPR-1"
+                ]
+              }
+            ]
+          },
+          {
+            "key": "AI",
+            "name": "EU AI Act compliance for planning predictions",
+            "objective": "Classify the planning model and implement transparency and human oversight.",
+            "stories": [
+              {
+                "key": "AI-1",
+                "title": "EU AI Act risk classification and obligations assessment",
+                "as_a": "Compliance officer",
+                "i_want": "a documented risk classification and obligations assessment of the planning model",
+                "so_that": "Nordwind knows which AI Act obligations apply and can close gaps",
+                "acceptance_criteria": [
+                  {
+                    "given": "the planning prediction use case and its inputs and outputs",
+                    "when": "the assessment is completed",
+                    "then": "it records a classification (prohibited, high-risk, limited or minimal risk) with written reasoning, including analysis against Annex III point 4 (employment and workers management)"
+                  },
+                  {
+                    "given": "the assessment concludes high-risk",
+                    "when": "it is reviewed",
+                    "then": "it contains a gap analysis against Articles 9-15 with an owner and due date for each gap, and a sign-off by the client's compliance lead is recorded"
+                  },
+                  {
+                    "given": "the assessment",
+                    "when": "it is reviewed",
+                    "then": "it documents transparency and human oversight measures and cross-references stories AI-2 and AI-3"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "ai-act",
+                  "documentation"
+                ],
+                "depends_on": [
+                  "GDPR-1"
+                ]
+              },
+              {
+                "key": "AI-2",
+                "title": "Transparency labelling of planning predictions",
+                "as_a": "Operations planner",
+                "i_want": "predictions clearly identified as AI-generated with key metadata",
+                "so_that": "I understand their nature and limits before relying on them",
+                "acceptance_criteria": [
+                  {
+                    "given": "any planning prediction displayed in the dashboard",
+                    "when": "it is rendered",
+                    "then": "it shows the label 'AI-generated prediction', model version, generated-at timestamp, prediction interval and a link to a plain-language description of the model's purpose and limitations"
+                  },
+                  {
+                    "given": "any API response containing predictions",
+                    "when": "a contract test validates it",
+                    "then": "the fields model_version, generated_at and prediction_interval are present in 100% of items"
+                  }
+                ],
+                "story_points": 3,
+                "priority": "High",
+                "labels": [
+                  "ai-act",
+                  "frontend",
+                  "backend"
+                ],
+                "depends_on": [
+                  "AI-1",
+                  "DASH-2"
+                ]
+              },
+              {
+                "key": "AI-3",
+                "title": "Human oversight workflow for predictions",
+                "as_a": "Operations planner",
+                "i_want": "to accept, modify or reject each prediction before it is used in a plan",
+                "so_that": "a human remains accountable for planning decisions",
+                "acceptance_criteria": [
+                  {
+                    "given": "a pending prediction",
+                    "when": "a planner accepts, modifies or rejects it",
+                    "then": "the decision is stored with timestamp and role, and a modification or rejection requires a reason of at least 10 characters"
+                  },
+                  {
+                    "given": "a prediction that has not been reviewed",
+                    "when": "a planning export is requested",
+                    "then": "the prediction is excluded or marked 'unreviewed' and cannot appear as an approved figure"
+                  },
+                  {
+                    "given": "the predictions table",
+                    "when": "the automated schema test runs",
+                    "then": "it contains no individual-level keys (staff or employee identifiers), as predictions are aggregate only"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "ai-act",
+                  "backend",
+                  "frontend"
+                ],
+                "depends_on": [
+                  "AI-2",
+                  "SEC-2"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "M5 - Hardening, SLA, Adoption and Go-Live",
+        "objective": "A production-ready platform verified for performance, security and availability, with adoption measurement, contractual schedules and a completed rollout to all six distribution centres. Demo: UAT sign-off and live production go-live.",
+        "duration_weeks": 2,
+        "epics": [
+          {
+            "key": "REL",
+            "name": "Release readiness and rollout",
+            "objective": "Verify non-functional targets, define service levels and roll out to users.",
+            "stories": [
+              {
+                "key": "REL-1",
+                "title": "Performance and load testing",
+                "as_a": "Product owner",
+                "i_want": "evidence that the platform handles peak usage",
+                "so_that": "all 200 staff can use it concurrently without degradation",
+                "acceptance_criteria": [
+                  {
+                    "given": "staging loaded with 12 months of data",
+                    "when": "a k6 test runs 100 concurrent users for 30 minutes",
+                    "then": "p95 API latency is at most 800 ms and the error rate is below 0.5%"
+                  },
+                  {
+                    "given": "the nightly Salesforce sync and SAP ingestion running during the load test",
+                    "when": "dashboard requests are measured",
+                    "then": "p95 latency is at most 1,000 ms"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "performance",
+                  "qa"
+                ],
+                "depends_on": [
+                  "DASH-3",
+                  "MET-3"
+                ]
+              },
+              {
+                "key": "REL-2",
+                "title": "Security verification",
+                "as_a": "Security officer",
+                "i_want": "automated and manual security checks before go-live",
+                "so_that": "known vulnerabilities are not released",
+                "acceptance_criteria": [
+                  {
+                    "given": "the staging environment",
+                    "when": "an OWASP ZAP baseline scan and pip-audit/npm audit are run",
+                    "then": "0 unresolved critical or high findings remain"
+                  },
+                  {
+                    "given": "the repository and its full history",
+                    "when": "gitleaks is run",
+                    "then": "0 secrets are detected"
+                  }
+                ],
+                "story_points": 3,
+                "priority": "High",
+                "labels": [
+                  "security",
+                  "qa"
+                ],
+                "depends_on": [
+                  "DASH-3",
+                  "GDPR-2"
+                ]
+              },
+              {
+                "key": "REL-3",
+                "title": "Service level agreement and availability monitoring",
+                "as_a": "Client sponsor",
+                "i_want": "an SLA with a measured availability target",
+                "so_that": "service levels are contractually defined and verifiable",
+                "acceptance_criteria": [
+                  {
+                    "given": "the availability percentage confirmed by the client (a 99.5% monthly target is proposed as a starting point until confirmed)",
+                    "when": "the SLA is drafted",
+                    "then": "it states the target, measurement method, exclusions, support hours, incident response times and remedies, and no figure is left blank"
+                  },
+                  {
+                    "given": "a synthetic probe checking the application every 60 seconds",
+                    "when": "3 consecutive probes fail",
+                    "then": "an alert is sent within 5 minutes and the downtime is included in the monthly availability figure shown on the operations dashboard"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "sla",
+                  "observability",
+                  "legal"
+                ],
+                "depends_on": [
+                  "INT-4"
+                ]
+              },
+              {
+                "key": "REL-4",
+                "title": "Aggregate adoption measurement",
+                "as_a": "Programme sponsor",
+                "i_want": "adoption reported in aggregate against the 150-of-200 target",
+                "so_that": "success can be measured without monitoring individuals",
+                "acceptance_criteria": [
+                  {
+                    "given": "usage events recorded as pseudonymous logins",
+                    "when": "the adoption report is generated",
+                    "then": "it shows the monthly count of distinct active users (at least 1 login) per site and in total against the target of 150 of 200, with no user-level rows"
+                  },
+                  {
+                    "given": "usage analytics are to be enabled in production",
+                    "when": "the go-live checklist is completed",
+                    "then": "where co-determination law applies, a documented Works Council agreement or an applicable conciliation-committee decision is attached; where co-determination law does not apply, a documented and legally reviewed justification is attached; until the applicable confirmation is provided, usage analytics remain disabled in production; and the processing is listed in the ROPA"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "Medium",
+                "labels": [
+                  "adoption",
+                  "gdpr",
+                  "employment-data"
+                ],
+                "depends_on": [
+                  "MET-2",
+                  "GDPR-1"
+                ]
+              },
+              {
+                "key": "REL-5",
+                "title": "Contractual schedules for review by counsel",
+                "as_a": "Client legal counsel",
+                "i_want": "draft schedules for confidentiality, IP, warranty, liability, termination and governing law",
+                "so_that": "the agreement is complete before go-live",
+                "acceptance_criteria": [
+                  {
+                    "given": "the list of contractual deliverables",
+                    "when": "the pack is compiled",
+                    "then": "it contains a separate clause or schedule for each of confidentiality, IP assignment, warranty, limitation of liability, termination rights and governing law"
+                  },
+                  {
+                    "given": "the liability caps and governing law addressed in this revision",
+                    "when": "the pack is issued",
+                    "then": "Schedule 5 shows commercial confirmation status confirmed by synthetic owner, legal review status pending and signature eligibility blocked until mandatory conditions met; German law and the courts of Berlin are shown as confirmed demo parameters subject to mandatory law and qualified legal review; and the pack is marked as requiring review by qualified counsel"
+                  }
+                ],
+                "story_points": 3,
+                "priority": "Medium",
+                "labels": [
+                  "legal",
+                  "documentation"
+                ],
+                "depends_on": [
+                  "GDPR-4"
+                ]
+              },
+              {
+                "key": "REL-6",
+                "title": "UAT, training and production rollout to six distribution centres",
+                "as_a": "Programme sponsor",
+                "i_want": "verified acceptance and trained users at every site",
+                "so_that": "the platform goes live and reaches the adoption target",
+                "acceptance_criteria": [
+                  {
+                    "given": "a UAT script of at least 30 test cases mapped to the stories",
+                    "when": "client users at all six distribution centres execute it",
+                    "then": "100% of Highest and High priority cases pass and 0 Severity 1 or 2 defects are open"
+                  },
+                  {
+                    "given": "one training session is scheduled per distribution centre",
+                    "when": "all six have been delivered",
+                    "then": "attendance is recorded per site in aggregate and a quick-start guide in German and English is published"
+                  },
+                  {
+                    "given": "the production deployment",
+                    "when": "the go-live runbook is executed",
+                    "then": "a rollback rehearsal on staging has been completed within 30 minutes and the production smoke test passes"
+                  }
+                ],
+                "story_points": 8,
+                "priority": "Highest",
+                "labels": [
+                  "uat",
+                  "rollout"
+                ],
+                "depends_on": [
+                  "REL-1",
+                  "REL-2",
+                  "REL-3",
+                  "REL-4",
+                  "AI-3",
+                  "DASH-4"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "non_functional_requirements": [
+      "GDPR: all personal data hosted and backed up only in EU regions; encryption at rest (AES-256 via KMS) and in transit (TLS 1.2 or higher); data minimisation enforced through a field allow-list.",
+      "GDPR: reporting is limited to aggregate operational metrics; no report, API or export may identify an individual employee; small-cell suppression with a default threshold of 5 applies to every aggregate.",
+      "Employment data: usage and adoption analytics use pseudonymous identifiers, are reported only in aggregate, and remain disabled in production until a documented Works Council agreement or an applicable conciliation-committee decision, or a documented and legally reviewed justification that co-determination does not apply, is in place.",
+      "EU AI Act: planning predictions carry transparency metadata (model version, timestamp, interval) and require human review before use in plans; the risk classification is documented and re-assessed if the model or its use changes.",
+      "Financial reporting: monthly close figures are reconciled to source systems with 0 unexplained variance, and all exports are audit-logged and reproducible for a given period.",
+      "Security: RBAC with least privilege, SSO via OIDC, secrets in a managed secrets store, and 0 unresolved critical or high vulnerabilities at release.",
+      "Auditability: append-only audit log for authentication, exports, role changes and data subject requests, retained according to the approved retention schedule.",
+      "Availability: monthly availability target to be confirmed by the client (99.5% proposed) and measured by 60-second synthetic probes; RPO of 15 minutes or less (point-in-time recovery) and RTO of 4 hours or less.",
+      "Performance: p95 API latency of 800 ms or less at 100 concurrent users; dashboard p95 render time of 3 seconds or less for 12 months of data.",
+      "Accessibility and localisation: WCAG 2.1 AA with 0 critical or serious axe-core violations; German and English UI.",
+      "Maintainability: backend line coverage of at least 80%, OpenAPI contract published, infrastructure fully defined as code."
+    ],
+    "definition_of_done": [
+      "All acceptance criteria of the story pass in an automated test or are verified in a documented manual test with evidence attached.",
+      "Code is peer-reviewed, merged to main through CI with all quality gates green, and deployed to staging.",
+      "No new critical or high security findings; the schema deny-list and no-identifier scans pass.",
+      "Relevant documentation (API docs, runbooks, compliance artefacts) is updated and versioned in the repository.",
+      "Audit logging is in place for any new security-relevant action.",
+      "The product owner has accepted the story in the milestone demo."
+    ],
+    "estimated_total_points": 163,
+    "estimated_duration_weeks": 12
+  },
+  "change_validation": {
+    "ok": true,
+    "checks": {
+      "baseline_sha_known": true,
+      "only_allowed_paths_changed": true,
+      "story_points_unchanged": true,
+      "dependencies_unchanged": true,
+      "solution_overview_only_owner_sync": true,
+      "definition_of_done_unchanged": true,
+      "estimated_totals_unchanged": true
+    },
+    "baseline_sha256": "e456fe3bc03d8830156e1df0f9c29433f69f233b5b76b93ad283a4a7b91818b2",
+    "candidate_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+    "changed_paths": [
+      "milestones[4].epics[0].stories[3].acceptance_criteria[1].then",
+      "milestones[4].epics[0].stories[4].acceptance_criteria[1].given",
+      "milestones[4].epics[0].stories[4].acceptance_criteria[1].then",
+      "non_functional_requirements[2]",
+      "solution_overview"
+    ],
+    "unauthorised_changed_paths": []
+  }
+}
