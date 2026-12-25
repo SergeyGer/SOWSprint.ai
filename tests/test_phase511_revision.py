@@ -12,6 +12,7 @@ import json
 import re
 from pathlib import Path
 
+import pytest
 from pypdf import PdfReader
 
 from sowsprint.export.sow_markdown import render_sow_markdown
