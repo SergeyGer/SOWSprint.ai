@@ -509,16 +509,33 @@ class RunStore:
             revision.created_at,
         ]
         placeholders = ", ".join(self._dialect.placeholder for _ in columns)
-        protected = {"document": "{}", "parent_digest": "", "parent_audit_id": "", "audit_id": "", "status": "", "reason": ""}
+        protected = {
+            "document": "{}",
+            "audit_report": "{}",
+            "parent_digest": "",
+            "parent_audit_id": "",
+            "audit_id": "",
+            "status": "",
+            "reason": "",
+        }
+
+        def _update(column: str) -> str:
+            if column == "audit_passed":
+                # An empty report must never erase an audit already stored for this revision. The Phase 5.6B
+                # candidate persistence wrote an empty critique over the just-persisted full Critic report.
+                return (
+                    "audit_passed = CASE WHEN EXCLUDED.audit_report <> '{}' "
+                    "THEN EXCLUDED.audit_passed ELSE revisions.audit_passed END"
+                )
+            if column in protected:
+                return (
+                    f"{column} = CASE WHEN EXCLUDED.{column} <> '{protected[column]}' "
+                    f"THEN EXCLUDED.{column} ELSE revisions.{column} END"
+                )
+            return f"{column} = EXCLUDED.{column}"
+
         updates = ", ".join(
-            (
-                f"{column} = CASE WHEN EXCLUDED.{column} <> '{protected[column]}' THEN EXCLUDED.{column} "
-                f"ELSE revisions.{column} END"
-                if column in protected
-                else f"{column} = EXCLUDED.{column}"
-            )
-            for column in columns
-            if column not in ("run_id", "number", "created_at")
+            _update(column) for column in columns if column not in ("run_id", "number", "created_at")
         )
         sql = self._sql(
             f"INSERT INTO revisions ({', '.join(columns)}) VALUES ({placeholders}) "

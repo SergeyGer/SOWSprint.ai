@@ -1,0 +1,27 @@
+{
+  "run_id": "run-0627ffc6a2ac",
+  "decision": "Phase 5.7",
+  "author": "Product Owner — Nordwind Logistics GmbH (synthetic customer)",
+  "origin": "question arose while processing the rejected Revision 3; decision applies to working Revision 1; earlier seven answers remain valid; rejected Revisions 2 and 3 are historical and are not modified",
+  "applies_to_working_revision": 1,
+  "previous_answers_files": [
+    "docs/fin-509/phase5.5-customer-answers.json",
+    "docs/fin-509/phase5.6-customer-answers.json"
+  ],
+  "answers": [
+    {
+      "question_id": "clar-2f49050f177f1b51",
+      "run_id": "run-0627ffc6a2ac",
+      "location": "20, 23",
+      "category": "missing_commercial_or_organisational_data",
+      "question": "The contract cannot state the commercial or organisational terms at 20, 23 without customer input. Please provide the missing data the audit asks for: On termination for convenience, the Customer must pay pro rata for completed stories in an unfinished milestone, but the IP clause makes foreground rights effective on payment of the related milestone fee. The Vendor could argue that a pro-rata payment does not transfer rights in that partially completed work.",
+      "why": "the required commercial or organisational data is not in the brief",
+      "answer": "The Customer confirms that, upon termination for convenience under Clause 23.3, payment of the applicable pro-rata fee for completed stories meeting their agreed Acceptance Criteria shall constitute full payment for those specific completed and paid-for deliverables for the purposes of Clause 20.\n\nThe Customer shall receive the same exclusive, worldwide rights of use in those bespoke deliverables as it would receive upon payment of a fully completed milestone, for the full duration of the applicable intellectual property rights.\n\nThese rights include operation, reproduction, modification, adaptation, maintenance, further development, distribution and sublicensing to the extent legally permissible, including the right to engage a replacement supplier to complete or maintain the solution.\n\nThe Vendor shall provide the corresponding source code, documentation, configuration files, technical specifications, test assets and build and deployment instructions necessary to use, maintain and continue development of the paid-for deliverables.\n\nThe Customer shall not be required to pay the remaining unperformed portion of a milestone as a condition for obtaining rights in completed and paid-for work.\n\nNo additional foreground rights are granted in incomplete or unpaid work unless separately agreed in writing.\n\nExisting provisions concerning Supplier Background IP, third-party components, open-source licences and mandatory statutory rights remain applicable. Rights already granted in paid-for deliverables shall survive termination.\n\nClauses 20 and 23 and their corresponding summaries shall be aligned with this decision. The existing contract value, milestone fees, payment percentages and pro-rata calculation methodology shall remain unchanged.",
+      "author": "Product Owner — Nordwind Logistics GmbH (synthetic customer)",
+      "answered_at": "2026-12-25T07:37:10.428648Z",
+      "source_revision": 1,
+      "origin": "question arose while processing the rejected Revision 3; decision applies to working Revision 1; earlier seven answers remain valid; rejected Revisions 2 and 3 are historical and are not modified",
+      "status": "answered"
+    }
+  ]
+}

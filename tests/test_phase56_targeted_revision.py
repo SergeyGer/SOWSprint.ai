@@ -428,3 +428,80 @@ def test_rejected_targeted_candidate_stays_rejected_and_working_stays_on_the_par
         session_id="pytest-targeted-rejected-restored",
     )
     assert restored.working_revision_number == baseline
+
+
+def test_empty_summary_fresh_audit_is_persisted_with_findings_not_discarded(
+    settings, mini_pipeline, tmp_path
+) -> None:
+    session = _session(settings, mini_pipeline, tmp_path, "pytest-targeted-empty-summary")
+    store, run_id = session.settings.run_store, session.run_id
+    plan, parent, baseline = _plan_for_session(session)
+    clause = next(item for item in parent["clauses"] if item["number"] == "2")
+    edits = [_edit("2", clause["body"], clause["body"] + " Clarified scope.", "clar-session")]
+    _fake_legal(session, edits)
+
+    def critic(_state):
+        return {
+            "critique": {
+                "passed": True,
+                "quality_score": 0.9,
+                "grounding_ratio": 1.0,
+                "hallucination_score": 0.0,
+                "summary": "",
+                "findings": [
+                    {
+                        "category": "ambiguity",
+                        "severity": "low",
+                        "location": "2",
+                        "description": "A residual ambiguity remains.",
+                        "remediation": "Clarify the wording.",
+                    }
+                ],
+                "degraded": False,
+                "audit_status": "INCOMPLETE",
+                "audit_status_reason": "the Critic returned no summary",
+            },
+            "events": [],
+        }
+
+    session.nodes.critic = critic
+    events = list(
+        session.revise_targeted(
+            plan, clarification_request_ids=["clar-session"], repair_citations=False
+        )
+    )
+    assert events
+    row = store.get_revision(run_id, baseline + 1)
+    assert row is not None and row.status == "rejected"
+    assert row.audit_report["audit_status"] == "INCOMPLETE"
+    assert row.audit_report["findings"], "intermediate findings must survive an incomplete report"
+    assert row.audit_report["summary"] == ""
+    assert row.audit_passed is None
+    assert session.working_revision_number == baseline
+    assert session.last_outcome.critique is not None
+    assert session.last_outcome.critique.passed is False
+
+
+def test_targeted_critic_failure_records_an_explicit_error_report(
+    settings, mini_pipeline, tmp_path
+) -> None:
+    session = _session(settings, mini_pipeline, tmp_path, "pytest-targeted-critic-error")
+    store, run_id = session.settings.run_store, session.run_id
+    plan, parent, baseline = _plan_for_session(session)
+    clause = next(item for item in parent["clauses"] if item["number"] == "2")
+    edits = [_edit("2", clause["body"], clause["body"] + " Clarified scope.", "clar-session")]
+    _fake_legal(session, edits)
+
+    def critic(_state):
+        raise RuntimeError("Critic transport unavailable")
+
+    session.nodes.critic = critic
+    list(session.revise_targeted(plan, clarification_request_ids=["clar-session"], repair_citations=False))
+    row = store.get_revision(run_id, baseline + 1)
+    assert row is not None and row.status == "rejected"
+    assert row.audit_passed is None
+    assert row.audit_report["audit_status"] == "ERROR"
+    assert row.audit_report["findings"] is None
+    assert row.audit_report["findings_complete"] is False
+    assert "Critic transport unavailable" in row.audit_report["audit_error"]
+    assert session.working_revision_number == baseline

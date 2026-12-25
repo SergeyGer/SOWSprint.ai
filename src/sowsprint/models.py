@@ -17,6 +17,7 @@ from enum import Enum
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic.json_schema import SkipJsonSchema
 
 # --------------------------------------------------------------------------------------
 # Enumerations
@@ -123,6 +124,24 @@ class FindingCategory(str, Enum):
     AMBIGUITY = "ambiguity"
     MISSING_CLAUSE = "missing_clause"
     TEMPLATE_DEVIATION = "template_deviation"
+
+
+class AuditStatus(str, Enum):
+    """Explicit outcome of a persisted audit report.
+
+    PASS    all mandatory checks completed and no blocking defect remains
+    FAIL    all mandatory checks completed and at least one mandatory check or the verdict failed
+    INCOMPLETE mandatory audit content/checks were incomplete (including a summary-less report)
+    ERROR   a technical failure prevented a trustworthy audit (e.g. a deterministic check raised)
+
+    Only PASS may permit further approval consideration. INCOMPLETE and ERROR leave the candidate
+    unverified; neither is ever equivalent to "no findings".
+    """
+
+    PASS = "PASS"
+    FAIL = "FAIL"
+    INCOMPLETE = "INCOMPLETE"
+    ERROR = "ERROR"
 
 
 class NodeName(str, Enum):
@@ -542,6 +561,15 @@ class CritiqueReport(BaseModel):
         default_factory=list, description="Ordered fix list handed back to the Legal node."
     )
     attempt: int = Field(default=0, ge=0)
+    # Persistence-only audit metadata (Phase 5.7): excluded from the model's JSON Schema so the Critic is not
+    # asked to produce it, but validated so a persisted report round-trips through state/checkpoint revalidation.
+    audit_status: SkipJsonSchema[str] = ""
+    audit_status_reason: SkipJsonSchema[str] = ""
+    audit_error: SkipJsonSchema[str] = ""
+    findings_complete: SkipJsonSchema[bool] = True
+    audit_identifiers: SkipJsonSchema[dict[str, Any]] = Field(default_factory=dict)
+    audit_trace: SkipJsonSchema[dict[str, Any]] = Field(default_factory=dict)
+    candidate_acceptance: SkipJsonSchema[dict[str, Any] | None] = None
 
     @property
     def blocking_findings(self) -> list[CriticFinding]:

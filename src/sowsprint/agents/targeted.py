@@ -18,6 +18,7 @@ from ..llm.base import Message, system, user
 from ..llm.parsing import render_tagged
 from ..models import RepairProposal
 from ..review.change_plan import (
+    STRUCTURED_FIELD_TARGETS,
     render_change_instruction,
     target_authorised,
     validate_targeted_changes,
@@ -39,7 +40,10 @@ SOWDocument. Each edit names the authorised finding/change id, the exact target 
 or structured-field id, and a literal original_text that exists in that target. Change
 only the authorised clauses and structured fields. Preserve every other clause
 byte-identical. Never change price, currency, payment amounts, percentages, the number,
-names, order or composition of payments, locked clauses, or clauses 1, 15 and 22.
+names, order or composition of payments, the pro-rata calculation methodology, locked
+clauses, or clauses 1, 15 and 22. When an answer authorises clauses 20 or 23, its
+corresponding structured field (intellectual_property or termination) may be edited as a
+summary that must match the clause; do not extend the answer beyond its stored text.
 
 The customer answers in the user turn are verbatim and authoritative. Use only those
 answers and the authorised findings in the change instruction; do not invent or extend
@@ -113,19 +117,20 @@ def _apply_field_group(
     """Apply one structured-field group atomically; any invalid edit raises RepairError."""
     trial = copy.deepcopy(dict(parent))
     for edit in edits:
-        if edit.target_clause_id == "acceptance_process":
-            current = trial.get("acceptance_process")
+        if edit.target_clause_id in STRUCTURED_FIELD_TARGETS:
+            field = edit.target_clause_id
+            current = trial.get(field)
             if not isinstance(current, str):
                 current = str(current or "")
             if not edit.original_text or edit.original_text not in current:
                 raise RepairError(
-                    f"original text is not present in acceptance_process for finding {edit.finding_id}"
+                    f"original text is not present in {field} for finding {edit.finding_id}"
                 )
             if not edit.proposed_replacement.strip():
                 raise RepairError("the proposed replacement is empty")
             if edit.proposed_replacement == edit.original_text:
                 raise RepairError("the proposed replacement is identical to the original text")
-            trial["acceptance_process"] = current.replace(edit.original_text, edit.proposed_replacement, 1)
+            trial[field] = current.replace(edit.original_text, edit.proposed_replacement, 1)
             continue
         parsed_target = target_authorised_on_shape(target_id)
         if parsed_target is None or parsed_target.get("kind") != "payment_trigger":

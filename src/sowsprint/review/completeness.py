@@ -58,8 +58,33 @@ def referenced_schedules(document: dict) -> list[str]:
     return sorted(refs)
 
 
+def _normalise_schedule_id(raw: object) -> str:
+    """Accept the id shapes the renderer and model use (``id`` / ``schedule``; numeric or ``Schedule N``)."""
+    text = str(raw or "").strip()
+    if not text:
+        return ""
+    lowered = text.casefold()
+    if lowered.startswith("schedule"):
+        suffix = text[len("schedule"):].strip()
+        return f"Schedule {suffix.upper() if len(suffix) == 1 else suffix}"
+    return f"Schedule {text.upper() if len(text) == 1 else text}"
+
+
 def attached_schedule_ids(document: dict) -> list[str]:
-    return [str(item.get("id") or "") for item in (document.get("schedules") or []) if isinstance(item, dict)]
+    """Normalised ids of schedules attached to the document.
+
+    SOW schedules carry their number in ``schedule`` (and some older/imported documents in ``id``).
+    Reading only ``id`` made every attached schedule look missing and raised a false deterministic
+    finding for Schedule 2/3/5 in the Phase 5.6B candidate.
+    """
+    ids: list[str] = []
+    for item in document.get("schedules") or []:
+        if not isinstance(item, dict):
+            continue
+        schedule_id = _normalise_schedule_id(item.get("id", item.get("schedule")))
+        if schedule_id and schedule_id not in ids:
+            ids.append(schedule_id)
+    return ids
 
 
 def missing_schedules(document: dict) -> list[str]:
@@ -76,7 +101,7 @@ def attach_generated_schedules(document: dict, blueprint: dict | None) -> dict:
     """
     candidate = copy.deepcopy(document)
     schedules = list(candidate.get("schedules") or [])
-    attached = {str(item.get("id") or "") for item in schedules if isinstance(item, dict)}
+    attached = set(attached_schedule_ids(candidate))
     references = referenced_schedules(candidate)
     if blueprint and "Schedule 1" in references and "Schedule 1" not in attached:
         schedules.append(build_schedule_1(blueprint))
@@ -93,7 +118,7 @@ def schedule_completeness_findings(document: dict) -> list[dict]:
             # derivable from the approved blueprint; the Legal node attaches it automatically
             continue
         findings.append({
-            "category": "completeness",
+            "category": "missing_clause",
             "severity": "high",
             "location": ref,
             "description": f"The document refers to {ref}, but that schedule is not attached and its content is not "
