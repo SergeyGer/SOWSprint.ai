@@ -1,0 +1,583 @@
+{
+  "run_id": "run-0627ffc6a2ac",
+  "phase": "5.6B",
+  "generated_at": "2026-12-25T06:50:23.214183+00:00",
+  "authorisation": {
+    "additional_cap_usd": 1.97,
+    "embedding_reserve_floor_usd": 0.01,
+    "max_targeted_cycles": 1,
+    "max_repair_cycles": 0,
+    "fresh_full_audits": 1,
+    "dry_run_integrations": true,
+    "external_writes": 0,
+    "approval_publication_tools": "not called",
+    "full_regeneration": false,
+    "models": {
+      "legal": "claude-opus-5-5",
+      "legal_provider": "anthropic",
+      "critic": "gpt-6.1-terra",
+      "critic_provider": "openai",
+      "embedding": "text-embedding-3-small"
+    }
+  },
+  "settings": {
+    "llm_provider": "auto",
+    "resolved_llm_provider": "anthropic",
+    "reasoning_model": "claude-sonnet-5-5",
+    "fast_model": "claude-haiku-5-5",
+    "legal_model": "claude-opus-5-5",
+    "critic_model": "gpt-6.1-terra",
+    "critic_provider": "openai",
+    "resolved_critic_provider": "openai",
+    "dry_run_integrations": true,
+    "publication_mode": "dry_run",
+    "session_budget_usd": 1.96,
+    "max_retries": 4,
+    "max_critic_retries": 3,
+    "max_tokens": 4096,
+    "log_json": false,
+    "vector_backend": "qdrant",
+    "embedding_provider": "openai",
+    "resolved_embedding_provider": "openai",
+    "embedding_model": "text-embedding-3-small",
+    "embedding_dim": 1536,
+    "rerank_provider": "auto"
+  },
+  "baseline": {
+    "stored_revision_1_document_sha256": "4c00abccf9e82797aae6e4433d96cde6efc3312a59925b22b14e0b4813693ab8",
+    "stored_revision_1_audit_sha256": "3903e11b8db8dc34608dffea18af76e6aea2b3946d4093b0547a26eece2080e2",
+    "restored_document_sha256": "4c00abccf9e82797aae6e4433d96cde6efc3312a59925b22b14e0b4813693ab8",
+    "restored_audit_sha256": "3903e11b8db8dc34608dffea18af76e6aea2b3946d4093b0547a26eece2080e2",
+    "revision_2_document_sha256": "edd8992bc93996f85ca7cf889a66842316a51cfb22d76906f398908fd3d0f95f",
+    "revision_2_audit_sha256": "a669bf80a1f02522e1f9e42f72971354169e217371c64f05404338cebb9e0fc0",
+    "revision_2_snapshot_sha256": "abf17502428c0d2fd3169bddccdd42f67dc2a060075a76f3758f075b8b5899b6",
+    "revision_2_status": "rejected",
+    "revision_2_reason": "a protected term was not preserved",
+    "revision_2_parent_number": 0,
+    "revision_2_parent_digest": "d9fbbed1180ec8612d4042b20108786bc8f5ab91042811abc170b1031c0d12b4",
+    "revision_2_created_at": "2026-12-24T16:28:37.723222Z",
+    "baseline_revision": 1,
+    "latest_revision": 2,
+    "working_revision": 1
+  },
+  "answered_clarification_ids": [
+    "clar-323b50ff0748e6ea",
+    "clar-80d62c766a0c9674",
+    "clar-9bbfd39d702b5748",
+    "clar-ad69c1e5bea8c09c",
+    "clar-afed73dfe80e95a5",
+    "clar-cc97f81c4a5bbb0d",
+    "clar-cfe3a5c23ef78b56"
+  ],
+  "plan": {
+    "plan_id": "plan-3a01e48f1df57387",
+    "working_revision": 1,
+    "run_id": "run-0627ffc6a2ac",
+    "answers": 7,
+    "answered_request_ids": [
+      "clar-323b50ff0748e6ea",
+      "clar-80d62c766a0c9674",
+      "clar-9bbfd39d702b5748",
+      "clar-ad69c1e5bea8c09c",
+      "clar-afed73dfe80e95a5",
+      "clar-cc97f81c4a5bbb0d",
+      "clar-cfe3a5c23ef78b56"
+    ],
+    "authorised_finding_ids": [
+      "F-1",
+      "F-2",
+      "F-5",
+      "F-6",
+      "F-7",
+      "F-8"
+    ],
+    "excluded_finding_ids": [
+      "F-3",
+      "F-4"
+    ],
+    "allowed_clauses": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "13",
+      "14",
+      "19",
+      "20"
+    ],
+    "allowed_fields": [
+      "acceptance_process",
+      "payment_schedule[*].trigger"
+    ],
+    "allowed_payment_trigger_clauses": [
+      "3",
+      "4",
+      "6"
+    ],
+    "allowed_payment_trigger_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "forbidden_clauses": [
+      "1",
+      "15",
+      "22"
+    ],
+    "changes_count": 13
+  },
+  "estimate": {
+    "fits": true,
+    "cap_usd": 1.97,
+    "session_budget_usd": 1.96,
+    "llm_ledger_budget_usd": 1.96,
+    "llm_worst_case_usd": 1.658931,
+    "total_estimate_usd": 1.668931,
+    "retry_headroom_usd": 0.301069,
+    "legal": {
+      "model": "claude-opus-5-5",
+      "max_tokens": 24000,
+      "prompt_tokens": 24926,
+      "worst_case_usd": 0.579704
+    },
+    "citation_repair": {
+      "reserved": true,
+      "model": "claude-opus-5-5",
+      "max_tokens": 24000,
+      "prompt_tokens": 59890,
+      "worst_case_usd": 0.71956,
+      "growth_allowance_tokens": 24000,
+      "retrieval_extra_tokens": 11360
+    },
+    "critic": {
+      "model": "gpt-6.1-terra",
+      "max_tokens": 12000,
+      "prompt_tokens": 95867,
+      "worst_case_usd": 0.359667,
+      "growth_allowance_tokens": 48000,
+      "retrieval_extra_tokens": 11360
+    },
+    "embedding": {
+      "model": "text-embedding-3-small",
+      "chunks": 615,
+      "ingestion_tokens_estimate": 72413,
+      "ingestion_estimate_usd": 0.001448,
+      "retrieval_query_estimate_usd": 0.000227,
+      "reserve_floor_usd": 0.01,
+      "reserve_usd": 0.01
+    },
+    "assumptions": [
+      "prompt tokens mirror the pre-call guard (estimate_tokens + 256) with the schema hint appended",
+      "call cost mirrors the guard's max(book price, shadow price) at the full node max_tokens",
+      "citation repair is reserved even though it is conditional; it is passed repair_citations=True",
+      "Legal/citation output growth is bounded by the full legal max_tokens for the following prompts",
+      "citation retrieval may append up to five clauses x four chunks",
+      "ingestion covers all 615 corpus chunks at 1.25x estimated tokens plus query embeddings",
+      "retries and truncation escalation are enforced by the session ledger pre-call guard"
+    ],
+    "post_ingestion_llm_ledger_budget_usd": 1.96
+  },
+  "retrieval": {
+    "backend": "memory",
+    "chunks": 615,
+    "embedder": "text-embedding-3-small",
+    "embedding_dim": 1536,
+    "embedding_provider": "openai",
+    "ingestion_cost_usd": 0.001136,
+    "ingestion_tokens": 56728
+  },
+  "cycle": {
+    "before_latest": 2,
+    "latest": 3,
+    "events_seen": 2,
+    "error": "",
+    "guard_blocked": null
+  },
+  "audit": {
+    "available": false,
+    "passed": null,
+    "findings": [],
+    "findings_count": 0,
+    "grounding_ratio": null,
+    "quality_score": null,
+    "hallucination_score": null,
+    "summary": null,
+    "degraded": null,
+    "complete": false,
+    "incomplete_reason": "Candidate Acceptance rejected Revision 3 with 'no complete fresh audit of the candidate'. The Critic call completed and is recorded, but its report did not satisfy the completeness check and was not persisted; revision 3's stored audit_report is empty.",
+    "critic_observation": {
+      "called": true,
+      "model": "gpt-6.1-terra",
+      "provider": "openai",
+      "blocking_before_calibration": 3,
+      "blocking_after_calibration": 0,
+      "audit_passed": false,
+      "measured_grounding_ratio": 0.631578947368421,
+      "judge_grounding_estimate": 1.0,
+      "source": "critic node log lines captured in /tmp/phase56-run.log",
+      "findings_with_normalized_locations": 5,
+      "total_findings_count": null,
+      "score": null,
+      "note": "The full Critic report was not persisted; total findings and score are not recoverable from the saved report or logs."
+    }
+  },
+  "models_by_node": {
+    "legal": {
+      "claude-opus-5-5": 2
+    },
+    "critic": {
+      "gpt-6.1-terra": 1
+    }
+  },
+  "providers_by_node": {
+    "legal": {
+      "anthropic": 2
+    },
+    "critic": {
+      "openai": 1
+    }
+  },
+  "offline_or_mock_nodes": {},
+  "provenance_errors": [],
+  "llm_calls": [
+    {
+      "client": "legal",
+      "node": "legal",
+      "schema": "RepairProposal",
+      "model_requested": null,
+      "max_tokens": 24000,
+      "success": true,
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_tokens": 35102,
+      "completion_tokens": 22419,
+      "cost_usd": 0.588788,
+      "duration_ms": 166273.4
+    },
+    {
+      "client": "legal",
+      "node": "legal",
+      "schema": "CitationProposal",
+      "model_requested": null,
+      "max_tokens": 24000,
+      "success": true,
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_tokens": 42522,
+      "completion_tokens": 2844,
+      "cost_usd": 0.226968,
+      "duration_ms": 21360.4
+    },
+    {
+      "client": "critic",
+      "node": "critic",
+      "schema": "CritiqueReport",
+      "model_requested": null,
+      "max_tokens": 12000,
+      "success": true,
+      "model": "gpt-6.1-terra",
+      "provider": "openai",
+      "prompt_tokens": 33338,
+      "completion_tokens": 2366,
+      "cost_usd": 0.045168,
+      "duration_ms": 33198.8
+    }
+  ],
+  "cost": {
+    "llm": {
+      "calls": 3,
+      "prompt_tokens": 110962,
+      "completion_tokens": 27629,
+      "total_tokens": 138591,
+      "cost_usd": 0.860924,
+      "budget_usd": 1.96,
+      "models_by_node": {
+        "legal": {
+          "claude-opus-5-5": 2
+        },
+        "critic": {
+          "gpt-6.1-terra": 1
+        }
+      },
+      "providers_by_node": {
+        "legal": {
+          "anthropic": 2
+        },
+        "critic": {
+          "openai": 1
+        }
+      }
+    },
+    "embeddings": {
+      "calls": 12,
+      "prompt_tokens": 57074,
+      "total_tokens": 57074,
+      "cost_usd": 0.001142
+    },
+    "total_additional_cost_usd": 0.862066,
+    "remaining_budget_usd": 1.107934
+  },
+  "total_additional_cost_usd": 0.862066,
+  "remaining_budget_usd": 1.107934,
+  "stop_reason": "new_open_clarification_question",
+  "blockers": [],
+  "new_open_clarifications": [
+    {
+      "request_id": "clar-2f49050f177f1b51",
+      "status": "open",
+      "category": "missing_commercial_or_organisational_data",
+      "location": "20, 23",
+      "question": "The contract cannot state the commercial or organisational terms at 20, 23 without customer input. Please provide the missing data the audit asks for: On termination for convenience, the Customer must pay pro rata for completed stories in an unfinished milestone, but the IP clause makes foreground rights effective on payment of the related milestone fee. The Vendor could argue that a pro-rata payment does not transfer rights in that partially completed work.",
+      "why": "the required commercial or organisational data is not in the brief",
+      "finding_key": "20, 23 :: On termination for convenience, the Customer must pay pro rata for completed stories in an unfinished milestone, but the IP clause makes foreground rights effective on payment of the related milestone fee. The Vendor could argue that a pro-rata payment does not transfer rights in that partially completed work."
+    }
+  ],
+  "final_working_revision": 1,
+  "candidate_revision": 3,
+  "candidate_status": "rejected",
+  "revision_2_unchanged": true,
+  "revision_1_unchanged": true,
+  "operations_before": 0,
+  "operations_after": 0,
+  "decisions_before": 0,
+  "decisions_after": 0,
+  "run_recorded_cost_usd": 1.997427,
+  "proposal": {
+    "applied_edits": 33,
+    "rejected_edits_before_application": 0,
+    "unauthorised_edits_rejected_before_application": 0,
+    "rejected": [],
+    "applied": [
+      {
+        "finding_id": "clar-80d62c766a0c9674",
+        "target": "2"
+      },
+      {
+        "finding_id": "F-5",
+        "target": "2"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "3"
+      },
+      {
+        "finding_id": "F-1",
+        "target": "3"
+      },
+      {
+        "finding_id": "clar-cc97f81c4a5bbb0d",
+        "target": "4"
+      },
+      {
+        "finding_id": "clar-cc97f81c4a5bbb0d",
+        "target": "4"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "6"
+      },
+      {
+        "finding_id": "clar-323b50ff0748e6ea",
+        "target": "6"
+      },
+      {
+        "finding_id": "clar-323b50ff0748e6ea",
+        "target": "6"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "6"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "6"
+      },
+      {
+        "finding_id": "F-2",
+        "target": "6"
+      },
+      {
+        "finding_id": "F-5",
+        "target": "13"
+      },
+      {
+        "finding_id": "F-5",
+        "target": "13"
+      },
+      {
+        "finding_id": "F-5",
+        "target": "14"
+      },
+      {
+        "finding_id": "F-7",
+        "target": "14"
+      },
+      {
+        "finding_id": "F-7",
+        "target": "14"
+      },
+      {
+        "finding_id": "F-8",
+        "target": "19"
+      },
+      {
+        "finding_id": "clar-afed73dfe80e95a5",
+        "target": "19"
+      },
+      {
+        "finding_id": "clar-afed73dfe80e95a5",
+        "target": "19"
+      },
+      {
+        "finding_id": "F-6",
+        "target": "20"
+      },
+      {
+        "finding_id": "clar-cfe3a5c23ef78b56",
+        "target": "20"
+      },
+      {
+        "finding_id": "clar-cfe3a5c23ef78b56",
+        "target": "20"
+      },
+      {
+        "finding_id": "F-2",
+        "target": "acceptance_process"
+      },
+      {
+        "finding_id": "F-2",
+        "target": "acceptance_process"
+      },
+      {
+        "finding_id": "F-2",
+        "target": "acceptance_process"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "payment_schedule[0].trigger"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "payment_schedule[1].trigger"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "payment_schedule[2].trigger"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "payment_schedule[3].trigger"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "payment_schedule[4].trigger"
+      },
+      {
+        "finding_id": "F-1",
+        "target": "payment_schedule[4].trigger"
+      },
+      {
+        "finding_id": "clar-cc97f81c4a5bbb0d",
+        "target": "payment_schedule[5].trigger"
+      }
+    ],
+    "candidate_accepted_by_runtime": false
+  },
+  "validation": {
+    "ok": true,
+    "permitted_changes_count": 15,
+    "unauthorised_changes_count": 0,
+    "changed_clauses": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "13",
+      "14",
+      "19",
+      "20"
+    ],
+    "changed_non_commercial_clauses": [],
+    "payment_trigger_changes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "acceptance_process_intact": false,
+    "acceptance_process_authorised": true,
+    "changed_schedules": [],
+    "total_value_intact": true,
+    "currency_intact": true,
+    "unauthorised_changes": [],
+    "reasons": []
+  },
+  "citation_repair": {
+    "attempted": true,
+    "records": [
+      {
+        "attempted": true,
+        "document_changed": true,
+        "evidence_changed": true,
+        "returned_document_sha256": "22e6cff3c6ce3d800d958ab11ffa6631627d37d1534c58a01c1942b795750441",
+        "citation_calls": 1,
+        "before": {
+          "ungrounded": [
+            "4",
+            "5",
+            "6",
+            "15",
+            "16",
+            "18",
+            "21"
+          ],
+          "evidence_blocks": 12,
+          "retrieved_evidence_ids": 12,
+          "citations": 23
+        },
+        "after": {
+          "ungrounded": [
+            "4",
+            "5",
+            "16"
+          ],
+          "evidence_blocks": 24,
+          "retrieved_evidence_ids": 24,
+          "citations": 30
+        }
+      }
+    ],
+    "model_calls": 1,
+    "document_changed": true,
+    "evidence_changed": true,
+    "repair_retained": false
+  },
+  "llm_ledger_budget_usd": 1.96,
+  "finished_at": "2026-12-25T06:54:12.525844+00:00",
+  "new_open_questions_assessment": [
+    {
+      "request_id": "clar-2f49050f177f1b51",
+      "location": "20, 23",
+      "checked_sources": [
+        "all 7 stored answers (data/clarifications.db; phase5.5-customer-answers.json and phase5.6-customer-answers.json)",
+        "docs/fin-509/phase5.5-continuation-brief.md",
+        "restored blueprint and scope"
+      ],
+      "closest_stored_answer": {
+        "request_id": "clar-cfe3a5c23ef78b56",
+        "location": "20",
+        "covers": "foreground IP rights for bespoke deliverables",
+        "does_not_cover": "termination-for-convenience pro-rata payment or whether that payment transfers IP in incomplete work"
+      },
+      "covered_by_stored_answers": false,
+      "covered_by_brief_or_blueprint": false,
+      "truly_new": true,
+      "decision": "stop and report; no automatic answer"
+    }
+  ]
+}
