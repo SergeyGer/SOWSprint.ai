@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -395,6 +396,7 @@ def test_attached_schedules_use_the_schedule_field_and_saved_rows_have_no_false_
     assert schedule_completeness_findings(document) == []
 
 
+@pytest.mark.skipif(not (Path("data/runs.db").exists() and Path("data/clarifications.db").exists()), reason="saved run data is local and not tracked in CI")
 def test_saved_revision_1_and_3_schedules_are_attached_after_the_fix() -> None:
     import pathlib
 
@@ -447,6 +449,7 @@ def test_every_deterministic_finding_category_and_severity_is_valid() -> None:
         Severity(item["severity"])
 
 
+@pytest.mark.skipif(not (Path("data/runs.db").exists() and Path("data/clarifications.db").exists()), reason="saved run data is local and not tracked in CI")
 def test_plan_uses_all_eight_answers_and_authorises_the_eighth_structured_fields() -> None:
     import pathlib
 
@@ -479,6 +482,7 @@ def test_plan_uses_all_eight_answers_and_authorises_the_eighth_structured_fields
     assert target_authorised(plan, parent.document, "22")[0] is False
 
 
+@pytest.mark.skipif(not (Path("data/runs.db").exists() and Path("data/clarifications.db").exists()), reason="saved run data is local and not tracked in CI")
 def test_pro_rata_methodology_and_convenience_notice_are_protected_terms() -> None:
     import pathlib
 
@@ -549,6 +553,7 @@ def test_consistency_verification_covers_text_fields_appendices_and_pdf() -> Non
     )
 
 
+@pytest.mark.skipif(not (Path("data/runs.db").exists() and Path("data/clarifications.db").exists()), reason="saved run data is local and not tracked in CI")
 def test_structured_ip_and_termination_edits_apply_only_with_the_eighth_answer() -> None:
     import pathlib
 
