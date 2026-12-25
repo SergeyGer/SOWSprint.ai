@@ -190,6 +190,7 @@ def test_no_success_only_workspace_or_human_decision_was_fabricated() -> None:
 
 
 @requires_audit
+@pytest.mark.skipif(not Path("data/artifacts/run-0627ffc6a2ac/backlog.json").exists(), reason="saved Scenario A artifacts are local and not tracked in CI")
 def test_scenario_a_and_historical_revision_files_are_unchanged_against_baseline() -> None:
     baseline = _read(BASELINE)
     for relative, expected in baseline["protected_files"].items():
