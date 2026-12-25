@@ -1,0 +1,24 @@
+{
+  "authorised_remaining_sequence": {
+    "additional_full_audits": 2,
+    "targeted_repair_cycles": 2
+  },
+  "continuation_session": "phase512b-live-001-cont1",
+  "estimate": {
+    "additional_audits_worst_case_usd": 0.44564,
+    "clarification_answer_prompt_buffer_usd": 0.05,
+    "fits": true,
+    "remaining_phase_before_usd": 4.396948,
+    "source": "original phase5.12b-preflight estimate (generation already used)",
+    "targeted_repairs_worst_case_usd": 1.36696,
+    "total_worst_case_usd": 1.8626
+  },
+  "external_writes": 0,
+  "fits": true,
+  "generated_at_utc": "2026-12-25T15:17:58.862357+00:00",
+  "no_new_full_generation": true,
+  "paid_calls_made_by_preflight": 0,
+  "phase": "5.12B-E-continuation-1",
+  "remaining_phase_before_usd": 4.396948,
+  "run_id": "run-scenario-b-live-001"
+}

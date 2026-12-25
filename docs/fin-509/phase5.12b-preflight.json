@@ -1,0 +1,196 @@
+{
+  "approved_input_bindings": {
+    "business-brief.json": {
+      "path": "docs/fin-509/scenario-b/business-brief.json",
+      "sha256": "8c1a105de6c15fac8d2bcadada3785f633bfcfa35c2a6620cc98f57bcfcd532c"
+    },
+    "commercial-terms.json": {
+      "path": "docs/fin-509/scenario-b/commercial-terms.json",
+      "sha256": "3ff5c453e3b4abb574228a1ae16081c0ada3adc06f9a5d5340cfb23b9dc16458"
+    },
+    "controlled-live-config.json": {
+      "path": "docs/fin-509/scenario-b/controlled-live-config.json",
+      "sha256": "0857be2655565d34aed641c6b7030a54d7e3d4f576d9d34fd805150fb345a628"
+    },
+    "semantic-support-matrix.json": {
+      "path": "docs/fin-509/scenario-b/semantic-support-matrix.json",
+      "sha256": "a67a5859facfd50cf2e34d53dd12dca3e261520d92ed4211e0a8b6d0d63b2c26"
+    },
+    "synthetic-evidence-sources.json": {
+      "path": "docs/fin-509/scenario-b/synthetic-evidence-sources.json",
+      "sha256": "64e7b970fdb4908a62169547b3185405ed495675ba780d0d66fbe29f45c70dd1"
+    },
+    "technical-blueprint.json": {
+      "path": "docs/fin-509/scenario-b/technical-blueprint.json",
+      "sha256": "88f02de840a0307a146872fca8ef73afd286650ecd4d5c28efe7407767ec789d"
+    }
+  },
+  "credentials": {
+    "anthropic_configured": true,
+    "openai_configured": true,
+    "values_not_recorded": true
+  },
+  "estimate": {
+    "additional_audits_worst_case_usd": 0.44564,
+    "approved_budget_usd": 24.0,
+    "authorised_sequence": {
+      "additional_full_audits": 2,
+      "full_generations": 1,
+      "initial_full_audits": 1,
+      "second_full_regeneration_allowed": false,
+      "targeted_repair_cycles": 2
+    },
+    "critic_placeholder_prompt_sha256": "415e4f5c278c7222f8e96a06ab3863190c1f0c035979850df54cdf7290d1bee5",
+    "embedding_cost_usd": 0.0,
+    "embedding_note": "The approved synthetic evidence is injected deterministically; no embedding or retrieval provider call is made by the live runner.",
+    "evidence_chunks": 29,
+    "fits": true,
+    "fits_overall_budget": true,
+    "fits_phase_cap": true,
+    "generation_max_retries": 2,
+    "generation_prompt_sha256": "48961846dd3cc68a506c4ad243708f81e557961de352eca23630c05ff88086cb",
+    "generation_worst_case_usd": 2.074248,
+    "initial_audit_worst_case_usd": 0.22282,
+    "legacy_token_escalation_ceiling": 48000,
+    "models": {
+      "architect": "claude-sonnet-5-5 (deterministic fixed Blueprint; no call)",
+      "critic": "gpt-6.1-terra",
+      "legal": "claude-opus-5-5",
+      "tools": "claude-sonnet-5-5 (deterministic fixed TEST ONLY plan; no call)",
+      "triage": "claude-haiku-5-5 (deterministic fixed scope; no call)"
+    },
+    "note": "Prompt sizes for the critic and repair calls are conservative placeholders: they assume the full legal output ceiling. The live client's pre-call guard remains the hard stop for actual calls, retries and token-limit escalation.",
+    "other_max_retries": 1,
+    "output_token_ceilings": {
+      "critic": 12000,
+      "generation": 48000,
+      "repair": 24000
+    },
+    "overall_remaining_before_usd": 10.240603,
+    "phase_cap_usd": 5.0,
+    "phase_remaining_before_usd": 5.0,
+    "phase_spent_before_usd": 0.0,
+    "prior_total_spent_usd": 13.759397,
+    "prompt_tokens": {
+      "critic_placeholder": 41128,
+      "generation": 19281,
+      "repair_placeholder": 50870
+    },
+    "repair_placeholder_prompt_sha256": "2dc3fd054bb1ab70f283eb15d78a373c7eb1f459b08a9eff87734158b5ecd9db",
+    "targeted_repairs_worst_case_usd": 1.36696,
+    "worst_case_usd": 4.109668
+  },
+  "evidence": {
+    "chunks": 29,
+    "deterministic_evidence_injection": true,
+    "evidence_block_sha256": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e"
+  },
+  "external_writes": 0,
+  "fits_overall_budget": true,
+  "fits_phase_cap": true,
+  "generated_at_utc": "2026-12-25T15:06:41.011396+00:00",
+  "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
+  "live_config_validation": {
+    "errors": [],
+    "ok": true
+  },
+  "live_config_version": "1.0.0",
+  "models_and_execution": {
+    "architect": {
+      "execution": "deterministic_fixed_blueprint",
+      "model": "claude-sonnet-5-5",
+      "note": "The Blueprint is the approved fixed baseline and is not regenerated.",
+      "provider": "anthropic"
+    },
+    "critic": {
+      "execution": "live_full_audit",
+      "model": "gpt-6.1-terra",
+      "provider": "openai"
+    },
+    "legal": {
+      "execution": "live_generation",
+      "model": "claude-opus-5-5",
+      "provider": "anthropic"
+    },
+    "tools": {
+      "execution": "deterministic_fixed_test_plan",
+      "model": "claude-sonnet-5-5",
+      "note": "The TEST ONLY Jira/Notion plan is fixed and dry-run only; no external write.",
+      "provider": "anthropic"
+    },
+    "triage": {
+      "execution": "deterministic_fixed_scope",
+      "model": "claude-haiku-5-5",
+      "note": "The approved business brief already fixes a COMPLETE scope; no Triage call is needed.",
+      "provider": "anthropic"
+    }
+  },
+  "network_calls_made_by_preflight": 0,
+  "offline_validation": {
+    "blueprint": {
+      "id": "SOWB-BLUEPRINT-001",
+      "sha256": "a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd",
+      "version": "1.0.0"
+    },
+    "controlled_live_config": {
+      "allowance": {
+        "additional_full_audits": 2,
+        "full_generations": 1,
+        "initial_full_audits": 1,
+        "second_full_regeneration_allowed": false,
+        "targeted_repair_cycles": 2,
+        "targeted_repairs_only": true
+      },
+      "execution_mode": "controlled_live",
+      "external_writes": 0,
+      "id": "SCENARIO-B-CONTROLLED-LIVE-001",
+      "mock_audit_is_valid_live_evidence": false,
+      "run_id": "run-scenario-b-live-001",
+      "version": "1.0.0"
+    },
+    "errors": [],
+    "ok": true,
+    "semantic_verification": {
+      "candidate": {
+        "citation_count": 41,
+        "claims": 32,
+        "claims_verified": 32,
+        "errors": [],
+        "grounding_formula": "compute_grounding (unchanged)",
+        "grounding_ratio": 1.0,
+        "known_evidence_chunks": 29,
+        "ok": true,
+        "semantic_verification_version": "scenario-b-semantic-support-5.12B-1"
+      },
+      "parent": {
+        "citation_count": 41,
+        "claims": 32,
+        "claims_verified": 32,
+        "errors": [],
+        "grounding_formula": "compute_grounding (unchanged)",
+        "grounding_ratio": 1.0,
+        "known_evidence_chunks": 29,
+        "ok": true,
+        "semantic_verification_version": "scenario-b-semantic-support-5.12B-1"
+      },
+      "verification_version": "scenario-b-semantic-support-5.12B-1"
+    }
+  },
+  "paid_calls_made_by_preflight": 0,
+  "phase": "5.12B-E",
+  "ready_for_live": true,
+  "run_id": "run-scenario-b-live-001",
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "store_isolation": {
+    "historical_run_id_not_used": true,
+    "paths": {
+      "historical_clarifications_db": "/root/projects/SOWSprint/data/clarifications.db",
+      "historical_runs_db": "/root/projects/SOWSprint/data/runs.db",
+      "scenario_a_run_id": "run-0627ffc6a2ac",
+      "scenario_b_live_clarifications_db": "/root/projects/SOWSprint/data/scenario_b_live/clarifications.db",
+      "scenario_b_live_runs_db": "/root/projects/SOWSprint/data/scenario_b_live/runs.db"
+    },
+    "private_clarification_db_is_distinct": true,
+    "private_store_is_distinct": true
+  }
+}

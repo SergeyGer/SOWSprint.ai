@@ -6,11 +6,11 @@ This is a fabricated offline test fixture. It records no advice from a real prof
 
 ## SYN-DPO-01-C1
 
-The synthetic fact pattern requires the DPO to be consulted before the synthetic go-live and a DPIA to be completed for the synthetic processing.
+The synthetic fact pattern requires the DPO to be consulted before the synthetic go-live and a DPIA to be completed for the synthetic processing. The DPO input is recorded only as synthetic confirmation CONF-B-DPO and is not real legal advice.
 
 ## SYN-DPO-01-C2
 
-The synthetic processing uses only synthetic records, applies data minimisation, and enforces a test retention window.
+The synthetic processing uses only synthetic records, applies data minimisation, maintains processing records, and enforces a test retention window with deletion at the end of that window.
 
 ## Fixture status
 

@@ -1,0 +1,609 @@
+{
+  "attempt": 0,
+  "audit_error": "",
+  "audit_execution_status": "ERROR",
+  "audit_identifiers": {
+    "audit_id": "audit-18f09d8a59c1638e",
+    "completion_tokens": 2667,
+    "configured_provider": "openai",
+    "cost_usd": 0.039492,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 26157,
+    "provider": "openai",
+    "revision": 1,
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase512b-live-001",
+    "snapshot_hash": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+    "used_provider": "openai"
+  },
+  "audit_status": "ERROR",
+  "audit_status_reason": "The supplied text permits a document-level audit but does not permit execution of blueprint-conformance, schedule-completeness, PDF-consistency or other runtime checks.",
+  "audit_trace": {
+    "audit_status": "ERROR",
+    "audit_status_reason": "The supplied text permits a document-level audit but does not permit execution of blueprint-conformance, schedule-completeness, PDF-consistency or other runtime checks.",
+    "calibration": {
+      "blocking_after_calibration": 2,
+      "deterministic_checks_added": 6,
+      "dismissed": 0,
+      "final_blocking": 8,
+      "final_findings": 12,
+      "final_quality_score": 0.0,
+      "findings_after_calibration": 6,
+      "judge_blocking": 3,
+      "judge_findings": 6,
+      "judge_grounding_estimate": 1.0,
+      "judge_quality_score": 0.48,
+      "measured_grounding": 1.0,
+      "scenario_b_commercial_consistency_ok": false,
+      "scenario_b_semantic_ok": false,
+      "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.12B-1",
+      "severity_decisions": [
+        {
+          "action": "downgraded",
+          "after": "medium",
+          "before": "high",
+          "category": "ambiguity",
+          "location": "3, 5 and Schedule 1 Definition of Done",
+          "rationale": "the finding category (ambiguity) is advisory and no mandatory topic matched; severity capped at medium",
+          "rule_id": "advisory_category_ceiling"
+        },
+        {
+          "action": "retained",
+          "after": "high",
+          "before": "high",
+          "category": "commercial_risk",
+          "location": "9",
+          "rationale": "A liability cap that the customer has not confirmed must not be presented as an agreed operative term. Until written confirmation and qualified-counsel review, the caps remain proposals marked 'TO BE CONFIRMED BY CLIENT'.",
+          "rule_id": "unconfirmed_liability_limits"
+        },
+        {
+          "action": "retained",
+          "after": "high",
+          "before": "high",
+          "category": "commercial_risk",
+          "location": "15",
+          "rationale": "the finding category is blocking; the model's severity is retained",
+          "rule_id": "blocking_category"
+        },
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "ambiguity",
+          "location": "schedule_basis and 3",
+          "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+          "rule_id": "advisory_below_ceiling"
+        },
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "scope_drift",
+          "location": "3 and Schedule 1",
+          "rationale": "the finding category is blocking; the model's severity is retained",
+          "rule_id": "blocking_category"
+        },
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "ambiguity",
+          "location": "10",
+          "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+          "rule_id": "advisory_below_ceiling"
+        }
+      ],
+      "severity_rules_version": "5.8B-1",
+      "verdict_before_status_gate": false
+    },
+    "deterministic_checks": [
+      {
+        "added": 0,
+        "error": "",
+        "findings": [],
+        "name": "blueprint_conformance",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "error": "",
+        "findings": [],
+        "name": "schedule_completeness",
+        "status": "completed"
+      },
+      {
+        "added": 3,
+        "claims": 32,
+        "claims_verified": 32,
+        "error": "",
+        "findings": [
+          {
+            "category": "unsupported_claim",
+            "description": "clause 1 cites existing but substantively irrelevant evidence ['SYN-COMPLIANCE-01-C2']; allowed support=['SYN-COMPLIANCE-01-C1', 'SYN-LEGAL-REVIEW-01-C1']",
+            "location": "1",
+            "remediation": "Cite only evidence chunks that substantively support the material claim, as listed in the semantic support matrix; remove irrelevant existing citations.",
+            "severity": "high"
+          },
+          {
+            "category": "unsupported_claim",
+            "description": "clause 3 cites existing but substantively irrelevant evidence ['SYN-GOVERNANCE-01-C2']; allowed support=['SYN-GOVERNANCE-01-C1']",
+            "location": "3",
+            "remediation": "Cite only evidence chunks that substantively support the material claim, as listed in the semantic support matrix; remove irrelevant existing citations.",
+            "severity": "high"
+          },
+          {
+            "category": "unsupported_claim",
+            "description": "clause 15 cites existing but substantively irrelevant evidence ['SYN-COMMERCIAL-01-C1']; allowed support=['SYN-TERMINATION-01-C1', 'SYN-TERMINATION-01-C2']",
+            "location": "15",
+            "remediation": "Cite only evidence chunks that substantively support the material claim, as listed in the semantic support matrix; remove irrelevant existing citations.",
+            "severity": "high"
+          }
+        ],
+        "grounding_formula": "compute_grounding (unchanged)",
+        "grounding_ratio": 1.0,
+        "name": "scenario_b_semantic_support",
+        "semantic_verification_version": "scenario-b-semantic-support-5.12B-1",
+        "status": "completed"
+      },
+      {
+        "added": 3,
+        "checks": [
+          "fixed USD 480,000 liability cap (no fees-based formula)",
+          "no monetary service credits and no separate monthly run fee",
+          "hypercare 30 calendar days from Final Acceptance",
+          "warranty 90 calendar days from Final Acceptance",
+          "intermediate milestone acceptance starts neither period",
+          "final payment bound to Final Acceptance without circularity"
+        ],
+        "error": "",
+        "findings": [
+          {
+            "category": "commercial_risk",
+            "description": "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+            "location": "9",
+            "remediation": "State the fixed general cap as USD 480,000 without any formula.",
+            "severity": "high"
+          },
+          {
+            "category": "commercial_risk",
+            "description": "Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+            "location": "5",
+            "remediation": "State the single Final Acceptance start point for both periods.",
+            "severity": "high"
+          },
+          {
+            "category": "commercial_risk",
+            "description": "Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+            "location": "5",
+            "remediation": "State that Final Acceptance is not conditional on warranty start or payment.",
+            "severity": "high"
+          }
+        ],
+        "name": "scenario_b_commercial_consistency",
+        "status": "completed"
+      }
+    ],
+    "errors": [],
+    "identifiers": {
+      "audit_id": "audit-18f09d8a59c1638e",
+      "completion_tokens": 2667,
+      "configured_provider": "openai",
+      "cost_usd": 0.039492,
+      "model": "gpt-6.1-terra",
+      "prompt_tokens": 26157,
+      "provider": "openai",
+      "revision": 1,
+      "run_id": "run-scenario-b-live-001",
+      "session_id": "phase512b-live-001",
+      "snapshot_hash": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+      "used_provider": "openai"
+    },
+    "mandatory_checks_complete": true,
+    "normalization": {
+      "changed": 6,
+      "error": "",
+      "moved_locations": [
+        {
+          "after": "3, 5 and Schedule 1 Definition of Done",
+          "before": "3.3, 5.1 and Schedule 1 Definition of Done"
+        },
+        {
+          "after": "9",
+          "before": "9.1–9.3"
+        },
+        {
+          "after": "15",
+          "before": "15.3–15.5"
+        },
+        {
+          "after": "schedule_basis and 3",
+          "before": "schedule_basis and 3.1"
+        },
+        {
+          "after": "3 and Schedule 1",
+          "before": "3.1 and Schedule 1"
+        },
+        {
+          "after": "10",
+          "before": "10.2–10.3"
+        }
+      ]
+    },
+    "raw_finish_reason": "stop",
+    "raw_response_text": "{\n  \"passed\": false,\n  \"quality_score\": 0.48,\n  \"hallucination_score\": 0.0,\n  \"grounding_ratio\": 1.0,\n  \"summary\": \"All 17 required headings are present, and all cited IDs exist in the evidence block. The draft has material acceptance, liability and termination risks. The payment percentages total 100%; the general cap is USD 480,000 without a fees-based alternative; no monetary service credits or monthly run fee are introduced; and hypercare and warranty start on Final Acceptance. Executable conformance, PDF and other runtime checks could not be completed from the supplied text alone.\",\n  \"findings\": [\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"high\",\n      \"location\": \"3.3, 5.1 and Schedule 1 Definition of Done\",\n      \"description\": \"The milestone acceptance pack must evidence the applicable Definition of Done, but the only listed Definition of Done includes demonstrating all 13 stories. Read literally, this can prevent M1 acceptance until M4 is demonstrated, while SOWB-13 requires prior stories to be accepted before its pack is assembled.\",\n      \"evidence\": \"Clause 5.1 requires evidence that the applicable acceptance criteria and Definition of Done are met; Schedule 1 requires all 13 stories to be demonstrated; SOWB-13 assumes all prior synthetic stories are accepted.\",\n      \"remediation\": \"Clarify that each intermediate milestone is assessed against its own applicable story criteria and milestone-applicable checks, while engagement-wide Definition of Done checks apply to the final candidate. Preserve the fixed Blueprint and agreed acceptance procedure.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"high\",\n      \"location\": \"9.1–9.3\",\n      \"description\": \"The general cap does not limit liability for the listed excluded heads, including confidentiality, data-protection and IP breaches; no separate ceiling is agreed for them. This leaves potentially unbounded exposure in the simulated allocation.\",\n      \"evidence\": \"Clause 9.2 states that the excluded heads sit outside the USD 480,000 cap and that no separate cap is agreed; SYN-LIABILITY-CAP-01-C2 lists those excluded heads.\",\n      \"remediation\": \"Flag the uncapped exposure for an explicit synthetic commercial decision. Preserve the fixed general cap and approved exclusions unless the parties expressly approve a written variation; do not invent a separate cap.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"high\",\n      \"location\": \"15.3–15.5\",\n      \"description\": \"The termination clause directs the Supplier to invoice fees for accepted milestones even when their acceptance-triggered payments have already been invoiced. It does not reconcile prior invoices or the kick-off payment, allowing a dispute over duplicate charges and the remaining balance.\",\n      \"evidence\": \"Clause 15.3 requires invoicing accepted milestones; Clause 15.5 says earned fees are not credited or reopened. P1–P5 may already have been invoiced before termination.\",\n      \"remediation\": \"Specify a termination statement that identifies earned amounts and subtracts prior invoices or payments from the amount newly invoiced, without reopening earned milestone fees or exceeding the invoice cap. State how P1 and any earned final payment are reconciled while preserving the agreed pro-rata formula.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"medium\",\n      \"location\": \"schedule_basis and 3.1\",\n      \"description\": \"Milestones are assigned consecutive elapsed weeks 1–16, but acceptance reviews are also said to run in addition to delivery weeks. The draft does not explain how the stated week ranges move when those additional review periods occur, creating a dispute over milestone deadlines.\",\n      \"evidence\": \"The schedule states M1 is weeks 1–3 through M4 weeks 13–16, while ten-business-day review periods run in addition to delivery weeks.\",\n      \"remediation\": \"Distinguish the 16 weeks of delivery effort from elapsed calendar time and specify how review periods affect subsequent milestone dates, while retaining the fixed milestone durations and dependencies.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"scope_drift\",\n      \"severity\": \"medium\",\n      \"location\": \"3.1 and Schedule 1\",\n      \"description\": \"Clause 3.1 directs the reader to dependencies in Schedule 1, and the deliverable promises story dependencies, but Schedule 1 omits the Blueprint's story-level dependency lists. A reader using the schedule cannot verify the promised sequencing.\",\n      \"evidence\": \"For example, the Blueprint states SOWB-13 depends on SOWB-10, SOWB-11 and SOWB-12; Schedule 1 lists the stories without those dependencies.\",\n      \"remediation\": \"Add the fixed Blueprint's dependency list to each corresponding Schedule 1 story, without changing any dependencies, and confirm that the schedule renderer includes those fields.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"medium\",\n      \"location\": \"10.2–10.3\",\n      \"description\": \"Clause 10.2 requires deletion at the end of the test retention window, while Clause 10.3 permits archiving instead. A party could argue that retained archived data satisfies the latter despite the deletion requirement.\",\n      \"evidence\": \"SYN-DPO-01-C2 requires deletion at the end of the test retention window; SOWB-10 permits purge or archive with an audit event.\",\n      \"remediation\": \"Reconcile the provisions by specifying that any archive remains subject to deletion at the end of the test retention window, and retain the required audit event.\",\n      \"target_node\": \"legal\"\n    }\n  ],\n  \"degraded\": true,\n  \"degradation_reason\": \"The supplied text permits a document-level audit but does not permit execution of blueprint-conformance, schedule-completeness, PDF-consistency or other runtime checks.\",\n  \"checked_clauses\": 17,\n  \"unsupported_citations\": [],\n  \"repair_instructions\": [\n    \"Clarify milestone-specific versus final-candidate Definition of Done checks without changing the fixed acceptance procedure.\",\n    \"Escalate the uncapped excluded-head exposure for an explicit synthetic commercial decision; do not alter protected terms unilaterally.\",\n    \"Reconcile termination invoices with prior invoices and payments while preserving earned fees, the pro-rata formula and the invoice cap.\",\n    \"Clarify elapsed schedule dates and review-period effects.\",\n    \"Restore the fixed story dependencies in Schedule 1 and verify renderer support.\",\n    \"Reconcile archiving with deletion at the end of the test retention window.\",\n    \"Run the outstanding executable conformance, schedule and PDF checks on the revised candidate.\"\n  ],\n  \"attempt\": 0\n}",
+    "raw_structured_response": {
+      "attempt": 0,
+      "audit_execution_status": "",
+      "calibration_record": {},
+      "candidate_acceptance_status": "",
+      "checked_clauses": 17,
+      "degradation_reason": "The supplied text permits a document-level audit but does not permit execution of blueprint-conformance, schedule-completeness, PDF-consistency or other runtime checks.",
+      "degraded": true,
+      "dismissed": [],
+      "document_quality_status": "",
+      "final_audit_verdict": {},
+      "findings": [
+        {
+          "category": "ambiguity",
+          "description": "The milestone acceptance pack must evidence the applicable Definition of Done, but the only listed Definition of Done includes demonstrating all 13 stories. Read literally, this can prevent M1 acceptance until M4 is demonstrated, while SOWB-13 requires prior stories to be accepted before its pack is assembled.",
+          "evidence": "Clause 5.1 requires evidence that the applicable acceptance criteria and Definition of Done are met; Schedule 1 requires all 13 stories to be demonstrated; SOWB-13 assumes all prior synthetic stories are accepted.",
+          "location": "3.3, 5.1 and Schedule 1 Definition of Done",
+          "remediation": "Clarify that each intermediate milestone is assessed against its own applicable story criteria and milestone-applicable checks, while engagement-wide Definition of Done checks apply to the final candidate. Preserve the fixed Blueprint and agreed acceptance procedure.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "The general cap does not limit liability for the listed excluded heads, including confidentiality, data-protection and IP breaches; no separate ceiling is agreed for them. This leaves potentially unbounded exposure in the simulated allocation.",
+          "evidence": "Clause 9.2 states that the excluded heads sit outside the USD 480,000 cap and that no separate cap is agreed; SYN-LIABILITY-CAP-01-C2 lists those excluded heads.",
+          "location": "9.1–9.3",
+          "remediation": "Flag the uncapped exposure for an explicit synthetic commercial decision. Preserve the fixed general cap and approved exclusions unless the parties expressly approve a written variation; do not invent a separate cap.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "The termination clause directs the Supplier to invoice fees for accepted milestones even when their acceptance-triggered payments have already been invoiced. It does not reconcile prior invoices or the kick-off payment, allowing a dispute over duplicate charges and the remaining balance.",
+          "evidence": "Clause 15.3 requires invoicing accepted milestones; Clause 15.5 says earned fees are not credited or reopened. P1–P5 may already have been invoiced before termination.",
+          "location": "15.3–15.5",
+          "remediation": "Specify a termination statement that identifies earned amounts and subtracts prior invoices or payments from the amount newly invoiced, without reopening earned milestone fees or exceeding the invoice cap. State how P1 and any earned final payment are reconciled while preserving the agreed pro-rata formula.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "Milestones are assigned consecutive elapsed weeks 1–16, but acceptance reviews are also said to run in addition to delivery weeks. The draft does not explain how the stated week ranges move when those additional review periods occur, creating a dispute over milestone deadlines.",
+          "evidence": "The schedule states M1 is weeks 1–3 through M4 weeks 13–16, while ten-business-day review periods run in addition to delivery weeks.",
+          "location": "schedule_basis and 3.1",
+          "remediation": "Distinguish the 16 weeks of delivery effort from elapsed calendar time and specify how review periods affect subsequent milestone dates, while retaining the fixed milestone durations and dependencies.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "scope_drift",
+          "description": "Clause 3.1 directs the reader to dependencies in Schedule 1, and the deliverable promises story dependencies, but Schedule 1 omits the Blueprint's story-level dependency lists. A reader using the schedule cannot verify the promised sequencing.",
+          "evidence": "For example, the Blueprint states SOWB-13 depends on SOWB-10, SOWB-11 and SOWB-12; Schedule 1 lists the stories without those dependencies.",
+          "location": "3.1 and Schedule 1",
+          "remediation": "Add the fixed Blueprint's dependency list to each corresponding Schedule 1 story, without changing any dependencies, and confirm that the schedule renderer includes those fields.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "Clause 10.2 requires deletion at the end of the test retention window, while Clause 10.3 permits archiving instead. A party could argue that retained archived data satisfies the latter despite the deletion requirement.",
+          "evidence": "SYN-DPO-01-C2 requires deletion at the end of the test retention window; SOWB-10 permits purge or archive with an audit event.",
+          "location": "10.2–10.3",
+          "remediation": "Reconcile the provisions by specifying that any archive remains subject to deletion at the end of the test retention window, and retain the required audit event.",
+          "severity": "medium",
+          "target_node": "legal"
+        }
+      ],
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "human_approval_status": "",
+      "judge_grounding_estimate": null,
+      "measured_grounding": null,
+      "passed": false,
+      "publication_eligibility": "",
+      "quality_score": 0.48,
+      "raw_audit_verdict": {},
+      "raw_quality_score": null,
+      "repair_instructions": [
+        "Clarify milestone-specific versus final-candidate Definition of Done checks without changing the fixed acceptance procedure.",
+        "Escalate the uncapped excluded-head exposure for an explicit synthetic commercial decision; do not alter protected terms unilaterally.",
+        "Reconcile termination invoices with prior invoices and payments while preserving earned fees, the pro-rata formula and the invoice cap.",
+        "Clarify elapsed schedule dates and review-period effects.",
+        "Restore the fixed story dependencies in Schedule 1 and verify renderer support.",
+        "Reconcile archiving with deletion at the end of the test retention window.",
+        "Run the outstanding executable conformance, schedule and PDF checks on the revised candidate."
+      ],
+      "summary": "All 17 required headings are present, and all cited IDs exist in the evidence block. The draft has material acceptance, liability and termination risks. The payment percentages total 100%; the general cap is USD 480,000 without a fees-based alternative; no monetary service credits or monthly run fee are introduced; and hypercare and warranty start on Final Acceptance. Executable conformance, PDF and other runtime checks could not be completed from the supplied text alone.",
+      "unsupported_citations": []
+    },
+    "scenario_b_consistency": {
+      "checks": [
+        "fixed USD 480,000 liability cap (no fees-based formula)",
+        "no monetary service credits and no separate monthly run fee",
+        "hypercare 30 calendar days from Final Acceptance",
+        "warranty 90 calendar days from Final Acceptance",
+        "intermediate milestone acceptance starts neither period",
+        "final payment bound to Final Acceptance without circularity"
+      ],
+      "findings": [
+        {
+          "category": "commercial_risk",
+          "description": "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+          "location": "9",
+          "remediation": "State the fixed general cap as USD 480,000 without any formula.",
+          "severity": "high"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+          "location": "5",
+          "remediation": "State the single Final Acceptance start point for both periods.",
+          "severity": "high"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+          "location": "5",
+          "remediation": "State that Final Acceptance is not conditional on warranty start or payment.",
+          "severity": "high"
+        }
+      ],
+      "ok": false
+    },
+    "scenario_b_semantic_verification": {
+      "citation_count": 44,
+      "claims": 32,
+      "claims_verified": 32,
+      "errors": [
+        "clause 1 cites existing but substantively irrelevant evidence ['SYN-COMPLIANCE-01-C2']; allowed support=['SYN-COMPLIANCE-01-C1', 'SYN-LEGAL-REVIEW-01-C1']",
+        "clause 3 cites existing but substantively irrelevant evidence ['SYN-GOVERNANCE-01-C2']; allowed support=['SYN-GOVERNANCE-01-C1']",
+        "clause 15 cites existing but substantively irrelevant evidence ['SYN-COMMERCIAL-01-C1']; allowed support=['SYN-TERMINATION-01-C1', 'SYN-TERMINATION-01-C2']"
+      ],
+      "grounding_formula": "compute_grounding (unchanged)",
+      "grounding_ratio": 1.0,
+      "known_evidence_chunks": 29,
+      "ok": false,
+      "semantic_verification_version": "scenario-b-semantic-support-5.12B-1"
+    }
+  },
+  "calibration_record": {
+    "blocking_after_calibration": 2,
+    "deterministic_checks_added": 6,
+    "dismissed": 0,
+    "final_blocking": 8,
+    "final_findings": 12,
+    "final_quality_score": 0.0,
+    "findings_after_calibration": 6,
+    "judge_blocking": 3,
+    "judge_findings": 6,
+    "judge_grounding_estimate": 1.0,
+    "judge_quality_score": 0.48,
+    "measured_grounding": 1.0,
+    "scenario_b_commercial_consistency_ok": false,
+    "scenario_b_semantic_ok": false,
+    "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.12B-1",
+    "severity_decisions": [
+      {
+        "action": "downgraded",
+        "after": "medium",
+        "before": "high",
+        "category": "ambiguity",
+        "location": "3, 5 and Schedule 1 Definition of Done",
+        "rationale": "the finding category (ambiguity) is advisory and no mandatory topic matched; severity capped at medium",
+        "rule_id": "advisory_category_ceiling"
+      },
+      {
+        "action": "retained",
+        "after": "high",
+        "before": "high",
+        "category": "commercial_risk",
+        "location": "9",
+        "rationale": "A liability cap that the customer has not confirmed must not be presented as an agreed operative term. Until written confirmation and qualified-counsel review, the caps remain proposals marked 'TO BE CONFIRMED BY CLIENT'.",
+        "rule_id": "unconfirmed_liability_limits"
+      },
+      {
+        "action": "retained",
+        "after": "high",
+        "before": "high",
+        "category": "commercial_risk",
+        "location": "15",
+        "rationale": "the finding category is blocking; the model's severity is retained",
+        "rule_id": "blocking_category"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "ambiguity",
+        "location": "schedule_basis and 3",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+        "rule_id": "advisory_below_ceiling"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "scope_drift",
+        "location": "3 and Schedule 1",
+        "rationale": "the finding category is blocking; the model's severity is retained",
+        "rule_id": "blocking_category"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "ambiguity",
+        "location": "10",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+        "rule_id": "advisory_below_ceiling"
+      }
+    ],
+    "severity_rules_version": "5.8B-1",
+    "verdict_before_status_gate": false
+  },
+  "candidate_acceptance": null,
+  "candidate_acceptance_status": "NOT_EVALUATED",
+  "checked_clauses": 17,
+  "degradation_reason": "The supplied text permits a document-level audit but does not permit execution of blueprint-conformance, schedule-completeness, PDF-consistency or other runtime checks.",
+  "degraded": true,
+  "dismissed": [],
+  "document_quality_status": "UNVERIFIED",
+  "final_audit_verdict": {
+    "audit_execution_status": "ERROR",
+    "document_quality_status": "UNVERIFIED",
+    "findings_count": 12,
+    "passed": false,
+    "quality_score": 0.0
+  },
+  "findings": [
+    {
+      "category": "ambiguity",
+      "description": "The milestone acceptance pack must evidence the applicable Definition of Done, but the only listed Definition of Done includes demonstrating all 13 stories. Read literally, this can prevent M1 acceptance until M4 is demonstrated, while SOWB-13 requires prior stories to be accepted before its pack is assembled.",
+      "evidence": "Clause 5.1 requires evidence that the applicable acceptance criteria and Definition of Done are met; Schedule 1 requires all 13 stories to be demonstrated; SOWB-13 assumes all prior synthetic stories are accepted.",
+      "location": "3, 5 and Schedule 1 Definition of Done",
+      "remediation": "Clarify that each intermediate milestone is assessed against its own applicable story criteria and milestone-applicable checks, while engagement-wide Definition of Done checks apply to the final candidate. Preserve the fixed Blueprint and agreed acceptance procedure.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "The general cap does not limit liability for the listed excluded heads, including confidentiality, data-protection and IP breaches; no separate ceiling is agreed for them. This leaves potentially unbounded exposure in the simulated allocation.",
+      "evidence": "Clause 9.2 states that the excluded heads sit outside the USD 480,000 cap and that no separate cap is agreed; SYN-LIABILITY-CAP-01-C2 lists those excluded heads.",
+      "location": "9",
+      "remediation": "Flag the uncapped exposure for an explicit synthetic commercial decision. Preserve the fixed general cap and approved exclusions unless the parties expressly approve a written variation; do not invent a separate cap.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "The termination clause directs the Supplier to invoice fees for accepted milestones even when their acceptance-triggered payments have already been invoiced. It does not reconcile prior invoices or the kick-off payment, allowing a dispute over duplicate charges and the remaining balance.",
+      "evidence": "Clause 15.3 requires invoicing accepted milestones; Clause 15.5 says earned fees are not credited or reopened. P1–P5 may already have been invoiced before termination.",
+      "location": "15",
+      "remediation": "Specify a termination statement that identifies earned amounts and subtracts prior invoices or payments from the amount newly invoiced, without reopening earned milestone fees or exceeding the invoice cap. State how P1 and any earned final payment are reconciled while preserving the agreed pro-rata formula.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "Milestones are assigned consecutive elapsed weeks 1–16, but acceptance reviews are also said to run in addition to delivery weeks. The draft does not explain how the stated week ranges move when those additional review periods occur, creating a dispute over milestone deadlines.",
+      "evidence": "The schedule states M1 is weeks 1–3 through M4 weeks 13–16, while ten-business-day review periods run in addition to delivery weeks.",
+      "location": "schedule_basis and 3",
+      "remediation": "Distinguish the 16 weeks of delivery effort from elapsed calendar time and specify how review periods affect subsequent milestone dates, while retaining the fixed milestone durations and dependencies.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "scope_drift",
+      "description": "Clause 3.1 directs the reader to dependencies in Schedule 1, and the deliverable promises story dependencies, but Schedule 1 omits the Blueprint's story-level dependency lists. A reader using the schedule cannot verify the promised sequencing.",
+      "evidence": "For example, the Blueprint states SOWB-13 depends on SOWB-10, SOWB-11 and SOWB-12; Schedule 1 lists the stories without those dependencies.",
+      "location": "3 and Schedule 1",
+      "remediation": "Add the fixed Blueprint's dependency list to each corresponding Schedule 1 story, without changing any dependencies, and confirm that the schedule renderer includes those fields.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "Clause 10.2 requires deletion at the end of the test retention window, while Clause 10.3 permits archiving instead. A party could argue that retained archived data satisfies the latter despite the deletion requirement.",
+      "evidence": "SYN-DPO-01-C2 requires deletion at the end of the test retention window; SOWB-10 permits purge or archive with an audit event.",
+      "location": "10",
+      "remediation": "Reconcile the provisions by specifying that any archive remains subject to deletion at the end of the test retention window, and retain the required audit event.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "unsupported_claim",
+      "description": "clause 1 cites existing but substantively irrelevant evidence ['SYN-COMPLIANCE-01-C2']; allowed support=['SYN-COMPLIANCE-01-C1', 'SYN-LEGAL-REVIEW-01-C1']",
+      "evidence": "Scenario B semantic verifier scenario-b-semantic-support-5.12B-1; grounding ratio 1.0.",
+      "location": "1",
+      "remediation": "Cite only evidence chunks that substantively support the material claim, as listed in the semantic support matrix; remove irrelevant existing citations.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "unsupported_claim",
+      "description": "clause 3 cites existing but substantively irrelevant evidence ['SYN-GOVERNANCE-01-C2']; allowed support=['SYN-GOVERNANCE-01-C1']",
+      "evidence": "Scenario B semantic verifier scenario-b-semantic-support-5.12B-1; grounding ratio 1.0.",
+      "location": "3",
+      "remediation": "Cite only evidence chunks that substantively support the material claim, as listed in the semantic support matrix; remove irrelevant existing citations.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "unsupported_claim",
+      "description": "clause 15 cites existing but substantively irrelevant evidence ['SYN-COMMERCIAL-01-C1']; allowed support=['SYN-TERMINATION-01-C1', 'SYN-TERMINATION-01-C2']",
+      "evidence": "Scenario B semantic verifier scenario-b-semantic-support-5.12B-1; grounding ratio 1.0.",
+      "location": "15",
+      "remediation": "Cite only evidence chunks that substantively support the material claim, as listed in the semantic support matrix; remove irrelevant existing citations.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+      "evidence": "Deterministic Scenario B commercial consistency check.",
+      "location": "9",
+      "remediation": "State the fixed general cap as USD 480,000 without any formula.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+      "evidence": "Deterministic Scenario B commercial consistency check.",
+      "location": "5",
+      "remediation": "State the single Final Acceptance start point for both periods.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+      "evidence": "Deterministic Scenario B commercial consistency check.",
+      "location": "5",
+      "remediation": "State that Final Acceptance is not conditional on warranty start or payment.",
+      "severity": "high",
+      "target_node": "legal"
+    }
+  ],
+  "findings_complete": true,
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "NOT_REQUESTED",
+  "judge_grounding_estimate": 1.0,
+  "measured_grounding": 1.0,
+  "passed": false,
+  "publication_eligibility": "NOT_ELIGIBLE",
+  "quality_score": 0.0,
+  "raw_audit_verdict": {
+    "blocking_findings": 3,
+    "findings_count": 6,
+    "passed": false,
+    "quality_score": 0.48,
+    "source": "raw_structured_response"
+  },
+  "raw_quality_score": 0.48,
+  "repair_instructions": [
+    "Clarify milestone-specific versus final-candidate Definition of Done checks without changing the fixed acceptance procedure.",
+    "Escalate the uncapped excluded-head exposure for an explicit synthetic commercial decision; do not alter protected terms unilaterally.",
+    "Reconcile termination invoices with prior invoices and payments while preserving earned fees, the pro-rata formula and the invoice cap.",
+    "Clarify elapsed schedule dates and review-period effects.",
+    "Restore the fixed story dependencies in Schedule 1 and verify renderer support.",
+    "Reconcile archiving with deletion at the end of the test retention window.",
+    "Run the outstanding executable conformance, schedule and PDF checks on the revised candidate."
+  ],
+  "standalone_acceptance": {
+    "accepted": false,
+    "audit_passed": false,
+    "candidate_acceptance_status": "NOT_EVALUATED",
+    "deterministic_validation_ok": false,
+    "fresh_audit_complete": false,
+    "note": "Candidate Acceptance compares a repair candidate with its parent. The initial generation has no parent; its standalone gate is reported separately and does not weaken Candidate Acceptance for any later repair candidate.",
+    "reason": "the initial generation did not pass the complete audit and deterministic checks"
+  },
+  "summary": "All 17 required headings are present, and all cited IDs exist in the evidence block. The draft has material acceptance, liability and termination risks. The payment percentages total 100%; the general cap is USD 480,000 without a fees-based alternative; no monetary service credits or monthly run fee are introduced; and hypercare and warranty start on Final Acceptance. Executable conformance, PDF and other runtime checks could not be completed from the supplied text alone.",
+  "unsupported_citations": []
+}

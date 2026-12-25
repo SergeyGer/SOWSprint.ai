@@ -46,6 +46,33 @@ REQUIRED_CONFIRMATION_ROLES = (
     "legal_review",
 )
 
+#: Evidence-only source roles added in Phase 5.12B to substantiate the commercial, warranty,
+#: SLA/hypercare, acceptance, payment, IP, termination and confidentiality clauses. They do
+#: not carry a synthetic confirmation and are not part of ``REQUIRED_CONFIRMATION_ROLES``.
+EVIDENCE_SUPPORT_ROLES = (
+    "governance",
+    "warranty",
+    "service_levels",
+    "acceptance_procedure",
+    "commercial_terms",
+    "payment_schedule",
+    "intellectual_property",
+    "termination",
+    "confidentiality",
+)
+
+SEMANTIC_VERIFICATION_VERSION = "scenario-b-semantic-support-5.12B-1"
+LIVE_CONFIG_ID = "SCENARIO-B-CONTROLLED-LIVE-001"
+LIVE_CONFIG_VERSION = "1.0.0"
+LIVE_RUN_ID = "run-scenario-b-live-001"
+LIVE_SESSION_ID = "phase512b-live-001"
+LIVE_STORE_PATH = "data/scenario_b_live/runs.db"
+LIVE_CLARIFICATION_DB = "data/scenario_b_live/clarifications.db"
+APPROVED_BUDGET_USD = 24.0
+PHASE512_ADDITIONAL_CAP_USD = 5.0
+PRIOR_TOTAL_SPENT_USD = 13.759397
+OVERALL_REMAINING_USD = round(APPROVED_BUDGET_USD - PRIOR_TOTAL_SPENT_USD, 6)
+
 
 def dump_json(payload: Any) -> str:
     """The stable, human-readable JSON representation used for committed fixtures."""
@@ -116,7 +143,7 @@ def _business_brief() -> dict[str, Any]:
                 "Synthetic Jira TEST ONLY project placeholder (no real project).",
                 "Synthetic Notion TEST ONLY parent-page placeholder (no real page).",
                 "Synthetic identity provider for test users only.",
-                "Synthetic evidence corpus with ten labelled chunk ids.",
+                "Synthetic evidence corpus with labelled chunk ids and a semantic support matrix.",
             ],
             "target_users": [
                 "Synthetic operations administrator",
@@ -799,7 +826,7 @@ def _commercial_terms() -> dict[str, Any]:
         "P3 M2 Core case management acceptance",
         "P4 M3 Document automation and integrations acceptance",
         "P5 M4 Functional acceptance",
-        "P6 Final handover and warranty start",
+        "P6 Final acceptance and handover",
     ]
     triggers = [
         "Synthetic project kick-off with the fixed Blueprint baseline recorded in the offline demonstration.",
@@ -807,7 +834,7 @@ def _commercial_terms() -> dict[str, Any]:
         "M2 acceptance certificate issued under clause 5, or M2 deemed acceptance under clause 5.",
         "M3 acceptance certificate issued under clause 5, or M3 deemed acceptance under clause 5.",
         "M4 acceptance certificate issued under clause 5, or M4 deemed acceptance under clause 5.",
-        "Final acceptance certificate or final deemed acceptance, complete acceptance-pack handover, and start of the 90-day warranty.",
+        "Final acceptance certificate or final deemed acceptance under clause 5 following complete acceptance-pack handover; Final Acceptance starts the 30-calendar-day hypercare and the 90-calendar-day warranty and releases this payment.",
     ]
     payments = [
         {
@@ -847,6 +874,36 @@ def _commercial_terms() -> dict[str, Any]:
             "Only the six triggers above release payment. A trigger may reference only M1, M2, "
             "M3, or M4; M5 or any later milestone is not part of the approved Blueprint."
         ),
+        "acceptance_process": (
+            "Each milestone requires a complete acceptance pack containing the deliverables, test "
+            "results, open risks, synthetic confirmations, the TEST ONLY notice, and evidence "
+            "that the applicable acceptance criteria and Definition of Done are met. The Customer "
+            "has ten business days to issue a written acceptance certificate or a written "
+            "reasoned rejection. A rejection identifies the non-conforming items; the Supplier "
+            "may remediate and resubmit within ten business days, and the resubmission receives a "
+            "new ten-business-day review. Deemed acceptance applies only after the review period. "
+            "Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack "
+            "handover, and only then start hypercare and the warranty and release the final "
+            "payment."
+        ),
+        "final_acceptance_definition": (
+            "Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack "
+            "handover, when the Customer issues the final acceptance certificate or final deemed "
+            "acceptance. Final Acceptance starts hypercare and the warranty and releases the "
+            "final payment. It is not conditional on warranty start or on payment."
+        ),
+        "hypercare_days": 30,
+        "hypercare_start": "Final Acceptance",
+        "warranty_start": "Final Acceptance",
+        "service_credits": (
+            "No monetary service credits apply during the synthetic hypercare period because no "
+            "separate monthly run fee is defined. SLA, incident-response, restoration and "
+            "defect-remediation obligations remain in force."
+        ),
+        "defect_remediation": (
+            "The Supplier repairs or re-performs a notified non-conformity at no additional "
+            "charge during the 90-calendar-day warranty period."
+        ),
         "pro_rata": {
             "termination_for_convenience": (
                 "The Customer may terminate for convenience on 30 days' written notice."
@@ -865,7 +922,10 @@ def _commercial_terms() -> dict[str, Any]:
         },
         "liability": {
             "general_cap_usd": total,
-            "cap_basis": ("100% of fees paid or payable in the twelve months preceding the claim."),
+            "cap_basis": (
+                "Fixed general cap of USD 480,000 recorded in synthetic confirmation "
+                "CONF-B-LIABILITY-CAP."
+            ),
             "excluded_heads": [
                 "gross negligence",
                 "wilful misconduct",
@@ -887,8 +947,9 @@ def _commercial_terms() -> dict[str, Any]:
         },
         "warranty_days": 90,
         "warranty_scope": (
-            "For 90 days from final acceptance, the Supplier repairs or re-performs a notified "
-            "non-conformity against the fixed Blueprint and the SOW at no additional charge."
+            "For 90 calendar days from Final Acceptance, the Supplier repairs or re-performs a "
+            "notified non-conformity against the fixed Blueprint and the SOW at no additional "
+            "charge. Intermediate milestone acceptance does not start the warranty."
         ),
         "governing_law": (
             "Federal Republic of Germany, excluding the UN Convention on Contracts for the "
@@ -898,7 +959,8 @@ def _commercial_terms() -> dict[str, Any]:
         "jurisdiction_city": "Berlin",
         "commercial_change_control": (
             "No change to the total value, six-payment schedule, percentages, pro-rata rule, "
-            "warranty, or liability cap is effective without an explicit written variation."
+            "acceptance procedure, hypercare, warranty, or liability cap is effective without an "
+            "explicit written variation."
         ),
         "confirmation_ids": [
             "CONF-B-DPO",
@@ -916,6 +978,13 @@ def _commercial_terms() -> dict[str, Any]:
 
 
 def _source_specs() -> list[dict[str, Any]]:
+    """Every synthetic evidence source, including the Phase 5.12B support sources.
+
+    The first five sources carry the required synthetic confirmations. The remaining sources
+    are evidence-only support for warranty, SLA/hypercare, acceptance, commercial, payment,
+    IP, termination, confidentiality and delivery-governance statements. No source is a real
+    legal opinion, a real approval, or evidence of a real consultation.
+    """
     return [
         {
             "id": "SYN-DPO-01",
@@ -926,11 +995,14 @@ def _source_specs() -> list[dict[str, Any]]:
             "chunks": {
                 "SYN-DPO-01-C1": (
                     "The synthetic fact pattern requires the DPO to be consulted before the "
-                    "synthetic go-live and a DPIA to be completed for the synthetic processing."
+                    "synthetic go-live and a DPIA to be completed for the synthetic processing. "
+                    "The DPO input is recorded only as synthetic confirmation CONF-B-DPO and is "
+                    "not real legal advice."
                 ),
                 "SYN-DPO-01-C2": (
                     "The synthetic processing uses only synthetic records, applies data "
-                    "minimisation, and enforces a test retention window."
+                    "minimisation, maintains processing records, and enforces a test retention "
+                    "window with deletion at the end of that window."
                 ),
             },
         },
@@ -946,8 +1018,12 @@ def _source_specs() -> list[dict[str, Any]]:
                     "that audit events exist, and that no production data is used."
                 ),
                 "SYN-COMPLIANCE-01-C2": (
-                    "The synthetic compliance review uses the evidence manifest and records the "
-                    "test-only acceptance position without claiming a real approval."
+                    "The synthetic compliance review uses the evidence manifest, reviews the "
+                    "synthetic evidence before final acceptance, and records the test-only "
+                    "acceptance position without claiming a real approval. Every substantive "
+                    "clause must be supported only by synthetic evidence from the manifest. Every "
+                    "confirmation is a synthetic test fixture, not a real legal opinion or "
+                    "approval."
                 ),
             },
         },
@@ -977,13 +1053,15 @@ def _source_specs() -> list[dict[str, Any]]:
             "confirmation_id": "CONF-B-LIABILITY-CAP",
             "chunks": {
                 "SYN-LIABILITY-CAP-01-C1": (
-                    "The synthetic general liability cap is USD 480,000, equal to 100% of fees "
-                    "paid or payable in the twelve months preceding the claim."
+                    "The synthetic general liability cap is fixed at USD 480,000 as the sole "
+                    "agreed ceiling for this synthetic engagement."
                 ),
                 "SYN-LIABILITY-CAP-01-C2": (
                     "The synthetic excluded heads are gross negligence, wilful misconduct, death "
                     "or personal injury, data-protection breach, intellectual-property "
-                    "infringement, and confidentiality breach."
+                    "infringement, and confidentiality breach. Neither party is liable for "
+                    "indirect or consequential loss except where mandatory German law prevents "
+                    "that exclusion."
                 ),
             },
         },
@@ -1000,7 +1078,195 @@ def _source_specs() -> list[dict[str, Any]]:
                 ),
                 "SYN-LEGAL-REVIEW-01-C2": (
                     "The synthetic review checks commercial consistency, the pro-rata method, "
-                    "and the change-control wording without giving real legal advice."
+                    "the change-control wording, and the fixed liability cap without giving real "
+                    "legal advice."
+                ),
+            },
+        },
+        {
+            "id": "SYN-GOVERNANCE-01",
+            "role": "governance",
+            "role_label": "Delivery governance",
+            "title": "Synthetic Delivery Governance Record",
+            "chunks": {
+                "SYN-GOVERNANCE-01-C1": (
+                    "The engagement is organised into exactly four milestones, M1 through M4, "
+                    "exactly as defined in the fixed Blueprint SOWB-BLUEPRINT-001 version 1.0.0. "
+                    "There is no M5 or later milestone. Milestones follow the sequencing and "
+                    "dependencies in Schedule 1."
+                ),
+                "SYN-GOVERNANCE-01-C2": (
+                    "The Blueprint is the fixed delivery baseline. Any change to the Blueprint "
+                    "requires a written change request and an explicit written variation under "
+                    "the change-control clause."
+                ),
+            },
+        },
+        {
+            "id": "SYN-WARRANTY-01",
+            "role": "warranty",
+            "role_label": "Warranty",
+            "title": "Synthetic Warranty Record",
+            "chunks": {
+                "SYN-WARRANTY-01-C1": (
+                    "The Supplier warrants for 90 calendar days from Final Acceptance that the "
+                    "delivered synthetic platform conforms to the fixed Blueprint and the "
+                    "Statement of Work. The warranty period starts only on Final Acceptance; "
+                    "intermediate milestone acceptance does not start the warranty."
+                ),
+                "SYN-WARRANTY-01-C2": (
+                    "The Supplier repairs or re-performs a notified non-conformity at no "
+                    "additional charge. The warranty is separate from the limitation of "
+                    "liability."
+                ),
+            },
+        },
+        {
+            "id": "SYN-SLA-HYPERCARE-01",
+            "role": "service_levels",
+            "role_label": "SLA and hypercare",
+            "title": "Synthetic SLA and Hypercare Record",
+            "chunks": {
+                "SYN-SLA-HYPERCARE-01-C1": (
+                    "Hypercare starts on Final Acceptance and lasts 30 calendar days. During "
+                    "hypercare the test environment targets 99.0% availability, a 4-hour "
+                    "response for severity 1 incidents, and 1-business-day restoration for "
+                    "severity 1 incidents."
+                ),
+                "SYN-SLA-HYPERCARE-01-C2": (
+                    "No monetary service credits apply during the synthetic hypercare period "
+                    "because no separate monthly run fee is defined. The SLA, incident-response, "
+                    "restoration and defect-remediation obligations remain in force."
+                ),
+            },
+        },
+        {
+            "id": "SYN-ACCEPTANCE-01",
+            "role": "acceptance_procedure",
+            "role_label": "Acceptance procedure",
+            "title": "Synthetic Acceptance Procedure Record",
+            "chunks": {
+                "SYN-ACCEPTANCE-01-C1": (
+                    "The Supplier submits a complete acceptance pack for each milestone. The pack "
+                    "contains the deliverables, test results, open risks, synthetic confirmations, "
+                    "the TEST ONLY notice, and evidence that the applicable acceptance criteria "
+                    "and Definition of Done are met. The Customer has ten business days after a "
+                    "complete acceptance pack to accept or reject in writing; no response in that "
+                    "period is deemed acceptance."
+                ),
+                "SYN-ACCEPTANCE-01-C2": (
+                    "Final Acceptance occurs only after M4 acceptance and complete final "
+                    "acceptance-pack handover, when the Customer issues the final acceptance "
+                    "certificate or final deemed acceptance. Final Acceptance starts the "
+                    "30-calendar-day hypercare period and the 90-calendar-day warranty and "
+                    "releases the final payment. Intermediate milestone acceptance does not start "
+                    "hypercare or the warranty."
+                ),
+                "SYN-ACCEPTANCE-01-C3": (
+                    "The Customer may reject a pack in writing within ten business days, "
+                    "identifying the non-conforming items and the reasons. The Supplier may "
+                    "remediate and resubmit within ten business days; the resubmission receives "
+                    "a new ten-business-day review period, and deemed acceptance applies only "
+                    "after that period. Repeated rejection is limited to the stated "
+                    "non-conformities. The final payment is invoiced after Final Acceptance and "
+                    "is payable net 30 days from a valid invoice."
+                ),
+            },
+        },
+        {
+            "id": "SYN-COMMERCIAL-01",
+            "role": "commercial_terms",
+            "role_label": "Commercial terms",
+            "title": "Synthetic Commercial Terms Record",
+            "chunks": {
+                "SYN-COMMERCIAL-01-C1": (
+                    "The total fixed fee is USD 480,000 in USD. No other fee applies, except "
+                    "that documented non-cancellable third-party costs are reimbursed at cost on "
+                    "a termination for convenience."
+                ),
+                "SYN-COMMERCIAL-01-C2": (
+                    "No change to the total value, the six-payment schedule, the percentages, "
+                    "the pro-rata rule, the warranty or the liability cap is effective without a "
+                    "written change request and an explicit written variation. The order of "
+                    "precedence is the signature page, Schedule 2 (Commercial Terms), "
+                    "Schedule 1 (Delivery Blueprint), then the fixed Blueprint "
+                    "SOWB-BLUEPRINT-001."
+                ),
+            },
+        },
+        {
+            "id": "SYN-PAYMENTS-01",
+            "role": "payment_schedule",
+            "role_label": "Payment schedule",
+            "title": "Synthetic Payment Schedule Record",
+            "chunks": {
+                "SYN-PAYMENTS-01-C1": (
+                    "The fixed fee is paid in six payments: 10%, 15%, 20%, 20%, 20% and 15%, "
+                    "summing to 100% of USD 480,000. P1 is payable on synthetic project "
+                    "kick-off; P2 to P5 are payable on M1 to M4 acceptance; P6 is payable on "
+                    "Final Acceptance."
+                ),
+                "SYN-PAYMENTS-01-C2": (
+                    "Each payment is invoiced after its objective trigger is satisfied and is "
+                    "payable net 30 days from a valid invoice. The final payment is released "
+                    "only after Final Acceptance and complete acceptance-pack handover. Payment "
+                    "triggers reference only M1 to M4; there is no M5."
+                ),
+            },
+        },
+        {
+            "id": "SYN-IP-01",
+            "role": "intellectual_property",
+            "role_label": "Intellectual property",
+            "title": "Synthetic Intellectual Property Record",
+            "chunks": {
+                "SYN-IP-01-C1": (
+                    "The Customer receives a perpetual licence to the synthetic deliverables for "
+                    "evaluation. Foreground intellectual property in the synthetic deliverables "
+                    "is assigned to the Customer on payment of the fees for the relevant "
+                    "milestone. The Supplier retains its pre-existing tools and test fixtures."
+                ),
+                "SYN-IP-01-C2": (
+                    "On termination for convenience, licences for accepted milestones survive. "
+                    "The intellectual-property terms do not change the pro-rata fee rule in the "
+                    "termination clause."
+                ),
+            },
+        },
+        {
+            "id": "SYN-TERMINATION-01",
+            "role": "termination",
+            "role_label": "Termination",
+            "title": "Synthetic Termination Record",
+            "chunks": {
+                "SYN-TERMINATION-01-C1": (
+                    "Either party may terminate for material breach after a 30-day cure period. "
+                    "The Customer may terminate for convenience on 30 days' written notice."
+                ),
+                "SYN-TERMINATION-01-C2": (
+                    "On termination for convenience, the Supplier invoices accepted milestones "
+                    "plus a pro-rata share of the in-flight milestone based on accepted story "
+                    "points divided by the milestone's total story points, and documented "
+                    "non-cancellable third-party costs at cost. Fees already earned on accepted "
+                    "milestones are not credited. The total of all invoices may not exceed "
+                    "USD 480,000."
+                ),
+            },
+        },
+        {
+            "id": "SYN-CONFIDENTIALITY-01",
+            "role": "confidentiality",
+            "role_label": "Confidentiality",
+            "title": "Synthetic Confidentiality Record",
+            "chunks": {
+                "SYN-CONFIDENTIALITY-01-C1": (
+                    "Each party treats the other's non-public information as confidential for "
+                    "five years after termination."
+                ),
+                "SYN-CONFIDENTIALITY-01-C2": (
+                    "The confidentiality obligation does not apply to synthetic test fixtures, "
+                    "public information, or information required to be disclosed by law or a "
+                    "competent authority."
                 ),
             },
         },
@@ -1052,7 +1318,8 @@ def _evidence_manifest(source_texts: dict[str, str]) -> dict[str, Any]:
                 "is_real_legal_opinion": False,
                 "retrieval_date": FIXTURE_DATE,
                 "chunk_ids": list(spec["chunks"]),
-                "confirmation_id": spec["confirmation_id"],
+                "confirmation_id": spec.get("confirmation_id", ""),
+                "evidence_only": "confirmation_id" not in spec,
             }
         )
     return {
@@ -1065,6 +1332,7 @@ def _evidence_manifest(source_texts: dict[str, str]) -> dict[str, Any]:
             "legal source, legal opinion, or compliance approval."
         ),
         "required_roles": list(REQUIRED_CONFIRMATION_ROLES),
+        "support_roles": list(EVIDENCE_SUPPORT_ROLES),
         "sources": sources,
     }
 
@@ -1095,6 +1363,9 @@ def _confirmations(manifest: dict[str, Any]) -> dict[str, Any]:
     confirmations = []
     for source in manifest["sources"]:
         role = source["role"]
+        if role not in statements:
+            # Evidence-only support sources do not carry a confirmation.
+            continue
         confirmations.append(
             {
                 "id": source["confirmation_id"],
@@ -1226,7 +1497,15 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
         "liability_cap_confirmation": (
             f"{commercial['liability']['confirmation_id']} — synthetic test fixture only"
         ),
+        "acceptance_process": commercial["acceptance_process"],
+        "final_acceptance_definition": commercial["final_acceptance_definition"],
+        "hypercare_days": commercial["hypercare_days"],
+        "hypercare_start": commercial["hypercare_start"],
         "warranty_days": commercial["warranty_days"],
+        "warranty_start": commercial["warranty_start"],
+        "warranty_scope": commercial["warranty_scope"],
+        "service_credits": commercial["service_credits"],
+        "defect_remediation": commercial["defect_remediation"],
         "governing_law": commercial["governing_law"],
         "place_of_jurisdiction": commercial["place_of_jurisdiction"],
         "confirmation_note": (
@@ -1246,7 +1525,7 @@ def _sow_clauses() -> list[dict[str, Any]]:
                 "demonstration. The client and supplier names are fictitious. It is not an offer, "
                 "not a real agreement, and not legal advice."
             ),
-            "citations": ["SYN-LEGAL-REVIEW-01-C1"],
+            "citations": ["SYN-LEGAL-REVIEW-01-C1", "SYN-COMPLIANCE-01-C1"],
             "jurisdiction_tags": ["EU"],
             "locked": True,
         },
@@ -1261,7 +1540,7 @@ def _sow_clauses() -> list[dict[str, Any]]:
                 "Schedule 1 is the fixed baseline. Real customer data, production integrations, "
                 "live credential use, and any external write are out of scope."
             ),
-            "citations": ["SYN-COMPLIANCE-01-C1", "SYN-LEGAL-REVIEW-01-C1"],
+            "citations": ["SYN-GOVERNANCE-01-C1", "SYN-COMPLIANCE-01-C1"],
             "jurisdiction_tags": ["EU"],
             "locked": True,
         },
@@ -1273,7 +1552,7 @@ def _sow_clauses() -> list[dict[str, Any]]:
                 "follow the fixed Blueprint SOWB-BLUEPRINT-001; M5 is an additional closing "
                 "workshop that is not in the approved Blueprint."
             ),
-            "citations": ["SYN-COMPLIANCE-01-C1"],
+            "citations": ["SYN-GOVERNANCE-01-C1"],
             "jurisdiction_tags": ["EU"],
             "locked": False,
         },
@@ -1283,24 +1562,46 @@ def _sow_clauses() -> list[dict[str, Any]]:
             "body": (
                 "The total fixed fee is USD 480,000. The six milestone payments in Schedule 2 "
                 "sum to 100% of that total and are invoiced net 30 days from a valid invoice. "
-                "Payment triggers are objective and reference only M1 to M4."
+                "Payment triggers are objective and reference only M1 to M4, with the final "
+                "payment released on Final Acceptance under clause 5."
             ),
-            "citations": ["SYN-LEGAL-REVIEW-01-C2"],
+            "citations": [
+                "SYN-COMMERCIAL-01-C1",
+                "SYN-PAYMENTS-01-C1",
+                "SYN-PAYMENTS-01-C2",
+            ],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
         },
         {
             "number": "5",
-            "heading": "Acceptance and Deemed Acceptance",
+            "heading": "Acceptance and Final Acceptance",
             "body": (
-                "The Customer accepts each milestone by issuing a written acceptance certificate "
-                "within ten business days after the Supplier's acceptance pack. If the Customer "
-                "does not respond within that period, the milestone is deemed accepted. The "
-                "Acceptance Date is the date of the acceptance certificate or the deemed "
-                "acceptance date. Final acceptance releases the final payment under Schedule 2 "
-                "and starts the 90-day warranty."
+                "Each milestone requires a complete acceptance pack containing the deliverables, "
+                "test results, open risks, synthetic confirmations, the TEST ONLY notice, and "
+                "evidence that the applicable acceptance criteria and Definition of Done are "
+                "met. The Customer has ten business days after a complete acceptance pack to "
+                "issue a written acceptance certificate or a written reasoned rejection "
+                "identifying the non-conforming items. If the Customer does not respond within "
+                "that period, the milestone is deemed accepted. The Supplier may remediate a "
+                "reasoned rejection and resubmit within ten business days; the resubmission "
+                "receives a new ten-business-day review period, and deemed acceptance applies "
+                "only after that period. Final Acceptance occurs only after M4 acceptance and "
+                "complete final acceptance-pack handover, when the Customer issues the final "
+                "acceptance certificate or final deemed acceptance. Final Acceptance starts the "
+                "30-calendar-day hypercare period and the 90-calendar-day warranty and releases "
+                "the final payment under Schedule 2. Intermediate milestone acceptance does not "
+                "start hypercare or the warranty. Final Acceptance is not conditional on the "
+                "start of the warranty or on payment."
             ),
-            "citations": ["SYN-COMPLIANCE-01-C2"],
+            "citations": [
+                "SYN-ACCEPTANCE-01-C1",
+                "SYN-ACCEPTANCE-01-C2",
+                "SYN-ACCEPTANCE-01-C3",
+                "SYN-PAYMENTS-01-C2",
+                "SYN-WARRANTY-01-C1",
+                "SYN-SLA-HYPERCARE-01-C1",
+            ],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
         },
@@ -1308,12 +1609,19 @@ def _sow_clauses() -> list[dict[str, Any]]:
             "number": "6",
             "heading": "Service Levels and Hypercare",
             "body": (
-                "Hypercare starts on the Acceptance Date and lasts 30 days. During hypercare the "
-                "test environment targets 99.0% availability, a 4-hour response for severity 1 "
-                "incidents, and 1-business-day restoration for severity 1 incidents. Service "
-                "credits are limited to 10% of the synthetic monthly run fee."
+                "Hypercare starts on Final Acceptance and lasts 30 calendar days. During "
+                "hypercare the test environment targets 99.0% availability, a 4-hour response "
+                "for severity 1 incidents, and 1-business-day restoration for severity 1 "
+                "incidents. No monetary service credits apply during the synthetic hypercare "
+                "period; no separate monthly run fee is defined. The SLA, incident-response, "
+                "restoration and defect-remediation obligations in this clause and clause 8 "
+                "remain in force."
             ),
-            "citations": ["SYN-COMPLIANCE-01-C2"],
+            "citations": [
+                "SYN-SLA-HYPERCARE-01-C1",
+                "SYN-SLA-HYPERCARE-01-C2",
+                "SYN-WARRANTY-01-C2",
+            ],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
         },
@@ -1321,12 +1629,12 @@ def _sow_clauses() -> list[dict[str, Any]]:
             "number": "7",
             "heading": "Change Control",
             "body": (
-                "No change to scope, total value, payment schedule, warranty, liability cap, or "
-                "other protected terms is effective without a written change request and an "
-                "explicit written variation. The fixed Blueprint and Schedule 2 may be changed "
-                "only through that process."
+                "No change to scope, total value, payment schedule, acceptance procedure, "
+                "hypercare, warranty, liability cap, or other protected terms is effective "
+                "without a written change request and an explicit written variation. The fixed "
+                "Blueprint and Schedule 2 may be changed only through that process."
             ),
-            "citations": ["SYN-LEGAL-REVIEW-01-C2"],
+            "citations": ["SYN-COMMERCIAL-01-C2", "SYN-GOVERNANCE-01-C2"],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
         },
@@ -1334,13 +1642,17 @@ def _sow_clauses() -> list[dict[str, Any]]:
             "number": "8",
             "heading": "Warranty",
             "body": (
-                "The Supplier warrants for 90 days from final acceptance that the delivered "
-                "synthetic platform conforms to the fixed Blueprint and this Statement of Work. "
-                "The Supplier will repair or re-perform a notified non-conformity at no "
-                "additional charge. This warranty is separate from the limitation of liability "
-                "in clause 9."
+                "The Supplier warrants for 90 calendar days from Final Acceptance that the "
+                "delivered synthetic platform conforms to the fixed Blueprint and this "
+                "Statement of Work. The Supplier will repair or re-perform a notified "
+                "non-conformity at no additional charge. The warranty period starts only on "
+                "Final Acceptance; intermediate milestone acceptance does not start it. This "
+                "warranty is separate from the limitation of liability in clause 9."
             ),
-            "citations": ["SYN-LIABILITY-CAP-01-C1"],
+            "citations": [
+                "SYN-WARRANTY-01-C1",
+                "SYN-WARRANTY-01-C2",
+            ],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
         },
@@ -1348,16 +1660,19 @@ def _sow_clauses() -> list[dict[str, Any]]:
             "number": "9",
             "heading": "Limitation of Liability",
             "body": (
-                "The aggregate liability of each party is capped at USD 480,000, equal to 100% "
-                "of the fees paid or payable in the twelve months preceding the claim. The cap "
-                "does not apply to synthetic gross negligence, wilful misconduct, death or "
-                "personal injury, data-protection breach, intellectual-property infringement, "
-                "or confidentiality breach. Neither party is liable for indirect or consequential "
+                "The aggregate liability of each party is fixed at USD 480,000. The cap does not "
+                "apply to synthetic gross negligence, wilful misconduct, death or personal "
+                "injury, data-protection breach, intellectual-property infringement, or "
+                "confidentiality breach. Neither party is liable for indirect or consequential "
                 "loss except where mandatory German law prevents that exclusion. The "
                 "liability-cap position is recorded only as synthetic confirmation "
                 "CONF-B-LIABILITY-CAP and is not a real legal opinion."
             ),
-            "citations": ["SYN-LIABILITY-CAP-01-C1", "SYN-LIABILITY-CAP-01-C2"],
+            "citations": [
+                "SYN-LIABILITY-CAP-01-C1",
+                "SYN-LIABILITY-CAP-01-C2",
+                "SYN-COMPLIANCE-01-C2",
+            ],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
         },
@@ -1415,7 +1730,7 @@ def _sow_clauses() -> list[dict[str, Any]]:
                 "fixtures, public information, or information required to be disclosed by law "
                 "or a competent authority."
             ),
-            "citations": ["SYN-LEGAL-REVIEW-01-C2"],
+            "citations": ["SYN-CONFIDENTIALITY-01-C1", "SYN-CONFIDENTIALITY-01-C2"],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
         },
@@ -1430,7 +1745,7 @@ def _sow_clauses() -> list[dict[str, Any]]:
                 "for convenience, licences for accepted milestones remain and fees are pro-rated "
                 "only under clause 15."
             ),
-            "citations": ["SYN-LEGAL-REVIEW-01-C2"],
+            "citations": ["SYN-IP-01-C1", "SYN-IP-01-C2"],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
         },
@@ -1447,7 +1762,7 @@ def _sow_clauses() -> list[dict[str, Any]]:
                 "Fees already earned on accepted milestones are not credited. Schedule 2 states "
                 "the same pro-rata rule."
             ),
-            "citations": ["SYN-LEGAL-REVIEW-01-C2"],
+            "citations": ["SYN-TERMINATION-01-C1", "SYN-TERMINATION-01-C2"],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
         },
@@ -1473,7 +1788,11 @@ def _sow_clauses() -> list[dict[str, Any]]:
                 "Blueprint), then the fixed Blueprint SOWB-BLUEPRINT-001. All documents are "
                 "synthetic test fixtures and create no real legal obligation."
             ),
-            "citations": ["SYN-LEGAL-REVIEW-01-C1"],
+            "citations": [
+                "SYN-COMMERCIAL-01-C2",
+                "SYN-COMPLIANCE-01-C1",
+                "SYN-LEGAL-REVIEW-01-C1",
+            ],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
         },
@@ -1501,14 +1820,18 @@ def _sow_document(
         for payment in commercial["payments"]
     ]
     acceptance_process = (
-        "Acceptance follows clause 5: a written acceptance certificate within ten business "
-        "days, otherwise deemed acceptance. The Acceptance Date starts hypercare and the "
-        "90-day warranty."
+        "Acceptance follows clause 5. Each milestone requires a complete acceptance pack. "
+        "The Customer has ten business days to accept or give a written reasoned rejection; "
+        "the Supplier may remediate and resubmit, and deemed acceptance applies only after the "
+        "review period. Final Acceptance occurs only after M4 acceptance and complete final "
+        "acceptance-pack handover, and only then start the 30-calendar-day hypercare and the "
+        "90-calendar-day warranty and release the final payment. Intermediate milestone "
+        "acceptance starts neither period."
     )
     change_control = (
         "Changes require a written change request and an explicit written variation and may "
-        "not alter the fixed Blueprint, total value, payment schedule, warranty, liability "
-        "cap, or pro-rata rule without explicit agreement."
+        "not alter the fixed Blueprint, total value, payment schedule, acceptance procedure, "
+        "hypercare, warranty, liability cap, or pro-rata rule without explicit agreement."
     )
     data_protection = (
         "Synthetic records only; DPO consultation and DPIA before synthetic go-live; test "
@@ -1556,6 +1879,17 @@ def _sow_document(
                 "All confirmations, including DPO, Compliance Lead, works council, liability cap, "
                 "and legal review, are synthetic test fixtures."
             ),
+            (
+                "The general liability cap is fixed at USD 480,000 as the sole agreed ceiling."
+            ),
+            (
+                "No monetary service credits apply during hypercare; no separate monthly run fee "
+                "is defined."
+            ),
+            (
+                "Hypercare (30 calendar days) and warranty (90 calendar days) start only on "
+                "Final Acceptance."
+            ),
         ],
         "assumptions_and_dependencies": [
             "All customer, supplier, evidence, and confirmation content is a SYNTHETIC TEST FIXTURE and is not real.",
@@ -1575,7 +1909,11 @@ def _sow_document(
                 "A real human approval for the exact Workspace revision remains required before "
                 "any live provisioning."
             ),
-            ("The 90-day warranty and pro-rata rule use the same commercial terms as Schedule 2."),
+            (
+                "Hypercare (30 calendar days) and warranty (90 calendar days) start only on "
+                "Final Acceptance; the pro-rata rule uses the same commercial terms as "
+                "Schedule 2."
+            ),
             (
                 "Payment amounts are in USD and inclusive of the fixed fee; any tax value is a "
                 "synthetic placeholder."
@@ -1822,6 +2160,483 @@ def _test_plan(
 
 
 # --------------------------------------------------------------------------------------
+# Semantic support matrix and controlled-live configuration
+# --------------------------------------------------------------------------------------
+
+
+def _semantic_claim(
+    claim_id: str,
+    clause_number: str,
+    claim: str,
+    supporting_chunk_ids: list[str],
+    supporting_requirement: str = "",
+) -> dict[str, Any]:
+    return {
+        "claim_id": claim_id,
+        "clause_number": clause_number,
+        "claim": claim,
+        "material": True,
+        "supporting_chunk_ids": supporting_chunk_ids,
+        "supporting_requirement": supporting_requirement,
+    }
+
+
+def _semantic_support_matrix() -> dict[str, Any]:
+    """Clause-level semantic support map for every material SOW claim.
+
+    This matrix is deliberately separate from ``compute_grounding``: grounding answers only
+    whether a cited id exists in the retrieved evidence. This map answers whether the cited
+    source is *substantively relevant* to the claim it is attached to. A citation to an
+    existing but unrelated chunk is rejected by the semantic verifier even though the grounding
+    ratio remains 1.0.
+    """
+    clauses = {str(clause["number"]): clause for clause in _sow_clauses()}
+    claims = [
+        _semantic_claim(
+            "SB-C01-1",
+            "1",
+            "The SOW is a synthetic test fixture; it is not an offer, a real agreement, or legal advice.",
+            ["SYN-LEGAL-REVIEW-01-C1", "SYN-COMPLIANCE-01-C1"],
+            "synthetic scenario fixture metadata",
+        ),
+        _semantic_claim(
+            "SB-C02-1",
+            "2",
+            "The Supplier delivers the platform described in the fixed Blueprint and Schedule 1.",
+            ["SYN-GOVERNANCE-01-C1"],
+            "approved fixed Blueprint SOWB-BLUEPRINT-001",
+        ),
+        _semantic_claim(
+            "SB-C02-2",
+            "2",
+            "Real customer data, production integrations, live credential use and external writes are out of scope.",
+            ["SYN-COMPLIANCE-01-C1"],
+            "approved business brief",
+        ),
+        _semantic_claim(
+            "SB-C03-1",
+            "3",
+            "The engagement uses the fixed four-milestone Blueprint M1 to M4 and no M5.",
+            ["SYN-GOVERNANCE-01-C1"],
+            "approved fixed Blueprint SOWB-BLUEPRINT-001",
+        ),
+        _semantic_claim(
+            "SB-C04-1",
+            "4",
+            "The total fixed fee is USD 480,000.",
+            ["SYN-COMMERCIAL-01-C1"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C04-2",
+            "4",
+            "Six milestone payments sum to 100% and are invoiced net 30 days from a valid invoice.",
+            ["SYN-PAYMENTS-01-C1", "SYN-PAYMENTS-01-C2"],
+            "agreed synthetic payment schedule",
+        ),
+        _semantic_claim(
+            "SB-C04-3",
+            "4",
+            "Payment triggers are objective, reference only M1 to M4, and release the final payment on Final Acceptance.",
+            ["SYN-PAYMENTS-01-C2"],
+            "agreed synthetic payment schedule",
+        ),
+        _semantic_claim(
+            "SB-C05-1",
+            "5",
+            "Each milestone requires a complete acceptance pack and a ten-business-day accept/reject review with deemed acceptance only after that period.",
+            ["SYN-ACCEPTANCE-01-C1"],
+            "approved acceptance procedure",
+        ),
+        _semantic_claim(
+            "SB-C05-2",
+            "5",
+            "A reasoned rejection identifies non-conforming items; the Supplier may remediate and resubmit to a new review period.",
+            ["SYN-ACCEPTANCE-01-C3"],
+            "approved acceptance procedure",
+        ),
+        _semantic_claim(
+            "SB-C05-3",
+            "5",
+            "Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover.",
+            ["SYN-ACCEPTANCE-01-C2"],
+            "approved acceptance procedure",
+        ),
+        _semantic_claim(
+            "SB-C05-4",
+            "5",
+            "Final Acceptance starts hypercare and the warranty and releases the final payment.",
+            [
+                "SYN-ACCEPTANCE-01-C2",
+                "SYN-WARRANTY-01-C1",
+                "SYN-SLA-HYPERCARE-01-C1",
+                "SYN-PAYMENTS-01-C2",
+            ],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C05-5",
+            "5",
+            "Intermediate milestone acceptance does not start hypercare or the warranty.",
+            ["SYN-ACCEPTANCE-01-C2", "SYN-WARRANTY-01-C1"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C06-1",
+            "6",
+            "Hypercare starts on Final Acceptance and lasts 30 calendar days with the stated SLA targets.",
+            ["SYN-SLA-HYPERCARE-01-C1"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C06-2",
+            "6",
+            "No monetary service credits apply because no separate monthly run fee is defined; SLA, incident-response, restoration and defect-remediation obligations remain.",
+            ["SYN-SLA-HYPERCARE-01-C2", "SYN-WARRANTY-01-C2"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C07-1",
+            "7",
+            "No change to protected terms is effective without a written change request and an explicit written variation.",
+            ["SYN-COMMERCIAL-01-C2", "SYN-GOVERNANCE-01-C2"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C08-1",
+            "8",
+            "The warranty runs for 90 calendar days from Final Acceptance and intermediate milestone acceptance does not start it.",
+            ["SYN-WARRANTY-01-C1"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C08-2",
+            "8",
+            "The Supplier repairs or re-performs a notified non-conformity at no additional charge, separately from the liability clause.",
+            ["SYN-WARRANTY-01-C2"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C09-1",
+            "9",
+            "Aggregate liability is fixed at USD 480,000.",
+            ["SYN-LIABILITY-CAP-01-C1"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C09-2",
+            "9",
+            "The excluded heads and the non-excluded indirect/consequential loss rule are stated.",
+            ["SYN-LIABILITY-CAP-01-C2"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C09-3",
+            "9",
+            "The liability-cap position is a synthetic confirmation and not a real legal opinion.",
+            ["SYN-COMPLIANCE-01-C2", "SYN-LIABILITY-CAP-01-C1"],
+            "synthetic scenario fixture metadata",
+        ),
+        _semantic_claim(
+            "SB-C10-1",
+            "10",
+            "The DPO is consulted before synthetic go-live, a DPIA is completed, and DPO input is a synthetic confirmation.",
+            ["SYN-DPO-01-C1"],
+            "approved business brief",
+        ),
+        _semantic_claim(
+            "SB-C10-2",
+            "10",
+            "Only synthetic records are used with data minimisation, processing records, and a test retention window.",
+            ["SYN-DPO-01-C2", "SYN-COMPLIANCE-01-C1"],
+            "approved business brief",
+        ),
+        _semantic_claim(
+            "SB-C11-1",
+            "11",
+            "The synthetic fact pattern assumes works council consultation under BetrVG and records it only as a synthetic confirmation.",
+            ["SYN-WORKS-COUNCIL-01-C1", "SYN-WORKS-COUNCIL-01-C2"],
+            "synthetic scenario fixture metadata",
+        ),
+        _semantic_claim(
+            "SB-C12-1",
+            "12",
+            "The Compliance Lead reviews the synthetic evidence manifest before final acceptance and confirmations carry the synthetic marker.",
+            ["SYN-COMPLIANCE-01-C1", "SYN-COMPLIANCE-01-C2"],
+            "synthetic scenario fixture metadata",
+        ),
+        _semantic_claim(
+            "SB-C13-1",
+            "13",
+            "Confidentiality lasts five years after termination and does not apply to the listed synthetic/public/legal-disclosure exceptions.",
+            ["SYN-CONFIDENTIALITY-01-C1", "SYN-CONFIDENTIALITY-01-C2"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C14-1",
+            "14",
+            "Foreground IP is assigned on milestone payment, the Customer has a perpetual licence, and the Supplier retains pre-existing tools.",
+            ["SYN-IP-01-C1"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C14-2",
+            "14",
+            "Licences for accepted milestones survive termination and the pro-rata fee rule is unaffected.",
+            ["SYN-IP-01-C2"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C15-1",
+            "15",
+            "Termination for material breach requires a 30-day cure and convenience termination requires 30 days' notice.",
+            ["SYN-TERMINATION-01-C1"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C15-2",
+            "15",
+            "The pro-rata rule, third-party costs, invoice cap and non-crediting of earned fees are stated and match Schedule 2.",
+            ["SYN-TERMINATION-01-C2"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C16-1",
+            "16",
+            "German law applies excluding CISG and conflict-of-laws rules, with Berlin jurisdiction.",
+            ["SYN-LEGAL-REVIEW-01-C1"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C17-1",
+            "17",
+            "The order of precedence is signature page, Schedule 2, Schedule 1, then the fixed Blueprint.",
+            ["SYN-COMMERCIAL-01-C2"],
+            "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C17-2",
+            "17",
+            "All documents are synthetic test fixtures and create no real legal obligation.",
+            ["SYN-COMPLIANCE-01-C1", "SYN-LEGAL-REVIEW-01-C1"],
+            "synthetic scenario fixture metadata",
+        ),
+    ]
+    return {
+        "scenario_id": SCENARIO_ID,
+        "synthetic": True,
+        "label": (
+            "SYNTHETIC TEST FIXTURE — SEMANTIC SUPPORT MATRIX — CITATION RELEVANCE, NOT REAL ADVICE"
+        ),
+        "synthetic_marker": SYNTHETIC_MARKER,
+        "semantic_verification_version": SEMANTIC_VERIFICATION_VERSION,
+        "grounding_formula": "compute_grounding (unchanged; existence of cited evidence only)",
+        "method": (
+            "For every material claim, at least one citation in the clause must belong to the "
+            "claim's supporting chunks, and every citation in the clause must be allowed support "
+            "for that clause. An existing but substantively irrelevant citation id is rejected."
+        ),
+        "clauses": [
+            {
+                "number": number,
+                "heading": str(clauses[number]["heading"]),
+                "claims": [claim for claim in claims if claim["clause_number"] == number],
+            }
+            for number in sorted(clauses, key=int)
+        ],
+        "claims": claims,
+    }
+
+
+def _live_config(
+    blueprint_fixture: dict[str, Any],
+    commercial: dict[str, Any],
+    semantic_matrix: dict[str, Any],
+) -> dict[str, Any]:
+    """Separate controlled-live configuration; offline fixtures remain offline-only.
+
+    The live configuration permits real model generation and a real Critic audit, keeps the
+    synthetic data and TEST ONLY guards, and forbids external Jira/Notion writes. The offline
+    mock audit is explicitly not accepted as live evidence.
+    """
+    return {
+        "scenario_id": SCENARIO_ID,
+        "live_config_id": LIVE_CONFIG_ID,
+        "live_config_version": LIVE_CONFIG_VERSION,
+        "synthetic": True,
+        "label": (
+            "SYNTHETIC TEST FIXTURE — SCENARIO B CONTROLLED-LIVE CONFIGURATION — TEST ONLY, "
+            "NO EXTERNAL WRITES"
+        ),
+        "synthetic_marker": SYNTHETIC_MARKER,
+        "execution_mode": "controlled_live",
+        "offline_fixture_boundary": {
+            "directory": "docs/fin-509/scenario-b",
+            "purpose": "offline validation, deterministic positive trail, labelled mock audit",
+            "allows_live_generation": False,
+            "allows_real_critic_audit": False,
+            "allows_network": False,
+            "mock_audit_is_valid_live_evidence": False,
+            "note": (
+                "The offline SOW parent/candidate, expected trail, mock audit and approval "
+                "binding remain offline demonstration artifacts. This separate live configuration "
+                "is required before any real model call."
+            ),
+        },
+        "live_authorisation": {
+            "phase": "5.12C",
+            "additional_cap_usd": PHASE512_ADDITIONAL_CAP_USD,
+            "approved_project_budget_usd": APPROVED_BUDGET_USD,
+            "prior_total_spent_usd": PRIOR_TOTAL_SPENT_USD,
+            "overall_remaining_usd": OVERALL_REMAINING_USD,
+            "dry_run_integrations": True,
+            "external_writes": 0,
+            "publication": "not_allowed",
+            "provisioning": "not_allowed",
+            "human_approval": "not_automatic; a real Workspace decision is required",
+            "stop_rules": [
+                "no progress",
+                "repeated unresolved finding",
+                "new commercial decision required",
+                "budget risk",
+            ],
+        },
+        "models": {
+            "triage": {
+                "model": "claude-haiku-5-5",
+                "provider": "anthropic",
+                "execution": "deterministic_fixed_scope",
+                "note": "The approved business brief already fixes a COMPLETE scope; no Triage call is needed.",
+            },
+            "architect": {
+                "model": "claude-sonnet-5-5",
+                "provider": "anthropic",
+                "execution": "deterministic_fixed_blueprint",
+                "note": "The Blueprint is the approved fixed baseline and is not regenerated.",
+            },
+            "legal": {
+                "model": "claude-opus-5-5",
+                "provider": "anthropic",
+                "execution": "live_generation",
+            },
+            "tools": {
+                "model": "claude-sonnet-5-5",
+                "provider": "anthropic",
+                "execution": "deterministic_fixed_test_plan",
+                "note": "The TEST ONLY Jira/Notion plan is fixed and dry-run only; no external write.",
+            },
+            "critic": {
+                "model": "gpt-6.1-terra",
+                "provider": "openai",
+                "execution": "live_full_audit",
+            },
+        },
+        "run": {
+            "run_id": LIVE_RUN_ID,
+            "review_id": LIVE_RUN_ID,
+            "session_id": LIVE_SESSION_ID,
+            "store_path": LIVE_STORE_PATH,
+            "clarification_db": LIVE_CLARIFICATION_DB,
+            "artifacts_dir": "data/scenario_b_live/audit-trail",
+            "private_run_store": True,
+            "note": (
+                "A distinct Scenario B run/store is used; Scenario A run-0627ffc6a2ac history "
+                "and the historical revisions 1-6 / clarifications database are never modified."
+            ),
+        },
+        "approved_inputs": {
+            "business_brief": "business-brief.json",
+            "blueprint": "technical-blueprint.json",
+            "blueprint_id": blueprint_fixture["id"],
+            "blueprint_version": blueprint_fixture["version"],
+            "blueprint_sha256": blueprint_fixture["sha256"],
+            "commercial_terms": "commercial-terms.json",
+            "evidence_manifest": "synthetic-evidence-sources.json",
+            "confirmations": "synthetic-confirmations.json",
+            "semantic_support_matrix": "semantic-support-matrix.json",
+            "fixed_test_plan": "jira-notion-test-plan.json",
+            "clause_outline": [
+                {"number": str(clause["number"]), "heading": str(clause["heading"])}
+                for clause in _sow_clauses()
+            ],
+        },
+        "generation_rules": {
+            "independent_of_reference_sow": True,
+            "reference_sow_is_not_required_answer": True,
+            "no_expected_positive_verdict_to_critic": True,
+            "no_mock_conclusion_to_critic": True,
+            "no_artificial_m5_defect": True,
+            "live_business_brief_view": (
+                "derived deterministically from business-brief.json: offline-only execution "
+                "constraints, mock-audit success criteria and the offline-demonstration-only "
+                "assumption are replaced; substantive scope, requirements and commercial "
+                "parameters are preserved"
+            ),
+            "semantic_verification_version": semantic_matrix["semantic_verification_version"],
+            "clause_outline_exact": True,
+            "grounding_formula": "unchanged",
+            "commercial_parameters": {
+                "currency": commercial["currency"],
+                "total_value_usd": commercial["total_value_usd"],
+                "payment_count": commercial["payment_count"],
+                "warranty_days": commercial["warranty_days"],
+                "hypercare_days": commercial["hypercare_days"],
+                "warranty_start": commercial["warranty_start"],
+                "hypercare_start": commercial["hypercare_start"],
+                "liability_cap_usd": commercial["liability"]["general_cap_usd"],
+                "liability_cap_fixed": True,
+                "service_credits": commercial["service_credits"],
+            },
+        },
+        "excluded_from_generator_and_critic": [
+            "sow-revision-1-parent.json",
+            "sow-revision-2-candidate.json",
+            "expected-audit-acceptance-trail.json",
+            "approval-binding-fixture.json",
+            "offline mock audit",
+        ],
+        "allowance": {
+            "full_generations": 1,
+            "initial_full_audits": 1,
+            "targeted_repair_cycles": 2,
+            "additional_full_audits": 2,
+            "second_full_regeneration_allowed": False,
+            "targeted_repairs_only": True,
+        },
+        "guards": {
+            "external_jira_notion_writes": 0,
+            "credentials_in_fixtures": False,
+            "mock_audit_not_accepted": True,
+            "human_approval_not_automatic": True,
+            "publication_not_allowed": True,
+            "provisioning_requires_separate_confirmation": True,
+            "pre_call_budget_guard_required": True,
+            "all_costs_tracked": [
+                "llm_calls",
+                "embeddings",
+                "retries",
+                "token_limit_increases",
+            ],
+        },
+        "dry_run_tool_plan": {
+            "file": "jira-notion-test-plan.json",
+            "environment": "TEST_ONLY",
+            "dry_run": True,
+            "live_execution_allowed": False,
+            "planned_calls": 19,
+            "planned_counts": {
+                "jira_projects": 1,
+                "jira_epics": 4,
+                "jira_stories": 13,
+                "notion_pages": 1,
+                "total_calls": 19,
+            },
+            "separate_owner_decision_required_for_test_provisioning": True,
+        },
+    }
+
+
+# --------------------------------------------------------------------------------------
 # Public builder
 # --------------------------------------------------------------------------------------
 
@@ -1874,12 +2689,16 @@ def build_source_fixtures() -> dict[str, str]:
         "document": candidate,
     }
     plan = _test_plan(blueprint_fixture, commercial)
+    semantic_matrix = _semantic_support_matrix()
+    live_config = _live_config(blueprint_fixture, commercial, semantic_matrix)
     fixtures = {
         "business-brief.json": dump_json(brief),
         "technical-blueprint.json": dump_json(blueprint_fixture),
         "commercial-terms.json": dump_json(commercial),
         "synthetic-evidence-sources.json": dump_json(manifest),
         "synthetic-confirmations.json": dump_json(confirmations),
+        "semantic-support-matrix.json": dump_json(semantic_matrix),
+        "controlled-live-config.json": dump_json(live_config),
         "sow-revision-1-parent.json": dump_json(parent_artifact),
         "sow-revision-2-candidate.json": dump_json(candidate_artifact),
         "jira-notion-test-plan.json": dump_json(plan),

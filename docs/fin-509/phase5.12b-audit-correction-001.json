@@ -1,0 +1,20 @@
+{
+  "audit_id": "audit-18f09d8a59c1638e",
+  "corrected_audit_execution_status": "PASS",
+  "corrected_audit_status": "FAIL",
+  "corrected_document_quality_status": "FAIL",
+  "corrected_findings_count": 12,
+  "corrected_grounding_ratio": 1.0,
+  "corrected_quality_score": 0.0,
+  "model_self_reported_degraded": true,
+  "original_audit_execution_status": "ERROR",
+  "original_audit_status": "ERROR",
+  "original_audit_trail_entry": null,
+  "original_audit_trail_input_preserved": true,
+  "original_degradation_reason": "The supplied text permits a document-level audit but does not permit execution of blueprint-conformance, schedule-completeness, PDF-consistency or other runtime checks.",
+  "original_degraded": true,
+  "original_document_quality_status": "UNVERIFIED",
+  "reason": "The configured real Critic provider (gpt-6.1-terra / openai) was used and the mandatory deterministic checks completed. The model's own degraded flag described its inability to execute runtime checks, not an offline/provider fallback. The original raw response and audit-trail entry are preserved; the revision report records this transparent interpretation correction.",
+  "revision": 1,
+  "run_id": "run-scenario-b-live-001"
+}

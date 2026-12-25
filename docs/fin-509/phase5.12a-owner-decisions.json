@@ -1,0 +1,398 @@
+{
+  "record": "phase5.12a-owner-decisions.json",
+  "record_version": "5.12A-1",
+  "phase": "5.12A",
+  "rules_version": "5.12A-1",
+  "run_id": "run-0627ffc6a2ac",
+  "synthetic_demo_only": true,
+  "not_legal_advice": true,
+  "refines": [
+    "docs/fin-509/phase5.9-owner-decisions.md",
+    "docs/fin-509/phase5.11-owner-decisions.md"
+  ],
+  "all_previous_decisions_remain_valid": true,
+  "decision_count": 8,
+  "decisions": [
+    {
+      "id": "A1",
+      "record_version": "5.12A-1",
+      "title": "Definition of Done, product-owner acceptance and payment entitlement",
+      "refines_answers": [
+        "clar-323b50ff0748e6ea",
+        "clar-ad69c1e5bea8c09c"
+      ],
+      "refines_owner_decisions": [
+        "OD-8",
+        "OD-9"
+      ],
+      "refines_findings": [
+        "phase5.11 audit-2 finding 1 (DoD / product-owner acceptance)"
+      ],
+      "decision": "Issue Blueprint v1.2 while preserving version 1.0 and 1.1 with their SHA-256 values and change history. Separate technical story readiness, completion of Acceptance Criteria and technical Definition of Done, demonstration, milestone business acceptance by the Customer and entitlement to the corresponding payment. Remove the mandatory product-owner decision at the demonstration from the technical story-completion criteria and move it to business acceptance; all objective technical criteria remain mandatory. Keep the 10-Business-Day review, written reminder, additional 5-Business-Day period and deemed acceptance only when all mandatory conditions are met and no reasoned rejection was given. Customer silence cannot cure unmet technical criteria or mandatory legal approvals. Remove the circularity where milestone completion required product-owner acceptance while acceptance required a completed milestone. Keep 30 stories, 163 story points, five milestones, cost and duration.",
+      "implementation": "Blueprint v1.2 Definition of Done (five objective technical items; product-owner item removed); Clauses 3.2, 3.3, 6.1, 6.2, 6.4 and 6.9; structured acceptance_process; payment triggers M1–M5; Schedule 1; Schedule 6; compliance notes; PDF. Clauses 1, 2, 3, 6 and 23 reference Blueprint v1.2.",
+      "legal_gate": "None added; mandatory legal and regulatory approvals remain separate and unaffected.",
+      "commercial_change": false,
+      "status": "implemented_in_revision_7_candidate"
+    },
+    {
+      "id": "A2",
+      "record_version": "5.12A-1",
+      "title": "Availability 99.5% monthly as a confirmed mandatory demo metric",
+      "refines_answers": [],
+      "refines_owner_decisions": [],
+      "refines_findings": [
+        "phase5.11 audit-1 finding 4 (availability / service-credit ambiguity)",
+        "phase5.11 audit-2 finding 2 (availability target vs Blueprint REL-3)"
+      ],
+      "decision": "Confirm 99.5% monthly availability as a mandatory metric for the synthetic demonstration. Remove wording that it is preliminary or requires renewed commercial confirmation. Keep the existing measurement methods and exclusions. The post-launch actual availability result remains separate and is not an M5 acceptance condition.",
+      "implementation": "Blueprint REL-3 acceptance criteria and availability NFR; Clauses 3.3, 5, 18.2 and 21.6; Schedule 4; assumptions; compliance notes; Schedule 6; PDF. Availability is no longer a Customer confirmation dependency under Clause 5(g).",
+      "legal_gate": "None added; measurement, exclusions and statutory rights remain unaffected.",
+      "commercial_change": false,
+      "status": "confirmed_for_synthetic_demo"
+    },
+    {
+      "id": "A3",
+      "record_version": "5.12A-1",
+      "title": "Service credits confirmed and calculated automatically",
+      "refines_answers": [],
+      "refines_owner_decisions": [],
+      "refines_findings": [
+        "phase5.11 audit-1 finding 4 (service-credit no-credit fallback)",
+        "phase5.11 open owner decision 5 (service-credit confirmation)"
+      ],
+      "decision": "Confirm EUR 500 for each full 0.1 percentage point below the agreed SLA, a maximum of EUR 3,000 per calendar month, the agreed downtime exclusions and the existing termination rights. Confirm that the credits are calculated automatically and require no separate Customer confirmation. Add automatic calculation tests including boundary values, a partial month and the maximum compensation.",
+      "implementation": "Clauses 5(g), 18.8 and 21.6; Schedule 4 rate, cap, formula, partial-month and termination-rights fields; compliance notes; deterministic calculate_service_credit function; tests. No change to EUR 120,000 or the six payments.",
+      "legal_gate": "None added; the sole-financial-remedy wording and termination rights are preserved.",
+      "commercial_change": false,
+      "status": "confirmed_for_synthetic_demo"
+    },
+    {
+      "id": "A4",
+      "record_version": "5.12A-1",
+      "title": "Clause 4.6(d) shared, external and disputed causes",
+      "refines_answers": [
+        "clar-cc97f81c4a5bbb0d",
+        "clar-0ebadc4b9000ef47"
+      ],
+      "refines_owner_decisions": [
+        "OD-5"
+      ],
+      "refines_findings": [
+        "phase5.11 audit-2 finding 4 (Clause 4.6(d) disputed-cause fallback)"
+      ],
+      "decision": "Undisputed parts are paid on time. The Steering Committee reviews a written escalation within 5 Business Days. If no agreement is reached, the disputed part is referred to an independent expert who determines it within 10 Business Days after appointment under a predefined appointment mechanism that applies absent party agreement. The expert allocates the disputed amount on the documented performance, causes of data unavailability and party responsibility. Keep the prior Customer-dependency and Vendor-failure rules. No automatic payment of 100% of a disputed amount merely because no decision is reached.",
+      "implementation": "Clause 4.6(d) and 4.6(f); payment trigger 6; compliance notes; PDF. Clauses 4.6(b) and 4.6(c) are preserved. The predefined mechanism uses the President of the Chamber of Commerce and Industry for Berlin, with the DIS sole-expert appointment procedure as fallback.",
+      "legal_gate": "No legal applicability is asserted for the expert mechanism; no new citation is added.",
+      "commercial_change": false,
+      "status": "implemented_in_revision_7_candidate"
+    },
+    {
+      "id": "A5",
+      "record_version": "5.12A-1",
+      "title": "Clause 23.3 Success Measurement Report on Customer termination without Vendor breach",
+      "refines_answers": [
+        "clar-2f49050f177f1b51",
+        "clar-cc97f81c4a5bbb0d"
+      ],
+      "refines_owner_decisions": [
+        "OD-5"
+      ],
+      "refines_findings": [
+        "phase5.11 audit-2 finding 5 (Clause 23.3 success-report fee)"
+      ],
+      "decision": "A fully prepared, delivered and compliant Success Measurement Report is EUR 6,000, subject to Clause 4.6. A partially completed report pays the objectively completed and delivered components: data preparation and validation 25% / EUR 1,500; monthly-close performance analysis 25% / EUR 1,500; adoption metrics analysis 25% / EUR 1,500; final report preparation and delivery 25% / EUR 1,500. Unavailable metrics follow the prior documentation and allocation rules. No double payment, no payment for unperformed Vendor obligations, and the total never exceeds EUR 6,000. The overall contract budget remains EUR 120,000.",
+      "implementation": "Clause 23.3(c); Clause 4.6(f); termination summary; payment trigger 6; compliance notes; PDF. The EUR 6,000 is the same report fee as the payment schedule, not an additional fee.",
+      "legal_gate": "No new legal gate; the provision is a contractual payment allocation.",
+      "commercial_change": true,
+      "commercial_effect": "Adds a component allocation inside the existing EUR 6,000 report fee; total contract value and the six-payment schedule are unchanged.",
+      "status": "implemented_in_revision_7_candidate"
+    },
+    {
+      "id": "A6",
+      "record_version": "5.12A-1",
+      "title": "Clause 10.2(h) audit rights",
+      "refines_answers": [
+        "clar-9bbfd39d702b5748"
+      ],
+      "refines_owner_decisions": [
+        "OD-15"
+      ],
+      "refines_findings": [
+        "phase5.11 audit-2 finding 3 (Clause 10.2(h) audit rights)"
+      ],
+      "decision": "Keep the ordinary annual audit schedule. Additionally allow reasonably necessary audits where there are indications of non-compliance, after personal-data incidents, to verify Article 28 GDPR obligations, or at a competent supervisory authority's request. The standard prior-notice period must not prevent or delay an urgent mandatory audit.",
+      "implementation": "Clause 10.2(h); structured data_protection field; compliance notes; PDF. No new citation is added.",
+      "legal_gate": "No legal approval is asserted; qualified legal review of the audit terms remains part of the separate legal conditions.",
+      "commercial_change": false,
+      "status": "implemented_in_revision_7_candidate"
+    },
+    {
+      "id": "A7",
+      "record_version": "5.12A-1",
+      "title": "Legal confirmations remain separate and are never simulated",
+      "refines_answers": [
+        "clar-9bbfd39d702b5748"
+      ],
+      "refines_owner_decisions": [
+        "OD-1",
+        "OD-2",
+        "OD-3",
+        "OD-6",
+        "OD-7",
+        "OD-10",
+        "OD-11",
+        "OD-14",
+        "OD-15"
+      ],
+      "refines_findings": [
+        "phase5.11 open legal gates LG-1 to LG-4 and DPO approvals"
+      ],
+      "decision": "LG-1 to LG-4, qualified legal review and the actual Customer DPO confirmations remain separate conditions. Never simulate them. Revision 7 closes no legal gate and records no legal confirmation, DPO approval, Compliance Lead sign-off or legal-counsel confirmation.",
+      "implementation": "Owner-decision record, legal-gates block, compliance notes and Schedule 5 retain the separate statuses. LG-3 legal review remains pending and signature eligibility remains blocked.",
+      "legal_gate": "LG-1 OPEN; LG-2 OPEN; LG-3 legal review pending; LG-4 OPEN; qualified legal review and actual Customer DPO approvals remain open conditions.",
+      "commercial_change": false,
+      "status": "recorded_no_gate_closed"
+    },
+    {
+      "id": "A8",
+      "record_version": "5.12A-1",
+      "title": "Deterministic Revision 7 candidate preparation",
+      "refines_answers": [],
+      "refines_owner_decisions": [
+        "OD-1",
+        "OD-2",
+        "OD-3",
+        "OD-4",
+        "OD-5",
+        "OD-6",
+        "OD-7",
+        "OD-8",
+        "OD-9",
+        "OD-10",
+        "OD-11",
+        "OD-12",
+        "OD-13",
+        "OD-14",
+        "OD-15"
+      ],
+      "refines_findings": [
+        "phase5.11 open owner decisions 1 to 5"
+      ],
+      "decision": "Build Revision 7 deterministically from the Revision 1 lineage and the confirmed Revision 6 content carried forward, with preserved lineage and versioned A1 to A7 decisions. Keep Revisions 1 to 6 unchanged. Revision 7 remains a candidate: not audited by any paid call, not accepted, not working. Preserve all prior confirmed fixes and commercial protections: EUR 120,000; six payments 18/24/30/18/24/6k; 100%; pro-rata rules; confirmed demo caps with legal review pending; Schedule 6 Blueprint v1.2; all six appendices in the PDF.",
+      "implementation": "Phase 5.12A deterministic builder, templates, validations, Revision 7 candidate JSON and PDF with six appendices, diffs, findings/commercial matrix, Blueprint v1.2 artifact, regression tests and report. No revision row is inserted; no historical row or artifact is modified.",
+      "legal_gate": "No gate closed and no approval or publication requested.",
+      "commercial_change": false,
+      "status": "candidate_only_not_audited_not_working"
+    }
+  ],
+  "blueprint": {
+    "blueprint_id": "TECH-BLUEPRINT-DEMO-FIN-001",
+    "blueprint_version": "1.2",
+    "blueprint_sha256": "e12a4ba715a473cdbbe0d675cd151d8bc0e59f36f86ca3f5f72e774bed4044fb",
+    "previous_blueprint_version": "1.1",
+    "previous_blueprint_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+    "baseline_blueprint_version": "1.0",
+    "baseline_blueprint_sha256": "e456fe3bc03d8830156e1df0f9c29433f69f233b5b76b93ad283a4a7b91818b2"
+  },
+  "blueprint_version_history": [
+    {
+      "version": "1.0",
+      "sha256": "e456fe3bc03d8830156e1df0f9c29433f69f233b5b76b93ad283a4a7b91818b2",
+      "recorded_in": "Phase 5.10 Technical Blueprint baseline",
+      "status": "superseded; preserved for history"
+    },
+    {
+      "version": "1.1",
+      "sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+      "recorded_in": "Phase 5.11 Revision 6 Schedule 6",
+      "status": "superseded by version 1.2; preserved for history"
+    }
+  ],
+  "blueprint_change_history": [
+    {
+      "version": "1.2",
+      "phase": "5.12A",
+      "prior_version": "1.1",
+      "prior_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+      "owner_decisions": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "changes": [
+        "Definition of Done: removed the mandatory product-owner acceptance item from technical story-completion criteria and moved product-owner acceptance to milestone business acceptance under Clause 6; the five objective technical criteria remain mandatory.",
+        "REL-3: confirmed the 99.5% monthly availability target as mandatory for this synthetic demonstration, removed preliminary/renewed-confirmation wording and recorded the confirmed service credits.",
+        "Non-functional requirements: availability changed from a proposed/pending target to the confirmed mandatory 99.5% monthly target.",
+        "Solution overview: the only remaining open input is the AI Act risk classification; the liability caps, availability target and service credits are confirmed for the synthetic demonstration with legal review of the caps pending."
+      ]
+    }
+  ],
+  "legal_gates": [
+    {
+      "id": "LG-1",
+      "requirement": "Sub-processor authorisation",
+      "status": "OPEN",
+      "detail": "No sub-processor is authorised. Prior written Customer approval with legal name, location, purposes, data categories and authority is required before any sub-processor handles Customer Personal Data."
+    },
+    {
+      "id": "LG-2",
+      "requirement": "AI Act risk classification and production approval",
+      "status": "OPEN",
+      "detail": "The risk classification, responsibility allocation, blocker closure evidence and written Compliance Lead confirmation remain outstanding; production usage remains blocked."
+    },
+    {
+      "id": "LG-3",
+      "requirement": "Liability-cap commercial confirmation and legal applicability",
+      "status": "OPEN_LEGAL_REVIEW",
+      "commercial_confirmation_status": "confirmed by synthetic owner",
+      "legal_review_status": "pending",
+      "signature_eligibility": "blocked until mandatory conditions met",
+      "detail": "Commercial parameters are confirmed by the synthetic owner for this synthetic demonstration only. Qualified legal review of applicability remains pending and signature eligibility remains blocked until mandatory conditions are met."
+    },
+    {
+      "id": "LG-4",
+      "requirement": "Works council agreement, conciliation-committee decision or legally reviewed non-applicability justification",
+      "status": "OPEN",
+      "detail": "Usage analytics remains disabled in production until the Customer provides the applicable agreement, decision or documented and legally reviewed justification. No agreement or decision is invented or simulated."
+    },
+    {
+      "id": "LG-5",
+      "requirement": "Warranty and statutory limitation interaction",
+      "status": "OPEN_LEGAL_REVIEW",
+      "detail": "The 90-day contractual Warranty Period and severity-based fix times are confirmed commercial terms for the demo. Qualified legal review of their interaction with statutory rights and limitation periods remains pending."
+    },
+    {
+      "id": "LG-6",
+      "requirement": "Governing-law and mandatory-law applicability",
+      "status": "OPEN_LEGAL_REVIEW",
+      "detail": "German law and Berlin court jurisdiction are confirmed demo parameters subject to mandatory law. Qualified legal review of applicability, including mandatory-law questions, remains pending."
+    }
+  ],
+  "legal_separation": {
+    "status": "separate_conditions_not_simulated",
+    "gates": [
+      "LG-1 sub-processor authorisation remains OPEN",
+      "LG-2 AI Act risk classification and production approval remain OPEN",
+      "LG-3 legal applicability of the liability caps remains pending; signature eligibility remains blocked",
+      "LG-4 Works Council agreement, conciliation-committee decision or legally reviewed non-applicability justification remains OPEN",
+      "qualified legal review remains a separate condition",
+      "actual Customer DPO confirmations of the records of processing register and retention schedule are not simulated",
+      "Customer Compliance Lead AI Act sign-off and Customer Legal Counsel review are not simulated"
+    ]
+  },
+  "commercial_integrity": {
+    "total_eur": 120000,
+    "payment_amounts_eur": [
+      18000,
+      24000,
+      30000,
+      18000,
+      24000,
+      6000
+    ],
+    "payment_percentages": [
+      15.0,
+      20.0,
+      25.0,
+      15.0,
+      20.0,
+      5.0
+    ],
+    "liability_caps_eur": {
+      "general": 120000,
+      "data_protection_and_transfers": 240000,
+      "confidentiality_and_ip": 240000
+    },
+    "commercial_confirmation_status": "confirmed by synthetic owner",
+    "legal_review_status": "pending",
+    "signature_eligibility": "blocked until mandatory conditions are met",
+    "success_report_fee_eur": 6000,
+    "success_report_components_eur": {
+      "data_preparation_and_validation": 1500,
+      "monthly_close_performance_analysis": 1500,
+      "adoption_metrics_analysis": 1500,
+      "final_report_preparation_and_delivery": 1500
+    },
+    "success_report_component_percentages": {
+      "data_preparation_and_validation": 25,
+      "monthly_close_performance_analysis": 25,
+      "adoption_metrics_analysis": 25,
+      "final_report_preparation_and_delivery": 25
+    },
+    "total_changed": false,
+    "payment_schedule_changed": false
+  },
+  "revision_7": {
+    "candidate_revision": 7,
+    "document_revision_field": 6,
+    "base_working_revision": 1,
+    "carried_reference_revision": 6,
+    "status": "candidate_only_not_audited_not_accepted_not_working"
+  },
+  "findings_matrix": [
+    {
+      "id": "P511-A2-F1",
+      "source": "Phase 5.11 audit 2 finding 1",
+      "finding": "Definition of Done required product-owner acceptance at the demo while Clause 6.9 allowed a story-level deemed decision; Clause 3.2 completion and Clause 6.4 acceptance were circular.",
+      "decision": "A1",
+      "treatment": "Blueprint v1.2 removes the product-owner item from the technical Definition of Done; product-owner acceptance is part of milestone business acceptance; Clause 3.2 and Clause 6 separate technical readiness, completion, demonstration, business acceptance and payment entitlement.",
+      "status": "addressed_in_revision_7_candidate"
+    },
+    {
+      "id": "P511-A1-F4",
+      "source": "Phase 5.11 audit 1 finding 4",
+      "finding": "Availability and service-credit wording was ambiguous and required Customer confirmation.",
+      "decision": "A2, A3",
+      "treatment": "99.5% monthly availability and the EUR 500 / EUR 3,000 service-credit terms are confirmed for the synthetic demonstration and calculated automatically; all Customer-confirmation fallback wording is removed.",
+      "status": "addressed_in_revision_7_candidate"
+    },
+    {
+      "id": "P511-A2-F2",
+      "source": "Phase 5.11 audit 2 finding 2",
+      "finding": "Clause 18.2 / Schedule 4 and Blueprint REL-3 disagreed on whether 99.5% was binding or required confirmation.",
+      "decision": "A2",
+      "treatment": "REL-3, the availability NFR, Clause 18.2, Clause 21.6, Schedule 4, assumptions and notes now state the same confirmed mandatory 99.5% monthly target.",
+      "status": "addressed_in_revision_7_candidate"
+    },
+    {
+      "id": "P511-A2-F3",
+      "source": "Phase 5.11 audit 2 finding 3",
+      "finding": "Clause 10.2(h) allowed only one annual audit plus post-breach audits.",
+      "decision": "A6",
+      "treatment": "The annual audit is retained and additional reasonably necessary audits are allowed on indications of non-compliance, after personal-data incidents, to verify Article 28 or at a supervisory authority's request; urgent mandatory audits override the notice period.",
+      "status": "addressed_in_revision_7_candidate"
+    },
+    {
+      "id": "P511-A2-F4",
+      "source": "Phase 5.11 audit 2 finding 4",
+      "finding": "Clause 4.6(d) shared/external/disputed causes had no resolution deadline or objective fallback allocation.",
+      "decision": "A4",
+      "treatment": "Undisputed parts are paid on time; Steering Committee review within 5 Business Days; predefined independent-expert appointment; determination within 10 Business Days after appointment; no automatic 100% payment.",
+      "status": "addressed_in_revision_7_candidate"
+    },
+    {
+      "id": "P511-A2-F5",
+      "source": "Phase 5.11 audit 2 finding 5",
+      "finding": "Clause 23.3 did not state the fee for a delivered or partially completed Success Measurement Report on convenience termination.",
+      "decision": "A5",
+      "treatment": "Clause 23.3(c) states EUR 6,000 for a compliant delivered report and four objectively completed and delivered components at EUR 1,500 / 25% each; no double payment and a EUR 6,000 ceiling.",
+      "status": "addressed_in_revision_7_candidate"
+    },
+    {
+      "id": "P511-OPEN-5",
+      "source": "Phase 5.11 report open owner decision 5",
+      "finding": "The service-credit confirmation itself remained outstanding.",
+      "decision": "A3",
+      "treatment": "Confirmed for the synthetic demo; automatic formula, calendar-month cap, exclusions, partial-month rule and termination rights synchronised; boundary tests added.",
+      "status": "addressed_in_revision_7_candidate"
+    },
+    {
+      "id": "P511-LEGAL",
+      "source": "Phase 5.11 open legal gates",
+      "finding": "LG-1 to LG-4, qualified legal review and actual Customer DPO/Compliance Lead/Legal Counsel confirmations remain open.",
+      "decision": "A7",
+      "treatment": "No legal gate is closed, no approval is simulated and signature eligibility remains blocked until mandatory conditions are met.",
+      "status": "remains_open_not_simulated"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ The synthetic review confirms that the fixture uses German law, Berlin jurisdict
 
 ## SYN-LEGAL-REVIEW-01-C2
 
-The synthetic review checks commercial consistency, the pro-rata method, and the change-control wording without giving real legal advice.
+The synthetic review checks commercial consistency, the pro-rata method, the change-control wording, and the fixed liability cap without giving real legal advice.
 
 ## Fixture status
 

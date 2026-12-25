@@ -67,11 +67,22 @@ from .conformance import check_blueprint_conformance, expected_milestones
 from .decisions import ReviewerDecisions
 from .pdf_consistency import verify_pdf_consistency
 from .scenario_b_fixtures import (
+    APPROVED_BUDGET_USD,
     AUDIT_ID,
     BLUEPRINT_ID,
     BLUEPRINT_VERSION,
+    EVIDENCE_SUPPORT_ROLES,
     JIRA_PROJECT_KEY,
+    LIVE_CLARIFICATION_DB,
+    LIVE_CONFIG_ID,
+    LIVE_CONFIG_VERSION,
+    LIVE_RUN_ID,
+    LIVE_SESSION_ID,
+    LIVE_STORE_PATH,
+    OVERALL_REMAINING_USD,
     PARENT_AUDIT_ID,
+    PHASE512_ADDITIONAL_CAP_USD,
+    PRIOR_TOTAL_SPENT_USD,
     REQUIRED_CONFIRMATION_ROLES,
     REVIEW_ID,
     RUN_ID,
@@ -92,6 +103,15 @@ MOCK_AUDIT_LABEL = (
     "MOCK AUDIT — OFFLINE SCRIPTED CRITIC; NOT A REAL CRITIC CALL OR REAL AUDIT VERDICT"
 )
 RAW_SCRIPTED_JUDGE_SCORE = 0.95
+SCENARIO_B_RULES_VERSION = "5.12B-1"
+SCENARIO_B_CONSISTENCY_CHECKS = [
+    "fixed USD 480,000 liability cap (no fees-based formula)",
+    "no monetary service credits and no separate monthly run fee",
+    "hypercare 30 calendar days from Final Acceptance",
+    "warranty 90 calendar days from Final Acceptance",
+    "intermediate milestone acceptance starts neither period",
+    "final payment bound to Final Acceptance without circularity",
+]
 
 _FIXTURE_FILES = {
     "business_brief": "business-brief.json",
@@ -99,6 +119,8 @@ _FIXTURE_FILES = {
     "commercial": "commercial-terms.json",
     "evidence": "synthetic-evidence-sources.json",
     "confirmations": "synthetic-confirmations.json",
+    "semantic_support": "semantic-support-matrix.json",
+    "live_config": "controlled-live-config.json",
     "parent_artifact": "sow-revision-1-parent.json",
     "candidate_artifact": "sow-revision-2-candidate.json",
     "test_plan": "jira-notion-test-plan.json",
@@ -547,6 +569,86 @@ def validate_commercial_terms(
         commercial.get("warranty_days") == 90,
         "Scenario B warranty must be 90 days",
     )
+    # B2 — the general liability cap is the single fixed USD 480,000 ceiling. A fees-paid
+    # formula is a conflicting alternative and is not accepted here or in the SOW clauses.
+    cap_basis = str(liability.get("cap_basis") or "").lower()
+    for forbidden in ("fees paid or payable", "twelve months", "preceding the claim", "100% of fees"):
+        _record_error(
+            errors,
+            forbidden not in cap_basis,
+            f"liability cap basis must not contain the conflicting fees formula ({forbidden!r})",
+        )
+    if isinstance(total, (int, float)):
+        _record_error(
+            errors,
+            abs(float(liability.get("general_cap_usd") or 0.0) - float(total)) <= 0.01,
+            "liability general cap must equal the fixed total value",
+        )
+    # B3 — no monetary service credits and no undefined monthly run fee.
+    service_credits = str(commercial.get("service_credits") or "").lower()
+    _record_error(
+        errors,
+        bool(service_credits),
+        "service_credits position must be populated",
+    )
+    _record_error(
+        errors,
+        "no monetary service credits" in service_credits,
+        "service credits must be explicitly monetary-free during hypercare",
+    )
+    _record_error(
+        errors,
+        "no separate monthly run fee" in service_credits,
+        "service-credit position must state that no separate monthly run fee is defined",
+    )
+    # B4 — one starting point: Final Acceptance. Intermediate acceptance starts neither period.
+    _record_error(
+        errors,
+        bool(str(commercial.get("acceptance_process") or "").strip()),
+        "acceptance procedure must be populated",
+    )
+    _record_error(
+        errors,
+        bool(str(commercial.get("final_acceptance_definition") or "").strip()),
+        "Final Acceptance definition must be populated",
+    )
+    _record_error(
+        errors,
+        commercial.get("hypercare_days") == 30,
+        "hypercare must be 30 calendar days",
+    )
+    _record_error(
+        errors,
+        commercial.get("hypercare_start") == "Final Acceptance",
+        "hypercare must start on Final Acceptance",
+    )
+    _record_error(
+        errors,
+        commercial.get("warranty_start") == "Final Acceptance",
+        "warranty must start on Final Acceptance",
+    )
+    warranty_scope = str(commercial.get("warranty_scope") or "")
+    _record_error(
+        errors,
+        "Final Acceptance" in warranty_scope and "90 calendar days" in warranty_scope,
+        "warranty scope must state 90 calendar days from Final Acceptance",
+    )
+    _record_error(
+        errors,
+        "intermediate milestone acceptance does not start" in warranty_scope.lower(),
+        "warranty scope must state that intermediate milestone acceptance does not start it",
+    )
+    final_payment = str((payments[-1] if payments else {}).get("trigger") or "")
+    _record_error(
+        errors,
+        "Final Acceptance" in final_payment,
+        "final payment trigger must refer to Final Acceptance",
+    )
+    _record_error(
+        errors,
+        "start of the 90-day warranty" not in final_payment,
+        "final payment trigger must not use the start of warranty as a separate precondition",
+    )
     governing_law = str(commercial.get("governing_law") or "")
     _record_error(
         errors,
@@ -562,6 +664,226 @@ def validate_commercial_terms(
         errors,
         commercial.get("jurisdiction_city") == "Berlin",
         "jurisdiction city must be Berlin",
+    )
+    return errors
+
+
+def validate_live_config(
+    config: dict[str, Any],
+    *,
+    blueprint_fixture: dict[str, Any],
+    commercial: dict[str, Any],
+    test_plan: dict[str, Any],
+    semantic_matrix: dict[str, Any],
+) -> list[str]:
+    """Validate the separate, versioned controlled-live Scenario B configuration."""
+    errors: list[str] = []
+    _record_error(
+        errors,
+        config.get("scenario_id") == SCENARIO_ID,
+        "live config scenario_id must match Scenario B",
+    )
+    _record_error(
+        errors,
+        config.get("live_config_id") == LIVE_CONFIG_ID
+        and config.get("live_config_version") == LIVE_CONFIG_VERSION,
+        "live config id/version must match the versioned constants",
+    )
+    _record_error(
+        errors,
+        config.get("synthetic") is True and config.get("execution_mode") == "controlled_live",
+        "live config must be a synthetic controlled_live configuration",
+    )
+    boundary = config.get("offline_fixture_boundary") or {}
+    _record_error(
+        errors,
+        boundary.get("allows_live_generation") is False
+        and boundary.get("allows_real_critic_audit") is False
+        and boundary.get("allows_network") is False,
+        "offline fixtures must stay offline-only",
+    )
+    _record_error(
+        errors,
+        boundary.get("mock_audit_is_valid_live_evidence") is False,
+        "mock audit must not be accepted as live evidence",
+    )
+    authorisation = config.get("live_authorisation") or {}
+    _record_error(
+        errors,
+        float(authorisation.get("additional_cap_usd") or 0) == PHASE512_ADDITIONAL_CAP_USD,
+        "live config must use the authorised Phase 5.12 additional cap",
+    )
+    _record_error(
+        errors,
+        float(authorisation.get("approved_project_budget_usd") or 0) == APPROVED_BUDGET_USD,
+        "live config must preserve the approved project budget",
+    )
+    _record_error(
+        errors,
+        abs(float(authorisation.get("prior_total_spent_usd") or 0) - PRIOR_TOTAL_SPENT_USD)
+        <= 1e-6,
+        "live config prior total spend must match the recorded Phase 5.11 total",
+    )
+    _record_error(
+        errors,
+        abs(
+            float(authorisation.get("overall_remaining_usd") or 0) - OVERALL_REMAINING_USD
+        )
+        <= 1e-6,
+        "live config overall remaining budget must be arithmetically correct",
+    )
+    _record_error(
+        errors,
+        authorisation.get("external_writes") == 0
+        and authorisation.get("dry_run_integrations") is True
+        and authorisation.get("publication") == "not_allowed"
+        and authorisation.get("provisioning") == "not_allowed",
+        "live config must keep dry-run, zero external writes, and no publication/provisioning",
+    )
+
+    expected_models = {
+        "triage": ("claude-haiku-5-5", "deterministic_fixed_scope"),
+        "architect": ("claude-sonnet-5-5", "deterministic_fixed_blueprint"),
+        "legal": ("claude-opus-5-5", "live_generation"),
+        "tools": ("claude-sonnet-5-5", "deterministic_fixed_test_plan"),
+        "critic": ("gpt-6.1-terra", "live_full_audit"),
+    }
+    models = config.get("models") or {}
+    for node, (model, execution) in expected_models.items():
+        entry = models.get(node) or {}
+        _record_error(
+            errors,
+            entry.get("model") == model and entry.get("execution") == execution,
+            f"live config model/execution for {node} must be {model}/{execution}",
+        )
+    _record_error(
+        errors,
+        (models.get("legal") or {}).get("provider") == "anthropic"
+        and (models.get("critic") or {}).get("provider") == "openai",
+        "Legal must use anthropic and Critic must use openai",
+    )
+
+    run = config.get("run") or {}
+    _record_error(
+        errors,
+        run.get("run_id") == LIVE_RUN_ID
+        and run.get("review_id") == LIVE_RUN_ID
+        and run.get("session_id") == LIVE_SESSION_ID,
+        "live config must use the distinct Scenario B run/review/session id",
+    )
+    _record_error(
+        errors,
+        run.get("run_id") not in {RUN_ID, "run-0627ffc6a2ac"},
+        "live run id must be distinct from the offline fixture and Scenario A run",
+    )
+    _record_error(
+        errors,
+        run.get("store_path") == LIVE_STORE_PATH
+        and run.get("clarification_db") == LIVE_CLARIFICATION_DB
+        and run.get("private_run_store") is True,
+        "live config must use its own Scenario B store and clarification database",
+    )
+
+    inputs = config.get("approved_inputs") or {}
+    _record_error(
+        errors,
+        inputs.get("blueprint_sha256") == blueprint_fixture.get("sha256")
+        and inputs.get("blueprint_id") == blueprint_fixture.get("id")
+        and inputs.get("blueprint_version") == blueprint_fixture.get("version"),
+        "live config must bind the approved Blueprint identity and SHA-256",
+    )
+    _record_error(
+        errors,
+        inputs.get("semantic_support_matrix") == "semantic-support-matrix.json"
+        and inputs.get("business_brief") == "business-brief.json"
+        and inputs.get("commercial_terms") == "commercial-terms.json"
+        and inputs.get("evidence_manifest") == "synthetic-evidence-sources.json",
+        "live config must reference the approved business brief, commercial terms and evidence",
+    )
+    expected_outline = [
+        {"number": str(clause["number"]), "heading": str(clause["heading"])}
+        for clause in (semantic_matrix.get("clauses") or [])
+    ]
+    _record_error(
+        errors,
+        inputs.get("clause_outline") == expected_outline,
+        "live config clause outline must match the approved semantic template",
+    )
+
+    rules = config.get("generation_rules") or {}
+    _record_error(
+        errors,
+        rules.get("independent_of_reference_sow") is True
+        and rules.get("reference_sow_is_not_required_answer") is True
+        and rules.get("no_expected_positive_verdict_to_critic") is True
+        and rules.get("no_mock_conclusion_to_critic") is True
+        and rules.get("no_artificial_m5_defect") is True,
+        "live generation must be independent of the offline reference SOW and mock verdict",
+    )
+    _record_error(
+        errors,
+        rules.get("semantic_verification_version")
+        == semantic_matrix.get("semantic_verification_version"),
+        "live generation semantic version must match the support matrix",
+    )
+    parameters = rules.get("commercial_parameters") or {}
+    _record_error(
+        errors,
+        parameters.get("total_value_usd") == commercial.get("total_value_usd")
+        and parameters.get("payment_count") == commercial.get("payment_count")
+        and parameters.get("warranty_days") == commercial.get("warranty_days")
+        and parameters.get("hypercare_days") == commercial.get("hypercare_days")
+        and parameters.get("liability_cap_usd")
+        == (commercial.get("liability") or {}).get("general_cap_usd"),
+        "live config commercial parameters must match the approved terms",
+    )
+
+    excluded = set(config.get("excluded_from_generator_and_critic") or [])
+    for required_exclusion in (
+        "sow-revision-1-parent.json",
+        "sow-revision-2-candidate.json",
+        "expected-audit-acceptance-trail.json",
+        "approval-binding-fixture.json",
+        "offline mock audit",
+    ):
+        _record_error(
+            errors,
+            required_exclusion in excluded,
+            f"live config must exclude {required_exclusion!r} from generator and Critic",
+        )
+
+    allowance = config.get("allowance") or {}
+    _record_error(
+        errors,
+        allowance.get("full_generations") == 1
+        and allowance.get("initial_full_audits") == 1
+        and allowance.get("targeted_repair_cycles") == 2
+        and allowance.get("additional_full_audits") == 2
+        and allowance.get("second_full_regeneration_allowed") is False,
+        "live config allowance must match the authorised Phase 5.12C limits",
+    )
+    guards = config.get("guards") or {}
+    _record_error(
+        errors,
+        guards.get("external_jira_notion_writes") == 0
+        and guards.get("mock_audit_not_accepted") is True
+        and guards.get("human_approval_not_automatic") is True
+        and guards.get("publication_not_allowed") is True
+        and guards.get("pre_call_budget_guard_required") is True,
+        "live config guards must forbid writes and preserve the approval/publication gates",
+    )
+
+    dry_run = config.get("dry_run_tool_plan") or {}
+    plan_counts = test_plan.get("counts") or {}
+    _record_error(
+        errors,
+        dry_run.get("environment") == "TEST_ONLY"
+        and dry_run.get("dry_run") is True
+        and dry_run.get("live_execution_allowed") is False
+        and dry_run.get("planned_calls") == len((test_plan.get("plan") or {}).get("calls") or [])
+        and dry_run.get("planned_counts") == plan_counts
+        and test_plan.get("external_calls_executed") == 0,
+        "live config dry-run Jira/Notion plan must match the TEST ONLY fixture and make no calls",
     )
     return errors
 
@@ -591,21 +913,38 @@ def validate_evidence_manifest(manifest: dict[str, Any], base_dir: str | Path) -
         set(manifest.get("required_roles") or []) == set(REQUIRED_CONFIRMATION_ROLES),
         "evidence manifest required_roles must match Scenario B confirmations",
     )
+    _record_error(
+        errors,
+        set(manifest.get("support_roles") or []) == set(EVIDENCE_SUPPORT_ROLES),
+        "evidence manifest support_roles must match the Scenario B support roles",
+    )
     sources = manifest.get("sources") or []
     _record_error(
         errors,
-        len(sources) == len(REQUIRED_CONFIRMATION_ROLES),
-        "evidence manifest needs five sources",
+        len(sources) >= len(REQUIRED_CONFIRMATION_ROLES),
+        "evidence manifest needs at least the five confirmation sources",
     )
     source_ids: set[str] = set()
     chunk_ids: set[str] = set()
     roles: set[str] = set()
     for source in sources:
         sid = str(source.get("id") or "")
-        roles.add(str(source.get("role") or ""))
+        role = str(source.get("role") or "")
+        roles.add(role)
         _record_error(errors, bool(sid), "every evidence source needs an id")
         _record_error(errors, sid not in source_ids, f"duplicate evidence source id: {sid!r}")
         source_ids.add(sid)
+        has_confirmation = role in REQUIRED_CONFIRMATION_ROLES
+        _record_error(
+            errors,
+            bool(source.get("confirmation_id")) == has_confirmation,
+            f"source {sid!r} confirmation_id presence must match its confirmation role",
+        )
+        _record_error(
+            errors,
+            bool(source.get("evidence_only")) is (not has_confirmation),
+            f"source {sid!r} evidence_only flag must match its role",
+        )
         _record_error(
             errors,
             source.get("synthetic") is True
@@ -655,10 +994,11 @@ def validate_evidence_manifest(manifest: dict[str, Any], base_dir: str | Path) -
                 chunk_id in text,
                 f"chunk {chunk_id!r} must appear in source {sid!r}",
             )
+    expected_roles = set(REQUIRED_CONFIRMATION_ROLES) | set(EVIDENCE_SUPPORT_ROLES)
     _record_error(
         errors,
-        roles == set(REQUIRED_CONFIRMATION_ROLES),
-        f"evidence sources must cover required roles; got {sorted(roles)}",
+        roles == expected_roles,
+        f"evidence sources must cover the required and support roles; got {sorted(roles)}",
     )
     return errors
 
@@ -767,7 +1107,9 @@ def validate_confirmations(confirmations: dict[str, Any], manifest: dict[str, An
         f"confirmations must cover required roles; got {sorted(seen_roles)}",
     )
     manifest_confirmation_ids = {
-        source.get("confirmation_id") for source in manifest.get("sources") or []
+        source.get("confirmation_id")
+        for source in manifest.get("sources") or []
+        if source.get("confirmation_id")
     }
     _record_error(
         errors,
@@ -791,6 +1133,271 @@ def validate_synthetic_evidence(
     )
 
 
+def validate_semantic_support(
+    document: dict[str, Any],
+    matrix: dict[str, Any],
+    manifest: dict[str, Any],
+) -> list[str]:
+    """Reject citations that exist but are substantively irrelevant to the claim.
+
+    ``compute_grounding`` is intentionally unchanged: it only checks that a cited id exists in
+    the retrieved evidence. This verifier is a separate semantic pass. For every material claim
+    in the support matrix, at least one clause citation must come from the claim's supporting
+    chunks, and every citation in the clause must be allowed support for that clause.
+    """
+    errors: list[str] = []
+    known_chunks = {
+        chunk_id
+        for source in manifest.get("sources") or []
+        for chunk_id in source.get("chunk_ids") or []
+    }
+    clauses = {str(clause.get("number")): clause for clause in document.get("clauses") or []}
+    matrix_clauses = {
+        str(entry.get("number")): entry for entry in matrix.get("clauses") or []
+    }
+    for number, entry in matrix_clauses.items():
+        claims = entry.get("claims") or []
+        if not claims:
+            errors.append(f"semantic matrix clause {number} has no material claims")
+            continue
+        clause = clauses.get(number)
+        if clause is None:
+            errors.append(f"semantic matrix clause {number} is missing from the SOW")
+            continue
+        if str(clause.get("heading") or "") != str(entry.get("heading") or ""):
+            errors.append(
+                f"SOW clause {number} heading {clause.get('heading')!r} does not match the "
+                f"approved semantic matrix heading {entry.get('heading')!r}"
+            )
+        citations = [str(citation) for citation in clause.get("citations") or []]
+        allowed: set[str] = set()
+        for claim in claims:
+            support = [str(item) for item in claim.get("supporting_chunk_ids") or []]
+            claim_id = str(claim.get("claim_id") or "?")
+            unknown = sorted(set(support) - known_chunks)
+            if unknown:
+                errors.append(
+                    f"semantic claim {claim_id} references unknown evidence chunks: {unknown}"
+                )
+            if not support:
+                errors.append(f"semantic claim {claim_id} has no supporting evidence chunk")
+                continue
+            allowed.update(support)
+            if not set(citations) & set(support):
+                errors.append(
+                    f"clause {number} has no citation supporting material claim {claim_id}: "
+                    f"candidate citations={citations}, supporting={support}"
+                )
+        irrelevant = sorted(citation for citation in citations if citation not in allowed)
+        if irrelevant:
+            errors.append(
+                f"clause {number} cites existing but substantively irrelevant evidence "
+                f"{irrelevant}; allowed support={sorted(allowed)}"
+            )
+    for number in sorted(set(clauses) - set(matrix_clauses)):
+        errors.append(f"SOW clause {number} has no semantic support entry")
+    return errors
+
+
+def semantic_verification_report(
+    document: dict[str, Any],
+    matrix: dict[str, Any],
+    manifest: dict[str, Any],
+) -> dict[str, Any]:
+    """Return a separate, auditable semantic-verification result.
+
+    ``grounding_ratio`` is computed by the unchanged ``compute_grounding``; it is reported
+    separately and is never substituted for semantic relevance.
+    """
+    errors = validate_semantic_support(document, matrix, manifest)
+    clauses = {str(clause.get("number")): clause for clause in document.get("clauses") or []}
+    claims = list(matrix.get("claims") or [])
+    known_chunks = {
+        chunk_id
+        for source in manifest.get("sources") or []
+        for chunk_id in source.get("chunk_ids") or []
+    }
+    verified = 0
+    for claim in claims:
+        support = [str(item) for item in claim.get("supporting_chunk_ids") or []]
+        clause = clauses.get(str(claim.get("clause_number")))
+        citations = [str(citation) for citation in (clause or {}).get("citations") or []]
+        if support and set(citations) & set(support) and set(support) <= known_chunks:
+            verified += 1
+    try:
+        grounding_ratio = compute_grounding(SOWDocument.model_validate(document)).ratio
+    except Exception:
+        grounding_ratio = None
+    return {
+        "ok": not errors,
+        "errors": errors,
+        "semantic_verification_version": matrix.get("semantic_verification_version"),
+        "grounding_formula": "compute_grounding (unchanged)",
+        "grounding_ratio": grounding_ratio,
+        "claims": len(claims),
+        "claims_verified": verified,
+        "citation_count": sum(
+            len(clause.get("citations") or []) for clause in document.get("clauses") or []
+        ),
+        "known_evidence_chunks": len(known_chunks),
+    }
+
+
+def scenario_b_consistency_findings(
+    document: dict[str, Any], commercial: dict[str, Any]
+) -> list[dict[str, str]]:
+    """Deterministic B2/B3/B4 checks for a Scenario B SOW against agreed commercial terms.
+
+    These are hard consistency checks, not soft warnings. They run before and during the real
+    audit so a live generation cannot pass with a fees-based liability formula, a monetary
+    service credit, or a warranty/hypercare start other than Final Acceptance.
+    """
+    findings: list[dict[str, str]] = []
+    clauses = {str(clause.get("number")): clause for clause in document.get("clauses") or []}
+
+    def body(number: str) -> str:
+        return str((clauses.get(number) or {}).get("body") or "")
+
+    def add(location: str, description: str, remediation: str) -> None:
+        findings.append(
+            {
+                "category": FindingCategory.COMMERCIAL_RISK.value,
+                "severity": Severity.HIGH.value,
+                "location": location,
+                "description": description,
+                "remediation": remediation,
+            }
+        )
+
+    all_lower = " ".join(body(number) for number in clauses).lower()
+    forbidden_formula = (
+        "100% of the fees",
+        "fees paid or payable in the twelve months",
+        "twelve months preceding the claim",
+        "preceding the claim",
+    )
+    matched_formula = [phrase for phrase in forbidden_formula if phrase in all_lower]
+    if matched_formula:
+        add(
+            "9",
+            "The SOW still contains a fees-based alternative liability formula "
+            f"({matched_formula}); the agreed cap is the fixed USD 480,000.",
+            "Replace the formula with the single fixed general cap of USD 480,000.",
+        )
+    if "fixed at usd 480,000" not in body("9").lower():
+        add(
+            "9",
+            "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+            "State the fixed general cap as USD 480,000 without any formula.",
+        )
+    cap_basis = str((commercial.get("liability") or {}).get("cap_basis") or "").lower()
+    matched_basis = [phrase for phrase in forbidden_formula if phrase in cap_basis]
+    if matched_basis:
+        add(
+            "commercial-terms",
+            "The commercial-terms liability cap basis still contains a fees-based formula "
+            f"({matched_basis}).",
+            "Use the single fixed cap of USD 480,000, without a fees-based formula.",
+        )
+
+    clause6 = body("6").lower()
+    if "no monetary service credits" not in clause6:
+        add(
+            "6",
+            "Clause 6 does not state that no monetary service credits apply during hypercare.",
+            "State that no monetary service credits apply and no separate monthly run fee exists.",
+        )
+    if "10%" in clause6 or "service credits are limited to" in clause6:
+        add(
+            "6",
+            "Clause 6 still contains a monetary service-credit percentage or an undefined "
+            "monthly run fee.",
+            "Remove the monetary credit formula; keep SLA, incident, restoration and defect "
+            "obligations.",
+        )
+    if "no separate monthly run fee" not in clause6:
+        add(
+            "6",
+            "Clause 6 does not record that no separate monthly run fee is defined.",
+            "Add the explicit no-monthly-run-fee position.",
+        )
+
+    clause5 = body("5").lower()
+    clause8 = body("8").lower()
+    if "intermediate milestone acceptance does not start" not in clause5:
+        add(
+            "5",
+            "Clause 5 does not state that intermediate milestone acceptance starts neither "
+            "hypercare nor the warranty.",
+            "State the single Final Acceptance start point for both periods.",
+        )
+    if "intermediate milestone acceptance does not start" not in clause8:
+        add(
+            "8",
+            "Clause 8 does not state that intermediate milestone acceptance does not start "
+            "the warranty.",
+            "State that only Final Acceptance starts the 90-calendar-day warranty.",
+        )
+    if "hypercare starts on final acceptance" not in clause6:
+        add(
+            "6",
+            "Clause 6 does not start hypercare on Final Acceptance.",
+            "Start hypercare only on Final Acceptance.",
+        )
+    if "90 calendar days from final acceptance" not in clause8:
+        add(
+            "8",
+            "Clause 8 does not state a 90-calendar-day warranty from Final Acceptance.",
+            "Start the 90-calendar-day warranty only on Final Acceptance.",
+        )
+    if "not conditional on the start of the warranty" not in clause5:
+        add(
+            "5",
+            "Clause 5 does not break the circular dependency between Final Acceptance, "
+            "warranty start and final payment.",
+            "State that Final Acceptance is not conditional on warranty start or payment.",
+        )
+    if commercial.get("hypercare_start") != "Final Acceptance":
+        add(
+            "commercial-terms",
+            "Commercial terms do not start hypercare on Final Acceptance.",
+            "Set hypercare_start to Final Acceptance.",
+        )
+    if commercial.get("warranty_start") != "Final Acceptance":
+        add(
+            "commercial-terms",
+            "Commercial terms do not start the warranty on Final Acceptance.",
+            "Set warranty_start to Final Acceptance.",
+        )
+    final_trigger = str((commercial.get("payments") or [{}])[-1].get("trigger") or "")
+    if "Final Acceptance" not in final_trigger:
+        add(
+            "commercial-terms",
+            "The final payment trigger does not refer to Final Acceptance.",
+            "Bind the final payment to Final Acceptance and complete acceptance-pack handover.",
+        )
+    if "start of the 90-day warranty" in final_trigger:
+        add(
+            "commercial-terms",
+            "The final payment trigger uses the start of the warranty as a separate "
+            "precondition, creating circularity.",
+            "Make Final Acceptance the single trigger; the warranty starts then, not as a "
+            "condition for payment.",
+        )
+    return findings
+
+
+def scenario_b_consistency_report(
+    document: dict[str, Any], commercial: dict[str, Any]
+) -> dict[str, Any]:
+    findings = scenario_b_consistency_findings(document, commercial)
+    return {
+        "ok": not findings,
+        "findings": findings,
+        "checks": list(SCENARIO_B_CONSISTENCY_CHECKS),
+    }
+
+
 # --------------------------------------------------------------------------------------
 # SOW / commercial / PDF validation
 # --------------------------------------------------------------------------------------
@@ -803,6 +1410,7 @@ def validate_sow_artifact(
     commercial: dict[str, Any],
     manifest: dict[str, Any],
     expected_revision_number: int,
+    semantic_matrix: dict[str, Any] | None = None,
 ) -> list[str]:
     errors: list[str] = []
     _record_error(errors, artifact.get("synthetic") is True, "SOW artifact must be synthetic")
@@ -902,6 +1510,18 @@ def validate_sow_artifact(
         "SOWB-BLUEPRINT-001" in document.title
         or "SOWB-BLUEPRINT-001" in " ".join(clause.body for clause in document.clauses),
         "SOW must reference the fixed Blueprint",
+    )
+    if semantic_matrix is not None:
+        errors.extend(
+            validate_semantic_support(
+                document.model_dump(mode="json"), semantic_matrix, manifest
+            )
+        )
+    errors.extend(
+        f"SOW consistency: {finding['description']}"
+        for finding in scenario_b_consistency_findings(
+            document.model_dump(mode="json"), commercial
+        )
     )
     return errors
 
@@ -1227,6 +1847,7 @@ def sow_change_summary(
     candidate: dict[str, Any],
     *,
     expected_changed_clauses: set[str] | None = None,
+    expected_changed_fields: set[str] | None = None,
 ) -> dict[str, Any]:
     """Describe every content change; used to verify there is no material regression."""
     ignored = {"revision", "generated_at"}
@@ -1252,11 +1873,15 @@ def sow_change_summary(
     ]
     expected = expected_changed_clauses or set()
     unexpected = sorted(set(changed_clauses) - expected)
+    expected_fields = expected_changed_fields or set()
+    unexpected_fields = sorted(set(changed_fields) - expected_fields)
     material_regression = bool(
-        changed_fields or added_clauses or removed_clauses or unexpected or order_changed
+        unexpected_fields or added_clauses or removed_clauses or unexpected or order_changed
     )
     return {
         "changed_fields": changed_fields,
+        "expected_changed_fields": sorted(expected_fields),
+        "unexpected_changed_fields": unexpected_fields,
         "added_clauses": added_clauses,
         "removed_clauses": removed_clauses,
         "changed_clause_numbers": changed_clauses,
@@ -1832,6 +2457,8 @@ def validate_scenario_b(
     parent_artifact = scenario["parent_artifact"]
     candidate_artifact = scenario["candidate_artifact"]
     plan_fixture = scenario["test_plan"]
+    semantic_matrix = scenario["semantic_support"]
+    live_config = scenario["live_config"]
 
     blueprint_errors = validate_blueprint(blueprint_fixture)
     _add_check(checks, errors, "blueprint", blueprint_errors)
@@ -1843,6 +2470,14 @@ def validate_scenario_b(
     _add_check(checks, errors, "synthetic_evidence", evidence_errors)
     plan_errors = validate_jira_notion_plan(plan_fixture, blueprint_payload)
     _add_check(checks, errors, "jira_notion_dry_run_plan", plan_errors)
+    live_config_errors = validate_live_config(
+        live_config,
+        blueprint_fixture=blueprint_fixture,
+        commercial=commercial,
+        test_plan=plan_fixture,
+        semantic_matrix=semantic_matrix,
+    )
+    _add_check(checks, errors, "controlled_live_config", live_config_errors)
 
     parent_errors = validate_sow_artifact(
         parent_artifact,
@@ -1850,6 +2485,7 @@ def validate_scenario_b(
         commercial=commercial,
         manifest=manifest,
         expected_revision_number=1,
+        semantic_matrix=semantic_matrix,
     )
     _add_check(checks, errors, "sow_parent", parent_errors)
     candidate_errors = validate_sow_artifact(
@@ -1858,8 +2494,26 @@ def validate_scenario_b(
         commercial=commercial,
         manifest=manifest,
         expected_revision_number=2,
+        semantic_matrix=semantic_matrix,
     )
     _add_check(checks, errors, "sow_candidate", candidate_errors)
+
+    semantic_errors: list[str] = []
+    parent_semantic = semantic_verification_report(
+        parent_artifact["document"], semantic_matrix, manifest
+    )
+    candidate_semantic = semantic_verification_report(
+        candidate_artifact["document"], semantic_matrix, manifest
+    )
+    if not parent_semantic["ok"]:
+        semantic_errors.extend(
+            f"parent semantic verification: {error}" for error in parent_semantic["errors"]
+        )
+    if not candidate_semantic["ok"]:
+        semantic_errors.extend(
+            f"candidate semantic verification: {error}" for error in candidate_semantic["errors"]
+        )
+    _add_check(checks, errors, "semantic_evidence_support", semantic_errors)
     try:
         parent_document = SOWDocument.model_validate(parent_artifact["document"])
         candidate_document = SOWDocument.model_validate(candidate_artifact["document"])
@@ -1989,11 +2643,41 @@ def validate_scenario_b(
                 for payment in commercial.get("payments") or []
             ),
             "warranty_days": commercial.get("warranty_days"),
+            "warranty_start": commercial.get("warranty_start"),
+            "hypercare_days": commercial.get("hypercare_days"),
+            "hypercare_start": commercial.get("hypercare_start"),
+            "liability_cap_usd": (commercial.get("liability") or {}).get("general_cap_usd"),
+            "liability_cap_basis": (commercial.get("liability") or {}).get("cap_basis"),
+            "service_credits": commercial.get("service_credits"),
         },
         "evidence": {
             "sources": len(manifest.get("sources") or []),
+            "chunks": sum(
+                len(source.get("chunk_ids") or []) for source in manifest.get("sources") or []
+            ),
             "confirmations": len(confirmations.get("confirmations") or []),
             "required_roles": list(REQUIRED_CONFIRMATION_ROLES),
+            "support_roles": list(EVIDENCE_SUPPORT_ROLES),
+        },
+        "semantic_verification": {
+            "parent": parent_semantic,
+            "candidate": candidate_semantic,
+            "verification_version": semantic_matrix.get(
+                "semantic_verification_version"
+            ),
+        },
+        "controlled_live_config": {
+            "id": live_config.get("live_config_id"),
+            "version": live_config.get("live_config_version"),
+            "execution_mode": live_config.get("execution_mode"),
+            "run_id": (live_config.get("run") or {}).get("run_id"),
+            "external_writes": (live_config.get("guards") or {}).get(
+                "external_jira_notion_writes"
+            ),
+            "mock_audit_is_valid_live_evidence": (
+                live_config.get("offline_fixture_boundary") or {}
+            ).get("mock_audit_is_valid_live_evidence"),
+            "allowance": live_config.get("allowance"),
         },
         "audit_demo": {
             "parent_document_quality": (

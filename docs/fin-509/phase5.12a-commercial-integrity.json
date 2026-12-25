@@ -1,0 +1,217 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "six_payments",
+      "ok": true,
+      "detail": "count=6; percentages=[15.0, 20.0, 25.0, 15.0, 20.0, 5.0]; amounts-from-names=[18000, 24000, 30000, 18000, 24000, 6000]"
+    },
+    {
+      "name": "percentages_sum_100",
+      "ok": true,
+      "detail": "sum=100.0"
+    },
+    {
+      "name": "total_value_eur_120000",
+      "ok": true,
+      "detail": "Schedule 1 total_eur=120000; schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; name amounts=[18000, 24000, 30000, 18000, 24000, 6000]"
+    },
+    {
+      "name": "schedule1_amounts_and_percentages_match_payments",
+      "ok": true,
+      "detail": "schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; schedule percentages=[15, 20, 25, 15, 20, 5]"
+    },
+    {
+      "name": "amounts_equal_percentage_of_total",
+      "ok": true,
+      "detail": "pairs=[(18000, 15.0), (24000, 20.0), (30000, 25.0), (18000, 15.0), (24000, 20.0), (6000, 5.0)]"
+    },
+    {
+      "name": "payment_names_and_order_preserved",
+      "ok": true,
+      "detail": "payment names and order are identical to Revision 1"
+    },
+    {
+      "name": "payment_non_trigger_fields_preserved",
+      "ok": true,
+      "detail": "all non-trigger payment fields byte-identical"
+    },
+    {
+      "name": "payment_trigger_mechanics_present",
+      "ok": true,
+      "detail": "M1–M5 triggers remain acceptance-bound; the report trigger remains Clause 4/4.6-bound"
+    },
+    {
+      "name": "clause_7_total_value",
+      "ok": true,
+      "detail": "Clause 7.1 and the executive summary state EUR 120,000"
+    },
+    {
+      "name": "liability_caps_unchanged",
+      "ok": true,
+      "detail": "Schedule 5 cap values are unchanged from Revision 1"
+    },
+    {
+      "name": "clause_22_liability_amounts_unchanged",
+      "ok": true,
+      "detail": "Clause 22 monetary figures unchanged"
+    },
+    {
+      "name": "service_credit_amounts_unchanged",
+      "ok": true,
+      "detail": "Clause 18.8 and Schedule 4 service-credit amounts unchanged"
+    },
+    {
+      "name": "currency_eur_only",
+      "ok": true,
+      "detail": "no non-EUR monetary amount; currency field unchanged/absent"
+    },
+    {
+      "name": "distinct_eur_amounts_reconciled_for_a5_components",
+      "ok": true,
+      "detail": "only the four A5 report components introduce EUR 1,500; all earlier EUR amounts remain"
+    },
+    {
+      "name": "distinct_percentages_reconciled_for_a5_components",
+      "ok": true,
+      "detail": "only the 25% A5 report-component allocation is new; all earlier percentages remain"
+    },
+    {
+      "name": "pro_rata_methodology_preserved",
+      "ok": true,
+      "detail": "Clause 23 pro-rata basis and 15-Business-Day notice preserved"
+    },
+    {
+      "name": "amount_usd_remains_null",
+      "ok": true,
+      "detail": "amount_usd fields remain null; EUR amounts are checked from Schedule 1 and payment names"
+    },
+    {
+      "name": "total_value_usd_schema_field_unchanged",
+      "ok": true,
+      "detail": "the null total_value_usd field is unchanged; this is a schema check, not evidence of the EUR 120,000 value"
+    },
+    {
+      "name": "single_success_report_payment",
+      "ok": true,
+      "detail": "the six-payment schedule still contains exactly one EUR 6,000 report payment"
+    },
+    {
+      "name": "report_fee_components_are_1500_each",
+      "ok": true,
+      "detail": "Clause 23.3(c) has four 25% components valued at EUR 1,500 and a EUR 6,000 ceiling"
+    },
+    {
+      "name": "report_fee_no_double_payment",
+      "ok": true,
+      "detail": "Clause 4.6(f), Clause 23.3(c) and payment trigger 6 exclude double recovery"
+    },
+    {
+      "name": "report_fee_no_payment_for_unperformed_obligations",
+      "ok": true,
+      "detail": "no payment for unperformed Vendor obligations"
+    },
+    {
+      "name": "no_automatic_100_percent_disputed_payment",
+      "ok": true,
+      "detail": "Clause 4.6(d) and trigger 6 prohibit automatic payment of 100% of a disputed amount"
+    },
+    {
+      "name": "blueprint_v12_identity_and_technical_schedule",
+      "ok": true,
+      "detail": "Schedule 6 carries Blueprint identifier, version 1.2 and SHA-256 and no commercial fields"
+    }
+  ],
+  "expected_total_eur": 120000,
+  "expected_payment_amounts": [
+    18000,
+    24000,
+    30000,
+    18000,
+    24000,
+    6000
+  ],
+  "expected_payment_percentages": [
+    15.0,
+    20.0,
+    25.0,
+    15.0,
+    20.0,
+    5.0
+  ],
+  "observed_payment_amounts": [
+    18000,
+    24000,
+    30000,
+    18000,
+    24000,
+    6000
+  ],
+  "observed_payment_percentages": [
+    15.0,
+    20.0,
+    25.0,
+    15.0,
+    20.0,
+    5.0
+  ],
+  "schedule1_total_eur": 120000,
+  "total_value_usd": null,
+  "total_value_usd_is_evidence": false,
+  "total_value_eur_evidence": "Schedule 1 total_eur=120000 and six payment amounts sum to 120000 EUR",
+  "phase512a_rules_version": "5.12A-1",
+  "phase59_checks_superseded": [
+    "distinct_eur_amounts_unchanged",
+    "distinct_percentages_unchanged"
+  ],
+  "phase512a_reconciliation": {
+    "parent_eur_amounts": [
+      40,
+      500,
+      3000,
+      6000,
+      18000,
+      24000,
+      30000,
+      120000,
+      240000
+    ],
+    "candidate_eur_amounts": [
+      40,
+      500,
+      1500,
+      3000,
+      6000,
+      18000,
+      24000,
+      30000,
+      120000,
+      240000
+    ],
+    "new_eur_amounts": [
+      1500
+    ],
+    "removed_eur_amounts": [],
+    "parent_percentages": [
+      40.0,
+      99.5,
+      100.0
+    ],
+    "candidate_percentages": [
+      25.0,
+      40.0,
+      99.5,
+      100.0
+    ],
+    "new_percentages": [
+      25.0
+    ],
+    "removed_percentages": [],
+    "allowed_new_eur_amounts": [
+      1500
+    ],
+    "allowed_new_percentages": [
+      25.0
+    ]
+  }
+}

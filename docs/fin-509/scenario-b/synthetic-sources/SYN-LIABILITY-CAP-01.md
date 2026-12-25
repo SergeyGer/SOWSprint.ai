@@ -6,11 +6,11 @@ This is a fabricated offline test fixture. It records no advice from a real prof
 
 ## SYN-LIABILITY-CAP-01-C1
 
-The synthetic general liability cap is USD 480,000, equal to 100% of fees paid or payable in the twelve months preceding the claim.
+The synthetic general liability cap is fixed at USD 480,000 as the sole agreed ceiling for this synthetic engagement.
 
 ## SYN-LIABILITY-CAP-01-C2
 
-The synthetic excluded heads are gross negligence, wilful misconduct, death or personal injury, data-protection breach, intellectual-property infringement, and confidentiality breach.
+The synthetic excluded heads are gross negligence, wilful misconduct, death or personal injury, data-protection breach, intellectual-property infringement, and confidentiality breach. Neither party is liable for indirect or consequential loss except where mandatory German law prevents that exclusion.
 
 ## Fixture status
 

@@ -5,6 +5,14 @@ This verdict does **not** authorize or assert a live generation run, a real Crit
 human approval, or anyone creating real Jira/Notion objects. Those remain separate owner gates,
 listed below.
 
+> **Phase 5.12B update (kept separate from this historical Phase 5.11E record).** The Scenario B
+> dataset was then fixed for B1–B6 (separate controlled-live configuration, fixed liability cap,
+> no monetary service credits, one Final Acceptance start point, expanded evidence corpus and
+> semantic support matrix) and an authorised controlled-live run was executed. It did not reach a
+> passing final candidate; it stopped on genuinely new commercial decisions. See
+> `docs/fin-509/phase5.12b-report.md` for the live result, budget, rejected candidate and open
+> gates. The offline fixtures remain offline-only and the mock audit remains non-live evidence.
+
 > **SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL**
 >
 > Every customer, supplier, evidence source, confirmation, commercial parameter, and delivery

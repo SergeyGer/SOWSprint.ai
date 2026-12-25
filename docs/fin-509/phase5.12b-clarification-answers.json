@@ -1,0 +1,30 @@
+{
+  "answered": [
+    {
+      "answer": "Answered from the pre-agreed synthetic commercial parameters only. The general liability cap is fixed at USD 480,000. The excluded heads (gross negligence, wilful misconduct, death or personal injury, data-protection breach, intellectual-property infringement, confidentiality breach) sit outside that general cap, and the approved parameters agree no separate ceiling for them. This allocation is intentional for the synthetic engagement; the SOW should state it explicitly and must not introduce a different cap or a fees-based formula.",
+      "answered_by": "SYNTHETIC PRE-AGREED PARAMETERS — NOT A REAL PERSON OR APPROVAL",
+      "category": "missing_commercial_or_organisational_data",
+      "location": "9",
+      "origin": "pre-agreed synthetic commercial parameters",
+      "question": "The contract cannot state the commercial or organisational terms at 9 without customer input. Please provide the missing data the audit asks for: The general cap does not limit liability for the listed excluded heads, including confidentiality, data-protection and IP breaches; no separate ceiling is agreed for them. This leaves potentially unbounded exposure in the simulated allocation.",
+      "request_id": "clar-0a9e8c33df3a3d3a",
+      "source_revision": 1,
+      "status": "answered"
+    },
+    {
+      "answer": "Answered from the pre-agreed synthetic commercial parameters only. For the in-flight milestone, the Supplier invoices the milestone fee multiplied by accepted story points divided by the milestone's total story points. Documented non-cancellable third-party costs are reimbursed at cost. Fees already earned by an accepted milestone are not credited or re-opened. The total of all invoices under this fixture may not exceed USD 480,000. The termination statement must reconcile prior invoices so the same amount is not invoiced twice, while preserving those parameters and the cap.",
+      "answered_by": "SYNTHETIC PRE-AGREED PARAMETERS — NOT A REAL PERSON OR APPROVAL",
+      "category": "missing_commercial_or_organisational_data",
+      "location": "15",
+      "origin": "pre-agreed synthetic commercial parameters",
+      "question": "The contract cannot state the commercial or organisational terms at 15 without customer input. Please provide the missing data the audit asks for: The termination clause directs the Supplier to invoice fees for accepted milestones even when their acceptance-triggered payments have already been invoiced. It does not reconcile prior invoices or the kick-off payment, allowing a dispute over duplicate charges and the remaining balance.",
+      "request_id": "clar-1d7b82796dc99df0",
+      "source_revision": 1,
+      "status": "answered"
+    }
+  ],
+  "new_commercial_decision": false,
+  "run_id": "run-scenario-b-live-001",
+  "source": "pre-agreed synthetic commercial parameters only",
+  "unresolved": []
+}

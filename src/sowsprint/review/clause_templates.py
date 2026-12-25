@@ -1439,40 +1439,739 @@ def render_phase511_compliance_notes(
     return updated
 
 
+# ---------------------------------------------------------------------------
+# Phase 5.12A — Revision 7 owner decisions A1 to A6
+# ---------------------------------------------------------------------------
+
+PHASE512A_RULES_VERSION = "5.12A-1"
+
+PHASE512A_TEMPLATE_REGISTRY: tuple[dict[str, Any], ...] = (
+    {
+        "template_id": "clause-3-acceptance-events",
+        "version": "5.12A-1",
+        "scope": "clause 3.2 and 3.3",
+        "authority": "owner decision A1; Blueprint v1.2 Definition of Done",
+    },
+    {
+        "template_id": "clause-4-disputed-causes",
+        "version": "5.12A-1",
+        "scope": "clauses 4.6(d) and 4.6(f)",
+        "authority": "owner decision A4; answers clar-cc97f81c4a5bbb0d and clar-0ebadc4b9000ef47",
+    },
+    {
+        "template_id": "clause-5-customer-dependencies",
+        "version": "5.12A-1",
+        "scope": "clause 5(g) and confirmation note",
+        "authority": "owner decisions A2 and A3",
+    },
+    {
+        "template_id": "clause-6-acceptance-procedure",
+        "version": "5.12A-1",
+        "scope": "clauses 6.1, 6.2, 6.4 and 6.9; structured acceptance_process",
+        "authority": "owner decision A1; Blueprint v1.2 Definition of Done",
+    },
+    {
+        "template_id": "clause-10-audit-rights",
+        "version": "5.12A-1",
+        "scope": "clause 10.2(h) and data_protection summary",
+        "authority": "owner decision A6",
+    },
+    {
+        "template_id": "clause-18-availability-credits",
+        "version": "5.12A-1",
+        "scope": "clauses 18.2 and 18.8; Schedule 4; clause 21.6",
+        "authority": "owner decisions A2 and A3",
+    },
+    {
+        "template_id": "clause-23-success-report-fee",
+        "version": "5.12A-1",
+        "scope": "clause 23.3(c) and termination summary",
+        "authority": "owner decision A5; answer clar-2f49050f177f1b51",
+    },
+    {
+        "template_id": "payment-triggers-business-acceptance",
+        "version": "5.12A-1",
+        "scope": "payment triggers M1–M5 and the report trigger",
+        "authority": "owner decisions A1, A4 and A5",
+    },
+    {
+        "template_id": "compliance-notes-512a",
+        "version": "5.12A-1",
+        "scope": "compliance notes, Schedule 1 and Schedule 4 synchronisation",
+        "authority": "owner decisions A1–A6; no new citation asserted",
+    },
+)
+
+
+def render_clause_3_phase512a(
+    base_body: str, *, blueprint_id: str, blueprint_version: str, blueprint_sha256: str
+) -> str:
+    body = str(base_body or "")
+    old_32 = (
+        "3.2 Completion and acceptance. Completion and acceptance are separate events. A milestone is complete "
+        "when the Vendor has delivered the required work, including all mandatory milestone deliverables, and "
+        "demonstrated conformity with all Acceptance Criteria of the relevant stories and all applicable "
+        "requirements of the Definition of Done in the Blueprint attached as Schedule 6 — Technical Blueprint "
+        "(identifier TECH-BLUEPRINT-DEMO-FIN-001, version 1.1, SHA-256 "
+        "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae). Acceptance is the subsequent "
+        "Customer decision or the outcome of the applicable deemed acceptance procedure under Clause 6. M5 "
+        "additionally requires the agreed Go-Live condition."
+    )
+    new_32 = (
+        "3.2 Completion, demonstration and acceptance. Completion and acceptance are separate events. The "
+        "following events are distinct:\n"
+        "(a) technical story readiness: a story is technically ready when all of the story's Acceptance Criteria "
+        "and all requirements of the Definition of Done in the Blueprint attached as Schedule 6 — Technical Blueprint "
+        f"(identifier {blueprint_id}, version {blueprint_version}, SHA-256 {blueprint_sha256}) have been met and "
+        "evidenced;\n"
+        "(b) milestone completion: a milestone is complete when the Vendor has delivered the required work, "
+        "including all mandatory milestone deliverables, and all stories in the milestone are technically ready; "
+        "milestone completion does not require the Customer's product-owner acceptance, Customer acceptance or "
+        "any payment decision;\n"
+        "(c) demonstration: after milestone completion the Vendor issues the Milestone Completion Notice and "
+        "demonstrates the completed milestone under Clause 6.1; the demonstration does not itself establish "
+        "milestone business acceptance or payment entitlement;\n"
+        "(d) milestone business acceptance: the Customer's milestone acceptance decision, or the outcome of the "
+        "applicable deemed acceptance procedure under Clause 6, is the separate business acceptance event. The "
+        "product-owner's acceptance of the stories demonstrated is part of that milestone business acceptance and "
+        "is not a condition of technical story readiness or milestone completion; and\n"
+        "(e) entitlement to payment: acceptance of the milestone under Clause 6, whether actual or deemed, "
+        "entitles the Vendor to the corresponding milestone payment. Technical completion, demonstration or use "
+        "alone does not entitle the Vendor to payment. M5 additionally requires the agreed Go-Live condition."
+    )
+    body = _require_and_replace(body, old_32, new_32, template="phase512a-clause-3.2")
+    old_exclusion = (
+        "Only achievement of the targets and results in paragraphs (a) to (c) is excluded; they are not M1–M5 "
+        "Acceptance Criteria and must not be used as a condition of Completion or Acceptance."
+    )
+    new_exclusion = (
+        old_exclusion
+        + " The 99.5% monthly availability target is a mandatory service level for this synthetic demonstration; "
+        "the post-launch actual availability result is not an M5 acceptance condition and is measured separately "
+        "for service credits under Clause 18."
+    )
+    return _require_and_replace(
+        body, old_exclusion, new_exclusion, template="phase512a-clause-3.3"
+    )
+
+
+def render_clause_4_phase512a(base_body: str) -> str:
+    body = str(base_body or "")
+    old_d = (
+        "(d) Shared, external or disputed causes shall be escalated for documented resolution by the Steering "
+        "Committee. Any undisputed amount remains payable under the agreed payment terms."
+    )
+    new_d = (
+        "(d) Shared, external or disputed causes. The undisputed part of the affected payment remains payable "
+        "under the agreed payment terms and shall be paid on time; a dispute about the remainder does not suspend "
+        "it. Either party may escalate the disputed part in writing to the Steering Committee. The Steering "
+        "Committee shall review the disputed part within 5 Business Days of the written escalation. If the "
+        "Steering Committee does not reach agreement within 10 Business Days after the written escalation (or "
+        "such longer period as the parties agree in writing), either party may refer the disputed part to an "
+        "independent expert. If the parties do not agree on the expert within 5 Business Days after the referral "
+        "notice, the expert is appointed on the written request of either party by the President of the Chamber "
+        "of Commerce and Industry for Berlin (Industrie- und Handelskammer zu Berlin); if that appointment is "
+        "unavailable, the appointment is made under the appointment procedure of the German Arbitration "
+        "Institute (Deutsche Institution für Schiedsgerichtsbarkeit, DIS) for a sole expert. The expert shall be "
+        "independent of both parties, shall determine the disputed part within 10 Business Days after "
+        "appointment, and shall allocate it on the basis of the documented performance, the documented causes of "
+        "data unavailability and the responsibility of each party. The expert's determination is final and "
+        "binding except for manifest error. Each party bears its own costs and the expert's costs are shared "
+        "equally unless the expert determines otherwise. Pending determination, the disputed part remains "
+        "withheld without prejudice, and no payment of the disputed part, and in particular no payment of 100% "
+        "of it, occurs automatically merely because no decision is reached. The allocated amount is payable "
+        "within 5 Business Days after the determination. This paragraph does not alter paragraphs (b) and (c)."
+    )
+    body = _require_and_replace(body, old_d, new_d, template="phase512a-clause-4.6d")
+    old_e = (
+        "(e) Payment shall not depend on achieving the 40% monthly-close improvement or adoption by 150 of 200 "
+        "staff. These remain business success targets."
+    )
+    new_e = (
+        old_e
+        + "\n\n(f) No double payment. The Success Measurement Report payment under this Clause is the same "
+        "EUR 6,000 report payment as the amount addressed in Clause 23.3(c). Payment under either provision "
+        "discharges the other to the extent of the amount paid. No amount is payable for a Vendor obligation that "
+        "was not performed, and the total payable for the Success Measurement Report shall never exceed "
+        "EUR 6,000. Where a partial report is delivered, Clause 23.3(c) applies."
+    )
+    body = _require_and_replace(body, old_e, new_e, template="phase512a-clause-4.6f")
+    return _require_and_replace(
+        body,
+        "subject to paragraphs (b) to (e)",
+        "subject to paragraphs (b) to (f)",
+        template="phase512a-clause-4.6a-reference",
+    )
+
+
+def render_clause_5_phase512a(base_body: str) -> str:
+    body = str(base_body or "")
+    old_g = (
+        "(g) By end of Week 10, all of the following:\n"
+        "(i) the signed baseline close duration;\n"
+        "(ii) written confirmation of the availability target. If no confirmation is received, 99.5% applies;\n"
+        "(iii) the Customer DPO's approval decision on the records of processing register; and\n"
+        "(iv) the Customer Compliance Lead's sign-off decision on the AI Act assessment; and\n"
+        "(v) written confirmation of the service-credit terms in Clause 18.8 and Schedule 4. If no confirmation "
+        "is received, those service-credit terms do not take effect."
+    )
+    new_g = (
+        "(g) By end of Week 10, all of the following:\n"
+        "(i) the signed baseline close duration;\n"
+        "(ii) the Customer DPO's approval decision on the records of processing register; and\n"
+        "(iii) the Customer Compliance Lead's sign-off decision on the AI Act assessment."
+    )
+    body = _require_and_replace(body, old_g, new_g, template="phase512a-clause-5g")
+    old_note = (
+        "The Customer approvals in paragraph (g) are real Customer decisions. No synthetic record, milestone "
+        "acceptance or deemed acceptance simulates them."
+    )
+    new_note = (
+        old_note
+        + " The 99.5% monthly availability target in Clause 18.2 and the service-credit terms in Clause 18.8 are "
+        "confirmed for this synthetic demonstration and require no separate or renewed Customer confirmation."
+    )
+    return _require_and_replace(body, old_note, new_note, template="phase512a-clause-5-note")
+
+
+def render_clause_6_phase512a(
+    base_body: str, *, blueprint_id: str, blueprint_version: str, blueprint_sha256: str
+) -> str:
+    body = str(base_body or "")
+    body = _require_and_replace(
+        body,
+        "The milestone demo shall be held within 3 Business Days of the notice.",
+        "The milestone demo shall be held within 3 Business Days of the notice. The demo is a separate event and "
+        "does not by itself establish milestone business acceptance or payment entitlement.",
+        template="phase512a-clause-6.1-demo",
+    )
+    body = _require_and_replace(
+        body,
+        "The 10-Business-Day review period commences only after a valid Milestone Completion Notice, delivery of "
+        "the required evidence and a reasonable opportunity to inspect the completed work.",
+        "The 10-Business-Day review period commences only after a valid Milestone Completion Notice, delivery of "
+        "the required evidence, the milestone demonstration and a reasonable opportunity to inspect the completed "
+        "work. The product-owner's acceptance of the stories is exercised as part of the Customer's milestone "
+        "business acceptance decision under this Clause 6; it is not a condition of technical story readiness or "
+        "milestone completion.",
+        template="phase512a-clause-6.2-review-start",
+    )
+    body = _require_and_replace(
+        body,
+        "Silence, an offered demonstration, partial delivery or operational use alone shall not establish deemed "
+        "acceptance where any mandatory criterion remains unsatisfied.",
+        "Silence, an offered demonstration, partial delivery or operational use alone shall not establish deemed "
+        "acceptance where any mandatory criterion remains unsatisfied. Silence cannot cure an unmet Acceptance "
+        "Criterion, an unmet Definition of Done requirement or a missing mandatory legal or regulatory approval.",
+        template="phase512a-clause-6.4-silence",
+    )
+    old_69 = (
+        "6.9 Story-level Definition of Done decisions. Where the Definition of Done requires product-owner "
+        "acceptance of a story, that story-level decision is recorded by the Customer's product owner or another "
+        "authorised Customer representative at the milestone demo or within the same 10-Business-Day review period "
+        "under Clause 6.2. If the Customer records neither acceptance nor rejection of the story within that "
+        "period, the Vendor may issue the same Reminder Notice under Clause 6.4(a), and the 5-Business-Day cure "
+        "period and silence rule in Clause 6.4(b)-(c) apply to that story-level decision. Silence at the end of "
+        "that procedure is treated as story-level acceptance for that Definition of Done item, but does not waive "
+        "any other mandatory criterion and does not replace any mandatory regulatory approval. A story-level "
+        "decision under this Clause does not by itself establish milestone completion or milestone deemed "
+        "acceptance; Clause 3.2 and Clause 6.4 still require all mandatory milestone deliverables and all other "
+        "applicable criteria. A story-level acceptance is not a separate payment trigger; payment remains "
+        "milestone-based. A dispute about a story-level decision follows Clauses 6.3 and 6.7."
+    )
+    new_69 = (
+        "6.9 Product-owner acceptance as business acceptance. The product-owner's acceptance decision on the "
+        "stories in a milestone is part of the Customer's milestone business acceptance under this Clause 6. It "
+        "is not a condition of technical story readiness or milestone completion under Clause 3.2 and is not a "
+        "separate payment trigger. If the product owner records neither acceptance nor rejection of the stories "
+        "within the Clause 6.2 review period, the Reminder Notice, 5-Business-Day cure period and deemed "
+        "acceptance rule in Clause 6.4 apply to the milestone as a whole, but only if all mandatory deliverables, "
+        "all Acceptance Criteria and all objective technical Definition of Done requirements have been met. "
+        "Silence cannot cure an unmet Acceptance Criterion, an unmet Definition of Done requirement or a missing "
+        "mandatory legal or regulatory approval. A story-level acceptance or rejection is not a separate "
+        "milestone acceptance; milestone business acceptance remains a single milestone-level decision under this "
+        "Clause 6."
+    )
+    return _require_and_replace(body, old_69, new_69, template="phase512a-clause-6.9")
+
+
+def render_acceptance_process_phase512a(
+    base_text: str, *, blueprint_id: str, blueprint_version: str, blueprint_sha256: str
+) -> str:
+    _require(str(base_text or ""), "1. Notice.", template="phase512a-acceptance-process")
+    return (
+        "1. Notice. The Vendor Delivery Lead issues a Milestone Completion Notice with evidence mapped to each "
+        "Acceptance Criterion and each applicable Definition of Done requirement in Schedule 6 — Technical "
+        f"Blueprint (identifier {blueprint_id}, version {blueprint_version}, SHA-256 {blueprint_sha256}). The "
+        "notice confirms milestone completion; it is not a Customer acceptance decision.\n\n"
+        "2. Demo. The milestone demo is held within 3 Business Days of the notice. The demo is a separate event "
+        "and does not itself establish milestone business acceptance or payment entitlement.\n\n"
+        "3. Decision. Acceptance is assessed separately for each milestone. All mandatory milestone deliverables "
+        "must be supplied, all Acceptance Criteria of the relevant stories met, and all applicable Definition of "
+        "Done requirements met before acceptance. Within 10 Business Days, starting only after a valid notice, "
+        "delivery of the required evidence, the milestone demonstration and a reasonable opportunity to inspect, "
+        "the Customer Project Sponsor either accepts in writing, or rejects in writing listing each failed "
+        "Acceptance Criterion or Definition of Done requirement by story key. The product-owner's acceptance of "
+        "the stories is part of this milestone business acceptance decision, not a technical story-readiness or "
+        "completion criterion. Minor observations that are not non-conformities with a mandatory criterion may be "
+        "recorded for later correction only when all mandatory criteria are met; they do not prevent acceptance. "
+        "Any exception to an agreed Acceptance Criterion requires a prior written change of the requirement by "
+        "authorised representatives under Clause 8 and cannot override a mandatory legal or regulatory "
+        "requirement.\n\n"
+        "4. Remediation. The Vendor fixes rejected items and resubmits within 10 Business Days.\n\n"
+        "5. Non-response. If the Customer gives no decision within 10 Business Days, the Vendor issues a written "
+        "Reminder Notice. The Customer then has a 5 Business Day cure period. If it still does not respond, the "
+        "milestone is deemed accepted on the next Business Day. Deemed acceptance requires a completed milestone, "
+        "all mandatory deliverables supplied, all Acceptance Criteria of the relevant stories, all applicable "
+        "Definition of Done requirements met, the milestone demonstration held and the previously agreed notice "
+        "procedure followed. Silence cannot cure an unmet technical criterion or a missing mandatory legal or "
+        "regulatory approval. Mandatory statutory provisions remain unaffected, and deemed acceptance does not "
+        "replace any mandatory regulatory approval.\n\n"
+        "6. No acceptance by use. Testing, pilot deployment, partial operational use or business use of an "
+        "individual deliverable does not, by itself, constitute acceptance of the entire milestone or trigger its "
+        "payment. Remedies for undisclosed defects are preserved.\n\n"
+        "7. Limits. Deemed acceptance releases payment only. It is not a regulatory approval by the Customer DPO, "
+        "Customer Compliance Lead or Customer Legal Counsel.\n\n"
+        "8. Escalation. A third rejection of the same milestone escalates to the Steering Committee.\n\n"
+        "9. Success targets. The 40% close-time and 150-of-200 adoption targets are measured separately after "
+        "go-live (Clause 4). They are never M1–M5 acceptance criteria. The post-launch actual availability result "
+        "is not an M5 acceptance condition."
+    )
+
+
+def render_payment_triggers_phase512a(payments: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    updated = copy.deepcopy(payments)
+    for index, payment in enumerate(updated[:5]):
+        if not isinstance(payment, dict):
+            continue
+        trigger = str(payment.get("trigger") or "")
+        milestone = f"M{index + 1}"
+        if index == 4:
+            old = (
+                f"Acceptance of {milestone} under Clause 6, whether actual or deemed, with all mandatory "
+                "milestone deliverables supplied, all Acceptance Criteria of the relevant stories met and all "
+                "applicable Definition of Done requirements met (partial or operational use alone does not "
+                "trigger payment), and occurrence of the Go-Live Date."
+            )
+            new = (
+                f"Acceptance of {milestone} under Clause 6, whether actual or deemed, is the milestone business "
+                "acceptance event. Payment requires all mandatory milestone deliverables supplied, all Acceptance "
+                "Criteria of the relevant stories met, all applicable Definition of Done requirements met, the "
+                "milestone demonstration held and occurrence of the Go-Live Date. Technical completion or "
+                "demonstration alone does not trigger payment. The product-owner's story acceptance is part of "
+                "this business acceptance event. Partial or operational use alone does not trigger payment."
+            )
+        else:
+            old = (
+                f"Acceptance of {milestone} under Clause 6, whether actual or deemed, with all mandatory "
+                "milestone deliverables supplied, all Acceptance Criteria of the relevant stories met and all "
+                "applicable Definition of Done requirements met."
+            )
+            new = (
+                f"Acceptance of {milestone} under Clause 6, whether actual or deemed, is the milestone business "
+                "acceptance event. Payment requires all mandatory milestone deliverables supplied, all Acceptance "
+                "Criteria of the relevant stories met, all applicable Definition of Done requirements met and the "
+                "milestone demonstration held. Technical completion or demonstration alone does not trigger "
+                "payment. The product-owner's story acceptance is part of this business acceptance event."
+            )
+        payment["trigger"] = _require_and_replace(
+            trigger, old, new, template=f"phase512a-payment-trigger-{index + 1}"
+        )
+    if len(updated) >= 6 and isinstance(updated[5], dict):
+        old_report = (
+            "Payment follows Clause 4.6: a documented Customer dependency may release the report payment; "
+            "Vendor failure keeps the affected payment pending; shared, external or disputed causes are "
+            "escalated for documented resolution; payment is not conditional on achieving the 40% or "
+            "150-of-200 targets."
+        )
+        new_report = (
+            "Payment follows Clause 4.6: a documented Customer dependency may release the report payment; "
+            "Vendor failure keeps the affected payment pending; for shared, external or disputed causes the "
+            "undisputed part is paid on time, the Steering Committee reviews within 5 Business Days of written "
+            "escalation and, absent agreement, an independent expert determines the disputed part within "
+            "10 Business Days after appointment under the predefined appointment mechanism; no payment of 100% "
+            "of a disputed amount occurs automatically merely because no decision is reached; payment is not "
+            "conditional on achieving the 40% or 150-of-200 targets. The report payment is the same EUR 6,000 "
+            "amount as Clause 23.3(c); no double payment and the total for the report never exceeds EUR 6,000."
+        )
+        updated[5]["trigger"] = _require_and_replace(
+            str(updated[5].get("trigger") or ""),
+            old_report,
+            new_report,
+            template="phase512a-payment-trigger-6",
+        )
+    return updated
+
+
+def render_clause_10_phase512a(base_body: str) -> str:
+    old = (
+        "(h) make available all information necessary to demonstrate compliance with Article 28. The Vendor "
+        "shall also allow audits by the Customer or its mandated auditor on 10 Business Days' notice, once per "
+        "year and additionally after any personal data breach."
+    )
+    new = (
+        "(h) make available all information necessary to demonstrate compliance with Article 28. The Vendor "
+        "shall allow audits by the Customer or its mandated auditor:\n"
+        "(i) once per calendar year on at least 10 Business Days' written notice;\n"
+        "(ii) additionally, where reasonably necessary, where there are indications of non-compliance with this "
+        "SOW or Article 28 GDPR, after any personal-data incident or personal data breach, or to verify the "
+        "Vendor's Article 28 GDPR obligations;\n"
+        "(iii) at the request of a competent supervisory authority; and\n"
+        "(iv) the 10-Business-Day notice period does not prevent or delay an urgent audit required by a competent "
+        "supervisory authority, by mandatory law, or to contain or investigate a personal-data incident; in such "
+        "a case notice shall be given as soon as practicable and may be shortened or dispensed with to the extent "
+        "required.\n"
+        "Audits shall be conducted during Business Days with reasonable notice, shall not unreasonably interfere "
+        "with the services, and the Vendor shall cooperate and provide the requested information and access. "
+        "This paragraph does not limit any audit or information right required by law."
+    )
+    return _require_and_replace(str(base_body or ""), old, new, template="phase512a-clause-10.2h")
+
+
+def render_clause_18_phase512a(base_body: str) -> str:
+    body = str(base_body or "")
+    body = _require_and_replace(
+        body,
+        "18.2 Availability target. The monthly availability target is 99.5%, or the figure the Customer confirms "
+        "under Clause 5(g)(ii). If no different figure is confirmed, 99.5% applies.",
+        "18.2 Availability target. The agreed SLA is a 99.5% monthly availability target. It is mandatory for this "
+        "synthetic demonstration, is confirmed, is not preliminary and requires no separate or renewed Customer "
+        "confirmation.",
+        template="phase512a-clause-18.2",
+    )
+    old_188 = (
+        "18.8 Service credits. For each full 0.1 percentage point by which availability falls below the target, "
+        "the Vendor shall credit EUR 500, up to a maximum of EUR 3,000 per month. Service credits are the sole "
+        "financial remedy for an availability shortfall. They do not affect Clause 23. The service-credit terms "
+        "in this Clause and Schedule 4 become binding only once the Customer confirms them in writing under "
+        "Clause 5(g)(v). If they are not confirmed, no service credit accrues and no service credit is deemed "
+        "agreed by silence."
+    )
+    new_188 = (
+        "18.8 Service credits. For each full 0.1 percentage point by which the measured monthly availability "
+        "falls below the agreed 99.5% target, the Vendor shall credit EUR 500, up to a maximum of EUR 3,000 per "
+        "calendar month. Only downtime not excluded under Clause 18.4 counts. Service credits are calculated "
+        "automatically from the monthly availability figure measured under Clause 18.3; no Customer claim or "
+        "separate confirmation is required. The number of full 0.1 percentage points is determined from the "
+        "measured shortfall, disregarding any part below 0.1 percentage point. For a partial calendar month, "
+        "availability is calculated over the minutes in the applicable part of that month and the same formula "
+        "and monthly cap apply; no extrapolation to a full month is used. Service credits are the sole financial "
+        "remedy for an availability shortfall and do not affect the Customer's termination rights under Clause 23 "
+        "or any other right or remedy for breach."
+    )
+    return _require_and_replace(body, old_188, new_188, template="phase512a-clause-18.8")
+
+
+def render_clause_21_phase512a(base_body: str) -> str:
+    old = (
+        "21.6 Commercial warranty-support terms. The existing severity-based fix times and support hours and "
+        "response times remain as confirmed commercial terms for this synthetic demonstration. The availability "
+        "target is 99.5% unless the Customer confirms a different figure under Clause 5(g)(ii); the service-credit "
+        "amounts require written Customer confirmation under Clause 5(g)(v) and do not take effect until "
+        "confirmed. No legal review is simulated."
+    )
+    new = (
+        "21.6 Commercial warranty-support terms. The existing severity-based fix times and support hours and "
+        "response times remain as confirmed commercial terms for this synthetic demonstration. The availability "
+        "target is 99.5% monthly and the service credits in Clause 18.8 are confirmed for this synthetic "
+        "demonstration; neither is preliminary and neither requires a separate or renewed Customer confirmation. "
+        "No legal review is simulated."
+    )
+    return _require_and_replace(str(base_body or ""), old, new, template="phase512a-clause-21.6")
+
+
+def render_clause_23_phase512a(base_body: str) -> str:
+    marker = "23.4 Unlawful processing."
+    new_c = (
+        "(c) Where the Customer terminates for convenience under this Clause 23.3 and the termination is not "
+        "caused by a Vendor breach, and the Success Measurement Report under Clause 4 has been delivered or is in "
+        "progress, the Customer shall pay for the report work:\n"
+        "(i) EUR 6,000 for a fully prepared, delivered and compliant Success Measurement Report, subject to "
+        "Clause 4.6; or\n"
+        "(ii) where the report is partially completed, the sum of the objectively completed and delivered "
+        "components, each valued at EUR 1,500: data preparation and validation (25%); monthly-close performance "
+        "analysis (25%); adoption metrics analysis (25%); and final report preparation and delivery (25%).\n"
+        "A component is payable only if it was objectively completed and delivered. Unavailable metrics follow "
+        "the documentation and allocation rules in Clauses 4.5 and 4.6. No double payment applies: amounts paid "
+        "for the same report under Clause 4 or any other provision reduce the amount payable under this paragraph "
+        "(c), the total payable for the Success Measurement Report shall never exceed EUR 6,000, and nothing is "
+        "payable for Vendor obligations not performed. Payment under this paragraph (c) does not limit any other "
+        "payment due under paragraphs (a) and (b) for other work.\n\n"
+        "23.4 Unlawful processing."
+    )
+    return _require_and_replace(str(base_body or ""), marker, new_c, template="phase512a-clause-23.3c")
+
+
+def render_schedule_1_phase512a(
+    schedule: dict[str, Any], *, blueprint_id: str, blueprint_version: str, blueprint_sha256: str
+) -> dict[str, Any]:
+    result = copy.deepcopy(schedule)
+    result["acceptance_basis"] = (
+        "All mandatory milestone deliverables supplied; all Acceptance Criteria of the relevant stories and all "
+        "applicable Definition of Done requirements met; the milestone demonstration held; and the Customer's "
+        "milestone business acceptance (actual or deemed under Clause 6) completed before payment. Technical "
+        "completion and demonstration alone do not entitle payment. Product-owner acceptance is part of business "
+        "acceptance, not a technical completion criterion (Schedule 6 — Technical Blueprint, version "
+        f"{blueprint_version})."
+    )
+    result["completion_basis"] = (
+        "Technical story readiness and milestone completion are determined by all Acceptance Criteria and all "
+        "applicable Definition of Done requirements; product-owner acceptance is part of business acceptance, not "
+        "a technical completion criterion."
+    )
+    result["payment_entitlement"] = (
+        "Payment entitlement arises only on milestone business acceptance under Clause 6, actual or deemed; "
+        "technical completion or demonstration alone does not entitle payment."
+    )
+    result["blueprint_reference"] = (
+        f"Schedule 6 — Technical Blueprint, identifier {blueprint_id}, version {blueprint_version}, SHA-256 "
+        f"{blueprint_sha256}"
+    )
+    result["schedule_basis"] = (
+        "Relative weeks from the Effective Date; no fixed calendar milestone dates in this revision."
+    )
+    post_delivery = result.get("post_delivery")
+    if isinstance(post_delivery, dict):
+        dependencies = list(post_delivery.get("customer_dependencies") or [])
+        replaced = []
+        for item in dependencies:
+            text = str(item)
+            if "Works council" in text or "works council" in text:
+                text = (
+                    "Documented Works Council agreement, applicable conciliation-committee decision, or documented "
+                    "and legally reviewed non-applicability justification under Clause 13.5"
+                )
+            replaced.append(text)
+        post_delivery["customer_dependencies"] = replaced
+    return result
+
+
+def render_schedule_4_phase512a(schedule: dict[str, Any]) -> dict[str, Any]:
+    result = copy.deepcopy(schedule)
+    result["title"] = (
+        "Service Level Schedule (availability 99.5% mandatory for this synthetic demonstration; service credits "
+        "confirmed and calculated automatically)"
+    )
+    result["warranty_support_confirmation_status"] = "confirmed for synthetic demonstration by synthetic owner"
+    result["warranty_legal_review_status"] = "pending"
+    result["availability_target"] = "99.5% monthly (mandatory for this synthetic demonstration)"
+    result["availability_status"] = (
+        "confirmed; 99.5% monthly applies as a mandatory service level under Clause 18.2; not preliminary and no "
+        "separate or renewed Customer confirmation is required"
+    )
+    result["service_credit_status"] = (
+        "confirmed; calculated automatically under Clause 18.8 from measured availability; no separate Customer "
+        "confirmation is required"
+    )
+    result["service_credit"] = (
+        "EUR 500 per full 0.1 percentage point below the 99.5% monthly target, capped at EUR 3,000 per calendar "
+        "month; the Clause 18.4 exclusions apply"
+    )
+    result["service_credit_rate_eur"] = 500
+    result["service_credit_cap_eur"] = 3000
+    result["service_credit_calculation"] = (
+        "A service credit is EUR 500 multiplied by the number of full 0.1 percentage points by which measured "
+        "monthly availability falls below 99.5%, subject to the EUR 3,000 calendar-month cap; only downtime not "
+        "excluded under Clause 18.4 counts; no Customer claim or separate confirmation is required"
+    )
+    result["service_credit_partial_month"] = (
+        "For a partial calendar month, availability is calculated over the minutes in the applicable part of that "
+        "month and the same formula and monthly cap apply; no extrapolation to a full month is used"
+    )
+    result["termination_rights"] = (
+        "Service credits are the sole financial remedy for an availability shortfall but do not affect the "
+        "Customer's termination rights under Clause 23 or any other right or remedy for breach"
+    )
+    return result
+
+
+def render_data_protection_field_phase512a(value: str) -> str:
+    return _require_and_replace(
+        str(value or ""),
+        "The Customer has audit rights.",
+        "The Customer has audit rights under Clause 10.2(h): an ordinary annual audit on at least 10 Business "
+        "Days' written notice, and additional reasonably necessary audits where there are indications of "
+        "non-compliance, after any personal-data incident or personal data breach, to verify Article 28 GDPR "
+        "obligations, or at the request of a competent supervisory authority. The notice period does not prevent "
+        "or delay an urgent mandatory audit.",
+        template="phase512a-data-protection-audit",
+    )
+
+
+def render_termination_field_phase512a(value: str) -> str:
+    marker = (
+        "5. Convenience. The Customer may terminate on 15 Business Days' notice. It pays for accepted milestones, "
+        "plus a pro-rata fee for the milestone in progress based on completed story points and their Acceptance "
+        "Criteria, using the story points in Schedule 6 — Technical Blueprint, identifier "
+        "TECH-BLUEPRINT-DEMO-FIN-001, version 1.1, SHA-256 "
+        "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae."
+    )
+    new = (
+        marker
+        + " On such a termination, where the Success Measurement Report under Clause 4 has been delivered or is in "
+        "progress and the termination is not caused by a Vendor breach, Clause 23.3(c) applies: EUR 6,000 for a "
+        "fully prepared, delivered and compliant report, or the objectively completed and delivered components at "
+        "EUR 1,500 each as listed in Clause 23.3(c); no double payment, no payment for unperformed obligations and "
+        "total never above EUR 6,000."
+    )
+    return _require_and_replace(str(value or ""), marker, new, template="phase512a-termination-convenience")
+
+
+def render_phase512a_compliance_notes(
+    document: dict[str, Any], *, blueprint_id: str, blueprint_version: str, blueprint_sha256: str
+) -> list[str]:
+    """Synchronise the notes whose claims changed in Phase 5.12A without inventing sources."""
+    notes = [str(note) for note in document.get("compliance_notes") or []]
+    updated: list[str] = []
+    for note in notes:
+        if note.startswith("EVIDENCE GAP for Clause 6 (Acceptance):"):
+            updated.append(
+                "EVIDENCE GAP for Clause 6 (Acceptance): Clause 6 cites fd9b26a56d42, which covers acceptance "
+                "testing, deemed acceptance and warranty periods. The Phase 5.12A alignment (A1) separates "
+                "technical story readiness, milestone completion, demonstration, milestone business acceptance and "
+                "payment entitlement. Product-owner acceptance is part of milestone business acceptance and is "
+                "not a technical story-readiness or completion criterion; all objective technical Definition of "
+                "Done requirements and all Acceptance Criteria remain mandatory. The 10-Business-Day review, "
+                "5-Business-Day reminder and deemed acceptance procedure remain drafting terms; silence cannot "
+                "cure an unmet technical criterion or a missing mandatory legal or regulatory approval. The "
+                "Blueprint v1.2 Definition of Done change is a contractual alignment to the Blueprint, not a "
+                "claim of statutory support. No additional citation is asserted."
+            )
+        elif note.startswith("EVIDENCE GAP for Clause 18 (Service Levels):"):
+            updated.append(
+                "EVIDENCE GAP for Clause 18 (Service Levels): Clause 18 cites 884cdc7eefd9, 352286f16377. "
+                "884cdc7eefd9 covers service levels, measurement and service credits; 352286f16377 covers "
+                "service-credit application and the sole-financial-remedy wording. The 99.5% monthly availability "
+                "target is confirmed as a mandatory service level for this synthetic demonstration under Clause "
+                "18.2; it is not preliminary and no renewed or separate Customer confirmation is required. The "
+                "service credits are confirmed and calculated automatically at EUR 500 per full 0.1 percentage "
+                "point below the target, capped at EUR 3,000 per calendar month, with the Clause 18.4 exclusions "
+                "applied; no separate confirmation is required. The response times, exclusions and support hours "
+                "remain confirmed commercial terms. No new citation is asserted."
+            )
+        elif note.startswith("EVIDENCE GAP for Clause 21 (Warranty):"):
+            updated.append(
+                "EVIDENCE GAP for Clause 21 (Warranty): BGB §§ 434, 437, 634 and 634a were checked. The 90-day "
+                "contractual Warranty Period, severity-specific fix times and exclusions are confirmed commercial "
+                "terms for this synthetic demonstration; the 90-day period is not presented as automatically "
+                "shortening statutory rights or limitation periods. Their interaction with statutory rights and "
+                "limitation periods remains subject to qualified legal review (status: pending). Schedule 4 now "
+                "states the confirmed mandatory 99.5% availability target and confirmed automatic service credits; "
+                "the earlier default/pending-confirmation wording has been removed. No warranty citation was "
+                "added; the gap remains explicit."
+            )
+        elif note.startswith("Technical Blueprint (Schedule 6):"):
+            updated.append(
+                "Technical Blueprint (Schedule 6): attached in full as Schedule 6 — Technical Blueprint, identifier "
+                f"{blueprint_id}, version {blueprint_version}, SHA-256 {blueprint_sha256}. Version history is "
+                "preserved: version 1.0 (SHA-256 e456fe3bc03d8830156e1df0f9c29433f69f233b5b76b93ad283a4a7b91818b2) "
+                "and version 1.1 (SHA-256 7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae) remain "
+                "recorded; version 1.2 applies to this Revision 7 candidate and is not accepted until the revision "
+                "is accepted. Version 1.2 changes only the Definition of Done (removing the mandatory "
+                "product-owner acceptance item from technical story-completion criteria and moving product-owner "
+                "acceptance to milestone business acceptance), the REL-3 acceptance criteria and the "
+                "availability/service-credit non-functional requirement, and the recorded version and change "
+                "history. Story count (30), story points (163), milestones, dependencies, duration (12 weeks) and "
+                "commercial parameters are unchanged. Any further Blueprint change requires a new revision and "
+                "invalidates prior approval of the changed version."
+            )
+        elif note.startswith("Deemed acceptance under Clause 6 releases payment only."):
+            updated.append(
+                "Deemed acceptance under Clause 6 releases payment only and does not replace mandatory regulatory "
+                "approvals. It applies only after all mandatory milestone deliverables, all Acceptance Criteria of "
+                "the relevant stories, all applicable Definition of Done requirements and the milestone "
+                "demonstration are complete, and the agreed notice procedure has been followed. Product-owner "
+                "acceptance is part of business acceptance; silence cannot cure an unmet technical criterion or a "
+                "missing mandatory legal or regulatory approval. It never substitutes for the regulatory approvals "
+                "of the Customer DPO, the Customer Compliance Lead or the Customer Legal Counsel."
+            )
+        else:
+            updated.append(note)
+    updated.extend(
+        [
+            "Clause 4.6(d) — shared, external and disputed causes: the undisputed part remains payable on time; "
+            "written escalation to the Steering Committee; review within 5 Business Days; absent agreement, an "
+            "independent expert; predefined appointment mechanism (the President of the Chamber of Commerce and "
+            "Industry for Berlin, with the DIS sole-expert appointment procedure as fallback); expert "
+            "determination within 10 Business Days after appointment on the basis of documented performance, "
+            "documented causes of data unavailability and party responsibility; the disputed part remains "
+            "withheld pending determination and no payment of 100% occurs automatically merely because no "
+            "decision is reached. This is a contractual drafting allocation; no new legal citation is asserted.",
+            "Clause 23.3(c) — Success Measurement Report on Customer termination without Vendor breach: a fully "
+            "prepared, delivered and compliant report is EUR 6,000 (subject to Clause 4.6); a partially completed "
+            "report pays objectively completed and delivered components, each EUR 1,500: data preparation and "
+            "validation (25%), monthly-close performance analysis (25%), adoption metrics analysis (25%) and "
+            "final report preparation and delivery (25%); unavailable metrics follow Clauses 4.5 and 4.6; no "
+            "double payment, no payment for unperformed obligations and total never above EUR 6,000. This is the "
+            "same report fee as the payment schedule, not an additional fee; overall contract value EUR 120,000 "
+            "unchanged. No new legal citation is asserted.",
+            "Clause 10.2(h) — audit rights: the ordinary annual audit on at least 10 Business Days' written notice "
+            "is retained; additional reasonably necessary audits are allowed where there are indications of "
+            "non-compliance, after any personal-data incident or personal data breach, to verify Article 28 GDPR "
+            "obligations, or at the request of a competent supervisory authority; the standard notice period does "
+            "not prevent or delay an urgent mandatory audit. No new legal citation is asserted.",
+            "Legal confirmations (A7): LG-1 sub-processor authorisation, LG-2 AI Act risk classification and "
+            "production approval, LG-3 legal applicability of the liability caps, LG-4 Works Council agreement, "
+            "conciliation-committee decision or legally reviewed non-applicability justification, qualified legal "
+            "review and the actual Customer DPO confirmations remain separate conditions. No legal confirmation, "
+            "approval or DPO decision is simulated by Revision 7, its schedules or its owner decisions. Signature "
+            "eligibility remains blocked until mandatory conditions are met.",
+        ]
+    )
+    return updated
+
+
 __all__.extend(
     [
         "LIABILITY_COMMERCIAL_STATUS",
         "LIABILITY_CONFIRMATION_PREAMBLE_511",
         "LIABILITY_LEGAL_STATUS",
         "PHASE511_RULES_VERSION",
+        "PHASE512A_RULES_VERSION",
+        "PHASE512A_TEMPLATE_REGISTRY",
         "SIGNATURE_ELIGIBILITY_STATUS",
         "render_acceptance_process_phase511",
+        "render_acceptance_process_phase512a",
         "render_clause_1_phase511",
         "render_clause_2_phase511",
         "render_clause_3_phase511",
+        "render_clause_3_phase512a",
         "render_clause_4_phase511",
+        "render_clause_4_phase512a",
         "render_clause_5_phase511",
+        "render_clause_5_phase512a",
         "render_clause_6_phase511",
+        "render_clause_6_phase512a",
         "render_clause_8_phase511",
         "render_clause_10_phase511",
+        "render_clause_10_phase512a",
         "render_clause_13_phase511",
         "render_clause_14_phase511",
         "render_clause_15_phase511",
         "render_clause_16_phase511",
         "render_clause_18_phase511",
+        "render_clause_18_phase512a",
         "render_clause_21_phase511",
+        "render_clause_21_phase512a",
         "render_clause_22_phase511",
         "render_clause_23_phase511",
+        "render_clause_23_phase512a",
         "render_clause_24_phase511",
         "render_data_protection_field_phase511",
+        "render_data_protection_field_phase512a",
         "render_intellectual_property_field_phase511",
         "render_liability_reference_phase511",
         "render_payment_triggers_phase511",
+        "render_payment_triggers_phase512a",
         "render_phase511_compliance_notes",
+        "render_phase512a_compliance_notes",
         "render_schedule_1_phase511",
+        "render_schedule_1_phase512a",
         "render_schedule_2_phase511",
         "render_schedule_4_phase511",
+        "render_schedule_4_phase512a",
         "render_schedule_5_phase511",
         "render_termination_field_phase511",
+        "render_termination_field_phase512a",
     ]
 )
