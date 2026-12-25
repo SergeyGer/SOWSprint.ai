@@ -1,0 +1,2392 @@
+{
+  "phase": "5.9",
+  "rules_version": "5.9A-E-1",
+  "run_id": "run-0627ffc6a2ac",
+  "candidate_revision": 5,
+  "document_revision_field": 4,
+  "base_working_revision": 1,
+  "reference_candidate_revision": 4,
+  "status": "candidate_only_not_audited",
+  "candidate_only": true,
+  "audited": false,
+  "accepted": false,
+  "promoted": false,
+  "revision4_remains_rejected": true,
+  "human_approval_status": "NOT_REQUESTED",
+  "publication_eligibility": "NOT_ELIGIBLE",
+  "llm_calls": 0,
+  "live_calls": 0,
+  "network_calls": 0,
+  "spend_usd": 0.0,
+  "plan": {
+    "plan_id": "plan-18b88313a9fc403d",
+    "plan_hash": "18b88313a9fc403d",
+    "rules_version": "5.9A-E-1",
+    "allowed_clauses": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "10",
+      "13",
+      "14",
+      "15",
+      "19",
+      "20",
+      "22",
+      "23"
+    ],
+    "allowed_schedules": [
+      "2",
+      "3",
+      "5"
+    ],
+    "allowed_document_fields": [
+      "compliance_notes",
+      "data_protection"
+    ],
+    "technical_target_ids": [
+      "P58-01",
+      "P58-02",
+      "P58-03",
+      "P58-04",
+      "P58-05",
+      "P58-06",
+      "P58-07"
+    ],
+    "owner_decision_ids": [
+      "OD-1",
+      "OD-2",
+      "OD-3",
+      "OD-4",
+      "OD-5",
+      "OD-6"
+    ]
+  },
+  "document": {
+    "acceptance_process": "1. Notice. The Vendor Delivery Lead issues a Milestone Completion Notice with evidence mapped to each Acceptance Criterion.\n\n2. Demo. The milestone demo is held within 3 Business Days of the notice.\n\n3. Decision. Acceptance is assessed separately for each milestone. All mandatory deliverables must be supplied and all material acceptance criteria satisfied before acceptance. Within 10 Business Days, starting only after a valid notice, delivery of the required evidence and a reasonable opportunity to inspect, the Customer Project Sponsor either accepts in writing, or rejects in writing listing each failed criterion by story key. Minor defects that do not materially impair the agreed functionality may be recorded for subsequent correction without preventing acceptance.\n\n4. Remediation. The Vendor fixes rejected items and resubmits within 10 Business Days.\n\n5. Non-response. If the Customer gives no decision within 10 Business Days, the Vendor issues a written Reminder Notice. The Customer then has a 5 Business Day cure period. If it still does not respond, the milestone is deemed accepted on the next Business Day. Deemed acceptance requires a completed milestone with all material acceptance criteria satisfied and all mandatory deliverables supplied. Silence, an offered demonstration, partial delivery or operational use alone does not establish it. Mandatory statutory provisions remain unaffected.\n\n6. No acceptance by use. Testing, pilot deployment, partial operational use or business use of an individual deliverable does not, by itself, constitute acceptance of the entire milestone or trigger its payment. Remedies for undisclosed defects are preserved.\n\n7. Limits. Deemed acceptance releases payment only. It is not a regulatory approval by the Customer DPO, Customer Compliance Lead or Customer Legal Counsel.\n\n8. Escalation. A third rejection of the same milestone escalates to the Steering Committee.\n\n9. Success targets. The 40% close-time and 150-of-200 adoption targets are measured separately after go-live (Clause 4). They are never acceptance conditions.",
+    "assumptions_and_dependencies": [
+      "Governing law is German law with Berlin courts, as stated in the scope. The Customer must confirm this before signature.",
+      "All amounts are in EUR. The schema fields amount_usd and total_value_usd are left null because no EUR/USD conversion rate was provided, and none is assumed.",
+      "The fixed price of EUR 120,000 includes all deliverables in Clause 2.1, as stated in the scope. It is treated as exclusive of VAT; the Customer must confirm this.",
+      "Cloud infrastructure consumption charges for AWS eu-central-1, or an approved Azure EU region, are assumed to be outside the fixed price and payable by the Customer directly. The Customer must confirm this.",
+      "The Customer provides Salesforce and SAP access, as stated in the scope. All other dates for Customer dependencies are listed in Clause 5.",
+      "Team size is not specified. The Blueprint plans for about 5 to 6 engineers plus part-time compliance and legal support. This is a planning assumption, not a staffing commitment.",
+      "The availability target is 99.5%, as proposed in the Blueprint, until the Customer confirms a figure.",
+      "The small-cell suppression threshold defaults to 5 until the Customer DPO confirms it.",
+      "The SAP interface (OData or scheduled file extract) will be decided by the end of Week 3.",
+      "Planning predictions come from the Customer's existing planning model. No model development is in scope.",
+      "The 90-day Warranty Period, the SLA support terms and the service-credit amounts are proposed terms. Operation of the platform after the Warranty Period requires a separate agreement.",
+      "The Effective Date is the date of the last signature, and week numbering runs from that date."
+    ],
+    "change_control": "1. Request. Either party submits a written Change Request.\n\n2. Impact assessment. Within 5 Business Days, the Vendor delivers an assessment covering story points, schedule impact in Business Days, the fee impact in EUR, the impact on Acceptance Criteria and the compliance impact. The compliance impact includes any reassessment of the controller and processor allocation and of the AI Act classification.\n\n3. Approval. A change binds only when the Customer Project Sponsor and the Vendor Delivery Lead have both signed a Change Order. No work starts before signature.\n\n4. Schedule relief. Late Customer dependencies shift subsequent milestones by the number of Business Days of the delay, after written notice within 2 Business Days.",
+    "clauses": [
+      {
+        "body": "1.1 'Effective Date' means the date of the last signature of this SOW.\n\n1.2 'Week N' means the Nth period of seven calendar days starting on the Effective Date.\n\n1.3 'Business Day' means Monday to Friday, excluding public holidays in the State of Berlin.\n\n1.4 'Blueprint' means the technical blueprint for this engagement. It defines Milestones M1 to M5, the epics and stories identified by their story keys (for example PLAT-1 and SEC-2), the non-functional requirements and the Definition of Done.\n\n1.5 'Acceptance Criteria' means, for each story, the given/when/then criteria stated in the Blueprint together with the Blueprint's Definition of Done.\n\n1.6 'Customer Data' means all data supplied by or extracted from the Customer's systems, including Salesforce and SAP data, identity attributes and usage events. 'Personal Data' has the meaning given in Article 4(1) of Regulation (EU) 2016/679 (GDPR).\n\n1.7 'Go-Live Date' means the date on which the go-live runbook under story REL-6 has been executed and the production smoke test passes.\n\n1.8 'Severity 1' means:\n(a) production is unavailable;\n(b) a monthly close figure is incorrect without an 'unreconciled' marker; or\n(c) any output identifies an individual employee or exposes Personal Data to an unauthorised role.\n\n1.9 'Severity 2' means a Highest or High priority function fails its Acceptance Criteria and no workaround exists.\n\n1.10 'Severity 3' means any other non-conformity with the Acceptance Criteria.\n\n1.11 Role names used in this SOW have the meanings and permissions set out in Schedule 2 (Role and Access Matrix).",
+        "citations": [],
+        "heading": "Definitions and Interpretation",
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": false,
+        "number": "1"
+      },
+      {
+        "body": "2.1 In scope. The Vendor shall deliver the following:\n(a) a React analytics dashboard for warehouse and operations staff;\n(b) a Python FastAPI backend;\n(c) a PostgreSQL system of record;\n(d) Salesforce integration for account data;\n(e) SAP integration for shipment events;\n(f) aggregate operational metrics reporting;\n(g) a GDPR records of processing register;\n(h) an Article 28 data processing agreement;\n(i) data subject access and erasure procedures;\n(j) a documented data retention schedule;\n(k) an EU AI Act assessment covering transparency and human oversight for planning predictions;\n(l) audit logging;\n(m) role-based access control;\n(n) a service level agreement with availability targets; and\n(o) the contractual terms in Clauses 19 to 24.\n\n2.2 Out of scope. The following are excluded:\n(a) identification or reasonable re-identification of any individual employee in any standard analytics dashboard, operational report, business-facing API response or ordinary export. The restricted GDPR compliance workflow for data subject access requests under Clause 13.8 is not excluded;\n(b) development, training or retraining of any machine-learning model. Planning predictions are consumed from the Customer's existing planning model through a defined interface;\n(c) cloud infrastructure consumption charges (see the Assumptions);\n(d) operation and support of the platform after the Warranty Period in Clause 21; and\n(e) remediation of EU AI Act gaps beyond the controls in stories AI-2 and AI-3. Such remediation is subject to Clause 8.\n\n2.3 Precedence. Clause 2.1 is a high-level scope summary. Omission of an individual activity from that summary shall not exclude an obligation expressly included in the approved Blueprint. The detailed Blueprint requirements shall prevail over omissions in the high-level scope summary. Any direct contradiction with an express contractual exclusion shall be escalated for written resolution before the affected work proceeds.\n\n2.4 Change Orders. A paid Change Order under Clause 8 is required only for genuinely additional or changed requirements outside the agreed baseline scope. Correction of defects, completion of agreed deliverables and remediation of failures against existing acceptance criteria shall not constitute additional chargeable work. Any Change Order affecting price, scope or delivery dates requires prior written approval by authorised representatives of both parties.\n\n2.5 Price coverage. The agreed fixed contract price in Clause 7.1 covers the complete delivery scope defined by this Clause 2, the approved Blueprint, all M1–M5 milestones, associated epics and stories, acceptance criteria, non-functional requirements and the Definition of Done. This includes all expressly agreed training, documentation, testing, integration, deployment and handover activities, including the six distribution-centre training sessions and the bilingual user guide required by REL-6.",
+        "citations": [],
+        "heading": "Scope of Services and Exclusions",
+        "jurisdiction_tags": [
+          "EU"
+        ],
+        "locked": false,
+        "number": "2"
+      },
+      {
+        "body": "3.1 Milestone schedule. The Vendor shall deliver the milestones below, which match the Blueprint exactly:\n\n(a) M1 Foundation, Security and Audit Baseline. Duration 2 weeks; planned completion end of Week 2. Stories: PLAT-1, PLAT-2, PLAT-3, SEC-1 and SEC-2.\n\n(b) M2 Salesforce and SAP Data Integration. Duration 3 weeks; planned completion end of Week 5. Stories: INT-5, INT-1, INT-2, INT-3 and INT-4. These are executed against the Customer's Salesforce and SAP sandboxes.\n\n(c) M3 Aggregate Metrics, Dashboard and Monthly Close. Duration 3 weeks; planned completion end of Week 8. Stories: MET-1, MET-2, MET-3, DASH-1, DASH-2, DASH-3 and DASH-4.\n\n(d) M4 GDPR and EU AI Act Compliance Controls. Duration 2 weeks; planned completion end of Week 10. Stories: GDPR-1, GDPR-2, GDPR-3, GDPR-4, AI-1, AI-2 and AI-3.\n\n(e) M5 Hardening, SLA, Adoption and Go-Live. Duration 2 weeks; planned completion end of Week 12. Stories: REL-1, REL-2, REL-3, REL-4, REL-5 and REL-6.\n\n3.2 Completion and acceptance. Completion and acceptance are separate events. A milestone is complete when the Vendor has delivered the required work, including all mandatory deliverables, and demonstrated conformity with the agreed material acceptance criteria of the stories in it. Acceptance is the subsequent Customer decision or the outcome of the applicable deemed acceptance procedure under Clause 6. M5 additionally requires the agreed Go-Live condition.\n\n3.3 Excluded measurements. No delivery milestone and no payment within the 12-week delivery window is conditional on any of the following:\n(a) achieving the 40% monthly close reduction;\n(b) achieving adoption by 150 of 200 staff; or\n(c) any availability figure measured after the Go-Live Date.\n\nOnly achievement of the targets and results in paragraphs (a) to (c) is excluded. All other Acceptance Criteria of the M3 and M5 stories and the Definition of Done remain fully applicable, including the following capabilities, verified on test data:\n(i) the platform records close_started_at and close_completed_at (story MET-3); and\n(ii) the platform generates the aggregate adoption report (story REL-4).\n\n3.4 Schedule relief. If a Customer dependency in Clause 5 is late, every subsequent milestone date moves by the number of Business Days of the delay. The Vendor shall give written notice of each such delay within 2 Business Days of the missed dependency date.",
+        "citations": [],
+        "heading": "Delivery Milestones",
+        "jurisdiction_tags": [
+          "EU"
+        ],
+        "locked": false,
+        "number": "3"
+      },
+      {
+        "body": "4.1 Separation from delivery. The close-time and adoption success metrics can only be measured after a calendar month has closed following the Go-Live Date. They are therefore measured separately from Milestones M1 to M5, on the later dates set out below.\n\n4.2 Measurement Month. The Measurement Month is the first full calendar month that starts after the Go-Live Date.\n\n4.3 Report content and due date. Where close_completed_at is recorded on the platform for the Measurement Month, the Vendor shall deliver the Success Measurement Report within 5 Business Days after that record, including where one or more adoption metrics remain unavailable. The report shall state:\n(a) the percentage reduction in close duration against the Customer-signed baseline, compared with the 40% target, calculated from close_started_at and close_completed_at; and\n(b) the count of distinct active users (at least 1 login in the Measurement Month), per site and in total, compared with the target of 150 of 200. This count is reported in aggregate only, with small-cell suppression under Clause 13.\n\n4.4 Customer dependencies. The report depends on the Customer doing all of the following:\n(a) signing off the baseline close duration, in working days, by the end of Week 10;\n(b) running the Measurement Month close on the platform;\n(c) providing the works council evidence or recorded decision under Clause 13.5 before usage analytics are enabled; and\n(d) provisioning users in its identity provider.\n\n4.5 Long-stop and unavailable metrics. The long-stop is the 20th Business Day following the end of the Measurement Month. If close_completed_at has not been recorded by that date, the Vendor shall submit the Success Measurement Report within the following 5 Business Days using all available reliable data. Whether the report is delivered under Clause 4.3 or Clause 4.5, for each unavailable or unmeasurable metric, including adoption, the report shall identify the actual documented cause, supporting evidence, responsible party, remediation action and expected resolution date. Causes shall be classified as Customer dependency, Vendor failure, shared responsibility, external dependency or unresolved cause. Missing information shall never automatically be attributed to the Customer.\n\n4.6 Payment basis.\n(a) Where the report is delivered under Clause 4.3 or Clause 4.5, the related payment is released on delivery of a compliant report, subject to paragraphs (b) to (e). Missing adoption data does not automatically extend the reporting deadline, establish Customer responsibility or release payment where Vendor failure prevented measurement.\n(b) Where measurement is prevented solely by a documented Customer dependency and the Vendor has fulfilled its obligations, delivery of a compliant report releases the EUR 6,000 report payment.\n(c) Where Vendor failure prevents measurement, the affected payment remains pending until the Vendor remedies the failure and submits a compliant report, at no additional cost to the Customer.\n(d) Shared, external or disputed causes shall be escalated for documented resolution by the Steering Committee. Any undisputed amount remains payable under the agreed payment terms.\n(e) Payment shall not depend on achieving the 40% monthly-close improvement or adoption by 150 of 200 staff. These remain business success targets.",
+        "citations": [],
+        "heading": "Post-Go-Live Success Measurement",
+        "jurisdiction_tags": [
+          "EU"
+        ],
+        "locked": false,
+        "number": "4"
+      },
+      {
+        "body": "The Customer shall provide each of the following by the stated date.\n\n(a) By end of Week 1:\n(i) an OIDC client registration in the Customer's identity provider; and\n(ii) one test user for each of the roles warehouse_viewer, operations_analyst, admin and auditor.\n\n(b) By end of Week 2:\n(i) Salesforce sandbox connected-app OAuth credentials; and\n(ii) SAP sandbox access.\n\n(c) By end of Week 3:\n(i) a decision between the SAP OData interface and the scheduled file extract; and\n(ii) the Customer Data Owner's written sign-off of the field mapping and allow-list (story INT-5).\n\n(d) By end of Week 6: the Customer DPO's written confirmation of the small-cell suppression threshold. If no confirmation is received, the default of 5 applies.\n\n(e) By end of Week 8: the interface specification and a sandbox endpoint for the Customer's planning model.\n\n(f) Within 5 Business Days of issue of the DPA draft: written comments from the Customer Legal Counsel.\n\n(g) By end of Week 10, all of the following:\n(i) the signed baseline close duration;\n(ii) written confirmation of the availability target. If no confirmation is received, 99.5% applies;\n(iii) the Customer DPO's approval decision on the records of processing register; and\n(iv) the Customer Compliance Lead's sign-off decision on the AI Act assessment.\n\n(h) By end of Week 11: works council evidence or a recorded decision under Clause 13.5.\n\n(i) During Weeks 11 and 12:\n(i) UAT participants at all six distribution centres; and\n(ii) one training slot per distribution centre.\n\n(j) Throughout the engagement: production Salesforce and SAP access, which the Customer provides under the scope.\n\nClause 3.4 applies to any late dependency.",
+        "citations": [],
+        "heading": "Customer Dependencies",
+        "jurisdiction_tags": [
+          "EU"
+        ],
+        "locked": false,
+        "number": "5"
+      },
+      {
+        "body": "6.1 Completion notice. On completing a milestone, the Vendor Delivery Lead shall issue a written Milestone Completion Notice to the Customer Project Sponsor. The notice shall attach:\n(a) CI test results;\n(b) the evidence required by the Definition of Done; and\n(c) a map of each Acceptance Criterion to its evidence.\n\nThe milestone demo shall be held within 3 Business Days of the notice.\n\n6.2 Customer decision. Acceptance shall be assessed separately for each milestone against its agreed acceptance criteria and required deliverables. All mandatory deliverables must have been supplied and all material acceptance criteria satisfied before the milestone can be accepted. The 10-Business-Day review period commences only after a valid Milestone Completion Notice, delivery of the required evidence and a reasonable opportunity to inspect the completed work. Within that review period, the Customer Project Sponsor or another authorised Customer representative shall issue either:\n(a) a written acceptance; or\n(b) a written rejection that lists each failed Acceptance Criterion by story key, with reproducible evidence.\n\nThe Customer may reject only for non-conformity with the Acceptance Criteria. Minor defects that do not materially impair the agreed functionality may be recorded for subsequent correction without preventing acceptance.\n\n6.3 Remediation. After a rejection, the Vendor shall remedy the listed failures and resubmit within 10 Business Days. Re-testing is limited to the listed criteria and the automated regression suite.\n\n6.4 Non-response and deemed acceptance. If the milestone is complete under Clause 3.2 and the Customer issues neither an acceptance nor a rejection within the 10-Business-Day review period, the following steps apply:\n(a) the Vendor shall issue a written Reminder Notice;\n(b) the Customer then has a cure period of 5 Business Days to accept or reject; and\n(c) if the Customer does not respond within that cure period, the milestone is deemed accepted on the next Business Day.\n\nSatisfaction of all material acceptance criteria and delivery of all mandatory deliverables are prerequisites for both explicit and deemed acceptance of each milestone. Silence, an offered demonstration, partial delivery or operational use alone shall not establish deemed acceptance where material acceptance criteria remain unsatisfied. All applicable mandatory statutory provisions remain unaffected.\n\n6.5 No acceptance by use. Testing, pilot deployment, partial operational use or business use of an individual deliverable shall not, by itself, constitute acceptance of the entire milestone or trigger the corresponding milestone payment. Acceptance does not affect the Customer's remedies for defects not disclosed at the time of acceptance.\n\n6.6 Limits of deemed acceptance. Deemed acceptance releases payment only. It does not constitute any of the following regulatory approvals:\n(a) approval of the records of processing register by the Customer DPO;\n(b) sign-off of the AI Act assessment by the Customer Compliance Lead; or\n(c) signature of the DPA.\n\n6.7 Escalation. If a milestone is rejected a third time, it is escalated to the Steering Committee. The Steering Committee shall meet within 3 Business Days of the escalation. Clause 23 applies thereafter.",
+        "citations": [
+          "fd9b26a56d42"
+        ],
+        "heading": "Acceptance",
+        "jurisdiction_tags": [
+          "EU"
+        ],
+        "locked": false,
+        "number": "6"
+      },
+      {
+        "body": "7.1 Fixed price. The total fixed price is EUR 120,000. It covers all deliverables in Clause 2.1 and is payable according to the payment schedule.\n\n7.2 Taxes. Fees are exclusive of value added tax. VAT is added and paid against a valid tax invoice.\n\n7.3 Invoicing. The Vendor shall invoice each instalment on the occurrence of its trigger.\n\n7.4 Payment terms. The Customer shall pay each undisputed invoice within 30 days of receipt of a valid invoice. Payment is made by bank transfer in EUR, without set-off or deduction except deductions required by law.\n\n7.5 Disputed amounts. The Customer may withhold only an amount it disputes in writing before the due date, stating its reasons. The undisputed balance remains payable on the due date.\n\n7.6 Late payment. Late payment of an undisputed amount bears interest at the European Central Bank reference rate plus eight percentage points, under Directive 2011/7/EU, or at the statutory rate if lower. The Vendor may also claim fixed compensation of EUR 40 and documented recovery costs.\n\n7.7 Expenses. No expenses are payable beyond the fixed price unless approved in advance under a Change Order. Approved expenses are reimbursed at cost against receipts.",
+        "citations": [
+          "b87a1eb1b9b0",
+          "12d141c21872"
+        ],
+        "heading": "Fees, Invoicing and Payment",
+        "jurisdiction_tags": [
+          "EU"
+        ],
+        "locked": false,
+        "number": "7"
+      },
+      {
+        "body": "8.1 Change Requests. Either party may submit a written Change Request. A Change Request is required for any change to the following:\n(a) scope, milestones, Acceptance Criteria or fees;\n(b) the role and access matrix;\n(c) the processing purposes or the categories of data; and\n(d) the planning model or its use.\n\n8.2 Impact assessment. Within 5 Business Days of receiving a Change Request, the Vendor shall deliver a written impact assessment covering:\n(a) effort in story points;\n(b) schedule impact in Business Days;\n(c) the fee impact in EUR;\n(d) the impact on the Acceptance Criteria; and\n(e) the compliance impact, including whether the controller and processor allocation in Clause 10 and the AI Act classification in Clause 15 must be reassessed.\n\n8.3 Reassessment triggers. Any change that introduces analytics, benchmarking or model-training features reusing Customer Data requires a written reassessment of the controller and processor allocation before the change is implemented.\n\n8.4 Change Orders. A change becomes binding only when the Customer Project Sponsor and the Vendor Delivery Lead have both signed a Change Order. No work on a change starts before signature.",
+        "citations": [
+          "f90ad9d10ecc"
+        ],
+        "heading": "Change Control",
+        "jurisdiction_tags": [
+          "EU",
+          "EU:GDPR"
+        ],
+        "locked": false,
+        "number": "8"
+      },
+      {
+        "body": "9.1 Role matrix. Schedule 2 sets out every role, both system and governance, and its permissions. It is binding.\n\n9.2 System roles. Each platform user holds exactly one system role: warehouse_viewer, operations_analyst, admin or auditor.\n\n9.3 Site scope. Each warehouse_viewer is assigned to exactly one site and is denied access to metrics for any other site (HTTP 403).\n\n9.4 RBAC enforcement. The Vendor shall enforce role-based access control in the FastAPI service, using OIDC authentication against the Customer's identity provider. The automated RBAC test suite must match 100% of the cells in the matrix (story SEC-1).\n\n9.5 Joiners and leavers. Joiners and leavers are administered in the Customer's identity provider. Role assignments in the platform are made only by users holding the admin role, and each assignment is audit-logged.\n\n9.6 Vendor access to production. Vendor Engineering Personnel deploy only through the CI/CD pipeline. They have no standing access to production Personal Data. Break-glass access requires all of the following:\n(a) written instruction from the Customer DPO;\n(b) the access is audit-logged; and\n(c) the access is limited to 24 hours per instruction.\n\n9.7 Steering Committee. The Steering Committee consists of the Customer Project Sponsor, the Vendor Delivery Lead and the Customer DPO. It meets every 2 weeks during delivery, and within 3 Business Days of any escalation.\n\n9.8 Changes to the matrix. Any change to Schedule 2 requires a Change Order under Clause 8.",
+        "citations": [
+          "881f0c3b186b"
+        ],
+        "heading": "Governance, Roles and Access Control",
+        "jurisdiction_tags": [
+          "EU",
+          "EU:GDPR"
+        ],
+        "locked": false,
+        "number": "9"
+      },
+      {
+        "body": "10.1 Roles and status of these terms. The Customer is the controller and the Vendor is the processor. This Clause and Schedule 3 are binding Article 28(3) terms from the Effective Date. They apply until the full DPA delivered under story GDPR-4 is signed. That DPA must be signed before any production Personal Data is ingested.\n\n10.2 Vendor obligations. The Vendor shall:\n\n(a) process Personal Data only on the Customer's documented instructions, including instructions about transfers;\n\n(b) inform the Customer DPO within 24 hours if, in its opinion, an instruction infringes the GDPR or other Union or Member State data protection law. The Vendor shall not execute that instruction until the Customer confirms or amends it in writing;\n\n(c) ensure that every person who processes Personal Data is bound by a written confidentiality obligation;\n\n(d) implement Article 32 measures, including:\n(i) AES-256 encryption at rest using KMS-managed keys;\n(ii) TLS 1.2 or higher in transit;\n(iii) pseudonymised user identifiers; and\n(iv) role-based access control;\n\n(e) assist the Customer with data subject requests by providing the export and erasure tooling under story GDPR-2, and respond to each assistance request within 3 Business Days;\n\n(f) assist the Customer with Articles 32 to 36 GDPR;\n\n(g) at the end of the services, at the Customer's choice, return or delete all Personal Data within 30 days. Where the Customer chooses return, the Vendor shall delete any existing copies after return; where the Customer chooses deletion, the Vendor shall delete all copies. In both cases deletion is subject only to retention required by Union or Member State law, and the Vendor shall certify the deletion in writing; and\n\n(h) make available all information necessary to demonstrate compliance with Article 28. The Vendor shall also allow audits by the Customer or its mandated auditor on 10 Business Days' notice, once per year and additionally after any personal data breach.\n\n10.3 Sub-processors. No sub-processor is authorised for the processing of Customer Personal Data at the project start. Until the Customer gives prior written permission for a named sub-processor, all sandbox processing shall use synthetic data only and no Customer Personal Data shall be disclosed to any sub-processor. Any sub-processor that will process Customer Personal Data requires the Customer's prior written approval. Before approval, the Vendor shall provide the sub-processor's legal name, location, processing purposes, data categories and authority. The Vendor shall impose on each sub-processor obligations equivalent to those in this Clause and Article 28 GDPR, including confidentiality, security, assistance, deletion and audit obligations. The Vendor shall give 30 days' written notice of any intended change to an approved sub-processor, during which the Customer may object. The Vendor remains liable for its sub-processors' acts and omissions.\n\n10.4 No processing for the Vendor's own purposes. The Vendor shall not process Customer Data for its own purposes, including marketing, benchmarking or training of any model. Processing beyond the Customer's instructions would make the Vendor a controller under Article 28(10) GDPR. Such processing is a material breach that is not capable of cure.\n\n10.5 Inability to comply. If the Vendor cannot comply with this Clause, or if any processing would be unlawful, the Vendor shall:\n(a) stop the affected processing immediately, with no grace period;\n(b) notify the Customer DPO within 24 hours; and\n(c) resume the affected processing only on the Customer's written instruction.",
+        "citations": [
+          "881f0c3b186b",
+          "7f7fa2b892b1",
+          "f90ad9d10ecc"
+        ],
+        "heading": "Data Protection: Processor Terms (Article 28 GDPR)",
+        "jurisdiction_tags": [
+          "EU",
+          "EU:GDPR"
+        ],
+        "locked": false,
+        "number": "10"
+      },
+      {
+        "body": "11.1 EU-only hosting. All Customer Data, including backups and logs, shall be hosted, stored, backed up and accessed only in the EU region AWS eu-central-1 (Frankfurt), or in an Azure EU region that the Customer has approved in writing.\n\n11.2 Location verification. The automated inventory check under story PLAT-1 shall run on every production release. It must show that 100% of data-bearing resources are in EU regions, and the Vendor shall supply the result to the Customer DPO on request within 2 Business Days.\n\n11.3 Conditions for any transfer. No transfer of Personal Data to a third country, and no access to it from a third country, including remote support access, shall occur unless all of the following conditions are met:\n(a) the Customer has given a prior documented instruction;\n(b) the parties have executed the applicable module of the standard contractual clauses under Commission Implementing Decision (EU) 2021/914 (Article 46(2)(c) GDPR), unless an adequacy decision under Article 45 GDPR applies; and\n(c) a transfer impact assessment under Clause 14 of those clauses has been documented and approved by the Customer DPO.\n\n11.4 Government access requests. Any importer shall notify the Customer within 48 hours, where legally permitted, of each government access request. It shall also challenge any request that is unlawful.\n\n11.5 Unlawful transfers. If a transfer becomes unlawful, or the transfer impact assessment no longer supports it, the Vendor shall:\n(a) stop the transfer and all processing that depends on it immediately, with no grace period;\n(b) notify the Customer DPO within 24 hours; and\n(c) resume only after a lawful transfer mechanism is in place and the Customer gives written instruction.",
+        "citations": [
+          "dbac3ab782d4",
+          "881f0c3b186b"
+        ],
+        "heading": "Data Location and International Transfers",
+        "jurisdiction_tags": [
+          "EU",
+          "EU:GDPR"
+        ],
+        "locked": false,
+        "number": "11"
+      },
+      {
+        "body": "12.1 Initial notification. The Vendor shall notify the Customer DPO of any personal data breach without undue delay, and in any event within 24 hours of becoming aware of it.\n\n12.2 Notification content. The notification shall contain, to the extent then known:\n(a) the nature of the breach;\n(b) the categories and approximate number of data subjects and records concerned;\n(c) a contact point at the Vendor;\n(d) the likely consequences of the breach; and\n(e) the measures taken or proposed, including mitigation.\n\nThe Vendor shall provide information it does not yet have in updates at least every 24 hours.\n\n12.3 Assistance with Customer notifications. The Vendor shall assist the Customer to meet:\n(a) the 72-hour supervisory authority notification under Article 33 GDPR; and\n(b) any communication to data subjects under Article 34 GDPR.\n\n12.4 Containment and evidence. The Vendor shall contain the breach and preserve the relevant audit_log entries.\n\n12.5 Post-incident report. The Vendor shall deliver a written post-incident report within 10 Business Days of the breach.\n\n12.6 No third-party notifications. The Vendor shall not notify any authority or data subject unless the law requires it or the Customer instructs it in writing.",
+        "citations": [
+          "4f9483fda419",
+          "7f7fa2b892b1"
+        ],
+        "heading": "Personal Data Breach Notification",
+        "jurisdiction_tags": [
+          "EU",
+          "EU:GDPR"
+        ],
+        "locked": false,
+        "number": "12"
+      },
+      {
+        "body": "13.1 No identification of individuals. Standard analytics dashboards, operational reports, business-facing API responses, ordinary exports, predictions and adoption measures must contain aggregate information only. They shall not identify an individual employee and must prevent reasonable re-identification of individual employees.\n\n13.2 Schema controls. The reporting schema and the predictions table shall contain no employee identifiers. This is enforced by the CI deny-list scan under stories PLAT-3, MET-2 and AI-3, which must return 0 matches.\n\n13.3 Small-cell suppression. Every aggregate derived from fewer than 5 distinct records or staff shall be returned as null with suppressed=true. Secondary suppression shall prevent derivation by subtraction. The Customer DPO may raise the threshold of 5 by written notice, and the Vendor shall apply the new threshold within 5 Business Days.\n\n13.4 Usage data. Usage events use pseudonymous identifiers. Adoption is reported only as distinct-active-user counts per site and in total, with no user-level rows.\n\n13.5 Works council gate. The Vendor shall not enable the collection of usage analytics in production until the Customer provides either:\n(a) documented evidence of consultation with the Works Council (Betriebsrat); or\n(b) a recorded decision that such consultation is not required.\n\nIf this evidence or decision is not provided by the go-live checklist, the platform goes live with usage analytics disabled, and the REL-4 go-live checklist item is recorded as open against the Customer.\n\n13.6 Withdrawal of authorisation. If the Customer notifies the Vendor that usage analytics are not permitted, the Vendor shall:\n(a) disable usage analytics immediately;\n(b) confirm in writing within 4 hours that they are disabled; and\n(c) handle the usage events already collected in accordance with the Customer's written instruction.\n\n13.7 Identifying output detected. Any detected output that identifies an individual, other than output of the GDPR compliance workflow under Clause 13.8 delivered to the verified requesting individual, is a Severity 1 incident. The affected endpoint or export shall be disabled immediately until it is fixed.\n\n13.8 GDPR compliance workflow. The aggregate-only reporting requirement and the data subject rights requirement are both retained, with clearly separated processing purposes and access controls. Data subject access requests shall be handled through a separate, restricted GDPR compliance workflow under the Customer's documented instructions. This workflow may provide the requesting individual with their own personal data actually processed by the system. It is subject to appropriate identity verification, role-based access control, secure delivery, audit logging and protection of third-party rights. The system shall not collect additional employee identifiers solely to enable re-identification of anonymous analytics data. The GDPR compliance workflow must not create an employee monitoring or individual performance reporting capability.",
+        "citations": [
+          "881f0c3b186b"
+        ],
+        "heading": "Employment Data and Aggregate-Only Reporting",
+        "jurisdiction_tags": [
+          "EU",
+          "EU:GDPR",
+          "DE"
+        ],
+        "locked": false,
+        "number": "13"
+      },
+      {
+        "body": "14.1 Records of processing register (story GDPR-1). The Vendor shall deliver the register. It shall cover each of the following processing activities:\n(a) the Salesforce sync;\n(b) SAP ingestion;\n(c) audit logging;\n(d) usage and adoption analytics; and\n(e) planning predictions.\n\nFor each activity, the register shall state the purpose, data categories, data subject categories, recipients, third-country transfers (or 'none'), retention period and security measures. The register shall be versioned in the repository. Acceptance of the register requires the Customer DPO's written approval, which shall be recorded in the repository. If that approval cannot be obtained, the matter shall be handled through the documented change process in Clause 8.\n\n14.2 Access and erasure procedures (story GDPR-2). The Vendor shall deliver the procedures and tooling, which shall meet the following requirements:\n(a) a verified access request, handled through the restricted GDPR compliance workflow in Clause 13.8, produces within 5 minutes a machine-readable JSON or CSV bundle of the requesting individual's own personal data actually processed by the system. The bundle is delivered securely, the request is audit-logged and third-party rights are protected;\n(b) a verified erasure request leaves 0 identifying rows across all schemas, and audit_log retains only a pseudonymous reference;\n(c) backups expire within a maximum of 35 days; and\n(d) the procedure document defines the one-month response deadline, the conditions for extending it by two further months for complex requests with notice to the data subject, the identity verification steps, the owner (the Customer DPO, with execution by a user holding the admin role) and the escalation path to the Steering Committee.\n\n14.3 Retention (story GDPR-3). The Vendor shall deliver a retention schedule. It shall state a retention period, rationale and deletion method for each of the following data categories:\n(a) accounts;\n(b) shipment events;\n(c) metrics;\n(d) predictions;\n(e) audit logs; and\n(f) usage events.\n\nThe schedule shall be enforced by a daily purge job that logs the number of deleted rows per table. The retention periods take effect once the Customer DPO approves them.\n\n14.4 Article 28 DPA (story GDPR-4). The Vendor shall deliver the DPA. The DPA shall:\n(a) map all 8 elements of Article 28(3)(a) to (h) to clause numbers;\n(b) include a sub-processor list; and\n(c) include a technical and organisational measures annex that is consistent with the Blueprint's non-functional requirements.\n\nThe DPA is recorded as 'ready for signature' after both the Customer Legal Counsel and the Vendor Legal Counsel have commented on it.",
+        "citations": [
+          "881f0c3b186b",
+          "7f7fa2b892b1",
+          "44eac8566c68"
+        ],
+        "heading": "GDPR Documentation, Data Subject Rights and Retention",
+        "jurisdiction_tags": [
+          "EU",
+          "EU:GDPR"
+        ],
+        "locked": false,
+        "number": "14"
+      },
+      {
+        "body": "15.1 Source of predictions. Planning predictions are produced by the Customer's planning model and consumed through the interface in Clause 5(e). The Vendor does not develop, train or modify that model.\n\n15.2 Assessment (story AI-1). The Vendor shall deliver a written assessment that:\n(a) classifies the use case as prohibited, high-risk, limited risk or minimal risk, with written reasoning;\n(b) analyses the use case against Annex III point 4 (employment and workers management);\n(c) if the classification is high-risk, contains a gap analysis against Articles 9 to 15 with an owner and due date for each gap;\n(d) documents the transparency and human oversight measures and cross-references stories AI-2 and AI-3; and\n(e) records the Customer Compliance Lead's sign-off decision.\n\n15.3 Transparency (story AI-2). Every prediction displayed shall show:\n(a) the label 'AI-generated prediction';\n(b) the model version;\n(c) the generated-at timestamp;\n(d) the prediction interval; and\n(e) a link to a plain-language description of the model's purpose and limitations.\n\nThe fields model_version, generated_at and prediction_interval shall be present in 100% of API items.\n\n15.4 Human oversight (story AI-3).\n(a) Only users holding the operations_analyst role may accept, modify or reject a prediction.\n(b) Each decision is stored with its timestamp and role.\n(c) A modification or rejection requires a reason of at least 10 characters.\n(d) An unreviewed prediction is excluded from planning exports or marked 'unreviewed', and never appears as an approved figure.\n(e) Predictions are aggregate only.\n\n15.5 Prohibited classification. If the classification is prohibited, the prediction feature shall be disabled immediately and shall not be enabled in production.\n\n15.6 High-risk classification and production gate. The prediction feature shall not be enabled in production until all applicable mandatory conditions are met and all of the following are documented: (a) the applicable risk classification has been determined with written reasoning; (b) responsibility for each mandatory requirement and pre-deployment blocker has been allocated between the Customer and the Vendor; (c) all mandatory requirements and blockers to production deployment have been resolved, regardless of whether they are assigned to the Customer or the Vendor; and (d) the Customer Compliance Lead has confirmed in writing, with the involvement of a qualified legal specialist (qualified legal counsel), that all applicable mandatory conditions have been met and all legally required pre-deployment gaps are closed. An undetermined risk classification or any unresolved mandatory requirement or blocker keeps production deployment blocked. Synthetic demonstration of the prediction functionality is permitted without simulating or representing real production approval. Remediation of gaps assigned to the Vendor beyond the controls in AI-2 and AI-3 remains subject to Clause 8.\n\n15.7 Reassessment. Any change to the model or its use triggers a written reassessment under Clause 8 before the change is deployed.",
+        "citations": [
+          "259c8c06b6f5"
+        ],
+        "heading": "EU AI Act: Planning Predictions",
+        "jurisdiction_tags": [
+          "EU",
+          "EU:AI-Act"
+        ],
+        "locked": false,
+        "number": "15"
+      },
+      {
+        "body": "16.1 Monthly reconciliation (story INT-3). For each closed month, the platform shall reconcile per-site shipment counts to the SAP extract. The result shall be either 0 variance, or a list of every variance by source record ID.\n\n16.2 Unreconciled months. A month with any variance is flagged reconciled=false. Every report and export for that month shall then carry a visible 'unreconciled' marker or banner, together with a list of the variances.\n\n16.3 Report generation. For a reconciled month, the monthly close report shall be generated in under 60 seconds (story MET-3).\n\n16.4 Exports (stories DASH-3 and SEC-2). CSV and XLSX exports shall total identically to the on-screen figures. Every export shall be audit-logged with the actor, report ID, format and timestamp, and shall be reproducible for its period.\n\n16.5 Customer responsibility. The Customer remains responsible for its accounting judgements and its financial statements.",
+        "citations": [],
+        "heading": "Financial Reporting Controls",
+        "jurisdiction_tags": [
+          "EU"
+        ],
+        "locked": false,
+        "number": "16"
+      },
+      {
+        "body": "17.1 Security measures. The Vendor shall implement the following:\n(a) encryption at rest (AES-256 via KMS) and in transit (TLS 1.2 or higher);\n(b) secrets held in a managed secrets store;\n(c) least-privilege role-based access control; and\n(d) data minimisation through the field allow-list under story INT-5, so that fields not on the allow-list are absent from every table.\n\n17.2 Audit log (story SEC-2). The audit log shall meet the following requirements:\n(a) it is append-only;\n(b) the application database role receives a permission-denied error on any UPDATE or DELETE;\n(c) entries are written within 1 second for each login, export, role change and data subject request; and\n(d) each entry records the UTC timestamp, pseudonymous actor ID, action, resource, outcome and request ID.\n\nAudit events are readable only by users holding the auditor role, and the log is retained in accordance with the approved retention schedule.\n\n17.3 Release gates (story REL-2). At release there shall be:\n(a) 0 unresolved critical or high findings from the OWASP ZAP baseline scan, pip-audit and npm audit; and\n(b) 0 secrets detected by gitleaks across the full repository history.\n\n17.4 Compliance evidence. The Vendor shall provide audit evidence to the Customer under Clause 10.2(h).",
+        "citations": [
+          "881f0c3b186b",
+          "7f7fa2b892b1",
+          "b00e68518616"
+        ],
+        "heading": "Security and Audit Logging",
+        "jurisdiction_tags": [
+          "EU",
+          "EU:GDPR"
+        ],
+        "locked": false,
+        "number": "17"
+      },
+      {
+        "body": "18.1 Period of application. This Clause applies from the Go-Live Date until the end of the Warranty Period in Clause 21.\n\n18.2 Availability target. The monthly availability target is 99.5%, or the figure the Customer confirms under Clause 5(g).\n\n18.3 Measurement.\n(a) Availability is measured by synthetic probes every 60 seconds.\n(b) Downtime begins at the first of 3 consecutive failed probes.\n(c) Availability equals (minutes in the month minus downtime minutes) divided by minutes in the month, multiplied by 100.\n(d) Monthly availability is shown on the operations dashboard.\n\n18.4 Exclusions. The following are excluded from downtime:\n(a) scheduled maintenance announced at least 5 Business Days in advance, limited to 4 hours per month and taking place outside 06:00 to 20:00 CET;\n(b) outages of the Customer's identity provider, Salesforce or SAP; and\n(c) outages caused by the Customer.\n\n18.5 Support hours. Support is available on Business Days from 08:00 to 18:00 CET.\n\n18.6 Response times.\n(a) Severity 1: response within 1 hour.\n(b) Severity 2: response within 4 support hours.\n(c) Severity 3: response within 2 Business Days.\n\n18.7 Recovery objectives. The recovery point objective is 15 minutes or less. The recovery time objective is 4 hours or less.\n\n18.8 Service credits. For each full 0.1 percentage point by which availability falls below the target, the Vendor shall credit EUR 500, up to a maximum of EUR 3,000 per month. Service credits are the sole financial remedy for an availability shortfall. They do not affect Clause 23.",
+        "citations": [
+          "884cdc7eefd9",
+          "352286f16377"
+        ],
+        "heading": "Service Levels",
+        "jurisdiction_tags": [
+          "EU"
+        ],
+        "locked": false,
+        "number": "18"
+      },
+      {
+        "body": "19.1 Definition and obligation. 'Confidential Information' means all non-public information disclosed by either party in connection with the project that is identified as confidential, or that a reasonable recipient would understand to be confidential given its nature or the circumstances of disclosure, regardless of whether it is marked as confidential. This includes commercial terms, pricing, business processes, operational data, technical architecture, source code, security information, credentials, customer information, personal data (including Customer Data) and project documentation. This definition is subject to the exclusions in Clause 19.3.\n\nEach party shall keep the other party's Confidential Information confidential. It shall use that information solely for the purposes of performing this SOW. It shall restrict disclosure to authorised personnel and subcontractors who have a genuine need to know and are bound by equivalent confidentiality obligations.\n\n19.2 Protection measures. Confidential Information shall be protected by encryption in transit and at rest and by role-based access controls. The level of protection shall be no lower than the receiving party applies to its own confidential information.\n\n19.3 Exclusions. The obligations in this Clause do not apply to information that:\n(a) is or becomes public without breach of this Clause;\n(b) was lawfully known to the receiving party without a duty of confidence;\n(c) is independently developed; or\n(d) is lawfully received from a third party without restriction.\n\n19.4 Compelled disclosure. Where disclosure is required by law, the receiving party shall, where lawfully permitted, notify the disclosing party before the disclosure. It shall disclose only the necessary information.\n\n19.5 Trade secrets. Confidential Information may constitute a trade secret under Directive (EU) 2016/943.\n\n19.6 Survival. These obligations survive for five years after termination. Trade secrets remain protected for as long as they qualify as trade secrets. Applicable data protection obligations remain unaffected.\n\n19.7 Liability. Liability for breach of this Clause is capped under Clause 22. The caps in Clause 22 and Schedule 5 are proposed limits only and are TO BE CONFIRMED BY CLIENT — SUBJECT TO QUALIFIED LEGAL REVIEW; qualified legal counsel for the Customer must review them before signature.",
+        "citations": [
+          "b00e68518616",
+          "f120c604fb6f"
+        ],
+        "heading": "Confidentiality",
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": false,
+        "number": "19"
+      },
+      {
+        "body": "20.1 Background IP. Each party retains all rights in its Background IP. The Customer grants the Vendor a non-exclusive, royalty-free licence to use the Customer's Background IP and Customer Data. That licence is limited to performing this SOW and ends on termination.\n\n20.2 Foreground IP. For all bespoke deliverables created specifically for this project, including source code, documentation, configurations and technical designs, the Customer shall receive exclusive, worldwide rights of use when the fees for the related milestone are paid. These rights last for the full duration of the applicable intellectual property rights, with no additional licence fees beyond the agreed contract price. They include operation, reproduction, modification, adaptation, further development, distribution, maintenance, transfer and sublicensing to the extent legally permissible. To the extent an outright assignment is available under applicable law, the Vendor assigns such rights on that payment. To the extent it is unavailable under mandatory law, the Customer receives the exclusive rights of use set out in this Clause 20.2. The Supplier shall obtain all necessary permissions from its employees, authors and subcontractors to grant these rights. It shall execute any document the Customer requests within 10 Business Days to perfect them.\n\nUpon termination for convenience under Clause 23.3, payment of the applicable pro-rata fee for completed stories meeting their agreed Acceptance Criteria shall constitute full payment for those specific completed and paid-for deliverables for the purposes of this Clause 20. The Customer shall receive the same exclusive, worldwide rights of use in those bespoke deliverables as it would receive upon payment of a fully completed milestone, for the full duration of the applicable intellectual property rights. These rights include operation, reproduction, modification, adaptation, maintenance, further development, distribution and sublicensing to the extent legally permissible, including the right to engage a replacement supplier to complete or maintain the solution. The Vendor shall provide the corresponding source code, documentation, configuration files, technical specifications, test assets and build and deployment instructions necessary to use, maintain and continue development of the paid-for deliverables. The Customer shall not be required to pay the remaining unperformed portion of a milestone as a condition for obtaining rights in completed and paid-for work. No additional foreground rights are granted in incomplete or unpaid work unless separately agreed in writing. Rights already granted in paid-for deliverables shall survive termination.\n\n20.3 Vendor Background IP in deliverables. Pre-existing Supplier intellectual property remains with the Supplier. Where Vendor Background IP is incorporated into a deliverable, the Vendor grants the Customer a perpetual, irrevocable, non-exclusive, worldwide, royalty-free licence. The licence covers use and modification of that Background IP as part of the deliverable for the full period necessary to operate, maintain and further develop the solution.\n\n20.4 Third-party and open-source components. Third-party and open-source components shall be disclosed and remain subject to their applicable licence terms. They are listed in a software bill of materials delivered at M5. Mandatory statutory rights of authors remain unaffected.\n\n20.5 No licence-back. The Vendor receives no licence to reuse the deliverables or Customer Data. Clause 10.4 applies.\n\n20.6 Liability. Infringement liability is capped under Clause 22. The caps in Clause 22 and Schedule 5 are proposed limits only and are TO BE CONFIRMED BY CLIENT — SUBJECT TO QUALIFIED LEGAL REVIEW; qualified legal counsel for the Customer must review them before signature.",
+        "citations": [
+          "d4921d32aebd"
+        ],
+        "heading": "Intellectual Property",
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": false,
+        "number": "20"
+      },
+      {
+        "body": "21.1 Warranty Period. For 90 days from the Go-Live Date (the Warranty Period), the Vendor warrants that each deliverable conforms to its Acceptance Criteria.\n\n21.2 Remedies. The Vendor shall remedy each non-conformity at no additional charge:\n(a) Severity 1: a workaround within 1 Business Day and a fix within 5 Business Days;\n(b) Severity 2: a fix within 10 Business Days; and\n(c) Severity 3: a fix in the next release, and within the Warranty Period.\n\n21.3 Security vulnerabilities. Any critical vulnerability discovered during the Warranty Period shall be patched within 5 Business Days.\n\n21.4 Exclusions. The warranty does not cover defects caused by any of the following:\n(a) modifications not made by the Vendor;\n(b) the Customer's identity provider, Salesforce, SAP or the planning model; or\n(c) use contrary to the documentation.",
+        "citations": [],
+        "heading": "Warranty",
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": false,
+        "number": "21"
+      },
+      {
+        "body": "NOTICE — UNCONFIRMED LIMITS: The liability caps in this Clause and in Schedule 5 are proposed limits only and are TO BE CONFIRMED BY CLIENT — SUBJECT TO QUALIFIED LEGAL REVIEW. They must be reviewed by qualified legal counsel for the Customer before signature and are not agreed operative terms until confirmed by the Customer in writing. No amount in this Clause or Schedule 5 is approved by this revision.\n\n22.1 General cap. Subject to Clauses 22.2 to 22.5, each party's total aggregate liability under this SOW, whether in contract, tort, negligence, breach of statutory duty or otherwise, shall not exceed EUR 120,000.\n\n22.2 Data protection cap. Liability for breach of Clauses 10 to 14 (data protection and international transfers) is subject to a separate aggregate cap of EUR 240,000 per party. This liability does not count against the cap in Clause 22.1.\n\n22.3 Confidentiality and IP cap. Liability for breach of Clause 19 (confidentiality) and for infringement of intellectual property rights is subject to a separate aggregate cap of EUR 240,000 per party. This liability does not count against the caps in Clauses 22.1 or 22.2.\n\n22.4 Allocation of a combined incident. Where an incident is both a confidentiality breach and a data-protection breach:\n(a) losses relating to Personal Data are allocated solely to the cap in Clause 22.2;\n(b) losses relating to other Confidential Information are allocated to the cap in Clause 22.3; and\n(c) no loss is recovered twice.\n\n22.5 Series of events. All claims arising from a single event or a series of connected events are treated as one claim.\n\n22.6 Unlimited liability. Nothing in this SOW limits liability for:\n(a) death or personal injury caused by negligence;\n(b) fraud or fraudulent misrepresentation;\n(c) wilful misconduct;\n(d) the Customer's obligation to pay fees properly due; or\n(e) any liability that cannot be limited under mandatory applicable law.",
+        "citations": [
+          "e352c88b55d7"
+        ],
+        "heading": "Limitation of Liability",
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": false,
+        "number": "22"
+      },
+      {
+        "body": "23.1 Termination for cause. A party may terminate for material breach by written notice that identifies the breach, if the breach is not cured within the applicable cure period:\n(a) 30 days for material breach in general;\n(b) 10 days for payment default; and\n(c) no cure period for insolvency, fraud, wilful misconduct, breach of Clause 19, breach of Clause 10.4, or a repeated breach of the same obligation after prior notice.\n\nBefore issuing a termination notice under paragraph (a), the terminating party shall first escalate the breach to the Steering Committee. The Steering Committee shall meet within 3 Business Days of the escalation.\n\n23.2 Extended cure period. If a breach cannot be cured within 30 days, the cure period extends to 60 days, provided the breaching party has delivered a written remediation plan within the first 10 days and meets its dated steps.\n\n23.3 Termination for convenience. The Customer may terminate for convenience on 15 Business Days' written notice. The Customer shall then pay:\n(a) all milestones accepted before termination; and\n(b) for the milestone in progress, a pro-rata amount calculated as story points completed and meeting their Acceptance Criteria, divided by the total story points of that milestone, multiplied by that milestone's fee.\n\n23.4 Unlawful processing. Where processing becomes unlawful, Clauses 10.5, 11.5, 13.6 and 15.5 apply immediately. If the affected processing cannot lawfully resume within 30 days, either party may terminate the affected part of the services by written notice.\n\n23.5 Consequences of termination. On termination:\n(a) the Vendor shall return or delete Customer Data under Clause 10.2(g) within 30 days, delete any existing copies after return or deletion (subject only to retention required by Union or Member State law), and certify the deletion in writing; and\n(b) rights in paid-for deliverables, including completed stories paid for under Clause 23.3(b), are granted under Clause 20.2, and the Vendor shall provide the materials described there. Rights already granted in paid-for deliverables survive termination.\n\nClauses 19, 20, 22 and 24 survive termination.",
+        "citations": [
+          "6f8b880dd29a",
+          "7f7fa2b892b1"
+        ],
+        "heading": "Termination",
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": false,
+        "number": "23"
+      },
+      {
+        "body": "24.1 Governing law. This SOW and any non-contractual obligations arising from it are governed by the laws of the Federal Republic of Germany. The UN Convention on Contracts for the International Sale of Goods (CISG) is excluded.\n\n24.2 Jurisdiction. The courts of Berlin, Germany have exclusive jurisdiction over any dispute arising from this SOW.\n\n24.3 Mandatory EU law. Regulation (EU) 2016/679 and the EU AI Act apply as mandatory law irrespective of this choice of law.\n\n24.4 Confirmation. German law is assumed in the scope. The Customer shall confirm the choice of law in writing before signature.",
+        "citations": [],
+        "heading": "Governing Law and Jurisdiction",
+        "jurisdiction_tags": [
+          "EU",
+          "DE"
+        ],
+        "locked": false,
+        "number": "24"
+      }
+    ],
+    "client_name": "Nordwind Logistics GmbH",
+    "compliance_notes": [
+      "Personal data (GDPR) flag: addressed in Clauses 10 (cites 881f0c3b186b, 7f7fa2b892b1, f90ad9d10ecc), 11 (cites dbac3ab782d4, 881f0c3b186b), 12 (cites 4f9483fda419, 7f7fa2b892b1) and 14 (cites 881f0c3b186b, 7f7fa2b892b1, 44eac8566c68), and in Schedule 3.",
+      "Employment data flag: addressed in Clause 13 through aggregate-only reporting, the deny-list scan, small-cell suppression, pseudonymous usage identifiers and the works council gate. Only the pseudonymisation element is supported by evidence (881f0c3b186b). EVIDENCE GAP: the approved corpus contains no German works-council (Betriebsrat), employee-monitoring or small-cell-suppression source; those elements require Customer evidence and no citation is claimed for them.",
+      "EU AI Act flag: addressed in Clause 15. Clause 15 cites 259c8c06b6f5. The approved corpus also contains available EU AI Act passages: Prohibited artificial intelligence practices (b87da921029d, 6e0d879b4a4d, 2d6699aba251); High-risk classification and value chain responsibilities (31c03812ceac, 259c8c06b6f5); Provider obligations for high-risk AI systems (e0f312e9b2e9, fb536b3f9634, fdbedf260a86); Transparency duties and human oversight measures (30f3c2403f26, 5d818e93f681); Technical documentation and automatic logging obligations (41ce0ae7e37c, 396fe37e72cf); Deployer obligations and fundamental rights impact assessment (dc39b96932fb, b8ac43af7ba6). These passages are available for the Clause 15 assessment; they do not all support every statement in Clause 15 and are not all cited by it. The risk classification remains undetermined until story AI-1 is complete. EVIDENCE GAP: the approved corpus contains no German works-council (Betriebsrat) source; Clause 13.5 requires Customer evidence or a recorded decision.",
+      "Financial reporting flag: addressed in Clause 16. EVIDENCE GAP: Clause 16 has no citation because no retrieved passage covers financial reporting controls, reconciliation or audit trails for the monthly close.",
+      "EVIDENCE GAP for Clauses 3 (Delivery Milestones), 4 (Post-Go-Live Success Measurement) and 5 (Customer Dependencies): these clauses are uncited. Their terms derive from the scope and the Blueprint. No contractual passage on milestone or dependency mechanics was retrieved.",
+      "EVIDENCE GAP for Clause 6 (Acceptance): Clause 6 cites fd9b26a56d42, which covers acceptance testing, deemed acceptance and warranty periods. The cited passage uses a 30-day acceptance-testing period; Clause 6's 10-Business-Day review and 5-Business-Day reminder periods remain drafting terms. EVIDENCE GAP remains for the non-response and cure-period mechanics.",
+      "EVIDENCE GAP for Clause 8 (Change Control): only the requirement to reassess the controller and processor allocation is supported (f90ad9d10ecc). The Change Request and Change Order procedure is uncited.",
+      "EVIDENCE GAP for Clause 9 (Governance, Roles and Access Control): only the role-based access control element is supported (881f0c3b186b). The Steering Committee and break-glass terms are uncited.",
+      "EVIDENCE GAP for Clause 14 (GDPR Documentation): Clause 14 cites 881f0c3b186b, 7f7fa2b892b1, 44eac8566c68. The one-month response deadline and the two-month extension for complex requests with notice to the data subject are supported by 44eac8566c68. The records of processing register under Article 30 and the retention schedule have no supporting passage; EVIDENCE GAP remains for those elements.",
+      "EVIDENCE GAP for Clause 18 (Service Levels): Clause 18 cites 884cdc7eefd9, 352286f16377. 884cdc7eefd9 covers service levels, measurement and service credits; 352286f16377 covers service-credit application and the sole-financial-remedy wording. The cited passage states a higher monthly availability commitment than the SOW's 99.5% Blueprint figure; the SOW's 99.5% target and the response times, exclusions and credit amounts remain proposed drafting terms for Customer confirmation.",
+      "EVIDENCE GAP for Clause 21 (Warranty): no warranty passage was retrieved. The 90-day period and the fix times are proposed drafting terms.",
+      "EVIDENCE GAP for Clause 24 (Governing Law): no governing-law passage was retrieved. German law is assumed in the scope.",
+      "Unconfirmed liability limits (Clause 22 and Schedule 5): the proposed caps remain the existing amounts — EUR 120,000 general, EUR 240,000 for data protection and transfers, and EUR 240,000 for confidentiality and IP — with the existing combined-incident allocation and unlimited-liability carve-outs unchanged. They are TO BE CONFIRMED BY CLIENT — SUBJECT TO QUALIFIED LEGAL REVIEW and are not agreed operative terms until the Customer confirms them in writing after qualified legal counsel review. The figures replace the evidence-based 12-month-fees cap in e352c88b55d7 as a departure; REL-5 remains open until that confirmation.",
+      "Departure from evidence on IP (Clause 20): the licence-back in d4921d32aebd clause 8.3 is deliberately excluded. Allowing the Vendor to reuse the deliverables would conflict with the processor role analysed in f90ad9d10ecc.",
+      "Breach notification (Clause 12): the 24-hour deadline for the Vendor's notice to the Customer is a contractual tightening of the 'without undue delay' standard in 4f9483fda419. It is set so the Customer can meet its own 72-hour Article 33 deadline.",
+      "Data protection timing: M2 sandbox processing precedes delivery of the DPA under story GDPR-4 in M4. Clause 10.3 authorises no sub-processor at the project start and requires synthetic data only until the Customer gives prior written permission. The Article 28 terms are binding from the Effective Date; the full DPA must be signed before production Personal Data is ingested.",
+      "Unlawful processing or transfers stop immediately, with no grace window. See Clauses 10.5, 11.5, 13.6 and 15.5.",
+      "Deemed acceptance under Clause 6 releases payment only. It never substitutes for the regulatory approvals of the Customer DPO, the Customer Compliance Lead or the Customer Legal Counsel."
+    ],
+    "data_protection": "1. Roles. The Customer is the controller and the Vendor is the processor. The Article 28 terms in Clause 10 and Schedule 3 are binding from the Effective Date. The full DPA (story GDPR-4) must be signed before production Personal Data is ingested.\n\n2. Instructions and security. Processing takes place only on documented instructions. Article 32 measures apply: AES-256 encryption at rest, TLS 1.2 or higher, pseudonymisation and role-based access control.\n\n3. Sub-processors and audits. No sub-processor is authorised for Customer Personal Data processing at the project start; any sub-processor requires the Customer's prior written approval and obligations equivalent to Clause 10 and Article 28 GDPR. Until that permission, sandbox processing uses synthetic data only. No sub-processor names or authorities are asserted. The Customer has audit rights.\n\n4. Hosting and transfers. Hosting is EU-only. Any third-country transfer requires Customer instruction, SCCs under Decision (EU) 2021/914 and a documented transfer impact assessment.\n\n5. Breach notification. The Vendor notifies the Customer of a personal data breach within 24 hours, to support the Customer's 72-hour Article 33 deadline.\n\n6. Aggregate-only reporting. Reporting is aggregate only, with small-cell suppression (default threshold 5) and no identification of employees.\n\n7. Usage analytics. Usage analytics stay disabled until the works council evidence or recorded decision is provided.\n\n8. Documentation and tooling. The Vendor delivers the records of processing register, the access and erasure tooling (one-month deadline, with the two-month extension for complex requests on notice to the data subject), and the retention schedule with a daily purge.\n\n9. Unlawful processing. Any unlawful processing or transfer stops immediately, with no grace period.\n\n10. Liability. Data protection and transfer breaches carry their own cap of EUR 240,000 per party. The caps in Clause 22 and Schedule 5 are TO BE CONFIRMED BY CLIENT — SUBJECT TO QUALIFIED LEGAL REVIEW and remain proposed limits only.",
+    "effective_date": "2026-12-23",
+    "executive_summary": "The Vendor will design, build, deploy and hand over an EU-hosted customer analytics platform for Nordwind Logistics GmbH across six distribution centres. The platform comprises a React dashboard, a Python FastAPI backend, a PostgreSQL system of record, nightly Salesforce account synchronisation and 15-minute SAP shipment-event ingestion.\n\nIt reports aggregate operational metrics only. No report, API response or export may identify an individual employee. Small-cell suppression, pseudonymous usage identifiers, role-based access control and append-only audit logging enforce this.\n\nThe platform supports a reconciled monthly close, which targets a 40% reduction in close time, and measures adoption in aggregate against a target of 150 of 200 warehouse staff.\n\nGDPR artefacts are delivered as tested features: a records of processing register, an Article 28 DPA, access and erasure procedures, and a retention schedule with automated purge. An EU AI Act assessment adds transparency labelling and human oversight for planning predictions, which are consumed from the Customer's existing planning model.\n\nDelivery runs over 12 weeks in five milestones (M1 to M5) that match the technical blueprint, for a fixed price of EUR 120,000. The close-time and adoption measurements can only be taken after go-live. They are therefore separated into a later Success Measurement Report. Achieving those targets is not a condition of any delivery milestone or payment.",
+    "generated_at": "2026-12-23T15:11:57.485662",
+    "governing_law": "Laws of the Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods (CISG). Exclusive jurisdiction: the courts of Berlin, Germany. German law is the governing law assumed in the scope; the Customer must confirm it in writing before signature (Clause 24).",
+    "intellectual_property": "1. Background IP. Each party retains its own Background IP.\n\n2. Foreground IP. When the related milestone fee is paid, the Customer receives exclusive, worldwide rights of use in bespoke deliverables for the full duration of the applicable rights, with no additional licence fees. These rights include operation, reproduction, modification, adaptation, further development, distribution, maintenance, transfer and sublicensing to the extent legally permissible. Outright assignment applies where available under applicable law.\n\n2A. Termination for convenience. Payment of the pro-rata fee for completed stories meeting their Acceptance Criteria constitutes full payment for those deliverables under Clause 20. The Customer receives the same exclusive rights in them, including the right to engage a replacement supplier, together with the corresponding source code, documentation and build materials. No foreground rights are granted in incomplete or unpaid work. Rights already granted survive termination.\n\n3. Embedded Vendor IP. Vendor Background IP remains with the Vendor. Where it is embedded in a deliverable, it is licensed to the Customer on a non-exclusive, worldwide, perpetual, irrevocable and royalty-free basis for the full period necessary to operate, maintain and further develop the solution.\n\n4. Third-party and open source. Third-party and open-source components are disclosed, remain under their own licences and are listed in a software bill of materials at M5. Mandatory statutory rights of authors remain unaffected.\n\n5. No licence-back. The Vendor receives no licence-back of the deliverables or Customer Data.\n\n6. Liability. IP infringement and confidentiality liability share a separate cap of EUR 240,000 per party. The caps in Clause 22 and Schedule 5 are TO BE CONFIRMED BY CLIENT — SUBJECT TO QUALIFIED LEGAL REVIEW and remain proposed limits only.",
+    "jurisdiction": "EU",
+    "payment_schedule": [
+      {
+        "amount_usd": null,
+        "name": "M1 Foundation, Security and Audit Baseline (EUR 18,000)",
+        "percentage": 15.0,
+        "trigger": "Acceptance of M1 under Clause 6, whether actual or deemed, with all mandatory deliverables supplied and all material acceptance criteria satisfied. Partial or operational use alone does not trigger payment. Planned for the end of Week 2. Stories PLAT-1 to PLAT-3, SEC-1 and SEC-2 meet their Acceptance Criteria."
+      },
+      {
+        "amount_usd": null,
+        "name": "M2 Salesforce and SAP Data Integration (EUR 24,000)",
+        "percentage": 20.0,
+        "trigger": "Acceptance of M2 under Clause 6, whether actual or deemed, with all mandatory deliverables supplied and all material acceptance criteria satisfied. Partial or operational use alone does not trigger payment. Planned for the end of Week 5. Stories INT-1 to INT-5 meet their Acceptance Criteria against the Customer sandboxes."
+      },
+      {
+        "amount_usd": null,
+        "name": "M3 Aggregate Metrics, Dashboard and Monthly Close (EUR 30,000)",
+        "percentage": 25.0,
+        "trigger": "Acceptance of M3 under Clause 6, whether actual or deemed, with all mandatory deliverables supplied and all material acceptance criteria satisfied. Partial or operational use alone does not trigger payment. Planned for the end of Week 8. Stories MET-1 to MET-3 and DASH-1 to DASH-4 meet their Acceptance Criteria."
+      },
+      {
+        "amount_usd": null,
+        "name": "M4 GDPR and EU AI Act Compliance Controls (EUR 18,000)",
+        "percentage": 15.0,
+        "trigger": "Acceptance of M4 under Clause 6, whether actual or deemed, with all mandatory deliverables supplied and all material acceptance criteria satisfied. Partial or operational use alone does not trigger payment. Planned for the end of Week 10. Stories GDPR-1 to GDPR-4 and AI-1 to AI-3 meet their Acceptance Criteria."
+      },
+      {
+        "amount_usd": null,
+        "name": "M5 Hardening, SLA, Adoption and Go-Live (EUR 24,000)",
+        "percentage": 20.0,
+        "trigger": "Acceptance of M5 under Clause 6, whether actual or deemed, with all mandatory deliverables supplied and all material acceptance criteria satisfied (partial or operational use alone does not trigger payment), and occurrence of the Go-Live Date. Planned for the end of Week 12. Stories REL-1 to REL-6 meet their Acceptance Criteria. This trigger excludes achievement of the adoption, close-time and post-go-live availability results."
+      },
+      {
+        "amount_usd": null,
+        "name": "Post-Go-Live Success Measurement Report (EUR 6,000)",
+        "percentage": 5.0,
+        "trigger": "Delivery of the Success Measurement Report under Clause 4, due within 5 Business Days after close_completed_at is recorded for the Measurement Month (including where one or more adoption metrics are unavailable), or within 5 Business Days after the 20-Business-Day long-stop in Clause 4.5 where close_completed_at has not been recorded. Payment follows Clause 4.6: a documented Customer dependency may release the report payment; Vendor failure keeps the affected payment pending; shared, external or disputed causes are escalated for documented resolution; payment is not conditional on achieving the 40% or 150-of-200 targets."
+      }
+    ],
+    "retrieved_evidence_ids": [
+      "f120c604fb6f",
+      "b87a1eb1b9b0",
+      "6f8b880dd29a",
+      "881f0c3b186b",
+      "d4921d32aebd",
+      "f90ad9d10ecc",
+      "dbac3ab782d4",
+      "e352c88b55d7",
+      "7f7fa2b892b1",
+      "12d141c21872",
+      "4f9483fda419",
+      "b00e68518616",
+      "884cdc7eefd9",
+      "fd9b26a56d42",
+      "6e572775f45a",
+      "352286f16377",
+      "5e57b16b0eba",
+      "276495471eb7",
+      "0cf5fd28f625",
+      "ec708ccf5d33",
+      "dfba475c94a2",
+      "22a07e719f0a",
+      "259c8c06b6f5",
+      "08ac0709bfd0",
+      "44eac8566c68",
+      "b87da921029d",
+      "6e0d879b4a4d",
+      "2d6699aba251",
+      "31c03812ceac",
+      "e0f312e9b2e9",
+      "fb536b3f9634",
+      "fdbedf260a86",
+      "30f3c2403f26",
+      "5d818e93f681",
+      "41ce0ae7e37c",
+      "396fe37e72cf",
+      "dc39b96932fb",
+      "b8ac43af7ba6"
+    ],
+    "revision": 4,
+    "schedules": [
+      {
+        "milestones": [
+          {
+            "amount_eur": 18000,
+            "id": "M1",
+            "name": "Foundation, Security and Audit Baseline",
+            "payment_percentage": 15,
+            "stories": [
+              "PLAT-1",
+              "PLAT-2",
+              "PLAT-3",
+              "SEC-1",
+              "SEC-2"
+            ],
+            "weeks": "1-2"
+          },
+          {
+            "amount_eur": 24000,
+            "id": "M2",
+            "name": "Salesforce and SAP Data Integration",
+            "payment_percentage": 20,
+            "stories": [
+              "INT-5",
+              "INT-1",
+              "INT-2",
+              "INT-3",
+              "INT-4"
+            ],
+            "weeks": "3-5"
+          },
+          {
+            "amount_eur": 30000,
+            "id": "M3",
+            "name": "Aggregate Metrics, Dashboard and Monthly Close",
+            "payment_percentage": 25,
+            "stories": [
+              "MET-1",
+              "MET-2",
+              "MET-3",
+              "DASH-1",
+              "DASH-2",
+              "DASH-3",
+              "DASH-4"
+            ],
+            "weeks": "6-8"
+          },
+          {
+            "amount_eur": 18000,
+            "id": "M4",
+            "name": "GDPR and EU AI Act Compliance Controls",
+            "payment_percentage": 15,
+            "stories": [
+              "GDPR-1",
+              "GDPR-2",
+              "GDPR-3",
+              "GDPR-4",
+              "AI-1",
+              "AI-2",
+              "AI-3"
+            ],
+            "weeks": "9-10"
+          },
+          {
+            "amount_eur": 24000,
+            "id": "M5",
+            "name": "Hardening, SLA, Adoption and Go-Live",
+            "payment_percentage": 20,
+            "stories": [
+              "REL-1",
+              "REL-2",
+              "REL-3",
+              "REL-4",
+              "REL-5",
+              "REL-6"
+            ],
+            "weeks": "11-12"
+          }
+        ],
+        "post_delivery": {
+          "amount_eur": 6000,
+          "customer_dependencies": [
+            "Baseline close duration signed off by the end of Week 10",
+            "Measurement Month close run on the platform",
+            "Works council evidence or recorded decision",
+            "Users provisioned in the Customer identity provider"
+          ],
+          "due": "Within 5 Business Days after close_completed_at is recorded for the first full calendar month after the Go-Live Date. Long-stop: the 20th Business Day after that month ends, plus 5 Business Days.",
+          "name": "Success Measurement Report (outside the 12-week delivery window)",
+          "payment_percentage": 5
+        },
+        "schedule": "1",
+        "title": "Milestone and Payment Schedule",
+        "total_eur": 120000
+      },
+      {
+        "governance_roles": [
+          {
+            "permissions": "Accepts or rejects milestones. Signs Change Orders. Member of the Steering Committee. No system role by virtue of this position.",
+            "role": "Customer Project Sponsor"
+          },
+          {
+            "permissions": "Issues processing instructions. Approves the records of processing register, retention schedule and suppression threshold. Owns data subject requests and instructs the admin role to execute them. Authorises break-glass access. Receives breach notices. Member of the Steering Committee.",
+            "role": "Customer DPO"
+          },
+          {
+            "permissions": "Signs off the AI Act assessment. Confirms closure of high-risk gaps before predictions are enabled in production.",
+            "role": "Customer Compliance Lead"
+          },
+          {
+            "permissions": "Signs off the field mapping and allow-list (story INT-5).",
+            "role": "Customer Data Owner"
+          },
+          {
+            "permissions": "Comments on the DPA and the contractual schedules. Confirms governing law and liability caps.",
+            "role": "Customer Legal Counsel"
+          },
+          {
+            "permissions": "Issues Milestone Completion Notices and Reminder Notices. Signs Change Orders. Member of the Steering Committee.",
+            "role": "Vendor Delivery Lead"
+          },
+          {
+            "permissions": "Comments on the DPA and the contractual schedules.",
+            "role": "Vendor Legal Counsel"
+          },
+          {
+            "permissions": "Deploy only through CI/CD. No standing access to production Personal Data. Break-glass access only on the Customer DPO's written instruction, audit-logged and limited to 24 hours per instruction.",
+            "role": "Vendor Engineering Personnel"
+          },
+          {
+            "permissions": "Resolves escalations within 3 Business Days of escalation. Has no power to amend this SOW except by Change Order.",
+            "role": "Steering Committee"
+          },
+          {
+            "permissions": "No system access. The Customer provides evidence of consultation, or a recorded decision that consultation is not required, before usage analytics are enabled.",
+            "role": "Works Council (Betriebsrat)"
+          }
+        ],
+        "schedule": "2",
+        "system_roles": [
+          {
+            "permissions": "View aggregate metrics and AI-labelled predictions for the one assigned site only, read-only. DENIED: other sites (HTTP 403), monthly close report, exports, prediction review, admin endpoints, audit events and data subject request tooling.",
+            "role": "warehouse_viewer"
+          },
+          {
+            "permissions": "View aggregate metrics for all six sites. Generate, view and export (CSV and XLSX) the monthly close report; every export is audit-logged. Accept, modify or reject predictions, with a reason of at least 10 characters for a modification or rejection. Export planning data containing reviewed predictions only. DENIED: admin endpoints, audit events and data subject request tooling.",
+            "role": "operations_analyst"
+          },
+          {
+            "permissions": "Assign and change user roles and sites (audit-logged). Execute data subject access exports and erasures on a verified request instructed by the Customer DPO. Change the retention configuration only with the Customer DPO's written approval. DENIED: metrics, reports, exports, prediction review and audit events (HTTP 403).",
+            "role": "admin"
+          },
+          {
+            "permissions": "Read audit events via GET /api/v1/audit-events with a date filter. DENIED: all other endpoints.",
+            "role": "auditor"
+          },
+          {
+            "permissions": "INSERT and SELECT on audit_log. UPDATE and DELETE on audit_log are denied (permission-denied error).",
+            "role": "application database role"
+          }
+        ],
+        "title": "Role and Access Matrix"
+      },
+      {
+        "data_categories": "Allow-listed Salesforce account fields. SAP shipment events. Identity attributes received through OIDC. Pseudonymous login and usage events. Audit log entries. Exact categories are as recorded in the records of processing register (story GDPR-1).",
+        "data_subjects": "Customer warehouse and operations staff who use the platform. Individuals whose data appears in allow-listed Salesforce account fields, if any.",
+        "location": "EU only: AWS eu-central-1, or an Azure EU region approved by the Customer in writing.",
+        "nature_and_purpose": "Ingestion, storage, aggregation and display of operational metrics. Monthly close reconciliation. Aggregate adoption measurement. Display and human review of planning predictions. Audit logging and security.",
+        "schedule": "3",
+        "sub_processors": "No sub-processor is authorised for Customer Personal Data processing at the project start. Until the Customer gives prior written permission, the sandbox uses synthetic data only and no Customer Personal Data is disclosed to any sub-processor. Any sub-processor for Customer Personal Data processing requires the Customer's prior written approval and must be identified by legal name, location, processing purposes, data categories and authority. Each authorised sub-processor must be bound by obligations equivalent to this Schedule, Clause 10 and Article 28 GDPR. No sub-processor names, locations, authorities or contracts are asserted in this Schedule; the Vendor must obtain them through the approval process.",
+        "subject_matter_and_duration": "Operation of the customer analytics platform, from the Effective Date until Customer Data is returned or deleted under Clause 10.2(g).",
+        "title": "Article 28 Processing Particulars"
+      },
+      {
+        "availability_target": "99.5% monthly",
+        "measurement": "60-second synthetic probes. Downtime starts at the first of 3 consecutive failed probes.",
+        "period": "From the Go-Live Date to the end of the 90-day Warranty Period",
+        "response_times": {
+          "severity_1": "1 hour",
+          "severity_2": "4 support hours",
+          "severity_3": "2 Business Days"
+        },
+        "rpo": "15 minutes or less",
+        "rto": "4 hours or less",
+        "schedule": "4",
+        "service_credit": "EUR 500 per full 0.1 percentage point below target, up to a maximum of EUR 3,000 per month",
+        "support_hours": "Business Days, 08:00 to 18:00 CET",
+        "title": "Service Level Schedule (proposed terms, subject to Customer confirmation)"
+      },
+      {
+        "combined_incident_rule": "Losses relating to Personal Data are allocated to the data protection cap. Losses relating to other Confidential Information are allocated to the confidentiality and IP cap. No loss is recovered twice.",
+        "confidentiality_and_ip_cap_eur": 240000,
+        "data_protection_and_transfer_cap_eur": 240000,
+        "general_cap_eur": 120000,
+        "schedule": "5",
+        "title": "Liability Caps",
+        "unlimited": [
+          "Death or personal injury caused by negligence",
+          "Fraud or fraudulent misrepresentation",
+          "Wilful misconduct",
+          "Fees properly due",
+          "Any liability that cannot be limited under mandatory applicable law"
+        ],
+        "confirmation_status": "TO BE CONFIRMED BY CLIENT — SUBJECT TO QUALIFIED LEGAL REVIEW",
+        "legal_review_note": "The caps and the allocation between them are proposed limits only. Qualified legal counsel for the Customer must review them before signature; no liability figure is approved until the Customer confirms it in writing."
+      }
+    ],
+    "termination": "1. Material breach. A party may terminate after written notice and a 30-day cure period. The cure period extends to 60 days where a dated remediation plan has been delivered within 10 days and is being followed.\n\n2. Payment default. The cure period is 10 days.\n\n3. No cure period. Termination needs no cure period for insolvency, fraud, wilful misconduct, breach of confidentiality, processing of Customer Data for the Vendor's own purposes, or a repeated breach after prior notice.\n\n4. Prior escalation. A material breach is escalated to the Steering Committee, which meets within 3 Business Days, before a termination notice is issued.\n\n5. Convenience. The Customer may terminate on 15 Business Days' notice. It pays for accepted milestones, plus a pro-rata fee for the milestone in progress based on completed story points.\n\n6. Unlawful processing. The affected processing stops immediately. If it cannot lawfully resume within 30 days, either party may terminate the affected part.\n\n7. Exit. The Vendor returns or deletes Customer Data within 30 days, deletes any existing copies after return or deletion (subject only to retention required by Union or Member State law), and certifies the deletion in writing.\n\n8. Rights on termination. Payment of the pro-rata fee for completed stories meeting their Acceptance Criteria constitutes full payment for those deliverables under Clause 20. The Customer receives the same exclusive, worldwide rights of use in them, and the Vendor provides the corresponding source code, documentation and build and deployment materials. No foreground rights are granted in incomplete or unpaid work. Rights already granted in paid-for deliverables survive termination.",
+    "title": "Statement of Work: Customer Analytics Platform for Nordwind Logistics",
+    "total_value_usd": null,
+    "vendor_name": "SOWSprint Delivery Team"
+  },
+  "document_sha256": "aa69a179cded5c10c852ad237b1c30ef28e1c352f9eeb9a33bc553ec6fb2650a",
+  "changed_surfaces": {
+    "clauses": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "10",
+      "13",
+      "14",
+      "15",
+      "19",
+      "20",
+      "22",
+      "23"
+    ],
+    "citation_clauses": [
+      "6",
+      "14",
+      "15",
+      "18"
+    ],
+    "structured_fields": [
+      "acceptance_process",
+      "data_protection",
+      "intellectual_property",
+      "termination"
+    ],
+    "payment_triggers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "schedules": [
+      "3",
+      "5"
+    ],
+    "compliance_notes": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      9,
+      12,
+      15
+    ],
+    "added_evidence_ids": [
+      "884cdc7eefd9",
+      "fd9b26a56d42",
+      "6e572775f45a",
+      "352286f16377",
+      "5e57b16b0eba",
+      "276495471eb7",
+      "0cf5fd28f625",
+      "ec708ccf5d33",
+      "dfba475c94a2",
+      "22a07e719f0a",
+      "259c8c06b6f5",
+      "08ac0709bfd0",
+      "44eac8566c68",
+      "b87da921029d",
+      "6e0d879b4a4d",
+      "2d6699aba251",
+      "31c03812ceac",
+      "e0f312e9b2e9",
+      "fb536b3f9634",
+      "fdbedf260a86",
+      "30f3c2403f26",
+      "5d818e93f681",
+      "41ce0ae7e37c",
+      "396fe37e72cf",
+      "dc39b96932fb",
+      "b8ac43af7ba6"
+    ]
+  },
+  "stage_a_document_sha256": "6fdea8016ef1c7e785f7f0c811ddd356e2dd30cd617b40383ed7dbc86e705e90",
+  "validations": {
+    "carried_fix_revalidation": {
+      "ok": true,
+      "authorised": true,
+      "unauthorised_changes": [],
+      "unauthorised": [],
+      "reasons": [],
+      "allowed_clauses": [
+        "2",
+        "3",
+        "4",
+        "6",
+        "13",
+        "14",
+        "19",
+        "20",
+        "23"
+      ],
+      "allowed_schedules": [
+        "2"
+      ],
+      "forbidden_clauses": [
+        "1",
+        "15",
+        "22"
+      ],
+      "changed_clauses": [
+        "2",
+        "3",
+        "4",
+        "6",
+        "13",
+        "14",
+        "19",
+        "20",
+        "23"
+      ],
+      "changed_commercial_clauses": [
+        "2",
+        "3",
+        "4",
+        "6",
+        "14",
+        "19",
+        "20",
+        "23"
+      ],
+      "changed_non_commercial_clauses": [],
+      "changed_locked_clauses": [],
+      "citation_only_changes": [
+        "15",
+        "18"
+      ],
+      "invalid_citation_changes": [],
+      "payment_schedule_changed": true,
+      "payment_schedule_intact": false,
+      "payment_trigger_changes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "payment_trigger_changes_unauthorised": [],
+      "payment_schedule_trigger_changes_authorised": true,
+      "acceptance_process_intact": false,
+      "acceptance_process_authorised": true,
+      "intellectual_property_intact": false,
+      "intellectual_property_authorised": true,
+      "termination_intact": false,
+      "termination_authorised": true,
+      "protected_pro_rata_methodology_intact": true,
+      "protected_pro_rata_methodology_reasons": [],
+      "changed_schedules": [],
+      "total_value_intact": true,
+      "currency_intact": true,
+      "locked_status": "N/A"
+    },
+    "phase59_targeted_validation": {
+      "ok": true,
+      "authorised": true,
+      "unauthorised_changes": [],
+      "unauthorised": [],
+      "reasons": [],
+      "allowed_clauses": [
+        "2",
+        "3",
+        "4",
+        "6",
+        "10",
+        "13",
+        "14",
+        "15",
+        "19",
+        "20",
+        "22",
+        "23"
+      ],
+      "allowed_schedules": [
+        "2",
+        "3",
+        "5"
+      ],
+      "forbidden_clauses": [
+        "1"
+      ],
+      "changed_clauses": [
+        "2",
+        "3",
+        "4",
+        "6",
+        "10",
+        "13",
+        "14",
+        "15",
+        "19",
+        "20",
+        "22",
+        "23"
+      ],
+      "changed_commercial_clauses": [
+        "2",
+        "3",
+        "4",
+        "6",
+        "14",
+        "19",
+        "20",
+        "22",
+        "23"
+      ],
+      "changed_non_commercial_clauses": [],
+      "changed_locked_clauses": [],
+      "citation_only_changes": [
+        "18"
+      ],
+      "invalid_citation_changes": [],
+      "payment_schedule_changed": true,
+      "payment_schedule_intact": false,
+      "payment_trigger_changes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "payment_trigger_changes_unauthorised": [],
+      "payment_schedule_trigger_changes_authorised": true,
+      "acceptance_process_intact": false,
+      "acceptance_process_authorised": true,
+      "intellectual_property_intact": false,
+      "intellectual_property_authorised": true,
+      "termination_intact": false,
+      "termination_authorised": true,
+      "protected_pro_rata_methodology_intact": true,
+      "protected_pro_rata_methodology_reasons": [],
+      "changed_schedules": [
+        "3",
+        "5"
+      ],
+      "total_value_intact": true,
+      "currency_intact": true,
+      "locked_status": "N/A"
+    },
+    "model_validation": {
+      "ok": true,
+      "errors": []
+    },
+    "target_coverage": {
+      "rules_version": "5.9A-E-1",
+      "ok": true,
+      "targets": [
+        {
+          "target_id": "P58-01",
+          "purpose": "Clause 4 — both stored clarifications and the corresponding payment trigger",
+          "ok": true
+        },
+        {
+          "target_id": "P58-02",
+          "purpose": "Clause 10 return/deletion, synchronised with Clause 23.5 and the termination summary",
+          "ok": true
+        },
+        {
+          "target_id": "P58-03",
+          "purpose": "Clause 10 and Schedule 3 — sub-processor obligations without invented names/authorities",
+          "ok": true
+        },
+        {
+          "target_id": "P58-04",
+          "purpose": "Clause 14 — verified source for the one-month deadline and extension",
+          "ok": true
+        },
+        {
+          "target_id": "P58-05",
+          "purpose": "Clause 15.6 — production gate for the AI functionality",
+          "ok": true
+        },
+        {
+          "target_id": "P58-06",
+          "purpose": "Clause 22 and Schedule 5 — unconfirmed liability limits and legal review",
+          "ok": true
+        },
+        {
+          "target_id": "P58-07",
+          "purpose": "Compliance notes — synchronised with actually found sources",
+          "ok": true
+        }
+      ]
+    },
+    "commercial_integrity": {
+      "ok": true,
+      "checks": [
+        {
+          "name": "six_payments",
+          "ok": true,
+          "detail": "count=6; percentages=[15.0, 20.0, 25.0, 15.0, 20.0, 5.0]; amounts-from-names=[18000, 24000, 30000, 18000, 24000, 6000]"
+        },
+        {
+          "name": "percentages_sum_100",
+          "ok": true,
+          "detail": "sum=100.0"
+        },
+        {
+          "name": "total_value_eur_120000",
+          "ok": true,
+          "detail": "Schedule 1 total_eur=120000; schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; name amounts=[18000, 24000, 30000, 18000, 24000, 6000]"
+        },
+        {
+          "name": "schedule1_amounts_and_percentages_match_payments",
+          "ok": true,
+          "detail": "schedule amounts=[18000, 24000, 30000, 18000, 24000, 6000]; schedule percentages=[15, 20, 25, 15, 20, 5]"
+        },
+        {
+          "name": "amounts_equal_percentage_of_total",
+          "ok": true,
+          "detail": "pairs=[(18000, 15.0), (24000, 20.0), (30000, 25.0), (18000, 15.0), (24000, 20.0), (6000, 5.0)]"
+        },
+        {
+          "name": "payment_names_and_order_preserved",
+          "ok": true,
+          "detail": "payment names and order are identical to Revision 1"
+        },
+        {
+          "name": "payment_non_trigger_fields_preserved",
+          "ok": true,
+          "detail": "all non-trigger payment fields byte-identical"
+        },
+        {
+          "name": "payment_trigger_mechanics_present",
+          "ok": true,
+          "detail": "M1–M5 triggers remain acceptance-bound; the report trigger remains Clause 4/4.6-bound"
+        },
+        {
+          "name": "clause_7_total_value",
+          "ok": true,
+          "detail": "Clause 7.1 and the executive summary state EUR 120,000"
+        },
+        {
+          "name": "liability_caps_unchanged",
+          "ok": true,
+          "detail": "Schedule 5 cap values are unchanged from Revision 1"
+        },
+        {
+          "name": "clause_22_liability_amounts_unchanged",
+          "ok": true,
+          "detail": "Clause 22 monetary figures unchanged"
+        },
+        {
+          "name": "service_credit_amounts_unchanged",
+          "ok": true,
+          "detail": "Clause 18.8 and Schedule 4 service-credit amounts unchanged"
+        },
+        {
+          "name": "currency_eur_only",
+          "ok": true,
+          "detail": "no non-EUR monetary amount; currency field unchanged/absent"
+        },
+        {
+          "name": "distinct_eur_amounts_unchanged",
+          "ok": true,
+          "detail": "parent=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]; candidate=[40, 500, 3000, 6000, 18000, 24000, 30000, 120000, 240000]"
+        },
+        {
+          "name": "distinct_percentages_unchanged",
+          "ok": true,
+          "detail": "parent=[40.0, 99.5, 100.0]; candidate=[40.0, 99.5, 100.0]"
+        },
+        {
+          "name": "pro_rata_methodology_preserved",
+          "ok": true,
+          "detail": "Clause 23 pro-rata basis and 15-Business-Day notice preserved"
+        },
+        {
+          "name": "amount_usd_remains_null",
+          "ok": true,
+          "detail": "amount_usd fields remain null; EUR amounts are checked from Schedule 1 and payment names"
+        },
+        {
+          "name": "total_value_usd_schema_field_unchanged",
+          "ok": true,
+          "detail": "the null total_value_usd field is unchanged; this is a schema check, not evidence of the EUR 120,000 value"
+        }
+      ],
+      "expected_total_eur": 120000,
+      "expected_payment_amounts": [
+        18000,
+        24000,
+        30000,
+        18000,
+        24000,
+        6000
+      ],
+      "expected_payment_percentages": [
+        15.0,
+        20.0,
+        25.0,
+        15.0,
+        20.0,
+        5.0
+      ],
+      "observed_payment_amounts": [
+        18000,
+        24000,
+        30000,
+        18000,
+        24000,
+        6000
+      ],
+      "observed_payment_percentages": [
+        15.0,
+        20.0,
+        25.0,
+        15.0,
+        20.0,
+        5.0
+      ],
+      "schedule1_total_eur": 120000,
+      "total_value_usd": null,
+      "total_value_usd_is_evidence": false,
+      "total_value_eur_evidence": "Schedule 1 total_eur=120000 and six payment amounts sum to 120000 EUR"
+    },
+    "recurrence_control": {
+      "rules_version": "5.9A-E-1",
+      "ok": true,
+      "probes": [
+        {
+          "requirement": "R1 — completion and acceptance separated; M3/M5 criteria not conflicting",
+          "ok": true,
+          "detail": "Clause 3 carries the completion/acceptance separation."
+        },
+        {
+          "requirement": "R2 — per-milestone acceptance; business use is not acceptance",
+          "ok": true,
+          "detail": "Clause 6 keeps the customer's per-milestone decision and rejects acceptance by use."
+        },
+        {
+          "requirement": "R3 — employee identification prohibition reconciled with the GDPR access workflow",
+          "ok": true,
+          "detail": "Clause 13.8 keeps the restricted access workflow; Clause 2.2 carves it out."
+        },
+        {
+          "requirement": "R4 — bespoke foreground IP rights with an assignment/rights-of-use fallback",
+          "ok": true,
+          "detail": "Clause 20.2 keeps the exclusive rights and the assignment fallback."
+        },
+        {
+          "requirement": "R5 (partially resolved) — DPO/Compliance Lead approvals recorded; liability element remains open",
+          "ok": true,
+          "detail": "Approval elements remain; the unconfirmed-cap element is still expressly open at Clause 22/Schedule 5, so REL-5 is not treated as resolved.",
+          "open": true
+        },
+        {
+          "requirement": "R6 — Confidential Information defined by nature/circumstances",
+          "ok": true,
+          "detail": "Clause 19.1 keeps the definition and exclusions."
+        }
+      ],
+      "resolved_requirements_checked": 6,
+      "requirement_identity_note": "REL-5 is intentionally represented as partially resolved; recurrence control must not mark the unconfirmed liability-cap element resolved."
+    },
+    "c1_revision_4_origin_classification": {
+      "classifier": "C1-1",
+      "diagnostic_only": true,
+      "candidate_acceptance_changed": false,
+      "history_changed": false,
+      "summary": {
+        "persisting_defect": 3,
+        "newly_detected_existing_defect": 3,
+        "introduced_regression": 1
+      },
+      "findings": [
+        {
+          "finding_index": 1,
+          "location": "15",
+          "description": "The high-risk deployment gate requires closure only of Customer-assigned gaps. It could permit production use while Vendor-assigned gaps necessary for lawful deployment remain open.",
+          "origin": "persisting_defect",
+          "basis": "the tracker matches this finding to a finding in the parent audit",
+          "tracker_status": "Persisting",
+          "tracker_matched_key": "15 :: The high-risk production gate requires closure only of gaps assigned to the Customer. Predictions could be enabled with Vendor-assigned gaps unresolved. The draft also lacks an express production gate while the classification remains undetermined.",
+          "requirement_codes": [
+            "AI-2",
+            "AI-3"
+          ],
+          "shared_parent_requirement_codes": [],
+          "relevant_section_unchanged": true,
+          "changed_sections": [],
+          "shared_parent_terms": [
+            "ai-2",
+            "ai-3",
+            "assigned",
+            "before",
+            "beyond",
+            "change",
+            "closed",
+            "customer",
+            "enabled",
+            "feature",
+            "gaps",
+            "high-risk",
+            "owner",
+            "production",
+            "remain",
+            "remediation",
+            "requires",
+            "subject",
+            "use",
+            "vendor"
+          ],
+          "shared_parent_term_count": 20,
+          "candidate_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ],
+          "newly_created_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ]
+        },
+        {
+          "finding_index": 2,
+          "location": "10",
+          "description": "The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.",
+          "origin": "newly_detected_existing_defect",
+          "basis": "the relevant section is byte-identical in parent and candidate; the parent audit did not report it",
+          "tracker_status": "New",
+          "tracker_matched_key": "",
+          "requirement_codes": [],
+          "shared_parent_requirement_codes": [],
+          "relevant_section_unchanged": true,
+          "changed_sections": [],
+          "shared_parent_terms": [
+            "after",
+            "customer",
+            "deletion",
+            "law",
+            "member",
+            "processing",
+            "requires",
+            "return",
+            "state",
+            "storage",
+            "union",
+            "unless",
+            "written"
+          ],
+          "shared_parent_term_count": 13,
+          "candidate_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ],
+          "newly_created_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ]
+        },
+        {
+          "finding_index": 3,
+          "location": "10 and Schedule 3",
+          "description": "The interim processing terms refer to a sub-processor list in a later DPA but do not identify authorised sub-processors for earlier sandbox processing or expressly require equivalent data-protection obligations to be imposed on them.",
+          "origin": "persisting_defect",
+          "basis": "the tracker matches this finding to a finding in the parent audit",
+          "tracker_status": "Uncertain",
+          "tracker_matched_key": "10; Schedule 3 :: The interim processor terms do not require Article 28 data protection obligations to be imposed on sub-processors by contract. They also restrict audits to annual or post-breach audits, although the supplied processor evidence provides an audit right without those limits. The sub-processor list is deferred to the later DPA even though processing is planned beforehand.",
+          "requirement_codes": [],
+          "shared_parent_requirement_codes": [],
+          "relevant_section_unchanged": true,
+          "changed_sections": [],
+          "shared_parent_terms": [
+            "article",
+            "before",
+            "compliance",
+            "data",
+            "dpa",
+            "listed",
+            "obligation",
+            "obligations",
+            "personal",
+            "processing",
+            "review",
+            "schedule",
+            "state",
+            "sub-processors",
+            "subject",
+            "terms"
+          ],
+          "shared_parent_term_count": 16,
+          "candidate_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ],
+          "newly_created_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ]
+        },
+        {
+          "finding_index": 4,
+          "location": "4",
+          "description": "The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.",
+          "origin": "newly_detected_existing_defect",
+          "basis": "the relevant section changed, but parent text already contained the requirement (shared terms: adoption, applies, close, close-time, close_completed_at, customer, long-stop, measurement, metric, metrics, payment, recorded, report, vendor)",
+          "tracker_status": "Requires clarification",
+          "tracker_matched_key": "",
+          "requirement_codes": [],
+          "shared_parent_requirement_codes": [],
+          "relevant_section_unchanged": false,
+          "changed_sections": [
+            "clause 4"
+          ],
+          "shared_parent_terms": [
+            "adoption",
+            "applies",
+            "close",
+            "close-time",
+            "close_completed_at",
+            "customer",
+            "long-stop",
+            "measurement",
+            "metric",
+            "metrics",
+            "payment",
+            "recorded",
+            "report",
+            "vendor"
+          ],
+          "shared_parent_term_count": 14,
+          "candidate_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ],
+          "newly_created_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ]
+        },
+        {
+          "finding_index": 5,
+          "location": "22 and Schedule 5",
+          "description": "The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review.",
+          "origin": "persisting_defect",
+          "basis": "requirement code(s) already reported in the parent audit: REL-5",
+          "tracker_status": "New",
+          "tracker_matched_key": "",
+          "requirement_codes": [
+            "REL-5"
+          ],
+          "shared_parent_requirement_codes": [
+            "REL-5"
+          ],
+          "relevant_section_unchanged": true,
+          "changed_sections": [],
+          "shared_parent_terms": [
+            "cap",
+            "caps",
+            "customer",
+            "liability"
+          ],
+          "shared_parent_term_count": 4,
+          "candidate_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ],
+          "newly_created_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ]
+        },
+        {
+          "finding_index": 6,
+          "location": "14",
+          "description": "The procedure refers to a one-month data-subject response deadline, but the clause does not cite the available evidence addressing that deadline and its possible extension.",
+          "origin": "newly_detected_existing_defect",
+          "basis": "the relevant section changed, but parent text already contained the requirement (shared terms: deadline, one-month, procedure, response)",
+          "tracker_status": "New",
+          "tracker_matched_key": "",
+          "requirement_codes": [],
+          "shared_parent_requirement_codes": [],
+          "relevant_section_unchanged": false,
+          "changed_sections": [
+            "clause 14"
+          ],
+          "shared_parent_terms": [
+            "deadline",
+            "one-month",
+            "procedure",
+            "response"
+          ],
+          "shared_parent_term_count": 4,
+          "candidate_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ],
+          "newly_created_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ]
+        },
+        {
+          "finding_index": 7,
+          "location": "Compliance notes: EU AI Act flag",
+          "description": "The notes say Clause 15 has no citation and that no AI Act passage was retrieved, although Clause 15 cites an existing AI Act evidence item. That item is relevant but does not cover every topic listed in the note.",
+          "origin": "introduced_regression",
+          "basis": "the candidate changed a clause citation/text that makes an unchanged compliance note false; the parent audit had no such note contradiction",
+          "tracker_status": "New",
+          "tracker_matched_key": "",
+          "requirement_codes": [],
+          "shared_parent_requirement_codes": [],
+          "relevant_section_unchanged": true,
+          "changed_sections": [],
+          "shared_parent_terms": [
+            "act",
+            "citation",
+            "cites",
+            "cover",
+            "evidence",
+            "passage",
+            "retrieved"
+          ],
+          "shared_parent_term_count": 7,
+          "candidate_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ],
+          "newly_created_note_issues": [
+            "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+          ]
+        }
+      ],
+      "tracker_unchanged": true,
+      "parent_note_issues": [],
+      "candidate_note_issues": [
+        "compliance note 2 says Clause 15 has no citation, but it cites 259c8c06b6f5"
+      ],
+      "section_identity_revision_1_vs_4": {
+        "10.2(g)": {
+          "clause": "10",
+          "segment_start": "(g) at the end of the services",
+          "segment_end": "(h) make available",
+          "identical": true,
+          "parent_sha256": "22225e0aec1a3d609b0c7f84a48b22464b2e4f7f9447b4d10646cbf097339b31",
+          "candidate_sha256": "22225e0aec1a3d609b0c7f84a48b22464b2e4f7f9447b4d10646cbf097339b31",
+          "parent_characters": 201,
+          "candidate_characters": 201
+        },
+        "22": {
+          "clause": "22",
+          "segment_start": "",
+          "segment_end": "",
+          "identical": true,
+          "parent_sha256": "e757cda5c24604de510a7e3ae715905f0c426438a8aa73c6a767bc23a73efbe1",
+          "candidate_sha256": "e757cda5c24604de510a7e3ae715905f0c426438a8aa73c6a767bc23a73efbe1",
+          "parent_characters": 1507,
+          "candidate_characters": 1507
+        },
+        "Schedule 5": {
+          "identical": true,
+          "parent_sha256": "765495cb9410b180109be8d029faa924d9c73b6fff8312c20b690cca72a6ec94",
+          "candidate_sha256": "765495cb9410b180109be8d029faa924d9c73b6fff8312c20b690cca72a6ec94"
+        }
+      },
+      "clause_10_2g_identical": true,
+      "clause_22_identical": true
+    }
+  },
+  "fix_ledger": [
+    {
+      "fix_id": "CARRY-CLAUSE-2",
+      "surface": "clause 2",
+      "source_revision": 4,
+      "source_surface_sha256": "4bb4b105af4ae18c9f85e7e4ca6bfbfc844e55407944ab5b05645bc86478fb86",
+      "before_sha256": "10593d0c9e7a2a43881ef1a58b59aa1d65ffeccdacf627bf223cf951ede99aa8",
+      "after_sha256": "4bb4b105af4ae18c9f85e7e4ca6bfbfc844e55407944ab5b05645bc86478fb86",
+      "authorized_by": "stored customer answers: clar-9bbfd39d702b5748, clar-80d62c766a0c9674",
+      "citation_only": false,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-CLAUSE-3",
+      "surface": "clause 3",
+      "source_revision": 4,
+      "source_surface_sha256": "896906ec0ff686a3fe03cd08a77a078a6c36029b226d35b9f1a589c6c1a97755",
+      "before_sha256": "fe06f0ee36ab026d4a3de3757767c267479ff19d0da50a27efdda0f3bb1fdf9c",
+      "after_sha256": "896906ec0ff686a3fe03cd08a77a078a6c36029b226d35b9f1a589c6c1a97755",
+      "authorized_by": "stored customer answers: clar-ad69c1e5bea8c09c, clar-80d62c766a0c9674",
+      "citation_only": false,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-CLAUSE-4",
+      "surface": "clause 4",
+      "source_revision": 4,
+      "source_surface_sha256": "f17be588aef86a0b816c500c264e2c9f4b33ff0b5cd515b2e29b22b504cb6bcc",
+      "before_sha256": "4b572459245148c4a3db9e1a329215e5701fe326a4b105389d98f559d055be57",
+      "after_sha256": "f17be588aef86a0b816c500c264e2c9f4b33ff0b5cd515b2e29b22b504cb6bcc",
+      "authorized_by": "stored customer answers: clar-cc97f81c4a5bbb0d, clar-0ebadc4b9000ef47",
+      "citation_only": false,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-CLAUSE-6",
+      "surface": "clause 6",
+      "source_revision": 4,
+      "source_surface_sha256": "64e0cdb5d30cf6a53c37cfa752481c5e92aaa3bc7e24d52bd2509596c2956d94",
+      "before_sha256": "86776e5645b3da7b858d36e249419ebfd9b14fc81588e8daabeef8d2d389b653",
+      "after_sha256": "64e0cdb5d30cf6a53c37cfa752481c5e92aaa3bc7e24d52bd2509596c2956d94",
+      "authorized_by": "stored customer answers: clar-323b50ff0748e6ea, clar-ad69c1e5bea8c09c",
+      "citation_only": false,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-CLAUSE-13",
+      "surface": "clause 13",
+      "source_revision": 4,
+      "source_surface_sha256": "cefe96ab6adae1e3b5d9d32992c778c6b7032b456f9ae4784d7a97b2254d9a54",
+      "before_sha256": "f96b9340625babd21d08359e81188a231a26069611480fa1e7596e59fbff3187",
+      "after_sha256": "cefe96ab6adae1e3b5d9d32992c778c6b7032b456f9ae4784d7a97b2254d9a54",
+      "authorized_by": "stored customer answers: clar-9bbfd39d702b5748",
+      "citation_only": false,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-CLAUSE-14",
+      "surface": "clause 14",
+      "source_revision": 4,
+      "source_surface_sha256": "602bec06049bce1e98bd803880b99f037bc8ac0a8a5691b4c9b5d77f27e7d14d",
+      "before_sha256": "fdfb5eb4887336b69d6f125dc0dad6f231817ba13e2fb0f6dfec76dac658ba72",
+      "after_sha256": "602bec06049bce1e98bd803880b99f037bc8ac0a8a5691b4c9b5d77f27e7d14d",
+      "authorized_by": "stored customer answers: clar-9bbfd39d702b5748",
+      "citation_only": false,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-CLAUSE-15",
+      "surface": "clause 15",
+      "source_revision": 4,
+      "source_surface_sha256": "c08968737c7de5963e095607b585908f3f30122be477ed432dc8d9273799a8c0",
+      "before_sha256": "4b63c075f55bab23b8a3254bf218abc56c3644ad477cf6172a1926495fdc74e2",
+      "after_sha256": "c08968737c7de5963e095607b585908f3f30122be477ed432dc8d9273799a8c0",
+      "authorized_by": "Phase 5.7 accepted citation repair; source validated against retrieved corpus",
+      "citation_only": true,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-CLAUSE-18",
+      "surface": "clause 18",
+      "source_revision": 4,
+      "source_surface_sha256": "6c6f024d63248023e0b3b182b50c16a6ef13a18d9297a4b078d6b9d7ee3ea697",
+      "before_sha256": "8dfd185adf2b33edeb65078ca50c79e83f0f4878af8c5f819b7eecb1c6f88147",
+      "after_sha256": "6c6f024d63248023e0b3b182b50c16a6ef13a18d9297a4b078d6b9d7ee3ea697",
+      "authorized_by": "Phase 5.7 accepted citation repair; source validated against retrieved corpus",
+      "citation_only": true,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-CLAUSE-19",
+      "surface": "clause 19",
+      "source_revision": 4,
+      "source_surface_sha256": "bc6739f93ad946853095cd79a92a7ac887d5cbfcedaa351ee6e12d7964e72638",
+      "before_sha256": "ce72e3398594ab7151cb86cff286e52fe79e23dd7fe358558a05fc8d2afb69c6",
+      "after_sha256": "bc6739f93ad946853095cd79a92a7ac887d5cbfcedaa351ee6e12d7964e72638",
+      "authorized_by": "stored customer answers: clar-afed73dfe80e95a5",
+      "citation_only": false,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-CLAUSE-20",
+      "surface": "clause 20",
+      "source_revision": 4,
+      "source_surface_sha256": "825fb3138b0b9490df2e0eb4b2dbc7e259196e937c9ed67426059bc1be8aa326",
+      "before_sha256": "f8d0595acb5c09628c4d6a2d40703e327168b7cac6f7db8b360b603833fdefc1",
+      "after_sha256": "825fb3138b0b9490df2e0eb4b2dbc7e259196e937c9ed67426059bc1be8aa326",
+      "authorized_by": "stored customer answers: clar-cfe3a5c23ef78b56, clar-2f49050f177f1b51",
+      "citation_only": false,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-CLAUSE-23",
+      "surface": "clause 23",
+      "source_revision": 4,
+      "source_surface_sha256": "3f2823c0c4c6cf1df8fce2acd7614f7608d129c90a3bbc10a6520243b5e5ca42",
+      "before_sha256": "b8033e70c017269fdf99d86617c4f9f6a633aea4d1244c08c4f26b0affd39e02",
+      "after_sha256": "3f2823c0c4c6cf1df8fce2acd7614f7608d129c90a3bbc10a6520243b5e5ca42",
+      "authorized_by": "stored customer answers: clar-2f49050f177f1b51",
+      "citation_only": false,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-FIELD-acceptance_process",
+      "surface": "acceptance_process",
+      "source_revision": 4,
+      "before_sha256": "560bd33d363e89da4f7ae48387ecf3e783f66e6f978d2738d06e51193ab82408",
+      "after_sha256": "538f74493f197f5679bdaa9e88cfed7c77b116fbff3ce308d1ab2f831757850f",
+      "authorized_by": "stored customer answers: clar-323b50ff0748e6ea, clar-ad69c1e5bea8c09c",
+      "citation_only": false,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-FIELD-intellectual_property",
+      "surface": "intellectual_property",
+      "source_revision": 4,
+      "before_sha256": "782de1f662b2ee12ef918898f6a406dfd2ba13286049dd316fb7554005ec7c20",
+      "after_sha256": "cd20c0fe8f4018830805bb2937fef4493b7df07e93e97a6068312816f234e2c7",
+      "authorized_by": "stored customer answers: clar-cfe3a5c23ef78b56, clar-2f49050f177f1b51",
+      "citation_only": false,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-FIELD-termination",
+      "surface": "termination",
+      "source_revision": 4,
+      "before_sha256": "697ed94ab59d02b1ac61e511b423de2a5dfd404a7b314946403e701a7da8cf30",
+      "after_sha256": "95015e37778760d56d6bfbc243406800cf266d5859ef58dd3be6c88086fa7025",
+      "authorized_by": "stored customer answers: clar-2f49050f177f1b51",
+      "citation_only": false,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    },
+    {
+      "fix_id": "CARRY-PAYMENT-TRIGGERS",
+      "surface": "payment_schedule trigger text (indices 0, 1, 2, 3, 4, 5)",
+      "source_revision": 4,
+      "before_sha256": "117798d4ebe5e943d333d1f205c283688b55fbdfde66db2d97c10df26530a9fb",
+      "after_sha256": "223ac21e2de44a7b74a495a4d55097fb47a4b9c6bcedf5a8cc402d0845edadf7",
+      "authorized_by": "stored customer answers: clar-ad69c1e5bea8c09c, clar-cc97f81c4a5bbb0d, clar-0ebadc4b9000ef47",
+      "citation_only": false,
+      "revalidated": true,
+      "revalidation": "targeted change validation against the stored-answer plan"
+    }
+  ],
+  "owner_decisions": [
+    {
+      "id": "OD-1",
+      "title": "Sub-processors (Clause 10 + Schedule 3)",
+      "category": "legal_confirmation_and_technical_fix",
+      "commercial_change": false,
+      "decision": "No sub-processor is authorised for Customer personal-data processing at project start; until prior written Customer permission the sandbox uses synthetic data only; any sub-processor requires prior written Customer approval with legal name, location, processing purposes, data categories and authority defined; equivalent data-protection obligations flow down. No names or permissions are invented.",
+      "implemented_by": "clause-10-subprocessors",
+      "human_gate": "Customer prior written approval of each named sub-processor, with its legal name, location, purposes, data categories and authority. No approval is simulated.",
+      "authority": "owner decision recorded in phase5.9-owner-decisions.md (synthetic demo policy)",
+      "applied": true,
+      "llm_used": false,
+      "verification": "phase59 target checks and deterministic candidate validation"
+    },
+    {
+      "id": "OD-2",
+      "title": "Return/deletion (Clause 10.2(g))",
+      "category": "technical_fix",
+      "commercial_change": false,
+      "decision": "At the end of processing the Vendor returns or deletes personal data at the Customer's choice; in both cases existing copies are deleted with written confirmation, except legally required retention; the existing 30-day period is kept and Clause 23.5 is synchronised.",
+      "implemented_by": "clause-10-return-deletion",
+      "human_gate": "",
+      "authority": "owner decision recorded in phase5.9-owner-decisions.md (synthetic demo policy)",
+      "applied": true,
+      "llm_used": false,
+      "verification": "phase59 target checks and deterministic candidate validation"
+    },
+    {
+      "id": "OD-3",
+      "title": "AI production gate (Clause 15.6)",
+      "category": "legal_confirmation_and_technical_fix",
+      "commercial_change": false,
+      "decision": "Production use of the relevant AI functionality is prohibited until all applicable mandatory conditions are met and documentable evidence covers the risk classification, responsibility allocation, resolution of all mandatory blockers regardless of responsible party, and written Compliance Lead confirmation with a qualified legal specialist. Unknown classification or unresolved mandatory requirements keep production blocked. Synthetic demonstration is allowed without simulating real production approval.",
+      "implemented_by": "clause-15-ai-production-gate",
+      "human_gate": "AI risk classification, responsibility allocation and written Compliance Lead confirmation with qualified legal specialist involvement. Production remains blocked until then; no approval is simulated.",
+      "authority": "owner decision recorded in phase5.9-owner-decisions.md (synthetic demo policy)",
+      "applied": true,
+      "llm_used": false,
+      "verification": "phase59 target checks and deterministic candidate validation"
+    },
+    {
+      "id": "OD-4",
+      "title": "Liability caps (Clause 22, Schedule 5, REL-5)",
+      "category": "commercial_confirmation_pending_and_legal_review",
+      "commercial_change": false,
+      "decision": "The existing proposed cap amounts are kept unchanged. Until separate Customer confirmation they are marked 'TO BE CONFIRMED BY CLIENT — SUBJECT TO QUALIFIED LEGAL REVIEW' and are never presented as agreed terms. Clauses 19.7 and 20.6, structured fields, appendices and the PDF are checked/synchronised. Legal review and written Customer confirmation remain mandatory and are not simulated.",
+      "implemented_by": "clause-22-liability-marker",
+      "human_gate": "Written Customer confirmation of each cap and qualified legal review. The caps remain proposed limits in this candidate; no confirmation is simulated.",
+      "authority": "owner decision recorded in phase5.9-owner-decisions.md (synthetic demo policy)",
+      "applied": true,
+      "llm_used": false,
+      "verification": "phase59 target checks and deterministic candidate validation"
+    },
+    {
+      "id": "OD-5",
+      "title": "Clause 4 — both stored clarifications",
+      "category": "commercial_decision_applied_technically",
+      "commercial_change": false,
+      "decision": "Apply clar-cc97f81c4a5bbb0d and clar-0ebadc4b9000ef47 fully, including the case where the Measurement Month close is recorded but an adoption metric is unavailable. Synchronise Clause 4 and payment trigger 5; keep EUR 6,000 and all other commercial terms.",
+      "implemented_by": "clause-4-success-measurement",
+      "human_gate": "",
+      "authority": "owner decision recorded in phase5.9-owner-decisions.md (synthetic demo policy)",
+      "applied": true,
+      "llm_used": false,
+      "verification": "phase59 target checks and deterministic candidate validation"
+    },
+    {
+      "id": "OD-6",
+      "title": "Clause 14 + Compliance Notes",
+      "category": "technical_fix_and_evidence_completeness",
+      "commercial_change": false,
+      "decision": "Add the verified source 44eac8566c68 only after its content supports the one-month deadline and extension; remove contradictions between the text, evidence and Compliance Notes; explicitly record missing evidence and never compensate with invented or merely formal citations.",
+      "implemented_by": "clause-14-deadline",
+      "human_gate": "German works-council evidence or recorded decision under Clause 13.5 remains with the Customer; the local corpus contains no such source. AI classification remains pending story AI-1.",
+      "authority": "owner decision recorded in phase5.9-owner-decisions.md (synthetic demo policy)",
+      "applied": true,
+      "llm_used": false,
+      "verification": "phase59 target checks and deterministic candidate validation"
+    }
+  ],
+  "ledgers": {
+    "commercial_decisions": {
+      "source": "data/clarifications.db (read-only)",
+      "answer_count": 9,
+      "answers": [
+        {
+          "reference_index": 1,
+          "question_id": "clar-2f49050f177f1b51",
+          "request_id": "clar-2f49050f177f1b51",
+          "location": "20, 23",
+          "status": "answered",
+          "answer_sha256": "69c2d9c2cef13da99e198794d940cc97ea754ca857fc71b13051996295119113",
+          "answer_excerpt": "The Customer confirms that, upon termination for convenience under Clause 23.3, payment of the applicable pro-rata fee for completed stories meeting their agreed Acceptance Criteria shall constitute full payment for those specific completed and paid-for deliverables for the purposes of Clause 20.\n\nThe Customer shall receive the same exclusive, worldwide rights of use in those bespoke deliverables as it would receive upon payment of a fully completed milestone, for the full duration of the applic",
+          "source_revision": 1,
+          "allowed_clauses": [
+            "20",
+            "23"
+          ],
+          "allowed_schedules": [],
+          "allowed_fields": [
+            "intellectual_property",
+            "termination"
+          ],
+          "authority": "stored customer answer (verbatim)",
+          "applied": true
+        },
+        {
+          "reference_index": 2,
+          "question_id": "clar-323b50ff0748e6ea",
+          "request_id": "clar-323b50ff0748e6ea",
+          "location": "6",
+          "status": "answered",
+          "answer_sha256": "a47cc2b45b99bf91b67d1a1fdb8b1719c11d95f1e1d011083fad7d87959125da",
+          "answer_excerpt": "Acceptance shall be assessed separately for each milestone against its agreed acceptance criteria and required deliverables.\n\nAll mandatory deliverables must have been supplied and all material acceptance criteria satisfied before the milestone can be accepted.\n\nTesting, pilot deployment, partial operational use or business use of an individual deliverable shall not, by itself, constitute acceptance of the entire milestone or trigger the corresponding milestone payment.\n\nAcceptance shall normall",
+          "source_revision": 1,
+          "allowed_clauses": [
+            "6"
+          ],
+          "allowed_schedules": [],
+          "allowed_fields": [
+            "acceptance_process"
+          ],
+          "authority": "stored customer answer (verbatim)",
+          "applied": true
+        },
+        {
+          "reference_index": 3,
+          "question_id": "clar-9bbfd39d702b5748",
+          "request_id": "clar-9bbfd39d702b5748",
+          "location": "2, 13, 14; Schedule 2",
+          "status": "answered",
+          "answer_sha256": "e871bbecd6946184860aee5fe2e9aef3d77a1e9c9f6d7ab42e0b19a9302d1d83",
+          "answer_excerpt": "Both requirements shall be retained with clearly separated processing purposes and access controls.\n\nStandard analytics dashboards, operational reports, business-facing API responses and ordinary exports must contain aggregate information only and must prevent identification or reasonable re-identification of individual employees.\n\nData subject access requests shall be handled through a separate, restricted GDPR compliance workflow under the Customer's documented instructions.\n\nThis workflow may",
+          "source_revision": 1,
+          "allowed_clauses": [
+            "2",
+            "13",
+            "14"
+          ],
+          "allowed_schedules": [
+            "2"
+          ],
+          "allowed_fields": [],
+          "authority": "stored customer answer (verbatim)",
+          "applied": true
+        },
+        {
+          "reference_index": 4,
+          "question_id": "clar-afed73dfe80e95a5",
+          "request_id": "clar-afed73dfe80e95a5",
+          "location": "19",
+          "status": "answered",
+          "answer_sha256": "c736b0c6b4fa1e29d0e17be350ebecc81ddc40ef3ba8b7f06315f4a5d0cfb5b8",
+          "answer_excerpt": "Confidential Information means all non-public information disclosed by either party in connection with the project that is identified as confidential or that a reasonable recipient would understand to be confidential given its nature or the circumstances of disclosure, regardless of whether it is marked as confidential.\n\nThis includes commercial terms, pricing, business processes, operational data, technical architecture, source code, security information, credentials, customer information, pers",
+          "source_revision": 1,
+          "allowed_clauses": [
+            "19"
+          ],
+          "allowed_schedules": [],
+          "allowed_fields": [],
+          "authority": "stored customer answer (verbatim)",
+          "applied": true
+        },
+        {
+          "reference_index": 5,
+          "question_id": "clar-ad69c1e5bea8c09c",
+          "request_id": "clar-ad69c1e5bea8c09c",
+          "location": "3, 6 and payment_schedule",
+          "status": "answered",
+          "answer_sha256": "e7b010ad9f9e3632a7270e6d88ccc48f44416246d6fb607f0764af5ccf9bfd4b",
+          "answer_excerpt": "The Customer confirms that satisfaction of all material acceptance criteria and delivery of all mandatory deliverables are prerequisites for both explicit and contractual deemed acceptance of each milestone.\n\nCompletion and acceptance shall be separate events. Completion means that the Vendor has delivered the required work and demonstrated conformity with the agreed material acceptance criteria. Acceptance is the subsequent Customer decision or the outcome of the applicable deemed acceptance pr",
+          "source_revision": 1,
+          "allowed_clauses": [
+            "3",
+            "6"
+          ],
+          "allowed_schedules": [],
+          "allowed_fields": [
+            "acceptance_process",
+            "payment_schedule[*].trigger"
+          ],
+          "authority": "stored customer answer (verbatim)",
+          "applied": true
+        },
+        {
+          "reference_index": 6,
+          "question_id": "clar-80d62c766a0c9674",
+          "request_id": "clar-80d62c766a0c9674",
+          "location": "2 and 3",
+          "status": "answered",
+          "answer_sha256": "8265c2389e5f33826e05a88af538775ef0dab88511ecef910a9b75288e97c031",
+          "answer_excerpt": "The agreed fixed contract price of EUR 120,000 covers the complete delivery scope defined by Clause 2, the approved Technical Blueprint, all M1–M5 milestones, associated epics and stories, acceptance criteria, non-functional requirements and the Definition of Done.\n\nThis includes all expressly agreed training, documentation, testing, integration, deployment and handover activities, including the six distribution-centre training sessions and the bilingual user guide required by REL-6.\n\nClause 2.1",
+          "source_revision": 1,
+          "allowed_clauses": [
+            "2",
+            "3"
+          ],
+          "allowed_schedules": [],
+          "allowed_fields": [],
+          "authority": "stored customer answer (verbatim)",
+          "applied": true
+        },
+        {
+          "reference_index": 7,
+          "question_id": "clar-cc97f81c4a5bbb0d",
+          "request_id": "clar-cc97f81c4a5bbb0d",
+          "location": "4",
+          "status": "answered",
+          "answer_sha256": "6ccfff1308751f6e01720db82d4316d33a53b094bb62232484ac83e32cb9fc6f",
+          "answer_excerpt": "The existing long-stop shall remain the 20th Business Day following the end of the Measurement Month. If close_completed_at has not been recorded by that date, the Vendor shall submit the Success Measurement Report within the following five Business Days using all available reliable data.\n\nFor each unavailable or unmeasurable metric, the report shall identify the actual documented cause, supporting evidence, responsible party, remediation action and expected resolution date.\n\nCauses shall be cla",
+          "source_revision": 1,
+          "allowed_clauses": [
+            "4"
+          ],
+          "allowed_schedules": [],
+          "allowed_fields": [
+            "payment_schedule[*].trigger"
+          ],
+          "authority": "stored customer answer (verbatim)",
+          "applied": true
+        },
+        {
+          "reference_index": 8,
+          "question_id": "clar-cfe3a5c23ef78b56",
+          "request_id": "clar-cfe3a5c23ef78b56",
+          "location": "20",
+          "status": "answered",
+          "answer_sha256": "bba164ddcd906c4b515100e3b2721d6aae64ce62650a9eec3fda8db83e8cbb11",
+          "answer_excerpt": "For all bespoke deliverables created specifically for this project, including source code, documentation, configurations and technical designs, the Customer shall receive exclusive, worldwide rights of use for the full duration of the applicable intellectual property rights, with no additional licence fees beyond the agreed contract price.\n\nThese rights shall include operation, reproduction, modification, adaptation, further development, distribution, maintenance, transfer and sublicensing to th",
+          "source_revision": 1,
+          "allowed_clauses": [
+            "20"
+          ],
+          "allowed_schedules": [],
+          "allowed_fields": [
+            "intellectual_property"
+          ],
+          "authority": "stored customer answer (verbatim)",
+          "applied": true
+        },
+        {
+          "reference_index": 9,
+          "question_id": "clar-0ebadc4b9000ef47",
+          "request_id": "clar-0ebadc4b9000ef47",
+          "location": "4",
+          "status": "answered",
+          "answer_sha256": "bd995b1f43ac85d339901cf9171f34da728942256c70d5b398bbe59a5584cb51",
+          "answer_excerpt": "The Customer confirms that the previously recorded decision clar-cc97f81c4a5bbb0d applies to all unavailable or unmeasurable success metrics, including adoption, irrespective of whether close_completed_at has been recorded.\n\nWhere the Measurement Month close has been recorded, the Vendor shall deliver the Success Measurement Report within five Business Days of that event, even if one or more adoption metrics remain unavailable.\n\nWhere the Measurement Month close has not been recorded by the exis",
+          "source_revision": 1,
+          "allowed_clauses": [
+            "4"
+          ],
+          "allowed_schedules": [],
+          "allowed_fields": [
+            "payment_schedule[*].trigger"
+          ],
+          "authority": "stored customer answer (verbatim)",
+          "applied": true
+        }
+      ],
+      "pending_commercial_confirmations": [
+        {
+          "id": "CC-1",
+          "requirement": "Liability caps Customer confirmation",
+          "status": "OPEN",
+          "simulated": false,
+          "detail": "The existing proposed caps are marked TO BE CONFIRMED BY CLIENT — SUBJECT TO QUALIFIED LEGAL REVIEW and are not agreed terms."
+        }
+      ]
+    },
+    "legal_confirmations": [
+      {
+        "id": "LG-1",
+        "requirement": "Sub-processor authorisation",
+        "status": "OPEN",
+        "simulated": false,
+        "owner": "Customer",
+        "detail": "No sub-processor is authorised. Prior written approval, with legal name, location, purposes, data categories and authority, is required before any sub-processor handles Customer Personal Data."
+      },
+      {
+        "id": "LG-2",
+        "requirement": "AI risk classification and production approval",
+        "status": "OPEN",
+        "simulated": false,
+        "owner": "Customer Compliance Lead with qualified legal specialist",
+        "detail": "The risk classification, responsibility allocation, blocker closure evidence and written Compliance Lead confirmation remain outstanding; production deployment stays blocked."
+      },
+      {
+        "id": "LG-3",
+        "requirement": "Liability-cap Customer confirmation and legal review",
+        "status": "OPEN",
+        "simulated": false,
+        "owner": "Customer and qualified legal counsel",
+        "detail": "The proposed caps are marked TO BE CONFIRMED BY CLIENT — SUBJECT TO QUALIFIED LEGAL REVIEW. No amount is approved until written Customer confirmation after legal review."
+      },
+      {
+        "id": "LG-4",
+        "requirement": "German works-council evidence or recorded decision",
+        "status": "OPEN",
+        "simulated": false,
+        "owner": "Customer",
+        "detail": "Clause 13.5 requires Customer evidence of works-council consultation or a recorded decision. The local corpus contains no German works-council source; no citation was invented."
+      }
+    ],
+    "technical_fixes": [
+      {
+        "template_id": "clause-4-success-measurement",
+        "version": "5.9-1",
+        "scope": "clause 4 and payment trigger 5",
+        "authority": "stored answers clar-cc97f81c4a5bbb0d + clar-0ebadc4b9000ef47; owner decision OD-5",
+        "applied": true,
+        "llm_used": false,
+        "deterministic": true
+      },
+      {
+        "template_id": "clause-10-return-deletion",
+        "version": "5.9-1",
+        "scope": "clause 10.2(g), clause 23.5 and termination summary",
+        "authority": "owner decision OD-2; source 7f7fa2b892b1",
+        "applied": true,
+        "llm_used": false,
+        "deterministic": true
+      },
+      {
+        "template_id": "clause-10-subprocessors",
+        "version": "5.9-1",
+        "scope": "clause 10.3, Schedule 3 and data_protection summary",
+        "authority": "owner decision OD-1; no sub-processor names or permissions asserted",
+        "applied": true,
+        "llm_used": false,
+        "deterministic": true
+      },
+      {
+        "template_id": "clause-14-deadline",
+        "version": "5.9-1",
+        "scope": "clause 14.2(d) and citation",
+        "authority": "owner decision OD-6; verified source 44eac8566c68",
+        "applied": true,
+        "llm_used": false,
+        "deterministic": true
+      },
+      {
+        "template_id": "clause-15-ai-production-gate",
+        "version": "5.9-1",
+        "scope": "clause 15.6",
+        "authority": "owner decision OD-3; source 259c8c06b6f5",
+        "applied": true,
+        "llm_used": false,
+        "deterministic": true
+      },
+      {
+        "template_id": "clause-22-liability-marker",
+        "version": "5.9-1",
+        "scope": "clause 22, clauses 19.7/20.6, Schedule 5, liability summaries",
+        "authority": "owner decision OD-4; amounts unchanged; no confirmation simulated",
+        "applied": true,
+        "llm_used": false,
+        "deterministic": true
+      },
+      {
+        "template_id": "compliance-notes-sync",
+        "version": "5.9-1",
+        "scope": "compliance notes",
+        "authority": "owner decision OD-6; actual clause citations and inspected corpus sources",
+        "applied": true,
+        "llm_used": false,
+        "deterministic": true
+      }
+    ]
+  },
+  "templates": [
+    {
+      "template_id": "clause-4-success-measurement",
+      "version": "5.9-1",
+      "scope": "clause 4 and payment trigger 5",
+      "authority": "stored answers clar-cc97f81c4a5bbb0d + clar-0ebadc4b9000ef47; owner decision OD-5"
+    },
+    {
+      "template_id": "clause-10-return-deletion",
+      "version": "5.9-1",
+      "scope": "clause 10.2(g), clause 23.5 and termination summary",
+      "authority": "owner decision OD-2; source 7f7fa2b892b1"
+    },
+    {
+      "template_id": "clause-10-subprocessors",
+      "version": "5.9-1",
+      "scope": "clause 10.3, Schedule 3 and data_protection summary",
+      "authority": "owner decision OD-1; no sub-processor names or permissions asserted"
+    },
+    {
+      "template_id": "clause-14-deadline",
+      "version": "5.9-1",
+      "scope": "clause 14.2(d) and citation",
+      "authority": "owner decision OD-6; verified source 44eac8566c68"
+    },
+    {
+      "template_id": "clause-15-ai-production-gate",
+      "version": "5.9-1",
+      "scope": "clause 15.6",
+      "authority": "owner decision OD-3; source 259c8c06b6f5"
+    },
+    {
+      "template_id": "clause-22-liability-marker",
+      "version": "5.9-1",
+      "scope": "clause 22, clauses 19.7/20.6, Schedule 5, liability summaries",
+      "authority": "owner decision OD-4; amounts unchanged; no confirmation simulated"
+    },
+    {
+      "template_id": "compliance-notes-sync",
+      "version": "5.9-1",
+      "scope": "compliance notes",
+      "authority": "owner decision OD-6; actual clause citations and inspected corpus sources"
+    }
+  ],
+  "all_deterministic_checks_passed": true,
+  "workflow": {
+    "prepared_by": "scripts/phase59_prepare.py",
+    "candidate_status": "candidate_only_not_audited",
+    "working_revision": 1,
+    "revision_4_status": "rejected_historical",
+    "revision_5_audited": false,
+    "revision_5_promoted": false,
+    "no_paid_calls": true,
+    "no_store_writes": true
+  },
+  "pdf_consistency": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "clauses_present",
+        "ok": true,
+        "detail": "all clause headings and bodies present"
+      },
+      {
+        "name": "structured_fields_present",
+        "ok": true,
+        "detail": "all structured fields present"
+      },
+      {
+        "name": "notes_present",
+        "ok": true,
+        "detail": "all compliance notes and assumptions present"
+      },
+      {
+        "name": "payment_schedule_present",
+        "ok": true,
+        "detail": "all payment names, triggers and percentages present"
+      },
+      {
+        "name": "attached_schedules_present",
+        "ok": true,
+        "detail": "all 5 attached schedule(s) present with every leaf value"
+      }
+    ],
+    "schedules_checked": 5,
+    "pdf_characters": 80059
+  },
+  "pdf": {
+    "path": "docs/fin-509/phase5.9-revision-5-candidate.pdf",
+    "pages": 25,
+    "status_note": "REVISION 5 CANDIDATE — NOT AUDITED — NOT APPROVED — NOT FOR PUBLICATION · Prepared offline from Revision 1 · Working revision remains Revision 1",
+    "schedules_rendered": 5
+  },
+  "evidence_completeness": {
+    "rules_version": "5.9C4-1",
+    "degraded_revision_1_audit": {
+      "degraded": true,
+      "degradation_reason": "The evidence block contains no EU AI Act or German works-council source, so those legal requirements cannot be independently substantiated from the supplied evidence.",
+      "reference_audit_degraded": false
+    },
+    "eu_ai_act": {
+      "available_in_local_corpus": true,
+      "entries": [
+        {
+          "title": "Prohibited artificial intelligence practices",
+          "ids": [
+            "b87da921029d",
+            "6e0d879b4a4d",
+            "2d6699aba251"
+          ]
+        },
+        {
+          "title": "High-risk classification and value chain responsibilities",
+          "ids": [
+            "31c03812ceac",
+            "259c8c06b6f5"
+          ]
+        },
+        {
+          "title": "Provider obligations for high-risk AI systems",
+          "ids": [
+            "e0f312e9b2e9",
+            "fb536b3f9634",
+            "fdbedf260a86"
+          ]
+        },
+        {
+          "title": "Transparency duties and human oversight measures",
+          "ids": [
+            "30f3c2403f26",
+            "5d818e93f681"
+          ]
+        },
+        {
+          "title": "Technical documentation and automatic logging obligations",
+          "ids": [
+            "41ce0ae7e37c",
+            "396fe37e72cf"
+          ]
+        },
+        {
+          "title": "Deployer obligations and fundamental rights impact assessment",
+          "ids": [
+            "dc39b96932fb",
+            "b8ac43af7ba6"
+          ]
+        }
+      ],
+      "chunk_count": 14,
+      "retrieved_in_revision_1": [],
+      "retrieved_in_revision_4": [
+        "259c8c06b6f5"
+      ],
+      "retrieved_in_revision_5_candidate": [
+        "259c8c06b6f5",
+        "2d6699aba251",
+        "30f3c2403f26",
+        "31c03812ceac",
+        "396fe37e72cf",
+        "41ce0ae7e37c",
+        "5d818e93f681",
+        "6e0d879b4a4d",
+        "b87da921029d",
+        "b8ac43af7ba6",
+        "dc39b96932fb",
+        "e0f312e9b2e9",
+        "fb536b3f9634",
+        "fdbedf260a86"
+      ],
+      "cited_by_clause_15_candidate": [
+        "259c8c06b6f5"
+      ],
+      "declared_source_groups_match_corpus": true,
+      "conclusion": "The local corpus contains EU AI Act passages; the degraded Revision 1 audit lacked them because they were not in that retrieval set, not because the corpus has no EU AI Act source. The candidate adds the inspected passages to the retrieved set and records the remaining classification gap."
+    },
+    "german_works_council": {
+      "available": false,
+      "searched_terms": [
+        "works council",
+        "works-council",
+        "betriebsrat",
+        "co-determination",
+        "employee monitoring",
+        "small-cell"
+      ],
+      "hits": [],
+      "gap": "No German works-council (Betriebsrat), co-determination, employee-monitoring or small-cell suppression source exists in the local corpus. Clause 13.5 therefore relies on Customer-supplied evidence or a recorded decision; no citation is invented.",
+      "conclusion": "The Revision 1 degradation reason also cited the absence of a German works-council source. That absence is a genuine corpus gap, not a retrieval omission: no local passage was found and no citation was invented."
+    },
+    "source_verification": {
+      "clause_14": {
+        "source_id": "44eac8566c68",
+        "clause": "14",
+        "verified": true,
+        "reason": "source ids retrieved; content overlap confirmed",
+        "source_title": "Data subject rights handling and data protection impact assessments",
+        "source_excerpt": "Compliance note on requests under Articles 12 to 22 and assessments under Articles 35 to 36. The controller must facilitate the exercise of data subject rights and respond to a verified request without undue delay and in any event within one month of receipt, extendable by two further months for complex requests with notice to the data subject. A processor that receives a request directly must not respond on its own initiative but must forward it to the controller without undue delay; the contra"
+      },
+      "clause_15": {
+        "source_id": "259c8c06b6f5",
+        "clause": "15",
+        "verified": true,
+        "reason": "source ids retrieved; content overlap confirmed",
+        "source_title": "High-risk classification and value chain responsibilities",
+        "source_excerpt": "Article 6(3) provides a derogation where a system performs a narrow procedural task, improves the result of a previously completed human activity, detects decision-making patterns without replacing human assessment, or performs a preparatory task, in which case the provider must document the assessment and register the system. Article 25 allocates obligations along the value chain: a distributor, importer, deployer or third party that puts its name or trade mark on a high-risk system, substantia"
+      }
+    },
+    "remaining_evidence_gaps": [
+      "German works-council consultation / recorded decision under Clause 13.5: no local source.",
+      "AI Act risk classification for the planning-prediction use case: story AI-1 assessment outstanding.",
+      "AI Act conformity evidence for Articles 9–15 beyond the available corpus passages: provider evidence required.",
+      "Article 30 records-of-processing register and retention schedule: no supporting passage.",
+      "Financial reporting controls, warranty and governing-law passages: no supporting passage."
+    ]
+  },
+  "audit_cost_estimate": {
+    "rules_version": "5.9E-audit-cost-1",
+    "scope": "one fresh full Critic audit of prepared Revision 5; no Legal repair/citation-repair call included",
+    "live_call_made": false,
+    "model": "gpt-6.1-terra",
+    "provider": "openai",
+    "price_book_usd_per_mtok": {
+      "input": 1.0,
+      "output": 5.0
+    },
+    "prompt": {
+      "anchor_revision": 4,
+      "anchor_actual_prompt_tokens": 36196,
+      "anchor_actual_completion_tokens": 2542,
+      "reconstructed_anchor_prompt_characters": 165434,
+      "candidate_prompt_characters": 182559,
+      "calibrated_candidate_prompt_tokens": 39943,
+      "raw_char_estimator_tokens": 45640,
+      "method": "Candidate prompt characters are scaled by the saved actual Revision 4 Critic prompt token count; the Revision 4 prompt is reconstructed from the saved document, retrieved evidence block and blueprint. The saved Phase 5.7B log records max_tokens=12000 for the Critic."
+    },
+    "max_tokens": 12000,
+    "expected_completion_tokens": 2542,
+    "estimate_usd": 0.052653,
+    "worst_case_usd": 0.099943,
+    "budget": {
+      "approved_usd": 24.0,
+      "spent_usd": 13.567257,
+      "remaining_usd": 10.432743,
+      "headroom_after_worst_case_usd": 10.3328,
+      "basis": "Approved budget $24.00; prior spend $6.767455 (Phase 3/4 Run C+D) + $1.054434 (Phase 5.2 replay) + $1.997427 (Phase 5.4 initial run) + $2.025243 (Phase 5.5B) + $0.862066 (Phase 5.6B) + $0.860632 (Phase 5.7B).",
+      "phase_5_9_spend_usd": 0.0
+    }
+  },
+  "historical_integrity": {
+    "unchanged": true,
+    "answers_unchanged": true,
+    "revisions_unchanged": true,
+    "combined_sha256": "517fc2d498305cf9a76f46fabe17f93b8e7dbe64e5232082b398e8ba7167e42d",
+    "combined_sha256_after": "517fc2d498305cf9a76f46fabe17f93b8e7dbe64e5232082b398e8ba7167e42d",
+    "revision_hashes": {
+      "1": "d20885035d57079c05e73d6497db38d9a2757c50cf8cf045a5d0bdc1965ecd99",
+      "2": "e6649cda4cdc4bb35f157dd3332a696f7b0d5d0e944e3c368e01223d3ce1c03e",
+      "3": "8057c9ecb0af713fe3d6aad64ebb3680e5d4ccdfb5c30a461badaa8f157194fc",
+      "4": "836ccc46997cb72f142117ac0c79c5f35f448b334614b7a742f76024580ec6a6"
+    },
+    "answer_hashes": {
+      "clar-0ebadc4b9000ef47": "0103aa44da3ba4c898a34cc391c49863eb538e8b769b1f5628da2d7c20ddaf6e",
+      "clar-2f49050f177f1b51": "64a34efb5a0f59c1eef815b23fa5c1a76d11dd4086bc66838729ab21d788ef47",
+      "clar-323b50ff0748e6ea": "4824a29dd32419e0e57de1d585b5edda24a7505e4134079a9d054e58aaf04fdc",
+      "clar-80d62c766a0c9674": "6506077eef237cf2662d63ce9c97c200bd9b38d3d0073f0c9de252f34744d7cd",
+      "clar-9bbfd39d702b5748": "594211489cdc2c8b993d5d140bfa6c6a5c327047501dc849e950957390b97561",
+      "clar-ad69c1e5bea8c09c": "11990807dbbda553ff38b50c257366a43456d73867bb1b10bc90b881cab4477e",
+      "clar-afed73dfe80e95a5": "3e6fbb8d2effa524aae228f7d883867ca214e837adf935d491ccffb1aa86120c",
+      "clar-cc97f81c4a5bbb0d": "05ee312d25c5004b43d7a9d935f9f9a248b9da20396ef441398cc3e8da27dbb4",
+      "clar-cfe3a5c23ef78b56": "8c80e5856422a376d5ee84e2b24d4226b469a0212c49a2e24ff1a5a8ba97842e"
+    },
+    "revision_status": {
+      "1": "audited",
+      "2": "rejected",
+      "3": "rejected",
+      "4": "rejected"
+    },
+    "answer_status": {
+      "clar-0ebadc4b9000ef47": "answered",
+      "clar-2f49050f177f1b51": "answered",
+      "clar-323b50ff0748e6ea": "answered",
+      "clar-80d62c766a0c9674": "answered",
+      "clar-9bbfd39d702b5748": "answered",
+      "clar-ad69c1e5bea8c09c": "answered",
+      "clar-afed73dfe80e95a5": "answered",
+      "clar-cc97f81c4a5bbb0d": "answered",
+      "clar-cfe3a5c23ef78b56": "answered"
+    },
+    "answer_count": 9,
+    "all_answers_answered": true
+  },
+  "candidate_summary": {
+    "changed_clauses": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "10",
+      "13",
+      "14",
+      "15",
+      "19",
+      "20",
+      "22",
+      "23"
+    ],
+    "citation_changes": [
+      "6",
+      "14",
+      "15",
+      "18"
+    ],
+    "structured_fields": [
+      "acceptance_process",
+      "data_protection",
+      "intellectual_property",
+      "termination"
+    ],
+    "payment_triggers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "schedules": [
+      "3",
+      "5"
+    ],
+    "compliance_notes": [
+      0,
+      1,
+      2,
+      5,
+      8,
+      9,
+      12,
+      15
+    ],
+    "added_evidence_ids": [
+      "884cdc7eefd9",
+      "fd9b26a56d42",
+      "6e572775f45a",
+      "352286f16377",
+      "5e57b16b0eba",
+      "276495471eb7",
+      "0cf5fd28f625",
+      "ec708ccf5d33",
+      "dfba475c94a2",
+      "22a07e719f0a",
+      "259c8c06b6f5",
+      "08ac0709bfd0",
+      "44eac8566c68",
+      "b87da921029d",
+      "6e0d879b4a4d",
+      "2d6699aba251",
+      "31c03812ceac",
+      "e0f312e9b2e9",
+      "fb536b3f9634",
+      "fdbedf260a86",
+      "30f3c2403f26",
+      "5d818e93f681",
+      "41ce0ae7e37c",
+      "396fe37e72cf",
+      "dc39b96932fb",
+      "b8ac43af7ba6"
+    ],
+    "commercial_integrity_ok": true,
+    "target_coverage_ok": true,
+    "targeted_validation_ok": true,
+    "carried_fix_revalidation_ok": true,
+    "pdf_consistency_ok": true,
+    "evidence_clause_14_verified": true,
+    "evidence_clause_15_verified": true,
+    "works_council_source_available": false,
+    "all_deterministic_checks_passed": true
+  },
+  "generated_at_utc": "2026-12-25T10:24:51.372978+00:00",
+  "artifacts": {
+    "candidate_json": "docs/fin-509/phase5.9-revision-5-candidate.json",
+    "candidate_pdf": "docs/fin-509/phase5.9-revision-5-candidate.pdf",
+    "diff": "docs/fin-509/phase5.9-revision-5-diff.md",
+    "owner_decisions": "docs/fin-509/phase5.9-owner-decisions.md",
+    "readiness_report": "docs/fin-509/phase5.9-readiness-report.md"
+  }
+}

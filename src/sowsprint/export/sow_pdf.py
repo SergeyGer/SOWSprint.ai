@@ -53,6 +53,88 @@ def revision_status_note(sow: dict | None, critique: dict | None) -> str:
     return f"Revision {revision} · Audit: {audit} · Status: {state}"
 
 
+#: Human labels for the structured fields used by the attached schedules.  The
+#: appendices are part of the contract: every field must be rendered, not just its
+#: heading.  A missing label falls back to a title-cased key so a new schedule field
+#: is still printed rather than silently dropped.
+_SCHEDULE_LABELS: dict[str, str] = {
+    "amount_eur": "Amount",
+    "availability_target": "Availability target",
+    "combined_incident_rule": "Combined incident rule",
+    "confidentiality_and_ip_cap_eur": "Confidentiality and IP cap",
+    "confirmation_status": "Confirmation status",
+    "customer_dependencies": "Customer dependencies",
+    "data_categories": "Data categories",
+    "data_protection_and_transfer_cap_eur": "Data protection and transfer cap",
+    "data_subjects": "Data subjects",
+    "definition_of_done": "Definition of Done",
+    "due": "Due",
+    "duration_weeks": "Duration (weeks)",
+    "estimated_duration_weeks": "Estimated duration (weeks)",
+    "estimated_total_points": "Estimated total points",
+    "general_cap_eur": "General cap",
+    "governance_roles": "Governance roles",
+    "legal_review_note": "Legal review note",
+    "measurement": "Measurement",
+    "nature_and_purpose": "Nature and purpose",
+    "non_functional_requirements": "Non-functional requirements",
+    "payment_percentage": "Payment percentage",
+    "period": "Period",
+    "permissions": "Permissions",
+    "post_delivery": "Post-delivery",
+    "role": "Role",
+    "rpo": "Recovery point objective (RPO)",
+    "rto": "Recovery time objective (RTO)",
+    "response_times": "Response times",
+    "service_credit": "Service credit",
+    "subject_matter_and_duration": "Subject matter and duration",
+    "sub_processors": "Sub-processors",
+    "support_hours": "Support hours",
+    "system_roles": "System roles",
+    "total_eur": "Total contract value",
+    "unlimited": "Unlimited liability carve-outs",
+    "weeks": "Weeks",
+}
+
+
+def schedule_field_label(key: object) -> str:
+    """Readable label for a schedule key (shared with the PDF consistency check)."""
+    text = str(key)
+    if text in _SCHEDULE_LABELS:
+        return _SCHEDULE_LABELS[text]
+    return text.replace("_", " ").strip().capitalize()
+
+
+def format_schedule_value(key: object, value: object) -> str:
+    """Render a schedule scalar exactly as the PDF should show it.
+
+    The structured-document/PDF consistency check uses this same function, so a
+    formatting change cannot silently make the two checks disagree.
+    """
+    if isinstance(value, bool):
+        return "Yes" if value else "No"
+    name = str(key)
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        if name.endswith("_eur") or name in {"total_eur", "amount_eur"}:
+            return f"EUR {int(value):,}"
+        if name.endswith("percentage") or name == "percentage":
+            number = float(value)
+            return f"{int(number)}%" if number.is_integer() else f"{number:g}%"
+        if isinstance(value, int):
+            return f"{value:,}"
+        return f"{value:g}"
+    return str(value)
+
+
+def schedule_identifier(schedule: dict) -> str:
+    raw = str(schedule.get("schedule") or schedule.get("id") or "").strip()
+    if not raw:
+        return "Schedule"
+    if raw.casefold().startswith("schedule"):
+        return raw
+    return f"Schedule {raw}"
+
+
 def render_sow_pdf(sow: SOWDocument, path: Path, *, status_note: str = "") -> Path:
     """Write the Statement of Work as a print-ready PDF and return the path."""
     from reportlab.lib import colors
@@ -247,44 +329,200 @@ def render_sow_pdf(sow: SOWDocument, path: Path, *, status_note: str = "") -> Pa
     if sow.schedules:
         story.append(PageBreak())
         story.append(Paragraph("Attached schedules", heading_style))
+
+        def is_scalar(value: object) -> bool:
+            return not isinstance(value, (dict, list, tuple))
+
+        def make_table(rows: list, widths: list, *, header: bool = True) -> Table:
+            table = Table(rows, colWidths=widths, repeatRows=1 if header else 0, splitByRow=1)
+            style = [
+                ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor(RULE)),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("FONTSIZE", (0, 0), (-1, -1), 8.2),
+                ("TOPPADDING", (0, 0), (-1, -1), 4),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+            ]
+            if header:
+                style += [
+                    ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(SURFACE)),
+                    ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                ]
+            table.setStyle(TableStyle(style))
+            return table
+
+        def scalar_dict_table(mapping: dict) -> Table:
+            rows = [
+                [
+                    Paragraph(f"<b>{_esc(schedule_field_label(key))}</b>", small_style),
+                    Paragraph(_esc(format_schedule_value(key, value)), small_style),
+                ]
+                for key, value in mapping.items()
+            ]
+            return make_table(rows, [55 * mm, 115 * mm], header=False)
+
+        def records_table(records: list) -> Table:
+            keys: list[str] = []
+            for record in records:
+                for key in record:
+                    if str(key) not in keys:
+                        keys.append(str(key))
+            rows = [
+                [Paragraph(f"<b>{_esc(schedule_field_label(key))}</b>", small_style) for key in keys]
+            ]
+            for record in records:
+                rows.append([
+                    Paragraph(_esc(format_schedule_value(key, record.get(key, ""))), small_style)
+                    for key in keys
+                ])
+            width = 170 * mm / max(1, len(keys))
+            return make_table(rows, [width] * len(keys))
+
+        def render_field(label: str, key: object, value: object, level: int = 0) -> None:
+            """Render every value in a schedule (recursively), so appendices are complete."""
+            if isinstance(value, dict):
+                if value and all(is_scalar(nested) for nested in value.values()):
+                    story.append(Paragraph(f"<b>{_esc(label)}</b>", body_style))
+                    story.append(scalar_dict_table(value))
+                else:
+                    story.append(Paragraph(f"<b>{_esc(label)}</b>", body_style))
+                    for nested_key, nested_value in value.items():
+                        render_field(
+                            schedule_field_label(nested_key), nested_key, nested_value, level + 1
+                        )
+            elif isinstance(value, (list, tuple)):
+                record_list = bool(value) and all(
+                    isinstance(item, dict) and all(is_scalar(nested) for nested in item.values())
+                    for item in value
+                )
+                if record_list:
+                    story.append(Paragraph(f"<b>{_esc(label)}</b>", body_style))
+                    story.append(records_table(list(value)))
+                else:
+                    story.append(Paragraph(f"<b>{_esc(label)}</b>", body_style))
+                    for item in value:
+                        if isinstance(item, dict):
+                            heading = (
+                                item.get("role") or item.get("name") or item.get("title") or item.get("id") or ""
+                            )
+                            if heading:
+                                story.append(Paragraph(f"• {_esc(str(heading))}", body_style))
+                            for nested_key, nested_value in item.items():
+                                if str(nested_key) in {"role", "name", "title", "id"} and str(
+                                    nested_value
+                                ) == str(heading):
+                                    continue
+                                render_field(
+                                    schedule_field_label(nested_key),
+                                    nested_key,
+                                    nested_value,
+                                    level + 1,
+                                )
+                        elif isinstance(item, (dict, list, tuple)):
+                            render_field(schedule_field_label(key), key, item, level + 1)
+                        else:
+                            story.append(
+                                Paragraph(f"• {_esc(format_schedule_value(key, item))}", small_style)
+                            )
+            else:
+                text = (
+                    f"<b>{_esc(label)}:</b> {_esc(format_schedule_value(key, value))}"
+                )
+                story.append(Paragraph(text, small_style if level else body_style))
+
         for schedule in sow.schedules:
-            story.append(Paragraph(_esc(f"{schedule.get('id', 'Schedule')} — {schedule.get('title', '')}"), heading_style))
+            identifier = schedule_identifier(schedule)
+            heading = f"{identifier} — {schedule.get('title', '')}"
+            story.append(Paragraph(_esc(heading), heading_style))
             if schedule.get("source"):
                 story.append(Paragraph(_esc(f"Source: {schedule['source']}"), small_style))
-            for milestone in schedule.get("milestones") or []:
-                story.append(Paragraph(
-                    f"<b>{_esc(str(milestone.get('id', '')))} — {_esc(str(milestone.get('name', '')))}</b>", body_style
-                ))
-                if milestone.get("objective"):
-                    story.append(Paragraph(_esc(str(milestone["objective"])), body_style))
-                if milestone.get("duration_weeks") is not None:
-                    story.append(Paragraph(_esc(f"Duration: {milestone['duration_weeks']} week(s)"), small_style))
-                for epic in milestone.get("epics") or []:
+
+            handled = {"schedule", "id", "title", "source"}
+            if schedule.get("milestones"):
+                for milestone in schedule.get("milestones") or []:
                     story.append(Paragraph(
-                        f"{_esc(str(epic.get('key', '')))}: {_esc(str(epic.get('name', '')))}", body_style
+                        f"<b>{_esc(str(milestone.get('id', '')))} — {_esc(str(milestone.get('name', '')))}</b>",
+                        body_style,
                     ))
-                    if epic.get("objective"):
-                        story.append(Paragraph(_esc(str(epic["objective"])), small_style))
-                    for work_item in epic.get("stories") or []:
-                        title = work_item.get("title") or work_item.get("name") or work_item.get("id") or ""
-                        points = work_item.get("points")
+                    if milestone.get("objective"):
+                        story.append(Paragraph(_esc(str(milestone["objective"])), body_style))
+                    if milestone.get("duration_weeks") is not None:
+                        story.append(Paragraph(_esc(f"Duration: {milestone['duration_weeks']} week(s)"), small_style))
+                    if milestone.get("weeks"):
+                        story.append(Paragraph(_esc(f"Weeks: {milestone['weeks']}"), small_style))
+                    amount = milestone.get("amount_eur")
+                    percentage = milestone.get("payment_percentage")
+                    if amount is not None or percentage is not None:
+                        parts = []
+                        if amount is not None:
+                            parts.append(format_schedule_value("amount_eur", amount))
+                        if percentage is not None:
+                            parts.append(format_schedule_value("payment_percentage", percentage))
+                        story.append(Paragraph(_esc(" · ".join(parts)), small_style))
+                    if milestone.get("stories"):
                         story.append(Paragraph(
-                            _esc(f"• {title}" + (f" ({points} points)" if points is not None else "")), small_style
+                            _esc("Stories: " + ", ".join(str(story_id) for story_id in milestone["stories"])),
+                            small_style,
                         ))
-                        for criterion in work_item.get("acceptance_criteria") or work_item.get("criteria") or []:
-                            story.append(Paragraph(_esc(f"– {criterion}"), small_style))
-            for label, key in (("Non-functional requirements", "non_functional_requirements"),
-                               ("Definition of Done", "definition_of_done")):
-                items = schedule.get(key) or []
-                if items:
-                    story.append(Paragraph(label, heading_style))
-                    for item in items:
-                        story.append(Paragraph(_esc(f"• {item}"), small_style))
-            if schedule.get("estimated_total_points") is not None or schedule.get("estimated_duration_weeks") is not None:
-                story.append(Paragraph(
-                    _esc(f"Estimated total points: {schedule.get('estimated_total_points')} · "
-                         f"estimated duration: {schedule.get('estimated_duration_weeks')} week(s)"), small_style
-                ))
+                    for epic in milestone.get("epics") or []:
+                        story.append(Paragraph(
+                            f"{_esc(str(epic.get('key', '')))}: {_esc(str(epic.get('name', '')))}", body_style
+                        ))
+                        if epic.get("objective"):
+                            story.append(Paragraph(_esc(str(epic["objective"])), small_style))
+                        for work_item in epic.get("stories") or []:
+                            title = work_item.get("title") or work_item.get("name") or work_item.get("id") or ""
+                            points = work_item.get("points")
+                            story.append(Paragraph(
+                                _esc(f"• {title}" + (f" ({points} points)" if points is not None else "")),
+                                small_style,
+                            ))
+                            for criterion in work_item.get("acceptance_criteria") or work_item.get(
+                                "criteria"
+                            ) or []:
+                                story.append(Paragraph(_esc(f"– {criterion}"), small_style))
+                handled.add("milestones")
+                for label, key in (
+                    ("Non-functional requirements", "non_functional_requirements"),
+                    ("Definition of Done", "definition_of_done"),
+                ):
+                    items = schedule.get(key) or []
+                    if items:
+                        story.append(Paragraph(label, heading_style))
+                        for item in items:
+                            story.append(Paragraph(_esc(f"• {item}"), small_style))
+                    handled.add(key)
+                if (
+                    schedule.get("estimated_total_points") is not None
+                    or schedule.get("estimated_duration_weeks") is not None
+                ):
+                    story.append(Paragraph(
+                        _esc(
+                            f"Estimated total points: {schedule.get('estimated_total_points')} · "
+                            f"estimated duration: {schedule.get('estimated_duration_weeks')} week(s)"
+                        ),
+                        small_style,
+                    ))
+                handled.update({"estimated_total_points", "estimated_duration_weeks"})
+
+            # A top-level liability-cap schedule is rendered as an amount table as well as
+            # retaining every related constraint/confirmation field below.
+            cap_keys = [key for key in schedule if str(key).endswith("_eur") and "cap" in str(key)]
+            if cap_keys:
+                story.append(Paragraph("Liability caps", heading_style))
+                rows = [
+                    [
+                        Paragraph(f"<b>{_esc(schedule_field_label(key))}</b>", small_style),
+                        Paragraph(_esc(format_schedule_value(key, schedule[key])), small_style),
+                    ]
+                    for key in cap_keys
+                ]
+                story.append(make_table(rows, [80 * mm, 90 * mm], header=False))
+                handled.update(cap_keys)
+
+            for key, value in schedule.items():
+                if key in handled:
+                    continue
+                render_field(schedule_field_label(key), key, value)
 
     story.append(Spacer(1, 6 * mm))
     story.append(
