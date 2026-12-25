@@ -36,9 +36,11 @@ Scenario A artifacts.
 | `business-brief.json` | Fully specified requirements, scope, constraints, metrics, risks, and compliance flags. |
 | `technical-blueprint.json` | Fixed Blueprint (`SOWB-BLUEPRINT-001` v1.0.0) with 4 milestones, 13 stories, 73 points, 16 weeks, AC, dependencies, NFRs, DoD, and SHA-256. |
 | `commercial-terms.json` | Six payments / 100%, payment triggers, pro-rata rules, liability cap confirmation status, 90-day warranty, German law and Berlin jurisdiction. |
-| `synthetic-evidence-sources.json` | Manifest of five synthetic sources with file paths, SHA-256 values, chunk ids, and explicit non-real flags. |
+| `synthetic-evidence-sources.json` | Manifest of 14 synthetic sources (five confirmation sources plus nine evidence-only support sources) with file paths, SHA-256 values, 29 chunk ids, and explicit non-real flags. |
 | `synthetic-confirmations.json` | DPO, Compliance Lead, Works Council, liability-cap, and legal-review confirmations marked unusable as real opinions/approvals. |
-| `synthetic-sources/*.md` | The five synthetic evidence source files, each starting with the exact fixture marker. |
+| `semantic-support-matrix.json` | Clause-level semantic support map: every material claim to its allowed synthetic evidence chunks. Separate from the unchanged grounding formula. |
+| `controlled-live-config.json` | Separate versioned controlled-live configuration (`SCENARIO-B-CONTROLLED-LIVE-001` v1.0.0): real generation/audit allowed for the authorised run only; TEST ONLY; zero external writes; offline mock audit not accepted as live evidence. |
+| `synthetic-sources/*.md` | The 14 synthetic evidence source files, each starting with the exact fixture marker. |
 | `sow-revision-1-parent.json` | Initial draft (revision record 1 / document revision field 0) with the intended deterministic defect. |
 | `sow-revision-2-candidate.json` | Candidate (revision record 2 / document revision field 1) that fixes only clause 3. |
 | `expected-audit-acceptance-trail.json` | Deterministic expected audit, status, Candidate Acceptance, and approval-binding trail; mock audits are labelled. |
@@ -76,8 +78,12 @@ synthetic test reviewer only to demonstrate that approval is bound to the exact 
 and becomes stale after any edit. A real reviewer must still record a real approval in the
 Workspace, and a separate provisioning confirmation is required before any external write.
 
-## Not yet authorised
+## Controlled-live run status (Phase 5.12B)
 
-Controlled live generation, a real Critic call, a real Workspace approval, and any creation of
-Jira/Notion objects in a test environment each require a later owner decision. No real external
-object, approval, publication, commit, or production-data change is made by this preparation.
+The offline fixtures remain offline-only. A separate versioned configuration,
+`controlled-live-config.json`, was used for the authorised Phase 5.12C controlled-live run.
+The run made one real generation, two real Critic audits, zero external writes and no approval.
+It did not reach a passing final candidate: it stopped when the real Critic raised genuinely new
+commercial decisions. The rejected candidate, raw responses, audit trail and full report are
+preserved; see `docs/fin-509/phase5.12b-report.md`. Real Workspace approval, publication and
+Jira/Notion test-environment creation remain separate human owner gates.

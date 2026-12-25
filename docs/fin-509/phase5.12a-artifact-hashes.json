@@ -1,0 +1,53 @@
+{
+  "phase": "5.12A",
+  "rules_version": "5.12A-1",
+  "run_id": "run-0627ffc6a2ac",
+  "record_version": "5.12A-1",
+  "candidate_revision": 7,
+  "status": "candidate_prepared_not_audited",
+  "checks": {
+    "revision_hashes_unchanged": true,
+    "answer_hashes_unchanged": true,
+    "run_row_unchanged": true,
+    "revision_7_row_absent": true,
+    "historical_artifacts_unchanged": true,
+    "candidate_document_hash_matches": true,
+    "candidate_pdf_hash_matches": true,
+    "candidate_blueprint_hash_matches": true
+  },
+  "all_checks_passed": true,
+  "revision_1_to_6_hashes": {
+    "1": "d20885035d57079c05e73d6497db38d9a2757c50cf8cf045a5d0bdc1965ecd99",
+    "2": "e6649cda4cdc4bb35f157dd3332a696f7b0d5d0e944e3c368e01223d3ce1c03e",
+    "3": "8057c9ecb0af713fe3d6aad64ebb3680e5d4ccdfb5c30a461badaa8f157194fc",
+    "4": "836ccc46997cb72f142117ac0c79c5f35f448b334614b7a742f76024580ec6a6",
+    "5": "5b7a99878232fcae69fd8d05918e9ddabafebc778f2923bf2492f54b5fd2cc13",
+    "6": "2b960a99dd33a1163434e3761daaf2ae8dc651ece1edc8f77c99e68ad6414f82"
+  },
+  "answer_hashes": {
+    "clar-0ebadc4b9000ef47": "0103aa44da3ba4c898a34cc391c49863eb538e8b769b1f5628da2d7c20ddaf6e",
+    "clar-2f49050f177f1b51": "64a34efb5a0f59c1eef815b23fa5c1a76d11dd4086bc66838729ab21d788ef47",
+    "clar-323b50ff0748e6ea": "4824a29dd32419e0e57de1d585b5edda24a7505e4134079a9d054e58aaf04fdc",
+    "clar-80d62c766a0c9674": "6506077eef237cf2662d63ce9c97c200bd9b38d3d0073f0c9de252f34744d7cd",
+    "clar-9bbfd39d702b5748": "594211489cdc2c8b993d5d140bfa6c6a5c327047501dc849e950957390b97561",
+    "clar-ad69c1e5bea8c09c": "11990807dbbda553ff38b50c257366a43456d73867bb1b10bc90b881cab4477e",
+    "clar-afed73dfe80e95a5": "3e6fbb8d2effa524aae228f7d883867ca214e837adf935d491ccffb1aa86120c",
+    "clar-cc97f81c4a5bbb0d": "05ee312d25c5004b43d7a9d935f9f9a248b9da20396ef441398cc3e8da27dbb4",
+    "clar-cfe3a5c23ef78b56": "8c80e5856422a376d5ee84e2b24d4226b469a0212c49a2e24ff1a5a8ba97842e"
+  },
+  "run_row_sha256": "356c5fa314475989ffe83d274ebd266679530879e801e7898b62d701d498d4aa",
+  "artifacts_sha256": {
+    "phase5.12a-blueprint-v1.2.json": "291d609faca8921af9c0937d76745a10394e50d1a019196c306f0e5c7434daed",
+    "phase5.12a-commercial-integrity.json": "3c46ab5db64a628da5adfb5b03ca0917a4d846cfdb7cbf8bf642a8acaf881479",
+    "phase5.12a-final-state.json": "9bbd10a6f219e21a2c8c1fe90e8b56667af3d3dea428ff17720c91649bf3f847",
+    "phase5.12a-findings-matrix.md": "35a202b4ffc30fa66c340dc876640a45c364d4dea548ed572e3ea0c1bfc230c7",
+    "phase5.12a-owner-decisions.json": "5cc0c40416854eb527c1cde04ff7064c2c7b89aabe27c1543c53bacf0f2ae452",
+    "phase5.12a-owner-decisions.md": "844c95c618c22e8503d6ed06e2d55a45c64db78802d25204d927b93241ef41fc",
+    "phase5.12a-regression-results.json": "082238391be518c2f3786dca950a7084845c3d379450b65d461d3374a1b02d3e",
+    "phase5.12a-report.md": "a027bb8ea17e62f89429a7c9fab91fb1095148857535ae38c6cb690c15914d71",
+    "phase5.12a-revision-7-candidate.json": "32274c9fdefe174953cb6bf44f3620515f1d39a6369c27146f83711e42756e92",
+    "phase5.12a-revision-7-candidate.pdf": "d172a58a3a03c9ac8ef363a5f3f5354afacce74c95353a7569e32a5fbc4a1acd",
+    "phase5.12a-revision-7-diff.md": "22a0c3268bc4d97c37abc43cb1731421282a69905ffb62f7ea77334fda20097c"
+  },
+  "generated_at_utc": "2026-12-25T14:56:41.317880+00:00"
+}

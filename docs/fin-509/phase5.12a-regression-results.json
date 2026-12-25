@@ -1,0 +1,67 @@
+{
+  "phase": "5.12A",
+  "run_id": "run-0627ffc6a2ac",
+  "rules_version": "5.12A-1",
+  "status": "targeted_regression_passed",
+  "recorded_at_utc": "2026-12-25T14:55:00+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "ruff": "0.17.4",
+    "paid_calls": 0,
+    "live_llm_calls": 0,
+    "network_calls": 0
+  },
+  "scope_note": "Per the Phase 5.12A instruction only ruff and targeted tests were run; the full test suite was intentionally not run.",
+  "ruff": {
+    "command": ".venv/bin/ruff check src/sowsprint/review/phase512a.py src/sowsprint/review/clause_templates.py src/sowsprint/export/sow_pdf.py scripts/phase512_prepare.py tests/test_phase512a_revision.py tests/test_phase512a_saved_run.py",
+    "result": "All checks passed!",
+    "exit_code": 0,
+    "files_checked": 6
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest -o addopts=\"\" -q tests/test_phase512a_revision.py tests/test_phase512a_saved_run.py tests/test_phase511_revision.py tests/test_phase511_saved_run.py tests/test_phase59_templates.py tests/test_phase59_controls.py tests/test_phase59_saved_run.py tests/test_phase59_artifact.py tests/test_phase4_revision_lineage.py tests/test_revision_history.py tests/test_revision_consistency.py tests/test_revision.py",
+    "result": "99 passed in 53.65s",
+    "exit_code": 0,
+    "passed": 99,
+    "failed": 0,
+    "skipped": 0,
+    "new_phase512a_tests": {
+      "tests/test_phase512a_revision.py": 14,
+      "tests/test_phase512a_saved_run.py": 3
+    },
+    "related_tests": {
+      "tests/test_phase511_revision.py": 14,
+      "tests/test_phase511_saved_run.py": 5,
+      "tests/test_phase59_templates.py": 10,
+      "tests/test_phase59_controls.py": 3,
+      "tests/test_phase59_saved_run.py": 7,
+      "tests/test_phase59_artifact.py": 7,
+      "tests/test_phase4_revision_lineage.py": 6,
+      "tests/test_revision_history.py": 3,
+      "tests/test_revision_consistency.py": 2,
+      "tests/test_revision.py": 25
+    }
+  },
+  "coverage": {
+    "clause_3_6_blueprint_dod_payment_trigger_consistency": "tests/test_phase512a_revision.py::test_clause_3_6_blueprint_acceptance_and_payment_triggers_are_consistent",
+    "no_circular_dependency": "tests/test_phase512a_revision.py::test_clause_3_6_blueprint_acceptance_and_payment_triggers_are_consistent",
+    "availability_99_5_mandatory": "tests/test_phase512a_revision.py::test_availability_99_5_is_mandatory_everywhere",
+    "service_credit_boundaries_partial_month_cap": "tests/test_phase512a_revision.py::test_service_credit_calculation_boundaries_partial_month_and_cap",
+    "clause_4_6_d_no_automatic_100_percent": "tests/test_phase512a_revision.py::test_clause_4_6_d_has_deadlines_expert_mechanism_and_no_automatic_100_percent",
+    "clause_23_3_components_cap_no_double_payment": "tests/test_phase512a_revision.py::test_clause_23_3_success_report_components_cap_and_no_double_payment",
+    "audit_rights_triggers_urgent_override": "tests/test_phase512a_revision.py::test_audit_rights_triggers_and_urgent_override",
+    "commercial_integrity": "tests/test_phase512a_revision.py::test_commercial_integrity_total_six_payments_100_percent_and_caps",
+    "blueprint_v12_versioning": "tests/test_phase512a_revision.py::test_blueprint_v12_preserves_versions_hashes_and_change_history",
+    "six_appendices_pdf_and_structured_consistency": "tests/test_phase512a_revision.py::test_all_six_appendices_present_in_pdf_and_pdf_consistency",
+    "previously_fixed_defects": "tests/test_phase512a_revision.py::test_previously_fixed_defects_remain_fixed",
+    "owner_decisions_a1_to_a8": "tests/test_phase512a_revision.py::test_owner_decisions_a1_to_a8_are_versioned_linked_and_do_not_simulate_legal_confirmations",
+    "saved_run_history_unchanged": "tests/test_phase512a_saved_run.py::test_revisions_1_to_6_answers_run_row_and_historical_artifacts_are_unchanged"
+  },
+  "artifacts": {
+    "candidate_document_sha256": "1e87f893f9c67c9ae12ecef8aece49f9a38ae9f83170727a347bc4b9755435ce",
+    "blueprint_v1_2_sha256": "e12a4ba715a473cdbbe0d675cd151d8bc0e59f36f86ca3f5f72e774bed4044fb",
+    "candidate_pdf_sha256": "d172a58a3a03c9ac8ef363a5f3f5354afacce74c95353a7569e32a5fbc4a1acd",
+    "candidate_pdf_pages": 41,
+    "appendices_checked": 6
+  }
+}

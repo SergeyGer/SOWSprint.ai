@@ -1,0 +1,1292 @@
+{
+  "additional_audits_used": 1,
+  "audit_trail_records": [
+    {
+      "attempt": 1,
+      "audit_entry_id": "0001-audit-18f09d8a59c1638e",
+      "audit_id": "audit-18f09d8a59c1638e",
+      "blueprint_sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+      "calibration_sha256": "804637730b060b131079f824d71c24134155a6ca8b58a5d568a1b8fb7a60d2d5",
+      "cost": {
+        "cached_tokens": 0,
+        "completion_tokens": 2667,
+        "cost_usd": 0.039492,
+        "model": "gpt-6.1-terra",
+        "prompt_tokens": 26157,
+        "provider": "openai"
+      },
+      "created_at_utc": "2026-12-25T15:10:15.218141+00:00",
+      "critic_request_sha256": "d9407836b78bcf8a64a4041cf8d6995644ad6d4aa76d5932fa62f82437ab3b02",
+      "deterministic_checks_sha256": "7282ed8ad669061f35b4aa0a5b50f8d884229d028a431c138dfc65c52ea3b370",
+      "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e",
+      "evidence_block_sha256": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e",
+      "files": {
+        "blueprint.json": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+        "calibration.json": "804637730b060b131079f824d71c24134155a6ca8b58a5d568a1b8fb7a60d2d5",
+        "critic-request.json": "d9407836b78bcf8a64a4041cf8d6995644ad6d4aa76d5932fa62f82437ab3b02",
+        "deterministic-checks.json": "7282ed8ad669061f35b4aa0a5b50f8d884229d028a431c138dfc65c52ea3b370",
+        "evidence-block.txt": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e",
+        "final-verdict.json": "673818674a06d2508251cd40f88da4467f5d4a470d35e00de1ade08e44b13d3c",
+        "input-document.json": "ca651dc1b2179ad4c215b6f0d3cbea6bd62d585b8e17366ff5940ecc7a3bdf99",
+        "parsed-response.json": "f9a1ceb938032dd186507a66932f5c100c3699824564187dad867e61ff6ed67b",
+        "raw-response.txt": "764114313235aaf24a8d23995075afcec3de24bb1e140a3a1eae551510b76f95",
+        "template-rules.json": "2c39a023ba9d85274bda420a4ea47623ef798d9e973ae8f06d5fba44897706c4"
+      },
+      "final_verdict_sha256": "673818674a06d2508251cd40f88da4467f5d4a470d35e00de1ade08e44b13d3c",
+      "identifiers": {
+        "audit_id": "audit-18f09d8a59c1638e",
+        "completion_tokens": 2667,
+        "configured_provider": "openai",
+        "cost_usd": 0.039492,
+        "model": "gpt-6.1-terra",
+        "prompt_tokens": 26157,
+        "provider": "openai",
+        "revision": 1,
+        "run_id": "run-scenario-b-live-001",
+        "session_id": "phase512b-live-001",
+        "snapshot_hash": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+        "used_provider": "openai"
+      },
+      "immutable": true,
+      "input_document_sha256": "ca651dc1b2179ad4c215b6f0d3cbea6bd62d585b8e17366ff5940ecc7a3bdf99",
+      "parsed_response_sha256": "f9a1ceb938032dd186507a66932f5c100c3699824564187dad867e61ff6ed67b",
+      "path": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e/provenance.json",
+      "provenance": {
+        "critic_request_sha256": "d537ec3fa2aa80259f141bc65ecb11bab05f112b03326e212dd6a6d984d21992",
+        "generator": {
+          "completion_tokens": 23209,
+          "model": "claude-opus-5-5",
+          "prompt_tokens": 24845,
+          "provider": "anthropic",
+          "request_sha256": "c0223fad152b9a3d4913db9c530c51aded6761853f550fcfb8e270ad8c61acfc"
+        },
+        "input_document_sha256": "88b49c6b130a676817f72b76cefb53d075c12e687da375051d8e12fc1de44c02",
+        "live_path": "legal generation + real Critic audit + deterministic Scenario B checks",
+        "no_expected_verdict": true,
+        "no_reference_sow": true,
+        "raw_response_sha256": "764114313235aaf24a8d23995075afcec3de24bb1e140a3a1eae551510b76f95"
+      },
+      "raw_response_sha256": "764114313235aaf24a8d23995075afcec3de24bb1e140a3a1eae551510b76f95",
+      "revision_number": 1,
+      "run_id": "run-scenario-b-live-001",
+      "sequence": 1,
+      "snapshot_digest": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7"
+    },
+    {
+      "attempt": 2,
+      "audit_entry_id": "0002-audit-d08d8040e4a26621",
+      "audit_id": "audit-d08d8040e4a26621",
+      "blueprint_sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+      "calibration_sha256": "8abe4f625bdec807b1bab0a278a69ce4c638af4bf6c201430008f6e28a76e0cc",
+      "cost": {
+        "cached_tokens": 1988,
+        "completion_tokens": 2216,
+        "cost_usd": 0.036398,
+        "model": "gpt-6.1-terra",
+        "prompt_tokens": 27207,
+        "provider": "openai"
+      },
+      "created_at_utc": "2026-12-25T15:19:43.269467+00:00",
+      "critic_request_sha256": "398922f5807c2f3b022ccd1b3555c94ada4b7a9a98c4694a2ef6c902542260d7",
+      "deterministic_checks_sha256": "6775f6fc594f39bfab90ccd5a3c253081a84a281e5459204ee966d285f885435",
+      "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621",
+      "evidence_block_sha256": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e",
+      "files": {
+        "blueprint.json": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+        "calibration.json": "8abe4f625bdec807b1bab0a278a69ce4c638af4bf6c201430008f6e28a76e0cc",
+        "critic-request.json": "398922f5807c2f3b022ccd1b3555c94ada4b7a9a98c4694a2ef6c902542260d7",
+        "deterministic-checks.json": "6775f6fc594f39bfab90ccd5a3c253081a84a281e5459204ee966d285f885435",
+        "evidence-block.txt": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e",
+        "final-verdict.json": "44c28e2eb4d5f1cb4ec1ea771a8b0a3db434bc9cd9bb739f9909e3c188fa2e4b",
+        "input-document.json": "28d9204bc6b6aaede75c6fc736dfa33024052a1e1d2161dcf5520bd82f26470f",
+        "parsed-response.json": "34041e72d13eb42e42a296804945da2c540308db26bcc84a2e4147f806fa67b2",
+        "raw-response.txt": "c41c3db9f3904c5538840f3e381c64bebf204987b2d6a1aa611a85ee227c8748",
+        "template-rules.json": "2c39a023ba9d85274bda420a4ea47623ef798d9e973ae8f06d5fba44897706c4"
+      },
+      "final_verdict_sha256": "44c28e2eb4d5f1cb4ec1ea771a8b0a3db434bc9cd9bb739f9909e3c188fa2e4b",
+      "identifiers": {
+        "audit_id": "audit-d08d8040e4a26621",
+        "completion_tokens": 2216,
+        "configured_provider": "openai",
+        "cost_usd": 0.036398,
+        "model": "gpt-6.1-terra",
+        "prompt_tokens": 27207,
+        "provider": "openai",
+        "revision": 2,
+        "run_id": "run-scenario-b-live-001",
+        "session_id": "phase512b-live-001-cont1",
+        "snapshot_hash": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+        "used_provider": "openai"
+      },
+      "immutable": true,
+      "input_document_sha256": "28d9204bc6b6aaede75c6fc736dfa33024052a1e1d2161dcf5520bd82f26470f",
+      "parsed_response_sha256": "34041e72d13eb42e42a296804945da2c540308db26bcc84a2e4147f806fa67b2",
+      "path": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621/provenance.json",
+      "provenance": {
+        "critic_request_sha256": "28bb4b46a413ae4b41470c4efae4018f8febb44d15ca92b3c2ee31f0d85fdec9",
+        "generator": {
+          "completion_tokens": 23209,
+          "model": "claude-opus-5-5",
+          "prompt_tokens": 24845,
+          "provider": "anthropic",
+          "request_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "input_document_sha256": "a74c1ebb3ac15dad491ce5a1c8ec0bcbea52638f0d7d1b74717550bcb982bcb7",
+        "live_path": "legal generation + real Critic audit + deterministic Scenario B checks",
+        "no_expected_verdict": true,
+        "no_reference_sow": true,
+        "raw_response_sha256": "c41c3db9f3904c5538840f3e381c64bebf204987b2d6a1aa611a85ee227c8748"
+      },
+      "raw_response_sha256": "c41c3db9f3904c5538840f3e381c64bebf204987b2d6a1aa611a85ee227c8748",
+      "revision_number": 2,
+      "run_id": "run-scenario-b-live-001",
+      "sequence": 2,
+      "snapshot_digest": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983"
+    }
+  ],
+  "audit_trail_verification": {
+    "audit_entry_ids": [
+      "0001-audit-18f09d8a59c1638e",
+      "0002-audit-d08d8040e4a26621"
+    ],
+    "checked_files": 20,
+    "errors": [],
+    "ok": true,
+    "records": 2
+  },
+  "budget": {
+    "embedding_cost_usd": 0.0,
+    "ledger": {
+      "by_model": {
+        "claude-opus-5-5": {
+          "calls": 1.0,
+          "cost_usd": 0.402916,
+          "tokens": 62541.0
+        },
+        "gpt-6.1-terra": {
+          "calls": 1.0,
+          "cost_usd": 0.036398,
+          "tokens": 29423.0
+        }
+      },
+      "by_node": {
+        "critic": {
+          "calls": 1.0,
+          "cost_usd": 0.036398,
+          "tokens": 29423.0
+        },
+        "legal": {
+          "calls": 1.0,
+          "cost_usd": 0.402916,
+          "tokens": 62541.0
+        }
+      },
+      "by_provider": {
+        "anthropic": 1,
+        "openai": 1
+      },
+      "cached_tokens": 1988,
+      "calls": 2,
+      "completion_tokens": 11763,
+      "cost_usd": 0.439314,
+      "prompt_tokens": 80201
+    },
+    "note": "Continuation used no-retry Legal-repair and Critic clients. Any retry or token-limit escalation is counted in the ledger and included in the budget.",
+    "phase_cap_usd": 5.0,
+    "prior_total_spent_usd": 13.759397,
+    "remaining_phase_usd": 3.957634,
+    "retries": 0,
+    "spent_run_usd": 0.439314,
+    "spent_total_phase_usd": 1.042366,
+    "total_approved_remaining_usd": 9.198237,
+    "total_approved_spent_usd": 14.801763
+  },
+  "calls": [
+    {
+      "completion_tokens": 23209,
+      "cost_usd": 0.56356,
+      "error": null,
+      "finish_reason": "end_turn",
+      "label": "legal",
+      "max_tokens_requested": 24000,
+      "model": "claude-opus-5-5",
+      "node": "legal",
+      "prompt_tokens": 24845,
+      "provider": "anthropic",
+      "schema": "SOWDocument",
+      "success": true
+    },
+    {
+      "completion_tokens": 2667,
+      "cost_usd": 0.039492,
+      "error": null,
+      "finish_reason": "stop",
+      "label": "critic",
+      "max_tokens_requested": 12000,
+      "model": "gpt-6.1-terra",
+      "node": "critic",
+      "prompt_tokens": 26157,
+      "provider": "openai",
+      "schema": "CritiqueReport",
+      "success": true
+    },
+    {
+      "completion_tokens": 9547,
+      "cost_usd": 0.402916,
+      "error": null,
+      "finish_reason": "end_turn",
+      "label": "legal",
+      "max_tokens_requested": 24000,
+      "model": "claude-opus-5-5",
+      "node": "legal",
+      "prompt_tokens": 52994,
+      "provider": "anthropic",
+      "schema": "RepairProposal",
+      "success": true
+    },
+    {
+      "completion_tokens": 2216,
+      "cost_usd": 0.036398,
+      "error": null,
+      "finish_reason": "stop",
+      "label": "critic",
+      "max_tokens_requested": 12000,
+      "model": "gpt-6.1-terra",
+      "node": "critic",
+      "prompt_tokens": 27207,
+      "provider": "openai",
+      "schema": "CritiqueReport",
+      "success": true
+    }
+  ],
+  "clarification_answers": [
+    {
+      "answer": "Answered from the pre-agreed synthetic commercial parameters only. The general liability cap is fixed at USD 480,000. The excluded heads (gross negligence, wilful misconduct, death or personal injury, data-protection breach, intellectual-property infringement, confidentiality breach) sit outside that general cap, and the approved parameters agree no separate ceiling for them. This allocation is intentional for the synthetic engagement; the SOW should state it explicitly and must not introduce a different cap or a fees-based formula.",
+      "answered_by": "SYNTHETIC PRE-AGREED PARAMETERS — NOT A REAL PERSON OR APPROVAL",
+      "category": "missing_commercial_or_organisational_data",
+      "location": "9",
+      "origin": "pre-agreed synthetic commercial parameters",
+      "question": "The contract cannot state the commercial or organisational terms at 9 without customer input. Please provide the missing data the audit asks for: The general cap does not limit liability for the listed excluded heads, including confidentiality, data-protection and IP breaches; no separate ceiling is agreed for them. This leaves potentially unbounded exposure in the simulated allocation.",
+      "request_id": "clar-0a9e8c33df3a3d3a",
+      "source_revision": 1,
+      "status": "answered"
+    },
+    {
+      "answer": "Answered from the pre-agreed synthetic commercial parameters only. For the in-flight milestone, the Supplier invoices the milestone fee multiplied by accepted story points divided by the milestone's total story points. Documented non-cancellable third-party costs are reimbursed at cost. Fees already earned by an accepted milestone are not credited or re-opened. The total of all invoices under this fixture may not exceed USD 480,000. The termination statement must reconcile prior invoices so the same amount is not invoiced twice, while preserving those parameters and the cap.",
+      "answered_by": "SYNTHETIC PRE-AGREED PARAMETERS — NOT A REAL PERSON OR APPROVAL",
+      "category": "missing_commercial_or_organisational_data",
+      "location": "15",
+      "origin": "pre-agreed synthetic commercial parameters",
+      "question": "The contract cannot state the commercial or organisational terms at 15 without customer input. Please provide the missing data the audit asks for: The termination clause directs the Supplier to invoice fees for accepted milestones even when their acceptance-triggered payments have already been invoiced. It does not reconcile prior invoices or the kick-off payment, allowing a dispute over duplicate charges and the remaining balance.",
+      "request_id": "clar-1d7b82796dc99df0",
+      "source_revision": 1,
+      "status": "answered"
+    }
+  ],
+  "clarifications": [
+    {
+      "category": "missing_commercial_or_organisational_data",
+      "location": "9",
+      "question": "The contract cannot state the commercial or organisational terms at 9 without customer input. Please provide the missing data the audit asks for: Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit.",
+      "request_id": "clar-82eaaedfe3a0552c",
+      "status": "open"
+    },
+    {
+      "category": "missing_commercial_or_organisational_data",
+      "location": "15",
+      "question": "The contract cannot state the commercial or organisational terms at 15 without customer input. Please provide the missing data the audit asks for: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+      "request_id": "clar-72bf433070f21ce2",
+      "status": "open"
+    }
+  ],
+  "continuation_session": "phase512b-live-001-cont1",
+  "evidence_block_sha256": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e",
+  "evidence_chunks": 29,
+  "external_writes": 0,
+  "failure": "open customer clarification required",
+  "final_success": false,
+  "finished_at_utc": "2026-12-25T15:19:43.278941+00:00",
+  "generation_settings": {
+    "critic_model": "gpt-6.1-terra",
+    "critic_provider": "openai",
+    "dry_run_integrations": true,
+    "embedding_model": "text-embedding-3-small",
+    "embedding_provider": "openai",
+    "fast_model": "claude-haiku-5-5",
+    "legal_model": "claude-opus-5-5",
+    "llm_provider": "anthropic",
+    "max_retries": 2,
+    "max_tokens": 4096,
+    "publication_mode": "dry_run",
+    "reasoning_model": "claude-sonnet-5-5",
+    "resolved_critic_provider": "openai",
+    "resolved_llm_provider": "anthropic",
+    "session_budget_usd": 5.0,
+    "state_store_url": "sqlite:////root/projects/SOWSprint/data/scenario_b_live/runs.db"
+  },
+  "initial_audit_interpretation_correction": {
+    "audit_id": "audit-18f09d8a59c1638e",
+    "corrected_audit_execution_status": "PASS",
+    "corrected_audit_status": "FAIL",
+    "corrected_document_quality_status": "FAIL",
+    "corrected_findings_count": 12,
+    "corrected_grounding_ratio": 1.0,
+    "corrected_quality_score": 0.0,
+    "model_self_reported_degraded": true,
+    "original_audit_execution_status": "ERROR",
+    "original_audit_status": "ERROR",
+    "original_audit_trail_entry": null,
+    "original_audit_trail_input_preserved": true,
+    "original_degradation_reason": "The supplied text permits a document-level audit but does not permit execution of blueprint-conformance, schedule-completeness, PDF-consistency or other runtime checks.",
+    "original_degraded": true,
+    "original_document_quality_status": "UNVERIFIED",
+    "reason": "The configured real Critic provider (gpt-6.1-terra / openai) was used and the mandatory deterministic checks completed. The model's own degraded flag described its inability to execute runtime checks, not an offline/provider fallback. The original raw response and audit-trail entry are preserved; the revision report records this transparent interpretation correction.",
+    "revision": 1,
+    "run_id": "run-scenario-b-live-001"
+  },
+  "initial_deterministic_validation": {
+    "consistency": [
+      {
+        "category": "commercial_risk",
+        "description": "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+        "location": "9",
+        "remediation": "State the fixed general cap as USD 480,000 without any formula.",
+        "severity": "high"
+      },
+      {
+        "category": "commercial_risk",
+        "description": "Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+        "location": "5",
+        "remediation": "State the single Final Acceptance start point for both periods.",
+        "severity": "high"
+      },
+      {
+        "category": "commercial_risk",
+        "description": "Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+        "location": "5",
+        "remediation": "State that Final Acceptance is not conditional on warranty start or payment.",
+        "severity": "high"
+      }
+    ],
+    "errors": [
+      "clause 1 cites existing but substantively irrelevant evidence ['SYN-COMPLIANCE-01-C2']; allowed support=['SYN-COMPLIANCE-01-C1', 'SYN-LEGAL-REVIEW-01-C1']",
+      "clause 3 cites existing but substantively irrelevant evidence ['SYN-GOVERNANCE-01-C2']; allowed support=['SYN-GOVERNANCE-01-C1']",
+      "clause 15 cites existing but substantively irrelevant evidence ['SYN-COMMERCIAL-01-C1']; allowed support=['SYN-TERMINATION-01-C1', 'SYN-TERMINATION-01-C2']",
+      "SOW consistency: Clause 9 does not state the fixed general liability cap of USD 480,000.",
+      "SOW consistency: Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+      "SOW consistency: Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment."
+    ],
+    "ok": false,
+    "semantic": {
+      "citation_count": 44,
+      "claims": 32,
+      "claims_verified": 32,
+      "errors": [
+        "clause 1 cites existing but substantively irrelevant evidence ['SYN-COMPLIANCE-01-C2']; allowed support=['SYN-COMPLIANCE-01-C1', 'SYN-LEGAL-REVIEW-01-C1']",
+        "clause 3 cites existing but substantively irrelevant evidence ['SYN-GOVERNANCE-01-C2']; allowed support=['SYN-GOVERNANCE-01-C1']",
+        "clause 15 cites existing but substantively irrelevant evidence ['SYN-COMMERCIAL-01-C1']; allowed support=['SYN-TERMINATION-01-C1', 'SYN-TERMINATION-01-C2']"
+      ],
+      "grounding_formula": "compute_grounding (unchanged)",
+      "grounding_ratio": 1.0,
+      "known_evidence_chunks": 29,
+      "ok": false,
+      "semantic_verification_version": "scenario-b-semantic-support-5.12B-1"
+    }
+  },
+  "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
+  "live_config_version": "1.0.0",
+  "models": {
+    "architect": {
+      "execution": "deterministic_fixed_blueprint",
+      "model": "claude-sonnet-5-5",
+      "note": "The Blueprint is the approved fixed baseline and is not regenerated.",
+      "provider": "anthropic"
+    },
+    "critic": {
+      "execution": "live_full_audit",
+      "model": "gpt-6.1-terra",
+      "provider": "openai"
+    },
+    "legal": {
+      "execution": "live_generation",
+      "model": "claude-opus-5-5",
+      "provider": "anthropic"
+    },
+    "tools": {
+      "execution": "deterministic_fixed_test_plan",
+      "model": "claude-sonnet-5-5",
+      "note": "The TEST ONLY Jira/Notion plan is fixed and dry-run only; no external write.",
+      "provider": "anthropic"
+    },
+    "triage": {
+      "execution": "deterministic_fixed_scope",
+      "model": "claude-haiku-5-5",
+      "note": "The approved business brief already fixes a COMPLETE scope; no Triage call is needed.",
+      "provider": "anthropic"
+    }
+  },
+  "phase": "5.12B-E",
+  "preflight": {
+    "approved_input_bindings": {
+      "business-brief.json": {
+        "path": "docs/fin-509/scenario-b/business-brief.json",
+        "sha256": "8c1a105de6c15fac8d2bcadada3785f633bfcfa35c2a6620cc98f57bcfcd532c"
+      },
+      "commercial-terms.json": {
+        "path": "docs/fin-509/scenario-b/commercial-terms.json",
+        "sha256": "3ff5c453e3b4abb574228a1ae16081c0ada3adc06f9a5d5340cfb23b9dc16458"
+      },
+      "controlled-live-config.json": {
+        "path": "docs/fin-509/scenario-b/controlled-live-config.json",
+        "sha256": "0857be2655565d34aed641c6b7030a54d7e3d4f576d9d34fd805150fb345a628"
+      },
+      "semantic-support-matrix.json": {
+        "path": "docs/fin-509/scenario-b/semantic-support-matrix.json",
+        "sha256": "a67a5859facfd50cf2e34d53dd12dca3e261520d92ed4211e0a8b6d0d63b2c26"
+      },
+      "synthetic-evidence-sources.json": {
+        "path": "docs/fin-509/scenario-b/synthetic-evidence-sources.json",
+        "sha256": "64e7b970fdb4908a62169547b3185405ed495675ba780d0d66fbe29f45c70dd1"
+      },
+      "technical-blueprint.json": {
+        "path": "docs/fin-509/scenario-b/technical-blueprint.json",
+        "sha256": "88f02de840a0307a146872fca8ef73afd286650ecd4d5c28efe7407767ec789d"
+      }
+    },
+    "credentials": {
+      "anthropic_configured": true,
+      "openai_configured": true,
+      "values_not_recorded": true
+    },
+    "estimate": {
+      "additional_audits_worst_case_usd": 0.44564,
+      "approved_budget_usd": 24.0,
+      "authorised_sequence": {
+        "additional_full_audits": 2,
+        "full_generations": 1,
+        "initial_full_audits": 1,
+        "second_full_regeneration_allowed": false,
+        "targeted_repair_cycles": 2
+      },
+      "critic_placeholder_prompt_sha256": "415e4f5c278c7222f8e96a06ab3863190c1f0c035979850df54cdf7290d1bee5",
+      "embedding_cost_usd": 0.0,
+      "embedding_note": "The approved synthetic evidence is injected deterministically; no embedding or retrieval provider call is made by the live runner.",
+      "evidence_chunks": 29,
+      "fits": true,
+      "fits_overall_budget": true,
+      "fits_phase_cap": true,
+      "generation_max_retries": 2,
+      "generation_prompt_sha256": "48961846dd3cc68a506c4ad243708f81e557961de352eca23630c05ff88086cb",
+      "generation_worst_case_usd": 2.074248,
+      "initial_audit_worst_case_usd": 0.22282,
+      "legacy_token_escalation_ceiling": 48000,
+      "models": {
+        "architect": "claude-sonnet-5-5 (deterministic fixed Blueprint; no call)",
+        "critic": "gpt-6.1-terra",
+        "legal": "claude-opus-5-5",
+        "tools": "claude-sonnet-5-5 (deterministic fixed TEST ONLY plan; no call)",
+        "triage": "claude-haiku-5-5 (deterministic fixed scope; no call)"
+      },
+      "note": "Prompt sizes for the critic and repair calls are conservative placeholders: they assume the full legal output ceiling. The live client's pre-call guard remains the hard stop for actual calls, retries and token-limit escalation.",
+      "other_max_retries": 1,
+      "output_token_ceilings": {
+        "critic": 12000,
+        "generation": 48000,
+        "repair": 24000
+      },
+      "overall_remaining_before_usd": 10.240603,
+      "phase_cap_usd": 5.0,
+      "phase_remaining_before_usd": 5.0,
+      "phase_spent_before_usd": 0.0,
+      "prior_total_spent_usd": 13.759397,
+      "prompt_tokens": {
+        "critic_placeholder": 41128,
+        "generation": 19281,
+        "repair_placeholder": 50870
+      },
+      "repair_placeholder_prompt_sha256": "2dc3fd054bb1ab70f283eb15d78a373c7eb1f459b08a9eff87734158b5ecd9db",
+      "targeted_repairs_worst_case_usd": 1.36696,
+      "worst_case_usd": 4.109668
+    },
+    "evidence": {
+      "chunks": 29,
+      "deterministic_evidence_injection": true,
+      "evidence_block_sha256": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e"
+    },
+    "external_writes": 0,
+    "fits_overall_budget": true,
+    "fits_phase_cap": true,
+    "generated_at_utc": "2026-12-25T15:06:41.011396+00:00",
+    "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
+    "live_config_validation": {
+      "errors": [],
+      "ok": true
+    },
+    "live_config_version": "1.0.0",
+    "models_and_execution": {
+      "architect": {
+        "execution": "deterministic_fixed_blueprint",
+        "model": "claude-sonnet-5-5",
+        "note": "The Blueprint is the approved fixed baseline and is not regenerated.",
+        "provider": "anthropic"
+      },
+      "critic": {
+        "execution": "live_full_audit",
+        "model": "gpt-6.1-terra",
+        "provider": "openai"
+      },
+      "legal": {
+        "execution": "live_generation",
+        "model": "claude-opus-5-5",
+        "provider": "anthropic"
+      },
+      "tools": {
+        "execution": "deterministic_fixed_test_plan",
+        "model": "claude-sonnet-5-5",
+        "note": "The TEST ONLY Jira/Notion plan is fixed and dry-run only; no external write.",
+        "provider": "anthropic"
+      },
+      "triage": {
+        "execution": "deterministic_fixed_scope",
+        "model": "claude-haiku-5-5",
+        "note": "The approved business brief already fixes a COMPLETE scope; no Triage call is needed.",
+        "provider": "anthropic"
+      }
+    },
+    "network_calls_made_by_preflight": 0,
+    "offline_validation": {
+      "blueprint": {
+        "id": "SOWB-BLUEPRINT-001",
+        "sha256": "a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd",
+        "version": "1.0.0"
+      },
+      "controlled_live_config": {
+        "allowance": {
+          "additional_full_audits": 2,
+          "full_generations": 1,
+          "initial_full_audits": 1,
+          "second_full_regeneration_allowed": false,
+          "targeted_repair_cycles": 2,
+          "targeted_repairs_only": true
+        },
+        "execution_mode": "controlled_live",
+        "external_writes": 0,
+        "id": "SCENARIO-B-CONTROLLED-LIVE-001",
+        "mock_audit_is_valid_live_evidence": false,
+        "run_id": "run-scenario-b-live-001",
+        "version": "1.0.0"
+      },
+      "errors": [],
+      "ok": true,
+      "semantic_verification": {
+        "candidate": {
+          "citation_count": 41,
+          "claims": 32,
+          "claims_verified": 32,
+          "errors": [],
+          "grounding_formula": "compute_grounding (unchanged)",
+          "grounding_ratio": 1.0,
+          "known_evidence_chunks": 29,
+          "ok": true,
+          "semantic_verification_version": "scenario-b-semantic-support-5.12B-1"
+        },
+        "parent": {
+          "citation_count": 41,
+          "claims": 32,
+          "claims_verified": 32,
+          "errors": [],
+          "grounding_formula": "compute_grounding (unchanged)",
+          "grounding_ratio": 1.0,
+          "known_evidence_chunks": 29,
+          "ok": true,
+          "semantic_verification_version": "scenario-b-semantic-support-5.12B-1"
+        },
+        "verification_version": "scenario-b-semantic-support-5.12B-1"
+      }
+    },
+    "paid_calls_made_by_preflight": 0,
+    "phase": "5.12B-E",
+    "ready_for_live": true,
+    "run_id": "run-scenario-b-live-001",
+    "scenario_id": "scenario-b-positive-complete-v1",
+    "store_isolation": {
+      "historical_run_id_not_used": true,
+      "paths": {
+        "historical_clarifications_db": "/root/projects/SOWSprint/data/clarifications.db",
+        "historical_runs_db": "/root/projects/SOWSprint/data/runs.db",
+        "scenario_a_run_id": "run-0627ffc6a2ac",
+        "scenario_b_live_clarifications_db": "/root/projects/SOWSprint/data/scenario_b_live/clarifications.db",
+        "scenario_b_live_runs_db": "/root/projects/SOWSprint/data/scenario_b_live/runs.db"
+      },
+      "private_clarification_db_is_distinct": true,
+      "private_store_is_distinct": true
+    }
+  },
+  "repair_cycles_used": 1,
+  "repairs": [
+    {
+      "applied": [
+        {
+          "finding_id": "F1-ambiguity-3-5-schedule1-definition-of-done",
+          "required_correction": "Clarify that each intermediate milestone is assessed against its own story criteria and milestone-applicable checks. Engagement-wide Definition of Done items, such as all 13 stories demonstrated, apply only to the M4 and final candidate. The acceptance procedure is not changed.",
+          "target_clause_id": "5"
+        },
+        {
+          "finding_id": "F11-commercial-risk-5-intermediate-acceptance-start",
+          "required_correction": "State that intermediate milestone acceptance starts neither hypercare nor the warranty, and that Final Acceptance is the single start point for both.",
+          "target_clause_id": "5"
+        },
+        {
+          "finding_id": "F12-commercial-risk-5-circularity",
+          "required_correction": "Break the circular dependency between Final Acceptance, warranty start and final payment.",
+          "target_clause_id": "5"
+        },
+        {
+          "finding_id": "F2-commercial-risk-9-uncapped-excluded-heads",
+          "required_correction": "State explicitly that the excluded heads are intentionally uncapped, with no separate ceiling, and flag this for an explicit commercial decision. Keep the fixed general cap and the exclusions, and do not invent a separate cap.",
+          "target_clause_id": "9"
+        },
+        {
+          "finding_id": "F10-commercial-risk-9-fixed-general-cap-statement",
+          "required_correction": "State the fixed general liability cap expressly as USD 480,000, without any formula.",
+          "target_clause_id": "9"
+        },
+        {
+          "finding_id": "F3-commercial-risk-15-termination-reconciliation",
+          "required_correction": "Reconcile termination invoicing with prior invoices, including P1 and any earned final payment, so that no amount is charged twice. Keep the earned-fee rule, the pro-rata formula and the USD 480,000 invoice cap.",
+          "target_clause_id": "15"
+        },
+        {
+          "finding_id": "F4-ambiguity-schedule-basis-3-review-periods",
+          "required_correction": "Distinguish delivery-effort weeks from elapsed calendar time, and state how review periods move the start of later milestones. Keep the fixed durations and dependencies.",
+          "target_clause_id": "3"
+        },
+        {
+          "finding_id": "F5-scope-drift-3-schedule1-story-dependencies",
+          "required_correction": "Restate each story's fixed Blueprint dependency list without change, so the promised sequencing can be checked from the SOW. Schedule 1 is not a clause target, and its renderer support must be confirmed separately.",
+          "target_clause_id": "3"
+        },
+        {
+          "finding_id": "F6-ambiguity-10-archive-vs-deletion",
+          "required_correction": "Make clear that any archive remains subject to deletion at the end of the test retention window, and keep the audit event.",
+          "target_clause_id": "10"
+        }
+      ],
+      "call": {
+        "completion_tokens": 9547,
+        "cost_usd": 0.402916,
+        "finish_reason": "end_turn",
+        "model": "claude-opus-5-5",
+        "prompt_tokens": 52994,
+        "provider": "anthropic"
+      },
+      "candidate_document_sha256": "a74c1ebb3ac15dad491ce5a1c8ec0bcbea52638f0d7d1b74717550bcb982bcb7",
+      "changed_clauses": [
+        "1",
+        "10",
+        "15",
+        "3",
+        "5",
+        "9"
+      ],
+      "citation_pruning": {
+        "1": [
+          "SYN-COMPLIANCE-01-C2"
+        ],
+        "15": [
+          "SYN-COMMERCIAL-01-C1"
+        ],
+        "3": [
+          "SYN-GOVERNANCE-01-C2"
+        ]
+      },
+      "cycle": 1,
+      "proposal": {
+        "edits": [
+          {
+            "finding_id": "F1-ambiguity-3-5-schedule1-definition-of-done",
+            "original_text": "(f) evidence that the applicable acceptance criteria and Definition of Done are met.",
+            "proposed_replacement": "(f) evidence that the applicable acceptance criteria and Definition of Done are met. For an M1, M2 or M3 pack, the applicable criteria are the Given/When/Then acceptance criteria of that milestone's own stories, together with only those Schedule 1 Definition of Done items that the milestone's own stories can meet. For the M4 pack and the final acceptance pack, the engagement-wide Definition of Done items also apply. These include demonstration of all 13 stories and the final-candidate conformance, schedule, commercial and PDF checks.",
+            "required_correction": "Clarify that each intermediate milestone is assessed against its own story criteria and milestone-applicable checks. Engagement-wide Definition of Done items, such as all 13 stories demonstrated, apply only to the M4 and final candidate. The acceptance procedure is not changed.",
+            "supporting_evidence": "SYN-ACCEPTANCE-01-C1 requires evidence that the applicable acceptance criteria and Definition of Done are met. The Schedule 1 Definition of Done requires all 13 stories to be demonstrated and refers to checks on the final candidate. SOWB-13 assumes all prior stories are accepted before its pack is assembled.",
+            "target_clause_id": "5"
+          },
+          {
+            "finding_id": "F2-commercial-risk-9-uncapped-excluded-heads",
+            "original_text": "These heads sit outside that cap. No separate cap is agreed for them, and liability for them follows German law.",
+            "proposed_replacement": "These heads sit outside the fixed general cap of USD 480,000. This allocation is intentional for this synthetic engagement. No separate ceiling is agreed for these heads, so liability for them is not capped under this SOW and follows German law. This uncapped exposure is expressly flagged for the Parties' explicit synthetic commercial decision as part of the human approval of the exact final revision. Any separate ceiling for these heads takes effect only by an explicit written variation under Clause 7.",
+            "required_correction": "State explicitly that the excluded heads are intentionally uncapped, with no separate ceiling, and flag this for an explicit commercial decision. Keep the fixed general cap and the exclusions, and do not invent a separate cap.",
+            "supporting_evidence": "SYN-LIABILITY-CAP-01-C1 fixes the USD 480,000 cap as the sole agreed ceiling. SYN-LIABILITY-CAP-01-C2 lists the excluded heads. The pre-agreed clarification (clar-0a9e8c33df3a3d3a) says the allocation is intentional and that no separate ceiling is agreed.",
+            "target_clause_id": "9"
+          },
+          {
+            "finding_id": "F3-commercial-risk-15-termination-reconciliation",
+            "original_text": "15.5 Earned fees and invoice cap. Fees already earned on accepted milestones are not credited or re-opened. The total of all invoices under this SOW may not exceed USD 480,000.",
+            "proposed_replacement": "15.5 Earned fees, reconciliation and invoice cap. Fees already earned on accepted milestones are not credited or re-opened. On termination for convenience, the Supplier issues a termination statement that lists: (a) the amounts earned under Clause 15.3; (b) every payment P1 to P6 already invoiced under Clause 4; and (c) the resulting balance. The Supplier deducts every amount already invoiced from the earned amounts and newly invoices only the balance, so that no amount is invoiced twice. This includes P1, which is invoiced on synthetic project kick-off and is retained without credit, and each acceptance-triggered payment for an accepted milestone. P6 counts as earned only if Final Acceptance occurred before the termination took effect. The pro-rata calculation in Clause 15.4 is unchanged. The total of all invoices under this SOW, including the balance, may not exceed USD 480,000.",
+            "required_correction": "Reconcile termination invoicing with prior invoices, including P1 and any earned final payment, so that no amount is charged twice. Keep the earned-fee rule, the pro-rata formula and the USD 480,000 invoice cap.",
+            "supporting_evidence": "SYN-TERMINATION-01-C2 covers accepted milestones, the pro-rata share, third-party costs at cost, no credit of earned fees and the USD 480,000 total. SYN-PAYMENTS-01-C1 states that P1 is payable on kick-off and P2 to P5 on M1 to M4 acceptance. The pre-agreed clarification (clar-1d7b82796dc99df0) requires reconciliation so that no amount is invoiced twice.",
+            "target_clause_id": "15"
+          },
+          {
+            "finding_id": "F4-ambiguity-schedule-basis-3-review-periods",
+            "original_text": "Weeks are counted from synthetic project kick-off.",
+            "proposed_replacement": "Weeks are delivery weeks counted from synthetic project kick-off. The week ranges below state the 16 weeks of delivery effort, not elapsed calendar dates. Each ten-business-day acceptance review period under Clause 5, and any remediation and resubmission cycle, runs in addition to these delivery weeks. Where such a period for a milestone extends beyond that milestone's last delivery week, the delivery weeks of each later dependent milestone are counted from the end of that period. The fixed milestone durations and dependencies stay unchanged. This counting rule is part of the fixed schedule and is not a variation of the Blueprint.",
+            "required_correction": "Distinguish delivery-effort weeks from elapsed calendar time, and state how review periods move the start of later milestones. Keep the fixed durations and dependencies.",
+            "supporting_evidence": "SYN-GOVERNANCE-01-C1 says milestones follow the sequencing and dependencies in Schedule 1. The Blueprint milestone durations are 3, 4, 5 and 4 weeks. SYN-ACCEPTANCE-01-C1 and SYN-ACCEPTANCE-01-C3 set the ten-business-day review and resubmission periods.",
+            "target_clause_id": "3"
+          },
+          {
+            "finding_id": "F5-scope-drift-3-schedule1-story-dependencies",
+            "original_text": "The milestones follow the sequencing and dependencies in Schedule 1.",
+            "proposed_replacement": "The milestones follow the sequencing and dependencies in Schedule 1 and the fixed Blueprint. The story-level dependencies of the fixed Blueprint are: SOWB-1 (none); SOWB-2 (SOWB-1); SOWB-3 (SOWB-1); SOWB-4 (SOWB-2); SOWB-5 (SOWB-4); SOWB-6 (SOWB-4, SOWB-5); SOWB-7 (SOWB-4); SOWB-8 (SOWB-2, SOWB-7); SOWB-9 (SOWB-3, SOWB-7); SOWB-10 (SOWB-2); SOWB-11 (SOWB-10); SOWB-12 (SOWB-1, SOWB-4, SOWB-8); SOWB-13 (SOWB-10, SOWB-11, SOWB-12).",
+            "required_correction": "Restate each story's fixed Blueprint dependency list without change, so the promised sequencing can be checked from the SOW. Schedule 1 is not a clause target, and its renderer support must be confirmed separately.",
+            "supporting_evidence": "The Blueprint depends_on lists for each story include SOWB-13, which depends on SOWB-10, SOWB-11 and SOWB-12. SYN-GOVERNANCE-01-C1 says milestones follow the sequencing and dependencies in Schedule 1.",
+            "target_clause_id": "3"
+          },
+          {
+            "finding_id": "F6-ambiguity-10-archive-vs-deletion",
+            "original_text": "10.3 Retention events. When the test retention period elapses, the data is purged or archived, and an audit event is recorded.",
+            "proposed_replacement": "10.3 Retention events. When the test retention period elapses, the data is purged, or archived only as a transitional step, and an audit event is recorded. Any archived data remains subject to deletion at the end of the test retention window under Clause 10.2(c) and is not retained beyond that point. Archiving never replaces deletion. Each deletion of archived data is also recorded as an audit event.",
+            "required_correction": "Make clear that any archive remains subject to deletion at the end of the test retention window, and keep the audit event.",
+            "supporting_evidence": "SYN-DPO-01-C2 requires a test retention window with deletion at the end of that window. SOWB-10 allows purge or archive with an audit event.",
+            "target_clause_id": "10"
+          },
+          {
+            "finding_id": "F7-unsupported-claim-1-irrelevant-citation",
+            "original_text": "SYN-COMPLIANCE-01-C2",
+            "proposed_replacement": "",
+            "required_correction": "Remove the citation SYN-COMPLIANCE-01-C2 from Clause 1. Keep only SYN-COMPLIANCE-01-C1 and SYN-LEGAL-REVIEW-01-C1.",
+            "supporting_evidence": "The semantic verifier (scenario-b-semantic-support-5.12B-1) allows only SYN-COMPLIANCE-01-C1 and SYN-LEGAL-REVIEW-01-C1 as support for Clause 1.",
+            "target_clause_id": "1"
+          },
+          {
+            "finding_id": "F8-unsupported-claim-3-irrelevant-citation",
+            "original_text": "SYN-GOVERNANCE-01-C2",
+            "proposed_replacement": "",
+            "required_correction": "Remove the citation SYN-GOVERNANCE-01-C2 from Clause 3. Keep only SYN-GOVERNANCE-01-C1.",
+            "supporting_evidence": "The semantic verifier (scenario-b-semantic-support-5.12B-1) allows only SYN-GOVERNANCE-01-C1 as support for Clause 3.",
+            "target_clause_id": "3"
+          },
+          {
+            "finding_id": "F9-unsupported-claim-15-irrelevant-citation",
+            "original_text": "SYN-COMMERCIAL-01-C1",
+            "proposed_replacement": "",
+            "required_correction": "Remove the citation SYN-COMMERCIAL-01-C1 from Clause 15. Keep only SYN-TERMINATION-01-C1 and SYN-TERMINATION-01-C2.",
+            "supporting_evidence": "The semantic verifier (scenario-b-semantic-support-5.12B-1) allows only SYN-TERMINATION-01-C1 and SYN-TERMINATION-01-C2 for Clause 15. SYN-TERMINATION-01-C2 already supports reimbursement of third-party costs at cost.",
+            "target_clause_id": "15"
+          },
+          {
+            "finding_id": "F10-commercial-risk-9-fixed-general-cap-statement",
+            "original_text": "9.1 General cap. Each Party's aggregate liability under or in connection with this SOW is capped at USD 480,000. This is the sole agreed ceiling for this synthetic engagement.",
+            "proposed_replacement": "9.1 General cap. The fixed general liability cap is USD 480,000. Each Party's aggregate liability under or in connection with this SOW is capped at this fixed amount of USD 480,000, which does not vary. This is the sole agreed ceiling for this synthetic engagement.",
+            "required_correction": "State the fixed general liability cap expressly as USD 480,000, without any formula.",
+            "supporting_evidence": "SYN-LIABILITY-CAP-01-C1 fixes the synthetic general liability cap at USD 480,000 as the sole agreed ceiling. Binding rule B2 applies.",
+            "target_clause_id": "9"
+          },
+          {
+            "finding_id": "F11-commercial-risk-5-intermediate-acceptance-start",
+            "original_text": "5.7 Intermediate milestones. Acceptance of M1, M2 or M3, or acceptance of M4 alone, starts neither hypercare nor the warranty.",
+            "proposed_replacement": "5.7 Intermediate milestones. Intermediate milestone acceptance starts neither hypercare nor the warranty. Acceptance of M1, M2 or M3, or acceptance of M4 alone, starts neither period. Final Acceptance is the single start point for both the 30-calendar-day hypercare and the 90-calendar-day warranty.",
+            "required_correction": "State that intermediate milestone acceptance starts neither hypercare nor the warranty, and that Final Acceptance is the single start point for both.",
+            "supporting_evidence": "SYN-ACCEPTANCE-01-C2 says intermediate milestone acceptance does not start hypercare or the warranty. SYN-WARRANTY-01-C1 and SYN-SLA-HYPERCARE-01-C1 both start on Final Acceptance. Binding rule B4 applies.",
+            "target_clause_id": "5"
+          },
+          {
+            "finding_id": "F12-commercial-risk-5-circularity",
+            "original_text": "Final Acceptance is not conditional on warranty start or on payment.",
+            "proposed_replacement": "Final Acceptance is not conditional on warranty start or on payment. The final payment P6 does not require any separate warranty-start event. Final Acceptance alone is the trigger for the start of hypercare, the start of the warranty and the release of P6.",
+            "required_correction": "Break the circular dependency between Final Acceptance, warranty start and final payment.",
+            "supporting_evidence": "SYN-ACCEPTANCE-01-C2 says Final Acceptance starts hypercare and the warranty and releases the final payment. SYN-PAYMENTS-01-C2 says the final payment is released only after Final Acceptance. Binding rule B4 says Final Acceptance must not depend on warranty start or payment.",
+            "target_clause_id": "5"
+          }
+        ],
+        "structural_rework_reason": "",
+        "structural_rework_required": false
+      },
+      "reason": "",
+      "rejected": [
+        {
+          "reason": "edit 1 is missing required field(s): proposed_replacement",
+          "target": "1"
+        },
+        {
+          "reason": "edit 1 is missing required field(s): proposed_replacement",
+          "target": "3"
+        },
+        {
+          "reason": "edit 1 is missing required field(s): proposed_replacement",
+          "target": "15"
+        }
+      ],
+      "stop": false
+    }
+  ],
+  "revisions": [
+    {
+      "audit_id": "audit-18f09d8a59c1638e",
+      "audit_interpretation_correction": {
+        "audit_id": "audit-18f09d8a59c1638e",
+        "corrected_audit_execution_status": "PASS",
+        "corrected_audit_status": "FAIL",
+        "corrected_document_quality_status": "FAIL",
+        "corrected_findings_count": 12,
+        "corrected_grounding_ratio": 1.0,
+        "corrected_quality_score": 0.0,
+        "model_self_reported_degraded": true,
+        "original_audit_execution_status": "ERROR",
+        "original_audit_status": "ERROR",
+        "original_audit_trail_entry": null,
+        "original_audit_trail_input_preserved": true,
+        "original_degradation_reason": "The supplied text permits a document-level audit but does not permit execution of blueprint-conformance, schedule-completeness, PDF-consistency or other runtime checks.",
+        "original_degraded": true,
+        "original_document_quality_status": "UNVERIFIED",
+        "reason": "The configured real Critic provider (gpt-6.1-terra / openai) was used and the mandatory deterministic checks completed. The model's own degraded flag described its inability to execute runtime checks, not an offline/provider fallback. The original raw response and audit-trail entry are preserved; the revision report records this transparent interpretation correction.",
+        "revision": 1,
+        "run_id": "run-scenario-b-live-001"
+      },
+      "audit_status": "FAIL",
+      "audit_trail_entry_id": "0001-audit-18f09d8a59c1638e",
+      "audit_trail_path": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e",
+      "blocking_findings_count": 8,
+      "candidate_acceptance": null,
+      "deterministic_validation": {
+        "consistency": [
+          {
+            "category": "commercial_risk",
+            "description": "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+            "location": "9",
+            "remediation": "State the fixed general cap as USD 480,000 without any formula.",
+            "severity": "high"
+          },
+          {
+            "category": "commercial_risk",
+            "description": "Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+            "location": "5",
+            "remediation": "State the single Final Acceptance start point for both periods.",
+            "severity": "high"
+          },
+          {
+            "category": "commercial_risk",
+            "description": "Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+            "location": "5",
+            "remediation": "State that Final Acceptance is not conditional on warranty start or payment.",
+            "severity": "high"
+          }
+        ],
+        "errors": [
+          "clause 1 cites existing but substantively irrelevant evidence ['SYN-COMPLIANCE-01-C2']; allowed support=['SYN-COMPLIANCE-01-C1', 'SYN-LEGAL-REVIEW-01-C1']",
+          "clause 3 cites existing but substantively irrelevant evidence ['SYN-GOVERNANCE-01-C2']; allowed support=['SYN-GOVERNANCE-01-C1']",
+          "clause 15 cites existing but substantively irrelevant evidence ['SYN-COMMERCIAL-01-C1']; allowed support=['SYN-TERMINATION-01-C1', 'SYN-TERMINATION-01-C2']",
+          "SOW consistency: Clause 9 does not state the fixed general liability cap of USD 480,000.",
+          "SOW consistency: Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+          "SOW consistency: Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment."
+        ],
+        "ok": false,
+        "semantic": {
+          "citation_count": 44,
+          "claims": 32,
+          "claims_verified": 32,
+          "errors": [
+            "clause 1 cites existing but substantively irrelevant evidence ['SYN-COMPLIANCE-01-C2']; allowed support=['SYN-COMPLIANCE-01-C1', 'SYN-LEGAL-REVIEW-01-C1']",
+            "clause 3 cites existing but substantively irrelevant evidence ['SYN-GOVERNANCE-01-C2']; allowed support=['SYN-GOVERNANCE-01-C1']",
+            "clause 15 cites existing but substantively irrelevant evidence ['SYN-COMMERCIAL-01-C1']; allowed support=['SYN-TERMINATION-01-C1', 'SYN-TERMINATION-01-C2']"
+          ],
+          "grounding_formula": "compute_grounding (unchanged)",
+          "grounding_ratio": 1.0,
+          "known_evidence_chunks": 29,
+          "ok": false,
+          "semantic_verification_version": "scenario-b-semantic-support-5.12B-1"
+        }
+      },
+      "document_revision_field": 0,
+      "document_sha256": "88b49c6b130a676817f72b76cefb53d075c12e687da375051d8e12fc1de44c02",
+      "findings": [
+        {
+          "category": "ambiguity",
+          "description": "The milestone acceptance pack must evidence the applicable Definition of Done, but the only listed Definition of Done includes demonstrating all 13 stories. Read literally, this can prevent M1 acceptance until M4 is demonstrated, while SOWB-13 requires prior stories to be accepted before its pack is assembled.",
+          "evidence": "Clause 5.1 requires evidence that the applicable acceptance criteria and Definition of Done are met; Schedule 1 requires all 13 stories to be demonstrated; SOWB-13 assumes all prior synthetic stories are accepted.",
+          "location": "3, 5 and Schedule 1 Definition of Done",
+          "remediation": "Clarify that each intermediate milestone is assessed against its own applicable story criteria and milestone-applicable checks, while engagement-wide Definition of Done checks apply to the final candidate. Preserve the fixed Blueprint and agreed acceptance procedure.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "The general cap does not limit liability for the listed excluded heads, including confidentiality, data-protection and IP breaches; no separate ceiling is agreed for them. This leaves potentially unbounded exposure in the simulated allocation.",
+          "evidence": "Clause 9.2 states that the excluded heads sit outside the USD 480,000 cap and that no separate cap is agreed; SYN-LIABILITY-CAP-01-C2 lists those excluded heads.",
+          "location": "9",
+          "remediation": "Flag the uncapped exposure for an explicit synthetic commercial decision. Preserve the fixed general cap and approved exclusions unless the parties expressly approve a written variation; do not invent a separate cap.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "The termination clause directs the Supplier to invoice fees for accepted milestones even when their acceptance-triggered payments have already been invoiced. It does not reconcile prior invoices or the kick-off payment, allowing a dispute over duplicate charges and the remaining balance.",
+          "evidence": "Clause 15.3 requires invoicing accepted milestones; Clause 15.5 says earned fees are not credited or reopened. P1–P5 may already have been invoiced before termination.",
+          "location": "15",
+          "remediation": "Specify a termination statement that identifies earned amounts and subtracts prior invoices or payments from the amount newly invoiced, without reopening earned milestone fees or exceeding the invoice cap. State how P1 and any earned final payment are reconciled while preserving the agreed pro-rata formula.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "Milestones are assigned consecutive elapsed weeks 1–16, but acceptance reviews are also said to run in addition to delivery weeks. The draft does not explain how the stated week ranges move when those additional review periods occur, creating a dispute over milestone deadlines.",
+          "evidence": "The schedule states M1 is weeks 1–3 through M4 weeks 13–16, while ten-business-day review periods run in addition to delivery weeks.",
+          "location": "schedule_basis and 3",
+          "remediation": "Distinguish the 16 weeks of delivery effort from elapsed calendar time and specify how review periods affect subsequent milestone dates, while retaining the fixed milestone durations and dependencies.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "scope_drift",
+          "description": "Clause 3.1 directs the reader to dependencies in Schedule 1, and the deliverable promises story dependencies, but Schedule 1 omits the Blueprint's story-level dependency lists. A reader using the schedule cannot verify the promised sequencing.",
+          "evidence": "For example, the Blueprint states SOWB-13 depends on SOWB-10, SOWB-11 and SOWB-12; Schedule 1 lists the stories without those dependencies.",
+          "location": "3 and Schedule 1",
+          "remediation": "Add the fixed Blueprint's dependency list to each corresponding Schedule 1 story, without changing any dependencies, and confirm that the schedule renderer includes those fields.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "Clause 10.2 requires deletion at the end of the test retention window, while Clause 10.3 permits archiving instead. A party could argue that retained archived data satisfies the latter despite the deletion requirement.",
+          "evidence": "SYN-DPO-01-C2 requires deletion at the end of the test retention window; SOWB-10 permits purge or archive with an audit event.",
+          "location": "10",
+          "remediation": "Reconcile the provisions by specifying that any archive remains subject to deletion at the end of the test retention window, and retain the required audit event.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "unsupported_claim",
+          "description": "clause 1 cites existing but substantively irrelevant evidence ['SYN-COMPLIANCE-01-C2']; allowed support=['SYN-COMPLIANCE-01-C1', 'SYN-LEGAL-REVIEW-01-C1']",
+          "evidence": "Scenario B semantic verifier scenario-b-semantic-support-5.12B-1; grounding ratio 1.0.",
+          "location": "1",
+          "remediation": "Cite only evidence chunks that substantively support the material claim, as listed in the semantic support matrix; remove irrelevant existing citations.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "unsupported_claim",
+          "description": "clause 3 cites existing but substantively irrelevant evidence ['SYN-GOVERNANCE-01-C2']; allowed support=['SYN-GOVERNANCE-01-C1']",
+          "evidence": "Scenario B semantic verifier scenario-b-semantic-support-5.12B-1; grounding ratio 1.0.",
+          "location": "3",
+          "remediation": "Cite only evidence chunks that substantively support the material claim, as listed in the semantic support matrix; remove irrelevant existing citations.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "unsupported_claim",
+          "description": "clause 15 cites existing but substantively irrelevant evidence ['SYN-COMMERCIAL-01-C1']; allowed support=['SYN-TERMINATION-01-C1', 'SYN-TERMINATION-01-C2']",
+          "evidence": "Scenario B semantic verifier scenario-b-semantic-support-5.12B-1; grounding ratio 1.0.",
+          "location": "15",
+          "remediation": "Cite only evidence chunks that substantively support the material claim, as listed in the semantic support matrix; remove irrelevant existing citations.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+          "evidence": "Deterministic Scenario B commercial consistency check.",
+          "location": "9",
+          "remediation": "State the fixed general cap as USD 480,000 without any formula.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+          "evidence": "Deterministic Scenario B commercial consistency check.",
+          "location": "5",
+          "remediation": "State the single Final Acceptance start point for both periods.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+          "evidence": "Deterministic Scenario B commercial consistency check.",
+          "location": "5",
+          "remediation": "State that Final Acceptance is not conditional on warranty start or payment.",
+          "severity": "high",
+          "target_node": "legal"
+        }
+      ],
+      "findings_count": 12,
+      "five_statuses": {
+        "audit_execution_status": "PASS",
+        "candidate_acceptance_status": "NOT_EVALUATED",
+        "document_quality_status": "FAIL",
+        "human_approval_status": "NOT_REQUESTED",
+        "publication_eligibility": "NOT_ELIGIBLE"
+      },
+      "generation_call": {
+        "completion_tokens": 23209,
+        "cost_usd": 0.56356,
+        "model": "claude-opus-5-5",
+        "prompt_tokens": 24845,
+        "provider": "anthropic"
+      },
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "number": 1,
+      "parent_number": 0,
+      "quality_score": 0.0,
+      "raw_quality_score": 0.48,
+      "reason": "initial generation audit failed with active findings; execution PASS after the system interpretation correction",
+      "snapshot_digest": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+      "standalone_acceptance": {
+        "accepted": false,
+        "audit_passed": false,
+        "candidate_acceptance_status": "NOT_EVALUATED",
+        "deterministic_validation_ok": false,
+        "fresh_audit_complete": false,
+        "note": "Candidate Acceptance compares a repair candidate with its parent. The initial generation has no parent; its standalone gate is reported separately and does not weaken Candidate Acceptance for any later repair candidate.",
+        "reason": "the initial generation did not pass the complete audit and deterministic checks"
+      },
+      "status": "audited"
+    },
+    {
+      "audit_id": "audit-d08d8040e4a26621",
+      "audit_status": "FAIL",
+      "audit_trail_entry_id": "0002-audit-d08d8040e4a26621",
+      "audit_trail_path": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621",
+      "blocking_findings_count": 5,
+      "candidate_acceptance": {
+        "accepted": false,
+        "audit_passed": false,
+        "candidate_acceptance_status": "REJECTED",
+        "change_summary": {
+          "acceptance_process_identical": true,
+          "added_clauses": [],
+          "changed_clause_numbers": [
+            "1",
+            "10",
+            "15",
+            "3",
+            "5",
+            "9"
+          ],
+          "changed_fields": [
+            "schedules"
+          ],
+          "clause_order_changed": false,
+          "expected_changed_clause_numbers": [
+            "1",
+            "10",
+            "15",
+            "3",
+            "5",
+            "9"
+          ],
+          "expected_changed_fields": [
+            "schedules"
+          ],
+          "material_regression": false,
+          "payment_schedule_identical": true,
+          "removed_clauses": [],
+          "schedules_identical": false,
+          "total_value_identical": true,
+          "unexpected_changed_clause_numbers": [],
+          "unexpected_changed_fields": []
+        },
+        "commercial_terms_report": {
+          "intact": true
+        },
+        "fresh_audit_complete": true,
+        "material_regression": false,
+        "new_blockers": [
+          "15 :: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing."
+        ],
+        "new_findings": [
+          "10 :: Deletion is required at the end of the test retention window, but neither its duration nor its start is defined. The parties cannot determine when deletion is due.",
+          "15 :: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+          "17 :: The precedence clause ranks the signature page, schedules and fixed Blueprint but does not rank the SOW's substantive clauses. A conflict between a clause and a schedule therefore has no specified resolution.",
+          "6 :: The hypercare response and restoration commitments apply to severity 1 incidents, but the draft defines no severity classification. The parties could dispute whether a particular incident triggers those commitments."
+        ],
+        "persisting": [
+          "10 :: Clause 10.2 requires deletion at the end of the test retention window, while Clause 10.3 permits archiving instead. A party could argue that retained archived data satisfies the latter despite the deletion requirement.",
+          "5 :: Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+          "5 :: Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+          "9 :: Clause 9 does not state the fixed general liability cap of USD 480,000.",
+          "9 :: Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit."
+        ],
+        "protected_terms_intact": false,
+        "reason": "a protected term was not preserved",
+        "removed": [
+          "1 :: clause 1 cites existing but substantively irrelevant evidence ['SYN-COMPLIANCE-01-C2']; allowed support=['SYN-COMPLIANCE-01-C1', 'SYN-LEGAL-REVIEW-01-C1']",
+          "15 :: The termination clause directs the Supplier to invoice fees for accepted milestones even when their acceptance-triggered payments have already been invoiced. It does not reconcile prior invoices or the kick-off payment, allowing a dispute over duplicate charges and the remaining balance.",
+          "15 :: clause 15 cites existing but substantively irrelevant evidence ['SYN-COMMERCIAL-01-C1']; allowed support=['SYN-TERMINATION-01-C1', 'SYN-TERMINATION-01-C2']",
+          "3 :: clause 3 cites existing but substantively irrelevant evidence ['SYN-GOVERNANCE-01-C2']; allowed support=['SYN-GOVERNANCE-01-C1']",
+          "3 and Schedule 1 :: Clause 3.1 directs the reader to dependencies in Schedule 1, and the deliverable promises story dependencies, but Schedule 1 omits the Blueprint's story-level dependency lists. A reader using the schedule cannot verify the promised sequencing.",
+          "3, 5 and Schedule 1 Definition of Done :: The milestone acceptance pack must evidence the applicable Definition of Done, but the only listed Definition of Done includes demonstrating all 13 stories. Read literally, this can prevent M1 acceptance until M4 is demonstrated, while SOWB-13 requires prior stories to be accepted before its pack is assembled.",
+          "schedule_basis and 3 :: Milestones are assigned consecutive elapsed weeks 1–16, but acceptance reviews are also said to run in addition to delivery weeks. The draft does not explain how the stated week ranges move when those additional review periods occur, creating a dispute over milestone deadlines."
+        ]
+      },
+      "deterministic_validation": {
+        "consistency": [
+          {
+            "category": "commercial_risk",
+            "description": "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+            "location": "9",
+            "remediation": "State the fixed general cap as USD 480,000 without any formula.",
+            "severity": "high"
+          },
+          {
+            "category": "commercial_risk",
+            "description": "Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+            "location": "5",
+            "remediation": "State the single Final Acceptance start point for both periods.",
+            "severity": "high"
+          },
+          {
+            "category": "commercial_risk",
+            "description": "Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+            "location": "5",
+            "remediation": "State that Final Acceptance is not conditional on warranty start or payment.",
+            "severity": "high"
+          }
+        ],
+        "errors": [
+          "SOW consistency: Clause 9 does not state the fixed general liability cap of USD 480,000.",
+          "SOW consistency: Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+          "SOW consistency: Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment."
+        ],
+        "ok": false,
+        "semantic": {
+          "citation_count": 41,
+          "claims": 32,
+          "claims_verified": 32,
+          "errors": [],
+          "grounding_formula": "compute_grounding (unchanged)",
+          "grounding_ratio": 1.0,
+          "known_evidence_chunks": 29,
+          "ok": true,
+          "semantic_verification_version": "scenario-b-semantic-support-5.12B-1"
+        }
+      },
+      "document_revision_field": 1,
+      "document_sha256": "a74c1ebb3ac15dad491ce5a1c8ec0bcbea52638f0d7d1b74717550bcb982bcb7",
+      "findings": [
+        {
+          "category": "commercial_risk",
+          "description": "Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit.",
+          "evidence": "Clause 9.2 states that these heads sit outside the fixed general cap and that no separate ceiling is agreed.",
+          "location": "9",
+          "remediation": "Escalate the uncapped exposure for an explicit commercial decision. Preserve the fixed USD 480,000 general cap and agreed exclusions unless the parties approve a written variation; if permitted limits are agreed, state them expressly and assess applicable mandatory-law exceptions.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+          "evidence": "Clause 15.5 requires deduction of every amount already invoiced from earned amounts while also saying P1 is retained without credit.",
+          "location": "15",
+          "remediation": "Define P1's treatment in earned amounts and specify the calculation and treatment of zero or negative balances. Obtain any necessary written variation while preserving the protected pro-rata rule and invoice cap.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The precedence clause ranks the signature page, schedules and fixed Blueprint but does not rank the SOW's substantive clauses. A conflict between a clause and a schedule therefore has no specified resolution.",
+          "evidence": "Clause 17.1 lists four document ranks and omits the SOW clauses.",
+          "location": "17",
+          "remediation": "Add an express rank for the SOW's substantive clauses while preserving the approved relative order of the signature page, Schedule 2, Schedule 1 and the fixed Blueprint.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The hypercare response and restoration commitments apply to severity 1 incidents, but the draft defines no severity classification. The parties could dispute whether a particular incident triggers those commitments.",
+          "evidence": "Clause 6.2 specifies a four-hour response and one-business-day restoration for severity 1; the compliance notes acknowledge that no severity classification scheme is defined.",
+          "location": "6",
+          "remediation": "Obtain and document an objective severity 1 definition and incident classification procedure, retaining the agreed response and restoration periods and using written variation if required.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "Deletion is required at the end of the test retention window, but neither its duration nor its start is defined. The parties cannot determine when deletion is due.",
+          "evidence": "Clause 10.2 refers to a test retention window; the compliance notes state that its length is not supplied.",
+          "location": "10",
+          "remediation": "Obtain an approved synthetic retention duration and start event, then state them in the SOW and align the deletion and audit-event requirements with that window.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+          "evidence": "Deterministic Scenario B commercial consistency check.",
+          "location": "9",
+          "remediation": "State the fixed general cap as USD 480,000 without any formula.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+          "evidence": "Deterministic Scenario B commercial consistency check.",
+          "location": "5",
+          "remediation": "State the single Final Acceptance start point for both periods.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+          "evidence": "Deterministic Scenario B commercial consistency check.",
+          "location": "5",
+          "remediation": "State that Final Acceptance is not conditional on warranty start or payment.",
+          "severity": "high",
+          "target_node": "legal"
+        }
+      ],
+      "findings_count": 8,
+      "five_statuses": {
+        "audit_execution_status": "PASS",
+        "candidate_acceptance_status": "REJECTED",
+        "document_quality_status": "FAIL",
+        "human_approval_status": "NOT_REQUESTED",
+        "publication_eligibility": "NOT_ELIGIBLE"
+      },
+      "generation_call": {
+        "completion_tokens": 23209,
+        "cost_usd": 0.56356,
+        "model": "claude-opus-5-5",
+        "prompt_tokens": 24845,
+        "provider": "anthropic"
+      },
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "number": 2,
+      "parent_number": 1,
+      "quality_score": 0.0,
+      "raw_quality_score": 0.52,
+      "reason": "a protected term was not preserved",
+      "snapshot_digest": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+      "standalone_acceptance": null,
+      "status": "rejected"
+    }
+  ],
+  "run_id": "run-scenario-b-live-001",
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "settings": {
+    "critic_model": "gpt-6.1-terra",
+    "critic_provider": "openai",
+    "dry_run_integrations": true,
+    "embedding_model": "text-embedding-3-small",
+    "embedding_provider": "openai",
+    "fast_model": "claude-haiku-5-5",
+    "legal_model": "claude-opus-5-5",
+    "llm_provider": "anthropic",
+    "max_retries": 1,
+    "max_tokens": 4096,
+    "publication_mode": "dry_run",
+    "reasoning_model": "claude-sonnet-5-5",
+    "resolved_critic_provider": "openai",
+    "resolved_llm_provider": "anthropic",
+    "session_budget_usd": 5.0,
+    "state_store_url": "sqlite:////root/projects/SOWSprint/data/scenario_b_live/runs.db"
+  },
+  "started_at_utc": "2026-12-25T15:06:41.034634+00:00",
+  "status": "halted",
+  "workspace": {}
+}

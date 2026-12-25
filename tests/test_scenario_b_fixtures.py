@@ -334,3 +334,176 @@ def test_scenario_b_identifiers_and_fixtures_do_not_reference_scenario_a(
         lowered = path.read_text(encoding="utf-8").lower()
         assert "scenario-a" not in lowered
         assert "scenario_a" not in lowered
+
+
+# --------------------------------------------------------------------------------------
+# (h) Phase 5.12B — B2/B3/B4 data fixes and B5 semantic evidence
+# --------------------------------------------------------------------------------------
+
+
+def test_evidence_corpus_has_distinct_support_sources_for_every_required_topic(
+    scenario: dict,
+) -> None:
+    manifest = scenario["evidence"]
+    roles = {source["role"] for source in manifest["sources"]}
+    for required in (
+        "warranty",
+        "service_levels",
+        "acceptance_procedure",
+        "commercial_terms",
+        "payment_schedule",
+        "intellectual_property",
+        "termination",
+        "confidentiality",
+        "governance",
+    ):
+        assert required in roles, f"missing distinct evidence source role {required}"
+    assert len(manifest["sources"]) >= 14
+    assert all(source["is_real_legal_opinion"] is False for source in manifest["sources"])
+    assert len(scenario["confirmations"]["confirmations"]) == 5
+    for source in manifest["sources"]:
+        if source["role"] in sb.REQUIRED_CONFIRMATION_ROLES:
+            assert source["confirmation_id"]
+        else:
+            assert source["confirmation_id"] == ""
+            assert source["evidence_only"] is True
+    semantic = scenario["semantic_support"]
+    assert semantic["semantic_verification_version"]
+    assert semantic["grounding_formula"].startswith("compute_grounding")
+    assert {entry["number"] for entry in semantic["clauses"]} == {
+        "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15",
+        "16", "17",
+    }
+    assert all(claim["material"] is True for claim in semantic["claims"])
+    assert all(claim["supporting_chunk_ids"] for claim in semantic["claims"])
+
+
+def test_liability_cap_is_one_fixed_480000_without_a_fees_formula(scenario: dict) -> None:
+    commercial = scenario["commercial"]
+    assert commercial["liability"]["general_cap_usd"] == 480000.0
+    assert commercial["liability"]["cap_basis"] == (
+        "Fixed general cap of USD 480,000 recorded in synthetic confirmation CONF-B-LIABILITY-CAP."
+    )
+    for artifact_key in ("parent_artifact", "candidate_artifact"):
+        clause9 = next(
+            clause
+            for clause in scenario[artifact_key]["document"]["clauses"]
+            if clause["number"] == "9"
+        )
+        body = clause9["body"]
+        assert "fixed at USD 480,000" in body
+        assert "100%" not in body
+        assert "twelve months" not in body
+        assert "preceding the claim" not in body
+    chunk = (
+        sb.scenario_b_dir() / "synthetic-sources" / "SYN-LIABILITY-CAP-01.md"
+    ).read_text(encoding="utf-8")
+    assert "100% of fees" not in chunk
+    assert "twelve months preceding" not in chunk
+
+
+def test_service_credits_are_removed_but_sla_obligations_remain(scenario: dict) -> None:
+    for artifact_key in ("parent_artifact", "candidate_artifact"):
+        clause6 = next(
+            clause
+            for clause in scenario[artifact_key]["document"]["clauses"]
+            if clause["number"] == "6"
+        )
+        body = clause6["body"].lower()
+        assert "no monetary service credits" in body
+        assert "no separate monthly run fee" in body
+        assert "10%" not in body
+        assert "99.0% availability" in body
+        assert "4-hour response" in body
+        assert "1-business-day restoration" in body
+        assert "defect-remediation" in body
+    commercial = scenario["commercial"]
+    assert "no monetary service credits" in commercial["service_credits"].lower()
+    assert "no separate monthly run fee" in commercial["service_credits"].lower()
+
+
+def test_hypercare_and_warranty_have_one_final_acceptance_start_point(scenario: dict) -> None:
+    commercial = scenario["commercial"]
+    assert commercial["hypercare_days"] == 30
+    assert commercial["hypercare_start"] == "Final Acceptance"
+    assert commercial["warranty_days"] == 90
+    assert commercial["warranty_start"] == "Final Acceptance"
+    assert "Final Acceptance" in commercial["acceptance_process"]
+    assert "Final Acceptance" in commercial["final_acceptance_definition"]
+    assert "start of the 90-day warranty" not in commercial["payments"][-1]["trigger"]
+    for artifact_key in ("parent_artifact", "candidate_artifact"):
+        clauses = {
+            clause["number"]: clause["body"]
+            for clause in scenario[artifact_key]["document"]["clauses"]
+        }
+        assert "Final Acceptance" in clauses["5"]
+        assert "Intermediate milestone acceptance does not start" in clauses["5"]
+        assert "not conditional on the start of the warranty" in clauses["5"]
+        assert "Hypercare starts on Final Acceptance" in clauses["6"]
+        assert "30 calendar days" in clauses["6"]
+        assert "90 calendar days from Final Acceptance" in clauses["8"]
+        assert "intermediate milestone acceptance does not start" in clauses["8"]
+    findings = sb.scenario_b_consistency_findings(
+        scenario["candidate_artifact"]["document"], commercial
+    )
+    assert findings == []
+
+
+def test_existing_but_substantively_irrelevant_citation_is_rejected(scenario: dict) -> None:
+    """B5 negative test: an id that exists in evidence is not automatically evidence.
+
+    The grounding formula (existence only) is deliberately unchanged; the separate semantic
+    verifier rejects the warranty clause citing the liability-cap chunk.
+    """
+    document = copy.deepcopy(scenario["candidate_artifact"]["document"])
+    clause8 = next(clause for clause in document["clauses"] if clause["number"] == "8")
+    clause8["citations"] = ["SYN-LIABILITY-CAP-01-C1"]
+    errors = sb.validate_semantic_support(
+        document, scenario["semantic_support"], scenario["evidence"]
+    )
+    assert errors
+    assert any("SYN-LIABILITY-CAP-01-C1" in error for error in errors)
+    assert any("substantively irrelevant" in error for error in errors)
+    report = sb.semantic_verification_report(
+        document, scenario["semantic_support"], scenario["evidence"]
+    )
+    assert report["ok"] is False
+    # Grounding existence still counts the existing id, proving the two checks are separate.
+    from sowsprint.models import SOWDocument, compute_grounding
+
+    assert compute_grounding(SOWDocument.model_validate(document)).ratio == 1.0
+
+
+def test_controlled_live_config_is_separate_versioned_and_test_only(scenario: dict) -> None:
+    config = scenario["live_config"]
+    assert config["live_config_id"] == sb.LIVE_CONFIG_ID
+    assert config["live_config_version"] == sb.LIVE_CONFIG_VERSION
+    assert config["execution_mode"] == "controlled_live"
+    boundary = config["offline_fixture_boundary"]
+    assert boundary["allows_live_generation"] is False
+    assert boundary["allows_real_critic_audit"] is False
+    assert boundary["allows_network"] is False
+    assert boundary["mock_audit_is_valid_live_evidence"] is False
+    assert config["live_authorisation"]["external_writes"] == 0
+    assert config["live_authorisation"]["additional_cap_usd"] == 5.0
+    assert config["live_authorisation"]["overall_remaining_usd"] == 10.240603
+    assert config["models"]["legal"]["model"] == "claude-opus-5-5"
+    assert config["models"]["critic"]["model"] == "gpt-6.1-terra"
+    assert config["models"]["critic"]["provider"] == "openai"
+    assert config["run"]["run_id"] == sb.LIVE_RUN_ID
+    assert config["run"]["run_id"] != sb.RUN_ID
+    assert config["run"]["private_run_store"] is True
+    assert config["allowance"]["full_generations"] == 1
+    assert config["allowance"]["second_full_regeneration_allowed"] is False
+    assert "sow-revision-2-candidate.json" in config["excluded_from_generator_and_critic"]
+    assert config["dry_run_tool_plan"]["planned_calls"] == 19
+    assert (
+        sb.validate_live_config(
+            config,
+            blueprint_fixture=scenario["blueprint"],
+            commercial=scenario["commercial"],
+            test_plan=scenario["test_plan"],
+            semantic_matrix=scenario["semantic_support"],
+        )
+        == []
+    )

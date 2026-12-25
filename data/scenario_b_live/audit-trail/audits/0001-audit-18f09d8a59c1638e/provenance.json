@@ -1,0 +1,69 @@
+{
+  "attempt": 1,
+  "audit_entry_id": "0001-audit-18f09d8a59c1638e",
+  "audit_id": "audit-18f09d8a59c1638e",
+  "blueprint_sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+  "calibration_sha256": "804637730b060b131079f824d71c24134155a6ca8b58a5d568a1b8fb7a60d2d5",
+  "cost": {
+    "cached_tokens": 0,
+    "completion_tokens": 2667,
+    "cost_usd": 0.039492,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 26157,
+    "provider": "openai"
+  },
+  "created_at_utc": "2026-12-25T15:10:15.218141+00:00",
+  "critic_request_sha256": "d9407836b78bcf8a64a4041cf8d6995644ad6d4aa76d5932fa62f82437ab3b02",
+  "deterministic_checks_sha256": "7282ed8ad669061f35b4aa0a5b50f8d884229d028a431c138dfc65c52ea3b370",
+  "evidence_block_sha256": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e",
+  "files": {
+    "blueprint.json": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+    "calibration.json": "804637730b060b131079f824d71c24134155a6ca8b58a5d568a1b8fb7a60d2d5",
+    "critic-request.json": "d9407836b78bcf8a64a4041cf8d6995644ad6d4aa76d5932fa62f82437ab3b02",
+    "deterministic-checks.json": "7282ed8ad669061f35b4aa0a5b50f8d884229d028a431c138dfc65c52ea3b370",
+    "evidence-block.txt": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e",
+    "final-verdict.json": "673818674a06d2508251cd40f88da4467f5d4a470d35e00de1ade08e44b13d3c",
+    "input-document.json": "ca651dc1b2179ad4c215b6f0d3cbea6bd62d585b8e17366ff5940ecc7a3bdf99",
+    "parsed-response.json": "f9a1ceb938032dd186507a66932f5c100c3699824564187dad867e61ff6ed67b",
+    "raw-response.txt": "764114313235aaf24a8d23995075afcec3de24bb1e140a3a1eae551510b76f95",
+    "template-rules.json": "2c39a023ba9d85274bda420a4ea47623ef798d9e973ae8f06d5fba44897706c4"
+  },
+  "final_verdict_sha256": "673818674a06d2508251cd40f88da4467f5d4a470d35e00de1ade08e44b13d3c",
+  "identifiers": {
+    "audit_id": "audit-18f09d8a59c1638e",
+    "completion_tokens": 2667,
+    "configured_provider": "openai",
+    "cost_usd": 0.039492,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 26157,
+    "provider": "openai",
+    "revision": 1,
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase512b-live-001",
+    "snapshot_hash": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+    "used_provider": "openai"
+  },
+  "immutable": true,
+  "input_document_sha256": "ca651dc1b2179ad4c215b6f0d3cbea6bd62d585b8e17366ff5940ecc7a3bdf99",
+  "parsed_response_sha256": "f9a1ceb938032dd186507a66932f5c100c3699824564187dad867e61ff6ed67b",
+  "provenance": {
+    "critic_request_sha256": "d537ec3fa2aa80259f141bc65ecb11bab05f112b03326e212dd6a6d984d21992",
+    "generator": {
+      "completion_tokens": 23209,
+      "model": "claude-opus-5-5",
+      "prompt_tokens": 24845,
+      "provider": "anthropic",
+      "request_sha256": "c0223fad152b9a3d4913db9c530c51aded6761853f550fcfb8e270ad8c61acfc"
+    },
+    "input_document_sha256": "88b49c6b130a676817f72b76cefb53d075c12e687da375051d8e12fc1de44c02",
+    "live_path": "legal generation + real Critic audit + deterministic Scenario B checks",
+    "no_expected_verdict": true,
+    "no_reference_sow": true,
+    "raw_response_sha256": "764114313235aaf24a8d23995075afcec3de24bb1e140a3a1eae551510b76f95"
+  },
+  "raw_response_sha256": "764114313235aaf24a8d23995075afcec3de24bb1e140a3a1eae551510b76f95",
+  "revision_number": 1,
+  "run_id": "run-scenario-b-live-001",
+  "sequence": 1,
+  "snapshot_digest": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7"
+}

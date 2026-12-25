@@ -36,7 +36,7 @@
       "Synthetic Jira TEST ONLY project placeholder (no real project).",
       "Synthetic Notion TEST ONLY parent-page placeholder (no real page).",
       "Synthetic identity provider for test users only.",
-      "Synthetic evidence corpus with ten labelled chunk ids."
+      "Synthetic evidence corpus with labelled chunk ids and a semantic support matrix."
     ],
     "target_users": [
       "Synthetic operations administrator",

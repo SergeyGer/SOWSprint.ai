@@ -1,0 +1,87 @@
+{
+  "phase": "5.12A",
+  "run_id": "run-0627ffc6a2ac",
+  "candidate_revision": 7,
+  "final_status": "candidate_prepared_not_audited",
+  "working_revision": 1,
+  "revision_1_is_working": true,
+  "candidate_persisted": false,
+  "candidate_accepted": false,
+  "revision_7_audited": false,
+  "revision_7_working": false,
+  "historical_revisions_1_6_unchanged": true,
+  "historical_artifacts_unchanged": true,
+  "human_approval_status": "NOT_REQUESTED",
+  "publication_eligibility": "NOT_ELIGIBLE",
+  "budget": {
+    "phase_5_12a_spend_usd": 0.0,
+    "paid_calls": 0,
+    "live_calls": 0,
+    "network_calls": 0,
+    "deterministic_preparation_cost_usd": 0.0
+  },
+  "blueprint_identity": {
+    "blueprint_id": "TECH-BLUEPRINT-DEMO-FIN-001",
+    "blueprint_version": "1.2",
+    "blueprint_sha256": "e12a4ba715a473cdbbe0d675cd151d8bc0e59f36f86ca3f5f72e774bed4044fb",
+    "previous_blueprint_version": "1.1",
+    "previous_blueprint_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+    "baseline_blueprint_version": "1.0",
+    "baseline_blueprint_sha256": "e456fe3bc03d8830156e1df0f9c29433f69f233b5b76b93ad283a4a7b91818b2"
+  },
+  "blueprint_version_history": [
+    {
+      "version": "1.0",
+      "sha256": "e456fe3bc03d8830156e1df0f9c29433f69f233b5b76b93ad283a4a7b91818b2",
+      "recorded_in": "Phase 5.10 Technical Blueprint baseline",
+      "status": "superseded; preserved for history"
+    },
+    {
+      "version": "1.1",
+      "sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+      "recorded_in": "Phase 5.11 Revision 6 Schedule 6",
+      "status": "superseded by version 1.2; preserved for history"
+    }
+  ],
+  "blueprint_change_history": [
+    {
+      "version": "1.2",
+      "phase": "5.12A",
+      "prior_version": "1.1",
+      "prior_sha256": "7b10647dc237bb28ea76fe2e12e688414f4ccb2685cd2b9b463f79ca2a8895ae",
+      "owner_decisions": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "changes": [
+        "Definition of Done: removed the mandatory product-owner acceptance item from technical story-completion criteria and moved product-owner acceptance to milestone business acceptance under Clause 6; the five objective technical criteria remain mandatory.",
+        "REL-3: confirmed the 99.5% monthly availability target as mandatory for this synthetic demonstration, removed preliminary/renewed-confirmation wording and recorded the confirmed service credits.",
+        "Non-functional requirements: availability changed from a proposed/pending target to the confirmed mandatory 99.5% monthly target.",
+        "Solution overview: the only remaining open input is the AI Act risk classification; the liability caps, availability target and service credits are confirmed for the synthetic demonstration with legal review of the caps pending."
+      ]
+    }
+  ],
+  "pdf": {
+    "path": "docs/fin-509/phase5.12a-revision-7-candidate.pdf",
+    "pages": 41,
+    "sha256": "d172a58a3a03c9ac8ef363a5f3f5354afacce74c95353a7569e32a5fbc4a1acd",
+    "status_note": "REVISION 7 CANDIDATE — PHASE 5.12A DETERMINISTIC PREPARATION — NOT AUDITED — NOT ACCEPTED — NOT WORKING — NOT FOR PUBLICATION · Working revision remains Revision 1",
+    "schedules_rendered": 6,
+    "all_appendices_checked": true
+  },
+  "document_sha256": "1e87f893f9c67c9ae12ecef8aece49f9a38ae9f83170727a347bc4b9755435ce",
+  "all_deterministic_checks_passed": true,
+  "artifacts": {
+    "candidate_json": "docs/fin-509/phase5.12a-revision-7-candidate.json",
+    "candidate_pdf": "docs/fin-509/phase5.12a-revision-7-candidate.pdf",
+    "blueprint": "docs/fin-509/phase5.12a-blueprint-v1.2.json",
+    "owner_decisions": "docs/fin-509/phase5.12a-owner-decisions.json",
+    "owner_decisions_markdown": "docs/fin-509/phase5.12a-owner-decisions.md",
+    "diff": "docs/fin-509/phase5.12a-revision-7-diff.md",
+    "commercial_integrity": "docs/fin-509/phase5.12a-commercial-integrity.json",
+    "findings_matrix": "docs/fin-509/phase5.12a-findings-matrix.md",
+    "final_state": "docs/fin-509/phase5.12a-final-state.json"
+  },
+  "created_at_utc": "2026-12-25T14:51:26.001194+00:00"
+}
