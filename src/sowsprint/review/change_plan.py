@@ -30,7 +30,19 @@ FORBIDDEN_CLAUSE_SET = frozenset(FORBIDDEN_CLAUSES)
 
 PAYMENT_TRIGGER_FIELD = "payment_schedule[*].trigger"
 ACCEPTANCE_PROCESS_FIELD = "acceptance_process"
+INTELLECTUAL_PROPERTY_FIELD = "intellectual_property"
+TERMINATION_FIELD = "termination"
 PAYMENT_TRIGGER_CLAUSES = frozenset({"3", "4", "6"})
+
+#: Structured fields that mirror a clause. A stored answer covering the clause authorises an edit of the
+#: corresponding summary field as well as the main clause text (the 8th decision authorises clauses 20/23 and
+#: their summaries; the Clause 6 answer authorises acceptance_process).
+STRUCTURED_FIELD_CLAUSES: dict[str, str] = {
+    ACCEPTANCE_PROCESS_FIELD: "6",
+    INTELLECTUAL_PROPERTY_FIELD: "20",
+    TERMINATION_FIELD: "23",
+}
+STRUCTURED_FIELD_TARGETS = frozenset(STRUCTURED_FIELD_CLAUSES)
 
 #: Target ids the Legal model may use in ``RepairProposal`` for structured fields rather than clauses.
 ACCEPTANCE_PROCESS_TARGET = "acceptance_process"
@@ -47,7 +59,16 @@ _TRIGGER_ANSWER = re.compile(
 
 _IGNORED_DOCUMENT_FIELDS = frozenset({"revision", "generated_at", "retrieved_evidence_ids"})
 _ALLOWED_DOCUMENT_FIELDS = frozenset(
-    {"clauses", "payment_schedule", "acceptance_process", "schedules", "total_value_usd", "currency"}
+    {
+        "clauses",
+        "payment_schedule",
+        "acceptance_process",
+        "intellectual_property",
+        "termination",
+        "schedules",
+        "total_value_usd",
+        "currency",
+    }
 )
 
 
@@ -91,9 +112,9 @@ def _request_record(request: ClarificationRequest) -> dict[str, Any]:
     schedules = location_schedule_refs(request.location)
     trigger_authorised = _request_authorises_payment_triggers(request)
     trigger_clauses = refs & PAYMENT_TRIGGER_CLAUSES if trigger_authorised else set()
-    fields: list[str] = []
-    if "6" in refs:
-        fields.append(ACCEPTANCE_PROCESS_FIELD)
+    fields: list[str] = [
+        field for field, clause in STRUCTURED_FIELD_CLAUSES.items() if clause in refs
+    ]
     if trigger_authorised:
         fields.append(PAYMENT_TRIGGER_FIELD)
     answer = str(request.answer or "")
@@ -176,12 +197,19 @@ def _schedule_is_price_or_payment_bearing(schedule: Any) -> bool:
     return scan(schedule)
 
 
+def _structured_fields_for_clauses(clauses: Iterable[str]) -> list[str]:
+    covered = {str(item) for item in clauses}
+    return [
+        field for field, clause in STRUCTURED_FIELD_CLAUSES.items() if clause in covered
+    ]
+
+
 def _allowed_fields_for(
     refs: set[str], *, trigger_allowed: bool, acceptance_allowed: bool
 ) -> list[str]:
-    fields: list[str] = []
-    if acceptance_allowed and "6" in refs:
-        fields.append(ACCEPTANCE_PROCESS_FIELD)
+    fields = _structured_fields_for_clauses(refs)
+    if not acceptance_allowed and ACCEPTANCE_PROCESS_FIELD in fields:
+        fields.remove(ACCEPTANCE_PROCESS_FIELD)
     if trigger_allowed and refs & PAYMENT_TRIGGER_CLAUSES:
         fields.append(PAYMENT_TRIGGER_FIELD)
     return fields
@@ -197,6 +225,8 @@ def _forbidden_changes(allowed_clauses: list[str]) -> list[str]:
         f"Do not change a commercial clause outside the allowed clauses ({allowed}) without a stored customer answer.",
         "Do not change payment_schedule except the trigger text of the allowed payment-trigger entries.",
         "Do not change acceptance_process unless the Clause 6 answer authorises it.",
+        "Do not change intellectual_property or termination unless an answer covering clause 20 or 23 authorises it.",
+        "Do not change the pro-rata calculation methodology or the 15-Business-Day termination-for-convenience notice.",
         "Do not change schedules other than the schedules named by a stored answer (in this plan: allowed_schedules).",
         "Do not invent, paraphrase, extend or infer a customer answer; use only the stored verbatim answers referenced here.",
     ]
@@ -271,10 +301,13 @@ def build_change_plan(
     for record in answers:
         record["allowed_clauses"] = _sort_numbers(set(record["allowed_clauses"]) & allowed_clause_set)
         record["allowed_schedules"] = _sort_numbers(set(record["allowed_schedules"]) & allowed_schedule_set)
+        record["allowed_fields"] = _structured_fields_for_clauses(record["allowed_clauses"])
+        if record.get("payment_trigger_allowed"):
+            record["allowed_fields"].append(PAYMENT_TRIGGER_FIELD)
     acceptance_allowed = "6" in allowed_clause_set
-    allowed_fields: list[str] = []
-    if acceptance_allowed:
-        allowed_fields.append(ACCEPTANCE_PROCESS_FIELD)
+    intellectual_property_allowed = "20" in allowed_clause_set
+    termination_allowed = "23" in allowed_clause_set
+    allowed_fields: list[str] = _structured_fields_for_clauses(allowed_clause_set)
     if trigger_authorised:
         allowed_fields.append(PAYMENT_TRIGGER_FIELD)
 
@@ -477,6 +510,8 @@ def build_change_plan(
         "allowed_fields": allowed_fields,
         "allowed_structured_fields": allowed_fields,
         "acceptance_process_allowed": acceptance_allowed,
+        "intellectual_property_allowed": intellectual_property_allowed,
+        "termination_allowed": termination_allowed,
         "payment_trigger_allowed": trigger_authorised,
         "allowed_payment_trigger_clauses": allowed_trigger_clauses,
         "allowed_payment_trigger_indices": allowed_trigger_indices,
@@ -638,9 +673,10 @@ def render_change_instruction(plan: Mapping[str, Any]) -> str:
     lines.append("- " + (", ".join(locked) if locked else "(none)"))
     lines += [
         "",
-        "For structured fields use the exact target ids: `acceptance_process` and, when allowed, "
-        "`payment_schedule[<index>].trigger` (zero-based index). For clause edits use the base clause number "
-        "from Allowed clauses. Any other target id is rejected before the audit.",
+        "For structured fields use the exact target ids: `acceptance_process`, "
+        "`intellectual_property`, `termination` and, when allowed, `payment_schedule[<index>].trigger` "
+        "(zero-based index). For clause edits use the base clause number from Allowed clauses. Any other "
+        "target id is rejected before the audit.",
     ]
     return "\n".join(lines)
 
@@ -690,6 +726,15 @@ def _acceptance_process_allowed(plan: Mapping[str, Any], allowed_clauses: set[st
     if "acceptance_process_allowed" in plan:
         return bool(plan.get("acceptance_process_allowed"))
     return ACCEPTANCE_PROCESS_FIELD in _allowed_field_set(plan) or "6" in allowed_clauses
+
+
+def _structured_field_allowed(plan: Mapping[str, Any], allowed_clauses: set[str], field: str) -> bool:
+    flag = f"{field}_allowed"
+    if flag in plan:
+        return bool(plan.get(flag))
+    if field in _allowed_field_set(plan):
+        return True
+    return STRUCTURED_FIELD_CLAUSES.get(field, "") in allowed_clauses
 
 
 def _trigger_change_allowed(plan: Mapping[str, Any], allowed_clauses: set[str]) -> bool:
@@ -742,13 +787,118 @@ def _clause_changed(before: Mapping[str, Any], after: Mapping[str, Any]) -> bool
     return dict(before) != dict(after)
 
 
+def _text_and_commercial_payload(clause: Mapping[str, Any]) -> dict[str, Any]:
+    """Everything about a clause except its citation-reference list.
+
+    Citation-reference permission is deliberately separate from text-change permission (Phase 5.7, P0.3): a
+    verified citation id may be added/fixed even in a commercial clause whose body is protected from edits, but
+    only when every non-citation field (number, heading, body, lock flag, jurisdiction tags) is identical to the
+    parent.
+    """
+    return {key: value for key, value in dict(clause).items() if key != "citations"}
+
+
+def _citation_only_change(before: Mapping[str, Any], after: Mapping[str, Any]) -> bool:
+    if _text_and_commercial_payload(before) != _text_and_commercial_payload(after):
+        return False
+    return list(before.get("citations") or []) != list(after.get("citations") or [])
+
+
+def _normalised_text(value: object) -> str:
+    return " ".join(str(value or "").split()).casefold()
+
+
+def _protected_pro_rata_reasons(
+    parent: Mapping[str, Any], candidate: Mapping[str, Any]
+) -> list[str]:
+    """Clause 23's pro-rata calculation methodology and convenience notice are protected terms.
+
+    The 8th customer decision authorises the rights/payment consequences of a pro-rata termination payment,
+    but expressly keeps the existing pro-rata calculation methodology and payment structure unchanged.
+    """
+    def clause_body(document: Mapping[str, Any], number: str) -> str:
+        return str(_clause_map(document).get(number, {}).get("body") or "")
+
+    parent_body = clause_body(parent, "23")
+    candidate_body = clause_body(candidate, "23")
+    if not parent_body:
+        return []
+    reasons: list[str] = []
+    parent_normalised = _normalised_text(parent_body)
+    candidate_normalised = _normalised_text(candidate_body)
+    # Keep the calculation's substance fixed without freezing harmless rewording: the basis (story points
+    # meeting Acceptance Criteria / total story points) and the fee multiplication must still be present.
+    methodology_terms: tuple[tuple[str, tuple[str, ...]], ...] = (
+        ("pro-rata basis", ("pro-rata", "pro rata")),
+        ("story-point basis", ("story points",)),
+        ("acceptance-criteria condition", ("acceptance criteria",)),
+        ("total-story-point denominator", ("total story points",)),
+        ("fee calculation", ("divided by", "multiplied by", "multiplying")),
+        ("milestone fee", ("milestone's fee", "milestone fee")),
+    )
+    for label, phrases in methodology_terms:
+        if any(phrase in parent_normalised for phrase in phrases) and not any(
+            phrase in candidate_normalised for phrase in phrases
+        ):
+            reasons.append(f"the pro-rata calculation methodology ({label}) in clause 23 was changed")
+    if "15 business days" in parent_normalised and "15 business days" not in candidate_normalised:
+        reasons.append("the 15-Business-Day termination-for-convenience notice in clause 23 was changed")
+    return reasons
+
+
+def _citation_change_reasons(
+    number: str,
+    before: Mapping[str, Any],
+    after: Mapping[str, Any],
+    candidate_document: Mapping[str, Any],
+    evidence: str,
+) -> list[str]:
+    """Validate a citation-only clause change: approved corpus + substantive support, otherwise reject.
+
+    The grounding formula and the support criteria are the caller's existing ones (``validate_citation_edit``);
+    this function only decides whether the citation-reference permission applies.
+    """
+    reasons: list[str] = []
+    citations = [str(item) for item in (after.get("citations") or [])]
+    if not citations:
+        return ["citation-only change would remove every citation"]
+    known = {str(item) for item in (candidate_document.get("retrieved_evidence_ids") or [])}
+    unknown = [item for item in citations if item not in known]
+    if unknown:
+        reasons.append("source id(s) not in the retrieved approved corpus: " + ", ".join(unknown))
+    if not str(evidence or "").strip():
+        reasons.append("no evidence block was supplied to verify the citation support")
+        return reasons
+    from .citations import CitationEdit, parse_evidence, validate_citation_edit
+
+    sources = parse_evidence(evidence)
+    verdict = validate_citation_edit(
+        dict(candidate_document),
+        CitationEdit(
+            finding_id=f"citation-clause-{number}",
+            target_clause_id=number,
+            claim_text=str(after.get("body") or ""),
+            source_ids=tuple(citations),
+            support_text="",
+        ),
+        sources,
+    )
+    if not verdict.verified:
+        reasons.append(verdict.reason)
+    return reasons
+
+
 def _payment_item_other_fields_changed(before: Mapping[str, Any], after: Mapping[str, Any]) -> list[str]:
     keys = (set(before) | set(after)) - {"trigger"}
     return sorted(key for key in keys if before.get(key) != after.get(key))
 
 
 def validate_targeted_changes(
-    parent_doc: Mapping[str, Any], candidate_doc: Mapping[str, Any], plan: Mapping[str, Any]
+    parent_doc: Mapping[str, Any],
+    candidate_doc: Mapping[str, Any],
+    plan: Mapping[str, Any],
+    *,
+    evidence: str = "",
 ) -> dict[str, Any]:
     """Validate a candidate against the authoritative plan.
 
@@ -802,6 +952,8 @@ def validate_targeted_changes(
     changed_commercial: list[str] = []
     non_commercial_changes: list[str] = []
     locked_changed: list[str] = []
+    citation_only_changes: list[str] = []
+    invalid_citation_changes: list[str] = []
     for number in _sort_numbers(set(parent_clauses) | set(candidate_clauses)):
         before = parent_clauses.get(number)
         after = candidate_clauses.get(number)
@@ -809,11 +961,25 @@ def validate_targeted_changes(
             continue
         if not _clause_changed(before, after):
             continue
-        changed_clauses.append(number)
         if before.get("locked") or after.get("locked"):
+            changed_clauses.append(number)
             locked_changed.append(number)
             add("locked_clause_changed", f"locked clause {number} changed", clause=number)
             continue
+        if _citation_only_change(before, after):
+            citation_reasons = _citation_change_reasons(number, before, after, candidate, evidence)
+            if citation_reasons:
+                invalid_citation_changes.append(number)
+                for reason in citation_reasons:
+                    add(
+                        "invalid_citation_reference",
+                        f"clause {number} citation change is not permitted: {reason}",
+                        clause=number,
+                    )
+            else:
+                citation_only_changes.append(number)
+            continue
+        changed_clauses.append(number)
         if number in forbidden_clauses:
             add(
                 "forbidden_clause_changed",
@@ -899,6 +1065,29 @@ def validate_targeted_changes(
                 field="acceptance_process",
             )
 
+    structured_authorisation: dict[str, dict[str, bool]] = {}
+    for field in (INTELLECTUAL_PROPERTY_FIELD, TERMINATION_FIELD):
+        intact = parent.get(field, "<absent>") == candidate.get(field, "<absent>")
+        authorised = False
+        if not intact:
+            if _structured_field_allowed(plan, allowed_clauses, field):
+                authorised = True
+            else:
+                clause = STRUCTURED_FIELD_CLAUSES[field]
+                add(
+                    f"unauthorised_{field}_changed",
+                    f"{field} changed without an answered clause {clause} question",
+                    field=field,
+                )
+        structured_authorisation[field] = {
+            "intact": bool(intact),
+            "authorised": bool(authorised),
+        }
+
+    pro_rata_reasons = _protected_pro_rata_reasons(parent, candidate)
+    for reason in pro_rata_reasons:
+        add("protected_pro_rata_methodology_changed", reason, field="clause 23")
+
     # Schedules: only the schedules named by an answered question may change; all others stay byte-identical.
     parent_schedules = list(parent.get("schedules") or [])
     candidate_schedules = list(candidate.get("schedules") or [])
@@ -970,6 +1159,8 @@ def validate_targeted_changes(
         ),
         "changed_non_commercial_clauses": _sort_numbers(non_commercial_changes),
         "changed_locked_clauses": _sort_numbers(locked_changed),
+        "citation_only_changes": _sort_numbers(citation_only_changes),
+        "invalid_citation_changes": _sort_numbers(invalid_citation_changes),
         "payment_schedule_changed": payment_schedule_changed,
         "payment_schedule_intact": not payment_schedule_changed,
         "payment_trigger_changes": payment_trigger_changes,
@@ -979,6 +1170,12 @@ def validate_targeted_changes(
         ),
         "acceptance_process_intact": acceptance_process_intact,
         "acceptance_process_authorised": acceptance_process_authorised,
+        "intellectual_property_intact": structured_authorisation[INTELLECTUAL_PROPERTY_FIELD]["intact"],
+        "intellectual_property_authorised": structured_authorisation[INTELLECTUAL_PROPERTY_FIELD]["authorised"],
+        "termination_intact": structured_authorisation[TERMINATION_FIELD]["intact"],
+        "termination_authorised": structured_authorisation[TERMINATION_FIELD]["authorised"],
+        "protected_pro_rata_methodology_intact": not pro_rata_reasons,
+        "protected_pro_rata_methodology_reasons": pro_rata_reasons,
         "changed_schedules": _sort_numbers(changed_schedules),
         "total_value_intact": total_intact,
         "currency_intact": currency_intact,
@@ -990,8 +1187,11 @@ __all__ = [
     "ACCEPTANCE_PROCESS_FIELD",
     "ACCEPTANCE_PROCESS_TARGET",
     "FORBIDDEN_CLAUSES",
+    "INTELLECTUAL_PROPERTY_FIELD",
     "PAYMENT_TRIGGER_CLAUSES",
     "PAYMENT_TRIGGER_FIELD",
+    "STRUCTURED_FIELD_CLAUSES",
+    "TERMINATION_FIELD",
     "build_change_plan",
     "build_change_plan_for_run",
     "build_targeted_change_plan",
@@ -1018,6 +1218,8 @@ def parse_target_id(target_id: str) -> dict[str, Any] | None:
         return None
     if text == ACCEPTANCE_PROCESS_TARGET:
         return {"kind": "acceptance_process", "target": text}
+    if text in STRUCTURED_FIELD_TARGETS:
+        return {"kind": text, "target": text}
     match = _PAYMENT_TRIGGER_TARGET_RE.match(text)
     if match:
         return {
@@ -1060,6 +1262,11 @@ def target_authorised(
         if _acceptance_process_allowed(plan, allowed_clauses):
             return True, "ok"
         return False, "acceptance_process is not authorised by an answered Clause 6 question"
+    if kind in (INTELLECTUAL_PROPERTY_FIELD, TERMINATION_FIELD):
+        if _structured_field_allowed(plan, allowed_clauses, kind):
+            return True, "ok"
+        clause = STRUCTURED_FIELD_CLAUSES[kind]
+        return False, f"{kind} is not authorised by an answered clause {clause} question"
     if kind == "payment_trigger":
         if not _trigger_change_allowed(plan, allowed_clauses):
             return False, "payment trigger changes are not authorised"
@@ -1083,7 +1290,11 @@ def target_authorised(
 
 
 def commercial_terms_intact_for_plan(
-    parent_doc: Mapping[str, Any], candidate_doc: Mapping[str, Any], plan: Mapping[str, Any]
+    parent_doc: Mapping[str, Any],
+    candidate_doc: Mapping[str, Any],
+    plan: Mapping[str, Any],
+    *,
+    evidence: str = "",
 ) -> bool:
     """Candidate Acceptance's real commercial check, scoped to exactly the plan's authorisations.
 
@@ -1093,7 +1304,7 @@ def commercial_terms_intact_for_plan(
     """
     parent_doc = _as_dict(parent_doc)
     candidate_doc = _as_dict(candidate_doc)
-    validation = validate_targeted_changes(parent_doc, candidate_doc, plan)
+    validation = validate_targeted_changes(parent_doc, candidate_doc, plan, evidence=evidence)
     commercial = commercial_terms_report(parent_doc, candidate_doc)
     allowed_clauses = {str(item) for item in (plan.get("allowed_clauses") or [])}
     commercial_clauses_ok = all(

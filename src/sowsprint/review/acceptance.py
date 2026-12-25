@@ -135,18 +135,14 @@ def select_revision(
     parent keeps its own critique; a rejected candidate is not made current, but the caller can still store it in
     history with the decision's reason.
     """
-    fresh = (
-        isinstance(candidate_critique, dict)
-        and "passed" in candidate_critique
-        and "findings" in candidate_critique
-        and not bool(candidate_critique.get("degraded"))
-        and bool(str(candidate_critique.get("summary") or "").strip())
-    )
+    from .audit_status import audit_report_is_complete, is_audit_pass
+
+    fresh = audit_report_is_complete(candidate_critique)
     decision = evaluate_candidate(
         parent=list((parent_critique or {}).get("findings") or []),
         candidate=list((candidate_critique or {}).get("findings") or []),
         fresh_audit_complete=fresh,
-        audit_passed=bool((candidate_critique or {}).get("passed")) if fresh else False,
+        audit_passed=is_audit_pass(candidate_critique) if fresh else False,
         protected_terms_intact=protected_terms_intact,
         material_regression=material_regression,
         use_tracking=True,

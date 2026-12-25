@@ -1,0 +1,1718 @@
+{
+  "run_id": "run-0627ffc6a2ac",
+  "phase": "5.7B",
+  "generated_at": "2026-12-25T08:07:39.887486+00:00",
+  "authorisation": {
+    "additional_cap_usd": 2.0,
+    "embedding_reserve_floor_usd": 0.01,
+    "max_targeted_cycles": 1,
+    "max_repair_cycles": 1,
+    "fresh_full_audits": 1,
+    "dry_run_integrations": true,
+    "external_writes": 0,
+    "approval_publication_tools": "not called",
+    "full_regeneration": false,
+    "models": {
+      "legal": "claude-opus-5-5",
+      "legal_provider": "anthropic",
+      "critic": "gpt-6.1-terra",
+      "critic_provider": "openai",
+      "embedding": "text-embedding-3-small"
+    }
+  },
+  "settings": {
+    "llm_provider": "auto",
+    "resolved_llm_provider": "anthropic",
+    "reasoning_model": "claude-sonnet-5-5",
+    "fast_model": "claude-haiku-5-5",
+    "legal_model": "claude-opus-5-5",
+    "critic_model": "gpt-6.1-terra",
+    "critic_provider": "openai",
+    "resolved_critic_provider": "openai",
+    "dry_run_integrations": true,
+    "publication_mode": "dry_run",
+    "session_budget_usd": 1.99,
+    "max_retries": 4,
+    "max_critic_retries": 3,
+    "max_tokens": 4096,
+    "log_json": false,
+    "vector_backend": "qdrant",
+    "embedding_provider": "openai",
+    "resolved_embedding_provider": "openai",
+    "embedding_model": "text-embedding-3-small",
+    "embedding_dim": 1536,
+    "rerank_provider": "auto"
+  },
+  "baseline": {
+    "stored_revision_1_document_sha256": "4c00abccf9e82797aae6e4433d96cde6efc3312a59925b22b14e0b4813693ab8",
+    "stored_revision_1_audit_sha256": "3903e11b8db8dc34608dffea18af76e6aea2b3946d4093b0547a26eece2080e2",
+    "restored_document_sha256": "4c00abccf9e82797aae6e4433d96cde6efc3312a59925b22b14e0b4813693ab8",
+    "restored_audit_sha256": "3903e11b8db8dc34608dffea18af76e6aea2b3946d4093b0547a26eece2080e2",
+    "revision_1_document_sha256": "4c00abccf9e82797aae6e4433d96cde6efc3312a59925b22b14e0b4813693ab8",
+    "revision_1_audit_sha256": "3903e11b8db8dc34608dffea18af76e6aea2b3946d4093b0547a26eece2080e2",
+    "revision_1_snapshot_sha256": "d9fbbed1180ec8612d4042b20108786bc8f5ab91042811abc170b1031c0d12b4",
+    "revision_1_status": "audited",
+    "revision_1_reason": "",
+    "revision_1_parent_number": 0,
+    "revision_1_parent_digest": "",
+    "revision_1_created_at": "2026-12-23T15:12:59.970983Z",
+    "revision_2_document_sha256": "edd8992bc93996f85ca7cf889a66842316a51cfb22d76906f398908fd3d0f95f",
+    "revision_2_audit_sha256": "a669bf80a1f02522e1f9e42f72971354169e217371c64f05404338cebb9e0fc0",
+    "revision_2_snapshot_sha256": "abf17502428c0d2fd3169bddccdd42f67dc2a060075a76f3758f075b8b5899b6",
+    "revision_2_status": "rejected",
+    "revision_2_reason": "a protected term was not preserved",
+    "revision_2_parent_number": 0,
+    "revision_2_parent_digest": "d9fbbed1180ec8612d4042b20108786bc8f5ab91042811abc170b1031c0d12b4",
+    "revision_2_created_at": "2026-12-24T16:28:37.723222Z",
+    "revision_3_document_sha256": "450d40c62152294fe45705cda210d9ee6e9aa78862672c5fc6c77a8e0ad2130c",
+    "revision_3_audit_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "revision_3_snapshot_sha256": "5085ceca17715407e39643ce89125d5c2c73e73ad54313ed0c6277c98b52ce97",
+    "revision_3_status": "rejected",
+    "revision_3_reason": "no complete fresh audit of the candidate",
+    "revision_3_parent_number": 1,
+    "revision_3_parent_digest": "d9fbbed1180ec8612d4042b20108786bc8f5ab91042811abc170b1031c0d12b4",
+    "revision_3_created_at": "2026-12-25T06:54:11.751147Z",
+    "rev1_baseline": {
+      "source": "docs/fin-509/phase5.5-rev1-baseline.json",
+      "document_sha256": "4c00abccf9e82797aae6e4433d96cde6efc3312a59925b22b14e0b4813693ab8",
+      "audit_sha256": "3903e11b8db8dc34608dffea18af76e6aea2b3946d4093b0547a26eece2080e2"
+    },
+    "phase57_baseline": {
+      "captured_at": "2026-12-25T07:51:48.893031+00:00",
+      "latest_revision": 3,
+      "purpose": "Phase 5.7 pre-live baseline for Revision 1/2/3 (Revision 2 and 3 are rejected historical rows and must not change)",
+      "revisions": {
+        "1": {
+          "audit_id": "audit-f066654e7476edcb",
+          "audit_passed": 0,
+          "audit_sha256": "3903e11b8db8dc34608dffea18af76e6aea2b3946d4093b0547a26eece2080e2",
+          "created_at": "2026-12-23T15:12:59.970983Z",
+          "document_sha256": "4c00abccf9e82797aae6e4433d96cde6efc3312a59925b22b14e0b4813693ab8",
+          "mode": "dry_run",
+          "parent_digest": "",
+          "parent_number": 0,
+          "plan_hash": "243b5d85b640",
+          "reason": "",
+          "snapshot_hash": "d9fbbed1180ec8612d4042b20108786bc8f5ab91042811abc170b1031c0d12b4",
+          "status": "audited"
+        },
+        "2": {
+          "audit_id": "audit-8bf0ee366e7f082d",
+          "audit_passed": 0,
+          "audit_sha256": "a669bf80a1f02522e1f9e42f72971354169e217371c64f05404338cebb9e0fc0",
+          "created_at": "2026-12-24T16:28:37.723222Z",
+          "document_sha256": "edd8992bc93996f85ca7cf889a66842316a51cfb22d76906f398908fd3d0f95f",
+          "mode": "dry_run",
+          "parent_digest": "d9fbbed1180ec8612d4042b20108786bc8f5ab91042811abc170b1031c0d12b4",
+          "parent_number": 0,
+          "plan_hash": "243b5d85b640",
+          "reason": "a protected term was not preserved",
+          "snapshot_hash": "abf17502428c0d2fd3169bddccdd42f67dc2a060075a76f3758f075b8b5899b6",
+          "status": "rejected"
+        },
+        "3": {
+          "audit_id": "audit-486955cf345feb7f",
+          "audit_passed": null,
+          "audit_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "created_at": "2026-12-25T06:54:11.751147Z",
+          "document_sha256": "450d40c62152294fe45705cda210d9ee6e9aa78862672c5fc6c77a8e0ad2130c",
+          "mode": "dry_run",
+          "parent_digest": "d9fbbed1180ec8612d4042b20108786bc8f5ab91042811abc170b1031c0d12b4",
+          "parent_number": 1,
+          "plan_hash": "243b5d85b640",
+          "reason": "no complete fresh audit of the candidate",
+          "snapshot_hash": "5085ceca17715407e39643ce89125d5c2c73e73ad54313ed0c6277c98b52ce97",
+          "status": "rejected"
+        }
+      },
+      "run_id": "run-0627ffc6a2ac",
+      "working_revision": 1
+    },
+    "baseline_revision": 1,
+    "latest_revision": 3,
+    "working_revision": 1,
+    "revisions_2_and_3_rejected_and_unchanged": true
+  },
+  "answered_clarification_ids": [
+    "clar-2f49050f177f1b51",
+    "clar-323b50ff0748e6ea",
+    "clar-80d62c766a0c9674",
+    "clar-9bbfd39d702b5748",
+    "clar-ad69c1e5bea8c09c",
+    "clar-afed73dfe80e95a5",
+    "clar-cc97f81c4a5bbb0d",
+    "clar-cfe3a5c23ef78b56"
+  ],
+  "plan": {
+    "plan_id": "plan-02d002608b87c557",
+    "plan_hash": "02d002608b87c557",
+    "working_revision": 1,
+    "run_id": "run-0627ffc6a2ac",
+    "answers": 8,
+    "answer_matrix": [
+      {
+        "question_id": "clar-323b50ff0748e6ea",
+        "request_id": "clar-323b50ff0748e6ea",
+        "location": "6",
+        "source_revision": 1,
+        "status": "answered",
+        "answer_sha256": "a47cc2b45b99bf91b67d1a1fdb8b1719c11d95f1e1d011083fad7d87959125da",
+        "answer_excerpt": "Acceptance shall be assessed separately for each milestone against its agreed acceptance criteria and required deliverables.\n\nAll mandatory deliverables must have been supplied and all material acceptance criteria satisfied before the milestone can be accepted.\n\nTesting, pilot deployment, partial operational use or business use of an individual deliverable shall not, by itself, constitute acceptance of the entire milestone or trigger the corresponding milestone payment.\n\nAcceptance shall normall",
+        "allowed_clauses": [
+          "6"
+        ],
+        "allowed_fields": [
+          "acceptance_process"
+        ],
+        "payment_trigger_allowed": false
+      },
+      {
+        "question_id": "clar-9bbfd39d702b5748",
+        "request_id": "clar-9bbfd39d702b5748",
+        "location": "2, 13, 14; Schedule 2",
+        "source_revision": 1,
+        "status": "answered",
+        "answer_sha256": "e871bbecd6946184860aee5fe2e9aef3d77a1e9c9f6d7ab42e0b19a9302d1d83",
+        "answer_excerpt": "Both requirements shall be retained with clearly separated processing purposes and access controls.\n\nStandard analytics dashboards, operational reports, business-facing API responses and ordinary exports must contain aggregate information only and must prevent identification or reasonable re-identification of individual employees.\n\nData subject access requests shall be handled through a separate, restricted GDPR compliance workflow under the Customer's documented instructions.\n\nThis workflow may",
+        "allowed_clauses": [
+          "2",
+          "13",
+          "14"
+        ],
+        "allowed_fields": [],
+        "payment_trigger_allowed": false
+      },
+      {
+        "question_id": "clar-cfe3a5c23ef78b56",
+        "request_id": "clar-cfe3a5c23ef78b56",
+        "location": "20",
+        "source_revision": 1,
+        "status": "answered",
+        "answer_sha256": "bba164ddcd906c4b515100e3b2721d6aae64ce62650a9eec3fda8db83e8cbb11",
+        "answer_excerpt": "For all bespoke deliverables created specifically for this project, including source code, documentation, configurations and technical designs, the Customer shall receive exclusive, worldwide rights of use for the full duration of the applicable intellectual property rights, with no additional licence fees beyond the agreed contract price.\n\nThese rights shall include operation, reproduction, modification, adaptation, further development, distribution, maintenance, transfer and sublicensing to th",
+        "allowed_clauses": [
+          "20"
+        ],
+        "allowed_fields": [
+          "intellectual_property"
+        ],
+        "payment_trigger_allowed": false
+      },
+      {
+        "question_id": "clar-afed73dfe80e95a5",
+        "request_id": "clar-afed73dfe80e95a5",
+        "location": "19",
+        "source_revision": 1,
+        "status": "answered",
+        "answer_sha256": "c736b0c6b4fa1e29d0e17be350ebecc81ddc40ef3ba8b7f06315f4a5d0cfb5b8",
+        "answer_excerpt": "Confidential Information means all non-public information disclosed by either party in connection with the project that is identified as confidential or that a reasonable recipient would understand to be confidential given its nature or the circumstances of disclosure, regardless of whether it is marked as confidential.\n\nThis includes commercial terms, pricing, business processes, operational data, technical architecture, source code, security information, credentials, customer information, pers",
+        "allowed_clauses": [
+          "19"
+        ],
+        "allowed_fields": [],
+        "payment_trigger_allowed": false
+      },
+      {
+        "question_id": "clar-ad69c1e5bea8c09c",
+        "request_id": "clar-ad69c1e5bea8c09c",
+        "location": "3, 6 and payment_schedule",
+        "source_revision": 1,
+        "status": "answered",
+        "answer_sha256": "e7b010ad9f9e3632a7270e6d88ccc48f44416246d6fb607f0764af5ccf9bfd4b",
+        "answer_excerpt": "The Customer confirms that satisfaction of all material acceptance criteria and delivery of all mandatory deliverables are prerequisites for both explicit and contractual deemed acceptance of each milestone.\n\nCompletion and acceptance shall be separate events. Completion means that the Vendor has delivered the required work and demonstrated conformity with the agreed material acceptance criteria. Acceptance is the subsequent Customer decision or the outcome of the applicable deemed acceptance pr",
+        "allowed_clauses": [
+          "3",
+          "6"
+        ],
+        "allowed_fields": [
+          "acceptance_process",
+          "payment_schedule[*].trigger"
+        ],
+        "payment_trigger_allowed": true
+      },
+      {
+        "question_id": "clar-80d62c766a0c9674",
+        "request_id": "clar-80d62c766a0c9674",
+        "location": "2 and 3",
+        "source_revision": 1,
+        "status": "answered",
+        "answer_sha256": "8265c2389e5f33826e05a88af538775ef0dab88511ecef910a9b75288e97c031",
+        "answer_excerpt": "The agreed fixed contract price of EUR 120,000 covers the complete delivery scope defined by Clause 2, the approved Technical Blueprint, all M1\u2013M5 milestones, associated epics and stories, acceptance criteria, non-functional requirements and the Definition of Done.\n\nThis includes all expressly agreed training, documentation, testing, integration, deployment and handover activities, including the six distribution-centre training sessions and the bilingual user guide required by REL-6.\n\nClause 2.1",
+        "allowed_clauses": [
+          "2",
+          "3"
+        ],
+        "allowed_fields": [],
+        "payment_trigger_allowed": false
+      },
+      {
+        "question_id": "clar-cc97f81c4a5bbb0d",
+        "request_id": "clar-cc97f81c4a5bbb0d",
+        "location": "4",
+        "source_revision": 1,
+        "status": "answered",
+        "answer_sha256": "6ccfff1308751f6e01720db82d4316d33a53b094bb62232484ac83e32cb9fc6f",
+        "answer_excerpt": "The existing long-stop shall remain the 20th Business Day following the end of the Measurement Month. If close_completed_at has not been recorded by that date, the Vendor shall submit the Success Measurement Report within the following five Business Days using all available reliable data.\n\nFor each unavailable or unmeasurable metric, the report shall identify the actual documented cause, supporting evidence, responsible party, remediation action and expected resolution date.\n\nCauses shall be cla",
+        "allowed_clauses": [
+          "4"
+        ],
+        "allowed_fields": [
+          "payment_schedule[*].trigger"
+        ],
+        "payment_trigger_allowed": true
+      },
+      {
+        "question_id": "clar-2f49050f177f1b51",
+        "request_id": "clar-2f49050f177f1b51",
+        "location": "20, 23",
+        "source_revision": 1,
+        "status": "answered",
+        "answer_sha256": "69c2d9c2cef13da99e198794d940cc97ea754ca857fc71b13051996295119113",
+        "answer_excerpt": "The Customer confirms that, upon termination for convenience under Clause 23.3, payment of the applicable pro-rata fee for completed stories meeting their agreed Acceptance Criteria shall constitute full payment for those specific completed and paid-for deliverables for the purposes of Clause 20.\n\nThe Customer shall receive the same exclusive, worldwide rights of use in those bespoke deliverables as it would receive upon payment of a fully completed milestone, for the full duration of the applic",
+        "allowed_clauses": [
+          "20",
+          "23"
+        ],
+        "allowed_fields": [
+          "intellectual_property",
+          "termination"
+        ],
+        "payment_trigger_allowed": false
+      }
+    ],
+    "answered_request_ids": [
+      "clar-2f49050f177f1b51",
+      "clar-323b50ff0748e6ea",
+      "clar-80d62c766a0c9674",
+      "clar-9bbfd39d702b5748",
+      "clar-ad69c1e5bea8c09c",
+      "clar-afed73dfe80e95a5",
+      "clar-cc97f81c4a5bbb0d",
+      "clar-cfe3a5c23ef78b56"
+    ],
+    "authorised_finding_ids": [
+      "F-1",
+      "F-2",
+      "F-5",
+      "F-6",
+      "F-7",
+      "F-8"
+    ],
+    "excluded_finding_ids": [
+      "F-3",
+      "F-4"
+    ],
+    "allowed_clauses": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "13",
+      "14",
+      "19",
+      "20",
+      "23"
+    ],
+    "allowed_fields": [
+      "acceptance_process",
+      "intellectual_property",
+      "termination",
+      "payment_schedule[*].trigger"
+    ],
+    "acceptance_process_allowed": true,
+    "intellectual_property_allowed": true,
+    "termination_allowed": true,
+    "allowed_payment_trigger_clauses": [
+      "3",
+      "4",
+      "6"
+    ],
+    "allowed_payment_trigger_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "forbidden_clauses": [
+      "1",
+      "15",
+      "22"
+    ],
+    "changes_count": 14,
+    "changes": [
+      {
+        "change_id": "F-1",
+        "kind": "audit_finding",
+        "source_location": "3",
+        "allowed_clauses": [
+          "3"
+        ],
+        "allowed_fields": [
+          "payment_schedule[*].trigger"
+        ],
+        "linked_question_ids": [
+          "clar-80d62c766a0c9674",
+          "clar-ad69c1e5bea8c09c"
+        ],
+        "authorised": true
+      },
+      {
+        "change_id": "F-2",
+        "kind": "audit_finding",
+        "source_location": "6",
+        "allowed_clauses": [
+          "6"
+        ],
+        "allowed_fields": [
+          "acceptance_process",
+          "payment_schedule[*].trigger"
+        ],
+        "linked_question_ids": [
+          "clar-ad69c1e5bea8c09c",
+          "clar-323b50ff0748e6ea"
+        ],
+        "authorised": true
+      },
+      {
+        "change_id": "F-5",
+        "kind": "audit_finding",
+        "source_location": "2, 13, 14; Schedule 2",
+        "allowed_clauses": [
+          "2",
+          "13",
+          "14"
+        ],
+        "allowed_fields": [],
+        "linked_question_ids": [
+          "clar-9bbfd39d702b5748",
+          "clar-80d62c766a0c9674"
+        ],
+        "authorised": true
+      },
+      {
+        "change_id": "F-6",
+        "kind": "audit_finding",
+        "source_location": "20",
+        "allowed_clauses": [
+          "20"
+        ],
+        "allowed_fields": [
+          "intellectual_property"
+        ],
+        "linked_question_ids": [
+          "clar-2f49050f177f1b51",
+          "clar-cfe3a5c23ef78b56"
+        ],
+        "authorised": true
+      },
+      {
+        "change_id": "F-7",
+        "kind": "audit_finding",
+        "source_location": "14, 15; REL-5",
+        "allowed_clauses": [
+          "14"
+        ],
+        "allowed_fields": [],
+        "linked_question_ids": [
+          "clar-9bbfd39d702b5748"
+        ],
+        "authorised": true
+      },
+      {
+        "change_id": "F-8",
+        "kind": "audit_finding",
+        "source_location": "19",
+        "allowed_clauses": [
+          "19"
+        ],
+        "allowed_fields": [],
+        "linked_question_ids": [
+          "clar-afed73dfe80e95a5"
+        ],
+        "authorised": true
+      },
+      {
+        "change_id": "clar-323b50ff0748e6ea",
+        "kind": "clarification_answer",
+        "source_location": "6",
+        "allowed_clauses": [
+          "6"
+        ],
+        "allowed_fields": [
+          "acceptance_process"
+        ],
+        "linked_question_ids": [
+          "clar-323b50ff0748e6ea"
+        ],
+        "authorised": true
+      },
+      {
+        "change_id": "clar-9bbfd39d702b5748",
+        "kind": "clarification_answer",
+        "source_location": "2, 13, 14; Schedule 2",
+        "allowed_clauses": [
+          "2",
+          "13",
+          "14"
+        ],
+        "allowed_fields": [],
+        "linked_question_ids": [
+          "clar-9bbfd39d702b5748"
+        ],
+        "authorised": true
+      },
+      {
+        "change_id": "clar-cfe3a5c23ef78b56",
+        "kind": "clarification_answer",
+        "source_location": "20",
+        "allowed_clauses": [
+          "20"
+        ],
+        "allowed_fields": [
+          "intellectual_property"
+        ],
+        "linked_question_ids": [
+          "clar-cfe3a5c23ef78b56"
+        ],
+        "authorised": true
+      },
+      {
+        "change_id": "clar-afed73dfe80e95a5",
+        "kind": "clarification_answer",
+        "source_location": "19",
+        "allowed_clauses": [
+          "19"
+        ],
+        "allowed_fields": [],
+        "linked_question_ids": [
+          "clar-afed73dfe80e95a5"
+        ],
+        "authorised": true
+      },
+      {
+        "change_id": "clar-ad69c1e5bea8c09c",
+        "kind": "clarification_answer",
+        "source_location": "3, 6 and payment_schedule",
+        "allowed_clauses": [
+          "3",
+          "6"
+        ],
+        "allowed_fields": [
+          "acceptance_process",
+          "payment_schedule[*].trigger"
+        ],
+        "linked_question_ids": [
+          "clar-ad69c1e5bea8c09c"
+        ],
+        "authorised": true
+      },
+      {
+        "change_id": "clar-80d62c766a0c9674",
+        "kind": "clarification_answer",
+        "source_location": "2 and 3",
+        "allowed_clauses": [
+          "2",
+          "3"
+        ],
+        "allowed_fields": [],
+        "linked_question_ids": [
+          "clar-80d62c766a0c9674"
+        ],
+        "authorised": true
+      },
+      {
+        "change_id": "clar-cc97f81c4a5bbb0d",
+        "kind": "clarification_answer",
+        "source_location": "4",
+        "allowed_clauses": [
+          "4"
+        ],
+        "allowed_fields": [
+          "payment_schedule[*].trigger"
+        ],
+        "linked_question_ids": [
+          "clar-cc97f81c4a5bbb0d"
+        ],
+        "authorised": true
+      },
+      {
+        "change_id": "clar-2f49050f177f1b51",
+        "kind": "clarification_answer",
+        "source_location": "20, 23",
+        "allowed_clauses": [
+          "20",
+          "23"
+        ],
+        "allowed_fields": [
+          "intellectual_property",
+          "termination"
+        ],
+        "linked_question_ids": [
+          "clar-2f49050f177f1b51"
+        ],
+        "authorised": true
+      }
+    ]
+  },
+  "estimate": {
+    "fits": true,
+    "cap_usd": 2.0,
+    "session_budget_usd": 1.99,
+    "llm_ledger_budget_usd": 1.99,
+    "llm_worst_case_usd": 1.662519,
+    "total_estimate_usd": 1.672519,
+    "retry_headroom_usd": 0.327481,
+    "legal": {
+      "model": "claude-opus-5-5",
+      "max_tokens": 24000,
+      "prompt_tokens": 25823,
+      "worst_case_usd": 0.583292
+    },
+    "citation_repair": {
+      "reserved": true,
+      "model": "claude-opus-5-5",
+      "max_tokens": 24000,
+      "prompt_tokens": 59890,
+      "worst_case_usd": 0.71956,
+      "growth_allowance_tokens": 24000,
+      "retrieval_extra_tokens": 11360
+    },
+    "critic": {
+      "model": "gpt-6.1-terra",
+      "max_tokens": 12000,
+      "prompt_tokens": 95867,
+      "worst_case_usd": 0.359667,
+      "growth_allowance_tokens": 48000,
+      "retrieval_extra_tokens": 11360
+    },
+    "embedding": {
+      "model": "text-embedding-3-small",
+      "chunks": 615,
+      "ingestion_tokens_estimate": 72413,
+      "ingestion_estimate_usd": 0.001448,
+      "retrieval_query_estimate_usd": 0.000227,
+      "reserve_floor_usd": 0.01,
+      "reserve_usd": 0.01
+    },
+    "assumptions": [
+      "prompt tokens mirror the pre-call guard (estimate_tokens + 256) with the schema hint appended",
+      "call cost mirrors the guard's max(book price, shadow price) at the full node max_tokens",
+      "citation repair is reserved even though it is conditional; it is passed repair_citations=True",
+      "Legal/citation output growth is bounded by the full legal max_tokens for the following prompts",
+      "citation retrieval may append up to five clauses x four chunks",
+      "ingestion covers all 615 corpus chunks at 1.25x estimated tokens plus query embeddings",
+      "retries and truncation escalation are enforced by the session ledger pre-call guard"
+    ],
+    "post_ingestion_llm_ledger_budget_usd": 1.99
+  },
+  "retrieval": {
+    "backend": "memory",
+    "chunks": 615,
+    "embedder": "text-embedding-3-small",
+    "embedding_dim": 1536,
+    "embedding_provider": "openai",
+    "ingestion_cost_usd": 0.001136,
+    "ingestion_tokens": 56728
+  },
+  "cycle": {
+    "before_latest": 3,
+    "latest": 4,
+    "events_seen": 2,
+    "error": "",
+    "guard_blocked": null
+  },
+  "audit": {
+    "available": true,
+    "status": "PASS",
+    "status_reason": "all mandatory checks completed and the verdict passed",
+    "passed": true,
+    "findings": [
+      {
+        "category": "compliance_gap",
+        "description": "The high-risk deployment gate requires closure only of Customer-assigned gaps. It could permit production use while Vendor-assigned gaps necessary for lawful deployment remain open.",
+        "evidence": "Clause 15.6 permits enablement after confirmation that 'all gaps assigned to the Customer are closed'; Vendor remediation beyond AI-2 and AI-3 is subject to change control.",
+        "location": "15",
+        "remediation": "Require a documented determination of applicable obligations and confirmation that all legally required pre-deployment gaps are closed, regardless of owner, before the feature is enabled. Identify the parties responsible for remediation and approval.",
+        "severity": "medium",
+        "target_node": "legal"
+      },
+      {
+        "category": "compliance_gap",
+        "description": "The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.",
+        "evidence": "Evidence 7f7fa2b892b1 requires deletion of existing copies after return or deletion, unless Union or Member State law requires storage.",
+        "location": "10",
+        "remediation": "Require deletion of existing personal-data copies after return or deletion, except where retention is legally required, and require written certification.",
+        "severity": "medium",
+        "target_node": "legal"
+      },
+      {
+        "category": "compliance_gap",
+        "description": "The interim processing terms refer to a sub-processor list in a later DPA but do not identify authorised sub-processors for earlier sandbox processing or expressly require equivalent data-protection obligations to be imposed on them.",
+        "evidence": "The compliance notes state that M2 sandbox processing precedes delivery of the DPA in M4; Schedule 3 refers only to sub-processors listed in that later DPA.",
+        "location": "10 and Schedule 3",
+        "remediation": "Attach or incorporate an initial authorised sub-processor list before any sub-processor handles personal data, and add an Article 28 flow-down obligation for sub-processors, subject to counsel review.",
+        "severity": "medium",
+        "target_node": "legal"
+      },
+      {
+        "category": "commercial_risk",
+        "description": "The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.",
+        "evidence": "Clause 4.5 is triggered only if close_completed_at has not been recorded; Clause 4.3 requires both close-time and adoption metrics.",
+        "location": "4",
+        "remediation": "Apply the long-stop to each unavailable report metric, including adoption, and specify an objective payment and dispute-resolution outcome for Customer, Vendor, shared and external causes.",
+        "severity": "medium",
+        "target_node": "legal"
+      },
+      {
+        "category": "scope_drift",
+        "description": "The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review.",
+        "evidence": "Blueprint REL-5; the compliance notes say the stated caps supersede the placeholder and still require Customer confirmation.",
+        "location": "22 and Schedule 5",
+        "remediation": "Obtain and record Customer confirmation of the proposed caps before signature; until confirmed, clearly mark them as proposed and requiring client and qualified-counsel review. Reconcile REL-5 with the agreed outcome.",
+        "severity": "medium",
+        "target_node": "legal"
+      },
+      {
+        "category": "unsupported_claim",
+        "description": "The procedure refers to a one-month data-subject response deadline, but the clause does not cite the available evidence addressing that deadline and its possible extension.",
+        "evidence": "Evidence 44eac8566c68 addresses the one-month deadline and extension for complex requests.",
+        "location": "14",
+        "remediation": "Cite 44eac8566c68 and have the procedure accurately describe the applicable deadline and extension conditions.",
+        "severity": "low",
+        "target_node": "legal"
+      },
+      {
+        "category": "ambiguity",
+        "description": "The notes say Clause 15 has no citation and that no AI Act passage was retrieved, although Clause 15 cites an existing AI Act evidence item. That item is relevant but does not cover every topic listed in the note.",
+        "evidence": "Clause 15 cites 259c8c06b6f5, which appears as evidence item 23.",
+        "location": "Compliance notes: EU AI Act flag",
+        "remediation": "Correct the note to acknowledge the citation and identify the specific AI Act topics for which further evidence remains needed.",
+        "severity": "low",
+        "target_node": "legal"
+      }
+    ],
+    "findings_count": 7,
+    "findings_complete": true,
+    "grounding_ratio": 0.7895,
+    "quality_score": 0.7895,
+    "hallucination_score": 0.0,
+    "summary": "All cited IDs exist, but the draft has a material gap in the high-risk AI deployment gate and several data-protection and commercial defects.",
+    "degraded": false,
+    "raw_structured_response": {
+      "attempt": 0,
+      "checked_clauses": 24,
+      "degradation_reason": "",
+      "degraded": false,
+      "dismissed": [
+        "The payment percentages total 100%, and milestone triggers incorporate the defined acceptance procedure.",
+        "The cited evidence IDs, including 259c8c06b6f5, all exist in the evidence block.",
+        "Commercial payment, acceptance and service-level mechanics do not require legal citations merely because they are contractual terms."
+      ],
+      "findings": [
+        {
+          "category": "compliance_gap",
+          "description": "The high-risk deployment gate requires closure only of Customer-assigned gaps. It could permit production use while Vendor-assigned gaps necessary for lawful deployment remain open.",
+          "evidence": "Clause 15.6 permits enablement after confirmation that 'all gaps assigned to the Customer are closed'; Vendor remediation beyond AI-2 and AI-3 is subject to change control.",
+          "location": "15.6",
+          "remediation": "Require a documented determination of applicable obligations and confirmation that all legally required pre-deployment gaps are closed, regardless of owner, before the feature is enabled. Identify the parties responsible for remediation and approval.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "compliance_gap",
+          "description": "The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.",
+          "evidence": "Evidence 7f7fa2b892b1 requires deletion of existing copies after return or deletion, unless Union or Member State law requires storage.",
+          "location": "10.2(g)",
+          "remediation": "Require deletion of existing personal-data copies after return or deletion, except where retention is legally required, and require written certification.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "compliance_gap",
+          "description": "The interim processing terms refer to a sub-processor list in a later DPA but do not identify authorised sub-processors for earlier sandbox processing or expressly require equivalent data-protection obligations to be imposed on them.",
+          "evidence": "The compliance notes state that M2 sandbox processing precedes delivery of the DPA in M4; Schedule 3 refers only to sub-processors listed in that later DPA.",
+          "location": "10.1, 10.3 and Schedule 3",
+          "remediation": "Attach or incorporate an initial authorised sub-processor list before any sub-processor handles personal data, and add an Article 28 flow-down obligation for sub-processors, subject to counsel review.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.",
+          "evidence": "Clause 4.5 is triggered only if close_completed_at has not been recorded; Clause 4.3 requires both close-time and adoption metrics.",
+          "location": "4.3\u20134.6",
+          "remediation": "Apply the long-stop to each unavailable report metric, including adoption, and specify an objective payment and dispute-resolution outcome for Customer, Vendor, shared and external causes.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "scope_drift",
+          "description": "The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review.",
+          "evidence": "Blueprint REL-5; the compliance notes say the stated caps supersede the placeholder and still require Customer confirmation.",
+          "location": "22 and Schedule 5",
+          "remediation": "Obtain and record Customer confirmation of the proposed caps before signature; until confirmed, clearly mark them as proposed and requiring client and qualified-counsel review. Reconcile REL-5 with the agreed outcome.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "unsupported_claim",
+          "description": "The procedure refers to a one-month data-subject response deadline, but the clause does not cite the available evidence addressing that deadline and its possible extension.",
+          "evidence": "Evidence 44eac8566c68 addresses the one-month deadline and extension for complex requests.",
+          "location": "14.2(d)",
+          "remediation": "Cite 44eac8566c68 and have the procedure accurately describe the applicable deadline and extension conditions.",
+          "severity": "low",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The notes say Clause 15 has no citation and that no AI Act passage was retrieved, although Clause 15 cites an existing AI Act evidence item. That item is relevant but does not cover every topic listed in the note.",
+          "evidence": "Clause 15 cites 259c8c06b6f5, which appears as evidence item 23.",
+          "location": "Compliance notes: EU AI Act flag",
+          "remediation": "Correct the note to acknowledge the citation and identify the specific AI Act topics for which further evidence remains needed.",
+          "severity": "low",
+          "target_node": "legal"
+        }
+      ],
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "judge_grounding_estimate": null,
+      "measured_grounding": null,
+      "passed": false,
+      "quality_score": 0.58,
+      "raw_quality_score": null,
+      "repair_instructions": [
+        "Correct the high-risk AI production gate.",
+        "Complete the interim processor, sub-processor and deletion terms.",
+        "Add a long-stop and payment outcome for each unavailable success metric.",
+        "Confirm the liability caps and reconcile the draft with REL-5.",
+        "Correct the data-subject deadline citation and AI Act evidence note."
+      ],
+      "summary": "All cited IDs exist, but the draft has a material gap in the high-risk AI deployment gate and several data-protection and commercial defects.",
+      "unsupported_citations": []
+    },
+    "raw_response_text": "{\n  \"passed\": false,\n  \"quality_score\": 0.58,\n  \"hallucination_score\": 0.0,\n  \"grounding_ratio\": 1.0,\n  \"summary\": \"All cited IDs exist, but the draft has a material gap in the high-risk AI deployment gate and several data-protection and commercial defects.\",\n  \"findings\": [\n    {\n      \"category\": \"compliance_gap\",\n      \"severity\": \"high\",\n      \"location\": \"15.6\",\n      \"description\": \"The high-risk deployment gate requires closure only of Customer-assigned gaps. It could permit production use while Vendor-assigned gaps necessary for lawful deployment remain open.\",\n      \"evidence\": \"Clause 15.6 permits enablement after confirmation that 'all gaps assigned to the Customer are closed'; Vendor remediation beyond AI-2 and AI-3 is subject to change control.\",\n      \"remediation\": \"Require a documented determination of applicable obligations and confirmation that all legally required pre-deployment gaps are closed, regardless of owner, before the feature is enabled. Identify the parties responsible for remediation and approval.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"compliance_gap\",\n      \"severity\": \"medium\",\n      \"location\": \"10.2(g)\",\n      \"description\": \"The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.\",\n      \"evidence\": \"Evidence 7f7fa2b892b1 requires deletion of existing copies after return or deletion, unless Union or Member State law requires storage.\",\n      \"remediation\": \"Require deletion of existing personal-data copies after return or deletion, except where retention is legally required, and require written certification.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"compliance_gap\",\n      \"severity\": \"medium\",\n      \"location\": \"10.1, 10.3 and Schedule 3\",\n      \"description\": \"The interim processing terms refer to a sub-processor list in a later DPA but do not identify authorised sub-processors for earlier sandbox processing or expressly require equivalent data-protection obligations to be imposed on them.\",\n      \"evidence\": \"The compliance notes state that M2 sandbox processing precedes delivery of the DPA in M4; Schedule 3 refers only to sub-processors listed in that later DPA.\",\n      \"remediation\": \"Attach or incorporate an initial authorised sub-processor list before any sub-processor handles personal data, and add an Article 28 flow-down obligation for sub-processors, subject to counsel review.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"medium\",\n      \"location\": \"4.3\u20134.6\",\n      \"description\": \"The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.\",\n      \"evidence\": \"Clause 4.5 is triggered only if close_completed_at has not been recorded; Clause 4.3 requires both close-time and adoption metrics.\",\n      \"remediation\": \"Apply the long-stop to each unavailable report metric, including adoption, and specify an objective payment and dispute-resolution outcome for Customer, Vendor, shared and external causes.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"scope_drift\",\n      \"severity\": \"medium\",\n      \"location\": \"22 and Schedule 5\",\n      \"description\": \"The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review.\",\n      \"evidence\": \"Blueprint REL-5; the compliance notes say the stated caps supersede the placeholder and still require Customer confirmation.\",\n      \"remediation\": \"Obtain and record Customer confirmation of the proposed caps before signature; until confirmed, clearly mark them as proposed and requiring client and qualified-counsel review. Reconcile REL-5 with the agreed outcome.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"unsupported_claim\",\n      \"severity\": \"low\",\n      \"location\": \"14.2(d)\",\n      \"description\": \"The procedure refers to a one-month data-subject response deadline, but the clause does not cite the available evidence addressing that deadline and its possible extension.\",\n      \"evidence\": \"Evidence 44eac8566c68 addresses the one-month deadline and extension for complex requests.\",\n      \"remediation\": \"Cite 44eac8566c68 and have the procedure accurately describe the applicable deadline and extension conditions.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"low\",\n      \"location\": \"Compliance notes: EU AI Act flag\",\n      \"description\": \"The notes say Clause 15 has no citation and that no AI Act passage was retrieved, although Clause 15 cites an existing AI Act evidence item. That item is relevant but does not cover every topic listed in the note.\",\n      \"evidence\": \"Clause 15 cites 259c8c06b6f5, which appears as evidence item 23.\",\n      \"remediation\": \"Correct the note to acknowledge the citation and identify the specific AI Act topics for which further evidence remains needed.\",\n      \"target_node\": \"legal\"\n    }\n  ],\n  \"degraded\": false,\n  \"degradation_reason\": \"\",\n  \"dismissed\": [\n    \"The payment percentages total 100%, and milestone triggers incorporate the defined acceptance procedure.\",\n    \"The cited evidence IDs, including 259c8c06b6f5, all exist in the evidence block.\",\n    \"Commercial payment, acceptance and service-level mechanics do not require legal citations merely because they are contractual terms.\"\n  ],\n  \"checked_clauses\": 24,\n  \"unsupported_citations\": [],\n  \"repair_instructions\": [\n    \"Correct the high-risk AI production gate.\",\n    \"Complete the interim processor, sub-processor and deletion terms.\",\n    \"Add a long-stop and payment outcome for each unavailable success metric.\",\n    \"Confirm the liability caps and reconcile the draft with REL-5.\",\n    \"Correct the data-subject deadline citation and AI Act evidence note.\"\n  ],\n  \"attempt\": 0\n}",
+    "normalization": {
+      "changed": 5,
+      "error": "",
+      "moved_locations": [
+        {
+          "after": "15",
+          "before": "15.6"
+        },
+        {
+          "after": "10",
+          "before": "10.2(g)"
+        },
+        {
+          "after": "10 and Schedule 3",
+          "before": "10.1, 10.3 and Schedule 3"
+        },
+        {
+          "after": "4",
+          "before": "4.3\u20134.6"
+        },
+        {
+          "after": "14",
+          "before": "14.2(d)"
+        }
+      ]
+    },
+    "calibration": {
+      "blocking_after_calibration": 0,
+      "dismissed": 0,
+      "final_blocking": 0,
+      "final_findings": 7,
+      "final_quality_score": 0.7895,
+      "findings_after_calibration": 7,
+      "judge_blocking": 1,
+      "judge_findings": 7,
+      "judge_grounding_estimate": 1.0,
+      "judge_quality_score": 0.58,
+      "measured_grounding": 0.7895,
+      "verdict_before_status_gate": true
+    },
+    "deterministic_checks": [
+      {
+        "added": 0,
+        "error": "",
+        "findings": [],
+        "name": "blueprint_conformance",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "error": "",
+        "findings": [],
+        "name": "schedule_completeness",
+        "status": "completed"
+      }
+    ],
+    "identifiers": {
+      "audit_id": "audit-0bdb83ea2fc01e56",
+      "completion_tokens": 2542,
+      "configured_provider": "openai",
+      "cost_usd": 0.048906,
+      "model": "gpt-6.1-terra",
+      "prompt_tokens": 36196,
+      "provider": "openai",
+      "revision": 4,
+      "run_id": "run-0627ffc6a2ac",
+      "session_id": "phase57b-continuation",
+      "snapshot_hash": "6289e6f030e8cf53c66ba37579dfc02c882e707da12f7ad4bf3998a05b8b8980",
+      "used_provider": "openai"
+    },
+    "errors": [],
+    "final_report": {
+      "attempt": 0,
+      "audit_error": "",
+      "audit_identifiers": {
+        "audit_id": "audit-0bdb83ea2fc01e56",
+        "completion_tokens": 2542,
+        "configured_provider": "openai",
+        "cost_usd": 0.048906,
+        "model": "gpt-6.1-terra",
+        "prompt_tokens": 36196,
+        "provider": "openai",
+        "revision": 4,
+        "run_id": "run-0627ffc6a2ac",
+        "session_id": "phase57b-continuation",
+        "snapshot_hash": "6289e6f030e8cf53c66ba37579dfc02c882e707da12f7ad4bf3998a05b8b8980",
+        "used_provider": "openai"
+      },
+      "audit_status": "PASS",
+      "audit_status_reason": "all mandatory checks completed and the verdict passed",
+      "audit_trace": {
+        "audit_status": "PASS",
+        "audit_status_reason": "all mandatory checks completed and the verdict passed",
+        "calibration": {
+          "blocking_after_calibration": 0,
+          "dismissed": 0,
+          "final_blocking": 0,
+          "final_findings": 7,
+          "final_quality_score": 0.7895,
+          "findings_after_calibration": 7,
+          "judge_blocking": 1,
+          "judge_findings": 7,
+          "judge_grounding_estimate": 1.0,
+          "judge_quality_score": 0.58,
+          "measured_grounding": 0.7895,
+          "verdict_before_status_gate": true
+        },
+        "deterministic_checks": [
+          {
+            "added": 0,
+            "error": "",
+            "findings": [],
+            "name": "blueprint_conformance",
+            "status": "completed"
+          },
+          {
+            "added": 0,
+            "error": "",
+            "findings": [],
+            "name": "schedule_completeness",
+            "status": "completed"
+          }
+        ],
+        "errors": [],
+        "identifiers": {
+          "audit_id": "audit-0bdb83ea2fc01e56",
+          "completion_tokens": 2542,
+          "configured_provider": "openai",
+          "cost_usd": 0.048906,
+          "model": "gpt-6.1-terra",
+          "prompt_tokens": 36196,
+          "provider": "openai",
+          "revision": 4,
+          "run_id": "run-0627ffc6a2ac",
+          "session_id": "phase57b-continuation",
+          "snapshot_hash": "6289e6f030e8cf53c66ba37579dfc02c882e707da12f7ad4bf3998a05b8b8980",
+          "used_provider": "openai"
+        },
+        "mandatory_checks_complete": true,
+        "normalization": {
+          "changed": 5,
+          "error": "",
+          "moved_locations": [
+            {
+              "after": "15",
+              "before": "15.6"
+            },
+            {
+              "after": "10",
+              "before": "10.2(g)"
+            },
+            {
+              "after": "10 and Schedule 3",
+              "before": "10.1, 10.3 and Schedule 3"
+            },
+            {
+              "after": "4",
+              "before": "4.3\u20134.6"
+            },
+            {
+              "after": "14",
+              "before": "14.2(d)"
+            }
+          ]
+        },
+        "raw_finish_reason": "stop",
+        "raw_response_text": "{\n  \"passed\": false,\n  \"quality_score\": 0.58,\n  \"hallucination_score\": 0.0,\n  \"grounding_ratio\": 1.0,\n  \"summary\": \"All cited IDs exist, but the draft has a material gap in the high-risk AI deployment gate and several data-protection and commercial defects.\",\n  \"findings\": [\n    {\n      \"category\": \"compliance_gap\",\n      \"severity\": \"high\",\n      \"location\": \"15.6\",\n      \"description\": \"The high-risk deployment gate requires closure only of Customer-assigned gaps. It could permit production use while Vendor-assigned gaps necessary for lawful deployment remain open.\",\n      \"evidence\": \"Clause 15.6 permits enablement after confirmation that 'all gaps assigned to the Customer are closed'; Vendor remediation beyond AI-2 and AI-3 is subject to change control.\",\n      \"remediation\": \"Require a documented determination of applicable obligations and confirmation that all legally required pre-deployment gaps are closed, regardless of owner, before the feature is enabled. Identify the parties responsible for remediation and approval.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"compliance_gap\",\n      \"severity\": \"medium\",\n      \"location\": \"10.2(g)\",\n      \"description\": \"The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.\",\n      \"evidence\": \"Evidence 7f7fa2b892b1 requires deletion of existing copies after return or deletion, unless Union or Member State law requires storage.\",\n      \"remediation\": \"Require deletion of existing personal-data copies after return or deletion, except where retention is legally required, and require written certification.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"compliance_gap\",\n      \"severity\": \"medium\",\n      \"location\": \"10.1, 10.3 and Schedule 3\",\n      \"description\": \"The interim processing terms refer to a sub-processor list in a later DPA but do not identify authorised sub-processors for earlier sandbox processing or expressly require equivalent data-protection obligations to be imposed on them.\",\n      \"evidence\": \"The compliance notes state that M2 sandbox processing precedes delivery of the DPA in M4; Schedule 3 refers only to sub-processors listed in that later DPA.\",\n      \"remediation\": \"Attach or incorporate an initial authorised sub-processor list before any sub-processor handles personal data, and add an Article 28 flow-down obligation for sub-processors, subject to counsel review.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"medium\",\n      \"location\": \"4.3\u20134.6\",\n      \"description\": \"The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.\",\n      \"evidence\": \"Clause 4.5 is triggered only if close_completed_at has not been recorded; Clause 4.3 requires both close-time and adoption metrics.\",\n      \"remediation\": \"Apply the long-stop to each unavailable report metric, including adoption, and specify an objective payment and dispute-resolution outcome for Customer, Vendor, shared and external causes.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"scope_drift\",\n      \"severity\": \"medium\",\n      \"location\": \"22 and Schedule 5\",\n      \"description\": \"The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review.\",\n      \"evidence\": \"Blueprint REL-5; the compliance notes say the stated caps supersede the placeholder and still require Customer confirmation.\",\n      \"remediation\": \"Obtain and record Customer confirmation of the proposed caps before signature; until confirmed, clearly mark them as proposed and requiring client and qualified-counsel review. Reconcile REL-5 with the agreed outcome.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"unsupported_claim\",\n      \"severity\": \"low\",\n      \"location\": \"14.2(d)\",\n      \"description\": \"The procedure refers to a one-month data-subject response deadline, but the clause does not cite the available evidence addressing that deadline and its possible extension.\",\n      \"evidence\": \"Evidence 44eac8566c68 addresses the one-month deadline and extension for complex requests.\",\n      \"remediation\": \"Cite 44eac8566c68 and have the procedure accurately describe the applicable deadline and extension conditions.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"low\",\n      \"location\": \"Compliance notes: EU AI Act flag\",\n      \"description\": \"The notes say Clause 15 has no citation and that no AI Act passage was retrieved, although Clause 15 cites an existing AI Act evidence item. That item is relevant but does not cover every topic listed in the note.\",\n      \"evidence\": \"Clause 15 cites 259c8c06b6f5, which appears as evidence item 23.\",\n      \"remediation\": \"Correct the note to acknowledge the citation and identify the specific AI Act topics for which further evidence remains needed.\",\n      \"target_node\": \"legal\"\n    }\n  ],\n  \"degraded\": false,\n  \"degradation_reason\": \"\",\n  \"dismissed\": [\n    \"The payment percentages total 100%, and milestone triggers incorporate the defined acceptance procedure.\",\n    \"The cited evidence IDs, including 259c8c06b6f5, all exist in the evidence block.\",\n    \"Commercial payment, acceptance and service-level mechanics do not require legal citations merely because they are contractual terms.\"\n  ],\n  \"checked_clauses\": 24,\n  \"unsupported_citations\": [],\n  \"repair_instructions\": [\n    \"Correct the high-risk AI production gate.\",\n    \"Complete the interim processor, sub-processor and deletion terms.\",\n    \"Add a long-stop and payment outcome for each unavailable success metric.\",\n    \"Confirm the liability caps and reconcile the draft with REL-5.\",\n    \"Correct the data-subject deadline citation and AI Act evidence note.\"\n  ],\n  \"attempt\": 0\n}",
+        "raw_structured_response": {
+          "attempt": 0,
+          "checked_clauses": 24,
+          "degradation_reason": "",
+          "degraded": false,
+          "dismissed": [
+            "The payment percentages total 100%, and milestone triggers incorporate the defined acceptance procedure.",
+            "The cited evidence IDs, including 259c8c06b6f5, all exist in the evidence block.",
+            "Commercial payment, acceptance and service-level mechanics do not require legal citations merely because they are contractual terms."
+          ],
+          "findings": [
+            {
+              "category": "compliance_gap",
+              "description": "The high-risk deployment gate requires closure only of Customer-assigned gaps. It could permit production use while Vendor-assigned gaps necessary for lawful deployment remain open.",
+              "evidence": "Clause 15.6 permits enablement after confirmation that 'all gaps assigned to the Customer are closed'; Vendor remediation beyond AI-2 and AI-3 is subject to change control.",
+              "location": "15.6",
+              "remediation": "Require a documented determination of applicable obligations and confirmation that all legally required pre-deployment gaps are closed, regardless of owner, before the feature is enabled. Identify the parties responsible for remediation and approval.",
+              "severity": "high",
+              "target_node": "legal"
+            },
+            {
+              "category": "compliance_gap",
+              "description": "The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.",
+              "evidence": "Evidence 7f7fa2b892b1 requires deletion of existing copies after return or deletion, unless Union or Member State law requires storage.",
+              "location": "10.2(g)",
+              "remediation": "Require deletion of existing personal-data copies after return or deletion, except where retention is legally required, and require written certification.",
+              "severity": "medium",
+              "target_node": "legal"
+            },
+            {
+              "category": "compliance_gap",
+              "description": "The interim processing terms refer to a sub-processor list in a later DPA but do not identify authorised sub-processors for earlier sandbox processing or expressly require equivalent data-protection obligations to be imposed on them.",
+              "evidence": "The compliance notes state that M2 sandbox processing precedes delivery of the DPA in M4; Schedule 3 refers only to sub-processors listed in that later DPA.",
+              "location": "10.1, 10.3 and Schedule 3",
+              "remediation": "Attach or incorporate an initial authorised sub-processor list before any sub-processor handles personal data, and add an Article 28 flow-down obligation for sub-processors, subject to counsel review.",
+              "severity": "medium",
+              "target_node": "legal"
+            },
+            {
+              "category": "commercial_risk",
+              "description": "The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.",
+              "evidence": "Clause 4.5 is triggered only if close_completed_at has not been recorded; Clause 4.3 requires both close-time and adoption metrics.",
+              "location": "4.3\u20134.6",
+              "remediation": "Apply the long-stop to each unavailable report metric, including adoption, and specify an objective payment and dispute-resolution outcome for Customer, Vendor, shared and external causes.",
+              "severity": "medium",
+              "target_node": "legal"
+            },
+            {
+              "category": "scope_drift",
+              "description": "The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review.",
+              "evidence": "Blueprint REL-5; the compliance notes say the stated caps supersede the placeholder and still require Customer confirmation.",
+              "location": "22 and Schedule 5",
+              "remediation": "Obtain and record Customer confirmation of the proposed caps before signature; until confirmed, clearly mark them as proposed and requiring client and qualified-counsel review. Reconcile REL-5 with the agreed outcome.",
+              "severity": "medium",
+              "target_node": "legal"
+            },
+            {
+              "category": "unsupported_claim",
+              "description": "The procedure refers to a one-month data-subject response deadline, but the clause does not cite the available evidence addressing that deadline and its possible extension.",
+              "evidence": "Evidence 44eac8566c68 addresses the one-month deadline and extension for complex requests.",
+              "location": "14.2(d)",
+              "remediation": "Cite 44eac8566c68 and have the procedure accurately describe the applicable deadline and extension conditions.",
+              "severity": "low",
+              "target_node": "legal"
+            },
+            {
+              "category": "ambiguity",
+              "description": "The notes say Clause 15 has no citation and that no AI Act passage was retrieved, although Clause 15 cites an existing AI Act evidence item. That item is relevant but does not cover every topic listed in the note.",
+              "evidence": "Clause 15 cites 259c8c06b6f5, which appears as evidence item 23.",
+              "location": "Compliance notes: EU AI Act flag",
+              "remediation": "Correct the note to acknowledge the citation and identify the specific AI Act topics for which further evidence remains needed.",
+              "severity": "low",
+              "target_node": "legal"
+            }
+          ],
+          "grounding_ratio": 1.0,
+          "hallucination_score": 0.0,
+          "judge_grounding_estimate": null,
+          "measured_grounding": null,
+          "passed": false,
+          "quality_score": 0.58,
+          "raw_quality_score": null,
+          "repair_instructions": [
+            "Correct the high-risk AI production gate.",
+            "Complete the interim processor, sub-processor and deletion terms.",
+            "Add a long-stop and payment outcome for each unavailable success metric.",
+            "Confirm the liability caps and reconcile the draft with REL-5.",
+            "Correct the data-subject deadline citation and AI Act evidence note."
+          ],
+          "summary": "All cited IDs exist, but the draft has a material gap in the high-risk AI deployment gate and several data-protection and commercial defects.",
+          "unsupported_citations": []
+        }
+      },
+      "candidate_acceptance": {
+        "accepted": false,
+        "audit_status": "PASS",
+        "new_blockers": [],
+        "reason": "the audit passed but still reports findings",
+        "removed": [
+          "14, 15; REL-5 :: The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+          "19 :: The confidentiality clause uses 'Confidential Information' without defining it. A recipient could dispute whether unmarked commercial, technical or operational information is protected.",
+          "2, 13, 14; Schedule 2 :: The blanket prohibition on identifying an employee in any API response or export conflicts with the required individual data-subject access export. A party could refuse the export as prohibited or treat its delivery as a breach.",
+          "20 :: The German-law foreground IP clause relies on outright assignment of all IP rights and provides no express licence for foreground works if copyright itself cannot be assigned. The Customer's rights to use and modify the delivered software could therefore be disputed.",
+          "3 :: Clause 3.2 requires every story to pass, but Clause 3.3 says the M3 and M5 Acceptance Criteria require only two measurement capabilities. A party could argue that the remaining dashboard, security, UAT and rollout criteria are not conditions of acceptance.",
+          "6 :: Business use of any one deliverable constitutes acceptance of the entire milestone, even if other deliverables fail or have not been supplied. The Vendor could claim milestone payment based on use of a minor component."
+        ]
+      },
+      "checked_clauses": 24,
+      "degradation_reason": "",
+      "degraded": false,
+      "dismissed": [
+        "The payment percentages total 100%, and milestone triggers incorporate the defined acceptance procedure.",
+        "The cited evidence IDs, including 259c8c06b6f5, all exist in the evidence block.",
+        "Commercial payment, acceptance and service-level mechanics do not require legal citations merely because they are contractual terms."
+      ],
+      "findings": [
+        {
+          "category": "compliance_gap",
+          "description": "The high-risk deployment gate requires closure only of Customer-assigned gaps. It could permit production use while Vendor-assigned gaps necessary for lawful deployment remain open.",
+          "evidence": "Clause 15.6 permits enablement after confirmation that 'all gaps assigned to the Customer are closed'; Vendor remediation beyond AI-2 and AI-3 is subject to change control.",
+          "location": "15",
+          "remediation": "Require a documented determination of applicable obligations and confirmation that all legally required pre-deployment gaps are closed, regardless of owner, before the feature is enabled. Identify the parties responsible for remediation and approval.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "compliance_gap",
+          "description": "The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.",
+          "evidence": "Evidence 7f7fa2b892b1 requires deletion of existing copies after return or deletion, unless Union or Member State law requires storage.",
+          "location": "10",
+          "remediation": "Require deletion of existing personal-data copies after return or deletion, except where retention is legally required, and require written certification.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "compliance_gap",
+          "description": "The interim processing terms refer to a sub-processor list in a later DPA but do not identify authorised sub-processors for earlier sandbox processing or expressly require equivalent data-protection obligations to be imposed on them.",
+          "evidence": "The compliance notes state that M2 sandbox processing precedes delivery of the DPA in M4; Schedule 3 refers only to sub-processors listed in that later DPA.",
+          "location": "10 and Schedule 3",
+          "remediation": "Attach or incorporate an initial authorised sub-processor list before any sub-processor handles personal data, and add an Article 28 flow-down obligation for sub-processors, subject to counsel review.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.",
+          "evidence": "Clause 4.5 is triggered only if close_completed_at has not been recorded; Clause 4.3 requires both close-time and adoption metrics.",
+          "location": "4",
+          "remediation": "Apply the long-stop to each unavailable report metric, including adoption, and specify an objective payment and dispute-resolution outcome for Customer, Vendor, shared and external causes.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "scope_drift",
+          "description": "The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review.",
+          "evidence": "Blueprint REL-5; the compliance notes say the stated caps supersede the placeholder and still require Customer confirmation.",
+          "location": "22 and Schedule 5",
+          "remediation": "Obtain and record Customer confirmation of the proposed caps before signature; until confirmed, clearly mark them as proposed and requiring client and qualified-counsel review. Reconcile REL-5 with the agreed outcome.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "unsupported_claim",
+          "description": "The procedure refers to a one-month data-subject response deadline, but the clause does not cite the available evidence addressing that deadline and its possible extension.",
+          "evidence": "Evidence 44eac8566c68 addresses the one-month deadline and extension for complex requests.",
+          "location": "14",
+          "remediation": "Cite 44eac8566c68 and have the procedure accurately describe the applicable deadline and extension conditions.",
+          "severity": "low",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The notes say Clause 15 has no citation and that no AI Act passage was retrieved, although Clause 15 cites an existing AI Act evidence item. That item is relevant but does not cover every topic listed in the note.",
+          "evidence": "Clause 15 cites 259c8c06b6f5, which appears as evidence item 23.",
+          "location": "Compliance notes: EU AI Act flag",
+          "remediation": "Correct the note to acknowledge the citation and identify the specific AI Act topics for which further evidence remains needed.",
+          "severity": "low",
+          "target_node": "legal"
+        }
+      ],
+      "findings_complete": true,
+      "grounding_ratio": 0.7895,
+      "hallucination_score": 0.0,
+      "judge_grounding_estimate": 1.0,
+      "measured_grounding": 0.7895,
+      "passed": true,
+      "quality_score": 0.7895,
+      "raw_quality_score": 0.58,
+      "repair_instructions": [
+        "Correct the high-risk AI production gate.",
+        "Complete the interim processor, sub-processor and deletion terms.",
+        "Add a long-stop and payment outcome for each unavailable success metric.",
+        "Confirm the liability caps and reconcile the draft with REL-5.",
+        "Correct the data-subject deadline citation and AI Act evidence note."
+      ],
+      "summary": "All cited IDs exist, but the draft has a material gap in the high-risk AI deployment gate and several data-protection and commercial defects.",
+      "unsupported_citations": []
+    }
+  },
+  "models_by_node": {
+    "legal": {
+      "claude-opus-5-5": 2
+    },
+    "critic": {
+      "gpt-6.1-terra": 1
+    }
+  },
+  "providers_by_node": {
+    "legal": {
+      "anthropic": 2
+    },
+    "critic": {
+      "openai": 1
+    }
+  },
+  "offline_or_mock_nodes": {},
+  "provenance_errors": [],
+  "llm_calls": [
+    {
+      "client": "legal",
+      "node": "legal",
+      "schema": "RepairProposal",
+      "model_requested": null,
+      "max_tokens": 24000,
+      "success": true,
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_tokens": 36283,
+      "completion_tokens": 22360,
+      "cost_usd": 0.592332,
+      "duration_ms": 162152.7
+    },
+    {
+      "client": "legal",
+      "node": "legal",
+      "schema": "CitationProposal",
+      "model_requested": null,
+      "max_tokens": 24000,
+      "success": true,
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "prompt_tokens": 43103,
+      "completion_tokens": 2292,
+      "cost_usd": 0.218252,
+      "duration_ms": 19889.5
+    },
+    {
+      "client": "critic",
+      "node": "critic",
+      "schema": "CritiqueReport",
+      "model_requested": null,
+      "max_tokens": 12000,
+      "success": true,
+      "model": "gpt-6.1-terra",
+      "provider": "openai",
+      "prompt_tokens": 36196,
+      "completion_tokens": 2542,
+      "cost_usd": 0.048906,
+      "duration_ms": 35942.1
+    }
+  ],
+  "cost": {
+    "llm": {
+      "calls": 3,
+      "prompt_tokens": 115582,
+      "completion_tokens": 27194,
+      "total_tokens": 142776,
+      "cost_usd": 0.85949,
+      "budget_usd": 1.99,
+      "models_by_node": {
+        "legal": {
+          "claude-opus-5-5": 2
+        },
+        "critic": {
+          "gpt-6.1-terra": 1
+        }
+      },
+      "providers_by_node": {
+        "legal": {
+          "anthropic": 2
+        },
+        "critic": {
+          "openai": 1
+        }
+      }
+    },
+    "embeddings": {
+      "calls": 12,
+      "prompt_tokens": 57086,
+      "total_tokens": 57086,
+      "cost_usd": 0.001142
+    },
+    "total_additional_cost_usd": 0.860632,
+    "remaining_budget_usd": 1.139368
+  },
+  "total_additional_cost_usd": 0.860632,
+  "remaining_budget_usd": 1.139368,
+  "stop_reason": "new_open_clarification_question",
+  "blockers": [],
+  "new_open_clarifications": [
+    {
+      "request_id": "clar-0ebadc4b9000ef47",
+      "status": "open",
+      "category": "missing_commercial_or_organisational_data",
+      "location": "4",
+      "question": "The contract cannot state the commercial or organisational terms at 4 without customer input. Please provide the missing data the audit asks for: The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.",
+      "why": "the required commercial or organisational data is not in the brief",
+      "finding_key": "4 :: The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism."
+    }
+  ],
+  "final_working_revision": 1,
+  "candidate_revision": 4,
+  "candidate_status": "rejected",
+  "revision_2_unchanged": true,
+  "revision_3_unchanged": true,
+  "revision_1_unchanged": true,
+  "operations_before": 0,
+  "operations_after": 0,
+  "decisions_before": 0,
+  "decisions_after": 0,
+  "run_recorded_cost_usd": 1.997427,
+  "offline_diagnostics": {
+    "revisions": {
+      "1": {
+        "attached_schedules": [
+          "Schedule 1",
+          "Schedule 2",
+          "Schedule 3",
+          "Schedule 4",
+          "Schedule 5"
+        ],
+        "missing_schedules": [],
+        "schedule_completeness_findings": []
+      },
+      "3": {
+        "attached_schedules": [
+          "Schedule 1",
+          "Schedule 2",
+          "Schedule 3",
+          "Schedule 4",
+          "Schedule 5"
+        ],
+        "missing_schedules": [],
+        "schedule_completeness_findings": []
+      }
+    },
+    "phase56b_root_cause": {
+      "first_triggering_appendix": "Schedule 2",
+      "false_missing_before_fix": {
+        "revision_1": [
+          "Schedule 2",
+          "Schedule 3"
+        ],
+        "revision_3": [
+          "Schedule 2",
+          "Schedule 3",
+          "Schedule 5"
+        ]
+      },
+      "why": "attached_schedule_ids read only the 'id' key, while saved schedules carry their number in 'schedule'; every attached schedule was treated as missing, and the first finding used the invalid FindingCategory value 'completeness'.",
+      "fixed_category": "missing_clause"
+    }
+  },
+  "proposal": {
+    "applied_edits": 34,
+    "rejected_edits_before_application": 0,
+    "unauthorised_edits_rejected_before_application": 0,
+    "rejected": [],
+    "applied": [
+      {
+        "finding_id": "clar-80d62c766a0c9674",
+        "target": "2"
+      },
+      {
+        "finding_id": "F-5",
+        "target": "2"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "3"
+      },
+      {
+        "finding_id": "F-1",
+        "target": "3"
+      },
+      {
+        "finding_id": "clar-cc97f81c4a5bbb0d",
+        "target": "4"
+      },
+      {
+        "finding_id": "clar-323b50ff0748e6ea",
+        "target": "6"
+      },
+      {
+        "finding_id": "clar-323b50ff0748e6ea",
+        "target": "6"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "6"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "6"
+      },
+      {
+        "finding_id": "F-2",
+        "target": "6"
+      },
+      {
+        "finding_id": "F-5",
+        "target": "13"
+      },
+      {
+        "finding_id": "F-5",
+        "target": "13"
+      },
+      {
+        "finding_id": "F-5",
+        "target": "14"
+      },
+      {
+        "finding_id": "F-7",
+        "target": "14"
+      },
+      {
+        "finding_id": "F-8",
+        "target": "19"
+      },
+      {
+        "finding_id": "clar-afed73dfe80e95a5",
+        "target": "19"
+      },
+      {
+        "finding_id": "clar-afed73dfe80e95a5",
+        "target": "19"
+      },
+      {
+        "finding_id": "F-6",
+        "target": "20"
+      },
+      {
+        "finding_id": "clar-cfe3a5c23ef78b56",
+        "target": "20"
+      },
+      {
+        "finding_id": "clar-cfe3a5c23ef78b56",
+        "target": "20"
+      },
+      {
+        "finding_id": "clar-2f49050f177f1b51",
+        "target": "23"
+      },
+      {
+        "finding_id": "clar-323b50ff0748e6ea",
+        "target": "acceptance_process"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "acceptance_process"
+      },
+      {
+        "finding_id": "F-2",
+        "target": "acceptance_process"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "payment_schedule[0].trigger"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "payment_schedule[1].trigger"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "payment_schedule[2].trigger"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "payment_schedule[3].trigger"
+      },
+      {
+        "finding_id": "clar-ad69c1e5bea8c09c",
+        "target": "payment_schedule[4].trigger"
+      },
+      {
+        "finding_id": "clar-cc97f81c4a5bbb0d",
+        "target": "payment_schedule[5].trigger"
+      },
+      {
+        "finding_id": "F-6",
+        "target": "intellectual_property"
+      },
+      {
+        "finding_id": "clar-cfe3a5c23ef78b56",
+        "target": "intellectual_property"
+      },
+      {
+        "finding_id": "clar-cfe3a5c23ef78b56",
+        "target": "intellectual_property"
+      },
+      {
+        "finding_id": "clar-2f49050f177f1b51",
+        "target": "termination"
+      }
+    ],
+    "candidate_accepted_by_runtime": false
+  },
+  "validation": {
+    "ok": true,
+    "permitted_changes_count": 20,
+    "unauthorised_changes_count": 0,
+    "changed_clauses": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "13",
+      "14",
+      "19",
+      "20",
+      "23"
+    ],
+    "changed_non_commercial_clauses": [],
+    "citation_only_changes": [
+      "15",
+      "18"
+    ],
+    "invalid_citation_changes": [],
+    "payment_trigger_changes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "acceptance_process_intact": false,
+    "acceptance_process_authorised": true,
+    "intellectual_property_intact": false,
+    "intellectual_property_authorised": true,
+    "termination_intact": false,
+    "termination_authorised": true,
+    "protected_pro_rata_methodology_intact": true,
+    "changed_schedules": [],
+    "total_value_intact": true,
+    "currency_intact": true,
+    "unauthorised_changes": [],
+    "reasons": []
+  },
+  "citation_repair": {
+    "attempted": true,
+    "records": [
+      {
+        "attempted": true,
+        "document_changed": true,
+        "evidence_changed": true,
+        "returned_document_sha256": "683384294f9b5ce57b2f32f7b20fa5f03fbf3081d56731f9206974ab675c4fa1",
+        "citation_calls": 1,
+        "before": {
+          "ungrounded": [
+            "4",
+            "5",
+            "6",
+            "15",
+            "16",
+            "18",
+            "21"
+          ],
+          "grounding_ratio": 0.631578947368421,
+          "evidence_blocks": 12,
+          "retrieved_evidence_ids": 12,
+          "citations": 23
+        },
+        "after": {
+          "ungrounded": [
+            "4",
+            "5",
+            "16",
+            "21"
+          ],
+          "grounding_ratio": 0.7894736842105263,
+          "evidence_blocks": 25,
+          "retrieved_evidence_ids": 25,
+          "citations": 27
+        }
+      }
+    ],
+    "model_calls": 1,
+    "document_changed": true,
+    "evidence_changed": true,
+    "repair_retained": true,
+    "accepted_citations": [
+      {
+        "finding_id": "missing-citation-clause-6",
+        "clause": "6",
+        "source_ids": [
+          "fd9b26a56d42"
+        ]
+      },
+      {
+        "finding_id": "missing-citation-clause-15",
+        "clause": "15",
+        "source_ids": [
+          "259c8c06b6f5"
+        ]
+      },
+      {
+        "finding_id": "missing-citation-clause-18",
+        "clause": "18",
+        "source_ids": [
+          "884cdc7eefd9",
+          "352286f16377"
+        ]
+      }
+    ],
+    "rejected_citations": [],
+    "grounding_before": 0.631578947368421,
+    "grounding_after": 0.7894736842105263
+  },
+  "candidate_acceptance": {
+    "accepted": false,
+    "audit_status": "PASS",
+    "new_blockers": [],
+    "reason": "the audit passed but still reports findings",
+    "removed": [
+      "14, 15; REL-5 :: The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+      "19 :: The confidentiality clause uses 'Confidential Information' without defining it. A recipient could dispute whether unmarked commercial, technical or operational information is protected.",
+      "2, 13, 14; Schedule 2 :: The blanket prohibition on identifying an employee in any API response or export conflicts with the required individual data-subject access export. A party could refuse the export as prohibited or treat its delivery as a breach.",
+      "20 :: The German-law foreground IP clause relies on outright assignment of all IP rights and provides no express licence for foreground works if copyright itself cannot be assigned. The Customer's rights to use and modify the delivered software could therefore be disputed.",
+      "3 :: Clause 3.2 requires every story to pass, but Clause 3.3 says the M3 and M5 Acceptance Criteria require only two measurement capabilities. A party could argue that the remaining dashboard, security, UAT and rollout criteria are not conditions of acceptance.",
+      "6 :: Business use of any one deliverable constitutes acceptance of the entire milestone, even if other deliverables fail or have not been supplied. The Vendor could claim milestone payment based on use of a minor component."
+    ]
+  },
+  "consistency": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "alignment:clause 20",
+        "ok": true,
+        "detail": "contains all eighth-decision concepts"
+      },
+      {
+        "name": "alignment:intellectual_property",
+        "ok": true,
+        "detail": "contains all eighth-decision concepts"
+      },
+      {
+        "name": "alignment:clause 23",
+        "ok": true,
+        "detail": "contains all eighth-decision concepts"
+      },
+      {
+        "name": "alignment:termination",
+        "ok": true,
+        "detail": "contains all eighth-decision concepts"
+      },
+      {
+        "name": "protected_pro_rata_methodology",
+        "ok": true,
+        "detail": "preserved"
+      },
+      {
+        "name": "appendices_attached",
+        "ok": true,
+        "detail": "attached=['Schedule 1', 'Schedule 2', 'Schedule 3', 'Schedule 4', 'Schedule 5']; missing=[]"
+      },
+      {
+        "name": "pdf_consistency",
+        "ok": true,
+        "detail": "clause headings, structured fields and schedules present"
+      }
+    ],
+    "attached_schedules": [
+      "Schedule 1",
+      "Schedule 2",
+      "Schedule 3",
+      "Schedule 4",
+      "Schedule 5"
+    ],
+    "missing_schedules": [],
+    "pdf_checked": true
+  },
+  "cost_by_schema": {
+    "RepairProposal": {
+      "calls": 1,
+      "prompt_tokens": 36283,
+      "completion_tokens": 22360,
+      "cost_usd": 0.592332
+    },
+    "CitationProposal": {
+      "calls": 1,
+      "prompt_tokens": 43103,
+      "completion_tokens": 2292,
+      "cost_usd": 0.218252
+    },
+    "CritiqueReport": {
+      "calls": 1,
+      "prompt_tokens": 36196,
+      "completion_tokens": 2542,
+      "cost_usd": 0.048906
+    }
+  },
+  "llm_ledger_budget_usd": 1.99,
+  "finished_at": "2026-12-25T08:11:27.164985+00:00",
+  "post_run_recheck": {
+    "at": "2026-12-25T08:13:21.459102+00:00",
+    "reason": "The PDF renders schedules as \"Schedule \u2014 <title>\" rather than printing numeric Schedule ids. The initial checker required the ids and produced a false negative for Schedule 1, 4 and 5; the corrected check verifies each attached schedule title.",
+    "initial_consistency_ok": false,
+    "initial_failing_checks": [
+      {
+        "name": "pdf_consistency",
+        "ok": false,
+        "detail": "missing from PDF: Schedule 1, Schedule 4, Schedule 5"
+      }
+    ],
+    "corrected_consistency_ok": true,
+    "changed_code": "src/sowsprint/review/consistency.py",
+    "live_audit_or_candidate_acceptance_affected": false
+  },
+  "change_counts": {
+    "before_deterministic_validation": {
+      "applied_legal_edits": 34,
+      "rejected_legal_edits": 0,
+      "unauthorised_edits_rejected": 0
+    },
+    "after_deterministic_validation": {
+      "permitted_changes": 20,
+      "unauthorised_changes": 0,
+      "changed_clauses": 9,
+      "citation_only_changes": 2,
+      "payment_trigger_changes": 6,
+      "changed_schedules": 0,
+      "structured_field_changes": 3
+    }
+  },
+  "new_open_questions_assessment": [
+    {
+      "request_id": "clar-0ebadc4b9000ef47",
+      "location": "4",
+      "genuinely_new": false,
+      "covered_by": [
+        "clar-cc97f81c4a5bbb0d"
+      ],
+      "owner_confirmation_required": true,
+      "basis": [
+        "The fourth stored answer fixes the 20-Business-Day long-stop when the close is not recorded and, for every unavailable or unmeasurable metric, requires the documented cause, evidence, responsible party, remediation action and expected resolution date.",
+        "The same answer classifies causes (Customer dependency, Vendor failure, shared responsibility, external dependency, unresolved), defines payment release/pending/escalation, and states that payment does not depend on the 40% or 150-of-200 success targets.",
+        "The brief supplies only the 40% and 150-of-200 success targets; the approved blueprint says adoption is measured in aggregate but contains no extra long-stop term.",
+        "Clause 4.3 still sets the report due date at 5 Business Days after close_completed_at; the critic's proposed extra long-stop would extend the stored answer rather than apply it."
+      ],
+      "decision": "Not auto-answered. Left open for Product Owner confirmation; the single Phase 5.7B live cycle was not repeated."
+    }
+  ],
+  "stop_reason_assessment": "The runner stops on any open clarification question. Post-run review finds clar-0ebadc4b9000ef47 is covered by clar-cc97f81c4a5bbb0d (see new_open_questions_assessment); no clarification was answered and no further live call was made."
+}

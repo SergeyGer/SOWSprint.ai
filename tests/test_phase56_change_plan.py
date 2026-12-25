@@ -23,6 +23,7 @@ pytestmark = pytest.mark.skipif(
     reason="the saved run-0627ffc6a2ac store is not present in this checkout",
 )
 EXPECTED_ANSWERS = {
+    "clar-2f49050f177f1b51",
     "clar-323b50ff0748e6ea",
     "clar-9bbfd39d702b5748",
     "clar-cfe3a5c23ef78b56",
@@ -71,17 +72,21 @@ def _request(location: str, answer: str = "Payment triggers must reflect accepta
     )
 
 
-def test_plan_links_all_seven_answered_requests_and_never_authorises_1_15_22() -> None:
+def test_plan_links_all_eight_answered_requests_and_never_authorises_1_15_22() -> None:
     plan, _document = _real_plan()
-    assert len(plan["answers"]) == 7
+    assert len(plan["answers"]) == 8
     assert set(plan["answered_request_ids"]) == EXPECTED_ANSWERS
     assert all(record["status"] == "answered" and record["answer"].strip() for record in plan["answers"])
     assert {change["change_id"] for change in plan["clarification_changes"]} == EXPECTED_ANSWERS
-    assert plan["allowed_clauses"] == ["2", "3", "4", "6", "13", "14", "19", "20"]
+    assert plan["allowed_clauses"] == ["2", "3", "4", "6", "13", "14", "19", "20", "23"]
     assert not set(plan["allowed_clauses"]) & {"1", "15", "22"}
     assert set(plan["forbidden_clauses"]) >= {"1", "15", "22"}
     assert "payment_schedule[*].trigger" in plan["allowed_fields"]
     assert "acceptance_process" in plan["allowed_fields"]
+    assert "intellectual_property" in plan["allowed_fields"]
+    assert "termination" in plan["allowed_fields"]
+    assert plan["intellectual_property_allowed"] is True
+    assert plan["termination_allowed"] is True
     assert plan["allowed_payment_trigger_clauses"] == ["3", "4", "6"]
     assert plan["allowed_payment_trigger_indices"] == [0, 1, 2, 3, 4, 5]
     # Finding 4 is at clause 15 (no answer); finding 3 is at clause 10 / Schedule 3.

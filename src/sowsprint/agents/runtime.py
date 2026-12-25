@@ -36,6 +36,7 @@ from ..models import (
 )
 from ..observability.logging import bind_run, get_logger
 from ..rag.pipeline import RagPipeline, get_pipeline
+from ..review.audit_status import audit_passed_value
 from ..storage.scoping import thread_id
 from ..telemetry import tracker
 from ..tools.registry import ToolRegistry, build_default_registry
@@ -663,7 +664,7 @@ class ScopingSession:
             enforce_lock,
             legal_revision_offline,
         )
-        from .nodes import _event
+        from .nodes import _event, _snapshot
         from .state import Stage
 
         state = dict(self.state)
@@ -775,22 +776,39 @@ class ScopingSession:
             }
             audit_update = self.nodes.critic(audited_state)
             audit_events = list(audit_update.get("events") or [])
-            # AR-11: only a complete, non-degraded fresh report can verify the new revision; an invalid or
-            # degraded audit leaves it unverified and never inherits the previous pass.
+            # AR-11: only a complete fresh report can verify the new revision. An incomplete, degraded or
+            # errored report is kept with its explicit audit status instead of being discarded as "no
+            # findings"; the candidate remains unverified (select_revision enforces it).
             fresh = audit_update.get("critique") or None
-            # AR-11: an empty/incomplete report cannot verify a revision either.
-            if fresh is not None and (
-                not isinstance(fresh, dict)
-                or "passed" not in fresh
-                or "findings" not in fresh
-                or not str(fresh.get("summary") or "").strip()
-            ):
+            if not isinstance(fresh, dict):
                 fresh = None
-            critique_payload = None if (fresh is not None and bool(fresh.get("degraded"))) else fresh
+            if fresh is None:
+                from ..review.audit_status import error_audit_payload
+
+                error_snapshot = _snapshot({**state, "draft_sow": revised.model_dump(mode="json")})
+                reason = str(audit_update.get("halt_reason") or "")
+                if not reason:
+                    reason = "; ".join(str(item) for item in (audit_update.get("errors") or []))
+                critique_payload = error_audit_payload(
+                    reason or "the Critic returned no report",
+                    run_id=self.run_id,
+                    revision=int(getattr(error_snapshot, "version", 0) or 0),
+                    audit_id=str(getattr(error_snapshot, "audit_id", "") or ""),
+                )
+            else:
+                critique_payload = fresh
         except Exception as exc:
             log.warning("revision.audit_failed", error=str(exc))
+            from ..review.audit_status import error_audit_payload
+
+            error_snapshot = _snapshot({**state, "draft_sow": revised.model_dump(mode="json")})
             # A new revision starts unverified: an unavailable audit must never leave the previous pass on it.
-            critique_payload = None
+            critique_payload = error_audit_payload(
+                f"{type(exc).__name__}: {exc}",
+                run_id=self.run_id,
+                revision=int(getattr(error_snapshot, "version", 0) or 0),
+                audit_id=str(getattr(error_snapshot, "audit_id", "") or ""),
+            )
 
         # ---- persist -----------------------------------------------------------
         from ..review.acceptance import select_revision
@@ -857,10 +875,23 @@ class ScopingSession:
 
                 stored = self.store.get_revision(self.run_id, candidate_number)
                 if stored is not None:
+                    acceptance = {
+                        "accepted": bool(selection.candidate_accepted),
+                        "reason": selection.decision.reason,
+                        "audit_status": (critique_payload or {}).get("audit_status"),
+                        "new_blockers": list(selection.decision.new_blockers),
+                        "removed": list(selection.decision.removed),
+                    }
                     self.store.save_revision(_replace(
                         stored,
                         status="accepted" if selection.candidate_accepted else "rejected",
                         reason=selection.decision.reason,
+                        audit_passed=audit_passed_value(critique_payload),
+                        audit_report={
+                            **dict(stored.audit_report or {}),
+                            **dict(critique_payload or {}),
+                            "candidate_acceptance": acceptance,
+                        },
                     ))
             except Exception as exc:
                 log.warning("revision.status_not_recorded", run_id=self.run_id, error=str(exc))
@@ -898,11 +929,12 @@ class ScopingSession:
         from ..llm.base import BudgetExceededError, LLMError
         from ..models import RepairProposal
         from ..review.acceptance import select_revision
+        from ..review.audit_status import error_audit_payload
         from ..review.change_plan import (
             commercial_terms_intact_for_plan,
             validate_targeted_changes,
         )
-        from .nodes import _event
+        from .nodes import _event, _snapshot
         from .state import Stage
         from .targeted import (
             apply_targeted_proposal,
@@ -987,7 +1019,9 @@ class ScopingSession:
                         revised, evidence_text, str(state.get("jurisdiction", "EU")), state
                     )
                     repaired_document = repaired.model_dump(mode="json")
-                    citation_validation = validate_targeted_changes(parent_document, repaired_document, plan)
+                    citation_validation = validate_targeted_changes(
+                        parent_document, repaired_document, plan, evidence=evidence_text
+                    )
                     if citation_validation.get("ok"):
                         revised = repaired
                         state = {**state, "evidence": evidence_text}
@@ -1007,7 +1041,9 @@ class ScopingSession:
                 )
 
         candidate_document = revised.model_dump(mode="json")
-        validation = validate_targeted_changes(parent_document, candidate_document, plan)
+        validation = validate_targeted_changes(
+            parent_document, candidate_document, plan, evidence=str(state.get("evidence") or "")
+        )
         if not validation.get("ok"):
             log.warning(
                 "targeted_revision.validation_failed",
@@ -1030,17 +1066,20 @@ class ScopingSession:
             audit_update = self.nodes.critic(audited_state)
             audit_events = list(audit_update.get("events") or [])
             fresh = audit_update.get("critique") or None
-            if fresh is not None and (
-                not isinstance(fresh, dict)
-                or "passed" not in fresh
-                or "findings" not in fresh
-                or not str(fresh.get("summary") or "").strip()
-            ):
+            if not isinstance(fresh, dict):
                 fresh = None
-            critique_payload = None if (fresh is not None and bool(fresh.get("degraded"))) else fresh
+            # Never discard a report because it is incomplete or summary-less: keep it, with its explicit
+            # audit status, so the verdict and the reason are visible and cannot read as "no findings".
+            critique_payload = fresh
         except Exception as exc:
             log.warning("targeted_revision.audit_failed", run_id=self.run_id, error=str(exc))
-            critique_payload = None
+            error_snapshot = _snapshot({**state, "draft_sow": candidate_document})
+            critique_payload = error_audit_payload(
+                f"{type(exc).__name__}: {exc}",
+                run_id=self.run_id,
+                revision=int(getattr(error_snapshot, "version", 0) or 0),
+                audit_id=str(getattr(error_snapshot, "audit_id", "") or ""),
+            )
 
         candidate_state = {
             **state,
@@ -1079,7 +1118,7 @@ class ScopingSession:
         # commercial report must confirm that price, locked terms, payments and acceptance stayed intact or are
         # covered by exactly the plan's structured-field authorisations.
         protected_terms_intact = commercial_terms_intact_for_plan(
-            parent_document, candidate_document, plan
+            parent_document, candidate_document, plan, evidence=str(state.get("evidence") or "")
         )
         selection = select_revision(
             parent_document=parent_document,
@@ -1094,11 +1133,24 @@ class ScopingSession:
 
                 stored = self.store.get_revision(self.run_id, candidate_number)
                 if stored is not None:
+                    acceptance = {
+                        "accepted": bool(selection.candidate_accepted),
+                        "reason": selection.decision.reason,
+                        "audit_status": (critique_payload or {}).get("audit_status"),
+                        "new_blockers": list(selection.decision.new_blockers),
+                        "removed": list(selection.decision.removed),
+                    }
                     self.store.save_revision(
                         _replace(
                             stored,
                             status="accepted" if selection.candidate_accepted else "rejected",
                             reason=selection.decision.reason,
+                            audit_passed=audit_passed_value(critique_payload),
+                            audit_report={
+                                **dict(stored.audit_report or {}),
+                                **dict(critique_payload or {}),
+                                "candidate_acceptance": acceptance,
+                            },
                         )
                     )
             except Exception as exc:
@@ -1208,7 +1260,7 @@ class ScopingSession:
                     run_id=self.run_id,
                     number=int(snapshot.version),
                     snapshot_hash=snapshot.digest,
-                    audit_passed=bool(critique.get("passed")) if critique else None,
+                    audit_passed=audit_passed_value(critique),
                     audit_report=dict(critique),
                     plan_hash=snapshot.plan_hash,
                     mode=str(state.get("publication_mode") or self.settings.publication_mode),

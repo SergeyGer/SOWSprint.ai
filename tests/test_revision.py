@@ -317,7 +317,9 @@ Success means 20 percent faster reporting. Budget: EUR 50k.""",
         stored_third = store.get_revision(session.run_id, third_no)
         assert stored_third is not None, "the unverified candidate must be kept in history"
         assert stored_third.audit_passed is None
-        assert stored_third.audit_report == {}
+        assert stored_third.audit_report["audit_status"] == "ERROR"
+        assert stored_third.audit_report["findings"] is None
+        assert stored_third.audit_report["findings_complete"] is False
         assert stored_third.status == "rejected" and "fresh audit" in stored_third.reason
         parent_row = store.get_revision(session.run_id, int(revised.revision) + 1)
         assert parent_row is not None

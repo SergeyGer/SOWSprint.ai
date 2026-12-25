@@ -22,7 +22,10 @@ SURFACE = "#F3F4F6"
 def revision_status_note(sow: dict | None, critique: dict | None) -> str:
     """Status marker printed on the PDF so a working revision is never mistaken for an approved contract."""
     revision = int((sow or {}).get("revision") or 0) + 1
-    if not isinstance(critique, dict) or "passed" not in critique:
+    explicit = isinstance(critique, dict) and critique.get("audit_status")
+    if explicit:
+        audit = str(explicit).upper()
+    elif not isinstance(critique, dict) or "passed" not in critique:
         audit = "not audited"
     else:
         audit = "PASS" if critique.get("passed") else "FAIL"

@@ -1,0 +1,51 @@
+{
+  "captured_at": "2026-12-25T07:51:48.893031+00:00",
+  "latest_revision": 3,
+  "purpose": "Phase 5.7 pre-live baseline for Revision 1/2/3 (Revision 2 and 3 are rejected historical rows and must not change)",
+  "revisions": {
+    "1": {
+      "audit_id": "audit-f066654e7476edcb",
+      "audit_passed": 0,
+      "audit_sha256": "3903e11b8db8dc34608dffea18af76e6aea2b3946d4093b0547a26eece2080e2",
+      "created_at": "2026-12-23T15:12:59.970983Z",
+      "document_sha256": "4c00abccf9e82797aae6e4433d96cde6efc3312a59925b22b14e0b4813693ab8",
+      "mode": "dry_run",
+      "parent_digest": "",
+      "parent_number": 0,
+      "plan_hash": "243b5d85b640",
+      "reason": "",
+      "snapshot_hash": "d9fbbed1180ec8612d4042b20108786bc8f5ab91042811abc170b1031c0d12b4",
+      "status": "audited"
+    },
+    "2": {
+      "audit_id": "audit-8bf0ee366e7f082d",
+      "audit_passed": 0,
+      "audit_sha256": "a669bf80a1f02522e1f9e42f72971354169e217371c64f05404338cebb9e0fc0",
+      "created_at": "2026-12-24T16:28:37.723222Z",
+      "document_sha256": "edd8992bc93996f85ca7cf889a66842316a51cfb22d76906f398908fd3d0f95f",
+      "mode": "dry_run",
+      "parent_digest": "d9fbbed1180ec8612d4042b20108786bc8f5ab91042811abc170b1031c0d12b4",
+      "parent_number": 0,
+      "plan_hash": "243b5d85b640",
+      "reason": "a protected term was not preserved",
+      "snapshot_hash": "abf17502428c0d2fd3169bddccdd42f67dc2a060075a76f3758f075b8b5899b6",
+      "status": "rejected"
+    },
+    "3": {
+      "audit_id": "audit-486955cf345feb7f",
+      "audit_passed": null,
+      "audit_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "created_at": "2026-12-25T06:54:11.751147Z",
+      "document_sha256": "450d40c62152294fe45705cda210d9ee6e9aa78862672c5fc6c77a8e0ad2130c",
+      "mode": "dry_run",
+      "parent_digest": "d9fbbed1180ec8612d4042b20108786bc8f5ab91042811abc170b1031c0d12b4",
+      "parent_number": 1,
+      "plan_hash": "243b5d85b640",
+      "reason": "no complete fresh audit of the candidate",
+      "snapshot_hash": "5085ceca17715407e39643ce89125d5c2c73e73ad54313ed0c6277c98b52ce97",
+      "status": "rejected"
+    }
+  },
+  "run_id": "run-0627ffc6a2ac",
+  "working_revision": 1
+}

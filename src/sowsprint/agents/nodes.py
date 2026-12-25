@@ -30,6 +30,7 @@ from ..config import Settings, get_settings
 from ..llm.base import BaseLLMClient, BudgetExceededError, LLMError
 from ..llm.factory import ModelRouter, build_llm_client, get_session_client
 from ..models import (
+    AuditStatus,
     CriticFinding,
     CritiqueReport,
     FindingCategory,
@@ -48,6 +49,11 @@ from ..models import (
 from ..observability.logging import get_logger
 from ..policy import Snapshot, evaluate_publication
 from ..rag.pipeline import RagPipeline, get_pipeline
+from ..review.audit_status import (
+    audit_passed_value,
+    audit_report_is_complete,
+    audit_report_passed,
+)
 from ..telemetry import tracker
 from ..tools.executor import ToolExecutor
 from ..tools.planner import ToolCallPlan, plan_tool_calls
@@ -699,13 +705,20 @@ class AgentNodes:
             history=list(history or []),
         )
 
-    def _persist_audited_revision(self, state: GraphState, report: Any) -> None:
-        """Save the audited draft as its own revision with the fresh audit (#322)."""
+    def _persist_audited_revision(
+        self, state: GraphState, report: Any, audit_payload: dict[str, Any] | None = None
+    ) -> str:
+        """Save the audited draft as its own revision with the fresh audit (#322).
+
+        Returns an error string when the report could not be persisted.  The caller records that as
+        ``audit_status=ERROR``; a persistence failure must never let the verdict pass by omission.
+        """
         store = getattr(self.settings, "run_store", None)
         if store is None:
-            return
+            return ""
         from ..storage.store import RevisionRecord
 
+        payload = audit_payload if isinstance(audit_payload, dict) else report.model_dump(mode="json")
         try:
             draft = state.get("draft_sow") or {}
             snapshot = _snapshot(state)
@@ -714,8 +727,8 @@ class AgentNodes:
                     run_id=str(state.get("run_id") or self.session_id),
                     number=int(draft.get("revision") or 0) + 1,
                     snapshot_hash=snapshot.digest,
-                    audit_passed=bool(report.passed),
-                    audit_report=report.model_dump(mode="json"),
+                    audit_passed=audit_passed_value(payload),
+                    audit_report=payload,
                     plan_hash=snapshot.plan_hash,
                     mode=str(state.get("publication_mode") or self.settings.publication_mode),
                     destinations=list(snapshot.destinations),
@@ -726,8 +739,12 @@ class AgentNodes:
             )
         except Exception as exc:
             log.warning("critic.revision_not_persisted", error=str(exc))
+            return f"{type(exc).__name__}: {exc}"
+        return ""
 
-    def _record_acceptance_after_audit(self, state: GraphState, report: Any) -> None:
+    def _record_acceptance_after_audit(
+        self, state: GraphState, report: Any, audit_payload: dict[str, Any] | None = None
+    ) -> None:
         """Evaluate the repair candidate right after every fresh audit (Phase 4 P1, in-cycle).
 
         Manual revisions are evaluated by select_revision in revise(); automatic candidates are recorded here so the
@@ -760,19 +777,30 @@ class AgentNodes:
             protected_ok = all(
                 by_number.get(num) is not None and by_number[num].get("body") == body for num, body in locked.items()
             )
-            critique = report.model_dump(mode="json")
+            critique = (
+                audit_payload if isinstance(audit_payload, dict) else report.model_dump(mode="json")
+            )
             decision = evaluate_candidate(
                 parent=list((parent.audit_report or {}).get("findings") or []),
                 candidate=list(critique.get("findings") or []),
-                fresh_audit_complete=bool(critique.get("summary")),
-                audit_passed=bool(critique.get("passed")),
+                fresh_audit_complete=audit_report_is_complete(critique),
+                audit_passed=audit_report_passed(critique) is True,
                 protected_terms_intact=protected_ok,
                 use_tracking=True,
             )
+            acceptance = {
+                "accepted": bool(decision.accepted),
+                "reason": decision.reason,
+                "audit_status": critique.get("audit_status"),
+                "new_blockers": list(decision.new_blockers),
+                "removed": list(decision.removed),
+            }
             store.save_revision(replace(
                 stored,
                 status="accepted" if decision.accepted else "rejected",
                 reason=decision.reason,
+                audit_passed=audit_passed_value(critique),
+                audit_report={**dict(stored.audit_report or {}), "candidate_acceptance": acceptance},
                 parent_number=int(parent.number),
                 parent_digest=str(parent.snapshot_hash),
                 parent_audit_id=str(getattr(parent, "audit_id", "") or ""),
@@ -830,15 +858,24 @@ class AgentNodes:
             decision = evaluate_candidate(
                 parent=list((parent.audit_report or {}).get("findings") or []),
                 candidate=list(critique.get("findings") or []),
-                fresh_audit_complete=bool(critique.get("summary")),
-                audit_passed=bool(critique.get("passed")),
+                fresh_audit_complete=audit_report_is_complete(critique),
+                audit_passed=audit_report_passed(critique) is True,
                 protected_terms_intact=protected_ok,
                 use_tracking=True,
             )
+            acceptance = {
+                "accepted": bool(decision.accepted),
+                "reason": decision.reason,
+                "audit_status": critique.get("audit_status"),
+                "new_blockers": list(decision.new_blockers),
+                "removed": list(decision.removed),
+            }
             updated = replace(
                 stored,
                 status="accepted" if decision.accepted else "rejected",
                 reason=decision.reason,
+                audit_passed=audit_passed_value(critique),
+                audit_report={**dict(stored.audit_report or {}), "candidate_acceptance": acceptance},
                 parent_number=int(parent.number),
                 parent_digest=str(parent.snapshot_hash),
                 parent_audit_id=str(getattr(parent, "audit_id", "") or ""),
@@ -994,21 +1031,42 @@ class AgentNodes:
             return self._halt(state, exc, "critic")
 
         report = response.parsed
-        if report is not None and getattr(report, "findings", None) is not None:
-            try:
-                from ..review.locations import normalize_report_locations
-
-                draft_clauses = [str(c.get("number")) for c in (state.get("draft_sow") or {}).get("clauses") or []
-                                 if c.get("number")]
-                changed_locations = normalize_report_locations(report, draft_clauses)
-                if changed_locations:
-                    log.info("critic.locations_normalized", findings=changed_locations)
-            except Exception as exc:
-                log.warning("critic.location_normalization_failed", error=str(exc))
         if not isinstance(report, CritiqueReport):
             return self._halt(state, LLMError("Critic returned no valid CritiqueReport"), "critic")
 
+        # Persist the structured response exactly as parsed, before normalisation, calibration, verification
+        # and deterministic checks can change it. This is the audit's raw evidence.
+        raw_structured_response = report.model_dump(mode="json")
         report.attempt = attempt
+        for _internal in (
+            "audit_status",
+            "audit_status_reason",
+            "audit_error",
+            "findings_complete",
+            "audit_identifiers",
+            "audit_trace",
+            "candidate_acceptance",
+        ):
+            raw_structured_response.pop(_internal, None)
+        normalization: dict[str, Any] = {"changed": 0, "error": "", "moved_locations": []}
+        try:
+            from ..review.locations import normalize_report_locations
+
+            draft_clauses = [str(c.get("number")) for c in (state.get("draft_sow") or {}).get("clauses") or []
+                             if c.get("number")]
+            before_locations = [str(finding.location or "") for finding in report.findings]
+            changed_locations = normalize_report_locations(report, draft_clauses)
+            normalization["changed"] = int(changed_locations)
+            normalization["moved_locations"] = [
+                {"before": before, "after": str(finding.location or "")}
+                for before, finding in zip(before_locations, report.findings, strict=False)
+                if before != str(finding.location or "")
+            ]
+            if changed_locations:
+                log.info("critic.locations_normalized", findings=changed_locations)
+        except Exception as exc:
+            normalization["error"] = f"{type(exc).__name__}: {exc}"
+            log.warning("critic.location_normalization_failed", error=str(exc))
 
         # If the pipeline is running on a cloud provider but the audit fell back to the
         # deterministic engine, the verdict is not a judgement of this contract. The
@@ -1041,7 +1099,23 @@ class AgentNodes:
         original_blocking = len(report.blocking_findings)
         original_score = report.quality_score
         original_findings = len(report.findings)
+        calibration: dict[str, Any] = {
+            "judge_findings": original_findings,
+            "judge_blocking": original_blocking,
+            "judge_quality_score": original_score,
+            "judge_grounding_estimate": report.judge_grounding_estimate,
+            "findings_after_calibration": None,
+            "blocking_after_calibration": None,
+            "dismissed": 0,
+            "measured_grounding": None,
+            "final_findings": None,
+            "final_blocking": None,
+            "final_quality_score": None,
+            "verdict_before_status_gate": None,
+        }
         report.findings = [calibrate_severity(f) for f in report.findings]
+        calibration["findings_after_calibration"] = len(report.findings)
+        calibration["blocking_after_calibration"] = len(report.blocking_findings)
 
         # Then cross-check any 'missing clause' claim against the document itself.
         # A judge can report a clause absent when it is present, and a CRITICAL such
@@ -1053,6 +1127,7 @@ class AgentNodes:
             )
             if contradicted:
                 report.dismissed = contradicted
+                calibration["dismissed"] = len(contradicted)
                 log.warning("critic.missing_clause_contradicted", notes=contradicted)
 
             # Replace the judge's estimate of grounding with the exact count.
@@ -1072,6 +1147,8 @@ class AgentNodes:
                 report.grounding_ratio = measured.ratio
                 report.measured_grounding = measured.ratio
                 report.judge_grounding_estimate = judge_estimate
+                calibration["judge_grounding_estimate"] = judge_estimate
+                calibration["measured_grounding"] = measured.ratio
                 from ..llm.nlp import dedupe
 
                 report.unsupported_citations = dedupe(
@@ -1123,39 +1200,81 @@ class AgentNodes:
                         unsupported=len(measured.unsupported),
                     )
 
-        # Deterministic blueprint conformance checks (#327): run before the verdict is recomputed, so a
-        # formalisable blueprint violation (e.g. M5 against a four-milestone blueprint) fails the audit even if
-        # the judge missed it.
-        try:
-            from ..review.conformance import check_blueprint_conformance
+        # Deterministic blueprint conformance and schedule completeness are MANDATORY audit checks. They
+        # run before the verdict is recomputed, so a formalisable violation fails the audit even if the
+        # judge missed it. A check that raises (or emits an unknown category/severity) is recorded as an
+        # ERROR and can never yield a positive verdict or disappear into a warning.
+        from ..review.completeness import schedule_completeness_findings
+        from ..review.conformance import check_blueprint_conformance
 
-            deterministic = check_blueprint_conformance(
-                state.get("draft_sow") or {}, state.get("blueprint") or {}
-            )
-            from ..review.completeness import schedule_completeness_findings
+        known_findings = {(f.category.value, f.location, f.description) for f in report.findings}
+        deterministic_checks: list[dict[str, Any]] = []
+        mandatory_errors: list[str] = []
 
-            deterministic = list(deterministic) + schedule_completeness_findings(state.get("draft_sow") or {})
-            known_findings = {(f.category.value, f.location, f.description) for f in report.findings}
-            added = 0
-            for item in deterministic:
-                category = FindingCategory(item["category"])
+        def run_deterministic_check(name: str, callback: Callable[[], list[dict[str, Any]]]) -> None:
+            record: dict[str, Any] = {
+                "name": name,
+                "status": "completed",
+                "findings": [],
+                "added": 0,
+                "error": "",
+            }
+            deterministic_checks.append(record)
+            try:
+                raw_findings = list(callback())
+            except Exception as exc:
+                record["status"] = "error"
+                record["error"] = f"{type(exc).__name__}: {exc}"
+                mandatory_errors.append(f"{name}: {record['error']}")
+                log.warning("critic.deterministic_check_failed", check=name, error=record["error"])
+                return
+            for item in raw_findings:
+                try:
+                    category = FindingCategory(item["category"])
+                    severity = Severity(item["severity"])
+                except Exception as exc:
+                    record["status"] = "error"
+                    record["error"] = (
+                        f"{name} emitted an invalid category/severity for {item.get('location')!r}: {exc}"
+                    )
+                    mandatory_errors.append(f"{name}: {record['error']}")
+                    log.warning(
+                        "critic.deterministic_check_failed", check=name, error=record["error"]
+                    )
+                    return
                 finding = CriticFinding(
                     category=category,
-                    severity=Severity(item["severity"]),
+                    severity=severity,
                     location=item["location"],
                     description=item["description"],
                     evidence="Deterministic check against the approved blueprint.",
                     remediation=item["remediation"],
                 )
+                record["findings"].append({
+                    "category": category.value,
+                    "severity": severity.value,
+                    "location": finding.location,
+                    "description": finding.description,
+                    "remediation": finding.remediation,
+                })
                 key = (category.value, finding.location, finding.description)
                 if key not in known_findings:
                     report.findings.append(finding)
                     known_findings.add(key)
-                    added += 1
-            if added:
-                log.info("critic.deterministic_conformance", added=added)
-        except Exception as exc:
-            log.warning("critic.conformance_check_failed", error=str(exc))
+                    record["added"] += 1
+            if record["added"]:
+                log.info("critic.deterministic_conformance", check=name, added=record["added"])
+
+        run_deterministic_check(
+            "blueprint_conformance",
+            lambda: check_blueprint_conformance(
+                state.get("draft_sow") or {}, state.get("blueprint") or {}
+            ),
+        )
+        run_deterministic_check(
+            "schedule_completeness",
+            lambda: schedule_completeness_findings(state.get("draft_sow") or {}),
+        )
 
         # Recompute the score from the findings that survived, ALWAYS — not only when
         # something was dismissed.
@@ -1174,6 +1293,91 @@ class AgentNodes:
         report.raw_quality_score = original_score
         report.quality_score = score_from_findings(report)
         report.passed = not report.blocking_findings and report.quality_score >= 0.72
+        calibration["final_findings"] = len(report.findings)
+        calibration["final_blocking"] = len(report.blocking_findings)
+        calibration["final_quality_score"] = report.quality_score
+        calibration["verdict_before_status_gate"] = bool(report.passed)
+
+        # Explicit audit status (Phase 5.7, P0.2). PASS requires every mandatory check to have completed
+        # successfully and a complete report (including a summary); a violated check is FAIL; a missing
+        # mandatory result is INCOMPLETE; a technical failure is ERROR. INCOMPLETE/ERROR are never a pass.
+        if mandatory_errors:
+            status = AuditStatus.ERROR
+            status_reason = "mandatory deterministic audit check(s) failed: " + "; ".join(mandatory_errors)
+        elif report.degraded:
+            status = AuditStatus.ERROR
+            status_reason = report.degradation_reason or "the configured Critic was unavailable; verdict degraded"
+        elif report.passed and not str(report.summary or "").strip():
+            status = AuditStatus.INCOMPLETE
+            status_reason = "the Critic returned no summary; the report cannot support a PASS verdict"
+        elif report.passed:
+            status = AuditStatus.PASS
+            status_reason = "all mandatory checks completed and the verdict passed"
+        else:
+            status = AuditStatus.FAIL
+            status_reason = "all mandatory checks completed and the verdict failed"
+        report.passed = status is AuditStatus.PASS
+
+        snapshot = _snapshot(state)
+        audit_identifiers = {
+            "run_id": str(state.get("run_id") or self.session_id),
+            "session_id": str(self.session_id),
+            "revision": int((state.get("draft_sow") or {}).get("revision") or 0) + 1,
+            "audit_id": str(getattr(snapshot, "audit_id", "") or ""),
+            "snapshot_hash": str(getattr(snapshot, "digest", "") or ""),
+            "model": str(getattr(response, "model", "") or ""),
+            "provider": str(getattr(response, "provider", "") or ""),
+            "configured_provider": str(configured),
+            "used_provider": str(used),
+            "prompt_tokens": int(getattr(response, "prompt_tokens", 0) or 0),
+            "completion_tokens": int(getattr(response, "completion_tokens", 0) or 0),
+            "cost_usd": float(getattr(response, "cost_usd", 0.0) or 0.0),
+        }
+        audit_payload = report.model_dump(mode="json")
+        audit_payload.update(
+            {
+                "audit_status": status.value,
+                "audit_status_reason": status_reason,
+                "audit_error": "; ".join(mandatory_errors),
+                "findings_complete": not mandatory_errors,
+                "findings": list((report.findings and audit_payload.get("findings")) or []),
+                "audit_identifiers": audit_identifiers,
+                "audit_trace": {
+                    "audit_status": status.value,
+                    "audit_status_reason": status_reason,
+                    "raw_structured_response": raw_structured_response,
+                    "raw_response_text": str(getattr(response, "text", "") or ""),
+                    "raw_finish_reason": str(getattr(response, "finish_reason", "") or ""),
+                    "normalization": normalization,
+                    "calibration": calibration,
+                    "deterministic_checks": deterministic_checks,
+                    "mandatory_checks_complete": not mandatory_errors,
+                    "errors": list(mandatory_errors),
+                    "identifiers": audit_identifiers,
+                },
+            }
+        )
+        persistence_error = self._persist_audited_revision(
+            state, report, audit_payload=audit_payload
+        )
+        if persistence_error:
+            # A report that could not be stored cannot verify the candidate. Record the failure in the
+            # in-memory envelope and try once more to persist the ERROR state (no model call).
+            status = AuditStatus.ERROR
+            status_reason = f"audit report persistence failed: {persistence_error}"
+            report.passed = False
+            audit_payload["passed"] = False
+            audit_payload["audit_status"] = status.value
+            audit_payload["audit_status_reason"] = status_reason
+            audit_payload["audit_error"] = status_reason
+            audit_payload.setdefault("audit_trace", {})["audit_status"] = status.value
+            audit_payload["audit_trace"]["audit_status_reason"] = status_reason
+            audit_payload["audit_trace"].setdefault("errors", []).append(status_reason)
+            retry_error = self._persist_audited_revision(
+                state, report, audit_payload=audit_payload
+            )
+            if retry_error:
+                audit_payload["audit_persistence_error"] = retry_error
 
         if len(report.findings) != original_findings:
             log.info(
@@ -1207,11 +1411,16 @@ class AgentNodes:
             )
 
         duration = (time.perf_counter() - started) * 1000.0
-        self._persist_audited_revision(state, report)
-        candidate_accepted, repair_base = self._record_acceptance_after_audit(state, report)
+        candidate_accepted, repair_base = self._record_acceptance_after_audit(
+            state, report, audit_payload=audit_payload
+        )
         repair_target = self._repair_target(
             report, attempt + 1, _content_digest(state), state.get("repair_history") or []
         )[0]
+        if status in (AuditStatus.INCOMPLETE, AuditStatus.ERROR):
+            # No automatic repair loop from an unverified audit; the missing/erroring evidence must be fixed
+            # or the customer consulted first.
+            repair_target = ""
         clarification_payloads: list[dict[str, Any]] = []
         try:
             from ..review.acceptance import finding_key
@@ -1235,7 +1444,7 @@ class AgentNodes:
         except Exception as exc:
             log.warning("critic.clarification_workflow_failed", error=str(exc))
         update: dict[str, Any] = {
-            "critique": report.model_dump(mode="json"),
+            "critique": audit_payload,
             "critique_attempts": attempt + 1,
             "repair_target": repair_target,
             "repair_history": self._repair_target(
@@ -1259,6 +1468,8 @@ class AgentNodes:
                     duration_ms=duration,
                     response=response,
                     payload={
+                        "audit_status": status.value,
+                        "audit_status_reason": status_reason,
                         "findings": [
                             {
                                 "severity": f.severity.value,
@@ -1266,7 +1477,7 @@ class AgentNodes:
                                 "location": f.location,
                             }
                             for f in report.findings
-                        ]
+                        ],
                     },
                 )
             ],
@@ -1634,11 +1845,12 @@ class AgentNodes:
 
 
 def _audit_passed(state: GraphState) -> bool | None:
-    """The verdict, or None when there is no report to have a verdict about."""
-    critique = state.get("critique")
-    if not isinstance(critique, dict):
-        return None
-    return bool(critique.get("passed"))
+    """The verdict: True only for PASS, False for FAIL, None when unverified (INCOMPLETE/ERROR/missing).
+
+    A missing report is not a clean report.  Only PASS may proceed to approval consideration; INCOMPLETE
+    and ERROR leave the candidate unverified.
+    """
+    return audit_report_passed(state.get("critique"))
 
 
 
