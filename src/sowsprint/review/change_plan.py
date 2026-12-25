@@ -197,6 +197,44 @@ def _schedule_is_price_or_payment_bearing(schedule: Any) -> bool:
     return scan(schedule)
 
 
+def _numeric_leaves(value: Any) -> list[float]:
+    """Sorted numeric leaves (excluding booleans) used to prove no commercial figure moved."""
+    if isinstance(value, bool):
+        return []
+    if isinstance(value, (int, float)):
+        return [round(float(value), 6)]
+    if isinstance(value, Mapping):
+        leaves: list[float] = []
+        for nested in value.values():
+            leaves.extend(_numeric_leaves(nested))
+        return sorted(leaves)
+    if isinstance(value, (list, tuple)):
+        leaves = []
+        for item in value:
+            leaves.extend(_numeric_leaves(item))
+        return sorted(leaves)
+    return []
+
+
+def _protected_schedule_values(schedule: Any) -> dict[str, Any]:
+    """Values under price/payment/cap-like keys: those may never change, even for a technical marker."""
+    if not isinstance(schedule, Mapping):
+        return {}
+    protected: dict[str, Any] = {}
+    for key, value in schedule.items():
+        if any(token in str(key).lower() for token in _PROTECTED_SCHEDULE_KEY_TOKENS):
+            protected[str(key)] = value
+    return protected
+
+
+def _technical_schedule_core_intact(before: Any, after: Any) -> bool:
+    """A technical schedule edit may add confirmation wording but must not move a figure or protected value."""
+    return (
+        _numeric_leaves(before) == _numeric_leaves(after)
+        and _protected_schedule_values(before) == _protected_schedule_values(after)
+    )
+
+
 def _structured_fields_for_clauses(clauses: Iterable[str]) -> list[str]:
     covered = {str(item) for item in clauses}
     return [
@@ -712,6 +750,11 @@ def _allowed_clause_set(plan: Mapping[str, Any]) -> set[str]:
 
 def _forbidden_clause_set(plan: Mapping[str, Any]) -> set[str]:
     explicit = {str(item) for item in (plan.get("forbidden_clauses") or [])}
+    # Phase 5.8C plans can authorise narrowly-scoped technical targets in clauses 15/22.  The base plans keep
+    # the unconditional guard; a plan that carries technical targets must state its full forbidden set
+    # explicitly, which build_phase58_change_plan does (clause 1 only).
+    if plan.get("technical_targets"):
+        return explicit
     return explicit | FORBIDDEN_CLAUSE_SET
 
 
@@ -914,6 +957,12 @@ def validate_targeted_changes(
     allowed_clauses = _allowed_clause_set(plan)
     forbidden_clauses = _forbidden_clause_set(plan)
     allowed_schedules = {str(item) for item in (plan.get("allowed_schedules") or [])}
+    technical_schedule_targets = {
+        str(item) for item in (plan.get("technical_schedule_targets") or [])
+    }
+    allowed_document_fields = _ALLOWED_DOCUMENT_FIELDS | {
+        str(item) for item in (plan.get("allowed_document_fields") or [])
+    }
     acceptance_allowed = _acceptance_process_allowed(plan, allowed_clauses)
     trigger_allowed = _trigger_change_allowed(plan, allowed_clauses)
     allowed_trigger_clauses = _allowed_trigger_clause_set(plan, allowed_clauses)
@@ -1119,6 +1168,10 @@ def validate_targeted_changes(
                     f"schedule {before_id} changed without a matching stored customer answer",
                     schedule=before_id,
                 )
+            elif before_id in technical_schedule_targets and _technical_schedule_core_intact(before, after):
+                # Phase 5.8C: a technical target may add a confirmation/legal-review marker to a cap schedule
+                # only when every number and every protected value stayed byte-identical.
+                changed_schedules.append(before_id)
             elif _schedule_is_price_or_payment_bearing(before) or _schedule_is_price_or_payment_bearing(after):
                 add(
                     "protected_schedule_changed",
@@ -1129,7 +1182,9 @@ def validate_targeted_changes(
                 changed_schedules.append(before_id)
 
     # Any other top-level field is outside the targeted change surface.
-    for field in sorted((set(parent) | set(candidate)) - _ALLOWED_DOCUMENT_FIELDS - _IGNORED_DOCUMENT_FIELDS):
+    for field in sorted(
+        (set(parent) | set(candidate)) - allowed_document_fields - _IGNORED_DOCUMENT_FIELDS
+    ):
         if parent.get(field) != candidate.get(field):
             add(
                 "unauthorised_document_field_changed",

@@ -12,6 +12,8 @@ These Pydantic models serve three roles simultaneously:
 from __future__ import annotations
 
 import hashlib
+import re
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from enum import Enum
 from typing import Annotated, Any, Literal
@@ -129,13 +131,14 @@ class FindingCategory(str, Enum):
 class AuditStatus(str, Enum):
     """Explicit outcome of a persisted audit report.
 
-    PASS    all mandatory checks completed and no blocking defect remains
-    FAIL    all mandatory checks completed and at least one mandatory check or the verdict failed
+    PASS    all mandatory checks completed, thresholds respected and no active finding remains
+    FAIL    all mandatory checks completed but findings remain or the quality threshold was not met
     INCOMPLETE mandatory audit content/checks were incomplete (including a summary-less report)
     ERROR   a technical failure prevented a trustworthy audit (e.g. a deterministic check raised)
 
-    Only PASS may permit further approval consideration. INCOMPLETE and ERROR leave the candidate
-    unverified; neither is ever equivalent to "no findings".
+    These are the legacy single-status projection of the Phase 5.8A execution/document-quality model.
+    Only PASS qualifies as a document-quality pass; INCOMPLETE and ERROR leave the candidate unverified and are
+    never equivalent to "no findings". A PASS verdict never grants human approval or publication by itself.
     """
 
     PASS = "PASS"
@@ -570,6 +573,16 @@ class CritiqueReport(BaseModel):
     audit_identifiers: SkipJsonSchema[dict[str, Any]] = Field(default_factory=dict)
     audit_trace: SkipJsonSchema[dict[str, Any]] = Field(default_factory=dict)
     candidate_acceptance: SkipJsonSchema[dict[str, Any] | None] = None
+    # Phase 5.8A: the separate execution/document-quality/acceptance/approval/publication fields, plus the raw
+    # model verdict, calibration record and final programmatic verdict kept in separate layers.
+    audit_execution_status: SkipJsonSchema[str] = ""
+    document_quality_status: SkipJsonSchema[str] = ""
+    candidate_acceptance_status: SkipJsonSchema[str] = ""
+    human_approval_status: SkipJsonSchema[str] = ""
+    publication_eligibility: SkipJsonSchema[str] = ""
+    raw_audit_verdict: SkipJsonSchema[dict[str, Any]] = Field(default_factory=dict)
+    calibration_record: SkipJsonSchema[dict[str, Any]] = Field(default_factory=dict)
+    final_audit_verdict: SkipJsonSchema[dict[str, Any]] = Field(default_factory=dict)
 
     @property
     def blocking_findings(self) -> list[CriticFinding]:
@@ -766,17 +779,183 @@ BLOCKING_CATEGORIES: frozenset[FindingCategory] = frozenset(
 #: Severity ceiling applied to advisory categories when the model over-escalates.
 ADVISORY_SEVERITY_CEILING = Severity.MEDIUM
 
+#: Version of the deterministic severity rules.  Stored alongside a calibration record so a derived report
+#: names the rules it was produced under.
+SEVERITY_RULES_VERSION = "5.8B-1"
 
-def calibrate_severity(finding: CriticFinding) -> CriticFinding:
-    """Cap the severity of advisory findings so they cannot block a contract.
 
-    Returns the finding unchanged when its category is genuinely blocking.
+@dataclass(frozen=True)
+class MandatorySeverityRule:
+    """A defect that must remain blocking until it is fixed or confirmed by a responsible specialist.
+
+    Category alone is not a safe proxy for impact.  ``compliance_gap`` covers both a drafting ambiguity and a
+    missing statutory return/deletion duty; the old policy capped every compliance gap at MEDIUM, which let a
+    high-risk AI deployment gate and an unconfirmed liability cap pass as advisory.  These rules are deliberately
+    narrow, evidence-anchored and deterministic; every other finding keeps the category-based policy.
     """
+
+    rule_id: str
+    label: str
+    rationale: str
+    required_patterns: tuple[str, ...]
+    minimum_severity: Severity = Severity.HIGH
+
+    def matches(self, finding: CriticFinding) -> bool:
+        text = " ".join(
+            part for part in (finding.description, finding.evidence, finding.remediation) if part
+        )
+        return all(re.search(pattern, text, re.IGNORECASE) for pattern in self.required_patterns)
+
+
+#: The four mandatory topics agreed for this scenario (Phase 5.8B).  The patterns require every element of the
+#: topic, not a single keyword, so an unrelated mention of a cap or a sub-processor is not escalated by accident.
+MANDATORY_SEVERITY_RULES: tuple[MandatorySeverityRule, ...] = (
+    MandatorySeverityRule(
+        rule_id="high_risk_ai_production_gating",
+        label="High-risk AI production gating",
+        rationale=(
+            "Production enablement of a high-risk AI feature must wait for all applicable mandatory conditions; "
+            "limiting the gate to Customer-assigned gaps can permit unlawful deployment. A responsible specialist "
+            "must confirm the determination before the feature is enabled."
+        ),
+        required_patterns=(
+            r"\bhigh[- ]risk\b",
+            r"\b(production|deploy\w*|enable\w*|gate\w*)\b",
+            r"\b(gaps?|conditions?|obligations?|AI|predictions?|classification|mandatory)\b",
+        ),
+    ),
+    MandatorySeverityRule(
+        rule_id="personal_data_copy_return_deletion",
+        label="Return/deletion of stored personal-data copies",
+        rationale=(
+            "Returning one copy while retaining others does not discharge the return-or-delete obligation. The "
+            "contract must require deletion of existing personal-data copies, subject only to a legal retention "
+            "exception, and a responsible specialist must confirm the drafting."
+        ),
+        required_patterns=(
+            r"\b(return|delete|deletion|erase|erasure)\b",
+            r"\b(copies|copy|personal[- ]data)\b",
+            r"\b(existing|retained|remaining|stored|after)\b",
+        ),
+    ),
+    MandatorySeverityRule(
+        rule_id="subprocessor_data_processing_obligations",
+        label="Sub-processor data-processing obligations",
+        rationale=(
+            "Personal data must not reach a sub-processor without an authorised list and equivalent Article 28 "
+            "obligations. The list of names and authorities cannot be invented; a responsible specialist must "
+            "confirm them before processing."
+        ),
+        required_patterns=(
+            r"\bsub[- ]?processors?\b",
+            r"\b(obligations?|flow[- ]?down|article 28|equivalent|authori[sz]ed|data[- ]protection|"
+            r"data processing|list)\b",
+        ),
+    ),
+    MandatorySeverityRule(
+        rule_id="unconfirmed_liability_limits",
+        label="Unconfirmed commercial liability limits presented as agreed",
+        rationale=(
+            "A liability cap that the customer has not confirmed must not be presented as an agreed operative "
+            "term. Until written confirmation and qualified-counsel review, the caps remain proposals marked "
+            "'TO BE CONFIRMED BY CLIENT'."
+        ),
+        required_patterns=(
+            r"\bliability\b",
+            r"\b(caps?|limits?|limitation|placeholder|amounts?)\b",
+            r"\b(unconfirmed|to be confirmed|confirmation|confirm|placeholder|binding|agreed|operative|"
+            r"client|customer)\b",
+        ),
+    ),
+)
+
+
+@dataclass(frozen=True)
+class SeverityCalibrationDecision:
+    """One deterministic calibration decision, including the rule that produced it."""
+
+    finding: CriticFinding
+    action: str
+    rule_id: str
+    rationale: str
+    before: Severity
+    after: Severity
+
+    def as_dict(self) -> dict[str, str]:
+        return {
+            "location": self.finding.location,
+            "category": self.finding.category.value,
+            "before": self.before.value,
+            "after": self.after.value,
+            "action": self.action,
+            "rule_id": self.rule_id,
+            "rationale": self.rationale,
+        }
+
+
+def mandatory_severity_rule(finding: CriticFinding) -> MandatorySeverityRule | None:
+    """Return the first mandatory rule the finding matches, if any."""
+    return next((rule for rule in MANDATORY_SEVERITY_RULES if rule.matches(finding)), None)
+
+
+def is_mandatory_finding(finding: CriticFinding) -> bool:
+    """True when the finding belongs to a mandatory topic that may not be downgraded by category."""
+    return mandatory_severity_rule(finding) is not None
+
+
+def calibrate_severity_decision(finding: CriticFinding) -> SeverityCalibrationDecision:
+    """Apply the mandatory and advisory severity policy and record why.
+
+    Mandatory topics are escalated to at least HIGH and are never capped.  Advisory categories keep the existing
+    cap and blocking categories keep their model-assigned severity.  The rationale is part of the result so the
+    persisted audit can explain every changed severity.
+    """
+    before = finding.severity
+    mandatory = mandatory_severity_rule(finding)
+    if mandatory is not None:
+        if finding.severity.weight < mandatory.minimum_severity.weight:
+            finding.severity = mandatory.minimum_severity
+            return SeverityCalibrationDecision(
+                finding, "escalated", mandatory.rule_id, mandatory.rationale, before, finding.severity
+            )
+        return SeverityCalibrationDecision(
+            finding, "retained", mandatory.rule_id, mandatory.rationale, before, finding.severity
+        )
     if finding.category in BLOCKING_CATEGORIES:
-        return finding
+        return SeverityCalibrationDecision(
+            finding,
+            "retained",
+            "blocking_category",
+            "the finding category is blocking; the model's severity is retained",
+            before,
+            finding.severity,
+        )
     if finding.severity.weight > ADVISORY_SEVERITY_CEILING.weight:
         finding.severity = ADVISORY_SEVERITY_CEILING
-    return finding
+        return SeverityCalibrationDecision(
+            finding,
+            "downgraded",
+            "advisory_category_ceiling",
+            (
+                f"the finding category ({finding.category.value}) is advisory and no mandatory topic matched; "
+                f"severity capped at {ADVISORY_SEVERITY_CEILING.value}"
+            ),
+            before,
+            finding.severity,
+        )
+    return SeverityCalibrationDecision(
+        finding,
+        "retained",
+        "advisory_below_ceiling",
+        "the finding category is advisory and the model's severity is already at or below the ceiling",
+        before,
+        finding.severity,
+    )
+
+
+def calibrate_severity(finding: CriticFinding) -> CriticFinding:
+    """Backward-compatible wrapper returning the calibrated finding."""
+    return calibrate_severity_decision(finding).finding
 
 
 #: Words too generic to identify a clause topic.

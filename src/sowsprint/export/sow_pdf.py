@@ -20,13 +20,28 @@ SURFACE = "#F3F4F6"
 
 
 def revision_status_note(sow: dict | None, critique: dict | None) -> str:
-    """Status marker printed on the PDF so a working revision is never mistaken for an approved contract."""
+    """Status marker printed on the PDF so a working revision is never mistaken for an approved contract.
+
+    Phase 5.8A: a complete report that still carries findings is a FAIL even if a historical ``passed`` label
+    says otherwise.  Reports without a finding list keep the legacy ``passed``/not-audited rendering.
+    """
+    from ..review.audit_status import AuditStatus, audit_status_of
+
     revision = int((sow or {}).get("revision") or 0) + 1
-    explicit = isinstance(critique, dict) and critique.get("audit_status")
-    if explicit:
-        audit = str(explicit).upper()
-    elif not isinstance(critique, dict) or "passed" not in critique:
+    if not isinstance(critique, dict) or ("passed" not in critique and not critique.get("audit_status")):
         audit = "not audited"
+    elif "findings" in critique or critique.get("audit_status"):
+        status = audit_status_of(critique)
+        if status is AuditStatus.PASS:
+            audit = "PASS"
+        elif status is AuditStatus.FAIL:
+            audit = "FAIL"
+        elif status is AuditStatus.ERROR:
+            audit = "ERROR"
+        elif status is AuditStatus.INCOMPLETE:
+            audit = "INCOMPLETE"
+        else:
+            audit = "not audited"
     else:
         audit = "PASS" if critique.get("passed") else "FAIL"
     if audit == "PASS":

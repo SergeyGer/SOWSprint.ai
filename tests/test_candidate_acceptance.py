@@ -155,3 +155,23 @@ def test_an_improved_candidate_with_remaining_blockers_may_become_current_but_ca
     assert decision.removed == ("4.1 :: M5 appears in acceptance",)
     assert not decision.audit_passed if hasattr(decision, "audit_passed") else True
     # approval/publication remain blocked by the unchanged audit gate (audit_passed=False)
+
+
+def test_remaining_findings_do_not_reject_an_improving_candidate_after_phase58a() -> None:
+    """Document quality and #324 acceptance are separate; the old invariant moved to audit_status."""
+    parent = [
+        {"severity": "high", "location": "4.1", "description": "M5 appears in acceptance"},
+        {"severity": "medium", "location": "6.5", "description": "DPIA only before go-live"},
+    ]
+    candidate = [{"severity": "medium", "location": "6.5", "description": "DPIA only before go-live"}]
+    decision = evaluate_candidate(
+        parent=parent,
+        candidate=candidate,
+        fresh_audit_complete=True,
+        audit_passed=True,
+        protected_terms_intact=True,
+        use_tracking=True,
+    )
+    assert decision.accepted
+    assert decision.removed == ("4.1 :: M5 appears in acceptance",)
+    assert decision.new_blockers == ()

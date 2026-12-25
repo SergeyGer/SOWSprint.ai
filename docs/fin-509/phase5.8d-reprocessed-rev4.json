@@ -1,0 +1,712 @@
+{
+  "rules_version": "5.8D-1",
+  "audit_rules_version": "5.8A-1",
+  "severity_rules_version": "5.8B-1",
+  "deterministic": true,
+  "live_calls": 0,
+  "historical_rows_modified": false,
+  "parent_revision": 1,
+  "candidate_revision": 4,
+  "source": {
+    "candidate_document_sha256": "f11390fc50bae033686ac40d6c2057431494d532d4417e8f412da75731a5fd18",
+    "candidate_audit_sha256": "838c9cfcb1a4014715275ebd137aec24a32ad29025151075a9c7d2605e9b191d",
+    "candidate_saved_audit_status": "PASS",
+    "candidate_saved_passed": true,
+    "candidate_snapshot_hash": "6289e6f030e8cf53c66ba37579dfc02c882e707da12f7ad4bf3998a05b8b8980",
+    "parent_snapshot_hash": "d9fbbed1180ec8612d4042b20108786bc8f5ab91042811abc170b1031c0d12b4",
+    "phase57_report_sha256": "5ed6f349060d1931160fd79ed32f14803601f7126e3de52a9685834b4cacaf8c"
+  },
+  "historical_verdict": {
+    "audit_status": "PASS",
+    "passed": true,
+    "quality_score": 0.7895,
+    "raw_quality_score": 0.58,
+    "findings_count": 7,
+    "blocking_findings": 0,
+    "grounding_ratio": 0.7895
+  },
+  "verdict_layers_historical": {
+    "raw": {
+      "passed": false,
+      "quality_score": 0.58,
+      "findings_count": 7,
+      "blocking_findings": 1,
+      "source": "raw_structured_response"
+    },
+    "calibration": {
+      "blocking_after_calibration": 0,
+      "dismissed": 0,
+      "final_blocking": 0,
+      "final_findings": 7,
+      "final_quality_score": 0.7895,
+      "findings_after_calibration": 7,
+      "judge_blocking": 1,
+      "judge_findings": 7,
+      "judge_grounding_estimate": 1.0,
+      "judge_quality_score": 0.58,
+      "measured_grounding": 0.7895,
+      "verdict_before_status_gate": true
+    },
+    "final": {
+      "passed": true,
+      "quality_score": 0.7895,
+      "findings_count": 7,
+      "audit_execution_status": "PASS",
+      "document_quality_status": "FAIL"
+    }
+  },
+  "raw_model_verdict": {
+    "passed": false,
+    "quality_score": 0.58,
+    "findings_count": 7,
+    "blocking_findings": 1,
+    "grounding_ratio": 1.0,
+    "source": "saved raw_structured_response"
+  },
+  "calibration_5_8a_only": {
+    "verdict": {
+      "passed": false,
+      "quality_score": 0.7895,
+      "grounding_ratio": 0.7895,
+      "blocking_findings": 0,
+      "findings_count": 7
+    },
+    "document_quality_status": "FAIL",
+    "candidate_acceptance": {
+      "accepted": true,
+      "reason": "removed 6 specific defect(s); no new blockers",
+      "removed": [
+        "14, 15; REL-5 :: The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+        "19 :: The confidentiality clause uses 'Confidential Information' without defining it. A recipient could dispute whether unmarked commercial, technical or operational information is protected.",
+        "2, 13, 14; Schedule 2 :: The blanket prohibition on identifying an employee in any API response or export conflicts with the required individual data-subject access export. A party could refuse the export as prohibited or treat its delivery as a breach.",
+        "20 :: The German-law foreground IP clause relies on outright assignment of all IP rights and provides no express licence for foreground works if copyright itself cannot be assigned. The Customer's rights to use and modify the delivered software could therefore be disputed.",
+        "3 :: Clause 3.2 requires every story to pass, but Clause 3.3 says the M3 and M5 Acceptance Criteria require only two measurement capabilities. A party could argue that the remaining dashboard, security, UAT and rollout criteria are not conditions of acceptance.",
+        "6 :: Business use of any one deliverable constitutes acceptance of the entire milestone, even if other deliverables fail or have not been supplied. The Vendor could claim milestone payment based on use of a minor component."
+      ],
+      "persisting": [
+        "10 and Schedule 3 :: The interim processing terms refer to a sub-processor list in a later DPA but do not identify authorised sub-processors for earlier sandbox processing or expressly require equivalent data-protection obligations to be imposed on them.",
+        "15 :: The high-risk deployment gate requires closure only of Customer-assigned gaps. It could permit production use while Vendor-assigned gaps necessary for lawful deployment remain open."
+      ],
+      "new_findings": [
+        "10 :: The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.",
+        "14 :: The procedure refers to a one-month data-subject response deadline, but the clause does not cite the available evidence addressing that deadline and its possible extension.",
+        "22 and Schedule 5 :: The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review.",
+        "4 :: The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.",
+        "Compliance notes: EU AI Act flag :: The notes say Clause 15 has no citation and that no AI Act passage was retrieved, although Clause 15 cites an existing AI Act evidence item. That item is relevant but does not cover every topic listed in the note."
+      ],
+      "new_blockers": [],
+      "fresh_audit_complete": true,
+      "protected_terms_intact": true,
+      "material_regression": false,
+      "tracking": [
+        {
+          "status": "Persisting",
+          "confidence": 0.55,
+          "location": "15",
+          "description": "The high-risk deployment gate requires closure only of Customer-assigned gaps. It could permit production use while Vendor-assigned gaps necessary for lawful deployment remain open.",
+          "severity": "medium",
+          "matched_key": "15 :: The high-risk production gate requires closure only of gaps assigned to the Customer. Predictions could be enabled with Vendor-assigned gaps unresolved. The draft also lacks an express production gate while the classification remains undetermined.",
+          "reason": "wording, clause number or section changed but the defect is still the same issue"
+        },
+        {
+          "status": "New",
+          "confidence": 0.0,
+          "location": "10",
+          "description": "The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.",
+          "severity": "medium",
+          "matched_key": "",
+          "reason": "no matching defect in the previous revision"
+        },
+        {
+          "status": "Uncertain",
+          "confidence": 0.3187,
+          "location": "10 and Schedule 3",
+          "description": "The interim processing terms refer to a sub-processor list in a later DPA but do not identify authorised sub-processors for earlier sandbox processing or expressly require equivalent data-protection obligations to be imposed on them.",
+          "severity": "medium",
+          "matched_key": "10; Schedule 3 :: The interim processor terms do not require Article 28 data protection obligations to be imposed on sub-processors by contract. They also restrict audits to annual or post-breach audits, although the supplied processor evidence provides an audit right without those limits. The sub-processor list is deferred to the later DPA even though processing is planned beforehand.",
+          "reason": "possible re-description of an earlier defect; needs human review"
+        },
+        {
+          "status": "Requires clarification",
+          "confidence": 0.0,
+          "location": "4",
+          "description": "The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.",
+          "severity": "medium",
+          "matched_key": "",
+          "reason": "the defect needs customer data or a decision; a human must clarify"
+        },
+        {
+          "status": "New",
+          "confidence": 0.0,
+          "location": "22 and Schedule 5",
+          "description": "The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review.",
+          "severity": "medium",
+          "matched_key": "",
+          "reason": "no matching defect in the previous revision"
+        },
+        {
+          "status": "New",
+          "confidence": 0.0,
+          "location": "14",
+          "description": "The procedure refers to a one-month data-subject response deadline, but the clause does not cite the available evidence addressing that deadline and its possible extension.",
+          "severity": "low",
+          "matched_key": "",
+          "reason": "no matching defect in the previous revision"
+        },
+        {
+          "status": "New",
+          "confidence": 0.0,
+          "location": "Compliance notes: EU AI Act flag",
+          "description": "The notes say Clause 15 has no citation and that no AI Act passage was retrieved, although Clause 15 cites an existing AI Act evidence item. That item is relevant but does not cover every topic listed in the note.",
+          "severity": "low",
+          "matched_key": "",
+          "reason": "no matching defect in the previous revision"
+        },
+        {
+          "status": "Resolved",
+          "confidence": 1.0,
+          "location": "3",
+          "description": "Clause 3.2 requires every story to pass, but Clause 3.3 says the M3 and M5 Acceptance Criteria require only two measurement capabilities. A party could argue that the remaining dashboard, security, UAT and rollout criteria are not conditions of acceptance.",
+          "severity": "medium",
+          "matched_key": "3 :: Clause 3.2 requires every story to pass, but Clause 3.3 says the M3 and M5 Acceptance Criteria require only two measurement capabilities. A party could argue that the remaining dashboard, security, UAT and rollout criteria are not conditions of acceptance.",
+          "reason": "absent from the current revision and no plausible re-description"
+        },
+        {
+          "status": "Resolved",
+          "confidence": 1.0,
+          "location": "6",
+          "description": "Business use of any one deliverable constitutes acceptance of the entire milestone, even if other deliverables fail or have not been supplied. The Vendor could claim milestone payment based on use of a minor component.",
+          "severity": "high",
+          "matched_key": "6 :: Business use of any one deliverable constitutes acceptance of the entire milestone, even if other deliverables fail or have not been supplied. The Vendor could claim milestone payment based on use of a minor component.",
+          "reason": "absent from the current revision and no plausible re-description"
+        },
+        {
+          "status": "Resolved",
+          "confidence": 1.0,
+          "location": "2, 13, 14; Schedule 2",
+          "description": "The blanket prohibition on identifying an employee in any API response or export conflicts with the required individual data-subject access export. A party could refuse the export as prohibited or treat its delivery as a breach.",
+          "severity": "medium",
+          "matched_key": "2, 13, 14; Schedule 2 :: The blanket prohibition on identifying an employee in any API response or export conflicts with the required individual data-subject access export. A party could refuse the export as prohibited or treat its delivery as a breach.",
+          "reason": "absent from the current revision and no plausible re-description"
+        },
+        {
+          "status": "Resolved",
+          "confidence": 1.0,
+          "location": "20",
+          "description": "The German-law foreground IP clause relies on outright assignment of all IP rights and provides no express licence for foreground works if copyright itself cannot be assigned. The Customer's rights to use and modify the delivered software could therefore be disputed.",
+          "severity": "high",
+          "matched_key": "20 :: The German-law foreground IP clause relies on outright assignment of all IP rights and provides no express licence for foreground works if copyright itself cannot be assigned. The Customer's rights to use and modify the delivered software could therefore be disputed.",
+          "reason": "absent from the current revision and no plausible re-description"
+        },
+        {
+          "status": "Resolved",
+          "confidence": 1.0,
+          "location": "14, 15; REL-5",
+          "description": "The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+          "severity": "medium",
+          "matched_key": "14, 15; REL-5 :: The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+          "reason": "absent from the current revision and no plausible re-description"
+        },
+        {
+          "status": "Resolved",
+          "confidence": 1.0,
+          "location": "19",
+          "description": "The confidentiality clause uses 'Confidential Information' without defining it. A recipient could dispute whether unmarked commercial, technical or operational information is protected.",
+          "severity": "medium",
+          "matched_key": "19 :: The confidentiality clause uses 'Confidential Information' without defining it. A recipient could dispute whether unmarked commercial, technical or operational information is protected.",
+          "reason": "absent from the current revision and no plausible re-description"
+        }
+      ]
+    },
+    "document_quality_verdict": "FAIL"
+  },
+  "calibration_5_8b": {
+    "severity_decisions": [
+      {
+        "location": "15.6",
+        "category": "compliance_gap",
+        "before": "high",
+        "after": "high",
+        "action": "retained",
+        "rule_id": "high_risk_ai_production_gating",
+        "rationale": "Production enablement of a high-risk AI feature must wait for all applicable mandatory conditions; limiting the gate to Customer-assigned gaps can permit unlawful deployment. A responsible specialist must confirm the determination before the feature is enabled."
+      },
+      {
+        "location": "10.2(g)",
+        "category": "compliance_gap",
+        "before": "medium",
+        "after": "high",
+        "action": "escalated",
+        "rule_id": "personal_data_copy_return_deletion",
+        "rationale": "Returning one copy while retaining others does not discharge the return-or-delete obligation. The contract must require deletion of existing personal-data copies, subject only to a legal retention exception, and a responsible specialist must confirm the drafting."
+      },
+      {
+        "location": "10.1, 10.3 and Schedule 3",
+        "category": "compliance_gap",
+        "before": "medium",
+        "after": "high",
+        "action": "escalated",
+        "rule_id": "subprocessor_data_processing_obligations",
+        "rationale": "Personal data must not reach a sub-processor without an authorised list and equivalent Article 28 obligations. The list of names and authorities cannot be invented; a responsible specialist must confirm them before processing."
+      },
+      {
+        "location": "4.3–4.6",
+        "category": "commercial_risk",
+        "before": "medium",
+        "after": "medium",
+        "action": "retained",
+        "rule_id": "blocking_category",
+        "rationale": "the finding category is blocking; the model's severity is retained"
+      },
+      {
+        "location": "22 and Schedule 5",
+        "category": "scope_drift",
+        "before": "medium",
+        "after": "high",
+        "action": "escalated",
+        "rule_id": "unconfirmed_liability_limits",
+        "rationale": "A liability cap that the customer has not confirmed must not be presented as an agreed operative term. Until written confirmation and qualified-counsel review, the caps remain proposals marked 'TO BE CONFIRMED BY CLIENT'."
+      },
+      {
+        "location": "14.2(d)",
+        "category": "unsupported_claim",
+        "before": "low",
+        "after": "low",
+        "action": "retained",
+        "rule_id": "advisory_below_ceiling",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling"
+      },
+      {
+        "location": "Compliance notes: EU AI Act flag",
+        "category": "ambiguity",
+        "before": "low",
+        "after": "low",
+        "action": "retained",
+        "rule_id": "advisory_below_ceiling",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling"
+      }
+    ],
+    "parent_severity_decisions": [
+      {
+        "location": "3",
+        "category": "ambiguity",
+        "before": "medium",
+        "after": "medium",
+        "action": "retained",
+        "rule_id": "advisory_below_ceiling",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling"
+      },
+      {
+        "location": "6",
+        "category": "commercial_risk",
+        "before": "high",
+        "after": "high",
+        "action": "retained",
+        "rule_id": "blocking_category",
+        "rationale": "the finding category is blocking; the model's severity is retained"
+      },
+      {
+        "location": "10; Schedule 3",
+        "category": "compliance_gap",
+        "before": "medium",
+        "after": "high",
+        "action": "escalated",
+        "rule_id": "subprocessor_data_processing_obligations",
+        "rationale": "Personal data must not reach a sub-processor without an authorised list and equivalent Article 28 obligations. The list of names and authorities cannot be invented; a responsible specialist must confirm them before processing."
+      },
+      {
+        "location": "15",
+        "category": "compliance_gap",
+        "before": "medium",
+        "after": "high",
+        "action": "escalated",
+        "rule_id": "high_risk_ai_production_gating",
+        "rationale": "Production enablement of a high-risk AI feature must wait for all applicable mandatory conditions; limiting the gate to Customer-assigned gaps can permit unlawful deployment. A responsible specialist must confirm the determination before the feature is enabled."
+      },
+      {
+        "location": "2, 13, 14; Schedule 2",
+        "category": "ambiguity",
+        "before": "medium",
+        "after": "medium",
+        "action": "retained",
+        "rule_id": "advisory_below_ceiling",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling"
+      },
+      {
+        "location": "20",
+        "category": "commercial_risk",
+        "before": "high",
+        "after": "high",
+        "action": "retained",
+        "rule_id": "blocking_category",
+        "rationale": "the finding category is blocking; the model's severity is retained"
+      },
+      {
+        "location": "14, 15; REL-5",
+        "category": "scope_drift",
+        "before": "medium",
+        "after": "high",
+        "action": "escalated",
+        "rule_id": "unconfirmed_liability_limits",
+        "rationale": "A liability cap that the customer has not confirmed must not be presented as an agreed operative term. Until written confirmation and qualified-counsel review, the caps remain proposals marked 'TO BE CONFIRMED BY CLIENT'."
+      },
+      {
+        "location": "19",
+        "category": "ambiguity",
+        "before": "medium",
+        "after": "medium",
+        "action": "retained",
+        "rule_id": "advisory_below_ceiling",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling"
+      }
+    ],
+    "verdict": {
+      "passed": false,
+      "quality_score": 0.0,
+      "grounding_ratio": 0.7895,
+      "blocking_findings": 4,
+      "findings_count": 7
+    },
+    "document_quality_status": "FAIL",
+    "candidate_acceptance": {
+      "accepted": false,
+      "reason": "the candidate introduces new blocking findings",
+      "removed": [
+        "14, 15; REL-5 :: The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+        "19 :: The confidentiality clause uses 'Confidential Information' without defining it. A recipient could dispute whether unmarked commercial, technical or operational information is protected.",
+        "2, 13, 14; Schedule 2 :: The blanket prohibition on identifying an employee in any API response or export conflicts with the required individual data-subject access export. A party could refuse the export as prohibited or treat its delivery as a breach.",
+        "20 :: The German-law foreground IP clause relies on outright assignment of all IP rights and provides no express licence for foreground works if copyright itself cannot be assigned. The Customer's rights to use and modify the delivered software could therefore be disputed.",
+        "3 :: Clause 3.2 requires every story to pass, but Clause 3.3 says the M3 and M5 Acceptance Criteria require only two measurement capabilities. A party could argue that the remaining dashboard, security, UAT and rollout criteria are not conditions of acceptance.",
+        "6 :: Business use of any one deliverable constitutes acceptance of the entire milestone, even if other deliverables fail or have not been supplied. The Vendor could claim milestone payment based on use of a minor component."
+      ],
+      "persisting": [
+        "10.1, 10.3 and Schedule 3 :: The interim processing terms refer to a sub-processor list in a later DPA but do not identify authorised sub-processors for earlier sandbox processing or expressly require equivalent data-protection obligations to be imposed on them.",
+        "15.6 :: The high-risk deployment gate requires closure only of Customer-assigned gaps. It could permit production use while Vendor-assigned gaps necessary for lawful deployment remain open."
+      ],
+      "new_findings": [
+        "10.2(g) :: The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.",
+        "14.2(d) :: The procedure refers to a one-month data-subject response deadline, but the clause does not cite the available evidence addressing that deadline and its possible extension.",
+        "22 and Schedule 5 :: The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review.",
+        "4.3–4.6 :: The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.",
+        "Compliance notes: EU AI Act flag :: The notes say Clause 15 has no citation and that no AI Act passage was retrieved, although Clause 15 cites an existing AI Act evidence item. That item is relevant but does not cover every topic listed in the note."
+      ],
+      "new_blockers": [
+        "10.2(g) :: The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.",
+        "22 and Schedule 5 :: The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review."
+      ],
+      "fresh_audit_complete": true,
+      "protected_terms_intact": true,
+      "material_regression": false,
+      "tracking": [
+        {
+          "status": "Persisting",
+          "confidence": 0.55,
+          "location": "15.6",
+          "description": "The high-risk deployment gate requires closure only of Customer-assigned gaps. It could permit production use while Vendor-assigned gaps necessary for lawful deployment remain open.",
+          "severity": "high",
+          "matched_key": "15 :: The high-risk production gate requires closure only of gaps assigned to the Customer. Predictions could be enabled with Vendor-assigned gaps unresolved. The draft also lacks an express production gate while the classification remains undetermined.",
+          "reason": "wording, clause number or section changed but the defect is still the same issue"
+        },
+        {
+          "status": "New",
+          "confidence": 0.0,
+          "location": "10.2(g)",
+          "description": "The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.",
+          "severity": "high",
+          "matched_key": "",
+          "reason": "no matching defect in the previous revision"
+        },
+        {
+          "status": "Uncertain",
+          "confidence": 0.3187,
+          "location": "10.1, 10.3 and Schedule 3",
+          "description": "The interim processing terms refer to a sub-processor list in a later DPA but do not identify authorised sub-processors for earlier sandbox processing or expressly require equivalent data-protection obligations to be imposed on them.",
+          "severity": "high",
+          "matched_key": "10; Schedule 3 :: The interim processor terms do not require Article 28 data protection obligations to be imposed on sub-processors by contract. They also restrict audits to annual or post-breach audits, although the supplied processor evidence provides an audit right without those limits. The sub-processor list is deferred to the later DPA even though processing is planned beforehand.",
+          "reason": "possible re-description of an earlier defect; needs human review"
+        },
+        {
+          "status": "Requires clarification",
+          "confidence": 0.0,
+          "location": "4.3–4.6",
+          "description": "The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.",
+          "severity": "medium",
+          "matched_key": "",
+          "reason": "the defect needs customer data or a decision; a human must clarify"
+        },
+        {
+          "status": "New",
+          "confidence": 0.0,
+          "location": "22 and Schedule 5",
+          "description": "The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review.",
+          "severity": "high",
+          "matched_key": "",
+          "reason": "no matching defect in the previous revision"
+        },
+        {
+          "status": "New",
+          "confidence": 0.0,
+          "location": "14.2(d)",
+          "description": "The procedure refers to a one-month data-subject response deadline, but the clause does not cite the available evidence addressing that deadline and its possible extension.",
+          "severity": "low",
+          "matched_key": "",
+          "reason": "no matching defect in the previous revision"
+        },
+        {
+          "status": "New",
+          "confidence": 0.0,
+          "location": "Compliance notes: EU AI Act flag",
+          "description": "The notes say Clause 15 has no citation and that no AI Act passage was retrieved, although Clause 15 cites an existing AI Act evidence item. That item is relevant but does not cover every topic listed in the note.",
+          "severity": "low",
+          "matched_key": "",
+          "reason": "no matching defect in the previous revision"
+        },
+        {
+          "status": "Resolved",
+          "confidence": 1.0,
+          "location": "3",
+          "description": "Clause 3.2 requires every story to pass, but Clause 3.3 says the M3 and M5 Acceptance Criteria require only two measurement capabilities. A party could argue that the remaining dashboard, security, UAT and rollout criteria are not conditions of acceptance.",
+          "severity": "medium",
+          "matched_key": "3 :: Clause 3.2 requires every story to pass, but Clause 3.3 says the M3 and M5 Acceptance Criteria require only two measurement capabilities. A party could argue that the remaining dashboard, security, UAT and rollout criteria are not conditions of acceptance.",
+          "reason": "absent from the current revision and no plausible re-description"
+        },
+        {
+          "status": "Resolved",
+          "confidence": 1.0,
+          "location": "6",
+          "description": "Business use of any one deliverable constitutes acceptance of the entire milestone, even if other deliverables fail or have not been supplied. The Vendor could claim milestone payment based on use of a minor component.",
+          "severity": "high",
+          "matched_key": "6 :: Business use of any one deliverable constitutes acceptance of the entire milestone, even if other deliverables fail or have not been supplied. The Vendor could claim milestone payment based on use of a minor component.",
+          "reason": "absent from the current revision and no plausible re-description"
+        },
+        {
+          "status": "Resolved",
+          "confidence": 1.0,
+          "location": "2, 13, 14; Schedule 2",
+          "description": "The blanket prohibition on identifying an employee in any API response or export conflicts with the required individual data-subject access export. A party could refuse the export as prohibited or treat its delivery as a breach.",
+          "severity": "medium",
+          "matched_key": "2, 13, 14; Schedule 2 :: The blanket prohibition on identifying an employee in any API response or export conflicts with the required individual data-subject access export. A party could refuse the export as prohibited or treat its delivery as a breach.",
+          "reason": "absent from the current revision and no plausible re-description"
+        },
+        {
+          "status": "Resolved",
+          "confidence": 1.0,
+          "location": "20",
+          "description": "The German-law foreground IP clause relies on outright assignment of all IP rights and provides no express licence for foreground works if copyright itself cannot be assigned. The Customer's rights to use and modify the delivered software could therefore be disputed.",
+          "severity": "high",
+          "matched_key": "20 :: The German-law foreground IP clause relies on outright assignment of all IP rights and provides no express licence for foreground works if copyright itself cannot be assigned. The Customer's rights to use and modify the delivered software could therefore be disputed.",
+          "reason": "absent from the current revision and no plausible re-description"
+        },
+        {
+          "status": "Resolved",
+          "confidence": 1.0,
+          "location": "14, 15; REL-5",
+          "description": "The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+          "severity": "high",
+          "matched_key": "14, 15; REL-5 :: The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+          "reason": "absent from the current revision and no plausible re-description"
+        },
+        {
+          "status": "Resolved",
+          "confidence": 1.0,
+          "location": "19",
+          "description": "The confidentiality clause uses 'Confidential Information' without defining it. A recipient could dispute whether unmarked commercial, technical or operational information is protected.",
+          "severity": "medium",
+          "matched_key": "19 :: The confidentiality clause uses 'Confidential Information' without defining it. A recipient could dispute whether unmarked commercial, technical or operational information is protected.",
+          "reason": "absent from the current revision and no plausible re-description"
+        }
+      ]
+    }
+  },
+  "final_programmatic_verdict": {
+    "audit_execution_status": "PASS",
+    "document_quality_status": "FAIL",
+    "candidate_acceptance_status": "REJECTED",
+    "human_approval_status": "NOT_REQUESTED",
+    "publication_eligibility": "NOT_ELIGIBLE",
+    "passed": false,
+    "quality_score": 0.0,
+    "blocking_findings": 4,
+    "findings_count": 7
+  },
+  "status_mapping": {
+    "audit_execution_status": "PASS",
+    "document_quality_status": "FAIL",
+    "candidate_acceptance_status": "REJECTED",
+    "human_approval_status": "NOT_REQUESTED",
+    "publication_eligibility": "NOT_ELIGIBLE"
+  },
+  "material_regression": {
+    "detected": false,
+    "basis": {
+      "saved_validation_ok": true,
+      "saved_total_value_intact": true,
+      "saved_currency_intact": true,
+      "saved_consistency_ok": true
+    }
+  },
+  "new_blockers": [
+    "10.2(g) :: The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.",
+    "22 and Schedule 5 :: The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review."
+  ],
+  "rel5_tracking": {
+    "requirement": "REL-5",
+    "tracker": {
+      "old_combined_finding_status": "Resolved",
+      "candidate_liability_finding_status": "New",
+      "old_combined_finding_key": "14, 15; REL-5 :: The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+      "candidate_liability_finding_key": "22 and Schedule 5 :: The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review."
+    },
+    "status": "partially resolved",
+    "resolved_element": "approval/sign-off records no longer reported by the Revision 4 audit",
+    "persisting_element": "REL-5 unconfirmed liability-cap placeholder persists at Clause 22 / Schedule 5",
+    "explanation": "The tracker marks the old combined '14, 15; REL-5' finding Resolved because the candidate did not reproduce its exact wording, and marks the rewritten Clause 22/Schedule 5 finding New. At requirement level REL-5 is only partially resolved: the approval/sign-off element is gone, while the unconfirmed liability-cap element persists. This is why REL-5 appears in the resolved list and in the persisting requirement list at the same time.",
+    "classification": "partially_resolved",
+    "appears_in_resolved": true,
+    "appears_in_persisting": true,
+    "requirement_level_status": "persisting",
+    "resolved_outcomes": [
+      {
+        "status": "Resolved",
+        "confidence": 1.0,
+        "location": "14, 15; REL-5",
+        "description": "The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+        "severity": "high",
+        "matched_key": "14, 15; REL-5 :: The draft records approval or sign-off decisions rather than the approvals required by GDPR-1 and, for a high-risk assessment, AI-1. It also replaces REL-5's unconfirmed liability-cap placeholder with binding amounts without expressly making their agreement a pre-signature condition.",
+        "reason": "absent from the current revision and no plausible re-description"
+      }
+    ],
+    "candidate_outcomes": [
+      {
+        "status": "New",
+        "confidence": 0.0,
+        "location": "22 and Schedule 5",
+        "description": "The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review.",
+        "severity": "high",
+        "matched_key": "",
+        "reason": "no matching defect in the previous revision"
+      }
+    ]
+  },
+  "remaining_findings": [
+    {
+      "finding_id": "F-1",
+      "location": "15.6",
+      "category": "compliance_gap",
+      "raw_severity": "high",
+      "corrected_severity": "high",
+      "description": "The high-risk deployment gate requires closure only of Customer-assigned gaps. It could permit production use while Vendor-assigned gaps necessary for lawful deployment remain open.",
+      "classification": "deterministically_fixable",
+      "target_id": "P58-05",
+      "purpose": "Clause 15.6 — block AI functionality until all applicable mandatory conditions are met",
+      "deterministic": true,
+      "needs_llm": false,
+      "human_confirmation_required": true,
+      "instruction": "Keep the prediction feature disabled in production until all applicable mandatory conditions and legally required pre-deployment gaps are met, regardless of whether the gap was assigned to the Customer or the Vendor. Require a documented determination of applicable obligations, the parties responsible for remediation and the written confirmation before enablement. Only Clause 15.6 may change."
+    },
+    {
+      "finding_id": "F-2",
+      "location": "10.2(g)",
+      "category": "compliance_gap",
+      "raw_severity": "medium",
+      "corrected_severity": "high",
+      "description": "The return-or-delete provision does not require deletion of existing copies when the Customer chooses return, allowing retained copies to remain after processing ends.",
+      "classification": "deterministically_fixable",
+      "target_id": "P58-02",
+      "purpose": "Clause 10 — align return/deletion with the approved source",
+      "deterministic": true,
+      "needs_llm": false,
+      "human_confirmation_required": false,
+      "instruction": "Require deletion of existing Personal Data copies after return or deletion, subject only to the existing Union or Member State law retention exception, and retain the written-certification requirement. Do not relax any other Clause 10 obligation."
+    },
+    {
+      "finding_id": "F-3",
+      "location": "10.1, 10.3 and Schedule 3",
+      "category": "compliance_gap",
+      "raw_severity": "medium",
+      "corrected_severity": "high",
+      "description": "The interim processing terms refer to a sub-processor list in a later DPA but do not identify authorised sub-processors for earlier sandbox processing or expressly require equivalent data-protection obligations to be imposed on them.",
+      "classification": "needs_human_decision",
+      "target_id": "P58-03",
+      "purpose": "Clauses 10 and Schedule 3 — sub-processor obligations without invented names or authorities",
+      "deterministic": false,
+      "needs_llm": true,
+      "human_confirmation_required": true,
+      "instruction": "Add an express Article 28(4) flow-down obligation binding every sub-processor to obligations equivalent to Clause 10, and require an authorised initial sub-processor list before any sub-processor handles Personal Data. Do not invent names, locations, authorities, contracts or DPA references: mark the initial list TO BE CONFIRMED BY CLIENT for qualified-counsel review."
+    },
+    {
+      "finding_id": "F-4",
+      "location": "4.3–4.6",
+      "category": "commercial_risk",
+      "raw_severity": "medium",
+      "corrected_severity": "medium",
+      "description": "The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.",
+      "classification": "needs_llm",
+      "target_id": "P58-01",
+      "purpose": "Clause 4 — apply the clarification of the long-stop and payment trigger",
+      "deterministic": false,
+      "needs_llm": true,
+      "human_confirmation_required": false,
+      "instruction": "Apply the stored clarification verbatim: the long-stop applies to each unavailable or unmeasurable success metric, including adoption, whether or not close_completed_at was recorded. Keep the existing long-stop at the 20th Business Day, the 5-Business-Day reporting window, the EUR 6,000 report payment and every payment rule for Customer, Vendor, shared and external causes unchanged. Align Clause 4 and the corresponding payment trigger; do not change any percentage, amount, milestone fee, currency or contract value."
+    },
+    {
+      "finding_id": "F-5",
+      "location": "22 and Schedule 5",
+      "category": "scope_drift",
+      "raw_severity": "medium",
+      "corrected_severity": "high",
+      "description": "The draft states fixed liability caps as operative terms, while REL-5 requires an unconfirmed cap to be shown as 'TO BE CONFIRMED BY CLIENT' and the pack marked for qualified-counsel review.",
+      "classification": "deterministically_fixable",
+      "target_id": "P58-06",
+      "purpose": "Clause 22 and Schedule 5 — mark unconfirmed liability limits and legal review",
+      "deterministic": true,
+      "needs_llm": false,
+      "human_confirmation_required": true,
+      "instruction": "Mark every liability cap and the allocation between them TO BE CONFIRMED BY CLIENT and add a qualified-counsel legal-review note in Clause 22 and Schedule 5. No liability number, cap value, currency, exclusion or allocation may change and no limit may be represented as agreed."
+    },
+    {
+      "finding_id": "F-6",
+      "location": "14.2(d)",
+      "category": "unsupported_claim",
+      "raw_severity": "low",
+      "corrected_severity": "low",
+      "description": "The procedure refers to a one-month data-subject response deadline, but the clause does not cite the available evidence addressing that deadline and its possible extension.",
+      "classification": "deterministically_fixable",
+      "target_id": "P58-04",
+      "purpose": "Clause 14 — reference the verified source for the one-month response deadline",
+      "deterministic": true,
+      "needs_llm": false,
+      "human_confirmation_required": true,
+      "instruction": "Add the verified source 44eac8566c68 to Clause 14 only if it is in the retrieved approved corpus and its passage supports the one-month deadline and extension conditions. This is a citation-only target; do not add an unsupported citation."
+    },
+    {
+      "finding_id": "F-7",
+      "location": "Compliance notes: EU AI Act flag",
+      "category": "ambiguity",
+      "raw_severity": "low",
+      "corrected_severity": "low",
+      "description": "The notes say Clause 15 has no citation and that no AI Act passage was retrieved, although Clause 15 cites an existing AI Act evidence item. That item is relevant but does not cover every topic listed in the note.",
+      "classification": "deterministically_fixable",
+      "target_id": "P58-07",
+      "purpose": "Compliance notes — auto-sync with actually found sources",
+      "deterministic": true,
+      "needs_llm": false,
+      "human_confirmation_required": false,
+      "instruction": "Update the compliance notes only from citations actually present in the document and in the retrieved approved corpus. Acknowledge Clause 15's existing citation instead of claiming it has none, and retain the remaining evidence-gap wording."
+    }
+  ],
+  "prepared_plan": {
+    "plan_id": "plan-3a4dd7d2d12d93e1",
+    "plan_hash": "3a4dd7d2d12d93e1",
+    "rules_version": "5.8C-1",
+    "technical_target_ids": [
+      "P58-01",
+      "P58-02",
+      "P58-03",
+      "P58-04",
+      "P58-05",
+      "P58-06",
+      "P58-07"
+    ]
+  }
+}

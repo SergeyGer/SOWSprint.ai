@@ -277,6 +277,46 @@ def test_empty_summary_is_persisted_as_incomplete_not_discarded(settings, tmp_pa
     assert "no complete fresh audit" in selection.decision.reason
 
 
+def test_report_with_findings_is_document_quality_fail_with_separate_verdict_layers(
+    settings, tmp_path, monkeypatch
+) -> None:
+    monkeypatch.setenv("SOWSPRINT_CLARIFICATION_DB", str(tmp_path / "clarifications.db"))
+    session = _session(settings, tmp_path, "pytest-phase58-layers")
+    state = _critic_state(session)
+    session.nodes.critic_client = _FakeCritic(
+        _report(
+            passed=True,
+            quality_score=0.95,
+            findings=[
+                {
+                    "category": "ambiguity",
+                    "severity": "medium",
+                    "location": "1",
+                    "description": "A residual ambiguity remains in the scope clause.",
+                    "remediation": "Clarify the scope.",
+                }
+            ],
+        )
+    )
+    update = session.nodes.critic(state)
+    report = update["critique"]
+    assert report["audit_status"] == AuditStatus.FAIL.value
+    assert report["passed"] is False
+    assert report["audit_execution_status"] == "PASS"
+    assert report["document_quality_status"] == "FAIL"
+    assert report["candidate_acceptance_status"] == "NOT_EVALUATED"
+    assert report["human_approval_status"] == "NOT_REQUESTED"
+    assert report["publication_eligibility"] == "NOT_ELIGIBLE"
+    # Raw, calibration and final programmatic verdict remain separate layers.
+    assert report["raw_audit_verdict"]["passed"] is True
+    assert report["raw_audit_verdict"]["quality_score"] == 0.95
+    assert report["calibration_record"]["judge_findings"] == 1
+    assert report["final_audit_verdict"]["document_quality_status"] == "FAIL"
+    assert report["audit_trace"]["calibration"]["severity_decisions"]
+    stored = session.settings.run_store.get_revision(session.run_id, 1)
+    assert stored is not None and stored.audit_passed is False
+
+
 def test_conformance_check_failure_cannot_yield_a_positive_verdict(settings, tmp_path, monkeypatch) -> None:
     monkeypatch.setenv("SOWSPRINT_CLARIFICATION_DB", str(tmp_path / "clarifications.db"))
     import sowsprint.review.conformance as conformance
@@ -450,15 +490,16 @@ def test_every_deterministic_finding_category_and_severity_is_valid() -> None:
 
 
 @pytest.mark.skipif(not (Path("data/runs.db").exists() and Path("data/clarifications.db").exists()), reason="saved run data is local and not tracked in CI")
-def test_plan_uses_all_eight_answers_and_authorises_the_eighth_structured_fields() -> None:
+def test_plan_uses_all_nine_answers_and_authorises_the_eighth_structured_fields() -> None:
     import pathlib
 
     root = pathlib.Path(__file__).resolve().parent.parent
     if not (root / "data" / "runs.db").exists():
         pytest.skip("saved run store is not present")
     plan = build_change_plan_for_run("run-0627ffc6a2ac", working_revision=1)
-    assert len(plan["answers"]) == 8
+    assert len(plan["answers"]) == 9
     assert "clar-2f49050f177f1b51" in plan["answered_request_ids"]
+    assert "clar-0ebadc4b9000ef47" in plan["answered_request_ids"]
     assert {"20", "23"}.issubset(set(plan["allowed_clauses"]))
     assert {"intellectual_property", "termination"}.issubset(set(plan["allowed_fields"]))
     assert plan["intellectual_property_allowed"] and plan["termination_allowed"]
@@ -468,8 +509,14 @@ def test_plan_uses_all_eight_answers_and_authorises_the_eighth_structured_fields
     )
     assert answer8["allowed_clauses"] == ["20", "23"]
     assert answer8["allowed_fields"] == ["intellectual_property", "termination"]
-    # Map all eight answers separately.
-    assert len(plan["clarification_changes"]) == 8
+    answer9 = next(
+        change for change in plan["clarification_changes"]
+        if change["change_id"] == "clar-0ebadc4b9000ef47"
+    )
+    assert answer9["allowed_clauses"] == ["4"]
+    assert answer9["allowed_fields"] == ["payment_schedule[*].trigger"]
+    # Map all nine answers separately.
+    assert len(plan["clarification_changes"]) == 9
     assert all(change["answers"] for change in plan["clarification_changes"])
 
     store = RunStore.from_url(f"sqlite:///{root / 'data' / 'runs.db'}")

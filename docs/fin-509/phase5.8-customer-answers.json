@@ -1,0 +1,30 @@
+{
+  "run_id": "run-0627ffc6a2ac",
+  "decision": "Phase 5.7C/5.8",
+  "author": "Product Owner — Nordwind Logistics GmbH (synthetic customer)",
+  "origin": "confirmation/clarification of previously recorded decision clar-cc97f81c4a5bbb0d; question raised during Phase 5.7B after the audit of rejected Revision 4; applies to working Revision 1; earlier eight answers remain valid",
+  "applies_to_working_revision": 1,
+  "previous_answers_files": [
+    "docs/fin-509/phase5.5-customer-answers.json",
+    "docs/fin-509/phase5.6-customer-answers.json",
+    "docs/fin-509/phase5.7-customer-answers.json"
+  ],
+  "answers": [
+    {
+      "question_id": "clar-0ebadc4b9000ef47",
+      "run_id": "run-0627ffc6a2ac",
+      "location": "4",
+      "category": "missing_commercial_or_organisational_data",
+      "question": "The contract cannot state the commercial or organisational terms at 4 without customer input. Please provide the missing data the audit asks for: The long-stop applies only when close_completed_at has not been recorded. If the close is completed but adoption measurement is unavailable, the required report and its EUR 6,000 payment have no equivalent long-stop mechanism.",
+      "why": "the required commercial or organisational data is not in the brief",
+      "answer": "The Customer confirms that the previously recorded decision clar-cc97f81c4a5bbb0d applies to all unavailable or unmeasurable success metrics, including adoption, irrespective of whether close_completed_at has been recorded.\n\nWhere the Measurement Month close has been recorded, the Vendor shall deliver the Success Measurement Report within five Business Days of that event, even if one or more adoption metrics remain unavailable.\n\nWhere the Measurement Month close has not been recorded by the existing 20-Business-Day long-stop, the report shall be delivered within the following five Business Days.\n\nIn either scenario, unavailable metrics shall be documented individually, including their actual cause, supporting evidence, responsible party, remediation action and expected resolution date.\n\nThe previously agreed payment rules for Customer dependency, Vendor failure, shared responsibility, external dependency and unresolved causes remain fully applicable.\n\nMissing adoption data shall not automatically extend the reporting deadline, establish Customer responsibility or release payment where Vendor failure prevented measurement.\n\nThe EUR 6,000 payment amount, overall contract value and business success targets remain unchanged.\n\nThis clarification confirms the application of the existing commercial decision and shall be reflected consistently in Clause 4 and the corresponding payment trigger.",
+      "author": "Product Owner — Nordwind Logistics GmbH (synthetic customer)",
+      "answered_at": "2026-12-25T08:54:23.848741Z",
+      "source_revision": 1,
+      "origin": "confirmation/clarification of previously recorded decision clar-cc97f81c4a5bbb0d; question raised during Phase 5.7B after the audit of rejected Revision 4; applies to working Revision 1; earlier eight answers remain valid",
+      "status": "answered",
+      "confirms_decision": "clar-cc97f81c4a5bbb0d",
+      "kind": "clarification_of_existing_decision"
+    }
+  ]
+}
