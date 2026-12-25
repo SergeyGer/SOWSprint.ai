@@ -378,12 +378,17 @@ def test_evidence_corpus_has_distinct_support_sources_for_every_required_topic(
     assert all(claim["supporting_chunk_ids"] for claim in semantic["claims"])
 
 
-def test_liability_cap_is_one_fixed_480000_without_a_fees_formula(scenario: dict) -> None:
+def test_liability_caps_are_b7_structured_without_a_fees_formula(scenario: dict) -> None:
     commercial = scenario["commercial"]
-    assert commercial["liability"]["general_cap_usd"] == 480000.0
-    assert commercial["liability"]["cap_basis"] == (
-        "Fixed general cap of USD 480,000 recorded in synthetic confirmation CONF-B-LIABILITY-CAP."
-    )
+    assert commercial["commercial_record_version"] == "5.13A-2"
+    liability = commercial["liability"]
+    assert liability["general_cap_usd"] == 480000.0
+    assert liability["increased_aggregate_cap_usd"] == 960000.0
+    assert liability["total_limited_liability_cap_usd"] == 960000.0
+    assert liability["caps_additive"] is False
+    assert liability["same_damage_counted_once"] is True
+    assert liability["caps_fixed_independent_of_payments"] is True
+    assert "USD 960,000" in liability["cap_basis"]
     for artifact_key in ("parent_artifact", "candidate_artifact"):
         clause9 = next(
             clause
@@ -391,8 +396,11 @@ def test_liability_cap_is_one_fixed_480000_without_a_fees_formula(scenario: dict
             if clause["number"] == "9"
         )
         body = clause9["body"]
-        assert "fixed at USD 480,000" in body
-        assert "100%" not in body
+        assert "USD 480,000" in body
+        assert "USD 960,000" in body
+        assert "do not add" in body
+        assert "1,440,000" in body
+        assert "100% of the fees" not in body
         assert "twelve months" not in body
         assert "preceding the claim" not in body
     chunk = (
@@ -400,6 +408,7 @@ def test_liability_cap_is_one_fixed_480000_without_a_fees_formula(scenario: dict
     ).read_text(encoding="utf-8")
     assert "100% of fees" not in chunk
     assert "twelve months preceding" not in chunk
+    assert "USD 960,000" in chunk
 
 
 def test_service_credits_are_removed_but_sla_obligations_remain(scenario: dict) -> None:
@@ -415,7 +424,8 @@ def test_service_credits_are_removed_but_sla_obligations_remain(scenario: dict) 
         assert "10%" not in body
         assert "99.0% availability" in body
         assert "4-hour response" in body
-        assert "1-business-day restoration" in body
+        assert "restoration" in body
+        assert "1 business day" in body
         assert "defect-remediation" in body
     commercial = scenario["commercial"]
     assert "no monetary service credits" in commercial["service_credits"].lower()

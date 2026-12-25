@@ -1,0 +1,103 @@
+{
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "synthetic": true,
+  "label": "SYNTHETIC TEST FIXTURE — COMMERCIAL TERMS — NOT A REAL AGREEMENT OR REAL PAYMENT",
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+  "synthetic_disclaimer": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. These commercial parameters are synthetic test data. They are not an offer, a real contract, a real invoice, or real legal advice.",
+  "baseline_status": "FIXED_SYNTHETIC_SCENARIO_TERMS — NOT A REAL AGREEMENT",
+  "is_real_agreement": false,
+  "currency": "USD",
+  "total_value_usd": 480000.0,
+  "payment_count": 6,
+  "payments": [
+    {
+      "id": "PAY-B-1",
+      "name": "P1 Synthetic kick-off and test baseline",
+      "percentage": 10.0,
+      "amount_usd": 48000.0,
+      "trigger": "Synthetic project kick-off with the fixed Blueprint baseline recorded in the offline demonstration."
+    },
+    {
+      "id": "PAY-B-2",
+      "name": "P2 M1 Foundation acceptance",
+      "percentage": 15.0,
+      "amount_usd": 72000.0,
+      "trigger": "M1 acceptance certificate issued under clause 5, or M1 deemed acceptance under clause 5."
+    },
+    {
+      "id": "PAY-B-3",
+      "name": "P3 M2 Core case management acceptance",
+      "percentage": 20.0,
+      "amount_usd": 96000.0,
+      "trigger": "M2 acceptance certificate issued under clause 5, or M2 deemed acceptance under clause 5."
+    },
+    {
+      "id": "PAY-B-4",
+      "name": "P4 M3 Document automation and integrations acceptance",
+      "percentage": 20.0,
+      "amount_usd": 96000.0,
+      "trigger": "M3 acceptance certificate issued under clause 5, or M3 deemed acceptance under clause 5."
+    },
+    {
+      "id": "PAY-B-5",
+      "name": "P5 M4 Functional acceptance",
+      "percentage": 20.0,
+      "amount_usd": 96000.0,
+      "trigger": "M4 acceptance certificate issued under clause 5, or M4 deemed acceptance under clause 5."
+    },
+    {
+      "id": "PAY-B-6",
+      "name": "P6 Final acceptance and handover",
+      "percentage": 15.0,
+      "amount_usd": 72000.0,
+      "trigger": "Final acceptance certificate or final deemed acceptance under clause 5 following complete acceptance-pack handover; Final Acceptance starts the 30-calendar-day hypercare and the 90-calendar-day warranty and releases this payment."
+    }
+  ],
+  "payment_terms": "Each milestone payment is invoiced after its objective trigger is satisfied and is payable net 30 days from a valid invoice. Amounts are fixed and exclusive of any synthetic tax placeholder.",
+  "payment_trigger_rule": "Only the six triggers above release payment. A trigger may reference only M1, M2, M3, or M4; M5 or any later milestone is not part of the approved Blueprint.",
+  "acceptance_process": "Each milestone requires a complete acceptance pack containing the deliverables, test results, open risks, synthetic confirmations, the TEST ONLY notice, and evidence that the applicable acceptance criteria and Definition of Done are met. The Customer has ten business days to issue a written acceptance certificate or a written reasoned rejection. A rejection identifies the non-conforming items; the Supplier may remediate and resubmit within ten business days, and the resubmission receives a new ten-business-day review. Deemed acceptance applies only after the review period. Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, and only then start hypercare and the warranty and release the final payment.",
+  "final_acceptance_definition": "Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, when the Customer issues the final acceptance certificate or final deemed acceptance. Final Acceptance starts hypercare and the warranty and releases the final payment. It is not conditional on warranty start or on payment.",
+  "hypercare_days": 30,
+  "hypercare_start": "Final Acceptance",
+  "warranty_start": "Final Acceptance",
+  "service_credits": "No monetary service credits apply during the synthetic hypercare period because no separate monthly run fee is defined. SLA, incident-response, restoration and defect-remediation obligations remain in force.",
+  "defect_remediation": "The Supplier repairs or re-performs a notified non-conformity at no additional charge during the 90-calendar-day warranty period.",
+  "pro_rata": {
+    "termination_for_convenience": "The Customer may terminate for convenience on 30 days' written notice.",
+    "partial_milestone_basis": "For the in-flight milestone, the Supplier invoices the milestone fee multiplied by accepted story points divided by the milestone's total story points.",
+    "third_party_costs": "Documented non-cancellable third-party costs are reimbursed at cost.",
+    "already_earned": "Fees already earned by an accepted milestone are not credited or re-opened.",
+    "cap": "The total of all invoices under this fixture may not exceed USD 480,000."
+  },
+  "liability": {
+    "general_cap_usd": 480000.0,
+    "cap_basis": "Fixed general cap of USD 480,000 recorded in synthetic confirmation CONF-B-LIABILITY-CAP.",
+    "excluded_heads": [
+      "gross negligence",
+      "wilful misconduct",
+      "death or personal injury",
+      "data-protection breach",
+      "intellectual-property infringement",
+      "confidentiality breach"
+    ],
+    "consequential_damages": "No liability for indirect, consequential, special, or punitive damages or for loss of profit, revenue, or goodwill, except where mandatory German law prevents that exclusion.",
+    "confirmation_status": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+    "confirmation_id": "CONF-B-LIABILITY-CAP",
+    "confirmation_is_synthetic_fixture": true,
+    "is_real_legal_opinion": false,
+    "is_real_approval": false
+  },
+  "warranty_days": 90,
+  "warranty_scope": "For 90 calendar days from Final Acceptance, the Supplier repairs or re-performs a notified non-conformity against the fixed Blueprint and the SOW at no additional charge. Intermediate milestone acceptance does not start the warranty.",
+  "governing_law": "Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods (CISG) and conflict-of-laws rules.",
+  "place_of_jurisdiction": "Berlin, Germany",
+  "jurisdiction_city": "Berlin",
+  "commercial_change_control": "No change to the total value, six-payment schedule, percentages, pro-rata rule, acceptance procedure, hypercare, warranty, or liability cap is effective without an explicit written variation.",
+  "confirmation_ids": [
+    "CONF-B-DPO",
+    "CONF-B-COMPLIANCE",
+    "CONF-B-WORKS-COUNCIL",
+    "CONF-B-LIABILITY-CAP",
+    "CONF-B-LEGAL-REVIEW"
+  ]
+}

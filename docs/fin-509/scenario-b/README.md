@@ -14,7 +14,9 @@ track). It exercises a happy path **without disabling or bypassing any existing 
 
 1. fully specified requirements and a fixed four-milestone technical Blueprint;
 2. fixed commercial parameters (USD 480,000, six payments, 100% total, pro-rata termination,
-   90-day warranty, liability cap, German law, Berlin jurisdiction);
+   90-day warranty, German law, Berlin jurisdiction) plus the synthetic owner decisions B7–B9:
+   general liability cap USD 480,000, combined increased aggregate cap USD 960,000, P1 USD 48,000
+   and final reconciliation, and the retention/Severity 1/precedence positions;
 3. explicitly labelled synthetic evidence and synthetic confirmations for DPO, Compliance Lead,
    Works Council, liability-cap confirmation, and legal review;
 4. a parent revision with exactly one deterministic Blueprint-conformance defect (an undefined
@@ -35,12 +37,14 @@ Scenario A artifacts.
 | --- | --- |
 | `business-brief.json` | Fully specified requirements, scope, constraints, metrics, risks, and compliance flags. |
 | `technical-blueprint.json` | Fixed Blueprint (`SOWB-BLUEPRINT-001` v1.0.0) with 4 milestones, 13 stories, 73 points, 16 weeks, AC, dependencies, NFRs, DoD, and SHA-256. |
-| `commercial-terms.json` | Six payments / 100%, payment triggers, pro-rata rules, liability cap confirmation status, 90-day warranty, German law and Berlin jurisdiction. |
-| `synthetic-evidence-sources.json` | Manifest of 14 synthetic sources (five confirmation sources plus nine evidence-only support sources) with file paths, SHA-256 values, 29 chunk ids, and explicit non-real flags. |
+| `commercial-terms.json` | Active versioned commercial-requirements record (`5.13A-2`) with B7–B9 structured parameters, six payments / 100%, payment triggers, pro-rata and final reconciliation, liability caps, 90-day warranty, German law and Berlin jurisdiction. |
+| `archive/commercial-terms-v5.12B-1.json` | Immutable prior commercial-requirements snapshot preserved for history and the Revision 2 recompute. |
+| `archive/semantic-support-matrix-v5.12B-1.json` | Immutable prior semantic-support snapshot used for the saved-parameter recompute. |
+| `synthetic-evidence-sources.json` | Manifest of 15 synthetic sources (five confirmation sources, nine prior evidence-only support sources and the synthetic Clause 7 variation record) with file paths, SHA-256 values, 33 chunk ids, and explicit non-real flags. |
 | `synthetic-confirmations.json` | DPO, Compliance Lead, Works Council, liability-cap, and legal-review confirmations marked unusable as real opinions/approvals. |
-| `semantic-support-matrix.json` | Clause-level semantic support map: every material claim to its allowed synthetic evidence chunks. Separate from the unchanged grounding formula. |
-| `controlled-live-config.json` | Separate versioned controlled-live configuration (`SCENARIO-B-CONTROLLED-LIVE-001` v1.0.0): real generation/audit allowed for the authorised run only; TEST ONLY; zero external writes; offline mock audit not accepted as live evidence. |
-| `synthetic-sources/*.md` | The 14 synthetic evidence source files, each starting with the exact fixture marker. |
+| `semantic-support-matrix.json` | Clause-level semantic support map: every material claim to its allowed synthetic evidence chunks, including the B7–B9 claims. Separate from the unchanged grounding formula. |
+| `controlled-live-config.json` | Separate versioned controlled-live configuration (`SCENARIO-B-CONTROLLED-LIVE-001` v1.1.0): real generation/audit allowed for the authorised run only; TEST ONLY; zero external writes; offline mock audit not accepted as live evidence. |
+| `synthetic-sources/*.md` | The 15 synthetic evidence source files, each starting with the exact fixture marker. |
 | `sow-revision-1-parent.json` | Initial draft (revision record 1 / document revision field 0) with the intended deterministic defect. |
 | `sow-revision-2-candidate.json` | Candidate (revision record 2 / document revision field 1) that fixes only clause 3. |
 | `expected-audit-acceptance-trail.json` | Deterministic expected audit, status, Candidate Acceptance, and approval-binding trail; mock audits are labelled. |
@@ -52,9 +56,17 @@ Related implementation and tests:
 - `src/sowsprint/review/scenario_b_fixtures.py` — deterministic source-fixture builder.
 - `src/sowsprint/review/scenario_b.py` — validation, mock audit, Candidate Acceptance example,
   PDF/commercial checks, dry-run plan guardrails, and exact-revision approval demo.
+- `src/sowsprint/review/scenario_b_rules.py` — B7–B9 structured commercial rules,
+  equivalence-aware text-to-parameter checks, and the B8 reconciliation calculator.
+- `src/sowsprint/review/scenario_b_upgrade.py` — read-only saved-Revision-2 loader and
+  deterministic Revision 3 candidate builder (`build_scenario_b_revision_3_candidate`).
 - `scripts/scenario_b_build.py` — writes the generated fixtures under this folder.
 - `scripts/scenario_b_validate.py` — read-only offline validation report.
-- `tests/test_scenario_b_fixtures.py` and `tests/test_scenario_b_workflow.py`.
+- `scripts/phase513b_recompute.py` — offline Revision 2 recompute and Revision 3 candidate
+  handoff artifact.
+- `tests/test_scenario_b_fixtures.py`, `tests/test_scenario_b_workflow.py`,
+  `tests/test_phase513_scenario_b_rules.py` and
+  `tests/test_phase513_scenario_b_owner_decisions.py`.
 - `docs/fin-509/scenario-b-readiness-report.md` — readiness verdict and remaining gates.
 
 ## Offline commands
@@ -62,7 +74,9 @@ Related implementation and tests:
 ```bash
 .venv/bin/python scripts/scenario_b_validate.py
 .venv/bin/python scripts/scenario_b_build.py --write   # only regenerates Scenario B files
-.venv/bin/pytest tests/test_scenario_b_fixtures.py tests/test_scenario_b_workflow.py -q
+.venv/bin/python scripts/phase513b_recompute.py        # offline Rev 2 recompute + Rev 3 candidate; no live call
+.venv/bin/pytest tests/test_scenario_b_fixtures.py tests/test_scenario_b_workflow.py \
+  tests/test_phase513_scenario_b_rules.py tests/test_phase513_scenario_b_owner_decisions.py -q
 ```
 
 The build and validation scripts make no model, network, Jira, Notion, or production-database
@@ -87,3 +101,20 @@ It did not reach a passing final candidate: it stopped when the real Critic rais
 commercial decisions. The rejected candidate, raw responses, audit trail and full report are
 preserved; see `docs/fin-509/phase5.12b-report.md`. Real Workspace approval, publication and
 Jira/Notion test-environment creation remain separate human owner gates.
+
+## Phase 5.13A/B owner decisions and deterministic handoff
+
+Phase 5.13A records the synthetic owner decisions B7–B9 in
+`docs/fin-509/phase5.13a-owner-decisions.{md,json}` and in the active
+`commercial-terms.json` record (`5.13A-2`). The prior `5.12B-1` commercial and semantic snapshots
+are preserved under `archive/`. The new deterministic rules in
+`src/sowsprint/review/scenario_b_rules.py` (`5.13B-1`) check structured parameters and accept
+equivalent wording instead of exact text fragments.
+
+Phase 5.13B leaves the saved live Revision 2 audit history untouched. It recomputes the saved
+Revision 2 offline (`docs/fin-509/phase5.13b-rules-recompute.json`) and writes a deterministic
+**not-yet-audited** Revision 3 candidate
+(`docs/fin-509/phase5.13a-revision-3-candidate.json`). The later Phase 5.13C live continuation
+should run a fresh full Critic audit of that candidate; no Legal call is needed for the
+deterministic assembly. The historical `scripts/phase512b_resume.py` path must not be rerun
+because it targets the Phase 5.12 result files.

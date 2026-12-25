@@ -1,0 +1,249 @@
+"""Deterministic Scenario B Revision 3 assembly from the saved Revision 2.
+
+Phase 5.13A records synthetic owner decisions B7 to B9.  Phase 5.13C may repair the saved
+Revision 2 only through a targeted structured repair or, when deterministic assembly is
+enough, go straight to a fresh audit.  This module provides that deterministic assembly:
+
+* it reads the exact saved Revision 2 input from the immutable audit trail (read-only);
+* it applies only the clauses and commercial fields affected by B7-B9 from the approved
+  fixture templates and the structured commercial parameters;
+* it attaches the approved payment schedule, Schedule 1, Schedule 2 and evidence list through
+  the existing deterministic live normaliser;
+* it leaves every other clause and narrative field from the parent untouched; and
+* it returns the exact expected-change sets needed by Candidate Acceptance.
+
+It makes no model, network or database call, and it does not write any historical audit or
+status record.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from .scenario_b import load_source_scenario_b, sow_change_summary
+from .scenario_b_audit_trail import artifact_path, list_audit_records, load_audit_record
+from .scenario_b_fixtures import canonical_digest
+from .scenario_b_live import (
+    load_live_inputs,
+    normalize_generated_document,
+    validate_live_document,
+)
+
+REVISION_3_CHANGED_CLAUSES = frozenset({"6", "7", "9", "10", "15", "17"})
+REVISION_3_CHANGED_FIELDS = frozenset(
+    {
+        "payment_schedule",
+        "schedules",
+        "retrieved_evidence_ids",
+        "change_control",
+        "data_protection",
+        "termination",
+        "compliance_notes",
+        "executive_summary",
+        "assumptions_and_dependencies",
+    }
+)
+REVISION_3_DOCUMENT_REVISION = 2
+REVISION_3_RECORD_REVISION = 3
+LIVE_AUDIT_ROOT = Path("data") / "scenario_b_live" / "audit-trail"
+
+
+def repository_root() -> Path:
+    return Path(__file__).resolve().parents[3]
+
+
+def live_audit_trail_root(root: str | Path | None = None) -> Path:
+    if root is not None:
+        return Path(root)
+    return repository_root() / LIVE_AUDIT_ROOT
+
+
+def load_saved_revision_document(
+    *, revision_number: int = 2, audit_root: str | Path | None = None
+) -> dict[str, Any]:
+    """Load the exact saved input document for a live revision, without modifying history."""
+    root = live_audit_trail_root(audit_root)
+    records = list_audit_records(root)
+    matching = [
+        record
+        for record in records
+        if int((record.get("identifiers") or {}).get("revision") or 0) == revision_number
+    ]
+    if not matching:
+        raise FileNotFoundError(f"no saved Scenario B live revision {revision_number} in {root}")
+    record = sorted(
+        matching, key=lambda item: str(item.get("audit_entry_id") or "")
+    )[-1]
+    entry_id = str(record["audit_entry_id"])
+    loaded = load_audit_record(root, entry_id)
+    path = artifact_path(root, entry_id, "input_document")
+    document = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        "document": document,
+        "audit_entry_id": entry_id,
+        "audit_id": loaded.get("audit_id") or "",
+        "snapshot_digest": (loaded.get("identifiers") or {}).get("snapshot_hash") or "",
+        "input_document_sha256": loaded.get("input_document_sha256") or "",
+        "document_sha256": canonical_digest(document),
+        "source_path": str(path),
+    }
+
+
+def _replace_summary_lines(executive_summary: str) -> str:
+    """Update the liability and termination bullets while preserving the rest of the summary."""
+    text = str(executive_summary or "")
+    liability = (
+        "- Liability: a fixed general aggregate cap of USD 480,000 and one combined increased "
+        "aggregate cap of USD 960,000 for data-protection, IP and confidentiality breaches; "
+        "total limited liability across all categories does not exceed USD 960,000, the same "
+        "damage is counted once and the caps are not additive."
+    )
+    termination = (
+        "- Termination: pro-rata termination for convenience, with P1 earned only after "
+        "kick-off and initial Blueprint recording and a final reconciliation that produces an "
+        "additional invoice, no invoice or a Credit Note; maximum aggregate earned USD 480,000."
+    )
+    text = re.sub(r"(?m)^- Liability:.*$", lambda _match: liability, text)
+    text = re.sub(r"(?m)^- Termination:.*$", lambda _match: termination, text)
+    return text
+
+
+def _approval_template() -> dict[str, Any]:
+    scenario = load_source_scenario_b()
+    return scenario["candidate_artifact"]["document"]
+
+
+def build_scenario_b_revision_3_candidate(
+    parent_document: dict[str, Any],
+    *,
+    live_inputs: dict[str, Any] | None = None,
+    generated_at: str | None = None,
+) -> dict[str, Any]:
+    """Deterministically build the Revision 3 candidate from the saved Revision 2.
+
+    Only clauses 6, 7, 9, 10, 15 and 17 (the B7-B9 subject matter), the B8 P1 payment trigger,
+    Schedule 2, the evidence list, the narrative termination/change-control/data-protection
+    fields, compliance notes, the executive summary and one variation assumption are changed.
+    All other clauses and narrative content remain from the parent.
+    """
+    inputs = live_inputs or load_live_inputs()
+    template = _approval_template()
+    template_clauses = {str(clause["number"]): clause for clause in template["clauses"]}
+    candidate = copy.deepcopy(parent_document)
+
+    for clause in candidate.get("clauses") or []:
+        number = str(clause.get("number"))
+        if number not in REVISION_3_CHANGED_CLAUSES:
+            continue
+        approved = template_clauses[number]
+        clause["heading"] = approved["heading"]
+        clause["body"] = approved["body"]
+        clause["citations"] = list(approved["citations"])
+        clause["jurisdiction_tags"] = list(approved.get("jurisdiction_tags") or [])
+
+    candidate["change_control"] = template["change_control"]
+    candidate["data_protection"] = template["data_protection"]
+    candidate["termination"] = template["termination"]
+    candidate["compliance_notes"] = copy.deepcopy(template["compliance_notes"])
+    candidate["executive_summary"] = _replace_summary_lines(
+        str(candidate.get("executive_summary") or "")
+    )
+    assumptions = list(candidate.get("assumptions_and_dependencies") or [])
+    variation_assumption = (
+        "Synthetic owner commercial decisions B7 to B9 are recorded as a synthetic written "
+        "variation under Clause 7 in SYN-COMMERCIAL-VARIATION-01; they contain no real "
+        "signature, approval or legal opinion."
+    )
+    if variation_assumption not in assumptions:
+        assumptions.append(variation_assumption)
+    candidate["assumptions_and_dependencies"] = assumptions
+
+    revision = int(parent_document.get("revision") or 0) + 1
+    timestamp = generated_at or str(parent_document.get("generated_at") or "")
+    candidate = normalize_generated_document(
+        candidate,
+        inputs,
+        revision=revision,
+        generated_at=timestamp,
+    )
+    change_summary = sow_change_summary(
+        parent_document,
+        candidate,
+        expected_changed_clauses=set(REVISION_3_CHANGED_CLAUSES),
+        expected_changed_fields=set(REVISION_3_CHANGED_FIELDS),
+    )
+    if change_summary["unexpected_changed_clause_numbers"]:
+        raise ValueError(
+            "unexpected Revision 3 clause changes: "
+            + ", ".join(change_summary["unexpected_changed_clause_numbers"])
+        )
+    if change_summary["unexpected_changed_fields"]:
+        raise ValueError(
+            "unexpected Revision 3 field changes: "
+            + ", ".join(change_summary["unexpected_changed_fields"])
+        )
+    validation = validate_live_document(candidate, inputs)
+    if not validation["ok"]:
+        raise ValueError(
+            "deterministic Revision 3 candidate failed live validation: "
+            + "; ".join(validation["errors"])
+        )
+    return {
+        "document": candidate,
+        "document_revision_field": revision,
+        "record_revision": REVISION_3_RECORD_REVISION,
+        "expected_changed_clauses": sorted(REVISION_3_CHANGED_CLAUSES),
+        "expected_changed_fields": sorted(REVISION_3_CHANGED_FIELDS),
+        "change_summary": change_summary,
+        "validation": validation,
+        "document_sha256": canonical_digest(candidate),
+    }
+
+
+def revision_3_acceptance_expectations() -> dict[str, Any]:
+    """Expose the exact change sets a later live audit must pass to Candidate Acceptance."""
+    return {
+        "expected_changed_clauses": set(REVISION_3_CHANGED_CLAUSES),
+        "expected_changed_fields": set(REVISION_3_CHANGED_FIELDS),
+        "document_revision_field": REVISION_3_DOCUMENT_REVISION,
+        "record_revision": REVISION_3_RECORD_REVISION,
+    }
+
+
+def load_candidate_artifact(path: str | Path) -> dict[str, Any]:
+    """Load a checked-in Revision 3 candidate bundle and verify its document hash."""
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    document = payload.get("document")
+    if not isinstance(document, dict):
+        raise ValueError("candidate artifact has no document")
+    digest = canonical_digest(document)
+    if digest != payload.get("document_sha256"):
+        raise ValueError("candidate artifact document hash does not match")
+    return payload
+
+
+def candidate_acceptance_from_saved_parent(
+    *,
+    parent_document: dict[str, Any],
+    parent_audit: dict[str, Any],
+    candidate_document: dict[str, Any],
+    candidate_audit: dict[str, Any],
+    live_inputs: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Apply the unchanged Candidate Acceptance rule for the deterministic Revision 3."""
+    from .scenario_b_live import candidate_acceptance
+
+    inputs = live_inputs or load_live_inputs()
+    return candidate_acceptance(
+        parent_document=parent_document,
+        parent_audit=parent_audit,
+        candidate_document=candidate_document,
+        candidate_audit=candidate_audit,
+        live_inputs=inputs,
+        expected_changed_clauses=set(REVISION_3_CHANGED_CLAUSES),
+        expected_changed_fields=set(REVISION_3_CHANGED_FIELDS),
+    )

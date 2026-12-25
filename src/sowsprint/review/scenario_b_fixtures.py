@@ -59,11 +59,12 @@ EVIDENCE_SUPPORT_ROLES = (
     "intellectual_property",
     "termination",
     "confidentiality",
+    "commercial_variation",
 )
 
-SEMANTIC_VERIFICATION_VERSION = "scenario-b-semantic-support-5.12B-1"
+SEMANTIC_VERIFICATION_VERSION = "scenario-b-semantic-support-5.13B-1"
 LIVE_CONFIG_ID = "SCENARIO-B-CONTROLLED-LIVE-001"
-LIVE_CONFIG_VERSION = "1.0.0"
+LIVE_CONFIG_VERSION = "1.1.0"
 LIVE_RUN_ID = "run-scenario-b-live-001"
 LIVE_SESSION_ID = "phase512b-live-001"
 LIVE_STORE_PATH = "data/scenario_b_live/runs.db"
@@ -829,13 +830,19 @@ def _commercial_terms() -> dict[str, Any]:
         "P6 Final acceptance and handover",
     ]
     triggers = [
-        "Synthetic project kick-off with the fixed Blueprint baseline recorded in the offline demonstration.",
+        (
+            "Synthetic project kick-off held AND the initial version of the agreed Blueprint "
+            "SOWB-BLUEPRINT-001 recorded; P1 is a standalone mobilisation fee and becomes fully "
+            "earned and non-refundable solely due to early termination once both conditions are "
+            "met."
+        ),
         "M1 acceptance certificate issued under clause 5, or M1 deemed acceptance under clause 5.",
         "M2 acceptance certificate issued under clause 5, or M2 deemed acceptance under clause 5.",
         "M3 acceptance certificate issued under clause 5, or M3 deemed acceptance under clause 5.",
         "M4 acceptance certificate issued under clause 5, or M4 deemed acceptance under clause 5.",
         "Final acceptance certificate or final deemed acceptance under clause 5 following complete acceptance-pack handover; Final Acceptance starts the 30-calendar-day hypercare and the 90-calendar-day warranty and releases this payment.",
     ]
+    milestone_ids = ["", "M1", "M2", "M3", "M4", ""]
     payments = [
         {
             "id": f"PAY-B-{index}",
@@ -843,6 +850,7 @@ def _commercial_terms() -> dict[str, Any]:
             "percentage": percentage,
             "amount_usd": round(total * percentage / 100.0, 2),
             "trigger": trigger,
+            "milestone": milestone_ids[index - 1],
         }
         for index, (name, percentage, trigger) in enumerate(
             zip(names, percentages, triggers, strict=True), start=1
@@ -850,6 +858,10 @@ def _commercial_terms() -> dict[str, Any]:
     ]
     return {
         "scenario_id": SCENARIO_ID,
+        "commercial_record_version": "5.13A-2",
+        "previous_commercial_record_version": "5.12B-1",
+        "previous_commercial_record_file": "archive/commercial-terms-v5.12B-1.json",
+        "owner_decision_record": "docs/fin-509/phase5.13a-owner-decisions.json",
         "synthetic": True,
         "label": (
             "SYNTHETIC TEST FIXTURE — COMMERCIAL TERMS — NOT A REAL AGREEMENT OR REAL PAYMENT"
@@ -913,26 +925,40 @@ def _commercial_terms() -> dict[str, Any]:
                 "by accepted story points divided by the milestone's total story points."
             ),
             "third_party_costs": (
-                "Documented non-cancellable third-party costs are reimbursed at cost."
+                "Documented non-refundable third-party costs are reimbursed at actual cost."
             ),
             "already_earned": (
-                "Fees already earned by an accepted milestone are not credited or re-opened."
+                "The value of fully accepted milestones is earned and is included in the final "
+                "reconciliation without double counting; earned milestone values are not reopened."
             ),
-            "cap": ("The total of all invoices under this fixture may not exceed USD 480,000."),
+            "cap": (
+                "The maximum aggregate earned amount and the total of all invoices under this "
+                "fixture may not exceed USD 480,000."
+            ),
         },
         "liability": {
             "general_cap_usd": total,
+            "increased_aggregate_cap_usd": 960000.0,
+            "increased_aggregate_categories": [
+                "data-protection breach",
+                "intellectual-property infringement",
+                "confidentiality breach",
+            ],
+            "increased_aggregate_combined": True,
+            "total_limited_liability_cap_usd": 960000.0,
+            "caps_additive": False,
+            "same_damage_counted_once": True,
+            "caps_fixed_independent_of_payments": True,
             "cap_basis": (
-                "Fixed general cap of USD 480,000 recorded in synthetic confirmation "
-                "CONF-B-LIABILITY-CAP."
+                "Fixed general cap of USD 480,000 and one combined increased aggregate cap of "
+                "USD 960,000, recorded in synthetic confirmation CONF-B-LIABILITY-CAP and "
+                "synthetic variation SYN-COMMERCIAL-VARIATION-01. The caps are not additive."
             ),
             "excluded_heads": [
                 "gross negligence",
                 "wilful misconduct",
                 "death or personal injury",
-                "data-protection breach",
-                "intellectual-property infringement",
-                "confidentiality breach",
+                "liability where limitation is prohibited by applicable law",
             ],
             "consequential_damages": (
                 "No liability for indirect, consequential, special, or punitive damages or for "
@@ -944,6 +970,114 @@ def _commercial_terms() -> dict[str, Any]:
             "confirmation_is_synthetic_fixture": True,
             "is_real_legal_opinion": False,
             "is_real_approval": False,
+        },
+        "termination_reconciliation": {
+            "p1": {
+                "payment_id": "PAY-B-1",
+                "amount_usd": 48000.0,
+                "standalone_mobilisation_fee": True,
+                "earning_conditions": [
+                    "project kick-off held",
+                    "initial version of the agreed Blueprint recorded",
+                ],
+                "conditions_conjunctive": True,
+                "fully_earned_once_conditions_met": True,
+                "non_refundable_solely_due_to_early_termination_after_conditions": True,
+            },
+            "earned_components": [
+                "P1 if the earning conditions are met",
+                "value of fully accepted milestones",
+                "pro-rata value of the unfinished milestone",
+                "P6 only on Final Acceptance and acceptance-pack transfer conditions",
+                "documented non-refundable third-party costs at actual cost",
+            ],
+            "milestone_fees": [
+                {
+                    "milestone": "M1",
+                    "payment_id": "PAY-B-2",
+                    "amount_usd": 72000.0,
+                    "story_points": 13,
+                },
+                {
+                    "milestone": "M2",
+                    "payment_id": "PAY-B-3",
+                    "amount_usd": 96000.0,
+                    "story_points": 18,
+                },
+                {
+                    "milestone": "M3",
+                    "payment_id": "PAY-B-4",
+                    "amount_usd": 96000.0,
+                    "story_points": 21,
+                },
+                {
+                    "milestone": "M4",
+                    "payment_id": "PAY-B-5",
+                    "amount_usd": 96000.0,
+                    "story_points": 21,
+                },
+            ],
+            "maximum_aggregate_earned_usd": 480000.0,
+            "no_double_counting": True,
+            "p6_conditions": [
+                "Final Acceptance",
+                "acceptance-pack transfer conditions",
+            ],
+            "reconciliation": {
+                "track_separately": ["earned", "invoiced", "credited", "paid", "refunded"],
+                "positive_balance": "additional invoice for the difference",
+                "zero_balance": "no invoice",
+                "negative_balance": "Credit Note reducing unpaid debt",
+                "overpayment_refund_trigger": "amount actually paid above earned",
+                "overpayment_refund_days": 30,
+                "overpayment_refund_basis": "30 calendar days after final reconciliation",
+                "no_carry_forward": True,
+            },
+        },
+        "retention": {
+            "synthetic_test_data": True,
+            "final_acceptance_days": 90,
+            "early_termination_days": 30,
+            "earlier_period_applies": True,
+            "archiving_intermediate_only": True,
+            "deletion_logged_in_audit_trail": True,
+        },
+        "service_levels": {
+            "availability_percent": 99.0,
+            "severity_1": {
+                "definition": [
+                    "total system unavailability",
+                    "critical data loss or corruption",
+                    "unavailability of a critical function with no acceptable workaround",
+                ],
+                "initial_classifier": "responsible Service Manager",
+                "dispute_rule": "higher criticality applies pending agreement",
+                "response_hours": 4,
+                "restoration_business_days": 1,
+                "measured_from": "incident registration",
+            },
+            "monetary_service_credits": False,
+            "separate_monthly_run_fee": False,
+        },
+        "precedence": [
+            "signature page",
+            "Schedule 2 (Commercial Terms)",
+            "substantive SOW clauses",
+            "Schedule 1 (Delivery Blueprint)",
+            "fixed Blueprint SOWB-BLUEPRINT-001",
+        ],
+        "variation_record": {
+            "id": "SYN-COMMERCIAL-VARIATION-01",
+            "clause": "7",
+            "decision_ids": ["B7", "B8", "B9"],
+            "synthetic": True,
+            "real_signature": False,
+            "real_legal_opinion": False,
+            "real_approval": False,
+            "note": (
+                "Synthetic Clause 7 variation record for the offline demonstration; no real "
+                "signature, approval or legal opinion is represented."
+            ),
         },
         "warranty_days": 90,
         "warranty_scope": (
@@ -959,8 +1093,10 @@ def _commercial_terms() -> dict[str, Any]:
         "jurisdiction_city": "Berlin",
         "commercial_change_control": (
             "No change to the total value, six-payment schedule, percentages, pro-rata rule, "
-            "acceptance procedure, hypercare, warranty, or liability cap is effective without an "
-            "explicit written variation."
+            "acceptance procedure, hypercare, warranty, liability caps, retention, Severity 1 "
+            "classification or order of precedence is effective without an explicit written "
+            "variation under Clause 7. Synthetic owner decisions B7 to B9 are recorded as a "
+            "synthetic written variation in SYN-COMMERCIAL-VARIATION-01."
         ),
         "confirmation_ids": [
             "CONF-B-DPO",
@@ -1002,7 +1138,11 @@ def _source_specs() -> list[dict[str, Any]]:
                 "SYN-DPO-01-C2": (
                     "The synthetic processing uses only synthetic records, applies data "
                     "minimisation, maintains processing records, and enforces a test retention "
-                    "window with deletion at the end of that window."
+                    "window. Synthetic test data is deleted 90 calendar days after Final "
+                    "Acceptance or 30 calendar days after early termination, whichever applicable "
+                    "period occurs earlier. Archiving is permitted only as an intermediate "
+                    "operation before the mandatory deletion; archiving does not replace deletion "
+                    "and each deletion is logged in the audit trail."
                 ),
             },
         },
@@ -1053,15 +1193,18 @@ def _source_specs() -> list[dict[str, Any]]:
             "confirmation_id": "CONF-B-LIABILITY-CAP",
             "chunks": {
                 "SYN-LIABILITY-CAP-01-C1": (
-                    "The synthetic general liability cap is fixed at USD 480,000 as the sole "
-                    "agreed ceiling for this synthetic engagement."
+                    "The synthetic general aggregate liability cap is fixed at USD 480,000. The "
+                    "aggregate liability cap for data-protection breaches, intellectual-property "
+                    "infringement and confidentiality breaches is USD 960,000 as one combined "
+                    "aggregate. The caps are not additive: each party's total limited liability "
+                    "across all categories does not exceed USD 960,000. The same damage is counted "
+                    "once, and the fixed caps are independent of payments made."
                 ),
                 "SYN-LIABILITY-CAP-01-C2": (
-                    "The synthetic excluded heads are gross negligence, wilful misconduct, death "
-                    "or personal injury, data-protection breach, intellectual-property "
-                    "infringement, and confidentiality breach. Neither party is liable for "
-                    "indirect or consequential loss except where mandatory German law prevents "
-                    "that exclusion."
+                    "The synthetic exceptions to the liability caps are gross negligence, wilful "
+                    "misconduct, death or personal injury, and liability where limitation is "
+                    "prohibited by applicable law. Neither party is liable for indirect or "
+                    "consequential loss except where mandatory German law prevents that exclusion."
                 ),
             },
         },
@@ -1129,9 +1272,13 @@ def _source_specs() -> list[dict[str, Any]]:
             "chunks": {
                 "SYN-SLA-HYPERCARE-01-C1": (
                     "Hypercare starts on Final Acceptance and lasts 30 calendar days. During "
-                    "hypercare the test environment targets 99.0% availability, a 4-hour "
-                    "response for severity 1 incidents, and 1-business-day restoration for "
-                    "severity 1 incidents."
+                    "hypercare the test environment targets 99.0% availability, a 4-hour response "
+                    "to every Severity 1 incident and restoration within 1 Business Day, each "
+                    "measured from the incident's registration. A Severity 1 incident is total "
+                    "system unavailability, critical data loss or corruption, or unavailability of "
+                    "a critical function with no acceptable workaround. The responsible Service "
+                    "Manager classifies initially; if disputed, the higher criticality applies "
+                    "pending agreement."
                 ),
                 "SYN-SLA-HYPERCARE-01-C2": (
                     "No monetary service credits apply during the synthetic hypercare period "
@@ -1180,17 +1327,22 @@ def _source_specs() -> list[dict[str, Any]]:
             "title": "Synthetic Commercial Terms Record",
             "chunks": {
                 "SYN-COMMERCIAL-01-C1": (
-                    "The total fixed fee is USD 480,000 in USD. No other fee applies, except "
-                    "that documented non-cancellable third-party costs are reimbursed at cost on "
-                    "a termination for convenience."
+                    "The total fixed fee is USD 480,000 in USD. P1 is a standalone mobilisation fee "
+                    "of USD 48,000, fully earned once the project kick-off has been held and the "
+                    "initial version of the agreed Blueprint has been recorded. P2 to P5 follow "
+                    "M1 to M4 acceptance and P6 follows Final Acceptance. No other fee applies, "
+                    "except that documented non-refundable third-party costs are reimbursed at "
+                    "actual cost on a termination for convenience."
                 ),
                 "SYN-COMMERCIAL-01-C2": (
-                    "No change to the total value, the six-payment schedule, the percentages, "
-                    "the pro-rata rule, the warranty or the liability cap is effective without a "
-                    "written change request and an explicit written variation. The order of "
-                    "precedence is the signature page, Schedule 2 (Commercial Terms), "
-                    "Schedule 1 (Delivery Blueprint), then the fixed Blueprint "
-                    "SOWB-BLUEPRINT-001."
+                    "No change to the total value, the six-payment schedule, the percentages, the "
+                    "pro-rata rule, the warranty, the liability caps, retention, Severity 1 "
+                    "classification or order of precedence is effective without a written change "
+                    "request and an explicit written variation. Synthetic owner decisions B7 to B9 "
+                    "are recorded as a synthetic written variation under Clause 7 in "
+                    "SYN-COMMERCIAL-VARIATION-01. The order of precedence is the signature page, "
+                    "Schedule 2 (Commercial Terms), the substantive SOW clauses, Schedule 1 "
+                    "(Delivery Blueprint), then the fixed Blueprint SOWB-BLUEPRINT-001."
                 ),
             },
         },
@@ -1202,9 +1354,10 @@ def _source_specs() -> list[dict[str, Any]]:
             "chunks": {
                 "SYN-PAYMENTS-01-C1": (
                     "The fixed fee is paid in six payments: 10%, 15%, 20%, 20%, 20% and 15%, "
-                    "summing to 100% of USD 480,000. P1 is payable on synthetic project "
-                    "kick-off; P2 to P5 are payable on M1 to M4 acceptance; P6 is payable on "
-                    "Final Acceptance."
+                    "summing to 100% of USD 480,000. P1 is a standalone mobilisation fee of USD "
+                    "48,000 that becomes fully earned only once both the project kick-off has been "
+                    "held and the initial version of the agreed Blueprint has been recorded. P2 to "
+                    "P5 are payable on M1 to M4 acceptance; P6 is payable on Final Acceptance."
                 ),
                 "SYN-PAYMENTS-01-C2": (
                     "Each payment is invoiced after its objective trigger is satisfied and is "
@@ -1244,12 +1397,17 @@ def _source_specs() -> list[dict[str, Any]]:
                     "The Customer may terminate for convenience on 30 days' written notice."
                 ),
                 "SYN-TERMINATION-01-C2": (
-                    "On termination for convenience, the Supplier invoices accepted milestones "
-                    "plus a pro-rata share of the in-flight milestone based on accepted story "
-                    "points divided by the milestone's total story points, and documented "
-                    "non-cancellable third-party costs at cost. Fees already earned on accepted "
-                    "milestones are not credited. The total of all invoices may not exceed "
-                    "USD 480,000."
+                    "On termination for convenience, the earned total includes P1 of USD 48,000 "
+                    "only after kick-off and initial Blueprint recording, the value of fully "
+                    "accepted milestones, the pro-rata value of the unfinished milestone using "
+                    "accepted story points over total story points, P6 only after Final Acceptance "
+                    "and acceptance-pack transfer, and documented non-refundable third-party costs "
+                    "at actual cost. The maximum aggregate earned and total invoices are USD "
+                    "480,000. A final reconciliation tracks earned, invoiced, credited, paid and "
+                    "refunded separately; a positive balance is additionally invoiced, a zero "
+                    "balance is not invoiced, and a negative balance produces a Credit Note. "
+                    "Overpayments actually received above earned are returned within 30 calendar "
+                    "days after final reconciliation, with no carry-forward."
                 ),
             },
         },
@@ -1267,6 +1425,62 @@ def _source_specs() -> list[dict[str, Any]]:
                     "The confidentiality obligation does not apply to synthetic test fixtures, "
                     "public information, or information required to be disclosed by law or a "
                     "competent authority."
+                ),
+            },
+        },
+        {
+            "id": "SYN-COMMERCIAL-VARIATION-01",
+            "role": "commercial_variation",
+            "role_label": "Commercial variation (synthetic owner decisions B7-B9)",
+            "title": "Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B9",
+            "chunks": {
+                "SYN-COMMERCIAL-VARIATION-01-C1": (
+                    "B7 liability caps: the fixed general aggregate cap is USD 480,000. The "
+                    "increased aggregate cap for data-protection breaches, intellectual-property "
+                    "infringement and confidentiality breaches is USD 960,000 as one combined "
+                    "aggregate for those three categories. Each party's total limited liability "
+                    "across all categories does not exceed USD 960,000; the caps do not add to USD "
+                    "1,440,000, the same damage is counted once, and the fixed amounts are "
+                    "independent of payments made. The exceptions are gross negligence, wilful "
+                    "misconduct, death or personal injury, and liability where limitation is "
+                    "prohibited by applicable law. The total price and six-payment schedule are "
+                    "unchanged."
+                ),
+                "SYN-COMMERCIAL-VARIATION-01-C2": (
+                    "B8 termination reconciliation and P1: P1 is a standalone mobilisation fee of "
+                    "USD 48,000, fully earned once both the project kick-off has been held and the "
+                    "initial version of the agreed Blueprint has been recorded. After both "
+                    "conditions, P1 is non-refundable solely due to early termination. The earned "
+                    "total includes P1 if earned, fully accepted milestones, the pro-rata value of "
+                    "the unfinished milestone, P6 only on Final Acceptance and acceptance-pack "
+                    "transfer, and documented non-refundable third-party costs at actual cost. "
+                    "Maximum aggregate earned is USD 480,000 with no double counting. A final "
+                    "reconciliation tracks earned, invoiced, credited, paid and refunded separately: "
+                    "positive balance means an additional invoice for the difference, zero means no "
+                    "invoice, negative means a Credit Note reducing unpaid debt, and overpayments "
+                    "actually received above earned are returned within 30 calendar days after "
+                    "final reconciliation; there is no carry-forward."
+                ),
+                "SYN-COMMERCIAL-VARIATION-01-C3": (
+                    "B9 remaining points: synthetic test data is deleted 90 calendar days after "
+                    "Final Acceptance or 30 calendar days after early termination, whichever "
+                    "applicable period occurs earlier; archiving is allowed only as an intermediate "
+                    "operation before mandatory deletion and deletion is logged in the audit trail. "
+                    "Severity 1 is total system unavailability, critical data loss or corruption, "
+                    "or unavailability of a critical function with no acceptable workaround; the "
+                    "responsible Service Manager classifies initially, and in dispute the higher "
+                    "criticality applies pending agreement. The Severity 1 SLA remains a 4-hour "
+                    "response and 1 Business Day restoration from incident registration. The order "
+                    "of precedence is Signature Page, Schedule 2, substantive SOW clauses, "
+                    "Schedule 1, then the fixed Blueprint. Availability remains 99.0%, hypercare "
+                    "30 days, warranty 90 days, no monetary service credits, and one Final "
+                    "Acceptance start point."
+                ),
+                "SYN-COMMERCIAL-VARIATION-01-C4": (
+                    "The B7 to B9 commercial decisions are recorded under the Clause 7 procedure as "
+                    "a synthetic written variation for the offline demonstration. The record is "
+                    "fabricated, is not a real variation, and contains no real signature, no real "
+                    "approval and no real legal opinion."
                 ),
             },
         },
@@ -1493,6 +1707,33 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
         ),
         "liability_cap_usd": commercial["liability"]["general_cap_usd"],
         "liability_cap_basis": commercial["liability"]["cap_basis"],
+        "liability_increased_aggregate_cap_usd": commercial["liability"][
+            "increased_aggregate_cap_usd"
+        ],
+        "liability_increased_aggregate_categories": copy.deepcopy(
+            commercial["liability"]["increased_aggregate_categories"]
+        ),
+        "liability_total_limited_liability_cap_usd": commercial["liability"][
+            "total_limited_liability_cap_usd"
+        ],
+        "liability_caps_are_additive": commercial["liability"]["caps_additive"],
+        "liability_same_damage_counted_once": commercial["liability"][
+            "same_damage_counted_once"
+        ],
+        "liability_caps_fixed_independent_of_payments": commercial["liability"][
+            "caps_fixed_independent_of_payments"
+        ],
+        "liability_exception_heads": copy.deepcopy(commercial["liability"]["excluded_heads"]),
+        "p1_mobilisation_fee_usd": commercial["termination_reconciliation"]["p1"]["amount_usd"],
+        "p1_earning_conditions": copy.deepcopy(
+            commercial["termination_reconciliation"]["p1"]["earning_conditions"]
+        ),
+        "maximum_aggregate_earned_usd": commercial["termination_reconciliation"][
+            "maximum_aggregate_earned_usd"
+        ],
+        "termination_reconciliation": copy.deepcopy(
+            commercial["termination_reconciliation"]["reconciliation"]
+        ),
         "liability_cap_confirmation_status": commercial["liability"]["confirmation_status"],
         "liability_cap_confirmation": (
             f"{commercial['liability']['confirmation_id']} — synthetic test fixture only"
@@ -1609,18 +1850,26 @@ def _sow_clauses() -> list[dict[str, Any]]:
             "number": "6",
             "heading": "Service Levels and Hypercare",
             "body": (
-                "Hypercare starts on Final Acceptance and lasts 30 calendar days. During "
-                "hypercare the test environment targets 99.0% availability, a 4-hour response "
-                "for severity 1 incidents, and 1-business-day restoration for severity 1 "
-                "incidents. No monetary service credits apply during the synthetic hypercare "
-                "period; no separate monthly run fee is defined. The SLA, incident-response, "
-                "restoration and defect-remediation obligations in this clause and clause 8 "
-                "remain in force."
+                "6.1 Hypercare period. Hypercare starts on Final Acceptance and lasts 30 calendar "
+                "days. 6.2 Service levels. During hypercare the test environment targets 99.0% "
+                "availability, a 4-hour response to every Severity 1 incident measured from the "
+                "incident's registration, and restoration of every Severity 1 incident within 1 "
+                "Business Day measured from the incident's registration. 6.3 Severity 1 "
+                "definition. A Severity 1 incident is total system unavailability, critical data "
+                "loss or corruption, or unavailability of a critical function with no acceptable "
+                "workaround. 6.4 Incident classification. The responsible Service Manager "
+                "classifies each incident initially. If the classification is disputed, the "
+                "higher criticality applies pending agreement between the Parties. 6.5 No service "
+                "credits. No monetary service credits apply during the synthetic hypercare "
+                "period; no separate monthly run fee is defined. 6.6 Continuing obligations. The "
+                "SLA, incident-response, restoration and defect-remediation obligations in this "
+                "clause and clause 8 remain in force."
             ),
             "citations": [
                 "SYN-SLA-HYPERCARE-01-C1",
                 "SYN-SLA-HYPERCARE-01-C2",
                 "SYN-WARRANTY-01-C2",
+                "SYN-COMMERCIAL-VARIATION-01-C3",
             ],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
@@ -1630,11 +1879,19 @@ def _sow_clauses() -> list[dict[str, Any]]:
             "heading": "Change Control",
             "body": (
                 "No change to scope, total value, payment schedule, acceptance procedure, "
-                "hypercare, warranty, liability cap, or other protected terms is effective "
-                "without a written change request and an explicit written variation. The fixed "
-                "Blueprint and Schedule 2 may be changed only through that process."
+                "hypercare, warranty, liability caps, retention, Severity 1 classification, order "
+                "of precedence, or other protected terms is effective without a written change "
+                "request and an explicit written variation. The fixed Blueprint and Schedule 2 "
+                "may be changed only through that process. Synthetic owner commercial decisions "
+                "B7 to B9 are recorded as a synthetic written variation under this Clause 7 in "
+                "SYN-COMMERCIAL-VARIATION-01; that record is a test fixture and contains no real "
+                "signature, no real approval and no real legal opinion."
             ),
-            "citations": ["SYN-COMMERCIAL-01-C2", "SYN-GOVERNANCE-01-C2"],
+            "citations": [
+                "SYN-COMMERCIAL-01-C2",
+                "SYN-GOVERNANCE-01-C2",
+                "SYN-COMMERCIAL-VARIATION-01-C4",
+            ],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
         },
@@ -1660,18 +1917,33 @@ def _sow_clauses() -> list[dict[str, Any]]:
             "number": "9",
             "heading": "Limitation of Liability",
             "body": (
-                "The aggregate liability of each party is fixed at USD 480,000. The cap does not "
-                "apply to synthetic gross negligence, wilful misconduct, death or personal "
-                "injury, data-protection breach, intellectual-property infringement, or "
-                "confidentiality breach. Neither party is liable for indirect or consequential "
-                "loss except where mandatory German law prevents that exclusion. The "
-                "liability-cap position is recorded only as synthetic confirmation "
-                "CONF-B-LIABILITY-CAP and is not a real legal opinion."
+                "9.1 General cap. Each Party's general aggregate liability under or in connection "
+                "with this SOW is capped at the fixed amount of USD 480,000. The amount is fixed "
+                "and independent of payments made. 9.2 Increased aggregate cap for data "
+                "protection, intellectual property and confidentiality. The aggregate liability "
+                "cap for data-protection breaches, intellectual-property infringement and "
+                "confidentiality breaches is USD 960,000. This is one combined aggregate for "
+                "those three categories. 9.3 Non-additive total. The caps do not add and are not "
+                "cumulative. Each Party's total limited liability across all categories under or "
+                "in connection with this SOW will not exceed USD 960,000. The general cap of USD "
+                "480,000 is a sub-limit within, and not additional to, that USD 960,000 maximum. "
+                "The caps do not add to USD 1,440,000. The same damage is counted once and may "
+                "not be recovered twice. 9.4 Exceptions. The limitations in this Clause 9 do not "
+                "apply to: (a) gross negligence; (b) wilful misconduct; (c) death or personal "
+                "injury; and (d) liability to the extent that limitation is prohibited by "
+                "applicable law. 9.5 Indirect and consequential loss. Neither Party is liable for "
+                "indirect, consequential, special or punitive damages, or for loss of profit, "
+                "revenue or goodwill, except where mandatory German law prevents that exclusion. "
+                "9.6 Synthetic status. This liability position is recorded only as synthetic "
+                "confirmation CONF-B-LIABILITY-CAP and synthetic variation "
+                "SYN-COMMERCIAL-VARIATION-01. It is a synthetic test fixture, not a real legal "
+                "opinion or approval."
             ),
             "citations": [
                 "SYN-LIABILITY-CAP-01-C1",
                 "SYN-LIABILITY-CAP-01-C2",
                 "SYN-COMPLIANCE-01-C2",
+                "SYN-COMMERCIAL-VARIATION-01-C1",
             ],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
@@ -1680,16 +1952,30 @@ def _sow_clauses() -> list[dict[str, Any]]:
             "number": "10",
             "heading": "Data Protection, DPO and Records",
             "body": (
-                "The synthetic processing uses only synthetic records and a test retention window. "
-                "The DPO is consulted before synthetic go-live, a DPIA is completed, processing "
-                "records are maintained, and data is deleted at the end of the test retention "
-                "period. The DPO input is recorded only as synthetic confirmation CONF-B-DPO and "
-                "is not real legal advice."
+                "10.1 Synthetic records only. Processing under this SOW uses only synthetic "
+                "records. No real personal data is used, and no production data is used. 10.2 "
+                "Data protection by design. Data protection by design and the GDPR principles are "
+                "implemented through data minimisation, a maintained synthetic processing record "
+                "and a test retention window. 10.3 Retention and deletion. Synthetic test data is "
+                "deleted 90 calendar days after Final Acceptance or 30 calendar days after early "
+                "termination, whichever applicable period occurs earlier. Archiving is permitted "
+                "only as an intermediate operation before the mandatory deletion and does not "
+                "replace or extend deletion. Each deletion, including deletion of archived data, "
+                "is logged in the audit trail. 10.4 Processing record review. When the Synthetic "
+                "DPO Persona reviews the synthetic processing record, the data inventory must "
+                "match the synthetic DPO fixture. 10.5 DPO consultation and DPIA. Before the "
+                "synthetic go-live the DPO is consulted and a DPIA is completed. The DPO input is "
+                "recorded only as synthetic confirmation CONF-B-DPO and is not real legal advice. "
+                "10.6 Immediate stop. If real personal data is detected in any environment, or if "
+                "any processing under this SOW would be unlawful, the affected processing stops "
+                "immediately and an audit event records the stop. 10.7 No transfers. No transfer "
+                "of personal data outside the EU is in scope."
             ),
             "citations": [
                 "SYN-DPO-01-C1",
                 "SYN-DPO-01-C2",
                 "SYN-COMPLIANCE-01-C1",
+                "SYN-COMMERCIAL-VARIATION-01-C3",
             ],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
@@ -1753,16 +2039,41 @@ def _sow_clauses() -> list[dict[str, Any]]:
             "number": "15",
             "heading": "Termination and Pro-Rata",
             "body": (
-                "Either party may terminate for material breach after a 30-day cure period. The "
-                "Customer may terminate for convenience on 30 days' written notice. On "
-                "convenience termination, the Supplier invoices accepted milestones plus a "
-                "pro-rata share of the in-flight milestone based on accepted story points divided "
-                "by the milestone's total story points, and documented non-cancellable "
-                "third-party costs at cost. The total of all invoices may not exceed USD 480,000. "
-                "Fees already earned on accepted milestones are not credited. Schedule 2 states "
-                "the same pro-rata rule."
+                "15.1 Termination for material breach. Either Party may terminate this SOW for "
+                "material breach by written notice after a 30-day cure period. 15.2 Termination "
+                "for convenience. The Customer may terminate for convenience on 30 days' written "
+                "notice. 15.3 Earned amounts on termination for convenience. The total earned "
+                "amount is the sum, without double counting, of: (a) P1 of USD 48,000 if, before "
+                "the termination takes effect, the project kick-off has been held and the initial "
+                "version of the agreed Blueprint has been recorded. P1 is a standalone "
+                "mobilisation fee and, once both conditions are met, is fully earned and "
+                "non-refundable solely due to early termination; (b) the value of milestones "
+                "fully accepted before termination; (c) the pro-rata value of the unfinished "
+                "milestone under Clause 15.4; (d) P6 only if Final Acceptance has occurred and "
+                "the acceptance-pack transfer conditions were satisfied before termination; and "
+                "(e) documented non-refundable third-party costs at actual cost. The maximum "
+                "aggregate earned amount is USD 480,000. The total of all invoices may not exceed "
+                "USD 480,000. 15.4 Pro-rata calculation. The pro-rata share equals the in-flight "
+                "milestone fee multiplied by its accepted story points, divided by that "
+                "milestone's total story points: M1 is USD 72,000 with 13 points; M2 is USD "
+                "96,000 with 18 points; M3 is USD 96,000 with 21 points; and M4 is USD 96,000 "
+                "with 21 points. 15.5 Final reconciliation. The Supplier prepares a final "
+                "reconciliation statement that tracks earned, invoiced, credited, paid and "
+                "refunded amounts separately. If earned exceeds invoiced less credits, the "
+                "Supplier issues an additional invoice for the difference. If they are equal, no "
+                "invoice is issued. If invoiced less credits exceeds earned, the Supplier issues "
+                "a Credit Note for the difference; the Credit Note reduces unpaid debt. Any "
+                "amount actually paid above the earned amount is returned to the Customer within "
+                "30 calendar days after final reconciliation. No credit or overpayment is carried "
+                "forward to any future project. 15.6 Earned milestone values are not reopened, "
+                "but the final reconciliation and Credit Note rule apply. Schedule 2 states the "
+                "same structured commercial position."
             ),
-            "citations": ["SYN-TERMINATION-01-C1", "SYN-TERMINATION-01-C2"],
+            "citations": [
+                "SYN-TERMINATION-01-C1",
+                "SYN-TERMINATION-01-C2",
+                "SYN-COMMERCIAL-VARIATION-01-C2",
+            ],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
         },
@@ -1783,15 +2094,21 @@ def _sow_clauses() -> list[dict[str, Any]]:
             "number": "17",
             "heading": "Order of Precedence and Entire Agreement",
             "body": (
-                "If there is a conflict, the order of precedence is: this Statement of Work's "
-                "signature page, Schedule 2 (Commercial Terms), Schedule 1 (Delivery "
-                "Blueprint), then the fixed Blueprint SOWB-BLUEPRINT-001. All documents are "
-                "synthetic test fixtures and create no real legal obligation."
+                "17.1 Order of precedence. If the documents conflict, they apply in the following "
+                "order: (a) the signature page; (b) Schedule 2 (Commercial Terms); (c) the "
+                "substantive clauses of this Statement of Work; (d) Schedule 1 (Delivery "
+                "Blueprint); and (e) the fixed Blueprint SOWB-BLUEPRINT-001. 17.2 Entire "
+                "agreement. This SOW, Schedule 1, Schedule 2 and the fixed Blueprint "
+                "SOWB-BLUEPRINT-001 are the complete set of documents for this synthetic "
+                "engagement. 17.3 Variations. Any variation takes effect only under Clause 7. "
+                "17.4 Synthetic status. All of these documents are synthetic test fixtures and "
+                "create no real legal obligation."
             ),
             "citations": [
                 "SYN-COMMERCIAL-01-C2",
                 "SYN-COMPLIANCE-01-C1",
                 "SYN-LEGAL-REVIEW-01-C1",
+                "SYN-COMMERCIAL-VARIATION-01-C3",
             ],
             "jurisdiction_tags": ["EU", "DE"],
             "locked": True,
@@ -1831,12 +2148,16 @@ def _sow_document(
     change_control = (
         "Changes require a written change request and an explicit written variation and may "
         "not alter the fixed Blueprint, total value, payment schedule, acceptance procedure, "
-        "hypercare, warranty, liability cap, or pro-rata rule without explicit agreement."
+        "hypercare, warranty, liability caps, retention, Severity 1 classification, order of "
+        "precedence, or pro-rata rule without explicit agreement. Synthetic owner decisions B7 "
+        "to B9 are recorded as a synthetic written variation under Clause 7."
     )
     data_protection = (
-        "Synthetic records only; DPO consultation and DPIA before synthetic go-live; test "
-        "retention; no real personal data. DPO input is the synthetic fixture CONF-B-DPO, not "
-        "real legal advice."
+        "Synthetic records only; DPO consultation and DPIA before synthetic go-live; synthetic "
+        "test data deleted 90 calendar days after Final Acceptance or 30 calendar days after "
+        "early termination, whichever applicable period occurs earlier; transitional archiving "
+        "does not replace deletion and deletions are logged. DPO input is the synthetic fixture "
+        "CONF-B-DPO, not real legal advice."
     )
     intellectual_property = (
         "Foreground IP in synthetic deliverables is assigned on milestone payment. The Supplier "
@@ -1844,9 +2165,14 @@ def _sow_document(
     )
     termination = (
         "Terminate for material breach after a 30-day cure, or for convenience on 30 days' "
-        "notice. The pro-rata share of the in-flight milestone is based on accepted story "
-        "points over total story points, plus documented non-cancellable third-party costs at "
-        "cost. Total invoices are capped at USD 480,000 and earned fees are not credited."
+        "notice. Earned amounts include P1 of USD 48,000 only after kick-off and initial "
+        "Blueprint recording, fully accepted milestones, the pro-rata share of the in-flight "
+        "milestone, P6 only on Final Acceptance and acceptance-pack transfer, and documented "
+        "non-refundable third-party costs at actual cost. A final reconciliation tracks earned, "
+        "invoiced, credited, paid and refunded separately; positive balances are invoiced, "
+        "negative balances produce a Credit Note, and overpayments are refunded within 30 "
+        "calendar days after final reconciliation with no carry-forward. Maximum aggregate "
+        "earned is USD 480,000."
     )
     document = {
         "title": "Statement of Work - Synthetic Customer Operations Platform (Scenario B Test Fixture)",
@@ -1880,7 +2206,10 @@ def _sow_document(
                 "and legal review, are synthetic test fixtures."
             ),
             (
-                "The general liability cap is fixed at USD 480,000 as the sole agreed ceiling."
+                "The fixed general liability cap is USD 480,000; the combined increased aggregate "
+                "cap for data-protection, IP and confidentiality breaches is USD 960,000; total "
+                "limited liability across all categories does not exceed USD 960,000 and the caps "
+                "do not add to USD 1,440,000."
             ),
             (
                 "No monetary service credits apply during hypercare; no separate monthly run fee "
@@ -1904,6 +2233,11 @@ def _sow_document(
             (
                 "Jira and Notion payloads target a TEST ONLY environment; no live credentials "
                 "or external writes are authorised."
+            ),
+            (
+                "Synthetic owner commercial decisions B7 to B9 are recorded as a synthetic written "
+                "variation under Clause 7 in SYN-COMMERCIAL-VARIATION-01; they contain no real "
+                "signature, approval or legal opinion."
             ),
             (
                 "A real human approval for the exact Workspace revision remains required before "
@@ -2296,11 +2630,29 @@ def _semantic_support_matrix() -> dict[str, Any]:
             "agreed synthetic commercial parameters",
         ),
         _semantic_claim(
+            "SB-C06-3",
+            "6",
+            "Severity 1 is defined; the Service Manager classifies initially and the higher criticality applies in dispute; the SLA runs from incident registration.",
+            ["SYN-SLA-HYPERCARE-01-C1", "SYN-COMMERCIAL-VARIATION-01-C3"],
+            "B9 synthetic owner decision",
+        ),
+        _semantic_claim(
             "SB-C07-1",
             "7",
             "No change to protected terms is effective without a written change request and an explicit written variation.",
             ["SYN-COMMERCIAL-01-C2", "SYN-GOVERNANCE-01-C2"],
             "agreed synthetic commercial parameters",
+        ),
+        _semantic_claim(
+            "SB-C07-2",
+            "7",
+            "Synthetic owner decisions B7 to B9 are recorded as a synthetic Clause 7 variation and are not real signatures, approvals or legal opinions.",
+            [
+                "SYN-COMMERCIAL-01-C2",
+                "SYN-GOVERNANCE-01-C2",
+                "SYN-COMMERCIAL-VARIATION-01-C4",
+            ],
+            "B7-B9 synthetic owner decision record",
         ),
         _semantic_claim(
             "SB-C08-1",
@@ -2319,23 +2671,34 @@ def _semantic_support_matrix() -> dict[str, Any]:
         _semantic_claim(
             "SB-C09-1",
             "9",
-            "Aggregate liability is fixed at USD 480,000.",
-            ["SYN-LIABILITY-CAP-01-C1"],
-            "agreed synthetic commercial parameters",
+            "The general aggregate liability cap is fixed at USD 480,000, independent of payments made.",
+            ["SYN-LIABILITY-CAP-01-C1", "SYN-COMMERCIAL-VARIATION-01-C1"],
+            "B7 synthetic owner decision",
         ),
         _semantic_claim(
             "SB-C09-2",
             "9",
-            "The excluded heads and the non-excluded indirect/consequential loss rule are stated.",
-            ["SYN-LIABILITY-CAP-01-C2"],
-            "agreed synthetic commercial parameters",
+            "The exceptions and the indirect/consequential loss rule are stated.",
+            ["SYN-LIABILITY-CAP-01-C2", "SYN-COMMERCIAL-VARIATION-01-C1"],
+            "B7 synthetic owner decision",
         ),
         _semantic_claim(
             "SB-C09-3",
             "9",
             "The liability-cap position is a synthetic confirmation and not a real legal opinion.",
-            ["SYN-COMPLIANCE-01-C2", "SYN-LIABILITY-CAP-01-C1"],
+            [
+                "SYN-COMPLIANCE-01-C2",
+                "SYN-LIABILITY-CAP-01-C1",
+                "SYN-COMMERCIAL-VARIATION-01-C1",
+            ],
             "synthetic scenario fixture metadata",
+        ),
+        _semantic_claim(
+            "SB-C09-4",
+            "9",
+            "The combined increased aggregate cap of USD 960,000 is not additive, the same damage is counted once, and the total limited liability across all categories is at most USD 960,000.",
+            ["SYN-LIABILITY-CAP-01-C1", "SYN-COMMERCIAL-VARIATION-01-C1"],
+            "B7 synthetic owner decision",
         ),
         _semantic_claim(
             "SB-C10-1",
@@ -2348,8 +2711,19 @@ def _semantic_support_matrix() -> dict[str, Any]:
             "SB-C10-2",
             "10",
             "Only synthetic records are used with data minimisation, processing records, and a test retention window.",
-            ["SYN-DPO-01-C2", "SYN-COMPLIANCE-01-C1"],
+            [
+                "SYN-DPO-01-C2",
+                "SYN-COMPLIANCE-01-C1",
+                "SYN-COMMERCIAL-VARIATION-01-C3",
+            ],
             "approved business brief",
+        ),
+        _semantic_claim(
+            "SB-C10-3",
+            "10",
+            "Synthetic test data is deleted 90 days after Final Acceptance or 30 days after early termination, whichever is earlier; archiving is transitional and deletions are logged.",
+            ["SYN-DPO-01-C2", "SYN-COMMERCIAL-VARIATION-01-C3"],
+            "B9 synthetic owner decision",
         ),
         _semantic_claim(
             "SB-C11-1",
@@ -2396,9 +2770,16 @@ def _semantic_support_matrix() -> dict[str, Any]:
         _semantic_claim(
             "SB-C15-2",
             "15",
-            "The pro-rata rule, third-party costs, invoice cap and non-crediting of earned fees are stated and match Schedule 2.",
-            ["SYN-TERMINATION-01-C2"],
-            "agreed synthetic commercial parameters",
+            "The pro-rata rule, earned components, third-party costs and USD 480,000 cap are stated and match Schedule 2.",
+            ["SYN-TERMINATION-01-C2", "SYN-COMMERCIAL-VARIATION-01-C2"],
+            "B8 synthetic owner decision",
+        ),
+        _semantic_claim(
+            "SB-C15-3",
+            "15",
+            "P1 is earned only after kick-off and initial Blueprint recording; the final reconciliation tracks earned, invoiced, credited, paid and refunded and applies the credit-note and 30-day refund rules.",
+            ["SYN-TERMINATION-01-C2", "SYN-COMMERCIAL-VARIATION-01-C2"],
+            "B8 synthetic owner decision",
         ),
         _semantic_claim(
             "SB-C16-1",
@@ -2410,9 +2791,9 @@ def _semantic_support_matrix() -> dict[str, Any]:
         _semantic_claim(
             "SB-C17-1",
             "17",
-            "The order of precedence is signature page, Schedule 2, Schedule 1, then the fixed Blueprint.",
-            ["SYN-COMMERCIAL-01-C2"],
-            "agreed synthetic commercial parameters",
+            "The order of precedence is signature page, Schedule 2, substantive SOW clauses, Schedule 1, then the fixed Blueprint.",
+            ["SYN-COMMERCIAL-01-C2", "SYN-COMMERCIAL-VARIATION-01-C3"],
+            "B9 synthetic owner decision",
         ),
         _semantic_claim(
             "SB-C17-2",
@@ -2585,6 +2966,21 @@ def _live_config(
                 "hypercare_start": commercial["hypercare_start"],
                 "liability_cap_usd": commercial["liability"]["general_cap_usd"],
                 "liability_cap_fixed": True,
+                "liability_increased_aggregate_cap_usd": commercial["liability"][
+                    "increased_aggregate_cap_usd"
+                ],
+                "liability_total_limited_liability_cap_usd": commercial["liability"][
+                    "total_limited_liability_cap_usd"
+                ],
+                "liability_caps_additive": commercial["liability"]["caps_additive"],
+                "p1_mobilisation_fee_usd": commercial["termination_reconciliation"]["p1"][
+                    "amount_usd"
+                ],
+                "maximum_aggregate_earned_usd": commercial["termination_reconciliation"][
+                    "maximum_aggregate_earned_usd"
+                ],
+                "retention": copy.deepcopy(commercial["retention"]),
+                "precedence": copy.deepcopy(commercial["precedence"]),
                 "service_credits": commercial["service_credits"],
             },
         },

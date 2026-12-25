@@ -20,7 +20,8 @@
     "payment_schedule",
     "intellectual_property",
     "termination",
-    "confidentiality"
+    "confidentiality",
+    "commercial_variation"
   ],
   "sources": [
     {
@@ -29,7 +30,7 @@
       "role_label": "DPO",
       "title": "Synthetic DPO Consultation Record",
       "file": "synthetic-sources/SYN-DPO-01.md",
-      "sha256": "1df2da37060f014d5096d0097a11bf82830d62d7586e3e3258f92901b2361539",
+      "sha256": "416ba99e34d3020176bf723a7319997a4d4b2d76349353bb5cd77ed2cde7fcab",
       "jurisdiction": "EU / Germany (synthetic)",
       "source_type": "synthetic_test_fixture",
       "synthetic": true,
@@ -89,7 +90,7 @@
       "role_label": "Liability-cap confirmation",
       "title": "Synthetic Liability-cap Confirmation",
       "file": "synthetic-sources/SYN-LIABILITY-CAP-01.md",
-      "sha256": "32bf57a5a3b8e607a5ac04b1c7cbab41e97a8b747a04368d0b98968b1557443b",
+      "sha256": "c537ed5c6f9f51b4e5e9af9699a70c8db0e22a8cab9db73fdbd5c039b1f6525e",
       "jurisdiction": "EU / Germany (synthetic)",
       "source_type": "synthetic_test_fixture",
       "synthetic": true,
@@ -169,7 +170,7 @@
       "role_label": "SLA and hypercare",
       "title": "Synthetic SLA and Hypercare Record",
       "file": "synthetic-sources/SYN-SLA-HYPERCARE-01.md",
-      "sha256": "ebe8018db35e7f2f4277eef0e96998199261209d73017621a5ce9a9deca9af06",
+      "sha256": "26fdbbc6d24c0f67183a46e9de86c15eaee7b2f217ed9439a509746cdf343e18",
       "jurisdiction": "EU / Germany (synthetic)",
       "source_type": "synthetic_test_fixture",
       "synthetic": true,
@@ -210,7 +211,7 @@
       "role_label": "Commercial terms",
       "title": "Synthetic Commercial Terms Record",
       "file": "synthetic-sources/SYN-COMMERCIAL-01.md",
-      "sha256": "0c0b14a5fb4d93e1f5b24985b4fab7b4313ef46169e833b32fe1fbf0fce8a7a2",
+      "sha256": "b7ce65247c57262a294966da167800d8c3d40f7c2e8d7c0453107f22b92dc777",
       "jurisdiction": "EU / Germany (synthetic)",
       "source_type": "synthetic_test_fixture",
       "synthetic": true,
@@ -230,7 +231,7 @@
       "role_label": "Payment schedule",
       "title": "Synthetic Payment Schedule Record",
       "file": "synthetic-sources/SYN-PAYMENTS-01.md",
-      "sha256": "63bd3e95fd104f2797ac36d2118859fb8c72f00a01dce0ebcb034134f7f9efd3",
+      "sha256": "b10b7f87b091e0dc02155bcfccffffb1d91c7038bb95fce44658b4fe0c52dd88",
       "jurisdiction": "EU / Germany (synthetic)",
       "source_type": "synthetic_test_fixture",
       "synthetic": true,
@@ -270,7 +271,7 @@
       "role_label": "Termination",
       "title": "Synthetic Termination Record",
       "file": "synthetic-sources/SYN-TERMINATION-01.md",
-      "sha256": "9c520488eaff5ffce30a25c1c60929bfb144f69e5f98783f0039b60a50900566",
+      "sha256": "43d20b3bdfeab26f512b395832bfb40035cf5daa32fe5b14aad0b8df1c85fec4",
       "jurisdiction": "EU / Germany (synthetic)",
       "source_type": "synthetic_test_fixture",
       "synthetic": true,
@@ -300,6 +301,28 @@
       "chunk_ids": [
         "SYN-CONFIDENTIALITY-01-C1",
         "SYN-CONFIDENTIALITY-01-C2"
+      ],
+      "confirmation_id": "",
+      "evidence_only": true
+    },
+    {
+      "id": "SYN-COMMERCIAL-VARIATION-01",
+      "role": "commercial_variation",
+      "role_label": "Commercial variation (synthetic owner decisions B7-B9)",
+      "title": "Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B9",
+      "file": "synthetic-sources/SYN-COMMERCIAL-VARIATION-01.md",
+      "sha256": "6e0fb003fa6abb90ff4c83235e6c858cf07fc64fa7087689e234d72535e9fb58",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-COMMERCIAL-VARIATION-01-C1",
+        "SYN-COMMERCIAL-VARIATION-01-C2",
+        "SYN-COMMERCIAL-VARIATION-01-C3",
+        "SYN-COMMERCIAL-VARIATION-01-C4"
       ],
       "confirmation_id": "",
       "evidence_only": true

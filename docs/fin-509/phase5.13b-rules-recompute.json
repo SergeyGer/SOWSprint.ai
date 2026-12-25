@@ -1,0 +1,249 @@
+{
+  "phase": "5.13B",
+  "generated_at_utc": "2026-12-25T16:51:19.752571+00:00",
+  "rule_version": "5.13B-1",
+  "commercial_record_version": "5.13A-2",
+  "llm_calls": 0,
+  "network_calls": 0,
+  "external_writes": 0,
+  "historical_artifacts_modified": false,
+  "saved_revision_2": {
+    "audit_entry_id": "0002-audit-d08d8040e4a26621",
+    "audit_id": "audit-d08d8040e4a26621",
+    "input_document_sha256": "28d9204bc6b6aaede75c6fc736dfa33024052a1e1d2161dcf5520bd82f26470f",
+    "document_sha256": "a74c1ebb3ac15dad491ce5a1c8ec0bcbea52638f0d7d1b74717550bcb982bcb7",
+    "historical_audit_status": "FAIL",
+    "historical_audit_execution_status": "PASS",
+    "historical_document_quality_status": "FAIL",
+    "historical_candidate_acceptance_status": "REJECTED",
+    "historical_findings": 8,
+    "historical_blocking_findings": 5,
+    "historical_critic_findings": 5,
+    "historical_deterministic_findings": 3,
+    "historical_verdict_unchanged": true,
+    "note": "The 8 historical findings comprised 5 Critic findings and the 3 deterministic false positives. This task does not recompute a Critic verdict."
+  },
+  "false_positive_checks_cleared": [
+    {
+      "category": "commercial_risk",
+      "description": "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+      "location": "9",
+      "remediation": "State the fixed general cap as USD 480,000 without any formula.",
+      "severity": "high"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+      "location": "5",
+      "remediation": "State the single Final Acceptance start point for both periods.",
+      "severity": "high"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+      "location": "5",
+      "remediation": "State that Final Acceptance is not conditional on warranty start or payment.",
+      "severity": "high"
+    }
+  ],
+  "recompute_with_saved_parameters": {
+    "rules_version": "5.13B-1",
+    "commercial_record_version": "5.12B-1",
+    "semantic_verification_version": "scenario-b-semantic-support-5.12B-1",
+    "commercial_consistency_findings": [],
+    "commercial_consistency_blocking": 0,
+    "semantic": {
+      "ok": true,
+      "errors": [],
+      "semantic_verification_version": "scenario-b-semantic-support-5.12B-1",
+      "grounding_formula": "compute_grounding (unchanged)",
+      "grounding_ratio": 1.0,
+      "claims": 32,
+      "claims_verified": 32,
+      "citation_count": 41,
+      "known_evidence_chunks": 33
+    },
+    "blueprint_conformance_findings": [],
+    "schedule_completeness_findings": [],
+    "conclusion": "all three historical deterministic false-positive blocking findings are cleared by the parameter-driven checks"
+  },
+  "gap_scan_with_B7-B9_parameters": {
+    "rules_version": "5.13B-1",
+    "commercial_record_version": "5.13A-2",
+    "commercial_consistency_findings": [
+      {
+        "location": "9",
+        "description": "Clause 9 does not state the agreed B7 liability position: the combined increased aggregate cap of USD 960,000 for data-protection, IP and confidentiality breaches; the non-additive total ceiling of USD 960,000 across all categories; the rule that the same damage is counted once; the rule that the fixed caps are independent of payments made.",
+        "remediation": "State the agreed general and combined increased caps, their non-additive total, single recovery and independence from payments."
+      },
+      {
+        "location": "9",
+        "description": "Clause 9 does not preserve the required exception(s): law prohibition.",
+        "remediation": "Keep the agreed exceptions to the liability caps."
+      },
+      {
+        "location": "9",
+        "description": "Clause 9 still treats data-protection, IP or confidentiality breaches as uncapped or outside the agreed aggregate.",
+        "remediation": "Bring those categories inside the combined USD 960,000 aggregate."
+      },
+      {
+        "location": "15",
+        "description": "Clause 15 does not state the agreed B8 P1 position: the USD 48,000 amount; both the kick-off and initial Blueprint recording conditions; the standalone mobilisation-fee character; that P1 is fully earned once both conditions are met; that P1 is non-refundable solely due to early termination after both conditions.",
+        "remediation": "State P1's standalone fee, both cumulative earning conditions and the non-refund rule."
+      },
+      {
+        "location": "15",
+        "description": "Clause 15 does not state the earned component(s): P6 conditions, third-party costs.",
+        "remediation": "State every earned component without double counting."
+      },
+      {
+        "location": "15",
+        "description": "Clause 15 does not state the B8 final-reconciliation position: additional invoice, no invoice, credit note, refund period, overpayment, no carry-forward, track separately, no double counting, the USD 480,000 maximum aggregate earned cap.",
+        "remediation": "State the maximum earned cap, positive/zero/negative balance rules, refund timing, separate tracking and no carry-forward."
+      },
+      {
+        "location": "15",
+        "description": "Clause 15 still says earned fees are not credited, which conflicts with the final reconciliation and Credit Note rule.",
+        "remediation": "Replace the old non-credit wording with the B8 reconciliation."
+      },
+      {
+        "location": "10",
+        "description": "Clause 10 does not state the B9 retention rule(s): 90 days after Final Acceptance, 30 days after early termination, earlier period, archiving intermediate, deletion logged.",
+        "remediation": "State the 90-day Final Acceptance period, the 30-day early-termination period, the earlier-period rule, transitional archiving and audit logging."
+      },
+      {
+        "location": "6",
+        "description": "Clause 6 does not keep the B9 service-level position: Severity 1 definition element 'total system unavailability'; Severity 1 definition element 'critical data loss or corruption'; Severity 1 definition element 'critical function without workaround'; Severity 1 definition element 'no acceptable workaround'; incident-classification rule 'Service Manager initial classifier'; incident-classification rule 'higher criticality on dispute'; the rule that the Severity 1 SLA runs from incident registration.",
+        "remediation": "Apply the agreed Severity 1 definition, classification and SLA parameters."
+      },
+      {
+        "location": "17",
+        "description": "Clause 17 does not rank Signature Page -> Schedule 2 -> substantive SOW clauses -> Schedule 1 -> fixed Blueprint.",
+        "remediation": "Rank the substantive SOW clauses between Schedule 2 and Schedule 1 without changing the relative order of the other ranks."
+      },
+      {
+        "location": "Schedule 2",
+        "description": "Schedule 2 does not reflect the B7/B8 structured parameters: increased aggregate cap, total limited liability cap, non-additive caps, same damage counted once, caps independent of payments, maximum aggregate earned, P1 mobilisation fee, final-reconciliation rule, increased-cap categories, liability exceptions.",
+        "remediation": "Regenerate Schedule 2 from the agreed structured commercial parameters."
+      },
+      {
+        "location": "4",
+        "description": "The P1 payment trigger does not require both the project kick-off and recording of the initial agreed Blueprint version.",
+        "remediation": "Use the agreed B8 P1 trigger."
+      }
+    ],
+    "commercial_consistency_blocking": 12,
+    "semantic": {
+      "ok": true,
+      "errors": [],
+      "semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+      "grounding_formula": "compute_grounding (unchanged)",
+      "grounding_ratio": 1.0,
+      "claims": 37,
+      "claims_verified": 37,
+      "citation_count": 41,
+      "known_evidence_chunks": 33
+    },
+    "conclusion": "the saved Revision 2 predates B7-B9; the remaining findings are substantive missing owner decisions, not false positives"
+  },
+  "revision_3_candidate": {
+    "artifact_file": "docs/fin-509/phase5.13a-revision-3-candidate.json",
+    "artifact_sha256": "6ed02ae1d0357ae7cbf5e56f65374d7592610dcc3d1f5591c7992e307cbb4940",
+    "document_sha256": "f8e1bae4a21483f28a37bc4c334009ade60acf374ca37d4e6b4d230a677e35f7",
+    "change_summary": {
+      "changed_fields": [
+        "assumptions_and_dependencies",
+        "change_control",
+        "compliance_notes",
+        "data_protection",
+        "executive_summary",
+        "payment_schedule",
+        "retrieved_evidence_ids",
+        "schedules",
+        "termination"
+      ],
+      "expected_changed_fields": [
+        "assumptions_and_dependencies",
+        "change_control",
+        "compliance_notes",
+        "data_protection",
+        "executive_summary",
+        "payment_schedule",
+        "retrieved_evidence_ids",
+        "schedules",
+        "termination"
+      ],
+      "unexpected_changed_fields": [],
+      "added_clauses": [],
+      "removed_clauses": [],
+      "changed_clause_numbers": [
+        "10",
+        "15",
+        "17",
+        "6",
+        "7",
+        "9"
+      ],
+      "clause_order_changed": false,
+      "expected_changed_clause_numbers": [
+        "10",
+        "15",
+        "17",
+        "6",
+        "7",
+        "9"
+      ],
+      "unexpected_changed_clause_numbers": [],
+      "material_regression": false,
+      "payment_schedule_identical": false,
+      "acceptance_process_identical": true,
+      "total_value_identical": true,
+      "schedules_identical": false
+    },
+    "validation_ok": true,
+    "semantic_ok": true,
+    "commercial_consistency_findings": [],
+    "audit_status": "NOT_AUDITED",
+    "next_step": "Phase 5.13C fresh full Critic audit; no Legal call is required for this deterministic candidate unless the audit raises a genuinely new substantive defect that cannot be repaired structurally."
+  },
+  "comparison": [
+    {
+      "layer": "deterministic commercial consistency",
+      "historical_revision_2_rule_5.12B-1": {
+        "findings": 3,
+        "blocking": 3
+      },
+      "recompute_rule_5.13B-1_with_saved_5.12B-1_parameters": {
+        "findings": 0,
+        "blocking": 0
+      },
+      "gap_scan_rule_5.13B-1_with_B7-B9_parameters": {
+        "findings": 12,
+        "blocking": 12
+      },
+      "revision_3_candidate": {
+        "findings": 0,
+        "blocking": 0
+      }
+    },
+    {
+      "layer": "semantic citation support",
+      "historical_revision_2": {
+        "ok": true,
+        "errors": 0
+      },
+      "recompute_saved_parameters_old_matrix": {
+        "ok": true,
+        "errors": 0
+      },
+      "gap_scan_new_matrix": {
+        "ok": true,
+        "errors": 0
+      },
+      "revision_3_candidate": {
+        "ok": true,
+        "errors": 0
+      }
+    }
+  ]
+}

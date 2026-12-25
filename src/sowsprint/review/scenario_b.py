@@ -92,6 +92,15 @@ from .scenario_b_fixtures import (
     canonical_digest,
     dump_json,
 )
+from .scenario_b_rules import (
+    FORBIDDEN_LIABILITY_FORMULAS,
+    SCENARIO_B_RULES_VERSION,
+    validate_commercial_record,
+    validate_commercial_text_fields,
+)
+from .scenario_b_rules import (
+    consistency_findings as _structured_consistency_findings,
+)
 from .sow_review import workspace_review_state
 from .workflow import (
     ApprovalLedger,
@@ -103,12 +112,13 @@ MOCK_AUDIT_LABEL = (
     "MOCK AUDIT — OFFLINE SCRIPTED CRITIC; NOT A REAL CRITIC CALL OR REAL AUDIT VERDICT"
 )
 RAW_SCRIPTED_JUDGE_SCORE = 0.95
-SCENARIO_B_RULES_VERSION = "5.12B-1"
 SCENARIO_B_CONSISTENCY_CHECKS = [
-    "fixed USD 480,000 liability cap (no fees-based formula)",
+    "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased "
+    "aggregate, non-additive total, no fees-based formula",
+    "structured B8 P1 earning conditions and final termination reconciliation",
+    "structured B9 retention periods, Severity 1 classification and precedence ranking",
     "no monetary service credits and no separate monthly run fee",
-    "hypercare 30 calendar days from Final Acceptance",
-    "warranty 90 calendar days from Final Acceptance",
+    "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
     "intermediate milestone acceptance starts neither period",
     "final payment bound to Final Acceptance without circularity",
 ]
@@ -569,10 +579,10 @@ def validate_commercial_terms(
         commercial.get("warranty_days") == 90,
         "Scenario B warranty must be 90 days",
     )
-    # B2 — the general liability cap is the single fixed USD 480,000 ceiling. A fees-paid
-    # formula is a conflicting alternative and is not accepted here or in the SOW clauses.
+    # B2/B7 — a fees-based formula remains a conflicting alternative. The numeric caps and
+    # their non-additive structure are validated by the structured B7 record below.
     cap_basis = str(liability.get("cap_basis") or "").lower()
-    for forbidden in ("fees paid or payable", "twelve months", "preceding the claim", "100% of fees"):
+    for forbidden in FORBIDDEN_LIABILITY_FORMULAS:
         _record_error(
             errors,
             forbidden not in cap_basis,
@@ -591,17 +601,7 @@ def validate_commercial_terms(
         bool(service_credits),
         "service_credits position must be populated",
     )
-    _record_error(
-        errors,
-        "no monetary service credits" in service_credits,
-        "service credits must be explicitly monetary-free during hypercare",
-    )
-    _record_error(
-        errors,
-        "no separate monthly run fee" in service_credits,
-        "service-credit position must state that no separate monthly run fee is defined",
-    )
-    # B4 — one starting point: Final Acceptance. Intermediate acceptance starts neither period.
+    # B4/B8/B9 — the narrative fields are checked by meaning, not by one exact phrase.
     _record_error(
         errors,
         bool(str(commercial.get("acceptance_process") or "").strip()),
@@ -627,28 +627,8 @@ def validate_commercial_terms(
         commercial.get("warranty_start") == "Final Acceptance",
         "warranty must start on Final Acceptance",
     )
-    warranty_scope = str(commercial.get("warranty_scope") or "")
-    _record_error(
-        errors,
-        "Final Acceptance" in warranty_scope and "90 calendar days" in warranty_scope,
-        "warranty scope must state 90 calendar days from Final Acceptance",
-    )
-    _record_error(
-        errors,
-        "intermediate milestone acceptance does not start" in warranty_scope.lower(),
-        "warranty scope must state that intermediate milestone acceptance does not start it",
-    )
-    final_payment = str((payments[-1] if payments else {}).get("trigger") or "")
-    _record_error(
-        errors,
-        "Final Acceptance" in final_payment,
-        "final payment trigger must refer to Final Acceptance",
-    )
-    _record_error(
-        errors,
-        "start of the 90-day warranty" not in final_payment,
-        "final payment trigger must not use the start of warranty as a separate precondition",
-    )
+    errors.extend(validate_commercial_record(commercial))
+    errors.extend(validate_commercial_text_fields(commercial))
     governing_law = str(commercial.get("governing_law") or "")
     _record_error(
         errors,
@@ -827,14 +807,26 @@ def validate_live_config(
         "live generation semantic version must match the support matrix",
     )
     parameters = rules.get("commercial_parameters") or {}
+    liability = commercial.get("liability") or {}
+    termination = commercial.get("termination_reconciliation") or {}
     _record_error(
         errors,
         parameters.get("total_value_usd") == commercial.get("total_value_usd")
         and parameters.get("payment_count") == commercial.get("payment_count")
         and parameters.get("warranty_days") == commercial.get("warranty_days")
         and parameters.get("hypercare_days") == commercial.get("hypercare_days")
-        and parameters.get("liability_cap_usd")
-        == (commercial.get("liability") or {}).get("general_cap_usd"),
+        and parameters.get("liability_cap_usd") == liability.get("general_cap_usd")
+        and parameters.get("liability_increased_aggregate_cap_usd")
+        == liability.get("increased_aggregate_cap_usd")
+        and parameters.get("liability_total_limited_liability_cap_usd")
+        == liability.get("total_limited_liability_cap_usd")
+        and parameters.get("liability_caps_additive") == liability.get("caps_additive")
+        and parameters.get("p1_mobilisation_fee_usd")
+        == (termination.get("p1") or {}).get("amount_usd")
+        and parameters.get("maximum_aggregate_earned_usd")
+        == termination.get("maximum_aggregate_earned_usd")
+        and parameters.get("retention") == commercial.get("retention")
+        and parameters.get("precedence") == commercial.get("precedence"),
         "live config commercial parameters must match the approved terms",
     )
 
@@ -1246,145 +1238,24 @@ def semantic_verification_report(
 def scenario_b_consistency_findings(
     document: dict[str, Any], commercial: dict[str, Any]
 ) -> list[dict[str, str]]:
-    """Deterministic B2/B3/B4 checks for a Scenario B SOW against agreed commercial terms.
+    """Deterministic B2/B3/B4/B7/B8/B9 checks for a Scenario B SOW.
 
-    These are hard consistency checks, not soft warnings. They run before and during the real
-    audit so a live generation cannot pass with a fees-based liability formula, a monetary
-    service credit, or a warranty/hypercare start other than Final Acceptance.
+    The commercial parameters are the source of truth.  Requirements are checked by their
+    structured meaning (amount, object, polarity, event ordering) rather than by one exact
+    wording, so semantically equivalent drafting is accepted while wrong amounts, meaning
+    inversions, contradictions and missing obligations are reported.  These are hard
+    consistency findings, not soft warnings.
     """
-    findings: list[dict[str, str]] = []
-    clauses = {str(clause.get("number")): clause for clause in document.get("clauses") or []}
-
-    def body(number: str) -> str:
-        return str((clauses.get(number) or {}).get("body") or "")
-
-    def add(location: str, description: str, remediation: str) -> None:
-        findings.append(
-            {
-                "category": FindingCategory.COMMERCIAL_RISK.value,
-                "severity": Severity.HIGH.value,
-                "location": location,
-                "description": description,
-                "remediation": remediation,
-            }
-        )
-
-    all_lower = " ".join(body(number) for number in clauses).lower()
-    forbidden_formula = (
-        "100% of the fees",
-        "fees paid or payable in the twelve months",
-        "twelve months preceding the claim",
-        "preceding the claim",
-    )
-    matched_formula = [phrase for phrase in forbidden_formula if phrase in all_lower]
-    if matched_formula:
-        add(
-            "9",
-            "The SOW still contains a fees-based alternative liability formula "
-            f"({matched_formula}); the agreed cap is the fixed USD 480,000.",
-            "Replace the formula with the single fixed general cap of USD 480,000.",
-        )
-    if "fixed at usd 480,000" not in body("9").lower():
-        add(
-            "9",
-            "Clause 9 does not state the fixed general liability cap of USD 480,000.",
-            "State the fixed general cap as USD 480,000 without any formula.",
-        )
-    cap_basis = str((commercial.get("liability") or {}).get("cap_basis") or "").lower()
-    matched_basis = [phrase for phrase in forbidden_formula if phrase in cap_basis]
-    if matched_basis:
-        add(
-            "commercial-terms",
-            "The commercial-terms liability cap basis still contains a fees-based formula "
-            f"({matched_basis}).",
-            "Use the single fixed cap of USD 480,000, without a fees-based formula.",
-        )
-
-    clause6 = body("6").lower()
-    if "no monetary service credits" not in clause6:
-        add(
-            "6",
-            "Clause 6 does not state that no monetary service credits apply during hypercare.",
-            "State that no monetary service credits apply and no separate monthly run fee exists.",
-        )
-    if "10%" in clause6 or "service credits are limited to" in clause6:
-        add(
-            "6",
-            "Clause 6 still contains a monetary service-credit percentage or an undefined "
-            "monthly run fee.",
-            "Remove the monetary credit formula; keep SLA, incident, restoration and defect "
-            "obligations.",
-        )
-    if "no separate monthly run fee" not in clause6:
-        add(
-            "6",
-            "Clause 6 does not record that no separate monthly run fee is defined.",
-            "Add the explicit no-monthly-run-fee position.",
-        )
-
-    clause5 = body("5").lower()
-    clause8 = body("8").lower()
-    if "intermediate milestone acceptance does not start" not in clause5:
-        add(
-            "5",
-            "Clause 5 does not state that intermediate milestone acceptance starts neither "
-            "hypercare nor the warranty.",
-            "State the single Final Acceptance start point for both periods.",
-        )
-    if "intermediate milestone acceptance does not start" not in clause8:
-        add(
-            "8",
-            "Clause 8 does not state that intermediate milestone acceptance does not start "
-            "the warranty.",
-            "State that only Final Acceptance starts the 90-calendar-day warranty.",
-        )
-    if "hypercare starts on final acceptance" not in clause6:
-        add(
-            "6",
-            "Clause 6 does not start hypercare on Final Acceptance.",
-            "Start hypercare only on Final Acceptance.",
-        )
-    if "90 calendar days from final acceptance" not in clause8:
-        add(
-            "8",
-            "Clause 8 does not state a 90-calendar-day warranty from Final Acceptance.",
-            "Start the 90-calendar-day warranty only on Final Acceptance.",
-        )
-    if "not conditional on the start of the warranty" not in clause5:
-        add(
-            "5",
-            "Clause 5 does not break the circular dependency between Final Acceptance, "
-            "warranty start and final payment.",
-            "State that Final Acceptance is not conditional on warranty start or payment.",
-        )
-    if commercial.get("hypercare_start") != "Final Acceptance":
-        add(
-            "commercial-terms",
-            "Commercial terms do not start hypercare on Final Acceptance.",
-            "Set hypercare_start to Final Acceptance.",
-        )
-    if commercial.get("warranty_start") != "Final Acceptance":
-        add(
-            "commercial-terms",
-            "Commercial terms do not start the warranty on Final Acceptance.",
-            "Set warranty_start to Final Acceptance.",
-        )
-    final_trigger = str((commercial.get("payments") or [{}])[-1].get("trigger") or "")
-    if "Final Acceptance" not in final_trigger:
-        add(
-            "commercial-terms",
-            "The final payment trigger does not refer to Final Acceptance.",
-            "Bind the final payment to Final Acceptance and complete acceptance-pack handover.",
-        )
-    if "start of the 90-day warranty" in final_trigger:
-        add(
-            "commercial-terms",
-            "The final payment trigger uses the start of the warranty as a separate "
-            "precondition, creating circularity.",
-            "Make Final Acceptance the single trigger; the warranty starts then, not as a "
-            "condition for payment.",
-        )
-    return findings
+    return [
+        {
+            "category": FindingCategory.COMMERCIAL_RISK.value,
+            "severity": Severity.HIGH.value,
+            "location": finding["location"],
+            "description": finding["description"],
+            "remediation": finding["remediation"],
+        }
+        for finding in _structured_consistency_findings(document, commercial)
+    ]
 
 
 def scenario_b_consistency_report(
@@ -2629,6 +2500,8 @@ def validate_scenario_b(
         "errors": errors,
         "checks": checks,
         "scenario_id": SCENARIO_ID,
+        "rules_version": SCENARIO_B_RULES_VERSION,
+        "commercial_record_version": commercial.get("commercial_record_version"),
         "blueprint": {
             "id": blueprint_fixture.get("id"),
             "version": blueprint_fixture.get("version"),
@@ -2647,7 +2520,21 @@ def validate_scenario_b(
             "hypercare_days": commercial.get("hypercare_days"),
             "hypercare_start": commercial.get("hypercare_start"),
             "liability_cap_usd": (commercial.get("liability") or {}).get("general_cap_usd"),
+            "liability_increased_aggregate_cap_usd": (
+                commercial.get("liability") or {}
+            ).get("increased_aggregate_cap_usd"),
+            "liability_total_limited_liability_cap_usd": (
+                commercial.get("liability") or {}
+            ).get("total_limited_liability_cap_usd"),
             "liability_cap_basis": (commercial.get("liability") or {}).get("cap_basis"),
+            "p1_mobilisation_fee_usd": (
+                (commercial.get("termination_reconciliation") or {}).get("p1") or {}
+            ).get("amount_usd"),
+            "maximum_aggregate_earned_usd": (
+                commercial.get("termination_reconciliation") or {}
+            ).get("maximum_aggregate_earned_usd"),
+            "retention": commercial.get("retention"),
+            "precedence": commercial.get("precedence"),
             "service_credits": commercial.get("service_credits"),
         },
         "evidence": {
