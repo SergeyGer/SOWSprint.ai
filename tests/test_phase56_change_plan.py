@@ -31,6 +31,7 @@ EXPECTED_ANSWERS = {
     "clar-ad69c1e5bea8c09c",
     "clar-80d62c766a0c9674",
     "clar-cc97f81c4a5bbb0d",
+    "clar-0ebadc4b9000ef47",
 }
 
 
@@ -72,9 +73,9 @@ def _request(location: str, answer: str = "Payment triggers must reflect accepta
     )
 
 
-def test_plan_links_all_eight_answered_requests_and_never_authorises_1_15_22() -> None:
+def test_plan_links_all_nine_answered_requests_and_never_authorises_1_15_22() -> None:
     plan, _document = _real_plan()
-    assert len(plan["answers"]) == 8
+    assert len(plan["answers"]) == 9
     assert set(plan["answered_request_ids"]) == EXPECTED_ANSWERS
     assert all(record["status"] == "answered" and record["answer"].strip() for record in plan["answers"])
     assert {change["change_id"] for change in plan["clarification_changes"]} == EXPECTED_ANSWERS

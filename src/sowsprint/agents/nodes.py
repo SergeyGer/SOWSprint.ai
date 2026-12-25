@@ -30,6 +30,7 @@ from ..config import Settings, get_settings
 from ..llm.base import BaseLLMClient, BudgetExceededError, LLMError
 from ..llm.factory import ModelRouter, build_llm_client, get_session_client
 from ..models import (
+    SEVERITY_RULES_VERSION,
     AuditStatus,
     CriticFinding,
     CritiqueReport,
@@ -41,7 +42,7 @@ from ..models import (
     Severity,
     SOWDocument,
     TechnicalBlueprint,
-    calibrate_severity,
+    calibrate_severity_decision,
     compute_grounding,
     score_from_findings,
     verify_missing_clause_findings,
@@ -50,9 +51,12 @@ from ..observability.logging import get_logger
 from ..policy import Snapshot, evaluate_publication
 from ..rag.pipeline import RagPipeline, get_pipeline
 from ..review.audit_status import (
+    QUALITY_PASS_THRESHOLD,
     audit_passed_value,
     audit_report_is_complete,
     audit_report_passed,
+    unified_audit_status,
+    verdict_layers_of,
 )
 from ..telemetry import tracker
 from ..tools.executor import ToolExecutor
@@ -792,6 +796,7 @@ class AgentNodes:
                 "accepted": bool(decision.accepted),
                 "reason": decision.reason,
                 "audit_status": critique.get("audit_status"),
+                "candidate_acceptance_status": "ACCEPTED" if decision.accepted else "REJECTED",
                 "new_blockers": list(decision.new_blockers),
                 "removed": list(decision.removed),
             }
@@ -800,7 +805,11 @@ class AgentNodes:
                 status="accepted" if decision.accepted else "rejected",
                 reason=decision.reason,
                 audit_passed=audit_passed_value(critique),
-                audit_report={**dict(stored.audit_report or {}), "candidate_acceptance": acceptance},
+                audit_report={
+                    **dict(stored.audit_report or {}),
+                    "candidate_acceptance": acceptance,
+                    "candidate_acceptance_status": acceptance["candidate_acceptance_status"],
+                },
                 parent_number=int(parent.number),
                 parent_digest=str(parent.snapshot_hash),
                 parent_audit_id=str(getattr(parent, "audit_id", "") or ""),
@@ -867,6 +876,7 @@ class AgentNodes:
                 "accepted": bool(decision.accepted),
                 "reason": decision.reason,
                 "audit_status": critique.get("audit_status"),
+                "candidate_acceptance_status": "ACCEPTED" if decision.accepted else "REJECTED",
                 "new_blockers": list(decision.new_blockers),
                 "removed": list(decision.removed),
             }
@@ -875,7 +885,11 @@ class AgentNodes:
                 status="accepted" if decision.accepted else "rejected",
                 reason=decision.reason,
                 audit_passed=audit_passed_value(critique),
-                audit_report={**dict(stored.audit_report or {}), "candidate_acceptance": acceptance},
+                audit_report={
+                    **dict(stored.audit_report or {}),
+                    "candidate_acceptance": acceptance,
+                    "candidate_acceptance_status": acceptance["candidate_acceptance_status"],
+                },
                 parent_number=int(parent.number),
                 parent_digest=str(parent.snapshot_hash),
                 parent_audit_id=str(getattr(parent, "audit_id", "") or ""),
@@ -1113,7 +1127,15 @@ class AgentNodes:
             "final_quality_score": None,
             "verdict_before_status_gate": None,
         }
-        report.findings = [calibrate_severity(f) for f in report.findings]
+        calibrated_findings = []
+        severity_decisions = []
+        for finding in report.findings:
+            decision = calibrate_severity_decision(finding)
+            calibrated_findings.append(decision.finding)
+            severity_decisions.append(decision.as_dict())
+        report.findings = calibrated_findings
+        calibration["severity_rules_version"] = SEVERITY_RULES_VERSION
+        calibration["severity_decisions"] = severity_decisions
         calibration["findings_after_calibration"] = len(report.findings)
         calibration["blocking_after_calibration"] = len(report.blocking_findings)
 
@@ -1292,15 +1314,22 @@ class AgentNodes:
         # number for a missing one.
         report.raw_quality_score = original_score
         report.quality_score = score_from_findings(report)
-        report.passed = not report.blocking_findings and report.quality_score >= 0.72
+        # Phase 5.8A: a complete audit with any active finding is a document-quality FAIL.  The threshold is
+        # unchanged (0.72); what changed is that a passing score can no longer stand beside a non-empty finding
+        # list.  Execution status is reported separately from this verdict.
+        report.passed = (
+            not report.findings
+            and not report.blocking_findings
+            and report.quality_score >= QUALITY_PASS_THRESHOLD
+        )
         calibration["final_findings"] = len(report.findings)
         calibration["final_blocking"] = len(report.blocking_findings)
         calibration["final_quality_score"] = report.quality_score
         calibration["verdict_before_status_gate"] = bool(report.passed)
 
-        # Explicit audit status (Phase 5.7, P0.2). PASS requires every mandatory check to have completed
-        # successfully and a complete report (including a summary); a violated check is FAIL; a missing
-        # mandatory result is INCOMPLETE; a technical failure is ERROR. INCOMPLETE/ERROR are never a pass.
+        # Explicit audit status (Phase 5.7, P0.2; strengthened by Phase 5.8A). PASS requires every mandatory
+        # check to have completed successfully, a complete report (including a summary) and no active finding;
+        # INCOMPLETE/ERROR execution is never positive.  A complete audit with findings is FAIL.
         if mandatory_errors:
             status = AuditStatus.ERROR
             status_reason = "mandatory deterministic audit check(s) failed: " + "; ".join(mandatory_errors)
@@ -1312,10 +1341,16 @@ class AgentNodes:
             status_reason = "the Critic returned no summary; the report cannot support a PASS verdict"
         elif report.passed:
             status = AuditStatus.PASS
-            status_reason = "all mandatory checks completed and the verdict passed"
+            status_reason = (
+                "all mandatory checks completed; agreed thresholds met; no active findings"
+            )
         else:
             status = AuditStatus.FAIL
-            status_reason = "all mandatory checks completed and the verdict failed"
+            status_reason = (
+                "all mandatory checks completed but the document-quality verdict failed"
+                if not report.findings
+                else "all mandatory checks completed; active findings remain"
+            )
         report.passed = status is AuditStatus.PASS
 
         snapshot = _snapshot(state)
@@ -1357,6 +1392,14 @@ class AgentNodes:
                 },
             }
         )
+        # Phase 5.8A: keep the raw model verdict, calibration record and final programmatic verdict in separate
+        # layers and persist the five independent status fields.  Positive quality never sets approval or
+        # publication eligibility.
+        verdict_layers = verdict_layers_of(audit_payload)
+        audit_payload["raw_audit_verdict"] = verdict_layers["raw"]
+        audit_payload["calibration_record"] = verdict_layers["calibration"]
+        audit_payload["final_audit_verdict"] = verdict_layers["final"]
+        audit_payload.update(unified_audit_status(audit_payload))
         persistence_error = self._persist_audited_revision(
             state, report, audit_payload=audit_payload
         )
@@ -1373,6 +1416,16 @@ class AgentNodes:
             audit_payload.setdefault("audit_trace", {})["audit_status"] = status.value
             audit_payload["audit_trace"]["audit_status_reason"] = status_reason
             audit_payload["audit_trace"].setdefault("errors", []).append(status_reason)
+            audit_payload["audit_execution_status"] = "ERROR"
+            audit_payload["document_quality_status"] = "UNVERIFIED"
+            audit_payload["publication_eligibility"] = "NOT_ELIGIBLE"
+            audit_payload["final_audit_verdict"] = {
+                "passed": False,
+                "quality_score": report.quality_score,
+                "findings_count": len(report.findings),
+                "audit_execution_status": "ERROR",
+                "document_quality_status": "UNVERIFIED",
+            }
             retry_error = self._persist_audited_revision(
                 state, report, audit_payload=audit_payload
             )

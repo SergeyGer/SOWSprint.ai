@@ -859,7 +859,10 @@ def _verdict_banner(critique: CritiqueReport | None, status: str) -> str:
     grounding_cap = max(0.40, grounding)
     grounding_decided = grounding_cap < findings_score - 0.005
 
-    if critique.passed:
+    from sowsprint.review.audit_status import DocumentQualityStatus, document_quality_status_of
+
+    quality = document_quality_status_of(critique.model_dump(mode="json"))
+    if quality is DocumentQualityStatus.PASS:
         headline = "# ✅ AUDIT PASSED"
         if grounding_decided:
             meaning = (
@@ -871,6 +874,12 @@ def _verdict_banner(critique: CritiqueReport | None, status: str) -> str:
                 "The contract is ready. No blocking finding was raised, and the score "
                 "cleared the 0.72 bar."
             )
+    elif quality is DocumentQualityStatus.UNVERIFIED:
+        headline = "# ⚠️ AUDIT INCOMPLETE"
+        meaning = (
+            "The audit did not complete all mandatory checks or its report could not be verified. "
+            "A complete audit with active findings is a document-quality FAIL; neither state is positive."
+        )
     else:
         headline = "# ❌ AUDIT FAILED"
         if blocking:
@@ -1369,7 +1378,13 @@ async def _present_outcome(outcome: RunOutcome, *, prefix: str = "") -> None:
             "",
         ]
         if outcome.critique:
-            verdict = "PASSED" if outcome.critique.passed else "FAILED"
+            from sowsprint.review.audit_status import (
+                DocumentQualityStatus,
+                document_quality_status_of,
+            )
+
+            quality = document_quality_status_of(outcome.critique.model_dump(mode="json"))
+            verdict = "PASSED" if quality is DocumentQualityStatus.PASS else "FAILED"
             version = (outcome.publication or {}).get("version") or 1
             lines += [
                 f"**Version {version}** · quality audit **{verdict}** — "

@@ -103,9 +103,11 @@ def evaluate_candidate(
     if not removed:
         return CandidateDecision(False, "no specific defect was removed (score or count alone is not progress)",
                                  removed, persisting, new_findings, new_blockers)
-    if audit_passed and candidate:
-        return CandidateDecision(False, "the audit passed but still reports findings", removed, persisting,
-                                 new_findings, new_blockers)
+    # Phase 5.8A: document quality and candidate acceptance are separate questions.  A document-quality FAIL
+    # because findings remain does not, by itself, reject an otherwise improving candidate; #324 requires a fresh
+    # complete audit, a removed defect, no new blocker, protected terms and no material regression.  The old
+    # "audit passed but still reports findings" guard moved to document_quality_status_of(), where a report with
+    # findings can no longer be recorded as PASS.  ``audit_passed`` is kept in the signature for compatibility.
     return CandidateDecision(True, f"removed {len(removed)} specific defect(s); no new blockers", removed,
                              persisting, new_findings, new_blockers)
 
