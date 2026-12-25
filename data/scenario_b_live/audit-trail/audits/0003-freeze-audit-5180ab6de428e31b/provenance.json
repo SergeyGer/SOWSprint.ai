@@ -1,0 +1,61 @@
+{
+  "attempt": 2,
+  "audit_entry_id": "0003-freeze-audit-5180ab6de428e31b",
+  "audit_id": "audit-5180ab6de428e31b",
+  "blueprint_sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+  "cost_guard": {
+    "input_tokens_estimate": 32593,
+    "max_output_tokens": 12000,
+    "model": "gpt-6.1-terra",
+    "phase_remaining_before_usd": 3.957634,
+    "worst_case_usd": 0.201483
+  },
+  "created_at_utc": "2026-12-25T17:09:53.457487+00:00",
+  "critic_request_sha256": "7e97397caa031bdfcb9210abd7ed689fa97cb5f19d7749450cc21672b2ff7c9b",
+  "evidence_block_sha256": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+  "files": {
+    "blueprint.json": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+    "critic-request.json": "7e97397caa031bdfcb9210abd7ed689fa97cb5f19d7749450cc21672b2ff7c9b",
+    "evidence-block.txt": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+    "input-document.json": "8d3614f013cb2a30b5d24d32c550c9ea8c8db46a4cfbc8b192a91918cb7c1aef",
+    "input-pdf.pdf": "1d2493c13fa332bf98b5adc95714bad96df8b390f0bee09dcb9a3020708d2d06",
+    "template-rules.json": "e2d2feb5c17799b09c11197854537029c32344f4e180a1c9714f55a438de1761"
+  },
+  "identifiers": {
+    "audit_id": "audit-5180ab6de428e31b",
+    "document_sha256": "f8e1bae4a21483f28a37bc4c334009ade60acf374ca37d4e6b4d230a677e35f7",
+    "input_pdf_sha256": "1d2493c13fa332bf98b5adc95714bad96df8b390f0bee09dcb9a3020708d2d06",
+    "model": "gpt-6.1-terra",
+    "provider": "openai",
+    "revision": 3,
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase513c-live-001",
+    "snapshot_hash": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756"
+  },
+  "immutable": true,
+  "input_document_sha256": "8d3614f013cb2a30b5d24d32c550c9ea8c8db46a4cfbc8b192a91918cb7c1aef",
+  "provenance": {
+    "critic_prompt_sha256": "e2fd166387c25f52d13425ecc2d07a2700e5906339efd820f1ccac554f4678c4",
+    "external_writes": 0,
+    "legal_calls": 0,
+    "no_expected_verdict": true,
+    "no_reference_sow": true,
+    "parent": {
+      "audit_entry_id": "0002-audit-d08d8040e4a26621",
+      "audit_id": "audit-d08d8040e4a26621",
+      "document_sha256": "a74c1ebb3ac15dad491ce5a1c8ec0bcbea52638f0d7d1b74717550bcb982bcb7",
+      "input_document_sha256": "28d9204bc6b6aaede75c6fc736dfa33024052a1e1d2161dcf5520bd82f26470f",
+      "snapshot_digest": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+      "store_revision_2_audit_id": "audit-d08d8040e4a26621",
+      "store_revision_2_snapshot_digest": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983"
+    },
+    "phase": "5.13C",
+    "purpose": "freeze exact inputs and request before the single authorised paid call",
+    "repairs": 0
+  },
+  "record_type": "input_freeze",
+  "revision_number": 3,
+  "run_id": "run-scenario-b-live-001",
+  "sequence": 3,
+  "snapshot_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756"
+}

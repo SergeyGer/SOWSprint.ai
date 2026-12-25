@@ -1,0 +1,25 @@
+{
+  "passed": false,
+  "quality_score": 0.7,
+  "hallucination_score": 0.0,
+  "grounding_ratio": 1.0,
+  "summary": "The structured IP summary contradicts the agreed liability cap. All cited evidence IDs exist; the required template headings are present.",
+  "findings": [
+    {
+      "category": "commercial_risk",
+      "severity": "high",
+      "location": "intellectual_property; clauses 9 and 14",
+      "description": "The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability.",
+      "evidence": "The intellectual_property field states: 'Liability for intellectual-property infringement sits outside the USD 480,000 cap as an excluded head, with no separate cap agreed.' SYN-LIABILITY-CAP-01-C1 and SYN-COMMERCIAL-VARIATION-01-C1 set a combined USD 960,000 cap.",
+      "remediation": "Replace the liability sentence in intellectual_property with the Clause 9 position: IP infringement is subject to the combined, non-additive USD 960,000 aggregate cap for IP, data-protection and confidentiality breaches, subject to the stated exceptions. Check that the rendered PDF and all summaries match Schedule 2.",
+      "target_node": "legal"
+    }
+  ],
+  "degraded": false,
+  "checked_clauses": 17,
+  "unsupported_citations": [],
+  "repair_instructions": [
+    "Correct the structured intellectual_property liability sentence and verify consistency with Clauses 9 and 14, Schedule 2 and the rendered PDF."
+  ],
+  "attempt": 2
+}

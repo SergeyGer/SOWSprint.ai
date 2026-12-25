@@ -200,15 +200,110 @@
       "spent_usd": 0.439314,
       "started_at_utc": "2026-12-25T15:17:59.086109+00:00",
       "status": "halted"
+    },
+    {
+      "attempt_label": "phase513c-live-2026-12-25T17:09:52.974220+00:00",
+      "calls": [
+        {
+          "completion_tokens": 1947,
+          "cost_usd": 0.038839,
+          "finish_reason": "stop",
+          "label": "critic",
+          "max_tokens_requested": 12000,
+          "model": "gpt-6.1-terra",
+          "node": "critic",
+          "prompt_tokens": 29104,
+          "provider": "openai",
+          "schema": "CritiqueReport",
+          "success": true
+        }
+      ],
+      "external_writes": 0,
+      "finished_at_utc": "2026-12-25T17:10:22.371665+00:00",
+      "ledger": {
+        "budget_usd": 3.957634,
+        "by_model": {
+          "gpt-6.1-terra": {
+            "calls": 1.0,
+            "cost_usd": 0.038839,
+            "tokens": 31051.0
+          }
+        },
+        "by_node": {
+          "critic": {
+            "calls": 1.0,
+            "cost_usd": 0.038839,
+            "tokens": 31051.0
+          }
+        },
+        "by_provider": {
+          "openai": 1
+        },
+        "cache_savings_usd": 0.0,
+        "cached_tokens": 0,
+        "calls": 1,
+        "completion_tokens": 1947,
+        "cost_usd": 0.038839,
+        "last_call_at": "2026-12-25T17:10:22.087946",
+        "latency_ms_total": 27983.88675879687,
+        "models_by_node": {
+          "critic": {
+            "gpt-6.1-terra": 1
+          }
+        },
+        "prompt_tokens": 29104,
+        "providers_by_node": {
+          "critic": {
+            "openai": 1
+          }
+        },
+        "session_id": "phase513c-live-001",
+        "started_at": "2026-12-25T17:09:54.090031",
+        "total_tokens": 31051
+      },
+      "phase": "5.13C",
+      "preflight_estimate": {
+        "actual_price_worst_case_usd": 0.092593,
+        "estimated_prompt_sha256": "e2fd166387c25f52d13425ecc2d07a2700e5906339efd820f1ccac554f4678c4",
+        "fits_overall_budget": true,
+        "fits_phase_cap": true,
+        "input_chars": 129345,
+        "input_tokens_estimate": 32593,
+        "max_output_tokens": 12000,
+        "messages": 3,
+        "model": "gpt-6.1-terra",
+        "price_per_million": {
+          "cached_input_usd": 0.05,
+          "input_usd": 1.0,
+          "output_usd": 5.0
+        },
+        "prompt_sha256": "7d3998e920b5bcd65863b2627e036acf228397cf2617d54f452202201b7c7452",
+        "provider": "openai",
+        "shadow_price_worst_case_usd": 0.201483,
+        "worst_case_usd": 0.201483
+      },
+      "remaining_phase_usd": 3.918795,
+      "result_summary": {
+        "failure": "the candidate introduces new blocking findings",
+        "final_success": false,
+        "fresh_audits_used": 1,
+        "legal_calls_used": 0,
+        "status": "rejected",
+        "targeted_repairs_used": 0
+      },
+      "spent_usd": 0.038839,
+      "started_at_utc": "2026-12-25T17:09:52.974220+00:00",
+      "status": "rejected"
     }
   ],
   "cap_usd": 5.0,
+  "last_phase": "5.13C",
   "phase": "5.12B-E",
   "prior_remaining_usd": 10.240603,
   "prior_total_spent_usd": 13.759397,
-  "remaining_usd": 3.957634,
+  "remaining_usd": 3.918795,
   "rules_version": "5.12B-1",
-  "spent_usd": 1.042366,
-  "total_approved_remaining_usd": 9.198237,
-  "total_approved_spent_usd": 14.801763
+  "spent_usd": 1.081205,
+  "total_approved_remaining_usd": 9.159398,
+  "total_approved_spent_usd": 14.840602
 }
