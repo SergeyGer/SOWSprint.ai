@@ -258,6 +258,7 @@ def test_effective_date_basis_is_rendered_distinctly_in_pdf_and_markdown(tmp_pat
     assert "Effective 2027-02-01" in " ".join(signed_text.split())
 
 
+@pytest.mark.skipif(not Path("data/artifacts/run-0627ffc6a2ac/backlog.json").exists(), reason="saved run artifacts are local and not tracked in CI")
 def test_blueprint_change_validation_and_version_binding_detect_regressions() -> None:
     baseline = _baseline()
     updated = apply_phase511_blueprint_decisions(baseline)
