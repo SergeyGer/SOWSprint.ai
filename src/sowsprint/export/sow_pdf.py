@@ -136,19 +136,29 @@ def render_sow_pdf(sow: SOWDocument, path: Path, *, status_note: str = "") -> Pa
     if sow.payment_schedule:
         story.append(PageBreak())
         story.append(Paragraph("Payment schedule", heading_style))
-        rows = [["#", "Milestone", "Trigger", "%"]]
+        rows = [[
+            Paragraph("<b>#</b>", small_style),
+            Paragraph("<b>Milestone</b>", small_style),
+            Paragraph("<b>Trigger</b>", small_style),
+            Paragraph("<b>%</b>", small_style),
+        ]]
         for index, payment in enumerate(sow.payment_schedule, start=1):
             rows.append(
                 [
-                    str(index),
-                    _esc(payment.name),
+                    Paragraph(str(index), small_style),
+                    Paragraph(_esc(payment.name), small_style),
                     Paragraph(_esc(payment.trigger), small_style),
-                    f"{payment.percentage:.1f}%",
+                    Paragraph(f"{payment.percentage:.1f}%", small_style),
                 ]
             )
         total = sum(payment.percentage for payment in sow.payment_schedule)
-        rows.append(["", "Total", "", f"{total:.1f}%"])
-        table = Table(rows, colWidths=[10 * mm, 45 * mm, 90 * mm, 18 * mm], repeatRows=1)
+        rows.append([
+            Paragraph("", small_style),
+            Paragraph("<b>Total</b>", small_style),
+            Paragraph("", small_style),
+            Paragraph(f"<b>{total:.1f}%</b>", small_style),
+        ])
+        table = Table(rows, colWidths=[9 * mm, 44 * mm, 92 * mm, 18 * mm], repeatRows=1, splitByRow=1)
         table.setStyle(
             TableStyle(
                 [
@@ -217,14 +227,46 @@ def render_sow_pdf(sow: SOWDocument, path: Path, *, status_note: str = "") -> Pa
     story.append(signature)
 
     if sow.schedules:
-        story.append(Spacer(1, 8 * mm))
+        story.append(PageBreak())
         story.append(Paragraph("Attached schedules", heading_style))
         for schedule in sow.schedules:
             story.append(Paragraph(_esc(f"{schedule.get('id', 'Schedule')} — {schedule.get('title', '')}"), heading_style))
+            if schedule.get("source"):
+                story.append(Paragraph(_esc(f"Source: {schedule['source']}"), small_style))
             for milestone in schedule.get("milestones") or []:
-                story.append(Paragraph(_esc(f"{milestone.get('id', '')} — {milestone.get('name', '')}"), body_style))
+                story.append(Paragraph(
+                    f"<b>{_esc(str(milestone.get('id', '')))} — {_esc(str(milestone.get('name', '')))}</b>", body_style
+                ))
+                if milestone.get("objective"):
+                    story.append(Paragraph(_esc(str(milestone["objective"])), body_style))
+                if milestone.get("duration_weeks") is not None:
+                    story.append(Paragraph(_esc(f"Duration: {milestone['duration_weeks']} week(s)"), small_style))
                 for epic in milestone.get("epics") or []:
-                    story.append(Paragraph(_esc(f"• {epic.get('key', '')}: {epic.get('name', '')}"), body_style))
+                    story.append(Paragraph(
+                        f"{_esc(str(epic.get('key', '')))}: {_esc(str(epic.get('name', '')))}", body_style
+                    ))
+                    if epic.get("objective"):
+                        story.append(Paragraph(_esc(str(epic["objective"])), small_style))
+                    for work_item in epic.get("stories") or []:
+                        title = work_item.get("title") or work_item.get("name") or work_item.get("id") or ""
+                        points = work_item.get("points")
+                        story.append(Paragraph(
+                            _esc(f"• {title}" + (f" ({points} points)" if points is not None else "")), small_style
+                        ))
+                        for criterion in work_item.get("acceptance_criteria") or work_item.get("criteria") or []:
+                            story.append(Paragraph(_esc(f"– {criterion}"), small_style))
+            for label, key in (("Non-functional requirements", "non_functional_requirements"),
+                               ("Definition of Done", "definition_of_done")):
+                items = schedule.get(key) or []
+                if items:
+                    story.append(Paragraph(label, heading_style))
+                    for item in items:
+                        story.append(Paragraph(_esc(f"• {item}"), small_style))
+            if schedule.get("estimated_total_points") is not None or schedule.get("estimated_duration_weeks") is not None:
+                story.append(Paragraph(
+                    _esc(f"Estimated total points: {schedule.get('estimated_total_points')} · "
+                         f"estimated duration: {schedule.get('estimated_duration_weeks')} week(s)"), small_style
+                ))
 
     story.append(Spacer(1, 6 * mm))
     story.append(
