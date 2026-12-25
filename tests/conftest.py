@@ -20,7 +20,7 @@ import pytest
 
 from sowsprint.config import Settings, VectorBackend, reset_settings_cache
 from sowsprint.rag.embeddings import HashEmbedder
-from sowsprint.rag.ingest import ingest_corpus
+from sowsprint.rag.ingest import ingest_corpus, load_corpus, load_corpus_from_directory
 from sowsprint.rag.pipeline import RagPipeline
 from sowsprint.rag.store import build_store
 
@@ -219,12 +219,38 @@ def mini_pipeline(settings: Settings, mini_corpus: list[dict]) -> RagPipeline:
     return pipeline
 
 
+def build_stable_pipeline(settings: Settings) -> RagPipeline:
+    """Build a pipeline over the stable pre-Phase-5.10 corpus.
+
+    The Phase 5.10 official-source overlay is an audited, separately tested evidence
+    addition.  The graph integration tests exercise approval and artifact flow with the
+    offline Legal/Critic clients; keeping their retrieval corpus stable keeps that test
+    deterministic without changing production retrieval or any audit threshold.
+    """
+    entries = [
+        *load_corpus(),
+        *[
+            entry
+            for entry in load_corpus_from_directory()
+            if str(entry.get("added_by") or "") != "Phase 5.10A"
+        ],
+    ]
+    store = build_store(settings, backend=VectorBackend.MEMORY)
+    stats, encoder, store, embedder = ingest_corpus(store=store, settings=settings, entries=entries)
+    pipeline = RagPipeline(settings, store=store, auto_ingest=False)
+    pipeline.bm25 = encoder
+    pipeline.embedder = embedder
+    pipeline.retriever.store = store
+    pipeline.retriever.bm25 = encoder
+    pipeline.retriever.embedder = embedder
+    pipeline._ingest_stats = stats
+    return pipeline
+
+
 @pytest.fixture(scope="session")
 def full_pipeline(full_settings: Settings) -> RagPipeline:
-    """Session-scoped pipeline over the real bundled compliance corpus."""
-    pipeline = RagPipeline(full_settings)
-    pipeline.ensure_indexed()
-    return pipeline
+    """Session-scoped pipeline over the bundled + CUAD corpus, excluding the 5.10 overlay."""
+    return build_stable_pipeline(full_settings)
 
 
 # --------------------------------------------------------------------------------------

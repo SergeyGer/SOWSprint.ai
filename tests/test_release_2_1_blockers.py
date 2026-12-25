@@ -21,7 +21,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from sowsprint.agents import ScopingSession  # noqa: E402
 from sowsprint.config import Settings  # noqa: E402
 from sowsprint.policy import evaluate_publication  # noqa: E402
-from sowsprint.rag.pipeline import get_pipeline  # noqa: E402
 from sowsprint.storage.store import RunStore  # noqa: E402
 from sowsprint.telemetry import drop_ledger  # noqa: E402
 from sowsprint.tools.executor import ToolExecutor  # noqa: E402
@@ -92,7 +91,6 @@ def _plan() -> ToolCallPlan:
     )
 
 
-
 @pytest.fixture(autouse=True)
 def _confirmed_provisioning(tmp_path, monkeypatch):
     """Live writes in these tests carry the explicit provisioning confirmation for run-1/snap-1 (#298)."""
@@ -109,7 +107,9 @@ class TestBlockerR3TheReplaySkipsCompletedWork:
 
     def test_a_replay_calls_only_the_failed_destination(self, tmp_path: Path, monkeypatch) -> None:
         store = RunStore.sqlite(str(tmp_path / "runs.db"))
-        allow = evaluate_publication(review_outstanding=0, mode="live", audit_passed=True, approved=True)
+        allow = evaluate_publication(
+            review_outstanding=0, mode="live", audit_passed=True, approved=True
+        )
 
         first = FailingNotionRegistry()
         ToolExecutor(first, dry_run=False, run_id="run-1", store=store).execute(
@@ -132,14 +132,20 @@ class TestBlockerR3TheReplaySkipsCompletedWork:
     def test_the_saved_identifier_is_reused_for_dependents(self, tmp_path: Path) -> None:
         """Skipping is not enough: later calls must resolve against the saved key."""
         store = RunStore.sqlite(str(tmp_path / "runs.db"))
-        allow = evaluate_publication(review_outstanding=0, mode="live", audit_passed=True, approved=True)
+        allow = evaluate_publication(
+            review_outstanding=0, mode="live", audit_passed=True, approved=True
+        )
         plan = ToolCallPlan.model_validate(
             {
                 "summary": "epic then story",
                 "calls": [
                     {
                         "tool": "create_jira_issue",
-                        "arguments": {"project_key": "EUSTORE", "summary": "Epic", "issue_type": "Epic"},
+                        "arguments": {
+                            "project_key": "EUSTORE",
+                            "summary": "Epic",
+                            "issue_type": "Epic",
+                        },
                     },
                     {
                         "tool": "create_jira_issue",
@@ -204,8 +210,7 @@ class TestBlockerR1TheDecisionIsRecordedBeforeWriting:
 
     @pytest.fixture
     def pipeline(self, settings: Settings):
-        pipe = get_pipeline(settings)
-        pipe.ensure_indexed()
+        pipe = conftest.build_stable_pipeline(settings)
         drop_ledger("blockers")
         drop_ledger("alice")
         return pipe
@@ -274,7 +279,8 @@ class TestBlockerR1TheDecisionIsRecordedBeforeWriting:
         after = Snapshot.build(
             sow={"title": "B"}, backlog={}, plan={}, destinations=["jira"], version=1
         )
-        decision = evaluate_publication(review_outstanding=0,
+        decision = evaluate_publication(
+            review_outstanding=0,
             mode="live",
             audit_passed=True,
             approved=True,
@@ -305,7 +311,9 @@ class TestTheResultIsSplitByDestination:
 
     def test_a_notion_failure_does_not_hide_behind_a_combined_row(self, tmp_path: Path) -> None:
         store = RunStore.sqlite(str(tmp_path / "runs.db"))
-        allow = evaluate_publication(review_outstanding=0, mode="live", audit_passed=True, approved=True)
+        allow = evaluate_publication(
+            review_outstanding=0, mode="live", audit_passed=True, approved=True
+        )
 
         registry = FailingNotionRegistry()
         report = ToolExecutor(registry, dry_run=False, run_id="run-1", store=store).execute(
@@ -321,7 +329,9 @@ class TestTheResultIsSplitByDestination:
     def test_the_next_action_names_the_retry(self, tmp_path: Path) -> None:
         """A failed run has to tell the reader what to do, not only what happened."""
         store = RunStore.sqlite(str(tmp_path / "runs.db"))
-        allow = evaluate_publication(review_outstanding=0, mode="live", audit_passed=True, approved=True)
+        allow = evaluate_publication(
+            review_outstanding=0, mode="live", audit_passed=True, approved=True
+        )
         registry = FailingNotionRegistry()
         report = ToolExecutor(registry, dry_run=False, run_id="run-1", store=store).execute(
             _plan(), decision=allow, revision="snap-1"

@@ -1,0 +1,182 @@
+{
+  "rules_version": "5.10A-E-1",
+  "run_id": "run-0627ffc6a2ac",
+  "candidate_revision": 5,
+  "source_file": "data/corpus/phase510_official_sources.json",
+  "source_file_sha256": "40a3435ba656fe669862462437fd4779627abf134c0b2770abfdae6857cd7889",
+  "official_sources": [
+    {
+      "key": "german_works_council",
+      "entry_id": "de-betrvg-87-works-council",
+      "title": "BetrVG § 87 — Works Council Co-Determination Rights (Mitbestimmungsrechte)",
+      "official_url": "https://www.gesetze-im-internet.de/betrvg/__87.html",
+      "official_citation": "BetrVG § 87, in particular § 87 Abs. 1 Nr. 6",
+      "official_document_sha256": "ef85be7c7beeba19973df99c888fca70ade1fb511f3d4e900c31304ebaf3ec8d",
+      "retrieved_at": "2026-12-25T12:40:00Z",
+      "language": "de",
+      "applicability": "Works-council co-determination in the introduction and use of technical devices intended to monitor employee behaviour or performance; relevant to the Clause 13.5 works-council gate for usage analytics. It does not establish whether the Customer has a works council or whether consultation is required in this case.",
+      "all_chunks": [
+        "cd706d413c42",
+        "a5ab3e6a21a9",
+        "07bdfc169549"
+      ],
+      "citation_chunks": [
+        "a5ab3e6a21a9",
+        "07bdfc169549"
+      ],
+      "all_chunks_in_evidence_block": true,
+      "citation_chunks_in_evidence_block": true,
+      "content_terms_present": true,
+      "verified": true
+    },
+    {
+      "key": "gdpr_article_30",
+      "entry_id": "eu-gdpr-article-30-records-of-processing",
+      "title": "GDPR Article 30 — Records of Processing Activities",
+      "official_url": "https://eur-lex.europa.eu/eli/reg/2016/679",
+      "official_citation": "Regulation (EU) 2016/679, Article 30",
+      "official_document_sha256": "a681ff22f32f125749af6e96947224369efc132edb8a95b12637e357df1056de",
+      "retrieved_at": "2026-12-25T12:40:00Z",
+      "language": "en",
+      "applicability": "Article 30(1) requires a controller record of processing activities and Article 30(2) requires a processor record. It supports Clause 14.1's register obligation and the processor's records. It does not itself prescribe the SOW's specific register fields or make the Customer's DPO approve them.",
+      "all_chunks": [
+        "05e36d25a557",
+        "6e5c7f490885",
+        "189f41d5fb5f",
+        "cd66be519c43"
+      ],
+      "citation_chunks": [
+        "05e36d25a557",
+        "6e5c7f490885"
+      ],
+      "all_chunks_in_evidence_block": true,
+      "citation_chunks_in_evidence_block": true,
+      "content_terms_present": true,
+      "verified": true
+    },
+    {
+      "key": "gdpr_article_5_retention",
+      "entry_id": "eu-gdpr-article-5-storage-limitation",
+      "title": "GDPR Article 5 — Storage Limitation and Accountability",
+      "official_url": "https://eur-lex.europa.eu/eli/reg/2016/679",
+      "official_citation": "Regulation (EU) 2016/679, Article 5(1)(e) and Article 5(2)",
+      "official_document_sha256": "a681ff22f32f125749af6e96947224369efc132edb8a95b12637e357df1056de",
+      "retrieved_at": "2026-12-25T12:40:00Z",
+      "language": "en",
+      "applicability": "Article 5(1)(e) requires personal data to be kept in identifiable form no longer than necessary; Article 5(2) makes the controller accountable. It supports Clause 14.3's retention schedule as an implementation of storage limitation. It does not set the Customer's specific retention periods, which remain subject to DPO approval.",
+      "all_chunks": [
+        "a2d166a95eac",
+        "49e22972b02c"
+      ],
+      "citation_chunks": [
+        "a2d166a95eac",
+        "49e22972b02c"
+      ],
+      "all_chunks_in_evidence_block": true,
+      "citation_chunks_in_evidence_block": true,
+      "content_terms_present": true,
+      "verified": true
+    },
+    {
+      "key": "rome_i_article_3",
+      "entry_id": "eu-rome-i-article-3-freedom-of-choice",
+      "title": "Rome I Article 3 — Freedom of Choice of Law",
+      "official_url": "https://eur-lex.europa.eu/eli/reg/2008/593",
+      "official_citation": "Regulation (EC) No 593/2008, Article 3",
+      "official_document_sha256": "2fdf7b5c9b395a358b6cfa7e64ec336a3601d6cf3906ff23bb68e6f0f9784872",
+      "retrieved_at": "2026-12-25T12:40:00Z",
+      "language": "en",
+      "applicability": "Article 3 permits a contract to be governed by the law chosen by the parties. It supports Clause 24.1's choice of German law and Clause 24.3's recognition of mandatory law. It does not itself confirm the Customer's choice of law or resolve all mandatory-law questions.",
+      "all_chunks": [
+        "765e0c89b465",
+        "022da255eab0",
+        "101d402b4a4c"
+      ],
+      "citation_chunks": [
+        "765e0c89b465"
+      ],
+      "all_chunks_in_evidence_block": true,
+      "citation_chunks_in_evidence_block": true,
+      "content_terms_present": true,
+      "verified": true
+    }
+  ],
+  "sources_checked_not_added": [
+    {
+      "citation": "HGB § 238 (Buchführungspflicht)",
+      "url": "https://www.gesetze-im-internet.de/hgb/__238.html",
+      "official_document_sha256": "8bc0cbb5876ed83351502f0179867740ba99fcae8b6cbbe64a759c6c3683e1ad",
+      "applicability": "A merchant's bookkeeping duty. It does not prescribe the platform's monthly reconciliation, variance reporting, audit trail or export reproducibility. Not added; financial-reporting controls remain an explicit evidence gap."
+    },
+    {
+      "citation": "HGB § 257 (Aufbewahrung von Unterlagen)",
+      "url": "https://www.gesetze-im-internet.de/hgb/__257.html",
+      "official_document_sha256": "87f4548609435a1a91dbe5ed5537ff7ca23e13a11d2d6b139a2896f55ee6703e",
+      "applicability": "Retention of a merchant's accounting records, not a technical retention schedule for the personal-data categories in Clause 14.3. Not added."
+    },
+    {
+      "citation": "BGB § 434 (Sachmangel) and § 437 (Rechte des Käufers bei Mängeln)",
+      "url": "https://www.gesetze-im-internet.de/bgb/__434.html",
+      "official_document_sha256": "faad0a4fe9416ebe152f8b74275873a0471d31d238cdd4a8b827713546e60e40",
+      "applicability": "Statutory sale-law defect provisions. Clause 21 is a contractual services warranty with a 90-day period and bespoke remedy times; its relationship to statutory rules requires qualified legal review. Not added; warranty gap remains."
+    },
+    {
+      "citation": "BGB §§ 634, 634a (Rechte des Bestellers bei Mängeln; Verjährung)",
+      "url": "https://www.gesetze-im-internet.de/bgb/__634.html",
+      "official_document_sha256": "3f1fe1c2460bd76c30a84ddc0ba1dc9c026adf3f4f05ac5213d0e5d589c0b742",
+      "applicability": "Work-contract defect rights and limitation periods. Whether the delivered software is a Werk and whether the 90-day period is enforceable against the statutory period is a legal question; no citation was added to avoid asserting an unverified legal conclusion."
+    }
+  ],
+  "all_verified": true,
+  "lg_gates": {
+    "LG-1": "OPEN — no sub-processor is authorised; prior written Customer approval is required.",
+    "LG-2": "OPEN — AI risk classification, responsibility allocation and written Compliance Lead confirmation are outstanding; production remains blocked.",
+    "LG-3": "OPEN — liability caps remain proposed (TO BE CONFIRMED BY CLIENT — SUBJECT TO QUALIFIED LEGAL REVIEW); no cap is confirmed.",
+    "LG-4": "OPEN — the works-council source is available and cited, but Customer-specific evidence of consultation or a recorded decision is still required."
+  },
+  "citation_bindings": {
+    "german_works_council": {
+      "entry_id": "de-betrvg-87-works-council",
+      "citation_chunk_ids": [
+        "a5ab3e6a21a9",
+        "07bdfc169549"
+      ],
+      "clauses": [
+        "13"
+      ]
+    },
+    "gdpr_article_30": {
+      "entry_id": "eu-gdpr-article-30-records-of-processing",
+      "citation_chunk_ids": [
+        "05e36d25a557",
+        "6e5c7f490885"
+      ],
+      "clauses": [
+        "14"
+      ]
+    },
+    "gdpr_article_5_retention": {
+      "entry_id": "eu-gdpr-article-5-storage-limitation",
+      "citation_chunk_ids": [
+        "a2d166a95eac",
+        "49e22972b02c"
+      ],
+      "clauses": [
+        "14"
+      ]
+    },
+    "rome_i_article_3": {
+      "entry_id": "eu-rome-i-article-3-freedom-of-choice",
+      "citation_chunk_ids": [
+        "765e0c89b465"
+      ],
+      "clauses": [
+        "24"
+      ]
+    }
+  },
+  "all_chunks_in_evidence_block": true,
+  "evidence_block_sha256": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91",
+  "evidence_block_characters": 42615,
+  "evidence_block_chunk_count": 50
+}

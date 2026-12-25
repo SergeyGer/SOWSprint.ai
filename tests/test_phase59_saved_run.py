@@ -189,11 +189,14 @@ def test_saved_run_c4_evidence_and_cost_estimate(saved) -> None:
     assert len(report["eu_ai_act"]["retrieved_in_revision_4"]) == 1
     assert len(report["eu_ai_act"]["retrieved_in_revision_5_candidate"]) == 14
     assert report["eu_ai_act"]["declared_source_groups_match_corpus"] is True
-    assert report["german_works_council"]["available"] is False
-    assert report["german_works_council"]["hits"] == []
+    assert report["german_works_council"]["available"] is True
+    assert any(
+        hit["id"] == "de-betrvg-87-works-council"
+        for hit in report["german_works_council"]["hits"]
+    )
     assert report["source_verification"]["clause_14"]["verified"] is True
     assert report["source_verification"]["clause_15"]["verified"] is True
-    assert "works-council" in report["german_works_council"]["gap"].lower()
+    assert "applicability" in report["german_works_council"]["gap"].lower()
     cost = estimate_one_fresh_audit(
         reference_document=reference.document,
         reference_evidence_block=build_evidence_block(reference.document["retrieved_evidence_ids"]),
