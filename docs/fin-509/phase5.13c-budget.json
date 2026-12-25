@@ -1,0 +1,77 @@
+{
+  "approved_budget_usd": 24.0,
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 1947,
+      "cost_usd": 0.038839,
+      "finish_reason_live": true,
+      "label": "critic",
+      "max_tokens_requested": 12000,
+      "model": "gpt-6.1-terra",
+      "prompt_tokens": 29104,
+      "provider": "openai"
+    }
+  ],
+  "continuation_cap_usd": 5.0,
+  "critic_calls": 1,
+  "critic_cost_usd": 0.038839,
+  "embedding_cost_usd": 0.0,
+  "external_writes": 0,
+  "generated_at_utc": "2026-12-25T17:10:23.013580+00:00",
+  "ledger": {
+    "budget_usd": 3.957634,
+    "by_model": {
+      "gpt-6.1-terra": {
+        "calls": 1.0,
+        "cost_usd": 0.038839,
+        "tokens": 31051.0
+      }
+    },
+    "by_node": {
+      "critic": {
+        "calls": 1.0,
+        "cost_usd": 0.038839,
+        "tokens": 31051.0
+      }
+    },
+    "by_provider": {
+      "openai": 1
+    },
+    "cache_savings_usd": 0.0,
+    "cached_tokens": 0,
+    "calls": 1,
+    "completion_tokens": 1947,
+    "cost_usd": 0.038839,
+    "last_call_at": "2026-12-25T17:10:22.087946",
+    "latency_ms_total": 27983.88675879687,
+    "models_by_node": {
+      "critic": {
+        "gpt-6.1-terra": 1
+      }
+    },
+    "prompt_tokens": 29104,
+    "providers_by_node": {
+      "critic": {
+        "openai": 1
+      }
+    },
+    "session_id": "phase513c-live-001",
+    "started_at": "2026-12-25T17:09:54.090031",
+    "total_tokens": 31051
+  },
+  "ledger_attempt_label": "phase513c-live-2026-12-25T17:09:52.974220+00:00",
+  "ledger_path": "docs/fin-509/phase5.12b-budget.json",
+  "legal_cost_usd": 0.0,
+  "note": "The continuation used the remaining Phase 5.12 additional cap; no new cap was created. The historical attempt rows 1-2 are preserved byte-equivalently.",
+  "phase": "5.13C",
+  "phase_remaining_after_usd": 3.918795,
+  "phase_remaining_before_usd": 3.957634,
+  "phase_spent_after_usd": 1.081205,
+  "phase_spent_before_usd": 1.042366,
+  "prior_total_spent_usd": 14.801763,
+  "spent_this_continuation_usd": 0.038839,
+  "targeted_repair_cost_usd": 0.0,
+  "total_approved_remaining_usd": 9.159398,
+  "total_approved_spent_usd": 14.840602
+}

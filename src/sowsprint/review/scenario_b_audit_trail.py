@@ -45,6 +45,20 @@ RECORD_FILES: dict[str, str] = {
     "final_verdict": "final-verdict.json",
 }
 
+#: Files written by a pre-call input-freeze record. A freeze is deliberately not an audit
+#: verdict; it exists so the exact request inputs are hashed and retained *before* a paid
+#: model call, and the later audit record references it.
+FREEZE_FILES: dict[str, str] = {
+    key: RECORD_FILES[key]
+    for key in (
+        "input_document",
+        "blueprint",
+        "evidence_block",
+        "template_rules",
+        "critic_request",
+    )
+}
+
 
 class AuditTrailError(RuntimeError):
     """Raised when an immutable audit record cannot be written or verified."""
@@ -195,6 +209,90 @@ def write_audit_record(
             }
             provenance_blob = _json_bytes(record_provenance)
             (temporary / PROVENANCE_FILE).write_bytes(provenance_blob)
+            temporary.rename(destination)
+        except Exception:
+            shutil.rmtree(temporary, ignore_errors=True)
+            raise
+
+    record_provenance["path"] = str(destination / PROVENANCE_FILE)
+    record_provenance["directory"] = str(destination)
+    return record_provenance
+
+
+def write_input_freeze_record(
+    root: str | Path,
+    *,
+    audit_id: str,
+    run_id: str,
+    revision_number: int,
+    attempt: int,
+    input_document: dict[str, Any],
+    blueprint: dict[str, Any],
+    evidence_block: str,
+    template_rules: dict[str, Any],
+    critic_request: Any,
+    snapshot_digest: str,
+    identifiers: dict[str, Any],
+    cost_guard: dict[str, Any],
+    extra_files: dict[str, bytes] | None = None,
+    provenance: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Persist the exact inputs of a *future* paid audit call before that call is made.
+
+    This is an immutable, separately sequenced row in the same store as the audit records.
+    It contains no response, calibration or verdict and is explicitly marked
+    ``record_type=input_freeze``. The audit record written after the call keeps its own
+    row and must reference this freeze. Later writes never alter this freeze.
+    """
+    root_path = Path(root)
+    audits = _audits_dir(root_path)
+    blobs: dict[str, bytes] = {
+        FREEZE_FILES["input_document"]: _json_bytes(input_document),
+        FREEZE_FILES["blueprint"]: _json_bytes(blueprint),
+        FREEZE_FILES["evidence_block"]: str(evidence_block).encode("utf-8"),
+        FREEZE_FILES["template_rules"]: _json_bytes(template_rules),
+        FREEZE_FILES["critic_request"]: _json_bytes(critic_request),
+    }
+    for filename, payload in (extra_files or {}).items():
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", filename) or filename in blobs:
+            raise AuditTrailError(f"invalid or colliding extra freeze file name: {filename!r}")
+        if not isinstance(payload, (bytes, bytearray)):
+            raise AuditTrailError(f"extra freeze file {filename!r} must be bytes")
+        blobs[filename] = bytes(payload)
+
+    with _store_lock(root_path):
+        audits.mkdir(parents=True, exist_ok=True)
+        temporary = Path(tempfile.mkdtemp(prefix=".tmp-freeze-", dir=audits))
+        try:
+            file_hashes = _write_files(temporary, blobs)
+            sequence = _next_sequence(audits)
+            entry_id = f"{sequence:04d}-freeze-{_safe_slug(audit_id)}"
+            destination = audits / entry_id
+            while destination.exists():
+                sequence += 1
+                entry_id = f"{sequence:04d}-freeze-{_safe_slug(audit_id)}"
+                destination = audits / entry_id
+            record_provenance: dict[str, Any] = {
+                "audit_entry_id": entry_id,
+                "sequence": sequence,
+                "record_type": "input_freeze",
+                "audit_id": str(audit_id),
+                "run_id": str(run_id),
+                "revision_number": int(revision_number),
+                "attempt": int(attempt),
+                "snapshot_digest": str(snapshot_digest),
+                "created_at_utc": datetime.now(UTC).isoformat(),
+                "input_document_sha256": file_hashes[FREEZE_FILES["input_document"]],
+                "blueprint_sha256": file_hashes[FREEZE_FILES["blueprint"]],
+                "evidence_block_sha256": file_hashes[FREEZE_FILES["evidence_block"]],
+                "critic_request_sha256": file_hashes[FREEZE_FILES["critic_request"]],
+                "files": file_hashes,
+                "identifiers": identifiers,
+                "cost_guard": cost_guard,
+                "provenance": provenance or {},
+                "immutable": True,
+            }
+            (temporary / PROVENANCE_FILE).write_bytes(_json_bytes(record_provenance))
             temporary.rename(destination)
         except Exception:
             shutil.rmtree(temporary, ignore_errors=True)

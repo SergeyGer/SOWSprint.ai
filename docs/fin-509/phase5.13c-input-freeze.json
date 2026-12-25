@@ -1,0 +1,82 @@
+{
+  "audit_entry_id": "0003-freeze-audit-5180ab6de428e31b",
+  "audit_id": "audit-5180ab6de428e31b",
+  "blueprint_sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+  "budget": {
+    "approved_budget_usd": 24.0,
+    "matches_expected_continuation_cap": true,
+    "phase_cap_usd": 5.0,
+    "phase_remaining_before_usd": 3.957634,
+    "phase_spent_before_usd": 1.042366,
+    "total_approved_remaining_before_usd": 9.198237,
+    "total_approved_spent_before_usd": 14.801763,
+    "worst_case_fits": true
+  },
+  "critic_prompt_sha256": "e2fd166387c25f52d13425ecc2d07a2700e5906339efd820f1ccac554f4678c4",
+  "critic_request_sha256": "7e97397caa031bdfcb9210abd7ed689fa97cb5f19d7749450cc21672b2ff7c9b",
+  "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b",
+  "document_sha256": "f8e1bae4a21483f28a37bc4c334009ade60acf374ca37d4e6b4d230a677e35f7",
+  "evidence_block_sha256": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+  "files": {
+    "blueprint.json": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+    "critic-request.json": "7e97397caa031bdfcb9210abd7ed689fa97cb5f19d7749450cc21672b2ff7c9b",
+    "evidence-block.txt": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+    "input-document.json": "8d3614f013cb2a30b5d24d32c550c9ea8c8db46a4cfbc8b192a91918cb7c1aef",
+    "input-pdf.pdf": "1d2493c13fa332bf98b5adc95714bad96df8b390f0bee09dcb9a3020708d2d06",
+    "template-rules.json": "e2d2feb5c17799b09c11197854537029c32344f4e180a1c9714f55a438de1761"
+  },
+  "generated_at_utc": "2026-12-25T17:09:53.457897+00:00",
+  "immutable": true,
+  "input_document_file_sha256": "8d3614f013cb2a30b5d24d32c550c9ea8c8db46a4cfbc8b192a91918cb7c1aef",
+  "input_pdf": {
+    "bytes": 45430,
+    "consistency": {
+      "checks": [
+        {
+          "detail": "all clause headings and bodies present",
+          "name": "clauses_present",
+          "ok": true
+        },
+        {
+          "detail": "all structured fields present",
+          "name": "structured_fields_present",
+          "ok": true
+        },
+        {
+          "detail": "all compliance notes and assumptions present",
+          "name": "notes_present",
+          "ok": true
+        },
+        {
+          "detail": "all payment names, triggers and percentages present",
+          "name": "payment_schedule_present",
+          "ok": true
+        },
+        {
+          "detail": "all 2 attached schedule(s) present with every leaf value",
+          "name": "attached_schedules_present",
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "pdf_characters": 49503,
+      "schedules_checked": 2
+    },
+    "contains_schedule_1": true,
+    "contains_schedule_2": true,
+    "pages": 15,
+    "path": "docs/fin-509/phase5.13c-revision-3-input.pdf",
+    "sha256": "1d2493c13fa332bf98b5adc95714bad96df8b390f0bee09dcb9a3020708d2d06"
+  },
+  "input_pdf_file_sha256": "1d2493c13fa332bf98b5adc95714bad96df8b390f0bee09dcb9a3020708d2d06",
+  "input_tokens_estimate": 32593,
+  "max_output_tokens": 12000,
+  "model": "gpt-6.1-terra",
+  "paid_calls_made_before_freeze": 0,
+  "phase": "5.13C",
+  "provenance_path": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/provenance.json",
+  "provider": "openai",
+  "snapshot_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+  "template_rules_sha256": "e2d2feb5c17799b09c11197854537029c32344f4e180a1c9714f55a438de1761",
+  "worst_case_usd": 0.201483
+}

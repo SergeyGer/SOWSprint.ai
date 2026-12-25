@@ -1,0 +1,49 @@
+{
+  "expected_verdict_excluded": true,
+  "grounding_formula": "compute_grounding (unchanged)",
+  "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
+  "live_config_version": "1.1.0",
+  "mandatory_deterministic_checks": [
+    "blueprint_conformance",
+    "schedule_completeness",
+    "scenario_b_semantic_support",
+    "scenario_b_commercial_consistency",
+    "pdf_consistency"
+  ],
+  "offline_mock_audit_excluded": true,
+  "phase": "5.13C",
+  "quality_pass_threshold": 0.72,
+  "reference_sow_excluded": true,
+  "required_clause_headings": [
+    "Parties and Synthetic Fixture Notice",
+    "Scope and Deliverables",
+    "Delivery Governance and Milestones",
+    "Fees, Payment Schedule and Currency",
+    "Acceptance and Final Acceptance",
+    "Service Levels and Hypercare",
+    "Change Control",
+    "Warranty",
+    "Limitation of Liability",
+    "Data Protection, DPO and Records",
+    "Works Council Consultation",
+    "Compliance Lead and Evidence",
+    "Confidentiality",
+    "Intellectual Property",
+    "Termination and Pro-Rata",
+    "Governing Law and Jurisdiction",
+    "Order of Precedence and Entire Agreement"
+  ],
+  "rules_version": "5.13B-1",
+  "scenario_b_consistency_checks": [
+    "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+    "structured B8 P1 earning conditions and final termination reconciliation",
+    "structured B9 retention periods, Severity 1 classification and precedence ranking",
+    "no monetary service credits and no separate monthly run fee",
+    "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+    "intermediate milestone acceptance starts neither period",
+    "final payment bound to Final Acceptance without circularity"
+  ],
+  "semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+  "severity_calibration": "calibrate_severity_decision (unchanged)",
+  "severity_rules_version": "5.8B-1"
+}

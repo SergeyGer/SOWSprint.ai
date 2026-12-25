@@ -1,0 +1,70 @@
+{
+  "audit_trail": {
+    "audit_entry_ids": [
+      "0001-audit-18f09d8a59c1638e",
+      "0002-audit-d08d8040e4a26621",
+      "0003-freeze-audit-5180ab6de428e31b",
+      "0004-audit-5180ab6de428e31b"
+    ],
+    "checked_files": 36,
+    "errors": [],
+    "ok": true,
+    "records": 4
+  },
+  "budget": {
+    "historical_attempt_rows_preserved": true,
+    "ledger_attempts": 3,
+    "phase_remaining_usd": 3.918795,
+    "phase_spent_usd": 1.081205,
+    "sum_consistent": true,
+    "summary_consistent": true,
+    "total_approved_remaining_usd": 9.159398,
+    "total_approved_spent_usd": 14.840602
+  },
+  "full_suite": {
+    "attempted": true,
+    "completed": false,
+    "reason": "stopped because it inserted test-session rows into protected data/runs.db",
+    "ruff": "clean",
+    "targeted_tests_passed": 95
+  },
+  "generated_at_utc": "2026-12-25T17:18:05.002666+00:00",
+  "phase": "5.13C",
+  "protected_file_mismatches": [
+    {
+      "path": "data/runs.db",
+      "status": "file_sha_changed"
+    }
+  ],
+  "protected_files_checked": 109,
+  "scenario_a_logical_hashes": {
+    "clarification_answers_match_recorded": true,
+    "revision_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "revisions_1_to_6_match_recorded": true,
+    "run_row_sha256_matches_recorded": true
+  },
+  "scenario_b_store_history": {
+    "revision_3_status": "rejected",
+    "revisions_1_2_match_baseline": {
+      "1": true,
+      "2": true
+    },
+    "run_current_version": 3,
+    "run_immutable_fields_match_baseline": true,
+    "run_status": "failed"
+  },
+  "success_only_artifacts_absent": true,
+  "test_isolation_incident": {
+    "file_level_hash_restored": false,
+    "note": "SQLite page allocation changed the file SHA; logical Scenario A history is unchanged",
+    "remediation": "rows removed; Scenario A row/revision/answer hashes verified against recorded 5.12A hashes",
+    "what": "full-suite attempt inserted 13 pytest-session runs and 95 related rows into data/runs.db"
+  }
+}
