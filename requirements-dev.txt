@@ -11,3 +11,5 @@ mypy>=1.13.0
 types-requests
 # DOCX review exports are exercised by the test suite (runtime extra declared in pyproject).
 python-docx>=1.1.0,<2.0.0
+# PDF layout regression tests read back rendered PDF text (Phase 5.6A.5).
+pypdf>=5.0,<7.0
