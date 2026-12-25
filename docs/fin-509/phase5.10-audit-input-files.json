@@ -1,0 +1,10 @@
+{
+  "candidate_json_sha256": "70d8dfa5bbb7aa48cf7890ca30f0e9d22fe81b73a9fe7455cb4c034d3eb182c2",
+  "candidate_pdf_sha256": "8388d1e661828cf29e1c858bc1d9b9eb8f499ba57ed2034c3db21182515fa656",
+  "evidence_block_file_sha256": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91",
+  "evidence_provenance_sha256": "06182cab33428b7d3b6707c669f15e5fa39092b6efba3b2b8e6b959c7fda97f9",
+  "evidence_diff_sha256": "9d29f6972b0a27902bd33defec8442d061614af286f1cdf3e20c9ea55c575484",
+  "input_document_sha256": "cd0473307c9027ffe06ffa92684d9786a9fa303ffdb41b7d6f3ffdf1105372e2",
+  "evidence_block_sha256": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91",
+  "prepared_prompt_sha256": "02c0fa30f8ab87d12d1b093243cc809bf16c583c1ddd673d413b31ec97407a14"
+}

@@ -75,7 +75,9 @@ class TestTheReviewerIsSetOnTheRun:
         )
         assert verdict.allowed
 
-    def test_an_unappointed_run_cannot_be_approved_by_anyone_but_its_author_is_still_refused(self) -> None:
+    def test_an_unappointed_run_cannot_be_approved_by_anyone_but_its_author_is_still_refused(
+        self,
+    ) -> None:
         """A run with no reviewer is a run nobody may approve — which is the honest state."""
         stranger = can_approve(actor_id="bob", role=AppRole.APPROVER, run_owner="alice")
         author = can_approve(actor_id="alice", role=AppRole.AUTHOR, run_owner="alice")
@@ -90,9 +92,7 @@ class TestUnknownRolesFallDownwards:
 
     @pytest.mark.parametrize("value", ["", "superuser", "ROOT!", None, "aprover"])
     def test_an_unknown_role_cannot_approve(self, value) -> None:
-        verdict = can_approve(
-            actor_id="bob", role=value, run_owner="alice", run_reviewer="bob"
-        )
+        verdict = can_approve(actor_id="bob", role=value, run_owner="alice", run_reviewer="bob")
         assert not verdict.allowed
         assert verdict.code is DenialCode.ROLE_MAY_NOT_APPROVE
 
@@ -142,7 +142,6 @@ class TestTheServerEnforcesIt:
     def session(self, tmp_path: Path):
         from sowsprint.agents import ScopingSession
         from sowsprint.config import Settings
-        from sowsprint.rag.pipeline import get_pipeline
         from sowsprint.telemetry import drop_ledger
 
         settings = Settings(
@@ -159,8 +158,9 @@ class TestTheServerEnforcesIt:
             state_store_url=f"sqlite:///{tmp_path / 'runs.db'}",
             checkpoint_url=f"sqlite:///{tmp_path / 'cp.db'}",
         )
-        pipeline = get_pipeline(settings)
-        pipeline.ensure_indexed()
+        import conftest
+
+        pipeline = conftest.build_stable_pipeline(settings)
         drop_ledger("r4-test")
         drop_ledger("alice")
         return ScopingSession("alice", settings=settings, pipeline=pipeline)

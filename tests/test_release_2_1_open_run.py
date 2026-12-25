@@ -18,7 +18,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from sowsprint.agents import ScopingSession  # noqa: E402
 from sowsprint.config import Settings  # noqa: E402
-from sowsprint.rag.pipeline import get_pipeline  # noqa: E402
 from sowsprint.security.roles import DenialCode, can_view  # noqa: E402
 from sowsprint.storage.store import RunRecord, RunStore  # noqa: E402
 from sowsprint.telemetry import drop_ledger  # noqa: E402
@@ -47,8 +46,7 @@ def settings(tmp_path: Path) -> Settings:
 
 @pytest.fixture
 def pipeline(settings: Settings):
-    pipe = get_pipeline(settings)
-    pipe.ensure_indexed()
+    pipe = conftest.build_stable_pipeline(settings)
     drop_ledger("open-run")
     drop_ledger("alice")
     drop_ledger("reviewer")
@@ -59,9 +57,7 @@ class TestTheIdIsEnoughToResume:
     """R2.1: after a reload the team returns by id, not by repeating the brief."""
 
     def test_a_saved_run_reopens_at_the_same_stage(self, settings, pipeline) -> None:
-        session = ScopingSession(
-            "alice", settings=settings, pipeline=pipeline, owner_id="alice"
-        )
+        session = ScopingSession("alice", settings=settings, pipeline=pipeline, owner_id="alice")
         session.start(conftest.DETAILED_BRIEF, jurisdiction="EU")
         run_id = session.run_id
         session.appoint_reviewer("bob")
@@ -78,9 +74,7 @@ class TestTheIdIsEnoughToResume:
         assert outcome.sow is not None
 
     def test_the_restored_run_can_be_decided(self, settings, pipeline) -> None:
-        session = ScopingSession(
-            "alice", settings=settings, pipeline=pipeline, owner_id="alice"
-        )
+        session = ScopingSession("alice", settings=settings, pipeline=pipeline, owner_id="alice")
         session.start(conftest.DETAILED_BRIEF, jurisdiction="EU")
         session.appoint_reviewer("bob")
 
@@ -178,9 +172,7 @@ class TestTheAccountModelMapsOntoTheRoles:
     def test_a_member_still_cannot_approve(self) -> None:
         from sowsprint.security.roles import DenialCode, can_approve
 
-        verdict = can_approve(
-            actor_id="bob", role="member", run_owner="alice", run_reviewer="bob"
-        )
+        verdict = can_approve(actor_id="bob", role="member", run_owner="alice", run_reviewer="bob")
         assert not verdict.allowed
         assert verdict.code is DenialCode.ROLE_MAY_NOT_APPROVE
 
@@ -205,9 +197,7 @@ class TestTheTwoPersonFlow:
         reopened = reviewer.snapshot()
         assert reopened.awaiting_approval
 
-        decided = reviewer.resume_approval(
-            True, actor_id="reviewer", actor_role="approver"
-        )
+        decided = reviewer.resume_approval(True, actor_id="reviewer", actor_role="approver")
         assert decided.status == "completed"
         assert decided.publication.get("allowed") is True
 

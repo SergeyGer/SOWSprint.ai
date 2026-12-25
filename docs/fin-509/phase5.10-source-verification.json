@@ -1,0 +1,107 @@
+{
+  "rules_version": "5.10A-source-verification-1",
+  "verified_at_utc": "2026-12-25T12:45:00Z",
+  "method": "Fetched official pages/documents; extracted visible text; normalised whitespace; checked each quoted provision phrase against the official text. The corpus entry contains the exact official provision text (German BetrVG; English GDPR/Rome I) with a cited title line and, for BetrVG, a clearly marked unofficial orientation translation.",
+  "sources": {
+    "betrvg": {
+      "entry_id": "de-betrvg-87-works-council",
+      "url": "https://www.gesetze-im-internet.de/betrvg/__87.html",
+      "http_status": 200,
+      "file_sha256": "ef85be7c7beeba19973df99c888fca70ade1fb511f3d4e900c31304ebaf3ec8d",
+      "bytes": 7304,
+      "language": "de",
+      "official_text_length": 2709,
+      "checked_phrases": [
+        "Der Betriebsrat hat, soweit eine gesetzliche oder tarifliche Regelung nicht besteht, in folgenden Angelegenheiten mitzubestimmen",
+        "Einführung und Anwendung von technischen Einrichtungen, die dazu bestimmt sind, das Verhalten oder die Leistung der Arbeitnehmer zu überwachen",
+        "Kommt eine Einigung über eine Angelegenheit nach Absatz 1 nicht zustande, so entscheidet die Einigungsstelle"
+      ],
+      "all_phrases_found": true,
+      "note": "Official German text; § 87 Abs. 1 Nr. 6 is the works-council co-determination right for technical monitoring devices. An unofficial English orientation translation is included in the corpus entry.",
+      "retrieved_at": "2026-12-25"
+    },
+    "gdpr": {
+      "entry_id": [
+        "eu-gdpr-article-30-records-of-processing",
+        "eu-gdpr-article-5-storage-limitation"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679",
+      "http_status_direct": 202,
+      "http_status_resolved": 200,
+      "official_url_resolved": "https://publications.europa.eu/resource/cellar/5f2552c2-cc45-11e6-ad7c-01aa75ed71a1.0022.03/DOC_1",
+      "file_sha256": "a681ff22f32f125749af6e96947224369efc132edb8a95b12637e357df1056de",
+      "bytes": 462324,
+      "language": "en",
+      "official_text_length": 197131,
+      "checked_phrases": [
+        "Each controller and, where applicable, the controller's representative, shall maintain a record of processing activities under its responsibility.",
+        "Each processor and, where applicable, the processor's representative shall maintain a record of all categories of processing activities carried out on behalf of a controller",
+        "kept in a form which permits identification of data subjects for no longer than is necessary for the purposes for which the personal data are processed",
+        "The controller shall be responsible for, and be able to demonstrate compliance with, paragraph 1",
+        "the envisaged time limits for erasure of the different categories of data"
+      ],
+      "all_phrases_found": true,
+      "note": "Direct eur-lex.europa.eu returned an AWS WAF challenge (HTTP 202, no content). The official consolidated English text was retrieved from the EU Publications Office cellar (same EU official publisher); CELEX 32016R0679 and the ELI link are recorded.",
+      "retrieved_at": "2026-12-25"
+    },
+    "romei": {
+      "entry_id": "eu-rome-i-article-3-freedom-of-choice",
+      "url": "https://eur-lex.europa.eu/eli/reg/2008/593",
+      "http_status_direct": 202,
+      "http_status_resolved": 200,
+      "official_url_resolved": "https://publications.europa.eu/resource/cellar/9041fafb-9049-4aa3-aec4-57b38719bac4.0006.03/DOC_1",
+      "file_sha256": "2fdf7b5c9b395a358b6cfa7e64ec336a3601d6cf3906ff23bb68e6f0f9784872",
+      "bytes": 76475,
+      "language": "en",
+      "official_text_length": 31896,
+      "checked_phrases": [
+        "A contract shall be governed by the law chosen by the parties.",
+        "Where all other elements relevant to the situation at the time of the choice are located in a country other than the country whose law has been chosen",
+        "the choice of the parties shall not prejudice the application of provisions of the law of that other country which cannot be derogated from by agreement",
+        "provisions of Community law"
+      ],
+      "all_phrases_found": true,
+      "note": "Official consolidated English text of Regulation (EC) No 593/2008 retrieved from the EU Publications Office cellar; CELEX 32008R0593.",
+      "retrieved_at": "2026-12-25"
+    }
+  },
+  "checked_not_added": {
+    "HGB_238": {
+      "url": "https://www.gesetze-im-internet.de/hgb/__238.html",
+      "sha256": "8bc0cbb5876ed83351502f0179867740ba99fcae8b6cbbe64a759c6c3683e1ad",
+      "retrieved": true,
+      "reason": "Bookkeeping duty; does not support platform reconciliation controls; not added."
+    },
+    "HGB_257": {
+      "url": "https://www.gesetze-im-internet.de/hgb/__257.html",
+      "sha256": "87f4548609435a1a91dbe5ed5537ff7ca23e13a11d2d6b139a2896f55ee6703e",
+      "retrieved": true,
+      "reason": "Accounting-record retention; not the Clause 14.3 personal-data retention schedule; not added."
+    },
+    "BGB_434": {
+      "url": "https://www.gesetze-im-internet.de/bgb/__434.html",
+      "sha256": "faad0a4fe9416ebe152f8b74275873a0471d31d238cdd4a8b827713546e60e40",
+      "retrieved": true,
+      "reason": "Sale-law defect provision; Clause 21 is a contractual services warranty requiring legal review; not added."
+    },
+    "BGB_437": {
+      "url": "https://www.gesetze-im-internet.de/bgb/__437.html",
+      "sha256": "8d49d308e182750f1d3063e0c238931cdb5924b1b8925ea705b2df6447e983a6",
+      "retrieved": true,
+      "reason": "Sale-law buyer remedies; not added."
+    },
+    "BGB_634": {
+      "url": "https://www.gesetze-im-internet.de/bgb/__634.html",
+      "sha256": "3f1fe1c2460bd76c30a84ddc0ba1dc9c026adf3f4f05ac5213d0e5d589c0b742",
+      "retrieved": true,
+      "reason": "Work-contract defect rights; applicability to software and the 90-day period requires legal review; not added."
+    },
+    "BGB_634a": {
+      "url": "https://www.gesetze-im-internet.de/bgb/__634a.html",
+      "sha256": "0e15305bfb2b14fb87b0b21766d58a7612ee1322de2f25a951d1ba24c274aa32",
+      "retrieved": true,
+      "reason": "Statutory limitation; the clause period is contractual; not added."
+    }
+  },
+  "all_added_sources_content_verified": true
+}
