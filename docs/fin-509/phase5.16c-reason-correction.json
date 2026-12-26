@@ -1,0 +1,10 @@
+{
+  "audit_records_changed": false,
+  "budget_changed": false,
+  "corrected_summary": "Primary Critic audit execution PASS but document quality FAIL with 5 active findings (0 high/critical blocking); Candidate Acceptance ACCEPTED relative to Revision 5; Revision 6 rejected. Diagnostic audits also failed document quality with 4 and 3 active findings. No retry or additional paid call was made.",
+  "historical_revisions_changed": false,
+  "initial_summary": "removed 5 specific defect(s); no new blockers",
+  "phase": "5.16C",
+  "verdict_changed": false,
+  "what": "Revision 6 rejection summary correction"
+}

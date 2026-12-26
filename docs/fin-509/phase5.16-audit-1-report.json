@@ -1,0 +1,1424 @@
+{
+  "audit_entry_id": "0010-audit-14a898e3385500ea",
+  "audit_error": "",
+  "audit_execution_status": "PASS",
+  "audit_id": "audit-14a898e3385500ea",
+  "audit_identifiers": {
+    "audit_id": "audit-14a898e3385500ea",
+    "completion_tokens": 2758,
+    "configured_provider": "openai",
+    "cost_usd": 0.054531,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 40741,
+    "provider": "openai",
+    "revision": 6,
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase516-live-1",
+    "snapshot_hash": "81da638331ae173e852d3d8ecaef7f86a2611d6df2dde93a9f524a587f89b856",
+    "used_provider": "openai"
+  },
+  "audit_ordinal": 1,
+  "audit_role": "primary",
+  "audit_status": "FAIL",
+  "audit_status_reason": "all mandatory checks completed; active findings remain",
+  "blocking_findings_count": 0,
+  "calibration": {
+    "blocking_after_calibration": 0,
+    "deterministic_checks_added": 0,
+    "dismissed": 0,
+    "final_blocking": 0,
+    "final_findings": 5,
+    "final_quality_score": 0.8,
+    "findings_after_calibration": 5,
+    "judge_blocking": 0,
+    "judge_findings": 5,
+    "judge_grounding_estimate": 1.0,
+    "judge_quality_score": 0.69,
+    "measured_grounding": 1.0,
+    "model_reported_degradation_interpretation": {
+      "changed": false
+    },
+    "scenario_b_commercial_consistency_ok": true,
+    "scenario_b_semantic_ok": true,
+    "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.16A-1",
+    "severity_decisions": [
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "commercial_risk",
+        "location": "4, 5, Schedule 2 payment_schedule",
+        "rationale": "the finding category is blocking; the model's severity is retained",
+        "rule_id": "blocking_category"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "ambiguity",
+        "location": "5A",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+        "rule_id": "advisory_below_ceiling"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "commercial_risk",
+        "location": "15",
+        "rationale": "the finding category is blocking; the model's severity is retained",
+        "rule_id": "blocking_category"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "ambiguity",
+        "location": "5, 6, 15",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+        "rule_id": "advisory_below_ceiling"
+      },
+      {
+        "action": "retained",
+        "after": "low",
+        "before": "low",
+        "category": "ambiguity",
+        "location": "revision; 7",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+        "rule_id": "advisory_below_ceiling"
+      }
+    ],
+    "severity_rules_version": "5.8B-1",
+    "verdict_before_status_gate": false
+  },
+  "call": {
+    "cached_tokens": 0,
+    "completion_tokens": 2758,
+    "cost_usd": 0.054531,
+    "error": null,
+    "finish_reason": "stop",
+    "max_tokens_requested": 12000,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 40741,
+    "provider": "openai",
+    "success": true
+  },
+  "call_ledger": {
+    "budget_usd": 3.0,
+    "by_model": {
+      "gpt-6.1-terra": {
+        "calls": 1.0,
+        "cost_usd": 0.054531,
+        "tokens": 43499.0
+      }
+    },
+    "by_node": {
+      "critic": {
+        "calls": 1.0,
+        "cost_usd": 0.054531,
+        "tokens": 43499.0
+      }
+    },
+    "by_provider": {
+      "openai": 1
+    },
+    "cache_savings_usd": 0.0,
+    "cached_tokens": 0,
+    "calls": 1,
+    "completion_tokens": 2758,
+    "cost_usd": 0.054531,
+    "last_call_at": "2026-12-26T14:13:30.232063",
+    "latency_ms_total": 40918.01053006202,
+    "models_by_node": {
+      "critic": {
+        "gpt-6.1-terra": 1
+      }
+    },
+    "prompt_tokens": 40741,
+    "providers_by_node": {
+      "critic": {
+        "openai": 1
+      }
+    },
+    "session_id": "phase516-live-1",
+    "started_at": "2026-12-26T14:12:49.298424",
+    "total_tokens": 43499
+  },
+  "candidate_acceptance": {
+    "accepted": true,
+    "audit_passed": false,
+    "candidate_acceptance_status": "ACCEPTED",
+    "change_summary": {
+      "acceptance_process_identical": false,
+      "added_clauses": [],
+      "changed_clause_numbers": [
+        "10",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "7"
+      ],
+      "changed_fields": [
+        "acceptance_process",
+        "assumptions_and_dependencies",
+        "blueprint_sha256",
+        "blueprint_version",
+        "change_control",
+        "compliance_notes",
+        "data_protection",
+        "executive_summary",
+        "payment_schedule",
+        "schedule_basis",
+        "schedules",
+        "termination"
+      ],
+      "clause_order_changed": false,
+      "expected_changed_clause_numbers": [
+        "10",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "7"
+      ],
+      "expected_changed_fields": [
+        "acceptance_process",
+        "assumptions_and_dependencies",
+        "blueprint_sha256",
+        "blueprint_version",
+        "change_control",
+        "compliance_notes",
+        "data_protection",
+        "executive_summary",
+        "payment_schedule",
+        "schedule_basis",
+        "schedules",
+        "termination"
+      ],
+      "material_regression": false,
+      "payment_schedule_identical": false,
+      "removed_clauses": [],
+      "schedules_identical": false,
+      "total_value_identical": true,
+      "unexpected_changed_clause_numbers": [],
+      "unexpected_changed_fields": []
+    },
+    "commercial_terms_report": {
+      "acceptance_process_identical": false,
+      "intact": true,
+      "payment_schedule_identical_to_parent": false
+    },
+    "finding_classification": [
+      {
+        "confidence": 0.0,
+        "finding": {
+          "category": "commercial_risk",
+          "description": "P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+          "evidence": "Clause 5.5 permits Final Acceptance by certificate; Clause 5.5A makes it the sole trigger for P6. P6's trigger says acceptance is 'after the ten-Business-Day Final Acceptance review period'.",
+          "location": "4, 5, Schedule 2 payment_schedule",
+          "remediation": "Harmonise P6 throughout the SOW and Schedule 2: expressly state whether a written certificate issued before the review deadline releases P6 immediately or only on expiry. Record any change to the protected payment terms through the prescribed synthetic written-variation process.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        "matched_key": "",
+        "origin_evidence": "the defect needs customer data or a decision; a human must clarify",
+        "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+        "status": "Uncertain"
+      },
+      {
+        "confidence": 0.0,
+        "finding": {
+          "category": "ambiguity",
+          "description": "Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+          "evidence": "Clause 5.4 states: 'Any repeated rejection is limited to the non-conformities stated in the earlier rejection.' Clause 5.5A applies the same rules to final acceptance.",
+          "location": "5A",
+          "remediation": "Amend the re-review rule to permit reasoned rejection of newly introduced defects and previously untestable affected criteria, while retaining the existing review periods and documenting any required variation.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        "matched_key": "",
+        "origin_evidence": "no matching defect in the previous revision",
+        "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+        "status": "Uncertain"
+      },
+      {
+        "confidence": 0.0,
+        "finding": {
+          "category": "commercial_risk",
+          "description": "The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+          "evidence": "Clause 15.3 caps 'the total of all invoices' at USD 480,000; Clause 15.5 requires another invoice where earned exceeds invoiced less credits.",
+          "location": "15",
+          "remediation": "Specify a consistent reconciliation treatment for credited invoices and the invoice ceiling, including how a positive balance is documented without breaching the agreed cap. Use the synthetic written-variation process if the protected commercial rule must change.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        "matched_key": "",
+        "origin_evidence": "the defect needs customer data or a decision; a human must clarify",
+        "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+        "status": "Uncertain"
+      },
+      {
+        "confidence": 0.0,
+        "finding": {
+          "category": "ambiguity",
+          "description": "Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+          "evidence": "Clauses 5, 6 and 15 use Business-Day periods; no Business Day definition appears in the supplied SOW.",
+          "location": "5, 6, 15",
+          "remediation": "Define Business Day consistently throughout the SOW, including the applicable location, weekdays and public holidays, and specify the time zone used to calculate deadlines.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        "matched_key": "",
+        "origin_evidence": "no matching defect in the previous revision",
+        "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+        "status": "Uncertain"
+      },
+      {
+        "confidence": 0.0,
+        "finding": {
+          "category": "ambiguity",
+          "description": "The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.",
+          "evidence": "SYN-COMMERCIAL-VARIATION-01-C4 says B13–B18 are applied in Revision 6; the draft has revision 5.",
+          "location": "revision; 7",
+          "remediation": "Reconcile the draft revision identifier and synthetic owner-decision record with the authorised version history, retaining prior versions and not representing the correction as a real approval.",
+          "severity": "low",
+          "target_node": "legal"
+        },
+        "matched_key": "",
+        "origin_evidence": "no matching defect in the previous revision",
+        "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+        "status": "Uncertain"
+      },
+      {
+        "confidence": 1.0,
+        "finding": {
+          "category": "commercial_risk",
+          "description": "The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance.",
+          "evidence": "Clause 5.1 requires evidence that applicable story criteria are met; SOWB-13 states: 'GIVEN all prior synthetic stories are accepted'.",
+          "location": "5; Schedule 1, SOWB-13",
+          "remediation": "Add a timed written review and reasoned-rejection process for individual M4 stories before the M4 pack is assembled, including an escalation route if review is withheld. Preserve the approved story criteria and the written story-acceptance basis for pro-rata calculation.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        "matched_key": "5; Schedule 1, SOWB-13 :: The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance.",
+        "origin_evidence": "absent from the current revision and no plausible re-description",
+        "rationale": "absent from the current revision and no plausible re-description",
+        "status": "Resolved"
+      },
+      {
+        "confidence": 1.0,
+        "finding": {
+          "category": "scope_drift",
+          "description": "The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+          "evidence": "Clause 2.1: 'version 1.0.0'; blueprint_version, clause 3.1 and SYN-GOVERNANCE-01-C1 specify version 1.1.0.",
+          "location": "2",
+          "remediation": "Replace version 1.0.0 in clause 2.1 with version 1.1.0 and verify that all Blueprint references use the approved identifier and version.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        "matched_key": "2 :: The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+        "origin_evidence": "absent from the current revision and no plausible re-description",
+        "rationale": "absent from the current revision and no plausible re-description",
+        "status": "Resolved"
+      },
+      {
+        "confidence": 1.0,
+        "finding": {
+          "category": "ambiguity",
+          "description": "The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+          "evidence": "Clause 3.1 assigns M2 to weeks 4–7 but adds acceptance periods before later dependent delivery weeks; schedule_basis says every milestone date is expressed in weeks from kick-off.",
+          "location": "3; schedule_basis",
+          "remediation": "Distinguish cumulative delivery-effort weeks from elapsed calendar weeks throughout clause 3.1 and schedule_basis. State how each actual milestone start and end is calculated after review or remediation periods, while retaining the fixed milestone durations and dependencies.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        "matched_key": "3; schedule_basis :: The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+        "origin_evidence": "absent from the current revision and no plausible re-description",
+        "rationale": "absent from the current revision and no plausible re-description",
+        "status": "Resolved"
+      },
+      {
+        "confidence": 1.0,
+        "finding": {
+          "category": "ambiguity",
+          "description": "The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+          "evidence": "Clause 5.5 requires both M4 acceptance and final-pack handover, and refers to deemed acceptance under clauses 5.2–5.4.",
+          "location": "5",
+          "remediation": "Specify when the final-pack review period begins if the pack is submitted before M4 acceptance, and when final deemed acceptance occurs in that case. Keep M4 acceptance and complete final-pack handover as prerequisites and preserve Final Acceptance as the sole start point.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        "matched_key": "5 :: The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+        "origin_evidence": "absent from the current revision and no plausible re-description",
+        "rationale": "absent from the current revision and no plausible re-description",
+        "status": "Resolved"
+      },
+      {
+        "confidence": 1.0,
+        "finding": {
+          "category": "commercial_risk",
+          "description": "Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+          "evidence": "Clause 4.1: 'non-cancellable third-party costs'; clause 15.3: 'non-refundable third-party costs'.",
+          "location": "4; 15",
+          "remediation": "Use the approved 'documented non-refundable third-party costs at actual cost' formulation consistently in clause 4.1 and the termination provisions.",
+          "severity": "low",
+          "target_node": "legal"
+        },
+        "matched_key": "4; 15 :: Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+        "origin_evidence": "absent from the current revision and no plausible re-description",
+        "rationale": "absent from the current revision and no plausible re-description",
+        "status": "Resolved"
+      }
+    ],
+    "fresh_audit_complete": true,
+    "material_regression": false,
+    "new_blockers": [],
+    "new_findings": [
+      "15 :: The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+      "4, 5, Schedule 2 payment_schedule :: P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+      "5, 6, 15 :: Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+      "5A :: Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+      "revision; 7 :: The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear."
+    ],
+    "persisting": [],
+    "protected_terms_intact": true,
+    "reason": "removed 5 specific defect(s); no new blockers",
+    "removed": [
+      "2 :: The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+      "3; schedule_basis :: The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+      "4; 15 :: Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+      "5 :: The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+      "5; Schedule 1, SOWB-13 :: The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance."
+    ]
+  },
+  "candidate_acceptance_status": "ACCEPTED",
+  "deterministic_checks": [
+    {
+      "added": 0,
+      "error": "",
+      "findings": [],
+      "name": "blueprint_conformance",
+      "status": "completed"
+    },
+    {
+      "added": 0,
+      "error": "",
+      "findings": [],
+      "name": "schedule_completeness",
+      "status": "completed"
+    },
+    {
+      "added": 0,
+      "applicable": true,
+      "checks": {
+        "acceptance_dependency_circularity": {
+          "findings": [],
+          "ok": true
+        },
+        "blueprint_reference_consistency": {
+          "findings": [],
+          "ok": true
+        },
+        "calendar_arithmetic_consistency": {
+          "findings": [],
+          "ok": true
+        },
+        "commercial_terminology_consistency": {
+          "findings": [],
+          "ok": true
+        },
+        "future_event_demonstration": {
+          "findings": [],
+          "ok": true
+        },
+        "mandatory_prerequisite_procedures": {
+          "findings": [],
+          "ok": true
+        },
+        "revision_5_regression": {
+          "findings": [],
+          "ok": true
+        }
+      },
+      "error": "",
+      "findings": [],
+      "name": "scenario_b_phase516_checks",
+      "status": "completed"
+    },
+    {
+      "added": 0,
+      "claims": 45,
+      "claims_verified": 45,
+      "error": "",
+      "findings": [],
+      "grounding_formula": "compute_grounding (unchanged)",
+      "grounding_ratio": 1.0,
+      "name": "scenario_b_semantic_support",
+      "semantic_verification_version": "scenario-b-semantic-support-5.16A-1",
+      "status": "completed"
+    },
+    {
+      "added": 0,
+      "checks": [
+        "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+        "derived liability text synchronised from the same structured record: intellectual_property, executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
+        "structured B8 P1 earning conditions and final termination reconciliation",
+        "structured B9 retention periods, Severity 1 classification and precedence ranking",
+        "B10 P1 exact trigger without a separate offline demonstration and P1/P6 trigger clarity",
+        "B11 Supplier final-reconciliation deadline and dependent earlier-of refund deadline",
+        "B12 isolated synthetic SOWB-13 simulation without starting Hypercare or Warranty",
+        "no monetary service credits and no separate monthly run fee",
+        "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+        "intermediate milestone acceptance starts neither period",
+        "final payment bound to Final Acceptance without circularity",
+        "no circular dependency among milestone acceptance, Final Acceptance, Hypercare, Warranty and payment triggers",
+        "payment terms identical across Clause 4, structured fields, the SOW payment schedule and Schedule 2",
+        "deadlines defined for obligations on which payment or refund duties depend",
+        "no recurrence of previously resolved Revision 1-4 defects",
+        "Blueprint, SOW, Schedule 1-2, evidence and rendered PDF are consistent",
+        "rendered PDF contains the synchronised text and both schedules",
+        "every mandatory acceptance prerequisite has a described procedure: milestone pack review, B13 individual story acceptance for SOWB-10 to SOWB-12 and B17 Final Acceptance review",
+        "no circular dependency among stories, individual story acceptance, milestones, Final Acceptance, Hypercare, Warranty, retention-period demonstration and payments",
+        "all current Blueprint references, including free text, appendices, executive summary, PDF, Word and the Jira/Notion plan, come from one Blueprint version source",
+        "calendar arithmetic consistency for sequential work weeks 1-3, 4-7, 8-12 and 13-16 and automatically included contractual review periods",
+        "commercial terminology consistency for the exact B14 third-party-cost sentence with no double recovery and the USD 480,000 maximum",
+        "time events that must be demonstrated before they occur use the B12 and B18 isolated simulations without starting periods, deleting working data or creating Final Acceptance",
+        "no recurrence of previously fixed Scenario B audit findings"
+      ],
+      "error": "",
+      "findings": [],
+      "name": "scenario_b_commercial_consistency",
+      "status": "completed"
+    }
+  ],
+  "document_quality_status": "FAIL",
+  "final_audit": {
+    "attempt": 5,
+    "audit_error": "",
+    "audit_execution_status": "PASS",
+    "audit_identifiers": {
+      "audit_id": "audit-14a898e3385500ea",
+      "completion_tokens": 2758,
+      "configured_provider": "openai",
+      "cost_usd": 0.054531,
+      "model": "gpt-6.1-terra",
+      "prompt_tokens": 40741,
+      "provider": "openai",
+      "revision": 6,
+      "run_id": "run-scenario-b-live-001",
+      "session_id": "phase516-live-1",
+      "snapshot_hash": "81da638331ae173e852d3d8ecaef7f86a2611d6df2dde93a9f524a587f89b856",
+      "used_provider": "openai"
+    },
+    "audit_status": "FAIL",
+    "audit_status_reason": "all mandatory checks completed; active findings remain",
+    "audit_trace": {
+      "audit_status": "FAIL",
+      "audit_status_reason": "all mandatory checks completed; active findings remain",
+      "calibration": {
+        "blocking_after_calibration": 0,
+        "deterministic_checks_added": 0,
+        "dismissed": 0,
+        "final_blocking": 0,
+        "final_findings": 5,
+        "final_quality_score": 0.8,
+        "findings_after_calibration": 5,
+        "judge_blocking": 0,
+        "judge_findings": 5,
+        "judge_grounding_estimate": 1.0,
+        "judge_quality_score": 0.69,
+        "measured_grounding": 1.0,
+        "model_reported_degradation_interpretation": {
+          "changed": false
+        },
+        "scenario_b_commercial_consistency_ok": true,
+        "scenario_b_semantic_ok": true,
+        "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.16A-1",
+        "severity_decisions": [
+          {
+            "action": "retained",
+            "after": "medium",
+            "before": "medium",
+            "category": "commercial_risk",
+            "location": "4, 5, Schedule 2 payment_schedule",
+            "rationale": "the finding category is blocking; the model's severity is retained",
+            "rule_id": "blocking_category"
+          },
+          {
+            "action": "retained",
+            "after": "medium",
+            "before": "medium",
+            "category": "ambiguity",
+            "location": "5A",
+            "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+            "rule_id": "advisory_below_ceiling"
+          },
+          {
+            "action": "retained",
+            "after": "medium",
+            "before": "medium",
+            "category": "commercial_risk",
+            "location": "15",
+            "rationale": "the finding category is blocking; the model's severity is retained",
+            "rule_id": "blocking_category"
+          },
+          {
+            "action": "retained",
+            "after": "medium",
+            "before": "medium",
+            "category": "ambiguity",
+            "location": "5, 6, 15",
+            "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+            "rule_id": "advisory_below_ceiling"
+          },
+          {
+            "action": "retained",
+            "after": "low",
+            "before": "low",
+            "category": "ambiguity",
+            "location": "revision; 7",
+            "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+            "rule_id": "advisory_below_ceiling"
+          }
+        ],
+        "severity_rules_version": "5.8B-1",
+        "verdict_before_status_gate": false
+      },
+      "deterministic_checks": [
+        {
+          "added": 0,
+          "error": "",
+          "findings": [],
+          "name": "blueprint_conformance",
+          "status": "completed"
+        },
+        {
+          "added": 0,
+          "error": "",
+          "findings": [],
+          "name": "schedule_completeness",
+          "status": "completed"
+        },
+        {
+          "added": 0,
+          "applicable": true,
+          "checks": {
+            "acceptance_dependency_circularity": {
+              "findings": [],
+              "ok": true
+            },
+            "blueprint_reference_consistency": {
+              "findings": [],
+              "ok": true
+            },
+            "calendar_arithmetic_consistency": {
+              "findings": [],
+              "ok": true
+            },
+            "commercial_terminology_consistency": {
+              "findings": [],
+              "ok": true
+            },
+            "future_event_demonstration": {
+              "findings": [],
+              "ok": true
+            },
+            "mandatory_prerequisite_procedures": {
+              "findings": [],
+              "ok": true
+            },
+            "revision_5_regression": {
+              "findings": [],
+              "ok": true
+            }
+          },
+          "error": "",
+          "findings": [],
+          "name": "scenario_b_phase516_checks",
+          "status": "completed"
+        },
+        {
+          "added": 0,
+          "claims": 45,
+          "claims_verified": 45,
+          "error": "",
+          "findings": [],
+          "grounding_formula": "compute_grounding (unchanged)",
+          "grounding_ratio": 1.0,
+          "name": "scenario_b_semantic_support",
+          "semantic_verification_version": "scenario-b-semantic-support-5.16A-1",
+          "status": "completed"
+        },
+        {
+          "added": 0,
+          "checks": [
+            "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+            "derived liability text synchronised from the same structured record: intellectual_property, executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
+            "structured B8 P1 earning conditions and final termination reconciliation",
+            "structured B9 retention periods, Severity 1 classification and precedence ranking",
+            "B10 P1 exact trigger without a separate offline demonstration and P1/P6 trigger clarity",
+            "B11 Supplier final-reconciliation deadline and dependent earlier-of refund deadline",
+            "B12 isolated synthetic SOWB-13 simulation without starting Hypercare or Warranty",
+            "no monetary service credits and no separate monthly run fee",
+            "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+            "intermediate milestone acceptance starts neither period",
+            "final payment bound to Final Acceptance without circularity",
+            "no circular dependency among milestone acceptance, Final Acceptance, Hypercare, Warranty and payment triggers",
+            "payment terms identical across Clause 4, structured fields, the SOW payment schedule and Schedule 2",
+            "deadlines defined for obligations on which payment or refund duties depend",
+            "no recurrence of previously resolved Revision 1-4 defects",
+            "Blueprint, SOW, Schedule 1-2, evidence and rendered PDF are consistent",
+            "rendered PDF contains the synchronised text and both schedules",
+            "every mandatory acceptance prerequisite has a described procedure: milestone pack review, B13 individual story acceptance for SOWB-10 to SOWB-12 and B17 Final Acceptance review",
+            "no circular dependency among stories, individual story acceptance, milestones, Final Acceptance, Hypercare, Warranty, retention-period demonstration and payments",
+            "all current Blueprint references, including free text, appendices, executive summary, PDF, Word and the Jira/Notion plan, come from one Blueprint version source",
+            "calendar arithmetic consistency for sequential work weeks 1-3, 4-7, 8-12 and 13-16 and automatically included contractual review periods",
+            "commercial terminology consistency for the exact B14 third-party-cost sentence with no double recovery and the USD 480,000 maximum",
+            "time events that must be demonstrated before they occur use the B12 and B18 isolated simulations without starting periods, deleting working data or creating Final Acceptance",
+            "no recurrence of previously fixed Scenario B audit findings"
+          ],
+          "error": "",
+          "findings": [],
+          "name": "scenario_b_commercial_consistency",
+          "status": "completed"
+        }
+      ],
+      "errors": [],
+      "identifiers": {
+        "audit_id": "audit-14a898e3385500ea",
+        "completion_tokens": 2758,
+        "configured_provider": "openai",
+        "cost_usd": 0.054531,
+        "model": "gpt-6.1-terra",
+        "prompt_tokens": 40741,
+        "provider": "openai",
+        "revision": 6,
+        "run_id": "run-scenario-b-live-001",
+        "session_id": "phase516-live-1",
+        "snapshot_hash": "81da638331ae173e852d3d8ecaef7f86a2611d6df2dde93a9f524a587f89b856",
+        "used_provider": "openai"
+      },
+      "mandatory_checks_complete": true,
+      "normalization": {
+        "changed": 3,
+        "error": "",
+        "moved_locations": [
+          {
+            "after": "4, 5, Schedule 2 payment_schedule",
+            "before": "4.2(f), 5.5–5.6, Schedule 2 payment_schedule"
+          },
+          {
+            "after": "5A",
+            "before": "5.4–5.5A"
+          },
+          {
+            "after": "15",
+            "before": "15.3–15.5"
+          }
+        ]
+      },
+      "raw_finish_reason": "stop",
+      "raw_response_text": "{\n  \"passed\": false,\n  \"quality_score\": 0.69,\n  \"hallucination_score\": 0.0,\n  \"grounding_ratio\": 1.0,\n  \"summary\": \"All required headings and cited evidence IDs are present. The synthetic liability, service-credit, retention, sequencing and acceptance baselines are substantially reflected, but payment, acceptance and revision-control ambiguities remain.\",\n  \"findings\": [\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"medium\",\n      \"location\": \"4.2(f), 5.5–5.6, Schedule 2 payment_schedule\",\n      \"description\": \"P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.\",\n      \"evidence\": \"Clause 5.5 permits Final Acceptance by certificate; Clause 5.5A makes it the sole trigger for P6. P6's trigger says acceptance is 'after the ten-Business-Day Final Acceptance review period'.\",\n      \"remediation\": \"Harmonise P6 throughout the SOW and Schedule 2: expressly state whether a written certificate issued before the review deadline releases P6 immediately or only on expiry. Record any change to the protected payment terms through the prescribed synthetic written-variation process.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"medium\",\n      \"location\": \"5.4–5.5A\",\n      \"description\": \"Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.\",\n      \"evidence\": \"Clause 5.4 states: 'Any repeated rejection is limited to the non-conformities stated in the earlier rejection.' Clause 5.5A applies the same rules to final acceptance.\",\n      \"remediation\": \"Amend the re-review rule to permit reasoned rejection of newly introduced defects and previously untestable affected criteria, while retaining the existing review periods and documenting any required variation.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"medium\",\n      \"location\": \"15.3–15.5\",\n      \"description\": \"The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.\",\n      \"evidence\": \"Clause 15.3 caps 'the total of all invoices' at USD 480,000; Clause 15.5 requires another invoice where earned exceeds invoiced less credits.\",\n      \"remediation\": \"Specify a consistent reconciliation treatment for credited invoices and the invoice ceiling, including how a positive balance is documented without breaching the agreed cap. Use the synthetic written-variation process if the protected commercial rule must change.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"medium\",\n      \"location\": \"5, 6, 15\",\n      \"description\": \"Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.\",\n      \"evidence\": \"Clauses 5, 6 and 15 use Business-Day periods; no Business Day definition appears in the supplied SOW.\",\n      \"remediation\": \"Define Business Day consistently throughout the SOW, including the applicable location, weekdays and public holidays, and specify the time zone used to calculate deadlines.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"low\",\n      \"location\": \"revision; 7\",\n      \"description\": \"The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.\",\n      \"evidence\": \"SYN-COMMERCIAL-VARIATION-01-C4 says B13–B18 are applied in Revision 6; the draft has revision 5.\",\n      \"remediation\": \"Reconcile the draft revision identifier and synthetic owner-decision record with the authorised version history, retaining prior versions and not representing the correction as a real approval.\",\n      \"target_node\": \"legal\"\n    }\n  ],\n  \"degraded\": false,\n  \"degradation_reason\": \"\",\n  \"checked_clauses\": 17,\n  \"unsupported_citations\": [],\n  \"dismissed\": [\n    \"The six payment percentages total 100% and the amounts total USD 480,000.\",\n    \"The liability caps are fixed and non-additive, subject to the stated exceptions.\",\n    \"The confirmations and agreement are expressly synthetic; no real legal approval is represented.\",\n    \"All cited evidence IDs appear in the supplied evidence block.\"\n  ],\n  \"repair_instructions\": [\n    \"Resolve the early-certificate P6 trigger and align all copies of the payment and acceptance terms.\",\n    \"Permit rejection of new remediation regressions and clarify Business-Day calculations.\",\n    \"Reconcile the gross-invoice cap with credit-note and additional-invoice mechanics.\",\n    \"Correct the revision and synthetic owner-decision trace.\"\n  ],\n  \"attempt\": 5\n}",
+      "raw_structured_response": {
+        "attempt": 5,
+        "audit_execution_status": "",
+        "calibration_record": {},
+        "candidate_acceptance_status": "",
+        "checked_clauses": 17,
+        "degradation_reason": "",
+        "degraded": false,
+        "dismissed": [
+          "The six payment percentages total 100% and the amounts total USD 480,000.",
+          "The liability caps are fixed and non-additive, subject to the stated exceptions.",
+          "The confirmations and agreement are expressly synthetic; no real legal approval is represented.",
+          "All cited evidence IDs appear in the supplied evidence block."
+        ],
+        "document_quality_status": "",
+        "final_audit_verdict": {},
+        "findings": [
+          {
+            "category": "commercial_risk",
+            "description": "P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+            "evidence": "Clause 5.5 permits Final Acceptance by certificate; Clause 5.5A makes it the sole trigger for P6. P6's trigger says acceptance is 'after the ten-Business-Day Final Acceptance review period'.",
+            "location": "4.2(f), 5.5–5.6, Schedule 2 payment_schedule",
+            "remediation": "Harmonise P6 throughout the SOW and Schedule 2: expressly state whether a written certificate issued before the review deadline releases P6 immediately or only on expiry. Record any change to the protected payment terms through the prescribed synthetic written-variation process.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          {
+            "category": "ambiguity",
+            "description": "Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+            "evidence": "Clause 5.4 states: 'Any repeated rejection is limited to the non-conformities stated in the earlier rejection.' Clause 5.5A applies the same rules to final acceptance.",
+            "location": "5.4–5.5A",
+            "remediation": "Amend the re-review rule to permit reasoned rejection of newly introduced defects and previously untestable affected criteria, while retaining the existing review periods and documenting any required variation.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          {
+            "category": "commercial_risk",
+            "description": "The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+            "evidence": "Clause 15.3 caps 'the total of all invoices' at USD 480,000; Clause 15.5 requires another invoice where earned exceeds invoiced less credits.",
+            "location": "15.3–15.5",
+            "remediation": "Specify a consistent reconciliation treatment for credited invoices and the invoice ceiling, including how a positive balance is documented without breaching the agreed cap. Use the synthetic written-variation process if the protected commercial rule must change.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          {
+            "category": "ambiguity",
+            "description": "Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+            "evidence": "Clauses 5, 6 and 15 use Business-Day periods; no Business Day definition appears in the supplied SOW.",
+            "location": "5, 6, 15",
+            "remediation": "Define Business Day consistently throughout the SOW, including the applicable location, weekdays and public holidays, and specify the time zone used to calculate deadlines.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          {
+            "category": "ambiguity",
+            "description": "The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.",
+            "evidence": "SYN-COMMERCIAL-VARIATION-01-C4 says B13–B18 are applied in Revision 6; the draft has revision 5.",
+            "location": "revision; 7",
+            "remediation": "Reconcile the draft revision identifier and synthetic owner-decision record with the authorised version history, retaining prior versions and not representing the correction as a real approval.",
+            "severity": "low",
+            "target_node": "legal"
+          }
+        ],
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "human_approval_status": "",
+        "judge_grounding_estimate": null,
+        "measured_grounding": null,
+        "passed": false,
+        "publication_eligibility": "",
+        "quality_score": 0.69,
+        "raw_audit_verdict": {},
+        "raw_quality_score": null,
+        "repair_instructions": [
+          "Resolve the early-certificate P6 trigger and align all copies of the payment and acceptance terms.",
+          "Permit rejection of new remediation regressions and clarify Business-Day calculations.",
+          "Reconcile the gross-invoice cap with credit-note and additional-invoice mechanics.",
+          "Correct the revision and synthetic owner-decision trace."
+        ],
+        "summary": "All required headings and cited evidence IDs are present. The synthetic liability, service-credit, retention, sequencing and acceptance baselines are substantially reflected, but payment, acceptance and revision-control ambiguities remain.",
+        "unsupported_citations": []
+      },
+      "scenario_b_consistency": {
+        "checks": [
+          "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+          "derived liability text synchronised from the same structured record: intellectual_property, executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
+          "structured B8 P1 earning conditions and final termination reconciliation",
+          "structured B9 retention periods, Severity 1 classification and precedence ranking",
+          "B10 P1 exact trigger without a separate offline demonstration and P1/P6 trigger clarity",
+          "B11 Supplier final-reconciliation deadline and dependent earlier-of refund deadline",
+          "B12 isolated synthetic SOWB-13 simulation without starting Hypercare or Warranty",
+          "no monetary service credits and no separate monthly run fee",
+          "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+          "intermediate milestone acceptance starts neither period",
+          "final payment bound to Final Acceptance without circularity",
+          "no circular dependency among milestone acceptance, Final Acceptance, Hypercare, Warranty and payment triggers",
+          "payment terms identical across Clause 4, structured fields, the SOW payment schedule and Schedule 2",
+          "deadlines defined for obligations on which payment or refund duties depend",
+          "no recurrence of previously resolved Revision 1-4 defects",
+          "Blueprint, SOW, Schedule 1-2, evidence and rendered PDF are consistent",
+          "rendered PDF contains the synchronised text and both schedules",
+          "every mandatory acceptance prerequisite has a described procedure: milestone pack review, B13 individual story acceptance for SOWB-10 to SOWB-12 and B17 Final Acceptance review",
+          "no circular dependency among stories, individual story acceptance, milestones, Final Acceptance, Hypercare, Warranty, retention-period demonstration and payments",
+          "all current Blueprint references, including free text, appendices, executive summary, PDF, Word and the Jira/Notion plan, come from one Blueprint version source",
+          "calendar arithmetic consistency for sequential work weeks 1-3, 4-7, 8-12 and 13-16 and automatically included contractual review periods",
+          "commercial terminology consistency for the exact B14 third-party-cost sentence with no double recovery and the USD 480,000 maximum",
+          "time events that must be demonstrated before they occur use the B12 and B18 isolated simulations without starting periods, deleting working data or creating Final Acceptance",
+          "no recurrence of previously fixed Scenario B audit findings"
+        ],
+        "findings": [],
+        "ok": true
+      },
+      "scenario_b_semantic_verification": {
+        "citation_count": 47,
+        "claims": 45,
+        "claims_verified": 45,
+        "errors": [],
+        "grounding_formula": "compute_grounding (unchanged)",
+        "grounding_ratio": 1.0,
+        "known_evidence_chunks": 33,
+        "ok": true,
+        "semantic_verification_version": "scenario-b-semantic-support-5.16A-1"
+      }
+    },
+    "calibration_record": {
+      "blocking_after_calibration": 0,
+      "deterministic_checks_added": 0,
+      "dismissed": 0,
+      "final_blocking": 0,
+      "final_findings": 5,
+      "final_quality_score": 0.8,
+      "findings_after_calibration": 5,
+      "judge_blocking": 0,
+      "judge_findings": 5,
+      "judge_grounding_estimate": 1.0,
+      "judge_quality_score": 0.69,
+      "measured_grounding": 1.0,
+      "model_reported_degradation_interpretation": {
+        "changed": false
+      },
+      "scenario_b_commercial_consistency_ok": true,
+      "scenario_b_semantic_ok": true,
+      "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.16A-1",
+      "severity_decisions": [
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "commercial_risk",
+          "location": "4, 5, Schedule 2 payment_schedule",
+          "rationale": "the finding category is blocking; the model's severity is retained",
+          "rule_id": "blocking_category"
+        },
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "ambiguity",
+          "location": "5A",
+          "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+          "rule_id": "advisory_below_ceiling"
+        },
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "commercial_risk",
+          "location": "15",
+          "rationale": "the finding category is blocking; the model's severity is retained",
+          "rule_id": "blocking_category"
+        },
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "ambiguity",
+          "location": "5, 6, 15",
+          "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+          "rule_id": "advisory_below_ceiling"
+        },
+        {
+          "action": "retained",
+          "after": "low",
+          "before": "low",
+          "category": "ambiguity",
+          "location": "revision; 7",
+          "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+          "rule_id": "advisory_below_ceiling"
+        }
+      ],
+      "severity_rules_version": "5.8B-1",
+      "verdict_before_status_gate": false
+    },
+    "candidate_acceptance": {
+      "accepted": true,
+      "audit_passed": false,
+      "candidate_acceptance_status": "ACCEPTED",
+      "change_summary": {
+        "acceptance_process_identical": false,
+        "added_clauses": [],
+        "changed_clause_numbers": [
+          "10",
+          "15",
+          "2",
+          "3",
+          "4",
+          "5",
+          "7"
+        ],
+        "changed_fields": [
+          "acceptance_process",
+          "assumptions_and_dependencies",
+          "blueprint_sha256",
+          "blueprint_version",
+          "change_control",
+          "compliance_notes",
+          "data_protection",
+          "executive_summary",
+          "payment_schedule",
+          "schedule_basis",
+          "schedules",
+          "termination"
+        ],
+        "clause_order_changed": false,
+        "expected_changed_clause_numbers": [
+          "10",
+          "15",
+          "2",
+          "3",
+          "4",
+          "5",
+          "7"
+        ],
+        "expected_changed_fields": [
+          "acceptance_process",
+          "assumptions_and_dependencies",
+          "blueprint_sha256",
+          "blueprint_version",
+          "change_control",
+          "compliance_notes",
+          "data_protection",
+          "executive_summary",
+          "payment_schedule",
+          "schedule_basis",
+          "schedules",
+          "termination"
+        ],
+        "material_regression": false,
+        "payment_schedule_identical": false,
+        "removed_clauses": [],
+        "schedules_identical": false,
+        "total_value_identical": true,
+        "unexpected_changed_clause_numbers": [],
+        "unexpected_changed_fields": []
+      },
+      "commercial_terms_report": {
+        "acceptance_process_identical": false,
+        "intact": true,
+        "payment_schedule_identical_to_parent": false
+      },
+      "finding_classification": [
+        {
+          "confidence": 0.0,
+          "finding": {
+            "category": "commercial_risk",
+            "description": "P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+            "evidence": "Clause 5.5 permits Final Acceptance by certificate; Clause 5.5A makes it the sole trigger for P6. P6's trigger says acceptance is 'after the ten-Business-Day Final Acceptance review period'.",
+            "location": "4, 5, Schedule 2 payment_schedule",
+            "remediation": "Harmonise P6 throughout the SOW and Schedule 2: expressly state whether a written certificate issued before the review deadline releases P6 immediately or only on expiry. Record any change to the protected payment terms through the prescribed synthetic written-variation process.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          "matched_key": "",
+          "origin_evidence": "the defect needs customer data or a decision; a human must clarify",
+          "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+          "status": "Uncertain"
+        },
+        {
+          "confidence": 0.0,
+          "finding": {
+            "category": "ambiguity",
+            "description": "Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+            "evidence": "Clause 5.4 states: 'Any repeated rejection is limited to the non-conformities stated in the earlier rejection.' Clause 5.5A applies the same rules to final acceptance.",
+            "location": "5A",
+            "remediation": "Amend the re-review rule to permit reasoned rejection of newly introduced defects and previously untestable affected criteria, while retaining the existing review periods and documenting any required variation.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          "matched_key": "",
+          "origin_evidence": "no matching defect in the previous revision",
+          "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+          "status": "Uncertain"
+        },
+        {
+          "confidence": 0.0,
+          "finding": {
+            "category": "commercial_risk",
+            "description": "The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+            "evidence": "Clause 15.3 caps 'the total of all invoices' at USD 480,000; Clause 15.5 requires another invoice where earned exceeds invoiced less credits.",
+            "location": "15",
+            "remediation": "Specify a consistent reconciliation treatment for credited invoices and the invoice ceiling, including how a positive balance is documented without breaching the agreed cap. Use the synthetic written-variation process if the protected commercial rule must change.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          "matched_key": "",
+          "origin_evidence": "the defect needs customer data or a decision; a human must clarify",
+          "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+          "status": "Uncertain"
+        },
+        {
+          "confidence": 0.0,
+          "finding": {
+            "category": "ambiguity",
+            "description": "Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+            "evidence": "Clauses 5, 6 and 15 use Business-Day periods; no Business Day definition appears in the supplied SOW.",
+            "location": "5, 6, 15",
+            "remediation": "Define Business Day consistently throughout the SOW, including the applicable location, weekdays and public holidays, and specify the time zone used to calculate deadlines.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          "matched_key": "",
+          "origin_evidence": "no matching defect in the previous revision",
+          "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+          "status": "Uncertain"
+        },
+        {
+          "confidence": 0.0,
+          "finding": {
+            "category": "ambiguity",
+            "description": "The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.",
+            "evidence": "SYN-COMMERCIAL-VARIATION-01-C4 says B13–B18 are applied in Revision 6; the draft has revision 5.",
+            "location": "revision; 7",
+            "remediation": "Reconcile the draft revision identifier and synthetic owner-decision record with the authorised version history, retaining prior versions and not representing the correction as a real approval.",
+            "severity": "low",
+            "target_node": "legal"
+          },
+          "matched_key": "",
+          "origin_evidence": "no matching defect in the previous revision",
+          "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+          "status": "Uncertain"
+        },
+        {
+          "confidence": 1.0,
+          "finding": {
+            "category": "commercial_risk",
+            "description": "The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance.",
+            "evidence": "Clause 5.1 requires evidence that applicable story criteria are met; SOWB-13 states: 'GIVEN all prior synthetic stories are accepted'.",
+            "location": "5; Schedule 1, SOWB-13",
+            "remediation": "Add a timed written review and reasoned-rejection process for individual M4 stories before the M4 pack is assembled, including an escalation route if review is withheld. Preserve the approved story criteria and the written story-acceptance basis for pro-rata calculation.",
+            "severity": "high",
+            "target_node": "legal"
+          },
+          "matched_key": "5; Schedule 1, SOWB-13 :: The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance.",
+          "origin_evidence": "absent from the current revision and no plausible re-description",
+          "rationale": "absent from the current revision and no plausible re-description",
+          "status": "Resolved"
+        },
+        {
+          "confidence": 1.0,
+          "finding": {
+            "category": "scope_drift",
+            "description": "The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+            "evidence": "Clause 2.1: 'version 1.0.0'; blueprint_version, clause 3.1 and SYN-GOVERNANCE-01-C1 specify version 1.1.0.",
+            "location": "2",
+            "remediation": "Replace version 1.0.0 in clause 2.1 with version 1.1.0 and verify that all Blueprint references use the approved identifier and version.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          "matched_key": "2 :: The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+          "origin_evidence": "absent from the current revision and no plausible re-description",
+          "rationale": "absent from the current revision and no plausible re-description",
+          "status": "Resolved"
+        },
+        {
+          "confidence": 1.0,
+          "finding": {
+            "category": "ambiguity",
+            "description": "The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+            "evidence": "Clause 3.1 assigns M2 to weeks 4–7 but adds acceptance periods before later dependent delivery weeks; schedule_basis says every milestone date is expressed in weeks from kick-off.",
+            "location": "3; schedule_basis",
+            "remediation": "Distinguish cumulative delivery-effort weeks from elapsed calendar weeks throughout clause 3.1 and schedule_basis. State how each actual milestone start and end is calculated after review or remediation periods, while retaining the fixed milestone durations and dependencies.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          "matched_key": "3; schedule_basis :: The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+          "origin_evidence": "absent from the current revision and no plausible re-description",
+          "rationale": "absent from the current revision and no plausible re-description",
+          "status": "Resolved"
+        },
+        {
+          "confidence": 1.0,
+          "finding": {
+            "category": "ambiguity",
+            "description": "The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+            "evidence": "Clause 5.5 requires both M4 acceptance and final-pack handover, and refers to deemed acceptance under clauses 5.2–5.4.",
+            "location": "5",
+            "remediation": "Specify when the final-pack review period begins if the pack is submitted before M4 acceptance, and when final deemed acceptance occurs in that case. Keep M4 acceptance and complete final-pack handover as prerequisites and preserve Final Acceptance as the sole start point.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          "matched_key": "5 :: The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+          "origin_evidence": "absent from the current revision and no plausible re-description",
+          "rationale": "absent from the current revision and no plausible re-description",
+          "status": "Resolved"
+        },
+        {
+          "confidence": 1.0,
+          "finding": {
+            "category": "commercial_risk",
+            "description": "Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+            "evidence": "Clause 4.1: 'non-cancellable third-party costs'; clause 15.3: 'non-refundable third-party costs'.",
+            "location": "4; 15",
+            "remediation": "Use the approved 'documented non-refundable third-party costs at actual cost' formulation consistently in clause 4.1 and the termination provisions.",
+            "severity": "low",
+            "target_node": "legal"
+          },
+          "matched_key": "4; 15 :: Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+          "origin_evidence": "absent from the current revision and no plausible re-description",
+          "rationale": "absent from the current revision and no plausible re-description",
+          "status": "Resolved"
+        }
+      ],
+      "fresh_audit_complete": true,
+      "material_regression": false,
+      "new_blockers": [],
+      "new_findings": [
+        "15 :: The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+        "4, 5, Schedule 2 payment_schedule :: P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+        "5, 6, 15 :: Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+        "5A :: Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+        "revision; 7 :: The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear."
+      ],
+      "persisting": [],
+      "protected_terms_intact": true,
+      "reason": "removed 5 specific defect(s); no new blockers",
+      "removed": [
+        "2 :: The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+        "3; schedule_basis :: The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+        "4; 15 :: Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+        "5 :: The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+        "5; Schedule 1, SOWB-13 :: The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance."
+      ]
+    },
+    "candidate_acceptance_status": "ACCEPTED",
+    "checked_clauses": 17,
+    "degradation_reason": "",
+    "degraded": false,
+    "dismissed": [
+      "The six payment percentages total 100% and the amounts total USD 480,000.",
+      "The liability caps are fixed and non-additive, subject to the stated exceptions.",
+      "The confirmations and agreement are expressly synthetic; no real legal approval is represented.",
+      "All cited evidence IDs appear in the supplied evidence block."
+    ],
+    "document_quality_status": "FAIL",
+    "final_audit_verdict": {
+      "audit_execution_status": "PASS",
+      "document_quality_status": "FAIL",
+      "findings_count": 5,
+      "passed": false,
+      "quality_score": 0.8
+    },
+    "findings": [
+      {
+        "category": "commercial_risk",
+        "description": "P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+        "evidence": "Clause 5.5 permits Final Acceptance by certificate; Clause 5.5A makes it the sole trigger for P6. P6's trigger says acceptance is 'after the ten-Business-Day Final Acceptance review period'.",
+        "location": "4, 5, Schedule 2 payment_schedule",
+        "remediation": "Harmonise P6 throughout the SOW and Schedule 2: expressly state whether a written certificate issued before the review deadline releases P6 immediately or only on expiry. Record any change to the protected payment terms through the prescribed synthetic written-variation process.",
+        "severity": "medium",
+        "target_node": "legal"
+      },
+      {
+        "category": "ambiguity",
+        "description": "Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+        "evidence": "Clause 5.4 states: 'Any repeated rejection is limited to the non-conformities stated in the earlier rejection.' Clause 5.5A applies the same rules to final acceptance.",
+        "location": "5A",
+        "remediation": "Amend the re-review rule to permit reasoned rejection of newly introduced defects and previously untestable affected criteria, while retaining the existing review periods and documenting any required variation.",
+        "severity": "medium",
+        "target_node": "legal"
+      },
+      {
+        "category": "commercial_risk",
+        "description": "The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+        "evidence": "Clause 15.3 caps 'the total of all invoices' at USD 480,000; Clause 15.5 requires another invoice where earned exceeds invoiced less credits.",
+        "location": "15",
+        "remediation": "Specify a consistent reconciliation treatment for credited invoices and the invoice ceiling, including how a positive balance is documented without breaching the agreed cap. Use the synthetic written-variation process if the protected commercial rule must change.",
+        "severity": "medium",
+        "target_node": "legal"
+      },
+      {
+        "category": "ambiguity",
+        "description": "Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+        "evidence": "Clauses 5, 6 and 15 use Business-Day periods; no Business Day definition appears in the supplied SOW.",
+        "location": "5, 6, 15",
+        "remediation": "Define Business Day consistently throughout the SOW, including the applicable location, weekdays and public holidays, and specify the time zone used to calculate deadlines.",
+        "severity": "medium",
+        "target_node": "legal"
+      },
+      {
+        "category": "ambiguity",
+        "description": "The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.",
+        "evidence": "SYN-COMMERCIAL-VARIATION-01-C4 says B13–B18 are applied in Revision 6; the draft has revision 5.",
+        "location": "revision; 7",
+        "remediation": "Reconcile the draft revision identifier and synthetic owner-decision record with the authorised version history, retaining prior versions and not representing the correction as a real approval.",
+        "severity": "low",
+        "target_node": "legal"
+      }
+    ],
+    "findings_complete": true,
+    "grounding_ratio": 1.0,
+    "hallucination_score": 0.0,
+    "human_approval_status": "NOT_REQUESTED",
+    "judge_grounding_estimate": 1.0,
+    "measured_grounding": 1.0,
+    "passed": false,
+    "publication_eligibility": "NOT_ELIGIBLE",
+    "quality_score": 0.8,
+    "raw_audit_verdict": {
+      "blocking_findings": 0,
+      "findings_count": 5,
+      "passed": false,
+      "quality_score": 0.69,
+      "source": "raw_structured_response"
+    },
+    "raw_quality_score": 0.69,
+    "repair_instructions": [
+      "Resolve the early-certificate P6 trigger and align all copies of the payment and acceptance terms.",
+      "Permit rejection of new remediation regressions and clarify Business-Day calculations.",
+      "Reconcile the gross-invoice cap with credit-note and additional-invoice mechanics.",
+      "Correct the revision and synthetic owner-decision trace."
+    ],
+    "summary": "All required headings and cited evidence IDs are present. The synthetic liability, service-credit, retention, sequencing and acceptance baselines are substantially reflected, but payment, acceptance and revision-control ambiguities remain.",
+    "unsupported_citations": []
+  },
+  "findings": [
+    {
+      "category": "commercial_risk",
+      "description": "P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+      "evidence": "Clause 5.5 permits Final Acceptance by certificate; Clause 5.5A makes it the sole trigger for P6. P6's trigger says acceptance is 'after the ten-Business-Day Final Acceptance review period'.",
+      "location": "4, 5, Schedule 2 payment_schedule",
+      "remediation": "Harmonise P6 throughout the SOW and Schedule 2: expressly state whether a written certificate issued before the review deadline releases P6 immediately or only on expiry. Record any change to the protected payment terms through the prescribed synthetic written-variation process.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+      "evidence": "Clause 5.4 states: 'Any repeated rejection is limited to the non-conformities stated in the earlier rejection.' Clause 5.5A applies the same rules to final acceptance.",
+      "location": "5A",
+      "remediation": "Amend the re-review rule to permit reasoned rejection of newly introduced defects and previously untestable affected criteria, while retaining the existing review periods and documenting any required variation.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+      "evidence": "Clause 15.3 caps 'the total of all invoices' at USD 480,000; Clause 15.5 requires another invoice where earned exceeds invoiced less credits.",
+      "location": "15",
+      "remediation": "Specify a consistent reconciliation treatment for credited invoices and the invoice ceiling, including how a positive balance is documented without breaching the agreed cap. Use the synthetic written-variation process if the protected commercial rule must change.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+      "evidence": "Clauses 5, 6 and 15 use Business-Day periods; no Business Day definition appears in the supplied SOW.",
+      "location": "5, 6, 15",
+      "remediation": "Define Business Day consistently throughout the SOW, including the applicable location, weekdays and public holidays, and specify the time zone used to calculate deadlines.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.",
+      "evidence": "SYN-COMMERCIAL-VARIATION-01-C4 says B13–B18 are applied in Revision 6; the draft has revision 5.",
+      "location": "revision; 7",
+      "remediation": "Reconcile the draft revision identifier and synthetic owner-decision record with the authorised version history, retaining prior versions and not representing the correction as a real approval.",
+      "severity": "low",
+      "target_node": "legal"
+    }
+  ],
+  "freeze": {
+    "audit_entry_id": "0009-freeze-audit-14a898e3385500ea",
+    "audit_id": "audit-14a898e3385500ea",
+    "audit_ordinal": 1,
+    "audit_role": "primary",
+    "blueprint_sha256": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+    "budget": {
+      "approved_budget_usd": 24.0,
+      "fits_phase516_authorisation": true,
+      "matches_expected_continuation_cap": true,
+      "phase516_authorisation_cap_usd": 3.0,
+      "phase516_authorisation_remaining_before_usd": 3.0,
+      "phase_cap_usd": 5.0,
+      "phase_remaining_before_usd": 3.825439,
+      "phase_spent_before_usd": 1.174561,
+      "total_approved_remaining_before_usd": 9.066042,
+      "total_approved_spent_before_usd": 14.933958,
+      "worst_case_fits": true
+    },
+    "clarification_closures_file_sha256": "253b48cd198606a19d9e9323b525051e83238c45a9d0c6c11449804cf6c2235d",
+    "commercial_terms_file_sha256": "84611f84f1c1d880f432c69e45be200d8bf054b3247365001704d0f7029d9623",
+    "critic_prompt_sha256": "8f342751b963429b2f924cb0045524ae1b4d23643f487a905a27fab6298580e7",
+    "critic_request_sha256": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+    "deterministic_checks_file_sha256": "3a9f0a0953f402a85955ce96ede44b84a023031cf315bae861f5e114a2b9ea64",
+    "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea",
+    "document_sha256": "51fbc44679668dd8b21e062a66a2b42cc6653c321daa280203032c52cd2efae0",
+    "evidence_block_sha256": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+    "files": {
+      "blueprint.json": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+      "business-brief.json": "98e553297604f93dca2ce22902849e8be1bca3a16ad6800c75dfb8b36f6eb320",
+      "clarification-closures.json": "253b48cd198606a19d9e9323b525051e83238c45a9d0c6c11449804cf6c2235d",
+      "commercial-terms.json": "84611f84f1c1d880f432c69e45be200d8bf054b3247365001704d0f7029d9623",
+      "controlled-live-config.json": "b638ce2227956ac6e23f4ca3d52fa155300eade6cfb16420daed47afd795558e",
+      "critic-request.json": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+      "deterministic-checks.json": "3a9f0a0953f402a85955ce96ede44b84a023031cf315bae861f5e114a2b9ea64",
+      "evidence-block.txt": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+      "input-document.json": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+      "input-pdf.pdf": "3d7bde5c114d537bb3ab307be6b107a42656deabc86194c216c09b28937c9427",
+      "jira-notion-test-plan.json": "b5374c98f886ebd7338618ab40ac1061c187d24c7bda9fbb9f8a1d57c6cb78ee",
+      "owner-decisions.json": "9448f4fafcb3145e0bb59e62f7bff008533223cb614130c1307254fe4a5faa3b",
+      "revision-5-to-6-diff.json": "3080413261f4610796904a64fe25a50fdbfcf8274e9179bfd6eeaaea6299d6f8",
+      "semantic-support-matrix.json": "ad751ff4bfd9d24de608bc0e4dc266319364ec9127d8f425707c7ea55e4ae64c",
+      "synthetic-confirmations.json": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+      "synthetic-evidence-sources.json": "91dad200c66bf0cf5fa1aad18e84544140f685b6b365bcd36d9fcc355916eb4a",
+      "technical-blueprint.json": "3580128a59ee752f215a6372853f8da3cd8b3ca1595cee840365c9b4fd418cdf",
+      "template-rules.json": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0"
+    },
+    "generated_at_utc": "2026-12-26T14:12:48.532937+00:00",
+    "immutable": true,
+    "input_document_file_sha256": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+    "input_pdf": {
+      "bytes": 69590,
+      "consistency": {
+        "checks": [
+          {
+            "detail": "all clause headings and bodies present",
+            "name": "clauses_present",
+            "ok": true
+          },
+          {
+            "detail": "all structured fields present",
+            "name": "structured_fields_present",
+            "ok": true
+          },
+          {
+            "detail": "all compliance notes and assumptions present",
+            "name": "notes_present",
+            "ok": true
+          },
+          {
+            "detail": "all payment names, triggers and percentages present",
+            "name": "payment_schedule_present",
+            "ok": true
+          },
+          {
+            "detail": "all 2 attached schedule(s) present with every leaf value",
+            "name": "attached_schedules_present",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "pdf_characters": 79309,
+        "schedules_checked": 2
+      },
+      "contains_schedule_1": true,
+      "contains_schedule_2": true,
+      "pages": 23,
+      "path": "docs/fin-509/phase5.16-revision-6-input.pdf",
+      "sha256": "3d7bde5c114d537bb3ab307be6b107a42656deabc86194c216c09b28937c9427"
+    },
+    "input_pdf_file_sha256": "3d7bde5c114d537bb3ab307be6b107a42656deabc86194c216c09b28937c9427",
+    "input_tokens_estimate": 46353,
+    "max_output_tokens": 12000,
+    "model": "gpt-6.1-terra",
+    "owner_decisions_file_sha256": "9448f4fafcb3145e0bb59e62f7bff008533223cb614130c1307254fe4a5faa3b",
+    "paid_calls_made_before_freeze": 0,
+    "phase": "5.16C",
+    "provenance_path": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/provenance.json",
+    "provider": "openai",
+    "revision_5_to_6_diff_file_sha256": "3080413261f4610796904a64fe25a50fdbfcf8274e9179bfd6eeaaea6299d6f8",
+    "semantic_matrix_file_sha256": "ad751ff4bfd9d24de608bc0e4dc266319364ec9127d8f425707c7ea55e4ae64c",
+    "snapshot_digest": "81da638331ae173e852d3d8ecaef7f86a2611d6df2dde93a9f524a587f89b856",
+    "technical_blueprint_file_sha256": "3580128a59ee752f215a6372853f8da3cd8b3ca1595cee840365c9b4fd418cdf",
+    "template_rules_sha256": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0",
+    "worst_case_usd": 0.235882
+  },
+  "freeze_entry_id": "0009-freeze-audit-14a898e3385500ea",
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "NOT_REQUESTED",
+  "identifier": "8f342751b963429b2f924cb0045524ae1b4d23643f487a905a27fab6298580e7",
+  "phase516_remaining_after_usd": 2.945469,
+  "publication_eligibility": "NOT_ELIGIBLE",
+  "quality_score": 0.8,
+  "raw_quality_score": 0.69,
+  "raw_response_text": "{\n  \"passed\": false,\n  \"quality_score\": 0.69,\n  \"hallucination_score\": 0.0,\n  \"grounding_ratio\": 1.0,\n  \"summary\": \"All required headings and cited evidence IDs are present. The synthetic liability, service-credit, retention, sequencing and acceptance baselines are substantially reflected, but payment, acceptance and revision-control ambiguities remain.\",\n  \"findings\": [\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"medium\",\n      \"location\": \"4.2(f), 5.5–5.6, Schedule 2 payment_schedule\",\n      \"description\": \"P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.\",\n      \"evidence\": \"Clause 5.5 permits Final Acceptance by certificate; Clause 5.5A makes it the sole trigger for P6. P6's trigger says acceptance is 'after the ten-Business-Day Final Acceptance review period'.\",\n      \"remediation\": \"Harmonise P6 throughout the SOW and Schedule 2: expressly state whether a written certificate issued before the review deadline releases P6 immediately or only on expiry. Record any change to the protected payment terms through the prescribed synthetic written-variation process.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"medium\",\n      \"location\": \"5.4–5.5A\",\n      \"description\": \"Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.\",\n      \"evidence\": \"Clause 5.4 states: 'Any repeated rejection is limited to the non-conformities stated in the earlier rejection.' Clause 5.5A applies the same rules to final acceptance.\",\n      \"remediation\": \"Amend the re-review rule to permit reasoned rejection of newly introduced defects and previously untestable affected criteria, while retaining the existing review periods and documenting any required variation.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"medium\",\n      \"location\": \"15.3–15.5\",\n      \"description\": \"The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.\",\n      \"evidence\": \"Clause 15.3 caps 'the total of all invoices' at USD 480,000; Clause 15.5 requires another invoice where earned exceeds invoiced less credits.\",\n      \"remediation\": \"Specify a consistent reconciliation treatment for credited invoices and the invoice ceiling, including how a positive balance is documented without breaching the agreed cap. Use the synthetic written-variation process if the protected commercial rule must change.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"medium\",\n      \"location\": \"5, 6, 15\",\n      \"description\": \"Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.\",\n      \"evidence\": \"Clauses 5, 6 and 15 use Business-Day periods; no Business Day definition appears in the supplied SOW.\",\n      \"remediation\": \"Define Business Day consistently throughout the SOW, including the applicable location, weekdays and public holidays, and specify the time zone used to calculate deadlines.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"low\",\n      \"location\": \"revision; 7\",\n      \"description\": \"The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.\",\n      \"evidence\": \"SYN-COMMERCIAL-VARIATION-01-C4 says B13–B18 are applied in Revision 6; the draft has revision 5.\",\n      \"remediation\": \"Reconcile the draft revision identifier and synthetic owner-decision record with the authorised version history, retaining prior versions and not representing the correction as a real approval.\",\n      \"target_node\": \"legal\"\n    }\n  ],\n  \"degraded\": false,\n  \"degradation_reason\": \"\",\n  \"checked_clauses\": 17,\n  \"unsupported_citations\": [],\n  \"dismissed\": [\n    \"The six payment percentages total 100% and the amounts total USD 480,000.\",\n    \"The liability caps are fixed and non-additive, subject to the stated exceptions.\",\n    \"The confirmations and agreement are expressly synthetic; no real legal approval is represented.\",\n    \"All cited evidence IDs appear in the supplied evidence block.\"\n  ],\n  \"repair_instructions\": [\n    \"Resolve the early-certificate P6 trigger and align all copies of the payment and acceptance terms.\",\n    \"Permit rejection of new remediation regressions and clarify Business-Day calculations.\",\n    \"Reconcile the gross-invoice cap with credit-note and additional-invoice mechanics.\",\n    \"Correct the revision and synthetic owner-decision trace.\"\n  ],\n  \"attempt\": 5\n}",
+  "snapshot_digest": "81da638331ae173e852d3d8ecaef7f86a2611d6df2dde93a9f524a587f89b856",
+  "spent_usd": 0.054531
+}

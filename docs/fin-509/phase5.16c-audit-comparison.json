@@ -1,0 +1,237 @@
+{
+  "all_issues": [
+    "acceptance_pack_statement",
+    "business_day_definition",
+    "gdpr_principles_evidence",
+    "invoice_cap_reconciliation",
+    "p6_review_timing",
+    "repeat_rejection_scope",
+    "revision_traceability"
+  ],
+  "audit_id": "audit-14a898e3385500ea",
+  "common_issues_all_three": [
+    "p6_review_timing",
+    "revision_traceability"
+  ],
+  "contradiction_note": "All three audits agree: audit execution PASS, document quality FAIL, Candidate Acceptance ACCEPTED, human approval NOT_REQUESTED and publication NOT_ELIGIBLE. Finding counts and raw scores vary; that is coverage variation, not a contradictory verdict.",
+  "contradictory_conclusions": false,
+  "diagnostic_ordinals": [
+    2,
+    3
+  ],
+  "document_sha256": "51fbc44679668dd8b21e062a66a2b42cc6653c321daa280203032c52cd2efae0",
+  "external_writes": 0,
+  "frozen_revision": 6,
+  "literal_normalised_sets": {
+    "1": [
+      "15 :: the cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits if earlier gross invoices approach the cap and are subsequently credited a required additional invoice can exceed the gross invoice cap even though the net amount remains below usd 480 000",
+      "4 5 schedule 2 payment schedule :: p6 is described as payable after the ten business day review period while a final acceptance certificate may be issued earlier and final acceptance is stated to be the sole trigger for releasing p6 the parties could dispute whether early written acceptance releases p6 immediately or only after the review period expires",
+      "5 6 15 :: business day is used to determine acceptance escalation restoration and reconciliation deadlines but is not defined different views of applicable public holidays could change the date of deemed acceptance payment release or a missed service deadline",
+      "5a :: repeated rejection is restricted to previously stated non conformities without an exception for new defects introduced by remediation a supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression",
+      "revision 7 :: the draft identifies itself as revision 5 and states that b13 b18 are applied in this revision while the cited variation record describes those decisions as applied in revision 6 this makes the exact revision decision trail unclear"
+    ],
+    "2": [
+      "4 5a and schedule 2 :: p6 is described as following a final acceptance certificate or deemed acceptance after the ten business day review period while final acceptance can occur upon a certificate issued during that period and is stated to release p6 the parties could dispute whether an early certificate releases payment immediately or only after the period expires",
+      "5 and schedule 1 sowb 13 :: the acceptance pack contents do not expressly require the pack to state that no real approval or external write has occurred a pack could satisfy the listed contents without making both statements contrary to the approved business brief",
+      "5a :: a repeated rejection is limited to previously stated non conformities including on final pack re review a supplier could argue that a serious defect introduced by remediation cannot be rejected leading to acceptance of a non conforming resubmission",
+      "revision clause 7 and syn commercial variation 01 c4 :: the draft identifies itself as revision 5 and says decisions b13 b18 are applied in this revision while the cited variation record associates their application with revision 6 this weakens traceability for approval of the exact final revision"
+    ],
+    "3": [
+      "10 :: the clause states that gdpr principles are implemented through three listed controls the cited synthetic dpo record describes those test controls but does not substantiate implementation of all gdpr principles or a real compliance conclusion",
+      "4 5 schedule 2 p6 :: p6 is described as following a final acceptance certificate or deemed acceptance after the ten business day review period while clause 5 permits a certificate during that period and says final acceptance alone releases p6 the parties could disagree whether an early certificate releases p6 immediately or only after the period expires",
+      "revision clause 7 :: the draft identifies itself as revision 5 and says decisions b13 b18 are applied in this revision while the cited variation record identifies their application in revision 6 this creates uncertainty about the exact revision to which the synthetic decision history applies"
+    ]
+  },
+  "normalised_issue_sets": {
+    "1": [
+      "business_day_definition",
+      "invoice_cap_reconciliation",
+      "p6_review_timing",
+      "repeat_rejection_scope",
+      "revision_traceability"
+    ],
+    "2": [
+      "acceptance_pack_statement",
+      "p6_review_timing",
+      "repeat_rejection_scope",
+      "revision_traceability"
+    ],
+    "3": [
+      "gdpr_principles_evidence",
+      "p6_review_timing",
+      "revision_traceability"
+    ]
+  },
+  "open_clarifications_after_audits": 5,
+  "pairwise_jaccard_literal_finding_sets": {
+    "1-2": 0.0,
+    "1-3": 0.0,
+    "2-3": 0.0
+  },
+  "pairwise_jaccard_normalised_issue_sets": {
+    "1-2": 0.5,
+    "1-3": 0.333333,
+    "2-3": 0.4
+  },
+  "per_audit": {
+    "1": {
+      "audit_execution_status": "PASS",
+      "blocking": 0,
+      "candidate_acceptance_status": "ACCEPTED",
+      "completion_tokens": 2758,
+      "cost_usd": 0.054531,
+      "document_quality_status": "FAIL",
+      "findings": 5,
+      "grounding_ratio": 1.0,
+      "human_approval_status": "NOT_REQUESTED",
+      "passed": false,
+      "prompt_tokens": 40741,
+      "publication_eligibility": "NOT_ELIGIBLE",
+      "quality_score": 0.8,
+      "raw_quality_score": 0.69
+    },
+    "2": {
+      "audit_execution_status": "PASS",
+      "blocking": 0,
+      "candidate_acceptance_status": "ACCEPTED",
+      "completion_tokens": 2671,
+      "cost_usd": 0.015395,
+      "document_quality_status": "FAIL",
+      "findings": 4,
+      "grounding_ratio": 1.0,
+      "human_approval_status": "NOT_REQUESTED",
+      "passed": false,
+      "prompt_tokens": 40741,
+      "publication_eligibility": "NOT_ELIGIBLE",
+      "quality_score": 0.8,
+      "raw_quality_score": 0.7
+    },
+    "3": {
+      "audit_execution_status": "PASS",
+      "blocking": 0,
+      "candidate_acceptance_status": "ACCEPTED",
+      "completion_tokens": 2369,
+      "cost_usd": 0.013885,
+      "document_quality_status": "FAIL",
+      "findings": 3,
+      "grounding_ratio": 1.0,
+      "human_approval_status": "NOT_REQUESTED",
+      "passed": false,
+      "prompt_tokens": 40741,
+      "publication_eligibility": "NOT_ELIGIBLE",
+      "quality_score": 0.85,
+      "raw_quality_score": 0.8
+    }
+  },
+  "phase": "5.16C",
+  "possible_false_positives": {
+    "acceptance_pack_statement": "Medium: synthetic confirmations and the TEST ONLY notice may already convey the intent.",
+    "business_day_definition": "Low: German Business Day could be implied, but the SOW defines none.",
+    "gdpr_principles_evidence": "Medium: the SOW is synthetic and the evidence supports the controls, not a real compliance conclusion.",
+    "invoice_cap_reconciliation": "Low: valid gross-vs-net reconciliation edge case.",
+    "p6_review_timing": "Low: a drafting ambiguity, not a missing commercial term.",
+    "repeat_rejection_scope": "Low: the anti-goalpost rule may have been intended; an exception for regressions is missing.",
+    "revision_traceability": "Medium: intentional 0-based internal field vs user-facing Revision 6; clarity issue only."
+  },
+  "previous_defect_origin": {
+    "acceptance_pack_statement": {
+      "classification": "newly_detected_existing",
+      "rationale": "The REQ-B-06 pack statement was not expressly listed in Revision 5's Clause 5.1."
+    },
+    "business_day_definition": {
+      "classification": "newly_detected_existing",
+      "rationale": "Business Day was not defined in Revision 5; B13/B16 added more uses."
+    },
+    "gdpr_principles_evidence": {
+      "classification": "newly_detected_existing",
+      "rationale": "Clause 10.2 and the DPO evidence were unchanged from Revision 5."
+    },
+    "invoice_cap_reconciliation": {
+      "classification": "newly_detected_existing",
+      "rationale": "The B8 gross-invoice cap and additional-invoice/Credit-Note interaction was present in Revision 5."
+    },
+    "p6_review_timing": {
+      "classification": "introduced_by_revision_6",
+      "rationale": "Clause 5.5 already allowed a final acceptance certificate before the end of a review period; Revision 6's new P6 trigger added the 'after the ten-Business-Day Final Acceptance review period' wording and created the apparent conflict."
+    },
+    "repeat_rejection_scope": {
+      "classification": "newly_detected_existing",
+      "rationale": "Clause 5.4's repeated-rejection limitation was present in Revision 5."
+    },
+    "revision_traceability": {
+      "classification": "newly_detected_existing",
+      "rationale": "The 0-based document revision field and user-facing revision label pattern was present before Revision 6; the new 'Revision 6' evidence text amplified it."
+    }
+  },
+  "primary_ordinal": 1,
+  "primary_outcome": {
+    "finding": "Primary audit execution PASS but document quality FAIL with five active findings (zero blocking); Candidate Acceptance ACCEPTED relative to Revision 5; Revision 6 persisted rejected.",
+    "outcome": "rejected",
+    "primary_ok": false,
+    "revision_status": "rejected"
+  },
+  "semantic_overlap": [
+    {
+      "issue": "p6_review_timing",
+      "mean_pairwise_jaccard": 0.602053,
+      "pairwise_description_token_jaccard": {
+        "1-2": 0.612245,
+        "1-3": 0.52,
+        "2-3": 0.673913
+      }
+    },
+    {
+      "issue": "revision_traceability",
+      "mean_pairwise_jaccard": 0.553455,
+      "pairwise_description_token_jaccard": {
+        "1-2": 0.525,
+        "1-3": 0.55,
+        "2-3": 0.585366
+      }
+    }
+  ],
+  "severity_agreement": [
+    {
+      "categories": {
+        "1": "commercial_risk",
+        "2": "ambiguity",
+        "3": "ambiguity"
+      },
+      "category_agrees": false,
+      "issue": "p6_review_timing",
+      "severities": {
+        "1": "medium",
+        "2": "medium",
+        "3": "medium"
+      },
+      "severity_agrees": true
+    },
+    {
+      "categories": {
+        "1": "ambiguity",
+        "2": "ambiguity",
+        "3": "ambiguity"
+      },
+      "category_agrees": true,
+      "issue": "revision_traceability",
+      "severities": {
+        "1": "low",
+        "2": "low",
+        "3": "low"
+      },
+      "severity_agrees": true
+    }
+  ],
+  "unique_issues": {
+    "1": [
+      "business_day_definition",
+      "invoice_cap_reconciliation"
+    ],
+    "2": [
+      "acceptance_pack_statement"
+    ],
+    "3": [
+      "gdpr_principles_evidence"
+    ]
+  }
+}

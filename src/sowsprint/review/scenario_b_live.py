@@ -73,7 +73,7 @@ from ..review.scenario_b_fixtures import (
     SYNTHETIC_MARKER,
     canonical_digest,
 )
-from ..review.scenario_b_rules import owner_decisions_5_15
+from ..review.scenario_b_rules import owner_decisions_5_15, owner_decisions_5_16
 from ..telemetry.pricing import SHADOW_PRICE, lookup
 from ..telemetry.tracker import estimate_tokens
 
@@ -349,6 +349,36 @@ def _binding_rules() -> str:
             "  substantive SOW clauses, Schedule 1, then the fixed Blueprint. Keep 99.0%",
             "  availability, 30-day hypercare, 90-day warranty, no monetary service credits and one",
             "  Final Acceptance start point.",
+            "B13 — Individual story acceptance (M4): before the SOWB-13 acceptance pack, SOWB-10,",
+            "  SOWB-11 and SOWB-12 are individually accepted through a five-Business-Day review,",
+            "  reasoned rejection, ten-Business-Day correction, five-Business-Day re-review and",
+            "  two-Business-Day escalation to an authorised Customer representative; deemed",
+            "  acceptance is solely for the SOWB-13 prerequisite and forming the M4 pack and is not",
+            "  M4 acceptance, Final Acceptance, payment authorisation or financial confirmation of",
+            "  story points. Pro-rata counts only story points accepted by the Customer in writing.",
+            "  SOWB-13 is accepted with M4 and needs no preliminary acceptance; SOWB-1 to SOWB-9",
+            "  are confirmed by prior milestone acceptance; record story ID and timestamp.",
+            "B14 — Use exactly 'Documented non-refundable third-party costs at actual cost.' in",
+            "  Clause 4.1, Clause 15.3, Schedule 2, structured fields, evidence and PDF; no double",
+            "  recovery and no amount above USD 480,000.",
+            "B15 — All current Blueprint references use SOWB-BLUEPRINT-001 version 1.2.0 from one",
+            "  version source, including Clause 2.1, free text, appendices, executive summary, PDF,",
+            "  Word and the Jira/Notion plan; historical documents are not overwritten.",
+            "B16 — Delivery weeks 1-3, 4-7, 8-12 and 13-16 are sequential work weeks; M1 starts at",
+            "  kick-off; each dependent milestone starts only after completion of work and",
+            "  acceptance, including deemed acceptance, of the prior milestone; acceptance,",
+            "  correction and re-review periods are automatically included and extend calendar",
+            "  duration only beyond the work period; parallel activities are not double-counted;",
+            "  other schedule changes use Clause 7.",
+            "B17 — The ten-Business-Day Final Acceptance review period shall commence on the later",
+            "  of the acceptance of Milestone M4, including deemed acceptance, and the delivery of",
+            "  the complete Final Acceptance Pack; an earlier current complete pack remains valid;",
+            "  without reasoned rejection or written acceptance, Final deemed acceptance occurs;",
+            "  Final Acceptance is the sole trigger for Hypercare, Warranty and P6.",
+            "B18 — An isolated time simulation may verify retention-period expiry, mandatory",
+            "  deletion, temporary archiving and deletion-event logging before M4 acceptance; it",
+            "  must not change actual retention periods, delete working data or create Final",
+            "  Acceptance; keep 90/30 calendar days and mandatory final deletion.",
             "The synthetic confirmations are test fixtures, not real legal opinions or approvals.",
             "This is TEST ONLY: no external write, no real Jira/Notion object, no approval, no",
             "publication and no provisioning.",
@@ -432,6 +462,16 @@ def build_audit_context(live_inputs: dict[str, Any]) -> str:
             "  reconciliation applies the B8 positive/zero/negative balance rules;",
             "- retention, Severity 1 classification, precedence and the one-start-point position",
             "  follow the B9 structured parameters;",
+            "- individual story acceptance for SOWB-10 to SOWB-12 follows B13, including its",
+            "  limited deemed acceptance and written-only pro-rata confirmation;",
+            "- third-party costs use the exact B14 'Documented non-refundable third-party costs at",
+            "  actual cost.' wording with no double recovery and within USD 480,000;",
+            "- every current Blueprint reference uses the one current version source (B15);",
+            "- delivery weeks, calendar review-period arithmetic and schedule changes follow B16;",
+            "- the Final Acceptance review starts on the later of M4 acceptance and delivery of",
+            "  the complete Final Acceptance Pack, with final deemed acceptance (B17);",
+            "- retention-period expiry uses the B18 isolated time simulation without changing",
+            "  actual retention, deleting working data or creating Final Acceptance;",
             "- each citation substantively supports the statement in its clause; an existing but",
             "  irrelevant evidence id is not substantiation.",
             "The synthetic confirmations are test fixtures, not real legal opinions or approvals.",
@@ -943,6 +983,109 @@ def _live_pdf_text(document: dict[str, Any]) -> str:
         return "\n".join(page.extract_text() or "" for page in reader.pages)
 
 
+def word_surface_text(document: dict[str, Any]) -> str:
+    """Render the active SOW content to an in-memory Word document and return its text.
+
+    This is the Word surface checked for Blueprint-version consistency. It does not create a
+    published deliverable and makes no external call.
+    """
+    try:
+        from docx import Document
+    except ImportError:  # pragma: no cover - python-docx is a project dependency
+        return "\n".join(str(item) for item in _all_document_strings(document))
+    word = Document()
+    word.add_heading(str(document.get("title") or "Scenario B SOW"), level=0)
+    word.add_paragraph(f"Revision: {document.get('revision')}")
+    for key in (
+        "client_name",
+        "vendor_name",
+        "effective_date",
+        "governing_law",
+        "blueprint_id",
+        "blueprint_version",
+        "blueprint_sha256",
+    ):
+        word.add_paragraph(f"{key}: {document.get(key)}")
+    word.add_heading("Executive summary", level=1)
+    word.add_paragraph(str(document.get("executive_summary") or ""))
+    for heading, key in (
+        ("Acceptance process", "acceptance_process"),
+        ("Schedule basis", "schedule_basis"),
+        ("Change control", "change_control"),
+        ("Termination", "termination"),
+        ("Data protection", "data_protection"),
+        ("Intellectual property", "intellectual_property"),
+    ):
+        word.add_heading(heading, level=1)
+        word.add_paragraph(str(document.get(key) or ""))
+    word.add_heading("Assumptions and dependencies", level=1)
+    for item in document.get("assumptions_and_dependencies") or []:
+        word.add_paragraph(str(item), style="List Bullet")
+    word.add_heading("Compliance notes", level=1)
+    for item in document.get("compliance_notes") or []:
+        word.add_paragraph(str(item), style="List Bullet")
+    for clause in document.get("clauses") or []:
+        word.add_heading(f"{clause.get('number')} {clause.get('heading')}", level=1)
+        word.add_paragraph(str(clause.get("body") or ""))
+    word.add_heading("Payment schedule", level=1)
+    for payment in document.get("payment_schedule") or []:
+        word.add_paragraph(
+            f"{payment.get('name')} — {payment.get('percentage')}% — "
+            f"USD {payment.get('amount_usd')} — {payment.get('trigger')}"
+        )
+    for schedule in document.get("schedules") or []:
+        word.add_heading(f"Schedule {schedule.get('schedule')}", level=1)
+        word.add_paragraph(_json_block(schedule))
+    return "\n".join(paragraph.text for paragraph in word.paragraphs)
+
+
+def _all_document_strings(value: Any) -> list[str]:
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [text for item in value.values() for text in _all_document_strings(item)]
+    if isinstance(value, list):
+        return [text for item in value for text in _all_document_strings(item)]
+    return []
+
+
+def phase516_checks(
+    document: dict[str, Any],
+    live_inputs: dict[str, Any],
+    *,
+    pdf_text: str | None = None,
+    word_text: str | None = None,
+    plan_text: str | None = None,
+    evidence_text: str | None = None,
+) -> dict[str, Any]:
+    """Run the Phase 5.16B deterministic checks against the approved live inputs."""
+    from .scenario_b_rules import advanced_deterministic_checks_516
+
+    commercial = live_inputs.get("commercial") or {}
+    if not owner_decisions_5_16(commercial):
+        return {"ok": True, "checks": {}, "applicable": False}
+    if plan_text is None:
+        plan_text = json.dumps(
+            live_inputs.get("test_plan") or {}, sort_keys=True, ensure_ascii=False, default=str
+        )
+    if word_text is None:
+        word_text = word_surface_text(document)
+    if evidence_text is None:
+        evidence_text = build_evidence(live_inputs)[0]
+    result = advanced_deterministic_checks_516(
+        document,
+        commercial,
+        blueprint_fixture=live_inputs.get("blueprint_fixture"),
+        manifest=live_inputs.get("manifest"),
+        evidence_text=evidence_text,
+        pdf_text=pdf_text,
+        word_text=word_text,
+        plan_text=plan_text,
+    )
+    result["applicable"] = True
+    return result
+
+
 def validate_live_document(
     document: dict[str, Any], live_inputs: dict[str, Any]
 ) -> dict[str, Any]:
@@ -1038,6 +1181,12 @@ def validate_live_document(
         pdf_text=pdf_text,
     )
     errors.extend(f"SOW consistency: {finding['description']}" for finding in consistency)
+    phase516 = phase516_checks(data, live_inputs, pdf_text=pdf_text)
+    for check_name, check in (phase516.get("checks") or {}).items():
+        for finding in check.get("findings") or []:
+            errors.append(
+                f"SOW {check_name}: {finding.get('description')}"
+            )
     headings = [
         {"number": str(entry["number"]), "heading": str(entry["heading"])}
         for entry in (matrix.get("clauses") or [])
@@ -1073,6 +1222,7 @@ def validate_live_document(
         "errors": errors,
         "semantic": semantic,
         "consistency": consistency,
+        "phase516_checks": phase516,
         "blueprint_findings": blueprint_findings,
         "schedule_findings": schedule_findings,
     }
@@ -1294,6 +1444,57 @@ def merge_scenario_b_checks(
             }
         )
 
+    phase516 = (
+        phase516_checks(
+            document,
+            live_inputs,
+            pdf_text=_live_pdf_text(document),
+        )
+        if owner_decisions_5_16(live_inputs.get("commercial") or {})
+        else {"ok": True, "checks": {}, "applicable": False}
+    )
+    phase516_findings: list[dict[str, Any]] = []
+    for check_name, check in (phase516.get("checks") or {}).items():
+        for item in check.get("findings") or []:
+            key = (
+                FindingCategory.COMMERCIAL_RISK.value,
+                str(item.get("location")),
+                str(item.get("description")),
+            )
+            if key in known:
+                continue
+            finding = CriticFinding(
+                category=FindingCategory.COMMERCIAL_RISK,
+                severity=Severity.HIGH,
+                location=str(item.get("location")),
+                description=str(item.get("description")),
+                evidence=f"Deterministic Scenario B Phase 5.16 check: {check_name}.",
+                remediation=str(item.get("remediation")),
+            )
+            report.findings.append(finding)
+            known.add(key)
+            phase516_findings.append(
+                {
+                    "category": finding.category.value,
+                    "severity": finding.severity.value,
+                    "location": finding.location,
+                    "description": finding.description,
+                    "remediation": finding.remediation,
+                    "check": check_name,
+                }
+            )
+
+    deterministic_checks.append(
+        {
+            "name": "scenario_b_phase516_checks",
+            "status": "completed",
+            "findings": phase516_findings,
+            "added": len(phase516_findings),
+            "error": "",
+            "checks": phase516.get("checks") or {},
+            "applicable": bool(phase516.get("applicable")),
+        }
+    )
     deterministic_checks.append(
         {
             "name": "scenario_b_semantic_support",

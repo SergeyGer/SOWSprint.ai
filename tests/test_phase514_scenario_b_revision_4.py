@@ -66,9 +66,9 @@ def _findings_for(document: dict) -> list[dict]:
 
 
 def test_commercial_record_5_14b_1_carries_the_approved_exact_ip_text_and_preserves_history() -> None:
-    # Phase 5.15A advanced the active record to 5.15A-1; the 5.14B-1 record is preserved
-    # byte-for-byte in the archive and this historical assertions still apply to it.
-    assert sb.load_scenario_b()["commercial"]["commercial_record_version"] == "5.15A-1"
+    # Later phases advanced the active record; the 5.14B-1 record is preserved
+    # byte-for-byte in the archive and this historical assertion still applies to it.
+    assert sb.load_scenario_b()["commercial"]["commercial_record_version"] == "5.16A-1"
     commercial = sb._read_json(
         sb.scenario_b_dir() / "archive", "commercial-terms-v5.14B-1.json"
     )
@@ -602,8 +602,8 @@ def test_revision_4_is_persisted_rejected_with_parent_revision_3(
     run = store.get_run(sb.LIVE_RUN_ID)
     assert run is not None
     assert run.status == "failed"
-    # Phase 5.15D later advanced the run to Revision 5; the Revision 4 row above is unchanged.
-    assert run.current_version == 5
+    # Later phases advanced the run; the Revision 4 row above is unchanged.
+    assert run.current_version == 6
 
 
 def test_the_single_phase_5_14d_call_cost_and_budget_are_recorded() -> None:
@@ -635,10 +635,15 @@ def test_the_single_phase_5_14d_call_cost_and_budget_are_recorded() -> None:
         assert ledger["total_approved_remaining_usd"] == pytest.approx(9.117578)
     else:
         assert attempts[4]["phase"] == "5.15D"
-        assert ledger["spent_usd"] == pytest.approx(1.174561)
-        assert ledger["remaining_usd"] == pytest.approx(3.825439)
-        assert ledger["total_approved_spent_usd"] == pytest.approx(14.933958)
-        assert ledger["total_approved_remaining_usd"] == pytest.approx(9.066042)
+        assert [item.get("phase") for item in attempts[5:]] == [
+            "5.16C",
+            "5.16C",
+            "5.16C",
+        ]
+        assert ledger["spent_usd"] == pytest.approx(1.258372)
+        assert ledger["remaining_usd"] == pytest.approx(3.741628)
+        assert ledger["total_approved_spent_usd"] == pytest.approx(15.017769)
+        assert ledger["total_approved_remaining_usd"] == pytest.approx(8.982231)
     # Historical attempts 1-3 are unchanged and still precede the new row.
     assert [item["attempt_label"].split("-")[0] for item in attempts[:3]] == [
         "phase512b",

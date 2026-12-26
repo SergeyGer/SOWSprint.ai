@@ -3,15 +3,24 @@
 from __future__ import annotations
 
 import copy
+import json
 import socket
 import sqlite3
+from pathlib import Path
 
 from sowsprint.review import scenario_b as sb
 from sowsprint.review import scenario_b_live as sbl
 
+ROOT = Path(__file__).resolve().parents[1]
+REVISION_6_CANDIDATE = ROOT / "docs" / "fin-509" / "phase5.16b-revision-6-candidate.json"
+
 
 def _inputs() -> dict:
     return sbl.load_live_inputs()
+
+
+def _approved_revision_6_document() -> dict:
+    return json.loads(REVISION_6_CANDIDATE.read_text(encoding="utf-8"))["document"]
 
 
 def test_live_input_loader_returns_only_approved_inputs() -> None:
@@ -97,13 +106,30 @@ def test_estimated_worst_case_fits_the_authorised_phase_cap() -> None:
 
 
 def test_live_deterministic_validator_accepts_the_approved_offline_sow_shape() -> None:
+    """The current approved shape passes; the pre-B13-B18 historical shape does not.
+
+    Revision 6 is the current approved deterministic Scenario B shape after B13-B18 and
+    Revision 6. The old offline candidate (Revision 2) is retained as history and must
+    now be rejected for the mandatory procedures/versions added by the new rules.
+    """
     inputs = _inputs()
-    scenario = sb.load_scenario_b()
-    candidate = scenario["candidate_artifact"]["document"]
+    candidate = _approved_revision_6_document()
     report = sbl.validate_live_document(candidate, inputs)
     assert report["ok"], report["errors"]
     assert report["semantic"]["ok"] is True
     assert report["consistency"] == []
+
+    historical = sb.load_scenario_b()["candidate_artifact"]["document"]
+    historical_report = sbl.validate_live_document(historical, inputs)
+    assert historical_report["ok"] is False
+    assert any(
+        "mandatory_prerequisite_procedures" in error
+        for error in historical_report["errors"]
+    )
+    assert any(
+        "blueprint_reference_consistency" in error
+        for error in historical_report["errors"]
+    )
 
     tampered = copy.deepcopy(candidate)
     clause8 = next(clause for clause in tampered["clauses"] if clause["number"] == "8")
@@ -211,19 +237,48 @@ def test_generation_retry_plus_no_retry_repairs_still_fits_the_phase_cap() -> No
 
 def test_pruning_removes_only_irrelevant_citations_and_restores_semantic_pass() -> None:
     inputs = _inputs()
-    scenario = sb.load_scenario_b()
-    document = copy.deepcopy(scenario["candidate_artifact"]["document"])
-    clause8 = next(clause for clause in document["clauses"] if clause["number"] == "8")
-    clause8["citations"] = [*clause8["citations"], "SYN-LIABILITY-CAP-01-C1"]
-    assert sbl.validate_live_document(document, inputs)["ok"] is False
+    document = copy.deepcopy(_approved_revision_6_document())
+    original_clause8 = next(
+        clause for clause in document["clauses"] if clause["number"] == "8"
+    )
+    original_citations = list(original_clause8["citations"])
+    original_clause8["citations"] = [
+        *original_clause8["citations"],
+        "SYN-LIABILITY-CAP-01-C1",
+    ]
+    rejected = sbl.validate_live_document(document, inputs)
+    assert rejected["ok"] is False
+    assert any(
+        "existing but substantively irrelevant evidence" in error
+        and "SYN-LIABILITY-CAP-01-C1" in error
+        for error in rejected["errors"]
+    )
     pruned, removed = sbl.prune_irrelevant_citations(
         document, inputs["semantic_matrix"]
     )
     assert removed == {"8": ["SYN-LIABILITY-CAP-01-C1"]}
-    assert "SYN-LIABILITY-CAP-01-C1" not in next(
+    pruned_clause8 = next(
         clause for clause in pruned["clauses"] if clause["number"] == "8"
-    )["citations"]
-    assert sbl.validate_live_document(pruned, inputs)["ok"] is True
+    )
+    assert pruned_clause8["citations"] == original_citations
+    assert "SYN-LIABILITY-CAP-01-C1" not in pruned_clause8["citations"]
+    for clause in pruned["clauses"]:
+        if clause["number"] != "8":
+            original = next(
+                item for item in document["clauses"] if item["number"] == clause["number"]
+            )
+            assert clause["citations"] == original["citations"]
+    after_pruning = sbl.validate_live_document(pruned, inputs)
+    assert after_pruning["ok"] is True, after_pruning["errors"]
+    assert after_pruning["semantic"]["ok"] is True
+
+    # The historical pre-B13-B18 shape still fails even if a stray citation is pruned.
+    historical = sb.load_scenario_b()["candidate_artifact"]["document"]
+    assert sbl.validate_live_document(historical, inputs)["ok"] is False
+    historical_pruned, _ = sbl.prune_irrelevant_citations(
+        historical, inputs["semantic_matrix"]
+    )
+    assert sbl.validate_live_document(historical_pruned, inputs)["ok"] is False
 
 
 def test_live_schedule_carries_fixed_blueprint_story_dependencies() -> None:

@@ -1,0 +1,15 @@
+{
+  "blueprint_id": "SOWB-BLUEPRINT-001",
+  "blueprint_sha256": "d24d1e6805feca68c1c41f3c6b9fde44bc8f332f1b42e5a33c5ad118a21b4553",
+  "blueprint_version": "1.2.0",
+  "current_version_references_only": true,
+  "historical_documents_overwritten": false,
+  "phase": "5.16B",
+  "surfaces": {
+    "document": "51fbc44679668dd8b21e062a66a2b42cc6653c321daa280203032c52cd2efae0",
+    "evidence": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+    "jira_notion_plan": "8e9ca266c6b08b25275e2febed63ed5a6f44e595a8ad4a5bcbc3971ffac1da51",
+    "pdf": "cc512f7226753ffed6bcd12dbf17024b545460a9e6450989dadb3211ae370dd1",
+    "word": "b2ca37ab3dc07de7501fcd7644adfc91c0ea950932f198d030e99d3068a84c69"
+  }
+}

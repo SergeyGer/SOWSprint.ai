@@ -22,7 +22,10 @@ from .scenario_b_rules import (
     B7_EXCEPTIONS,
     B11_FINAL_RECONCILIATION_STATEMENT,
     B12_ACCEPTANCE_DEMONSTRATION_STATEMENT,
+    B14_THIRD_PARTY_COST_STATEMENT,
+    B17_FINAL_ACCEPTANCE_REVIEW_STATEMENT,
     owner_decisions_5_15,
+    owner_decisions_5_16,
 )
 
 _LIABILITY_LINE_RE = re.compile(r"^\s*-\s*Liability\s*:.*$", flags=re.IGNORECASE | re.MULTILINE)
@@ -231,11 +234,22 @@ def clause_4_body(commercial: dict[str, Any]) -> str:
     """Render Clause 4 from the single structured commercial record."""
     total = _amount(commercial.get("total_value_usd"))
     currency = str(commercial.get("currency") or "USD")
+    if owner_decisions_5_16(commercial):
+        fee_sentence = (
+            f"4.1 Fixed fee. The total fixed fee is {total}, payable in {currency}. No other "
+            "fee applies. Documented non-refundable third-party costs at actual cost. They are "
+            "reimbursable on a termination for convenience under Clause 15, are recovered once "
+            "without double recovery and count toward the USD 480,000 maximum aggregate earned "
+            "amount."
+        )
+    else:
+        fee_sentence = (
+            f"4.1 Fixed fee. The total fixed fee is {total}, payable in {currency}. No other fee "
+            "applies, except that documented non-cancellable third-party costs are reimbursed at "
+            "cost on a termination for convenience under Clause 15."
+        )
     lines = [
-        "4.1 Fixed fee. The total fixed fee is "
-        f"{total}, payable in {currency}. No other fee applies, except that documented "
-        "non-cancellable third-party costs are reimbursed at cost on a termination for "
-        "convenience under Clause 15.",
+        fee_sentence,
         "",
         "4.2 Payment schedule. The fixed fee is paid in six payments, totalling 100% "
         f"({total}):",
@@ -286,6 +300,22 @@ def clause_15_body(commercial: dict[str, Any]) -> str:
         "A late delivery of the final reconciliation statement does not extend this refund "
         "period."
     )
+    if owner_decisions_5_16(commercial):
+        third_party = B14_THIRD_PARTY_COST_STATEMENT
+        third_party_tail = (
+            " Third-party costs are recovered once, without double recovery, and count toward "
+            "the USD 480,000 maximum aggregate earned amount."
+        )
+        pro_rata_basis = "its story points accepted by the Customer in writing"
+        pro_rata_note = (
+            " Deemed acceptance for sequencing under Clause 5.1A is not written acceptance and "
+            "does not count."
+        )
+    else:
+        third_party = "documented non-refundable third-party costs at actual cost"
+        third_party_tail = "."
+        pro_rata_basis = "its accepted story points"
+        pro_rata_note = ""
     return "\n\n".join(
         [
             "15.1 Termination for material breach. Either Party may terminate this SOW for "
@@ -300,12 +330,12 @@ def clause_15_body(commercial: dict[str, Any]) -> str:
             "required; (b) the value of milestones fully accepted before termination; (c) the "
             "pro-rata value of the unfinished milestone under Clause 15.4; (d) P6 only if Final "
             "Acceptance has occurred and the acceptance-pack transfer conditions were satisfied "
-            "before termination; and (e) documented non-refundable third-party costs at actual "
-            f"cost. The maximum aggregate earned amount is {_amount(termination.get('maximum_aggregate_earned_usd'))}. "
+            f"before termination; and (e) {third_party}{third_party_tail} The maximum aggregate "
+            f"earned amount is {_amount(termination.get('maximum_aggregate_earned_usd'))}. "
             f"The total of all invoices may not exceed {_amount(termination.get('maximum_aggregate_earned_usd'))}.",
             f"15.4 Pro-rata calculation. The pro-rata share equals the in-flight milestone fee "
-            "multiplied by its accepted story points, divided by that milestone's total story "
-            f"points: {pro_rata}.",
+            f"multiplied by {pro_rata_basis}, divided by that milestone's total story "
+            f"points: {pro_rata}.{pro_rata_note}",
             f"15.5 Final reconciliation. {final_statement} {late_sentence} The final "
             "reconciliation statement tracks earned, invoiced, credited, paid and refunded "
             "amounts separately. If earned exceeds invoiced less credits, the Supplier issues an "
@@ -528,6 +558,472 @@ def _sync_executive_summary(summary: str, commercial: dict[str, Any], blueprint_
     return text
 
 
+def _blueprint_id_version_pattern() -> re.Pattern[str]:
+    return re.compile(
+        r"(SOWB-BLUEPRINT-001)\s+(version|v)\s*(\d+(?:\.\d+)+)", re.IGNORECASE
+    )
+
+
+def _replace_blueprint_versions_in_value(value: Any, version: str) -> Any:
+    """Replace every explicit Blueprint version in a nested value with one source."""
+    if isinstance(value, str):
+        return _blueprint_id_version_pattern().sub(
+            lambda match: f"{match.group(1)} {match.group(2).lower()} {version}", value
+        )
+    if isinstance(value, dict):
+        return {
+            key: _replace_blueprint_versions_in_value(item, version)
+            for key, item in value.items()
+        }
+    if isinstance(value, list):
+        return [_replace_blueprint_versions_in_value(item, version) for item in value]
+    return value
+
+
+def _clause_3_schedule_paragraph() -> str:
+    return (
+        "Delivery weeks are sequential work weeks numbered 1 to 16, not elapsed calendar dates. "
+        "M1 starts at the project kick-off. Weeks 1–3 are M1 (3 weeks), weeks 4–7 are M2 "
+        "(4 weeks), weeks 8–12 are M3 (5 weeks) and weeks 13–16 are M4 (4 weeks), totalling 16 "
+        "sequential work weeks. Each next dependent milestone starts only after both completion "
+        "of the preceding milestone's work and acceptance of that preceding milestone, including "
+        "permitted deemed acceptance. Acceptance, correction and re-review periods under Clause "
+        "5 are automatically included in the calendar-schedule calculation and extend the "
+        "calendar project duration only beyond the corresponding work period; they do not change "
+        "the fixed work-week durations. Parallel activities must not be double-counted. The "
+        "fixed milestone durations and dependencies stay unchanged. Any other schedule change "
+        "requires a written change request and an explicit written variation under Clause 7; "
+        "this counting rule is part of the fixed schedule and is not a variation of the "
+        "Blueprint."
+    )
+
+
+def _sync_clause_3_516(body: str, commercial: dict[str, Any]) -> str:
+    text = str(body or "")
+    text = text.replace(
+        "3.3 Acceptance-window measurements. Each milestone is accepted only against the "
+        "acceptance criteria and Definition of Done of its own stories.",
+        "3.3 Acceptance-window measurements. Each milestone is accepted against the acceptance "
+        "criteria and Definition of Done applicable to it under Clause 5; for M1, M2 or M3 "
+        "these are the acceptance criteria and applicable Definition of Done items of that "
+        "milestone's own stories, and for M4 and Final Acceptance the engagement-wide "
+        "Definition of Done items also apply.",
+    )
+    text = text.replace(
+        "The total is 73 story points over 16 weeks.",
+        "The total is 73 story points over 16 sequential work weeks.",
+    )
+    start = text.find("Weeks are delivery weeks counted from synthetic project kick-off.")
+    end_marker = (
+        "The fixed milestone durations and dependencies stay unchanged. This counting rule is "
+        "part of the fixed schedule and is not a variation of the Blueprint."
+    )
+    end = text.find(end_marker)
+    if start != -1 and end != -1:
+        return text[:start] + _clause_3_schedule_paragraph() + text[end + len(end_marker) :]
+    if "Delivery weeks are sequential work weeks" not in text:
+        return text.rstrip() + "\n\n" + _clause_3_schedule_paragraph()
+    return text
+
+
+def _sync_clause_5_516(body: str, commercial: dict[str, Any]) -> str:
+    text = str(body or "")
+    text = text.replace(
+        "Within ten business days after receipt of a complete pack",
+        "Within ten (10) Business Days after receipt of a complete pack",
+    )
+    text = text.replace(
+        "within the ten-business-day review period",
+        "within the ten (10) Business-Day review period",
+    )
+    text = text.replace(
+        "resubmit within ten business days",
+        "resubmit within ten (10) Business Days",
+    )
+    text = text.replace(
+        "a new ten-business-day review period",
+        "a new ten (10) Business-Day review period",
+    )
+    parts = [part.strip() for part in re.split(r"\n\s*\n", text) if part.strip()]
+    simulation = next(
+        (index for index, part in enumerate(parts) if "controlled synthetic simulation" in part),
+        None,
+    )
+    story_paragraphs = [
+        "5.1A Individual story acceptance for SOWB-13 prerequisites. Before the SOWB-13 "
+        "acceptance pack, SOWB-10, SOWB-11 and SOWB-12 are individually accepted as follows: "
+        "(a) the Supplier delivers the story results, the Given/When/Then acceptance criteria, "
+        "the test evidence and confirmation of the applicable Definition of Done elements; "
+        "(b) the Customer has five (5) Business Days after delivery of that complete story "
+        "evidence to confirm acceptance in writing or to send a written reasoned rejection "
+        "listing the failed acceptance criteria; (c) after a reasoned rejection, the Supplier may "
+        "fix the identified failures within ten (10) Business Days and resubmit; the "
+        "resubmission receives a new five (5) Business-Day review period; (d) if the Customer "
+        "does not respond within the review period, the Supplier escalates the story to an "
+        "authorised Customer representative, who has two (2) additional Business Days to "
+        "respond; and (e) if the Customer does not send a reasoned rejection by the end of the "
+        "escalation period, the story is deemed accepted solely for the purpose of satisfying "
+        "the SOWB-13 prerequisite and forming the M4 acceptance pack.",
+        "5.1B Limits of individual story acceptance. Individual story acceptance, including "
+        "deemed acceptance, is not M4 acceptance, Final Acceptance or authorisation of P5 or P6. "
+        "Automatic acceptance for sequencing does not create financial confirmation of story "
+        "points; the pro-rata calculation on early termination counts only story points "
+        "accepted by the Customer in writing. SOWB-13 is accepted together with M4 and needs no "
+        "separate preliminary acceptance to form the M4 acceptance pack. For SOWB-1 to SOWB-9, "
+        "the SOWB-13 prerequisite is confirmed by acceptance of the relevant prior milestones. "
+        "Every decision, rejection, deadline and escalation under Clause 5.1A is recorded in the "
+        "audit trail with the story ID and a timestamp.",
+    ]
+    if not any(part.startswith("5.1A Individual story acceptance") for part in parts):
+        if simulation is not None:
+            parts[simulation + 1 : simulation + 1] = story_paragraphs
+        else:
+            parts.extend(story_paragraphs)
+    final_paragraph = (
+        "5.5 Final Acceptance. Final Acceptance occurs only after both: (a) M4 acceptance, "
+        "including deemed acceptance; and (b) delivery of the complete Final Acceptance Pack. It "
+        "occurs when the Customer issues the final acceptance certificate, or on final deemed "
+        "acceptance under Clause 5.5A. "
+        + B17_FINAL_ACCEPTANCE_REVIEW_STATEMENT
+        + " A Final Acceptance Pack delivered before M4 acceptance remains valid if current and "
+        "complete; the review period starts after M4 acceptance."
+    )
+    final_deemed_paragraph = (
+        "5.5A Final deemed acceptance. If the Customer neither issues a written acceptance "
+        "certificate nor a written reasoned rejection within the ten-Business-Day Final "
+        "Acceptance review period, Final Acceptance is deemed to occur on expiry of that "
+        "period. The correction and re-review rules in Clause 5.4 apply to a reasoned "
+        "rejection of the Final Acceptance Pack. Final Acceptance is the sole trigger for the "
+        "30-calendar-day Hypercare period, the 90-calendar-day Warranty and the release of P6."
+    )
+    replaced = False
+    updated: list[str] = []
+    for part in parts:
+        if part.startswith("5.5 Final Acceptance."):
+            updated.append(final_paragraph)
+            updated.append(final_deemed_paragraph)
+            replaced = True
+        else:
+            updated.append(part)
+    if not replaced:
+        updated.extend([final_paragraph, final_deemed_paragraph])
+    return "\n\n".join(updated)
+
+
+def _sync_clause_7_516(body: str, commercial: dict[str, Any]) -> str:
+    return (
+        "Changes require a written change request and an explicit written variation and may not "
+        "alter the fixed Blueprint, total value, payment schedule, acceptance procedure, "
+        "individual story acceptance, delivery schedule, final acceptance review, third-party "
+        "cost treatment, hypercare, warranty, liability caps, retention, Severity 1 "
+        "classification, order of precedence, or pro-rata rule without explicit agreement. "
+        "Synthetic owner decisions B7 to B9 are recorded as a synthetic written variation under "
+        "Clause 7 in SYN-COMMERCIAL-VARIATION-01; Phase 5.15A owner decisions B10 to B12 are "
+        "recorded in the Phase 5.15A owner-decision record, and Phase 5.16A owner decisions B13 "
+        "to B18 are recorded in the Phase 5.16A owner-decision record and applied in this "
+        "Revision. Those records are test fixtures and contain no real signature, approval or "
+        "legal opinion."
+    )
+
+
+def _sync_clause_10_516(body: str, commercial: dict[str, Any]) -> str:
+    text = str(body or "")
+    simulation = (
+        "Final deletion is mandatory. 10.3A Retention-period simulation. Before M4 acceptance, "
+        "an isolated time simulation in an isolated test context may verify retention-period "
+        "expiry, mandatory deletion, temporary archiving and deletion-event logging in the audit "
+        "trail. The simulation must not change actual retention periods, delete working data or "
+        "create Final Acceptance."
+    )
+    old = (
+        "Each deletion, including deletion of archived data, is logged in the audit trail. "
+        "10.4 Processing record review."
+    )
+    if old in text:
+        return text.replace(
+            old,
+            "Each deletion, including deletion of archived data, is logged in the audit trail. "
+            + simulation
+            + " 10.4 Processing record review.",
+            1,
+        )
+    if "10.3A Retention-period simulation" not in text:
+        return text.rstrip() + " " + simulation
+    return text
+
+
+def _summary_termination_bullet_516(commercial: dict[str, Any]) -> str:
+    return (
+        "- Termination: pro-rata termination for convenience, with P1 earned only after "
+        "kick-off and initial Blueprint recording (no separate offline demonstration); the "
+        "Supplier delivers the final reconciliation within ten (10) Business Days following the "
+        "effective date of termination for convenience, and any overpayment is refunded within "
+        "thirty (30) calendar days following the earlier of delivery of the reconciliation "
+        "statement or expiry of that ten-Business-Day period; Documented non-refundable "
+        "third-party costs at actual cost. They are recovered once, without double recovery, "
+        "and count within the USD 480,000 maximum aggregate earned amount."
+    )
+
+
+def _sync_executive_summary_516(
+    summary: str, commercial: dict[str, Any], blueprint_fixture: dict[str, Any] | None
+) -> str:
+    text = str(summary or "")
+    if blueprint_fixture:
+        text = _replace_blueprint_versions_in_value(
+            text, str(blueprint_fixture.get("version") or "")
+        )
+    bullet = _summary_termination_bullet_516(commercial)
+    text = re.sub(r"(?m)^- Termination:.*$", lambda _match: bullet, text)
+    text = text.replace("over 16 weeks", "over 16 sequential work weeks")
+    text = text.replace(
+        "a milestone acceptance pack with a ten-business-day review",
+        "a milestone acceptance pack with a ten (10) Business-Day review",
+    )
+    review_sentence = (
+        "\n\nAcceptance safeguards: SOWB-10, SOWB-11 and SOWB-12 are individually accepted "
+        "before the SOWB-13 pack with a five-Business-Day review, ten-Business-Day correction, "
+        "five-Business-Day re-review and two-Business-Day escalation. The ten-Business-Day Final "
+        "Acceptance review period starts on the later of M4 acceptance and delivery of the "
+        "complete Final Acceptance Pack."
+    )
+    if "Acceptance safeguards:" not in text:
+        text = text.rstrip() + review_sentence
+    return text
+
+
+def _calendar_basis_text_516() -> str:
+    return (
+        "Delivery weeks 1–3, 4–7, 8–12 and 13–16 are sequential work weeks, not elapsed "
+        "calendar dates. M1 starts at the synthetic project kick-off. Each next dependent "
+        "milestone starts only after completion of the preceding milestone's work and acceptance "
+        "of that preceding milestone, including permitted deemed acceptance. Acceptance, "
+        "correction and re-review periods are automatically included in the calendar-schedule "
+        "calculation and extend the calendar project duration only beyond the corresponding work "
+        "period; they do not change the fixed work-week durations. Parallel activities must not "
+        "be double-counted. Other schedule changes require a written variation under Clause 7. "
+        "The total delivery effort is 16 weeks. P1 is earned only upon completion of both the "
+        "project kick-off and the recording of the initial agreed Blueprint version "
+        "SOWB-BLUEPRINT-001; no separate offline demonstration is required. The 30-calendar-day "
+        "hypercare period and the 90-calendar-day warranty both start on Final Acceptance, which "
+        "falls after the completion of M4 and the Final Acceptance review; they are "
+        "post-acceptance periods and do not form part of any delivery milestone."
+    )
+
+
+def _sync_assumptions_516(assumptions: list[str], version: str) -> list[str]:
+    kept: list[str] = []
+    for item in assumptions:
+        lowered = str(item).lower()
+        if "delivery weeks 1–3" in lowered or "delivery weeks 1-3" in lowered:
+            continue
+        if "project calendar starts on the date" in lowered and "p1 is earned only" in lowered:
+            continue
+        if "synthetic owner commercial decisions b7 to b9" in lowered:
+            continue
+        if "controlled synthetic simulation" in lowered and "sowb-13" in lowered:
+            continue
+        if "any delay in a customer dependency" in lowered:
+            kept.append(
+                "Customer dependencies that are not contractual acceptance, correction or "
+                "re-review periods are raised as change requests under Clause 7."
+            )
+            continue
+        if (
+            "customer dependency:" in lowered
+            and "reviews each complete acceptance pack" in lowered
+        ):
+            kept.append(
+                "Customer dependency: the Customer reviews each complete acceptance pack within "
+                "ten (10) Business Days; this contractual review period is automatically "
+                "included in the calendar schedule under Clause 3.1."
+            )
+            continue
+        if str(item) not in kept:
+            kept.append(str(item))
+    calendar = (
+        "Delivery weeks 1–3, 4–7, 8–12 and 13–16 are sequential work weeks; M1 starts at the "
+        "project kick-off; each next dependent milestone starts only after completion of the "
+        "preceding milestone's work and acceptance of that preceding milestone, including "
+        "permitted deemed acceptance. Acceptance, correction and re-review periods are "
+        "automatically included in the calendar-schedule calculation and extend the calendar "
+        "project duration only beyond the corresponding work period; parallel activities are "
+        "not double-counted. Other schedule changes require a written variation under Clause 7."
+    )
+    owner = (
+        "Synthetic owner commercial decisions B7 to B9 are recorded as a synthetic written "
+        "variation under Clause 7 in SYN-COMMERCIAL-VARIATION-01; Phase 5.15A owner decisions "
+        "B10 to B12 and Phase 5.16A owner decisions B13 to B18 are recorded in their "
+        "owner-decision records and applied in this Revision. They contain no real signature, "
+        "approval or legal opinion."
+    )
+    additions = [
+        owner,
+        (
+            "All current Blueprint references use SOWB-BLUEPRINT-001 version "
+            f"{version} from one Blueprint version source; prior Blueprint versions remain "
+            "archived and are not overwritten."
+        ),
+        (
+            "SOWB-10, SOWB-11 and SOWB-12 are individually accepted before the SOWB-13 "
+            "acceptance pack through the B13 five-Business-Day review, ten-Business-Day "
+            "correction, five-Business-Day re-review and two-Business-Day escalation; deemed "
+            "acceptance is limited to the SOWB-13 prerequisite and forming the M4 pack and does "
+            "not create financial confirmation of story points."
+        ),
+        (
+            "The ten-Business-Day Final Acceptance review period starts on the later of M4 "
+            "acceptance, including deemed acceptance, and delivery of the complete Final "
+            "Acceptance Pack; a pack delivered earlier remains valid if current and complete."
+        ),
+        (
+            "Before M4 acceptance, an isolated time simulation in an isolated test context may "
+            "verify retention-period expiry, mandatory deletion, temporary archiving and "
+            "deletion-event logging; it must not change actual retention periods, delete working "
+            "data or create Final Acceptance."
+        ),
+        (
+            "The SOWB-13 hypercare and warranty visibility criterion is demonstrated before M4 "
+            "acceptance by a controlled synthetic simulation in an isolated test context; the "
+            "simulation does not start actual Hypercare or Warranty, create Final Acceptance, "
+            "trigger P5 or P6, alter production records or call external integrations. Final "
+            "Acceptance remains the sole start point."
+        ),
+    ]
+    updated = [calendar, *kept, *additions]
+    deduped: list[str] = []
+    for item in updated:
+        if item not in deduped:
+            deduped.append(item)
+    return deduped
+
+
+def _sync_acceptance_process_516(text: str, commercial: dict[str, Any]) -> str:
+    text = str(text or "")
+    text = text.replace(
+        "Within ten business days", "Within ten (10) Business Days"
+    )
+    text = text.replace(
+        "resubmit within ten business days", "resubmit within ten (10) Business Days"
+    )
+    text = text.replace(
+        "new ten-business-day review", "new ten (10) Business-Day review"
+    )
+    if "SOWB-10, SOWB-11 and SOWB-12 are individually accepted" not in text:
+        text = (
+            text.rstrip()
+            + " Before the SOWB-13 acceptance pack, SOWB-10, SOWB-11 and SOWB-12 are "
+            "individually accepted: the Supplier delivers the story results, Given/When/Then "
+            "acceptance criteria, test evidence and confirmation of the applicable Definition of "
+            "Done elements; the Customer has five (5) Business Days to confirm in writing or "
+            "send a written reasoned rejection listing the failed criteria; after a reasoned "
+            "rejection the Supplier may fix within ten (10) Business Days and resubmit, with a "
+            "new five (5) Business-Day review; if there is no response, the story is escalated "
+            "to an authorised Customer representative for two (2) additional Business Days; and "
+            "if no reasoned rejection is sent by the end of that period, the story is deemed "
+            "accepted solely for the SOWB-13 prerequisite and forming the M4 acceptance pack. "
+            "Individual story acceptance is not M4 acceptance, Final Acceptance or authorisation "
+            "of P5 or P6; automatic acceptance for sequencing does not create financial "
+            "confirmation of story points, and the pro-rata calculation on early termination "
+            "counts only story points accepted by the Customer in writing. SOWB-13 is accepted "
+            "together with M4 and needs no separate preliminary acceptance to form the pack; for "
+            "SOWB-1 to SOWB-9 the SOWB-13 prerequisite is confirmed by acceptance of the "
+            "relevant prior milestones. All decisions, rejections, deadlines and escalations are "
+            "recorded in the audit trail with the story ID and a timestamp."
+        )
+    if B17_FINAL_ACCEPTANCE_REVIEW_STATEMENT not in text:
+        text = (
+            text.rstrip()
+            + " "
+            + B17_FINAL_ACCEPTANCE_REVIEW_STATEMENT
+            + " A Final Acceptance Pack delivered before M4 acceptance remains valid if current "
+            "and complete; the review period starts after M4 acceptance. Without a reasoned "
+            "rejection or written acceptance in the period, Final deemed acceptance occurs."
+        )
+    if "isolated time simulation" not in text:
+        text = (
+            text.rstrip()
+            + " Before M4 acceptance, an isolated time simulation may verify retention-period "
+            "expiry, mandatory deletion, temporary archiving and deletion-event logging without "
+            "changing actual retention periods, deleting working data or creating Final "
+            "Acceptance."
+        )
+    return text
+
+
+def _sync_termination_field_516(text: str) -> str:
+    return (
+        "Terminate for material breach after a 30-day cure, or for convenience on 30 days' "
+        "notice. Earned amounts include P1 of USD 48,000 only after kick-off and initial "
+        "Blueprint recording (no separate offline demonstration), fully accepted milestones, the "
+        "pro-rata share of the in-flight milestone counting only story points accepted by the "
+        "Customer in writing, P6 only on Final Acceptance and acceptance-pack transfer, and "
+        "Documented non-refundable third-party costs at actual cost. Those costs are recovered "
+        "once, without double recovery, within the USD 480,000 maximum aggregate earned amount. "
+        "The Supplier prepares and delivers the final reconciliation statement "
+        "within ten (10) Business Days following the effective date of termination for "
+        "convenience; it tracks earned, invoiced, credited, paid and refunded separately; "
+        "positive balances are invoiced, negative balances produce a Credit Note, and any "
+        "actual overpayment is refunded within thirty (30) calendar days following the earlier "
+        "of delivery of the final reconciliation statement or expiry of that ten-Business-Day "
+        "period; no carry-forward and no extension for late reconciliation."
+    )
+
+
+def _sync_change_control_516(text: str) -> str:
+    return _sync_clause_7_516(text, {})
+
+
+def _sync_data_protection_516(text: str) -> str:
+    return (
+        "Synthetic records only; DPO consultation and DPIA before synthetic go-live; synthetic "
+        "test data is deleted 90 calendar days after Final Acceptance or 30 calendar days after "
+        "early termination, whichever applicable period occurs earlier; final deletion is "
+        "mandatory; transitional archiving does not replace deletion and deletions are logged. "
+        "Before M4 acceptance, an isolated time simulation in an isolated test context may "
+        "verify retention-period expiry, mandatory deletion, temporary archiving and "
+        "deletion-event logging without changing actual retention periods, deleting working "
+        "data or creating Final Acceptance. DPO input is the synthetic fixture CONF-B-DPO, not "
+        "real legal advice."
+    )
+
+
+def _sync_compliance_notes_516(notes: list[str]) -> list[str]:
+    updated = list(notes)
+    note = (
+        "SOWB-10, SOWB-11 and SOWB-12 are individually accepted before the SOWB-13 pack with a "
+        "five-Business-Day review, ten-Business-Day correction, five-Business-Day re-review and "
+        "two-Business-Day escalation; deemed acceptance is limited to sequencing and is not "
+        "financial confirmation of story points. The ten-Business-Day Final Acceptance review "
+        "period starts on the later of M4 acceptance and delivery of the complete Final "
+        "Acceptance Pack. An isolated time simulation may verify retention-period expiry, "
+        "mandatory deletion, temporary archiving and deletion-event logging without changing "
+        "actual retention, deleting working data or creating Final Acceptance. Documented "
+        "non-refundable third-party costs at actual cost. They are recovered once and count "
+        "within the maximum aggregate earned amount."
+    )
+    if note not in updated:
+        updated.append(note)
+    return updated
+
+
+def _final_acceptance_definition_516() -> str:
+    return (
+        "Final Acceptance occurs only after M4 acceptance, including deemed acceptance, and "
+        "delivery of the complete Final Acceptance Pack, when the Customer issues the final "
+        "acceptance certificate or final deemed acceptance occurs. "
+        + B17_FINAL_ACCEPTANCE_REVIEW_STATEMENT
+        + " A Final Acceptance Pack delivered before M4 acceptance remains valid if current "
+        "and complete; the review period starts after M4 acceptance. Without a reasoned "
+        "rejection or written acceptance in the period, Final deemed acceptance occurs on "
+        "expiry of the review period. The existing correction and re-review rules remain. "
+        "Final Acceptance starts hypercare and the warranty and releases the final payment. "
+        "It is not conditional on warranty start or on payment. Final Acceptance remains the "
+        "sole start point for Hypercare and Warranty; a controlled synthetic simulation under "
+        "the acceptance procedure is not Final Acceptance."
+    )
+
+
 def synchronise_scenario_b_commercial_text(
     document: dict[str, Any],
     commercial: dict[str, Any],
@@ -685,6 +1181,67 @@ def synchronise_scenario_b_commercial_text(
                 before = candidate.get(field)
                 candidate[field] = blueprint_fixture.get(key)
                 record(field, before, candidate[field])
+
+    if owner_decisions_5_16(commercial):
+        for clause in candidate.get("clauses") or []:
+            number = str(clause.get("number"))
+            before = clause.get("body", "")
+            if number == "3":
+                clause["body"] = _sync_clause_3_516(str(before or ""), commercial)
+            elif number == "5":
+                clause["body"] = _sync_clause_5_516(str(before or ""), commercial)
+            elif number == "7":
+                clause["body"] = _sync_clause_7_516(str(before or ""), commercial)
+            elif number == "10":
+                clause["body"] = _sync_clause_10_516(str(before or ""), commercial)
+            record(f"clause_{number}_516", before, clause.get("body", ""))
+
+        for field, renderer in (
+            (
+                "schedule_basis",
+                lambda _old: _calendar_basis_text_516(),
+            ),
+            (
+                "assumptions_and_dependencies",
+                lambda old: _sync_assumptions_516(
+                    list(old or []),
+                    str((blueprint_fixture or {}).get("version") or ""),
+                ),
+            ),
+            (
+                "acceptance_process",
+                lambda old: _sync_acceptance_process_516(str(old or ""), commercial),
+            ),
+            (
+                "termination",
+                lambda old: _sync_termination_field_516(str(old or "")),
+            ),
+            (
+                "change_control",
+                lambda old: _sync_change_control_516(str(old or "")),
+            ),
+            (
+                "data_protection",
+                lambda old: _sync_data_protection_516(str(old or "")),
+            ),
+        ):
+            before = copy.deepcopy(candidate.get(field))
+            candidate[field] = renderer(before)
+            record(field, before, candidate[field])
+
+        before = copy.deepcopy(candidate.get("compliance_notes") or [])
+        candidate["compliance_notes"] = _sync_compliance_notes_516(list(before))
+        record("compliance_notes_516", before, candidate["compliance_notes"])
+
+        before = candidate.get("executive_summary", "")
+        candidate["executive_summary"] = _sync_executive_summary_516(
+            str(before or ""), commercial, blueprint_fixture
+        )
+        record("executive_summary_516", before, candidate["executive_summary"])
+
+        if blueprint_fixture:
+            version = str(blueprint_fixture.get("version") or "")
+            candidate = _replace_blueprint_versions_in_value(candidate, version)
 
     report["commercial_record_version"] = commercial.get("commercial_record_version")
     report["approved_ip_liability_statement"] = APPROVED_IP_LIABILITY_STATEMENT

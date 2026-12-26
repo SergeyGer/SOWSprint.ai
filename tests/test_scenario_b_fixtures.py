@@ -11,7 +11,8 @@ import pytest
 from sowsprint.review import scenario_b as sb
 from sowsprint.review.scenario_b_fixtures import blueprint_digest
 
-EXPECTED_BLUEPRINT_SHA256 = "5c768162fb89df3e841c443ca5d56af24880bfbd40135e54c0fd674be29c6eaf"
+EXPECTED_BLUEPRINT_SHA256 = "d24d1e6805feca68c1c41f3c6b9fde44bc8f332f1b42e5a33c5ad118a21b4553"
+PREVIOUS_BLUEPRINT_V1_1_0_SHA256 = "5c768162fb89df3e841c443ca5d56af24880bfbd40135e54c0fd674be29c6eaf"
 PREVIOUS_BLUEPRINT_SHA256 = "a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd"
 
 
@@ -28,7 +29,7 @@ def scenario() -> dict:
 def test_blueprint_has_a_stable_id_version_and_sha256(scenario: dict) -> None:
     fixture = scenario["blueprint"]
     assert fixture["id"] == "SOWB-BLUEPRINT-001"
-    assert fixture["version"] == "1.1.0"
+    assert fixture["version"] == "1.2.0"
     assert fixture["status"] == "FIXED_BASELINE"
     assert fixture["synthetic"] is True
     assert fixture["sha256"] == EXPECTED_BLUEPRINT_SHA256
@@ -40,9 +41,19 @@ def test_blueprint_has_a_stable_id_version_and_sha256(scenario: dict) -> None:
     )
     assert archived["version"] == "1.0.0"
     assert archived["sha256"] == PREVIOUS_BLUEPRINT_SHA256
+    archived_v1_1 = sb._read_json(
+        sb.scenario_b_dir() / "archive", "technical-blueprint-v1.1.0.json"
+    )
+    assert archived_v1_1["version"] == "1.1.0"
+    assert archived_v1_1["sha256"] == PREVIOUS_BLUEPRINT_V1_1_0_SHA256
     assert any(
         item.get("version") == "1.0.0"
         and item.get("sha256") == PREVIOUS_BLUEPRINT_SHA256
+        for item in fixture.get("change_history") or []
+    )
+    assert any(
+        item.get("version") == "1.1.0"
+        and item.get("sha256") == PREVIOUS_BLUEPRINT_V1_1_0_SHA256
         for item in fixture.get("change_history") or []
     )
 
@@ -62,7 +73,7 @@ def test_blueprint_fully_specifies_milestones_epics_stories_points_ac_nfr_and_do
     assert blueprint["estimated_total_points"] == 73
     assert blueprint["estimated_duration_weeks"] == 16
     assert len(blueprint["non_functional_requirements"]) == 8
-    assert len(blueprint["definition_of_done"]) == 10
+    assert len(blueprint["definition_of_done"]) == 13
     assert blueprint["tech_stack"]
     story_keys = {story["key"] for story in stories}
     assert len(story_keys) == 13
@@ -391,8 +402,8 @@ def test_evidence_corpus_has_distinct_support_sources_for_every_required_topic(
 
 def test_liability_caps_are_b7_structured_without_a_fees_formula(scenario: dict) -> None:
     commercial = scenario["commercial"]
-    assert commercial["commercial_record_version"] == "5.15A-1"
-    assert commercial["previous_commercial_record_version"] == "5.14B-1"
+    assert commercial["commercial_record_version"] == "5.16A-1"
+    assert commercial["previous_commercial_record_version"] == "5.15A-1"
     liability = commercial["liability"]
     assert liability["general_cap_usd"] == 480000.0
     assert liability["increased_aggregate_cap_usd"] == 960000.0

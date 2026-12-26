@@ -44,7 +44,7 @@ Scenario A artifacts.
 | `synthetic-evidence-sources.json` | Manifest of 15 synthetic sources (five confirmation sources, nine prior evidence-only support sources and the synthetic Clause 7 variation record) with file paths, SHA-256 values, 33 chunk ids, and explicit non-real flags. |
 | `synthetic-confirmations.json` | DPO, Compliance Lead, Works Council, liability-cap, and legal-review confirmations marked unusable as real opinions/approvals. |
 | `semantic-support-matrix.json` | Clause-level semantic support map: every material claim to its allowed synthetic evidence chunks, including the B7–B9 claims. Separate from the unchanged grounding formula. |
-| `controlled-live-config.json` | Separate versioned controlled-live configuration (`SCENARIO-B-CONTROLLED-LIVE-001` v1.1.0): real generation/audit allowed for the authorised run only; TEST ONLY; zero external writes; offline mock audit not accepted as live evidence. |
+| `controlled-live-config.json` | Separate versioned controlled-live configuration (`SCENARIO-B-CONTROLLED-LIVE-001` v1.3.0): real generation/audit allowed for the authorised run only; TEST ONLY; zero external writes; offline mock audit not accepted as live evidence. |
 | `synthetic-sources/*.md` | The 15 synthetic evidence source files, each starting with the exact fixture marker. |
 | `sow-revision-1-parent.json` | Initial draft (revision record 1 / document revision field 0) with the intended deterministic defect. |
 | `sow-revision-2-candidate.json` | Candidate (revision record 2 / document revision field 1) that fixes only clause 3. |

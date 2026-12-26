@@ -1,0 +1,71 @@
+{
+  "passed": false,
+  "quality_score": 0.69,
+  "hallucination_score": 0.0,
+  "grounding_ratio": 1.0,
+  "summary": "All required headings and cited evidence IDs are present. The synthetic liability, service-credit, retention, sequencing and acceptance baselines are substantially reflected, but payment, acceptance and revision-control ambiguities remain.",
+  "findings": [
+    {
+      "category": "commercial_risk",
+      "severity": "medium",
+      "location": "4.2(f), 5.5–5.6, Schedule 2 payment_schedule",
+      "description": "P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+      "evidence": "Clause 5.5 permits Final Acceptance by certificate; Clause 5.5A makes it the sole trigger for P6. P6's trigger says acceptance is 'after the ten-Business-Day Final Acceptance review period'.",
+      "remediation": "Harmonise P6 throughout the SOW and Schedule 2: expressly state whether a written certificate issued before the review deadline releases P6 immediately or only on expiry. Record any change to the protected payment terms through the prescribed synthetic written-variation process.",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "severity": "medium",
+      "location": "5.4–5.5A",
+      "description": "Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+      "evidence": "Clause 5.4 states: 'Any repeated rejection is limited to the non-conformities stated in the earlier rejection.' Clause 5.5A applies the same rules to final acceptance.",
+      "remediation": "Amend the re-review rule to permit reasoned rejection of newly introduced defects and previously untestable affected criteria, while retaining the existing review periods and documenting any required variation.",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "severity": "medium",
+      "location": "15.3–15.5",
+      "description": "The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+      "evidence": "Clause 15.3 caps 'the total of all invoices' at USD 480,000; Clause 15.5 requires another invoice where earned exceeds invoiced less credits.",
+      "remediation": "Specify a consistent reconciliation treatment for credited invoices and the invoice ceiling, including how a positive balance is documented without breaching the agreed cap. Use the synthetic written-variation process if the protected commercial rule must change.",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "severity": "medium",
+      "location": "5, 6, 15",
+      "description": "Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+      "evidence": "Clauses 5, 6 and 15 use Business-Day periods; no Business Day definition appears in the supplied SOW.",
+      "remediation": "Define Business Day consistently throughout the SOW, including the applicable location, weekdays and public holidays, and specify the time zone used to calculate deadlines.",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "severity": "low",
+      "location": "revision; 7",
+      "description": "The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.",
+      "evidence": "SYN-COMMERCIAL-VARIATION-01-C4 says B13–B18 are applied in Revision 6; the draft has revision 5.",
+      "remediation": "Reconcile the draft revision identifier and synthetic owner-decision record with the authorised version history, retaining prior versions and not representing the correction as a real approval.",
+      "target_node": "legal"
+    }
+  ],
+  "degraded": false,
+  "degradation_reason": "",
+  "checked_clauses": 17,
+  "unsupported_citations": [],
+  "dismissed": [
+    "The six payment percentages total 100% and the amounts total USD 480,000.",
+    "The liability caps are fixed and non-additive, subject to the stated exceptions.",
+    "The confirmations and agreement are expressly synthetic; no real legal approval is represented.",
+    "All cited evidence IDs appear in the supplied evidence block."
+  ],
+  "repair_instructions": [
+    "Resolve the early-certificate P6 trigger and align all copies of the payment and acceptance terms.",
+    "Permit rejection of new remediation regressions and clarify Business-Day calculations.",
+    "Reconcile the gross-invoice cap with credit-note and additional-invoice mechanics.",
+    "Correct the revision and synthetic owner-decision trace."
+  ],
+  "attempt": 5
+}

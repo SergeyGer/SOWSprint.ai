@@ -1,0 +1,71 @@
+{
+  "phase": "5.16E",
+  "generated_at": "2026-12-26T14:57:08Z",
+  "integrity": {
+    "data/runs.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_check": []
+    },
+    "data/checkpoints.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_check": []
+    },
+    "data/clarifications.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_check": []
+    },
+    "data/review_workflow.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_check": []
+    },
+    "data/provisioning.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_check": []
+    },
+    "data/review_decisions.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_check": []
+    },
+    "data/scenario_b_live/runs.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_check": []
+    },
+    "data/scenario_b_live/clarifications.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_check": []
+    }
+  },
+  "pass": true
+}

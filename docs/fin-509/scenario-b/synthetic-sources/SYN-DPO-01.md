@@ -10,7 +10,7 @@ The synthetic fact pattern requires the DPO to be consulted before the synthetic
 
 ## SYN-DPO-01-C2
 
-The synthetic processing uses only synthetic records, applies data minimisation, maintains processing records, and enforces a test retention window. Synthetic test data is deleted 90 calendar days after Final Acceptance or 30 calendar days after early termination, whichever applicable period occurs earlier. Archiving is permitted only as an intermediate operation before the mandatory deletion; archiving does not replace deletion and each deletion is logged in the audit trail.
+The synthetic processing uses only synthetic records, applies data minimisation, maintains processing records, and enforces a test retention window. Synthetic test data is deleted 90 calendar days after Final Acceptance or 30 calendar days after early termination, whichever applicable period occurs earlier. Archiving is permitted only as an intermediate operation before the mandatory deletion; archiving does not replace deletion, deletion is mandatory and each deletion is logged in the audit trail. Before M4 acceptance, an isolated time simulation in an isolated test context may verify retention-period expiry, mandatory deletion, temporary archiving and deletion-event logging in the audit trail. The simulation must not change actual retention periods, delete working data or create Final Acceptance.
 
 ## Fixture status
 

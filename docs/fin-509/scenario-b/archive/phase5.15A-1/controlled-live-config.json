@@ -1,0 +1,246 @@
+{
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
+  "live_config_version": "1.2.0",
+  "synthetic": true,
+  "label": "SYNTHETIC TEST FIXTURE — SCENARIO B CONTROLLED-LIVE CONFIGURATION — TEST ONLY, NO EXTERNAL WRITES",
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+  "execution_mode": "controlled_live",
+  "offline_fixture_boundary": {
+    "directory": "docs/fin-509/scenario-b",
+    "purpose": "offline validation, deterministic positive trail, labelled mock audit",
+    "allows_live_generation": false,
+    "allows_real_critic_audit": false,
+    "allows_network": false,
+    "mock_audit_is_valid_live_evidence": false,
+    "note": "The offline SOW parent/candidate, expected trail, mock audit and approval binding remain offline demonstration artifacts. This separate live configuration is required before any real model call."
+  },
+  "live_authorisation": {
+    "phase": "5.12C",
+    "additional_cap_usd": 5.0,
+    "approved_project_budget_usd": 24.0,
+    "prior_total_spent_usd": 13.759397,
+    "overall_remaining_usd": 10.240603,
+    "dry_run_integrations": true,
+    "external_writes": 0,
+    "publication": "not_allowed",
+    "provisioning": "not_allowed",
+    "human_approval": "not_automatic; a real Workspace decision is required",
+    "stop_rules": [
+      "no progress",
+      "repeated unresolved finding",
+      "new commercial decision required",
+      "budget risk"
+    ]
+  },
+  "models": {
+    "triage": {
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "execution": "deterministic_fixed_scope",
+      "note": "The approved business brief already fixes a COMPLETE scope; no Triage call is needed."
+    },
+    "architect": {
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "execution": "deterministic_fixed_blueprint",
+      "note": "The Blueprint is the approved fixed baseline and is not regenerated."
+    },
+    "legal": {
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "execution": "live_generation"
+    },
+    "tools": {
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "execution": "deterministic_fixed_test_plan",
+      "note": "The TEST ONLY Jira/Notion plan is fixed and dry-run only; no external write."
+    },
+    "critic": {
+      "model": "gpt-6.1-terra",
+      "provider": "openai",
+      "execution": "live_full_audit"
+    }
+  },
+  "run": {
+    "run_id": "run-scenario-b-live-001",
+    "review_id": "run-scenario-b-live-001",
+    "session_id": "phase512b-live-001",
+    "store_path": "data/scenario_b_live/runs.db",
+    "clarification_db": "data/scenario_b_live/clarifications.db",
+    "artifacts_dir": "data/scenario_b_live/audit-trail",
+    "private_run_store": true,
+    "note": "A distinct Scenario B run/store is used; Scenario A run-0627ffc6a2ac history and the historical revisions 1-6 / clarifications database are never modified."
+  },
+  "approved_inputs": {
+    "business_brief": "business-brief.json",
+    "blueprint": "technical-blueprint.json",
+    "blueprint_id": "SOWB-BLUEPRINT-001",
+    "blueprint_version": "1.1.0",
+    "blueprint_sha256": "5c768162fb89df3e841c443ca5d56af24880bfbd40135e54c0fd674be29c6eaf",
+    "commercial_terms": "commercial-terms.json",
+    "evidence_manifest": "synthetic-evidence-sources.json",
+    "confirmations": "synthetic-confirmations.json",
+    "semantic_support_matrix": "semantic-support-matrix.json",
+    "fixed_test_plan": "jira-notion-test-plan.json",
+    "clause_outline": [
+      {
+        "number": "1",
+        "heading": "Parties and Synthetic Fixture Notice"
+      },
+      {
+        "number": "2",
+        "heading": "Scope and Deliverables"
+      },
+      {
+        "number": "3",
+        "heading": "Delivery Governance and Milestones"
+      },
+      {
+        "number": "4",
+        "heading": "Fees, Payment Schedule and Currency"
+      },
+      {
+        "number": "5",
+        "heading": "Acceptance and Final Acceptance"
+      },
+      {
+        "number": "6",
+        "heading": "Service Levels and Hypercare"
+      },
+      {
+        "number": "7",
+        "heading": "Change Control"
+      },
+      {
+        "number": "8",
+        "heading": "Warranty"
+      },
+      {
+        "number": "9",
+        "heading": "Limitation of Liability"
+      },
+      {
+        "number": "10",
+        "heading": "Data Protection, DPO and Records"
+      },
+      {
+        "number": "11",
+        "heading": "Works Council Consultation"
+      },
+      {
+        "number": "12",
+        "heading": "Compliance Lead and Evidence"
+      },
+      {
+        "number": "13",
+        "heading": "Confidentiality"
+      },
+      {
+        "number": "14",
+        "heading": "Intellectual Property"
+      },
+      {
+        "number": "15",
+        "heading": "Termination and Pro-Rata"
+      },
+      {
+        "number": "16",
+        "heading": "Governing Law and Jurisdiction"
+      },
+      {
+        "number": "17",
+        "heading": "Order of Precedence and Entire Agreement"
+      }
+    ]
+  },
+  "generation_rules": {
+    "independent_of_reference_sow": true,
+    "reference_sow_is_not_required_answer": true,
+    "no_expected_positive_verdict_to_critic": true,
+    "no_mock_conclusion_to_critic": true,
+    "no_artificial_m5_defect": true,
+    "live_business_brief_view": "derived deterministically from business-brief.json: offline-only execution constraints, mock-audit success criteria and the offline-demonstration-only assumption are replaced; substantive scope, requirements and commercial parameters are preserved",
+    "semantic_verification_version": "scenario-b-semantic-support-5.15A-1",
+    "clause_outline_exact": true,
+    "grounding_formula": "unchanged",
+    "commercial_parameters": {
+      "currency": "USD",
+      "total_value_usd": 480000.0,
+      "payment_count": 6,
+      "warranty_days": 90,
+      "hypercare_days": 30,
+      "warranty_start": "Final Acceptance",
+      "hypercare_start": "Final Acceptance",
+      "liability_cap_usd": 480000.0,
+      "liability_cap_fixed": true,
+      "liability_increased_aggregate_cap_usd": 960000.0,
+      "liability_total_limited_liability_cap_usd": 960000.0,
+      "liability_caps_additive": false,
+      "p1_mobilisation_fee_usd": 48000.0,
+      "maximum_aggregate_earned_usd": 480000.0,
+      "retention": {
+        "synthetic_test_data": true,
+        "final_acceptance_days": 90,
+        "early_termination_days": 30,
+        "earlier_period_applies": true,
+        "archiving_intermediate_only": true,
+        "deletion_logged_in_audit_trail": true
+      },
+      "precedence": [
+        "signature page",
+        "Schedule 2 (Commercial Terms)",
+        "substantive SOW clauses",
+        "Schedule 1 (Delivery Blueprint)",
+        "fixed Blueprint SOWB-BLUEPRINT-001"
+      ],
+      "service_credits": "No monetary service credits apply during the synthetic hypercare period because no separate monthly run fee is defined. SLA, incident-response, restoration and defect-remediation obligations remain in force."
+    }
+  },
+  "excluded_from_generator_and_critic": [
+    "sow-revision-1-parent.json",
+    "sow-revision-2-candidate.json",
+    "expected-audit-acceptance-trail.json",
+    "approval-binding-fixture.json",
+    "offline mock audit"
+  ],
+  "allowance": {
+    "full_generations": 1,
+    "initial_full_audits": 1,
+    "targeted_repair_cycles": 2,
+    "additional_full_audits": 2,
+    "second_full_regeneration_allowed": false,
+    "targeted_repairs_only": true
+  },
+  "guards": {
+    "external_jira_notion_writes": 0,
+    "credentials_in_fixtures": false,
+    "mock_audit_not_accepted": true,
+    "human_approval_not_automatic": true,
+    "publication_not_allowed": true,
+    "provisioning_requires_separate_confirmation": true,
+    "pre_call_budget_guard_required": true,
+    "all_costs_tracked": [
+      "llm_calls",
+      "embeddings",
+      "retries",
+      "token_limit_increases"
+    ]
+  },
+  "dry_run_tool_plan": {
+    "file": "jira-notion-test-plan.json",
+    "environment": "TEST_ONLY",
+    "dry_run": true,
+    "live_execution_allowed": false,
+    "planned_calls": 19,
+    "planned_counts": {
+      "jira_projects": 1,
+      "jira_epics": 4,
+      "jira_stories": 13,
+      "notion_pages": 1,
+      "total_calls": 19
+    },
+    "separate_owner_decision_required_for_test_provisioning": true
+  }
+}

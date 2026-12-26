@@ -22,6 +22,7 @@ from .decisions import (
     WorkspaceDecisionLedger,
     read_provisioning_confirmation,
 )
+from .roles import WorkspacePermission, ensure_permission
 from .status import (
     APPROVED,
     AWAITING_PROVISIONING_CONFIRMATION,
@@ -122,6 +123,10 @@ class WorkspaceService:
 
     def revisions(self, run_id: str) -> tuple[RevisionRecord, ...]:
         return tuple(rev for rev in self.reader.revisions() if rev.run_id == run_id)
+
+    def clarifications(self, run_id: str) -> tuple[tuple[dict, ...], str]:
+        """All clarification requests for the run (open and closed)."""
+        return self.reader.clarification_requests(run_id)
 
     def decision_history(self, run_id: str) -> tuple[WorkspaceDecision, ...]:
         return self.decisions.history(run_id)
@@ -236,6 +241,7 @@ class WorkspaceService:
         actor_role: str = "",
     ) -> WorkspaceCase:
         actor = self._require_actor(actor_id)
+        ensure_permission(actor_role, WorkspacePermission.APPROVE, action="approve a revision")
         case = self._require_current(
             self.case(run_id),
             run_id=run_id,
@@ -283,6 +289,7 @@ class WorkspaceService:
         actor_role: str = "",
     ) -> WorkspaceCase:
         actor = self._require_actor(actor_id)
+        ensure_permission(actor_role, WorkspacePermission.REJECT, action="request changes")
         human_reason = (reason or "").strip()
         if not human_reason:
             raise WorkspaceDecisionError("A rejection requires a reason.")
@@ -335,6 +342,11 @@ class WorkspaceService:
     ) -> WorkspaceCase:
         """Record the separate, explicit provisioning confirmation.  No external system is called."""
         actor = self._require_actor(actor_id)
+        ensure_permission(
+            actor_role,
+            WorkspacePermission.PROVISION,
+            action="confirm provisioning",
+        )
         if not confirmed:
             raise ProvisioningConfirmationRequiredError(
                 "Provisioning requires a separate explicit confirmation; approval alone does not "

@@ -1,0 +1,111 @@
+{
+  "closed_request_ids": [
+    "clar-3de6027021e7a282",
+    "clar-11d9a3a2664814fe"
+  ],
+  "commercial_record_version": "5.16A-1",
+  "customer_contacted": false,
+  "external_writes": 0,
+  "historical_rows": [
+    {
+      "request_id": "clar-0a9e8c33df3a3d3a",
+      "row_sha256": "f0441d36129d357714d7163e8d60785f3e5efe11ebb93f7265be54f03ca0517d",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-1d7b82796dc99df0",
+      "row_sha256": "7116b80c19dce015bb73c01d005461de6b74f045bd575a0431f720eea9014b4f",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-82eaaedfe3a0552c",
+      "row_sha256": "f383ea587fb1e953c013cc0e7fe1a25beceffecdbd9f26252a23c5bbd5264838",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-72bf433070f21ce2",
+      "row_sha256": "83f1552c3e3bd7231edc4a5bbaf0789de1f44cd7f959f5b6e84046489919cba8",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-6f79f88e3d6cff7f",
+      "row_sha256": "7176be9f52d32220bb60a33879dc55c2f95119577ff34cd18bdadcbb530ebbbe",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-27044a5c96ee520f",
+      "row_sha256": "f8036af27f68788df13b6af9108157f87f40fd6f4779aa21ba3800e8353ecfcb",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-973239f3b694b20c",
+      "row_sha256": "a7454570bf6edd1fabef36a95dfd5817c421da8d159b9e108373ddaaee3f938e",
+      "status": "answered"
+    }
+  ],
+  "label": "SYNTHETIC TEST FIXTURE — CLARIFICATION CLOSURES FROM B13-B14 — NOT A REAL CUSTOMER CONTACT OR APPROVAL",
+  "mappings": [
+    {
+      "answer": "Resolved from synthetic owner decision B13 (source: docs/fin-509/phase5.16a-owner-decisions.json (B13); commercial record 5.16A-1 individual_story_acceptance object in docs/fin-509/scenario-b/commercial-terms.json).\n\nApplied wording: Clause 5.1A adds individual acceptance of SOWB-10, SOWB-11 and SOWB-12 before the SOWB-13 acceptance pack: a five-Business-Day review, ten-Business-Day correction, five-Business-Day re-review and two-Business-Day escalation to an authorised Customer representative; deemed acceptance is solely for the SOWB-13 prerequisite and forming the M4 acceptance pack. Clause 5.1B states that individual story acceptance is not M4 acceptance, Final Acceptance or authorisation of P5 or P6; automatic acceptance does not create financial confirmation of story points and pro-rata on early termination counts only story points accepted by the Customer in writing. SOWB-13 is accepted with M4 and needs no preliminary acceptance; SOWB-1 to SOWB-9 are confirmed by prior milestone acceptance; decisions, rejections, deadlines and escalations are recorded with story ID and timestamp. Clause 15.4, Schedule 2, acceptance_process, assumptions, evidence and the rendered PDF carry the same position.\n\nImplementation verification: sowsprint.review.scenario_b_upgrade.build_scenario_b_revision_6_candidate produced Revision 6 deterministically; Phase 5.16 mandatory-prerequisite-procedure and dependency-circularity checks reported 0 findings; revision_5_finding_resolution reported 5; Schedule 1, SOWB-13 resolved; live validation and PDF consistency passed. The five-Business-Day, ten-Business-Day, five-Business-Day and two-Business-Day periods and the written-only pro-rata basis are present.",
+      "answered_at": "2026-12-26T13:57:39.636867Z",
+      "answered_by": "SYNTHETIC B13-B14 OWNER DECISION RECORD 5.16A-1 — NOT A REAL PERSON OR APPROVAL",
+      "applied_wording": "Clause 5.1A adds individual acceptance of SOWB-10, SOWB-11 and SOWB-12 before the SOWB-13 acceptance pack: a five-Business-Day review, ten-Business-Day correction, five-Business-Day re-review and two-Business-Day escalation to an authorised Customer representative; deemed acceptance is solely for the SOWB-13 prerequisite and forming the M4 acceptance pack. Clause 5.1B states that individual story acceptance is not M4 acceptance, Final Acceptance or authorisation of P5 or P6; automatic acceptance does not create financial confirmation of story points and pro-rata on early termination counts only story points accepted by the Customer in writing. SOWB-13 is accepted with M4 and needs no preliminary acceptance; SOWB-1 to SOWB-9 are confirmed by prior milestone acceptance; decisions, rejections, deadlines and escalations are recorded with story ID and timestamp. Clause 15.4, Schedule 2, acceptance_process, assumptions, evidence and the rendered PDF carry the same position.",
+      "finding_key": "5; Schedule 1, SOWB-13 :: The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance.",
+      "history_preserved": {
+        "answer_sha256": "d9d125c0ba32a4155b6405d74e31c5aa250df6428061aaf648ce8cc1e52671d2",
+        "created_at_unchanged": true,
+        "question_unchanged": true
+      },
+      "implementation_verification": "sowsprint.review.scenario_b_upgrade.build_scenario_b_revision_6_candidate produced Revision 6 deterministically; Phase 5.16 mandatory-prerequisite-procedure and dependency-circularity checks reported 0 findings; revision_5_finding_resolution reported 5; Schedule 1, SOWB-13 resolved; live validation and PDF consistency passed. The five-Business-Day, ten-Business-Day, five-Business-Day and two-Business-Day periods and the written-only pro-rata basis are present.",
+      "location": "5; Schedule 1, SOWB-13",
+      "matching_owner_decision": "B13",
+      "origin": "B13 owner decision; applied deterministically in Scenario B Revision 6",
+      "question": "The contract cannot state the commercial or organisational terms at 5; Schedule 1, SOWB-13 without customer input. Please provide the missing data the audit asks for: The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance.",
+      "request_id": "clar-3de6027021e7a282",
+      "source": "docs/fin-509/phase5.16a-owner-decisions.json (B13); commercial record 5.16A-1 individual_story_acceptance object in docs/fin-509/scenario-b/commercial-terms.json",
+      "source_revision": 6,
+      "status_after": "answered",
+      "status_before": "open"
+    },
+    {
+      "answer": "Resolved from synthetic owner decision B14 (source: docs/fin-509/phase5.16a-owner-decisions.json (B14); commercial record 5.16A-1 third_party_costs and pro_rata.third_party_costs in docs/fin-509/scenario-b/commercial-terms.json).\n\nApplied wording: Clause 4.1, Clause 15.3, Schedule 2, the termination field, structured fields and the evidence use exactly 'Documented non-refundable third-party costs at actual cost.' No double recovery applies and third-party costs count toward the USD 480,000 maximum aggregate earned amount. The prohibited 'non-cancellable' wording is gone.\n\nImplementation verification: Phase 5.16 commercial terminology consistency check reported 0 findings; the exact B14 sentence is present in Clause 4.1, Clause 15.3, Schedule 2, the structured record and the evidence; the PDF consistency check passed; advanced deterministic checks and live validation passed.",
+      "answered_at": "2026-12-26T13:57:39.642248Z",
+      "answered_by": "SYNTHETIC B13-B14 OWNER DECISION RECORD 5.16A-1 — NOT A REAL PERSON OR APPROVAL",
+      "applied_wording": "Clause 4.1, Clause 15.3, Schedule 2, the termination field, structured fields and the evidence use exactly 'Documented non-refundable third-party costs at actual cost.' No double recovery applies and third-party costs count toward the USD 480,000 maximum aggregate earned amount. The prohibited 'non-cancellable' wording is gone.",
+      "finding_key": "4; 15 :: Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+      "history_preserved": {
+        "answer_sha256": "8396e6def067f940ba3340a06af97103eb72711b0b4d87ee14cc50658d41a251",
+        "created_at_unchanged": true,
+        "question_unchanged": true
+      },
+      "implementation_verification": "Phase 5.16 commercial terminology consistency check reported 0 findings; the exact B14 sentence is present in Clause 4.1, Clause 15.3, Schedule 2, the structured record and the evidence; the PDF consistency check passed; advanced deterministic checks and live validation passed.",
+      "location": "4; 15",
+      "matching_owner_decision": "B14",
+      "origin": "B14 owner decision; applied deterministically in Scenario B Revision 6",
+      "question": "The contract cannot state the commercial or organisational terms at 4; 15 without customer input. Please provide the missing data the audit asks for: Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+      "request_id": "clar-11d9a3a2664814fe",
+      "source": "docs/fin-509/phase5.16a-owner-decisions.json (B14); commercial record 5.16A-1 third_party_costs and pro_rata.third_party_costs in docs/fin-509/scenario-b/commercial-terms.json",
+      "source_revision": 6,
+      "status_after": "answered",
+      "status_before": "open"
+    }
+  ],
+  "open_after": 0,
+  "open_before": 2,
+  "owner_decision_links": {
+    "B13": "clar-3de6027021e7a282",
+    "B14": "clar-11d9a3a2664814fe",
+    "B15": "no open clarification; Blueprint version consistency",
+    "B16": "no open clarification; schedule arithmetic",
+    "B17": "no open clarification; final deemed acceptance",
+    "B18": "no open clarification; retention simulation"
+  },
+  "owner_decision_record": "docs/fin-509/phase5.16a-owner-decisions.json",
+  "phase": "5.16A",
+  "revision": 6,
+  "run_id": "run-scenario-b-live-001",
+  "store": "data/scenario_b_live/clarifications.db",
+  "store_sha256_after": "3f715a0993be4661c5849a25ec1cc93553d797d69c0e57ed4bda2dd013ee0f76",
+  "store_sha256_before": "8a197c597d38d8de1d6ef0a52bb647b859a625de9e737b21d2dc42eff18d4af3",
+  "synthetic": true
+}

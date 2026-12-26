@@ -1,6 +1,6 @@
 SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL
 
-# Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B12
+# Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B18
 
 This is a fabricated offline test fixture. It records no advice from a real professional, no real approval, and no real organisation. Do not use it as a legal opinion or as evidence of a real consultation.
 
@@ -10,7 +10,7 @@ B7 liability caps: the fixed general aggregate cap is USD 480,000. The increased
 
 ## SYN-COMMERCIAL-VARIATION-01-C2
 
-B8 termination reconciliation and P1: P1 is a standalone mobilisation fee of USD 48,000, fully earned once both the project kick-off has been held and the initial version of the agreed Blueprint has been recorded. After both conditions, P1 is non-refundable solely due to early termination. The earned total includes P1 if earned, fully accepted milestones, the pro-rata value of the unfinished milestone, P6 only on Final Acceptance and acceptance-pack transfer, and documented non-refundable third-party costs at actual cost. Maximum aggregate earned is USD 480,000 with no double counting. A final reconciliation tracks earned, invoiced, credited, paid and refunded separately: positive balance means an additional invoice for the difference, zero means no invoice, negative means a Credit Note reducing unpaid debt, and overpayments actually received above earned are returned within 30 calendar days after final reconciliation; there is no carry-forward.
+B8 termination reconciliation and P1: P1 is a standalone mobilisation fee of USD 48,000, fully earned once both the project kick-off has been held and the initial version of the agreed Blueprint has been recorded. After both conditions, P1 is non-refundable solely due to early termination. The earned total includes P1 if earned, fully accepted milestones, the pro-rata value of the unfinished milestone, P6 only on Final Acceptance and acceptance-pack transfer, and Documented non-refundable third-party costs at actual cost. Maximum aggregate earned is USD 480,000 with no double counting. A final reconciliation tracks earned, invoiced, credited, paid and refunded separately: positive balance means an additional invoice for the difference, zero means no invoice, negative means a Credit Note reducing unpaid debt, and overpayments actually received above earned are returned within 30 calendar days after final reconciliation; there is no carry-forward.
 
 ## SYN-COMMERCIAL-VARIATION-01-C3
 
@@ -18,7 +18,7 @@ B9 remaining points: synthetic test data is deleted 90 calendar days after Final
 
 ## SYN-COMMERCIAL-VARIATION-01-C4
 
-The B7 to B9 commercial decisions are recorded under the Clause 7 procedure as a synthetic written variation for the offline demonstration. Phase 5.15A owner decisions B10 to B12 are recorded in the Phase 5.15A owner-decision record and applied in Revision 5: B10 confirms the P1 kick-off and initial Blueprint earning conditions with no separate offline demonstration; B11 sets the final-reconciliation and dependent refund deadlines; B12 permits an isolated controlled synthetic simulation for the SOWB-13 visibility criterion without starting actual Hypercare or Warranty. The records are fabricated, are not real variations, and contain no real signature, no real approval and no real legal opinion.
+The B7 to B9 commercial decisions are recorded under the Clause 7 procedure as a synthetic written variation for the offline demonstration. Phase 5.15A owner decisions B10 to B12 are recorded in the Phase 5.15A owner-decision record and applied in Revision 5: B10 confirms the P1 kick-off and initial Blueprint earning conditions with no separate offline demonstration; B11 sets the final-reconciliation and dependent refund deadlines; B12 permits an isolated controlled synthetic simulation for the SOWB-13 visibility criterion without starting actual Hypercare or Warranty. Phase 5.16A owner decisions B13 to B18 are recorded in the Phase 5.16A owner-decision record and applied in Revision 6: B13 adds individual acceptance of SOWB-10 to SOWB-12 before the SOWB-13 pack; B14 confirms the exact third-party-cost wording with no double recovery; B15 synchronises the Blueprint version source; B16 records the sequential work-week and calendar-schedule rules; B17 fixes the later-of Final Acceptance review start; and B18 permits an isolated time simulation for retention-period expiry without changing actual retention, deleting working data or creating Final Acceptance. The records are fabricated, are not real variations, and contain no real signature, no real approval and no real legal opinion.
 
 ## Fixture status
 

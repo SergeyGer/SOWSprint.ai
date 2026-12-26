@@ -134,6 +134,19 @@ SCENARIO_B_CONSISTENCY_CHECKS = [
     "no recurrence of previously resolved Revision 1-4 defects",
     "Blueprint, SOW, Schedule 1-2, evidence and rendered PDF are consistent",
     "rendered PDF contains the synchronised text and both schedules",
+    "every mandatory acceptance prerequisite has a described procedure: milestone pack review, "
+    "B13 individual story acceptance for SOWB-10 to SOWB-12 and B17 Final Acceptance review",
+    "no circular dependency among stories, individual story acceptance, milestones, Final "
+    "Acceptance, Hypercare, Warranty, retention-period demonstration and payments",
+    "all current Blueprint references, including free text, appendices, executive summary, "
+    "PDF, Word and the Jira/Notion plan, come from one Blueprint version source",
+    "calendar arithmetic consistency for sequential work weeks 1-3, 4-7, 8-12 and 13-16 and "
+    "automatically included contractual review periods",
+    "commercial terminology consistency for the exact B14 third-party-cost sentence with no "
+    "double recovery and the USD 480,000 maximum",
+    "time events that must be demonstrated before they occur use the B12 and B18 isolated "
+    "simulations without starting periods, deleting working data or creating Final Acceptance",
+    "no recurrence of previously fixed Scenario B audit findings",
 ]
 
 _FIXTURE_FILES = {

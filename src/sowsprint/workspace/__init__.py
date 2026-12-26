@@ -10,6 +10,13 @@ Public surface:
 """
 
 from .config import WorkspaceConfig, describe_config, get_workspace_config
+from .publication import (
+    AuditTrailVerification,
+    PublicationCode,
+    WorkspacePublicationDecision,
+    evaluate_workspace_publication,
+    legacy_chainlit_approval_blocked,
+)
 from .revisions import (
     describe_mapping,
     internal_document_index,
@@ -17,6 +24,17 @@ from .revisions import (
     user_facing_from_document_index,
     user_facing_revision,
     validate_revision_mapping,
+)
+from .roles import (
+    ALL_WORKSPACE_ROLES,
+    OWNER_DEMO_ROLES,
+    WorkspacePermission,
+    WorkspacePermissionError,
+    WorkspaceRole,
+    describe_account_roles,
+    has_permission,
+    parse_workspace_roles,
+    role_matrix,
 )
 from .service import PROVISIONING_DESTINATIONS, WorkspaceCase, WorkspaceService
 from .status import (
@@ -36,28 +54,42 @@ from .status import (
 )
 
 __all__ = [
+    "ALL_WORKSPACE_ROLES",
     "APPROVED",
     "AWAITING_CLARIFICATION",
     "AWAITING_PROVISIONING_CONFIRMATION",
     "BUSINESS_STATUS_LABELS",
     "CHANGES_REQUESTED",
     "CORRECTIONS_APPLIED",
+    "OWNER_DEMO_ROLES",
     "PROVISIONING_DESTINATIONS",
     "READY_FOR_APPROVAL",
     "REVIEW_REQUIRED",
+    "AuditTrailVerification",
     "BackendState",
     "GateResult",
+    "PublicationCode",
     "WorkspaceCase",
     "WorkspaceConfig",
+    "WorkspacePermission",
+    "WorkspacePermissionError",
+    "WorkspacePublicationDecision",
+    "WorkspaceRole",
     "WorkspaceService",
     "business_status",
+    "describe_account_roles",
     "describe_config",
     "describe_mapping",
     "evaluate_gate",
+    "evaluate_workspace_publication",
     "final_status_reason",
     "get_workspace_config",
+    "has_permission",
     "internal_document_index",
+    "legacy_chainlit_approval_blocked",
+    "parse_workspace_roles",
     "revision_label",
+    "role_matrix",
     "user_facing_from_document_index",
     "user_facing_revision",
     "validate_revision_mapping",

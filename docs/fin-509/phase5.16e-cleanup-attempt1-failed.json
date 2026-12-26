@@ -1,0 +1,124 @@
+{
+  "phase": "5.16E",
+  "started_at": "2026-12-26T14:58:10Z",
+  "completed_at": "2026-12-26T14:59:20Z",
+  "pass": false,
+  "failure": "OperationalError: no such table: _phase515e_ids",
+  "processed_stores": [],
+  "deleted_rows": {},
+  "deleted_total": 0,
+  "store_reports": {},
+  "restore": [],
+  "preconditions": {
+    "sums_check": {
+      "path": "/root/projects/SOWSprint-backups/phase516/SHA256SUMS",
+      "files_verified": 209,
+      "docs_copy_matches": true
+    },
+    "main_matches_inventory": {
+      "data/runs.db": true,
+      "data/checkpoints.db": true,
+      "data/clarifications.db": true,
+      "data/review_workflow.db": true,
+      "data/provisioning.db": true,
+      "data/review_decisions.db": true
+    },
+    "main_matches_backup": {
+      "data/runs.db": true,
+      "data/checkpoints.db": true,
+      "data/clarifications.db": true,
+      "data/review_workflow.db": true,
+      "data/provisioning.db": true,
+      "data/review_decisions.db": true
+    },
+    "main_wal_empty": {
+      "data/runs.db": true,
+      "data/checkpoints.db": true,
+      "data/clarifications.db": true,
+      "data/review_workflow.db": true,
+      "data/provisioning.db": true,
+      "data/review_decisions.db": true
+    },
+    "process": {
+      "captured_at": "2026-12-26T14:59:14Z",
+      "processes_of_interest": [
+        {
+          "pid": 710408,
+          "ppid": 1,
+          "etime": "17-00:11:50",
+          "stat": "S",
+          "cmd": "/root/projects/SOWSprint/.venv/bin/python -m pytest -p vscode_pytest --collect-only tests -o addopts= -q --rootdir=/root/projects/SOWSprint",
+          "wchan": "wait_for_partner",
+          "state": "S (sleeping)"
+        },
+        {
+          "pid": 863358,
+          "ppid": 3945679,
+          "etime": "02:59",
+          "stat": "Ss",
+          "cmd": "bash -c cd /root/projects/SOWSprint && sleep 240; ls docs/fin-509/phase5.16e* 2>/dev/null | tail -12 | sed 's/^/  /'; pgrep -af \"phase516e\" | grep -vE \"grep|bash -c\" | head -4 | cut -c1-120 | sed 's/^/  proc: /'"
+        },
+        {
+          "pid": 864466,
+          "ppid": 3945679,
+          "etime": "01:04",
+          "stat": "Ss",
+          "cmd": "bash -c cd /root/projects/SOWSprint/scripts && ../.venv/bin/python phase516e_cleanup.py > /tmp/phase516e-cleanup.out 2>&1; echo \"exit=$?\" >> /tmp/phase516e-cleanup.out"
+        },
+        {
+          "pid": 1249055,
+          "ppid": 1,
+          "etime": "54-18:06:37",
+          "stat": "Sl",
+          "cmd": "/root/projects/DerivLab/.venv/bin/python -m pytest -p vscode_pytest --collect-only tests --rootdir=/root/projects/DerivLab"
+        },
+        {
+          "pid": 1739746,
+          "ppid": 1736180,
+          "etime": "4-01:21:01",
+          "stat": "Sl",
+          "cmd": "/root/projects/SOWSprint/.venv/bin/ruff server"
+        }
+      ],
+      "pytest_processes_for_this_repo": [
+        {
+          "pid": 710408,
+          "ppid": 1,
+          "etime": "17-00:11:50",
+          "stat": "S",
+          "cmd": "/root/projects/SOWSprint/.venv/bin/python -m pytest -p vscode_pytest --collect-only tests -o addopts= -q --rootdir=/root/projects/SOWSprint",
+          "wchan": "wait_for_partner",
+          "state": "S (sleeping)"
+        }
+      ],
+      "open_handles_on_checked_stores": [],
+      "main_store_sidecars": {
+        "data/runs.db": {
+          "-wal": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "-shm": {
+            "bytes": 32768,
+            "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+          }
+        },
+        "data/checkpoints.db": {},
+        "data/clarifications.db": {},
+        "data/review_workflow.db": {},
+        "data/provisioning.db": {},
+        "data/review_decisions.db": {}
+      },
+      "main_store_mtime_utc": {
+        "data/runs.db": "2026-12-25T17:15:56Z",
+        "data/checkpoints.db": "2026-12-25T17:17:24Z",
+        "data/clarifications.db": "2026-12-25T13:50:34Z",
+        "data/review_workflow.db": "2026-12-18T10:15:47Z",
+        "data/provisioning.db": "2026-12-18T10:15:47Z",
+        "data/review_decisions.db": "2026-12-16T19:00:07Z"
+      },
+      "note": "A sleeping VSCode `pytest --collect-only` collector may exist for this repository. It holds no database file descriptors; the condition enforced here is that no process has any main store open and that mtimes/hashes are stable. The Phase 5.16E agent never runs pytest."
+    }
+  },
+  "note": "Cleanup aborted; previously processed stores were restored from the fresh backup."
+}

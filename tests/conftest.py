@@ -62,6 +62,16 @@ _PROTECTED_STORES = {
         "workspace-5.15c/review_workflow.db",
         "workspace-5.15c/provisioning.db",
         "workspace-5.15c/checkpoints.db",
+        "workspace-5.16d/real/runs.db",
+        "workspace-5.16d/real/clarifications.db",
+        "workspace-5.16d/real/review_workflow.db",
+        "workspace-5.16d/real/provisioning.db",
+        "workspace-5.16d/real/checkpoints.db",
+        "workspace-5.16d/synthetic/runs.db",
+        "workspace-5.16d/synthetic/clarifications.db",
+        "workspace-5.16d/synthetic/review_workflow.db",
+        "workspace-5.16d/synthetic/provisioning.db",
+        "workspace-5.16d/synthetic/checkpoints.db",
     )
 }
 _SESSION_STORE_ROOT: Path | None = None

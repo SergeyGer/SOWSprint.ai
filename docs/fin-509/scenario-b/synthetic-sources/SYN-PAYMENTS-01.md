@@ -6,7 +6,7 @@ This is a fabricated offline test fixture. It records no advice from a real prof
 
 ## SYN-PAYMENTS-01-C1
 
-The fixed fee is paid in six payments: 10%, 15%, 20%, 20%, 20% and 15%, summing to 100% of USD 480,000. P1 of USD 48,000 is earned upon completion of both the project kick-off and the recording of the initial agreed Blueprint version; no separate offline demonstration is required. P1 is a standalone mobilisation fee. P2 to P5 are payable on M1 to M4 acceptance; P6 is payable on Final Acceptance.
+The fixed fee is paid in six payments: 10%, 15%, 20%, 20%, 20% and 15%, summing to 100% of USD 480,000. P1 of USD 48,000 is earned upon completion of both the project kick-off and the recording of the initial agreed Blueprint version; no separate offline demonstration is required. P1 is a standalone mobilisation fee. P2 to P5 are payable on M1 to M4 acceptance; P6 is payable on Final Acceptance after the ten-Business-Day Final Acceptance review period that starts on the later of M4 acceptance and delivery of the complete Final Acceptance Pack.
 
 ## SYN-PAYMENTS-01-C2
 

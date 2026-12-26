@@ -1,0 +1,118 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 9869,
+      "sha256": "df634111ba67787c37d8ce52c9957747e33a7c2022c20c0c38c8a2dfe4f21cc4"
+    },
+    "approval-binding-fixture.json": {
+      "bytes": 2005,
+      "sha256": "2612211b8118348602fb474fcf2cdd5ebe0ad7b9f45f723ec792e5daf6934bd6"
+    },
+    "business-brief.json": {
+      "bytes": 9745,
+      "sha256": "06d90cf0c0ec908933e90597b7103fee0e71d755cb626a3647a560d757ddbc4a"
+    },
+    "commercial-terms.json": {
+      "bytes": 16106,
+      "sha256": "4800b173d14e3a8ab3e145afa2ea054156b31fc4c2ab42836fccdb16b3aa6bd6"
+    },
+    "controlled-live-config.json": {
+      "bytes": 8377,
+      "sha256": "a12aa91c27b1798e58773f6a2218742ec571371fc3966f22f9cd859011fb22d0"
+    },
+    "expected-audit-acceptance-trail.json": {
+      "bytes": 21902,
+      "sha256": "8e6cfeb168c5e3e4c0d6a4b61ee42d9459f6b1489753a130968749e78553e86e"
+    },
+    "jira-notion-test-plan.json": {
+      "bytes": 22883,
+      "sha256": "d92e81b97db0222420da82265a867eb4b288d218db4477ff760fca4765f87058"
+    },
+    "semantic-support-matrix.json": {
+      "bytes": 35155,
+      "sha256": "8987ecaf342eed062f2622b3b5f4bb2137a0c19750499b5f773f3dca47814ecb"
+    },
+    "sow-revision-1-parent.json": {
+      "bytes": 57455,
+      "sha256": "e5292c5864d4b8fcf032cd0c6b4c36559f4429a4cbd67631e6aca83390317e43"
+    },
+    "sow-revision-2-candidate.json": {
+      "bytes": 57087,
+      "sha256": "4ab06f05c6b968229df0741f47775bea70f4bf968d5f7adf696a35cb46017620"
+    },
+    "synthetic-confirmations.json": {
+      "bytes": 5810,
+      "sha256": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d"
+    },
+    "synthetic-evidence-sources.json": {
+      "bytes": 11596,
+      "sha256": "7d69d24b62d0bb69557b05d75c5b2ce4cf11b773f3cfdfd9440b9dd6e3fc7d16"
+    },
+    "synthetic-sources/SYN-ACCEPTANCE-01.md": {
+      "bytes": 2164,
+      "sha256": "91bb48d1c0289663671506c85c4f5eb049c86365ce036cb30cd293b86212359f"
+    },
+    "synthetic-sources/SYN-COMMERCIAL-01.md": {
+      "bytes": 1663,
+      "sha256": "341ac52ce9f6965e194eeb1c3eaa292f966cb1c851dcd821bfc089a6651b705d"
+    },
+    "synthetic-sources/SYN-COMMERCIAL-VARIATION-01.md": {
+      "bytes": 3890,
+      "sha256": "143915610dbd7e2793207aa4b557272a1e1bc05ac567e1656c8748315da35447"
+    },
+    "synthetic-sources/SYN-COMPLIANCE-01.md": {
+      "bytes": 1009,
+      "sha256": "3c51eb978412ca6737d2087ec8546f5dd030f2970326965eb3dae67b08e3459c"
+    },
+    "synthetic-sources/SYN-CONFIDENTIALITY-01.md": {
+      "bytes": 771,
+      "sha256": "073468561d66a8ba54b7df4a08ba89bf204fdc4d5b8238c84a446a3d71458435"
+    },
+    "synthetic-sources/SYN-DPO-01.md": {
+      "bytes": 1203,
+      "sha256": "416ba99e34d3020176bf723a7319997a4d4b2d76349353bb5cd77ed2cde7fcab"
+    },
+    "synthetic-sources/SYN-GOVERNANCE-01.md": {
+      "bytes": 919,
+      "sha256": "dc4464a995ee64986f2d3b5749a868e9bff331cb3e445d6fdfe787178c0159dc"
+    },
+    "synthetic-sources/SYN-IP-01.md": {
+      "bytes": 943,
+      "sha256": "85327bacd291ef73e2c2ee19c587c1f4ebb1ad9941ebe507fd82a1c7f1786cc4"
+    },
+    "synthetic-sources/SYN-LEGAL-REVIEW-01.md": {
+      "bytes": 784,
+      "sha256": "5a8334778c0ea5d137c0adedfd9ce1a60368a593957355ed8ea885931dc55d7c"
+    },
+    "synthetic-sources/SYN-LIABILITY-CAP-01.md": {
+      "bytes": 1233,
+      "sha256": "c537ed5c6f9f51b4e5e9af9699a70c8db0e22a8cab9db73fdbd5c039b1f6525e"
+    },
+    "synthetic-sources/SYN-PAYMENTS-01.md": {
+      "bytes": 1281,
+      "sha256": "417e3c316f216ed1d4e69bd52c1492c747fe357559c25b0088fed730f1932d9e"
+    },
+    "synthetic-sources/SYN-SLA-HYPERCARE-01.md": {
+      "bytes": 1406,
+      "sha256": "91c6e98d218b92ec5f5129e2d4e6bf41ace092c5edd48acb4205a88416b94fe1"
+    },
+    "synthetic-sources/SYN-TERMINATION-01.md": {
+      "bytes": 1769,
+      "sha256": "b2d30641269fcbd962692360e9532b1654fbc4ce74b20954ee8bf8472a9178d8"
+    },
+    "synthetic-sources/SYN-WARRANTY-01.md": {
+      "bytes": 904,
+      "sha256": "9d6b2aa5575a01a489c6a45e73b8cd63748d526256001c4bad6122220e5f59d8"
+    },
+    "synthetic-sources/SYN-WORKS-COUNCIL-01.md": {
+      "bytes": 782,
+      "sha256": "71bdc991a57ffeae3775be4c04e8c3940d51cdfcd3addcd00eee78b773fa24af"
+    },
+    "technical-blueprint.json": {
+      "bytes": 22486,
+      "sha256": "f0174fc7eef79f6b95912a78257a3e7b1aa8f2879023e7343309505636c5cde0"
+    }
+  },
+  "phase": "5.15A-1",
+  "purpose": "pre-Phase 5.16A active fixture snapshot; historical preservation"
+}

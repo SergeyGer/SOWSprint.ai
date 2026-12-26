@@ -1,0 +1,331 @@
+{
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "synthetic": true,
+  "label": "SYNTHETIC TEST FIXTURE — EVIDENCE SOURCES — NOT REAL LEGAL SOURCES OR OPINIONS",
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+  "synthetic_disclaimer": "Every source below is fabricated for the offline demonstration. None is a real legal source, legal opinion, or compliance approval.",
+  "required_roles": [
+    "dpo",
+    "compliance_lead",
+    "works_council",
+    "liability_cap_confirmation",
+    "legal_review"
+  ],
+  "support_roles": [
+    "governance",
+    "warranty",
+    "service_levels",
+    "acceptance_procedure",
+    "commercial_terms",
+    "payment_schedule",
+    "intellectual_property",
+    "termination",
+    "confidentiality",
+    "commercial_variation"
+  ],
+  "sources": [
+    {
+      "id": "SYN-DPO-01",
+      "role": "dpo",
+      "role_label": "DPO",
+      "title": "Synthetic DPO Consultation Record",
+      "file": "synthetic-sources/SYN-DPO-01.md",
+      "sha256": "416ba99e34d3020176bf723a7319997a4d4b2d76349353bb5cd77ed2cde7fcab",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-DPO-01-C1",
+        "SYN-DPO-01-C2"
+      ],
+      "confirmation_id": "CONF-B-DPO",
+      "evidence_only": false
+    },
+    {
+      "id": "SYN-COMPLIANCE-01",
+      "role": "compliance_lead",
+      "role_label": "Compliance Lead",
+      "title": "Synthetic Compliance Lead Review Record",
+      "file": "synthetic-sources/SYN-COMPLIANCE-01.md",
+      "sha256": "3c51eb978412ca6737d2087ec8546f5dd030f2970326965eb3dae67b08e3459c",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-COMPLIANCE-01-C1",
+        "SYN-COMPLIANCE-01-C2"
+      ],
+      "confirmation_id": "CONF-B-COMPLIANCE",
+      "evidence_only": false
+    },
+    {
+      "id": "SYN-WORKS-COUNCIL-01",
+      "role": "works_council",
+      "role_label": "Works Council",
+      "title": "Synthetic Works Council Consultation Record",
+      "file": "synthetic-sources/SYN-WORKS-COUNCIL-01.md",
+      "sha256": "71bdc991a57ffeae3775be4c04e8c3940d51cdfcd3addcd00eee78b773fa24af",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-WORKS-COUNCIL-01-C1",
+        "SYN-WORKS-COUNCIL-01-C2"
+      ],
+      "confirmation_id": "CONF-B-WORKS-COUNCIL",
+      "evidence_only": false
+    },
+    {
+      "id": "SYN-LIABILITY-CAP-01",
+      "role": "liability_cap_confirmation",
+      "role_label": "Liability-cap confirmation",
+      "title": "Synthetic Liability-cap Confirmation",
+      "file": "synthetic-sources/SYN-LIABILITY-CAP-01.md",
+      "sha256": "c537ed5c6f9f51b4e5e9af9699a70c8db0e22a8cab9db73fdbd5c039b1f6525e",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-LIABILITY-CAP-01-C1",
+        "SYN-LIABILITY-CAP-01-C2"
+      ],
+      "confirmation_id": "CONF-B-LIABILITY-CAP",
+      "evidence_only": false
+    },
+    {
+      "id": "SYN-LEGAL-REVIEW-01",
+      "role": "legal_review",
+      "role_label": "Legal review",
+      "title": "Synthetic Legal Review Record",
+      "file": "synthetic-sources/SYN-LEGAL-REVIEW-01.md",
+      "sha256": "5a8334778c0ea5d137c0adedfd9ce1a60368a593957355ed8ea885931dc55d7c",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-LEGAL-REVIEW-01-C1",
+        "SYN-LEGAL-REVIEW-01-C2"
+      ],
+      "confirmation_id": "CONF-B-LEGAL-REVIEW",
+      "evidence_only": false
+    },
+    {
+      "id": "SYN-GOVERNANCE-01",
+      "role": "governance",
+      "role_label": "Delivery governance",
+      "title": "Synthetic Delivery Governance Record",
+      "file": "synthetic-sources/SYN-GOVERNANCE-01.md",
+      "sha256": "dc4464a995ee64986f2d3b5749a868e9bff331cb3e445d6fdfe787178c0159dc",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-GOVERNANCE-01-C1",
+        "SYN-GOVERNANCE-01-C2"
+      ],
+      "confirmation_id": "",
+      "evidence_only": true
+    },
+    {
+      "id": "SYN-WARRANTY-01",
+      "role": "warranty",
+      "role_label": "Warranty",
+      "title": "Synthetic Warranty Record",
+      "file": "synthetic-sources/SYN-WARRANTY-01.md",
+      "sha256": "9d6b2aa5575a01a489c6a45e73b8cd63748d526256001c4bad6122220e5f59d8",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-WARRANTY-01-C1",
+        "SYN-WARRANTY-01-C2"
+      ],
+      "confirmation_id": "",
+      "evidence_only": true
+    },
+    {
+      "id": "SYN-SLA-HYPERCARE-01",
+      "role": "service_levels",
+      "role_label": "SLA and hypercare",
+      "title": "Synthetic SLA and Hypercare Record",
+      "file": "synthetic-sources/SYN-SLA-HYPERCARE-01.md",
+      "sha256": "91c6e98d218b92ec5f5129e2d4e6bf41ace092c5edd48acb4205a88416b94fe1",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-SLA-HYPERCARE-01-C1",
+        "SYN-SLA-HYPERCARE-01-C2"
+      ],
+      "confirmation_id": "",
+      "evidence_only": true
+    },
+    {
+      "id": "SYN-ACCEPTANCE-01",
+      "role": "acceptance_procedure",
+      "role_label": "Acceptance procedure",
+      "title": "Synthetic Acceptance Procedure Record",
+      "file": "synthetic-sources/SYN-ACCEPTANCE-01.md",
+      "sha256": "91bb48d1c0289663671506c85c4f5eb049c86365ce036cb30cd293b86212359f",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-ACCEPTANCE-01-C1",
+        "SYN-ACCEPTANCE-01-C2",
+        "SYN-ACCEPTANCE-01-C3"
+      ],
+      "confirmation_id": "",
+      "evidence_only": true
+    },
+    {
+      "id": "SYN-COMMERCIAL-01",
+      "role": "commercial_terms",
+      "role_label": "Commercial terms",
+      "title": "Synthetic Commercial Terms Record",
+      "file": "synthetic-sources/SYN-COMMERCIAL-01.md",
+      "sha256": "341ac52ce9f6965e194eeb1c3eaa292f966cb1c851dcd821bfc089a6651b705d",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-COMMERCIAL-01-C1",
+        "SYN-COMMERCIAL-01-C2"
+      ],
+      "confirmation_id": "",
+      "evidence_only": true
+    },
+    {
+      "id": "SYN-PAYMENTS-01",
+      "role": "payment_schedule",
+      "role_label": "Payment schedule",
+      "title": "Synthetic Payment Schedule Record",
+      "file": "synthetic-sources/SYN-PAYMENTS-01.md",
+      "sha256": "417e3c316f216ed1d4e69bd52c1492c747fe357559c25b0088fed730f1932d9e",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-PAYMENTS-01-C1",
+        "SYN-PAYMENTS-01-C2"
+      ],
+      "confirmation_id": "",
+      "evidence_only": true
+    },
+    {
+      "id": "SYN-IP-01",
+      "role": "intellectual_property",
+      "role_label": "Intellectual property",
+      "title": "Synthetic Intellectual Property Record",
+      "file": "synthetic-sources/SYN-IP-01.md",
+      "sha256": "85327bacd291ef73e2c2ee19c587c1f4ebb1ad9941ebe507fd82a1c7f1786cc4",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-IP-01-C1",
+        "SYN-IP-01-C2"
+      ],
+      "confirmation_id": "",
+      "evidence_only": true
+    },
+    {
+      "id": "SYN-TERMINATION-01",
+      "role": "termination",
+      "role_label": "Termination",
+      "title": "Synthetic Termination Record",
+      "file": "synthetic-sources/SYN-TERMINATION-01.md",
+      "sha256": "b2d30641269fcbd962692360e9532b1654fbc4ce74b20954ee8bf8472a9178d8",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-TERMINATION-01-C1",
+        "SYN-TERMINATION-01-C2"
+      ],
+      "confirmation_id": "",
+      "evidence_only": true
+    },
+    {
+      "id": "SYN-CONFIDENTIALITY-01",
+      "role": "confidentiality",
+      "role_label": "Confidentiality",
+      "title": "Synthetic Confidentiality Record",
+      "file": "synthetic-sources/SYN-CONFIDENTIALITY-01.md",
+      "sha256": "073468561d66a8ba54b7df4a08ba89bf204fdc4d5b8238c84a446a3d71458435",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-CONFIDENTIALITY-01-C1",
+        "SYN-CONFIDENTIALITY-01-C2"
+      ],
+      "confirmation_id": "",
+      "evidence_only": true
+    },
+    {
+      "id": "SYN-COMMERCIAL-VARIATION-01",
+      "role": "commercial_variation",
+      "role_label": "Commercial variation (synthetic owner decisions B7-B12)",
+      "title": "Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B12",
+      "file": "synthetic-sources/SYN-COMMERCIAL-VARIATION-01.md",
+      "sha256": "143915610dbd7e2793207aa4b557272a1e1bc05ac567e1656c8748315da35447",
+      "jurisdiction": "EU / Germany (synthetic)",
+      "source_type": "synthetic_test_fixture",
+      "synthetic": true,
+      "is_real_legal_source": false,
+      "is_real_legal_opinion": false,
+      "retrieval_date": "2027-01-04",
+      "chunk_ids": [
+        "SYN-COMMERCIAL-VARIATION-01-C1",
+        "SYN-COMMERCIAL-VARIATION-01-C2",
+        "SYN-COMMERCIAL-VARIATION-01-C3",
+        "SYN-COMMERCIAL-VARIATION-01-C4"
+      ],
+      "confirmation_id": "",
+      "evidence_only": true
+    }
+  ]
+}

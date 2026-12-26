@@ -1,0 +1,33 @@
+{
+  "phase": "5.16E",
+  "restored_at": "2026-12-26T15:09:21Z",
+  "reason": "The failed first invocation opened WAL-mode data/runs.db and SQLite removed the pre-existing tracked empty sidecars. They were restored byte-for-byte from the fresh Phase 5.16E backup to preserve the pre-existing tracked files.",
+  "files": {
+    "data/runs.db-shm": {
+      "backup_path": "/root/projects/SOWSprint-backups/phase516/runs.db-shm",
+      "backup_sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "existed_before_restore": false,
+      "pre_restore_sha256": null,
+      "post_restore_sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "restored": true
+    },
+    "data/runs.db-wal": {
+      "backup_path": "/root/projects/SOWSprint-backups/phase516/runs.db-wal",
+      "backup_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "existed_before_restore": false,
+      "pre_restore_sha256": null,
+      "post_restore_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "restored": true
+    }
+  },
+  "process_handles_on_runs_db": [],
+  "runs_db_integrity_after_restore": {
+    "integrity_check": [
+      "ok"
+    ],
+    "integrity_ok": true,
+    "foreign_key_rows": 0,
+    "foreign_key_ok": true
+  },
+  "main_runs_db_sha256": "6b1d57d4d1a9299f89ca2416bba4b97577b40ccdc4910d1a93486dc636f9ba61"
+}

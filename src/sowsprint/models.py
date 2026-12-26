@@ -798,6 +798,12 @@ ADVISORY_SEVERITY_CEILING = Severity.MEDIUM
 #: names the rules it was produced under.
 SEVERITY_RULES_VERSION = "5.8B-1"
 
+#: Phase 5.16B *prepared* severity rule version.  It is NOT active for the Phase 5.16C
+#: reproducibility audits: those calls keep the current ``5.8B-1`` calibration.  The prepared
+#: rule protects contradictions that can block acceptance or payment from the automatic
+#: HIGH->MEDIUM advisory-category ceiling.
+PREPARED_SEVERITY_RULES_VERSION = "5.16B-1"
+
 
 @dataclass(frozen=True)
 class MandatorySeverityRule:
@@ -885,6 +891,39 @@ MANDATORY_SEVERITY_RULES: tuple[MandatorySeverityRule, ...] = (
 )
 
 
+#: Prepared Phase 5.16B rule.  A contradiction or unresolvable condition that touches an
+#: acceptance, Final Acceptance, payment, milestone, Hypercare or Warranty gate must stay
+#: blocking; it is not stylistic ambiguity.  The three required patterns are deliberately
+#: narrow and evidence-anchored so ordinary drafting ambiguity still receives the advisory
+#: ceiling.  This rule is active only when a caller explicitly selects
+#: ``PREPARED_SEVERITY_RULES_VERSION``; the live Phase 5.16C audits keep ``5.8B-1``.
+ACCEPTANCE_PAYMENT_CONTRADICTION_RULE = MandatorySeverityRule(
+    rule_id="acceptance_payment_blocking_contradiction",
+    label="Contradiction capable of blocking acceptance or payment",
+    rationale=(
+        "A contradiction, circularity or unresolvable condition that can block a milestone "
+        "acceptance, Final Acceptance, Hypercare, Warranty or payment trigger has the commercial "
+        "effect of a missing clause. It must remain blocking until fixed or confirmed by a "
+        "responsible specialist; genuine stylistic ambiguity stays advisory."
+    ),
+    required_patterns=(
+        r"\b(contradict\w*|inconsisten\w*|conflict\w*|circular\w*|self[- ]referential|"
+        r"unresolvable|deadlock|impossible|no\s+(?:timed\s+)?procedure|"
+        r"without\s+(?:a\s+)?(?:timed\s+)?procedure)\b",
+        r"\b(acceptance|final\s+acceptance|payment|P[1-6]|milestone|hypercare|warranty|"
+        r"acceptance\s+pack)\b",
+        r"\b(block\w*|prevent\w*|withhold\w*|cannot|can't|unable|never|impossible|"
+        r"deadlock|depend\w*|requires?)\b",
+    ),
+)
+
+#: The prepared rule set.  ``MANDATORY_SEVERITY_RULES`` remains the active 5.8B-1 set.
+PREPARED_MANDATORY_SEVERITY_RULES = (
+    *MANDATORY_SEVERITY_RULES,
+    ACCEPTANCE_PAYMENT_CONTRADICTION_RULE,
+)
+
+
 @dataclass(frozen=True)
 class SeverityCalibrationDecision:
     """One deterministic calibration decision, including the rule that produced it."""
@@ -908,17 +947,28 @@ class SeverityCalibrationDecision:
         }
 
 
-def mandatory_severity_rule(finding: CriticFinding) -> MandatorySeverityRule | None:
+def mandatory_severity_rule(
+    finding: CriticFinding, *, rules_version: str = SEVERITY_RULES_VERSION
+) -> MandatorySeverityRule | None:
     """Return the first mandatory rule the finding matches, if any."""
-    return next((rule for rule in MANDATORY_SEVERITY_RULES if rule.matches(finding)), None)
+    rules = (
+        PREPARED_MANDATORY_SEVERITY_RULES
+        if rules_version == PREPARED_SEVERITY_RULES_VERSION
+        else MANDATORY_SEVERITY_RULES
+    )
+    return next((rule for rule in rules if rule.matches(finding)), None)
 
 
-def is_mandatory_finding(finding: CriticFinding) -> bool:
+def is_mandatory_finding(
+    finding: CriticFinding, *, rules_version: str = SEVERITY_RULES_VERSION
+) -> bool:
     """True when the finding belongs to a mandatory topic that may not be downgraded by category."""
-    return mandatory_severity_rule(finding) is not None
+    return mandatory_severity_rule(finding, rules_version=rules_version) is not None
 
 
-def calibrate_severity_decision(finding: CriticFinding) -> SeverityCalibrationDecision:
+def calibrate_severity_decision(
+    finding: CriticFinding, *, rules_version: str = SEVERITY_RULES_VERSION
+) -> SeverityCalibrationDecision:
     """Apply the mandatory and advisory severity policy and record why.
 
     Mandatory topics are escalated to at least HIGH and are never capped.  Advisory categories keep the existing
@@ -926,7 +976,7 @@ def calibrate_severity_decision(finding: CriticFinding) -> SeverityCalibrationDe
     persisted audit can explain every changed severity.
     """
     before = finding.severity
-    mandatory = mandatory_severity_rule(finding)
+    mandatory = mandatory_severity_rule(finding, rules_version=rules_version)
     if mandatory is not None:
         if finding.severity.weight < mandatory.minimum_severity.weight:
             finding.severity = mandatory.minimum_severity
@@ -968,9 +1018,11 @@ def calibrate_severity_decision(finding: CriticFinding) -> SeverityCalibrationDe
     )
 
 
-def calibrate_severity(finding: CriticFinding) -> CriticFinding:
+def calibrate_severity(
+    finding: CriticFinding, *, rules_version: str = SEVERITY_RULES_VERSION
+) -> CriticFinding:
     """Backward-compatible wrapper returning the calibrated finding."""
-    return calibrate_severity_decision(finding).finding
+    return calibrate_severity_decision(finding, rules_version=rules_version).finding
 
 
 #: Words too generic to identify a clause topic.

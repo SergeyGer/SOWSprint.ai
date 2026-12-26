@@ -36,15 +36,15 @@ def _reconcile(**overrides):
 
 def test_commercial_record_is_versioned_and_keeps_the_prior_history() -> None:
     commercial = _commercial()
-    assert commercial["commercial_record_version"] == "5.15A-1"
-    assert commercial["previous_commercial_record_version"] == "5.14B-1"
+    assert commercial["commercial_record_version"] == "5.16A-1"
+    assert commercial["previous_commercial_record_version"] == "5.15A-1"
     assert commercial["previous_commercial_record_file"] == (
-        "archive/commercial-terms-v5.14B-1.json"
+        "archive/commercial-terms-v5.15A-1.json"
     )
-    archived_path = sb.scenario_b_dir() / "archive" / "commercial-terms-v5.14B-1.json"
+    archived_path = sb.scenario_b_dir() / "archive" / "commercial-terms-v5.15A-1.json"
     assert archived_path.is_file()
     archived = sb._read_json(archived_path.parent, archived_path.name)
-    assert archived["commercial_record_version"] == "5.14B-1"
+    assert archived["commercial_record_version"] == "5.15A-1"
     assert archived["liability"]["general_cap_usd"] == 480000.0
     assert "increased_aggregate_cap_usd" in archived["liability"]
     # The earlier 5.13A-2 snapshot is still preserved with the pre-IP-summary shape.
