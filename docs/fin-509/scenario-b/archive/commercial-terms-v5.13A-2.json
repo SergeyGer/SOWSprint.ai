@@ -1,0 +1,237 @@
+{
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "commercial_record_version": "5.13A-2",
+  "previous_commercial_record_version": "5.12B-1",
+  "previous_commercial_record_file": "archive/commercial-terms-v5.12B-1.json",
+  "owner_decision_record": "docs/fin-509/phase5.13a-owner-decisions.json",
+  "synthetic": true,
+  "label": "SYNTHETIC TEST FIXTURE — COMMERCIAL TERMS — NOT A REAL AGREEMENT OR REAL PAYMENT",
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+  "synthetic_disclaimer": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. These commercial parameters are synthetic test data. They are not an offer, a real contract, a real invoice, or real legal advice.",
+  "baseline_status": "FIXED_SYNTHETIC_SCENARIO_TERMS — NOT A REAL AGREEMENT",
+  "is_real_agreement": false,
+  "currency": "USD",
+  "total_value_usd": 480000.0,
+  "payment_count": 6,
+  "payments": [
+    {
+      "id": "PAY-B-1",
+      "name": "P1 Synthetic kick-off and test baseline",
+      "percentage": 10.0,
+      "amount_usd": 48000.0,
+      "trigger": "Synthetic project kick-off held AND the initial version of the agreed Blueprint SOWB-BLUEPRINT-001 recorded; P1 is a standalone mobilisation fee and becomes fully earned and non-refundable solely due to early termination once both conditions are met.",
+      "milestone": ""
+    },
+    {
+      "id": "PAY-B-2",
+      "name": "P2 M1 Foundation acceptance",
+      "percentage": 15.0,
+      "amount_usd": 72000.0,
+      "trigger": "M1 acceptance certificate issued under clause 5, or M1 deemed acceptance under clause 5.",
+      "milestone": "M1"
+    },
+    {
+      "id": "PAY-B-3",
+      "name": "P3 M2 Core case management acceptance",
+      "percentage": 20.0,
+      "amount_usd": 96000.0,
+      "trigger": "M2 acceptance certificate issued under clause 5, or M2 deemed acceptance under clause 5.",
+      "milestone": "M2"
+    },
+    {
+      "id": "PAY-B-4",
+      "name": "P4 M3 Document automation and integrations acceptance",
+      "percentage": 20.0,
+      "amount_usd": 96000.0,
+      "trigger": "M3 acceptance certificate issued under clause 5, or M3 deemed acceptance under clause 5.",
+      "milestone": "M3"
+    },
+    {
+      "id": "PAY-B-5",
+      "name": "P5 M4 Functional acceptance",
+      "percentage": 20.0,
+      "amount_usd": 96000.0,
+      "trigger": "M4 acceptance certificate issued under clause 5, or M4 deemed acceptance under clause 5.",
+      "milestone": "M4"
+    },
+    {
+      "id": "PAY-B-6",
+      "name": "P6 Final acceptance and handover",
+      "percentage": 15.0,
+      "amount_usd": 72000.0,
+      "trigger": "Final acceptance certificate or final deemed acceptance under clause 5 following complete acceptance-pack handover; Final Acceptance starts the 30-calendar-day hypercare and the 90-calendar-day warranty and releases this payment.",
+      "milestone": ""
+    }
+  ],
+  "payment_terms": "Each milestone payment is invoiced after its objective trigger is satisfied and is payable net 30 days from a valid invoice. Amounts are fixed and exclusive of any synthetic tax placeholder.",
+  "payment_trigger_rule": "Only the six triggers above release payment. A trigger may reference only M1, M2, M3, or M4; M5 or any later milestone is not part of the approved Blueprint.",
+  "acceptance_process": "Each milestone requires a complete acceptance pack containing the deliverables, test results, open risks, synthetic confirmations, the TEST ONLY notice, and evidence that the applicable acceptance criteria and Definition of Done are met. The Customer has ten business days to issue a written acceptance certificate or a written reasoned rejection. A rejection identifies the non-conforming items; the Supplier may remediate and resubmit within ten business days, and the resubmission receives a new ten-business-day review. Deemed acceptance applies only after the review period. Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, and only then start hypercare and the warranty and release the final payment.",
+  "final_acceptance_definition": "Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, when the Customer issues the final acceptance certificate or final deemed acceptance. Final Acceptance starts hypercare and the warranty and releases the final payment. It is not conditional on warranty start or on payment.",
+  "hypercare_days": 30,
+  "hypercare_start": "Final Acceptance",
+  "warranty_start": "Final Acceptance",
+  "service_credits": "No monetary service credits apply during the synthetic hypercare period because no separate monthly run fee is defined. SLA, incident-response, restoration and defect-remediation obligations remain in force.",
+  "defect_remediation": "The Supplier repairs or re-performs a notified non-conformity at no additional charge during the 90-calendar-day warranty period.",
+  "pro_rata": {
+    "termination_for_convenience": "The Customer may terminate for convenience on 30 days' written notice.",
+    "partial_milestone_basis": "For the in-flight milestone, the Supplier invoices the milestone fee multiplied by accepted story points divided by the milestone's total story points.",
+    "third_party_costs": "Documented non-refundable third-party costs are reimbursed at actual cost.",
+    "already_earned": "The value of fully accepted milestones is earned and is included in the final reconciliation without double counting; earned milestone values are not reopened.",
+    "cap": "The maximum aggregate earned amount and the total of all invoices under this fixture may not exceed USD 480,000."
+  },
+  "liability": {
+    "general_cap_usd": 480000.0,
+    "increased_aggregate_cap_usd": 960000.0,
+    "increased_aggregate_categories": [
+      "data-protection breach",
+      "intellectual-property infringement",
+      "confidentiality breach"
+    ],
+    "increased_aggregate_combined": true,
+    "total_limited_liability_cap_usd": 960000.0,
+    "caps_additive": false,
+    "same_damage_counted_once": true,
+    "caps_fixed_independent_of_payments": true,
+    "cap_basis": "Fixed general cap of USD 480,000 and one combined increased aggregate cap of USD 960,000, recorded in synthetic confirmation CONF-B-LIABILITY-CAP and synthetic variation SYN-COMMERCIAL-VARIATION-01. The caps are not additive.",
+    "excluded_heads": [
+      "gross negligence",
+      "wilful misconduct",
+      "death or personal injury",
+      "liability where limitation is prohibited by applicable law"
+    ],
+    "consequential_damages": "No liability for indirect, consequential, special, or punitive damages or for loss of profit, revenue, or goodwill, except where mandatory German law prevents that exclusion.",
+    "confirmation_status": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+    "confirmation_id": "CONF-B-LIABILITY-CAP",
+    "confirmation_is_synthetic_fixture": true,
+    "is_real_legal_opinion": false,
+    "is_real_approval": false
+  },
+  "termination_reconciliation": {
+    "p1": {
+      "payment_id": "PAY-B-1",
+      "amount_usd": 48000.0,
+      "standalone_mobilisation_fee": true,
+      "earning_conditions": [
+        "project kick-off held",
+        "initial version of the agreed Blueprint recorded"
+      ],
+      "conditions_conjunctive": true,
+      "fully_earned_once_conditions_met": true,
+      "non_refundable_solely_due_to_early_termination_after_conditions": true
+    },
+    "earned_components": [
+      "P1 if the earning conditions are met",
+      "value of fully accepted milestones",
+      "pro-rata value of the unfinished milestone",
+      "P6 only on Final Acceptance and acceptance-pack transfer conditions",
+      "documented non-refundable third-party costs at actual cost"
+    ],
+    "milestone_fees": [
+      {
+        "milestone": "M1",
+        "payment_id": "PAY-B-2",
+        "amount_usd": 72000.0,
+        "story_points": 13
+      },
+      {
+        "milestone": "M2",
+        "payment_id": "PAY-B-3",
+        "amount_usd": 96000.0,
+        "story_points": 18
+      },
+      {
+        "milestone": "M3",
+        "payment_id": "PAY-B-4",
+        "amount_usd": 96000.0,
+        "story_points": 21
+      },
+      {
+        "milestone": "M4",
+        "payment_id": "PAY-B-5",
+        "amount_usd": 96000.0,
+        "story_points": 21
+      }
+    ],
+    "maximum_aggregate_earned_usd": 480000.0,
+    "no_double_counting": true,
+    "p6_conditions": [
+      "Final Acceptance",
+      "acceptance-pack transfer conditions"
+    ],
+    "reconciliation": {
+      "track_separately": [
+        "earned",
+        "invoiced",
+        "credited",
+        "paid",
+        "refunded"
+      ],
+      "positive_balance": "additional invoice for the difference",
+      "zero_balance": "no invoice",
+      "negative_balance": "Credit Note reducing unpaid debt",
+      "overpayment_refund_trigger": "amount actually paid above earned",
+      "overpayment_refund_days": 30,
+      "overpayment_refund_basis": "30 calendar days after final reconciliation",
+      "no_carry_forward": true
+    }
+  },
+  "retention": {
+    "synthetic_test_data": true,
+    "final_acceptance_days": 90,
+    "early_termination_days": 30,
+    "earlier_period_applies": true,
+    "archiving_intermediate_only": true,
+    "deletion_logged_in_audit_trail": true
+  },
+  "service_levels": {
+    "availability_percent": 99.0,
+    "severity_1": {
+      "definition": [
+        "total system unavailability",
+        "critical data loss or corruption",
+        "unavailability of a critical function with no acceptable workaround"
+      ],
+      "initial_classifier": "responsible Service Manager",
+      "dispute_rule": "higher criticality applies pending agreement",
+      "response_hours": 4,
+      "restoration_business_days": 1,
+      "measured_from": "incident registration"
+    },
+    "monetary_service_credits": false,
+    "separate_monthly_run_fee": false
+  },
+  "precedence": [
+    "signature page",
+    "Schedule 2 (Commercial Terms)",
+    "substantive SOW clauses",
+    "Schedule 1 (Delivery Blueprint)",
+    "fixed Blueprint SOWB-BLUEPRINT-001"
+  ],
+  "variation_record": {
+    "id": "SYN-COMMERCIAL-VARIATION-01",
+    "clause": "7",
+    "decision_ids": [
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "synthetic": true,
+    "real_signature": false,
+    "real_legal_opinion": false,
+    "real_approval": false,
+    "note": "Synthetic Clause 7 variation record for the offline demonstration; no real signature, approval or legal opinion is represented."
+  },
+  "warranty_days": 90,
+  "warranty_scope": "For 90 calendar days from Final Acceptance, the Supplier repairs or re-performs a notified non-conformity against the fixed Blueprint and the SOW at no additional charge. Intermediate milestone acceptance does not start the warranty.",
+  "governing_law": "Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods (CISG) and conflict-of-laws rules.",
+  "place_of_jurisdiction": "Berlin, Germany",
+  "jurisdiction_city": "Berlin",
+  "commercial_change_control": "No change to the total value, six-payment schedule, percentages, pro-rata rule, acceptance procedure, hypercare, warranty, liability caps, retention, Severity 1 classification or order of precedence is effective without an explicit written variation under Clause 7. Synthetic owner decisions B7 to B9 are recorded as a synthetic written variation in SYN-COMMERCIAL-VARIATION-01.",
+  "confirmation_ids": [
+    "CONF-B-DPO",
+    "CONF-B-COMPLIANCE",
+    "CONF-B-WORKS-COUNCIL",
+    "CONF-B-LIABILITY-CAP",
+    "CONF-B-LEGAL-REVIEW"
+  ]
+}

@@ -1,4 +1,8 @@
-"""Deterministic Scenario B Revision 3 assembly from the saved Revision 2.
+"""Deterministic Scenario B Revision 3/4 assembly from the saved parents.
+
+Revision 4 (Phase 5.14B) is the single-field correction of the Revision 3
+``intellectual_property`` contradiction, rendered from the commercial record together with
+every other derived liability text field.
 
 Phase 5.13A records synthetic owner decisions B7 to B9.  Phase 5.13C may repair the saved
 Revision 2 only through a targeted structured repair or, when deterministic assembly is
@@ -26,12 +30,14 @@ from typing import Any
 
 from .scenario_b import load_source_scenario_b, sow_change_summary
 from .scenario_b_audit_trail import artifact_path, list_audit_records, load_audit_record
+from .scenario_b_commercial_sync import synchronise_scenario_b_commercial_text
 from .scenario_b_fixtures import canonical_digest
 from .scenario_b_live import (
     load_live_inputs,
     normalize_generated_document,
     validate_live_document,
 )
+from .scenario_b_rules import APPROVED_IP_LIABILITY_STATEMENT
 
 REVISION_3_CHANGED_CLAUSES = frozenset({"6", "7", "9", "10", "15", "17"})
 REVISION_3_CHANGED_FIELDS = frozenset(
@@ -49,6 +55,11 @@ REVISION_3_CHANGED_FIELDS = frozenset(
 )
 REVISION_3_DOCUMENT_REVISION = 2
 REVISION_3_RECORD_REVISION = 3
+REVISION_4_CHANGED_CLAUSES = frozenset()
+REVISION_4_CHANGED_FIELDS = frozenset({"intellectual_property"})
+REVISION_4_DOCUMENT_REVISION = 3
+REVISION_4_RECORD_REVISION = 4
+REVISION_4_GENERATED_AT = "2026-12-26T09:30:00Z"
 LIVE_AUDIT_ROOT = Path("data") / "scenario_b_live" / "audit-trail"
 
 
@@ -117,6 +128,32 @@ def _approval_template() -> dict[str, Any]:
     return scenario["candidate_artifact"]["document"]
 
 
+def _revision_3_historical_inputs(live_inputs: dict[str, Any] | None) -> dict[str, Any]:
+    """Use the Revision 3 commercial record for a historical Revision 3 rebuild.
+
+    The active record advanced to 5.14B-1 (the approved exact IP text).  Revision 3 was
+    assembled against 5.13A-2; keeping that snapshot keeps the historical rebuild and its
+    validation coherent without weakening the current record.
+    """
+    inputs = live_inputs or load_live_inputs()
+    commercial = inputs.get("commercial") or {}
+    if commercial.get("commercial_record_version") == "5.13A-2":
+        return inputs
+    archived = (
+        repository_root()
+        / "docs"
+        / "fin-509"
+        / "scenario-b"
+        / "archive"
+        / "commercial-terms-v5.13A-2.json"
+    )
+    if not archived.is_file():
+        return inputs
+    historical = copy.deepcopy(inputs)
+    historical["commercial"] = json.loads(archived.read_text(encoding="utf-8"))
+    return historical
+
+
 def build_scenario_b_revision_3_candidate(
     parent_document: dict[str, Any],
     *,
@@ -130,7 +167,7 @@ def build_scenario_b_revision_3_candidate(
     fields, compliance notes, the executive summary and one variation assumption are changed.
     All other clauses and narrative content remain from the parent.
     """
-    inputs = live_inputs or load_live_inputs()
+    inputs = _revision_3_historical_inputs(live_inputs)
     template = _approval_template()
     template_clauses = {str(clause["number"]): clause for clause in template["clauses"]}
     candidate = copy.deepcopy(parent_document)
@@ -211,6 +248,98 @@ def revision_3_acceptance_expectations() -> dict[str, Any]:
         "expected_changed_fields": set(REVISION_3_CHANGED_FIELDS),
         "document_revision_field": REVISION_3_DOCUMENT_REVISION,
         "record_revision": REVISION_3_RECORD_REVISION,
+    }
+
+
+def build_scenario_b_revision_4_candidate(
+    parent_document: dict[str, Any],
+    *,
+    live_inputs: dict[str, Any] | None = None,
+    generated_at: str | None = None,
+) -> dict[str, Any]:
+    """Deterministically build the Revision 4 candidate from the saved Revision 3.
+
+    The commercial record is the single structured source.  The approved IP liability text,
+    executive summary bullet, compliance note, Clause 9, Clause 14.5 and Schedule 2 are
+    synchronised from it; only the structured ``intellectual_property`` field differs from
+    Revision 3 when the record is the approved 5.14B-1 record.  No model, network or database
+    call is made.
+    """
+    inputs = live_inputs or load_live_inputs()
+    commercial = inputs["commercial"]
+    version = str(commercial.get("commercial_record_version") or "")
+    if version != "5.14B-1":
+        raise ValueError(
+            "Revision 4 requires commercial record 5.14B-1 with the approved IP liability text; "
+            f"got {version!r}"
+        )
+    synchronised = synchronise_scenario_b_commercial_text(parent_document, commercial)
+    candidate = synchronised["document"]
+    changed = list(synchronised["report"].get("changed") or [])
+    if changed != ["intellectual_property"]:
+        raise ValueError(
+            "Revision 4 must change only the structured intellectual_property field; "
+            f"derived changes were {changed}"
+        )
+    revision = int(parent_document.get("revision") or 0) + 1
+    timestamp = (
+        generated_at
+        if generated_at is not None
+        else REVISION_4_GENERATED_AT
+    )
+    candidate = normalize_generated_document(
+        candidate,
+        inputs,
+        revision=revision,
+        generated_at=timestamp,
+    )
+    change_summary = sow_change_summary(
+        parent_document,
+        candidate,
+        expected_changed_clauses=set(REVISION_4_CHANGED_CLAUSES),
+        expected_changed_fields=set(REVISION_4_CHANGED_FIELDS),
+    )
+    if change_summary["unexpected_changed_clause_numbers"]:
+        raise ValueError(
+            "unexpected Revision 4 clause changes: "
+            + ", ".join(change_summary["unexpected_changed_clause_numbers"])
+        )
+    if change_summary["unexpected_changed_fields"]:
+        raise ValueError(
+            "unexpected Revision 4 field changes: "
+            + ", ".join(change_summary["unexpected_changed_fields"])
+        )
+    if APPROVED_IP_LIABILITY_STATEMENT not in str(
+        candidate.get("intellectual_property") or ""
+    ):
+        raise ValueError("Revision 4 does not carry the approved exact IP liability text")
+    validation = validate_live_document(candidate, inputs)
+    if not validation["ok"]:
+        raise ValueError(
+            "deterministic Revision 4 candidate failed live validation: "
+            + "; ".join(validation["errors"])
+        )
+    return {
+        "document": candidate,
+        "document_revision_field": revision,
+        "record_revision": REVISION_4_RECORD_REVISION,
+        "expected_changed_clauses": sorted(REVISION_4_CHANGED_CLAUSES),
+        "expected_changed_fields": sorted(REVISION_4_CHANGED_FIELDS),
+        "change_summary": change_summary,
+        "sync_report": synchronised["report"],
+        "approved_ip_liability_statement": APPROVED_IP_LIABILITY_STATEMENT,
+        "validation": validation,
+        "document_sha256": canonical_digest(candidate),
+    }
+
+
+def revision_4_acceptance_expectations() -> dict[str, Any]:
+    """Expose the exact change sets a later live audit must pass to Candidate Acceptance."""
+    return {
+        "expected_changed_clauses": set(REVISION_4_CHANGED_CLAUSES),
+        "expected_changed_fields": set(REVISION_4_CHANGED_FIELDS),
+        "document_revision_field": REVISION_4_DOCUMENT_REVISION,
+        "record_revision": REVISION_4_RECORD_REVISION,
     }
 
 

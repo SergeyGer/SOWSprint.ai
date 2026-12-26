@@ -380,7 +380,7 @@ def test_evidence_corpus_has_distinct_support_sources_for_every_required_topic(
 
 def test_liability_caps_are_b7_structured_without_a_fees_formula(scenario: dict) -> None:
     commercial = scenario["commercial"]
-    assert commercial["commercial_record_version"] == "5.13A-2"
+    assert commercial["commercial_record_version"] == "5.14B-1"
     liability = commercial["liability"]
     assert liability["general_cap_usd"] == 480000.0
     assert liability["increased_aggregate_cap_usd"] == 960000.0

@@ -1,0 +1,33 @@
+{
+  "bound_to_candidate_revision": {
+    "audit_status": "FAILED_DOCUMENT_QUALITY",
+    "document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+    "revision": 4,
+    "status": "REJECTED"
+  },
+  "bound_to_final_revision": false,
+  "credentials_used": false,
+  "dry_run": true,
+  "environment": "TEST_ONLY",
+  "external_calls_executed": 0,
+  "live_execution_allowed": false,
+  "owner_authorisation_required": true,
+  "phase": "5.14F",
+  "planned_calls": 19,
+  "planned_counts": {
+    "jira_epics": 4,
+    "jira_projects": 1,
+    "jira_stories": 13,
+    "notion_pages": 1,
+    "total_calls": 19
+  },
+  "reason": "No accepted/final Scenario B working revision exists. Revision 4 is rejected (document quality FAIL, 3 active medium findings, 2 open clarifications), so the TEST ONLY 19-call plan is not bound to a final revision and remains dry-run only. No Jira/Notion credential was used and no object was created.",
+  "required_counts": {
+    "jira_epics": 4,
+    "jira_projects": 1,
+    "jira_stories": 13,
+    "notion_pages": 1,
+    "total_calls": 19
+  },
+  "run_id": "run-scenario-b-live-001"
+}

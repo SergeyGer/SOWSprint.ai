@@ -1,0 +1,1224 @@
+{
+  "acceptance": {
+    "accepted": true,
+    "audit_passed": false,
+    "candidate_acceptance_status": "ACCEPTED",
+    "change_summary": {
+      "acceptance_process_identical": true,
+      "added_clauses": [],
+      "changed_clause_numbers": [],
+      "changed_fields": [
+        "intellectual_property"
+      ],
+      "clause_order_changed": false,
+      "expected_changed_clause_numbers": [],
+      "expected_changed_fields": [
+        "intellectual_property",
+        "schedules"
+      ],
+      "material_regression": false,
+      "payment_schedule_identical": true,
+      "removed_clauses": [],
+      "schedules_identical": true,
+      "total_value_identical": true,
+      "unexpected_changed_clause_numbers": [],
+      "unexpected_changed_fields": []
+    },
+    "commercial_terms_report": {
+      "acceptance_process_identical": true,
+      "intact": true,
+      "payment_schedule_identical_to_parent": true
+    },
+    "fresh_audit_complete": true,
+    "material_regression": false,
+    "new_blockers": [],
+    "new_findings": [
+      "15 :: The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+      "4; payment_schedule.P1 :: Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+      "5; Schedule 1, SOWB-13 :: M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6."
+    ],
+    "persisting": [],
+    "protected_terms_intact": true,
+    "reason": "removed 1 specific defect(s); no new blockers",
+    "removed": [
+      "intellectual_property; clauses 9 and 14 :: The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability."
+    ]
+  },
+  "approved_ip_liability_statement": "Liability for intellectual-property infringement is subject to the combined, non-additive aggregate liability cap of USD 960,000 applicable to data-protection breaches, intellectual-property infringement and confidentiality breaches, subject to the exceptions set out in Clause 9.4. The same damage shall not be recovered more than once.",
+  "audit_status": "FAIL",
+  "audit_trail_audit_entry": {
+    "audit_entry_id": "0006-audit-462a27e9677a3d32",
+    "audit_id": "audit-462a27e9677a3d32",
+    "critic_request_matches_freeze": true,
+    "critic_request_sha256": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+    "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32",
+    "files": {
+      "blueprint.json": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+      "calibration.json": "a07d8ccd9c6405f1e506a096e8e37bda6909cba5aa8624593effa65a88e13c29",
+      "critic-request.json": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+      "deterministic-checks.json": "ba66de28c05d8dad8ddb78e66728c98d96249236ea3153be933290fcf767a755",
+      "evidence-block.txt": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+      "final-verdict.json": "f1f46ab2344c5d57245542e81896cab17dd46e967488ff986994b9100bedca43",
+      "input-document.json": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+      "parsed-response.json": "6dc7cd46e6de5ef364dc1fc416d2df775060916eb6c360de739960493173b366",
+      "raw-response.txt": "8fd69ac598d4ffef6df077c19d1c92cc11ae465181bef37c5e95526030a7907c",
+      "template-rules.json": "b85fcf53790035278a73ef784b5f9993ee8ab6bf2169fd87f45ba7341433fea5"
+    },
+    "freeze_entry_id": "0005-freeze-audit-462a27e9677a3d32",
+    "input_document_sha256": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+    "path": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32/provenance.json",
+    "snapshot_digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12"
+  },
+  "audit_trail_entry_id": "0006-audit-462a27e9677a3d32",
+  "audit_trail_records": [
+    {
+      "audit_entry_id": "0005-freeze-audit-462a27e9677a3d32",
+      "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32",
+      "files": {
+        "blueprint.json": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+        "clarification-closures.json": "6a236ecbc9149b173fdef3050b6e6d3ddce2247952b95b71e16a5d8ed0a93b5f",
+        "critic-request.json": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+        "evidence-block.txt": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+        "input-document.json": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+        "input-pdf.pdf": "383e09a84093dc07cffb91c71816fee2334f4fe72e3c166fddeaf281d20ea7df",
+        "owner-approved-ip-text.json": "aeb7f7eed1bf3681e1e14ec33f9fa92fcc2d5fc330bca0c2556ce7b695fd6716",
+        "revision-3-to-4-diff.json": "cfea49f196f7b405a911ec1eb5646ef145bde4d208cdaad7ea2c8641355686aa",
+        "template-rules.json": "b85fcf53790035278a73ef784b5f9993ee8ab6bf2169fd87f45ba7341433fea5"
+      },
+      "record_type": "input_freeze"
+    },
+    {
+      "audit_entry_id": "0006-audit-462a27e9677a3d32",
+      "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32",
+      "files": {
+        "blueprint.json": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+        "calibration.json": "a07d8ccd9c6405f1e506a096e8e37bda6909cba5aa8624593effa65a88e13c29",
+        "critic-request.json": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+        "deterministic-checks.json": "ba66de28c05d8dad8ddb78e66728c98d96249236ea3153be933290fcf767a755",
+        "evidence-block.txt": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+        "final-verdict.json": "f1f46ab2344c5d57245542e81896cab17dd46e967488ff986994b9100bedca43",
+        "input-document.json": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+        "parsed-response.json": "6dc7cd46e6de5ef364dc1fc416d2df775060916eb6c360de739960493173b366",
+        "raw-response.txt": "8fd69ac598d4ffef6df077c19d1c92cc11ae465181bef37c5e95526030a7907c",
+        "template-rules.json": "b85fcf53790035278a73ef784b5f9993ee8ab6bf2169fd87f45ba7341433fea5"
+      },
+      "record_type": "audit"
+    }
+  ],
+  "audit_trail_verification": {
+    "audit_entry_ids": [
+      "0001-audit-18f09d8a59c1638e",
+      "0002-audit-d08d8040e4a26621",
+      "0003-freeze-audit-5180ab6de428e31b",
+      "0004-audit-5180ab6de428e31b",
+      "0005-freeze-audit-462a27e9677a3d32",
+      "0006-audit-462a27e9677a3d32"
+    ],
+    "checked_files": 55,
+    "errors": [],
+    "ok": true,
+    "records": 6
+  },
+  "baseline_after_freeze": {
+    "errors": [],
+    "ok": true
+  },
+  "baseline_final": {
+    "budget_attempts_preserved": true,
+    "errors": [],
+    "ok": true,
+    "protected_files_checked": 145
+  },
+  "blocking_findings_count": 0,
+  "budget": {
+    "approved_budget_usd": 24.0,
+    "calls": [
+      {
+        "cached_tokens": 0,
+        "completion_tokens": 2522,
+        "cost_usd": 0.04182,
+        "finish_reason_live": true,
+        "label": "critic",
+        "max_tokens_requested": 12000,
+        "model": "gpt-6.1-terra",
+        "prompt_tokens": 29210,
+        "provider": "openai"
+      }
+    ],
+    "continuation_cap_usd": 5.0,
+    "critic_calls": 1,
+    "critic_cost_usd": 0.04182,
+    "embedding_cost_usd": 0.0,
+    "external_writes": 0,
+    "generated_at_utc": "2026-12-26T09:31:06.450588+00:00",
+    "ledger": {
+      "budget_usd": 3.918795,
+      "by_model": {
+        "gpt-6.1-terra": {
+          "calls": 1.0,
+          "cost_usd": 0.04182,
+          "tokens": 31732.0
+        }
+      },
+      "by_node": {
+        "critic": {
+          "calls": 1.0,
+          "cost_usd": 0.04182,
+          "tokens": 31732.0
+        }
+      },
+      "by_provider": {
+        "openai": 1
+      },
+      "cache_savings_usd": 0.0,
+      "cached_tokens": 0,
+      "calls": 1,
+      "completion_tokens": 2522,
+      "cost_usd": 0.04182,
+      "last_call_at": "2026-12-26T09:31:05.511340",
+      "latency_ms_total": 36196.890311315656,
+      "models_by_node": {
+        "critic": {
+          "gpt-6.1-terra": 1
+        }
+      },
+      "prompt_tokens": 29210,
+      "providers_by_node": {
+        "critic": {
+          "openai": 1
+        }
+      },
+      "session_id": "phase514-live-001",
+      "started_at": "2026-12-26T09:30:29.292529",
+      "total_tokens": 31732
+    },
+    "ledger_attempt_label": "phase514-live-2026-12-26T09:30:27.930544+00:00",
+    "ledger_path": "docs/fin-509/phase5.12b-budget.json",
+    "legal_cost_usd": 0.0,
+    "note": "Phase 5.14D used the authorised USD 3.00 allocation from the existing remaining budget; the ledger cap of USD 5.00 was not changed and no new cap was created. Historical attempt rows 1-3 are preserved byte-equivalently.",
+    "phase": "5.14D",
+    "phase514_authorisation_cap_usd": 3.0,
+    "phase514_remaining_after_usd": 2.95818,
+    "phase514_spent_before_usd": 0.0,
+    "phase514_spent_this_call_usd": 0.04182,
+    "phase_remaining_after_usd": 3.876975,
+    "phase_remaining_before_usd": 3.918795,
+    "phase_spent_after_usd": 1.123025,
+    "phase_spent_before_usd": 1.081205,
+    "prior_total_spent_usd": 14.840602,
+    "spent_this_continuation_usd": 0.04182,
+    "targeted_repair_cost_usd": 0.0,
+    "total_approved_remaining_usd": 9.117578,
+    "total_approved_spent_usd": 14.882422
+  },
+  "calibration": {
+    "blocking_after_calibration": 0,
+    "deterministic_checks_added": 0,
+    "dismissed": 0,
+    "final_blocking": 0,
+    "final_findings": 3,
+    "final_quality_score": 0.85,
+    "findings_after_calibration": 3,
+    "judge_blocking": 1,
+    "judge_findings": 3,
+    "judge_grounding_estimate": 1.0,
+    "judge_quality_score": 0.58,
+    "measured_grounding": 1.0,
+    "model_reported_degradation_interpretation": {
+      "changed": false
+    },
+    "scenario_b_commercial_consistency_ok": true,
+    "scenario_b_semantic_ok": true,
+    "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+    "severity_decisions": [
+      {
+        "action": "downgraded",
+        "after": "medium",
+        "before": "high",
+        "category": "ambiguity",
+        "location": "5; Schedule 1, SOWB-13",
+        "rationale": "the finding category (ambiguity) is advisory and no mandatory topic matched; severity capped at medium",
+        "rule_id": "advisory_category_ceiling"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "ambiguity",
+        "location": "4; payment_schedule.P1",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+        "rule_id": "advisory_below_ceiling"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "commercial_risk",
+        "location": "15",
+        "rationale": "the finding category is blocking; the model's severity is retained",
+        "rule_id": "blocking_category"
+      }
+    ],
+    "severity_rules_version": "5.8B-1",
+    "verdict_before_status_gate": false
+  },
+  "calibration_trace": {
+    "blocking_after_calibration": 0,
+    "deterministic_checks_added": 0,
+    "dismissed": 0,
+    "final_blocking": 0,
+    "final_findings": 3,
+    "final_quality_score": 0.85,
+    "findings_after_calibration": 3,
+    "judge_blocking": 1,
+    "judge_findings": 3,
+    "judge_grounding_estimate": 1.0,
+    "judge_quality_score": 0.58,
+    "measured_grounding": 1.0,
+    "model_reported_degradation_interpretation": {
+      "changed": false
+    },
+    "scenario_b_commercial_consistency_ok": true,
+    "scenario_b_semantic_ok": true,
+    "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+    "severity_decisions": [
+      {
+        "action": "downgraded",
+        "after": "medium",
+        "before": "high",
+        "category": "ambiguity",
+        "location": "5; Schedule 1, SOWB-13",
+        "rationale": "the finding category (ambiguity) is advisory and no mandatory topic matched; severity capped at medium",
+        "rule_id": "advisory_category_ceiling"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "ambiguity",
+        "location": "4; payment_schedule.P1",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+        "rule_id": "advisory_below_ceiling"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "commercial_risk",
+        "location": "15",
+        "rationale": "the finding category is blocking; the model's severity is retained",
+        "rule_id": "blocking_category"
+      }
+    ],
+    "severity_rules_version": "5.8B-1",
+    "verdict_before_status_gate": false
+  },
+  "call_ledger": {
+    "budget_usd": 3.918795,
+    "by_model": {
+      "gpt-6.1-terra": {
+        "calls": 1.0,
+        "cost_usd": 0.04182,
+        "tokens": 31732.0
+      }
+    },
+    "by_node": {
+      "critic": {
+        "calls": 1.0,
+        "cost_usd": 0.04182,
+        "tokens": 31732.0
+      }
+    },
+    "by_provider": {
+      "openai": 1
+    },
+    "cache_savings_usd": 0.0,
+    "cached_tokens": 0,
+    "calls": 1,
+    "completion_tokens": 2522,
+    "cost_usd": 0.04182,
+    "last_call_at": "2026-12-26T09:31:05.511340",
+    "latency_ms_total": 36196.890311315656,
+    "models_by_node": {
+      "critic": {
+        "gpt-6.1-terra": 1
+      }
+    },
+    "prompt_tokens": 29210,
+    "providers_by_node": {
+      "critic": {
+        "openai": 1
+      }
+    },
+    "session_id": "phase514-live-001",
+    "started_at": "2026-12-26T09:30:29.292529",
+    "total_tokens": 31732
+  },
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 2522,
+      "cost_usd": 0.04182,
+      "finish_reason": "stop",
+      "max_tokens_requested": 12000,
+      "model": "gpt-6.1-terra",
+      "prompt_tokens": 29210,
+      "provider": "openai",
+      "success": true
+    }
+  ],
+  "candidate": {
+    "artifact": {
+      "path": "docs/fin-509/phase5.14b-revision-4-candidate.json",
+      "sha256": "9cf87d53b305700d87f7afe29d49ad02afe12641e1324ad2c75d5216b41f140a"
+    },
+    "document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+    "revision": 4
+  },
+  "clarification_closure_artifact": {
+    "path": "docs/fin-509/phase5.14c-clarification-closures.json",
+    "sha256": "6a236ecbc9149b173fdef3050b6e6d3ddce2247952b95b71e16a5d8ed0a93b5f"
+  },
+  "commercial_record_version": "5.14B-1",
+  "commercial_sync_report": {
+    "approved_ip_liability_statement": "Liability for intellectual-property infringement is subject to the combined, non-additive aggregate liability cap of USD 960,000 applicable to data-protection breaches, intellectual-property infringement and confidentiality breaches, subject to the exceptions set out in Clause 9.4. The same damage shall not be recovered more than once.",
+    "changed": [
+      "intellectual_property"
+    ],
+    "commercial_record_version": "5.14B-1",
+    "derived_fields": [
+      "intellectual_property",
+      "executive_summary",
+      "compliance_notes",
+      "clause_9",
+      "clause_14_5",
+      "schedule_2"
+    ],
+    "unchanged": [
+      "executive_summary",
+      "compliance_notes",
+      "clause_9",
+      "clause_14_5",
+      "schedule_2"
+    ]
+  },
+  "deterministic_checks": [
+    {
+      "added": 0,
+      "error": "",
+      "findings": [],
+      "name": "blueprint_conformance",
+      "status": "completed"
+    },
+    {
+      "added": 0,
+      "error": "",
+      "findings": [],
+      "name": "schedule_completeness",
+      "status": "completed"
+    },
+    {
+      "added": 0,
+      "claims": 37,
+      "claims_verified": 37,
+      "error": "",
+      "findings": [],
+      "grounding_formula": "compute_grounding (unchanged)",
+      "grounding_ratio": 1.0,
+      "name": "scenario_b_semantic_support",
+      "semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+      "status": "completed"
+    },
+    {
+      "added": 0,
+      "checks": [
+        "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+        "derived liability text synchronised from the same structured record: intellectual_property, executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
+        "structured B8 P1 earning conditions and final termination reconciliation",
+        "structured B9 retention periods, Severity 1 classification and precedence ranking",
+        "no monetary service credits and no separate monthly run fee",
+        "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+        "intermediate milestone acceptance starts neither period",
+        "final payment bound to Final Acceptance without circularity",
+        "rendered PDF contains the synchronised text and both schedules"
+      ],
+      "error": "",
+      "findings": [],
+      "name": "scenario_b_commercial_consistency",
+      "status": "completed"
+    }
+  ],
+  "evidence_block_sha256": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+  "evidence_chunks": 33,
+  "external_writes": 0,
+  "failure": "removed 1 specific defect(s); no new blockers",
+  "final_success": false,
+  "findings": [
+    {
+      "category": "ambiguity",
+      "description": "M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6.",
+      "evidence": "Clause 5.1 requires M4 story criteria and all 13 stories to be demonstrated; SOWB-13 states 'GIVEN cutover is complete WHEN hypercare begins'; clauses 5.5–5.7 start hypercare only on Final Acceptance after M4 acceptance.",
+      "location": "5; Schedule 1, SOWB-13",
+      "remediation": "Specify that SOWB-13's term-visibility criterion is demonstrated before M4 acceptance using a controlled synthetic future-event simulation that does not start contractual hypercare or warranty; retain Final Acceptance as their sole start point and do not condition acceptance on post-acceptance SLA results.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+      "evidence": "Clause 4.2(a): 'the fixed Blueprint baseline recorded in the offline demonstration'; approved P1 terms require kick-off and recording of the initial agreed Blueprint, and the brief separately authorises controlled-live generation and audit.",
+      "location": "4; payment_schedule.P1",
+      "remediation": "Align clause 4.2(a) with the structured P1 trigger: require synthetic kick-off and recording of the initial agreed Blueprint, without imposing a separate offline-demonstration condition; preserve the TEST ONLY and zero-external-write restrictions.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+      "evidence": "Clause 15.5 requires repayment 'within 30 calendar days after final reconciliation' but sets no date by which the reconciliation must be prepared.",
+      "location": "15",
+      "remediation": "Require the Supplier to issue the final reconciliation within a specified period after termination, such as 10 business days, while retaining the approved positive, zero and negative balance rules and the 30-calendar-day post-reconciliation refund period.",
+      "severity": "medium",
+      "target_node": "legal"
+    }
+  ],
+  "finished_at_utc": "2026-12-26T09:31:05.839469+00:00",
+  "five_statuses": {
+    "audit_execution_status": "PASS",
+    "candidate_acceptance_status": "ACCEPTED",
+    "document_quality_status": "FAIL",
+    "human_approval_status": "NOT_REQUESTED",
+    "publication_eligibility": "NOT_ELIGIBLE"
+  },
+  "freeze": {
+    "audit_entry_id": "0005-freeze-audit-462a27e9677a3d32",
+    "audit_id": "audit-462a27e9677a3d32",
+    "blueprint_sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+    "budget": {
+      "approved_budget_usd": 24.0,
+      "fits_phase514_authorisation": true,
+      "matches_expected_continuation_cap": true,
+      "phase514_authorisation_cap_usd": 3.0,
+      "phase514_authorisation_remaining_before_usd": 3.0,
+      "phase_cap_usd": 5.0,
+      "phase_remaining_before_usd": 3.918795,
+      "phase_spent_before_usd": 1.081205,
+      "total_approved_remaining_before_usd": 9.159398,
+      "total_approved_spent_before_usd": 14.840602,
+      "worst_case_fits": true
+    },
+    "clarification_closures_file_sha256": "6a236ecbc9149b173fdef3050b6e6d3ddce2247952b95b71e16a5d8ed0a93b5f",
+    "critic_prompt_sha256": "f29efd2a46ccf85134469bbf8653abfa554d300635cbc47b40f7988d689237d0",
+    "critic_request_sha256": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+    "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32",
+    "document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+    "evidence_block_sha256": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+    "files": {
+      "blueprint.json": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+      "clarification-closures.json": "6a236ecbc9149b173fdef3050b6e6d3ddce2247952b95b71e16a5d8ed0a93b5f",
+      "critic-request.json": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+      "evidence-block.txt": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+      "input-document.json": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+      "input-pdf.pdf": "383e09a84093dc07cffb91c71816fee2334f4fe72e3c166fddeaf281d20ea7df",
+      "owner-approved-ip-text.json": "aeb7f7eed1bf3681e1e14ec33f9fa92fcc2d5fc330bca0c2556ce7b695fd6716",
+      "revision-3-to-4-diff.json": "cfea49f196f7b405a911ec1eb5646ef145bde4d208cdaad7ea2c8641355686aa",
+      "template-rules.json": "b85fcf53790035278a73ef784b5f9993ee8ab6bf2169fd87f45ba7341433fea5"
+    },
+    "generated_at_utc": "2026-12-26T09:30:28.392720+00:00",
+    "immutable": true,
+    "input_document_file_sha256": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+    "input_pdf": {
+      "bytes": 45676,
+      "consistency": {
+        "checks": [
+          {
+            "detail": "all clause headings and bodies present",
+            "name": "clauses_present",
+            "ok": true
+          },
+          {
+            "detail": "all structured fields present",
+            "name": "structured_fields_present",
+            "ok": true
+          },
+          {
+            "detail": "all compliance notes and assumptions present",
+            "name": "notes_present",
+            "ok": true
+          },
+          {
+            "detail": "all payment names, triggers and percentages present",
+            "name": "payment_schedule_present",
+            "ok": true
+          },
+          {
+            "detail": "all 2 attached schedule(s) present with every leaf value",
+            "name": "attached_schedules_present",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "pdf_characters": 49698,
+        "schedules_checked": 2
+      },
+      "contains_schedule_1": true,
+      "contains_schedule_2": true,
+      "pages": 15,
+      "path": "docs/fin-509/phase5.14-revision-4-input.pdf",
+      "sha256": "383e09a84093dc07cffb91c71816fee2334f4fe72e3c166fddeaf281d20ea7df"
+    },
+    "input_pdf_file_sha256": "383e09a84093dc07cffb91c71816fee2334f4fe72e3c166fddeaf281d20ea7df",
+    "input_tokens_estimate": 32739,
+    "max_output_tokens": 12000,
+    "model": "gpt-6.1-terra",
+    "owner_approved_ip_text_file_sha256": "aeb7f7eed1bf3681e1e14ec33f9fa92fcc2d5fc330bca0c2556ce7b695fd6716",
+    "paid_calls_made_before_freeze": 0,
+    "phase": "5.14D",
+    "provenance_path": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/provenance.json",
+    "provider": "openai",
+    "revision_3_to_4_diff_file_sha256": "cfea49f196f7b405a911ec1eb5646ef145bde4d208cdaad7ea2c8641355686aa",
+    "snapshot_digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+    "template_rules_sha256": "b85fcf53790035278a73ef784b5f9993ee8ab6bf2169fd87f45ba7341433fea5",
+    "worst_case_usd": 0.201848
+  },
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
+  "live_config_version": "1.1.0",
+  "models": {
+    "critic": "gpt-6.1-terra",
+    "legal_calls": 0,
+    "repair_calls": 0
+  },
+  "normalization": {
+    "changed": 3,
+    "error": "",
+    "moved_locations": [
+      {
+        "after": "5; Schedule 1, SOWB-13",
+        "before": "5.1–5.7; Schedule 1, SOWB-13"
+      },
+      {
+        "after": "4; payment_schedule.P1",
+        "before": "4.2(a); payment_schedule.P1"
+      },
+      {
+        "after": "15",
+        "before": "15.5"
+      }
+    ]
+  },
+  "open_clarifications_after_audit": [
+    "clar-27044a5c96ee520f",
+    "clar-973239f3b694b20c"
+  ],
+  "parent": {
+    "audit_entry_id": "0004-audit-5180ab6de428e31b",
+    "audit_id": "audit-5180ab6de428e31b",
+    "revision": 3,
+    "snapshot_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756"
+  },
+  "phase": "5.14D",
+  "preflight": {
+    "approved_inputs": {
+      "commercial_terms": {
+        "path": "docs/fin-509/scenario-b/commercial-terms.json",
+        "sha256": "005c2800b41c5e9690c13f375a1e8cc12b775631e8bc50b2dd37daad858fdd86"
+      },
+      "controlled_live_config": {
+        "path": "docs/fin-509/scenario-b/controlled-live-config.json",
+        "sha256": "bd58b96f3f547ab8ae3bfe33d8cfa16fa00fe62dc786a612b745c1bff6ac8dde"
+      },
+      "jira_notion_test_plan": {
+        "path": "docs/fin-509/scenario-b/jira-notion-test-plan.json",
+        "sha256": "2a237136cd81403269aee69d67cdf03bfee1d2d877cb9eec226beea7dcb152df"
+      },
+      "semantic_support_matrix": {
+        "path": "docs/fin-509/scenario-b/semantic-support-matrix.json",
+        "sha256": "f02ad27305e75e6f91500cda484b091bf24abe15089be2318049d12a72c06f38"
+      },
+      "synthetic_evidence_sources": {
+        "path": "docs/fin-509/scenario-b/synthetic-evidence-sources.json",
+        "sha256": "2f67cc89fde6f503935818ddffa9f6be415968b48cfcf84eb11bc3be59350345"
+      },
+      "technical_blueprint": {
+        "path": "docs/fin-509/scenario-b/technical-blueprint.json",
+        "sha256": "88f02de840a0307a146872fca8ef73afd286650ecd4d5c28efe7407767ec789d"
+      }
+    },
+    "authorisation": {
+      "critic_model": "gpt-6.1-terra",
+      "dry_run": true,
+      "external_writes": 0,
+      "fresh_full_audits_max": 1,
+      "full_regeneration_planned": false,
+      "human_approval": "not automatic; a real Workspace decision remains required",
+      "legal_calls_planned": 0,
+      "legal_model_if_genuinely_needed": "claude-opus-5-5",
+      "llm_repair_calls_planned": 0,
+      "no_full_regeneration": true,
+      "phase514_authorisation_cap_usd": 3.0,
+      "provisioning": "not allowed",
+      "publication": "not allowed",
+      "targeted_repairs_planned": 0,
+      "targeted_structured_repairs_max": 0
+    },
+    "baseline": {
+      "check": {
+        "audit_trail": {
+          "audit_entry_ids": [
+            "0001-audit-18f09d8a59c1638e",
+            "0002-audit-d08d8040e4a26621",
+            "0003-freeze-audit-5180ab6de428e31b",
+            "0004-audit-5180ab6de428e31b"
+          ],
+          "checked_files": 36,
+          "errors": [],
+          "ok": true,
+          "records": 4
+        },
+        "budget_attempts_preserved": true,
+        "errors": [],
+        "ok": true,
+        "protected_files_checked": 145
+      },
+      "path": {
+        "path": "docs/fin-509/phase5.14-protected-baseline.json",
+        "sha256": "3c9371b75a8854970aaf7fb64fc908d04be9b4f78d2d9ea4a9911d1ea25f1ff6"
+      }
+    },
+    "budget": {
+      "approved_budget_usd": 24.0,
+      "fits_phase514_authorisation": true,
+      "matches_expected_continuation_cap": true,
+      "phase514_authorisation_cap_usd": 3.0,
+      "phase514_authorisation_remaining_before_usd": 3.0,
+      "phase_cap_usd": 5.0,
+      "phase_remaining_before_usd": 3.918795,
+      "phase_spent_before_usd": 1.081205,
+      "total_approved_remaining_before_usd": 9.159398,
+      "total_approved_spent_before_usd": 14.840602,
+      "worst_case_fits": true
+    },
+    "candidate": {
+      "artifact": {
+        "path": "docs/fin-509/phase5.14b-revision-4-candidate.json",
+        "sha256": "9cf87d53b305700d87f7afe29d49ad02afe12641e1324ad2c75d5216b41f140a"
+      },
+      "artifact_document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+      "document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+      "matches_deterministic_rebuild": true,
+      "rebuilt_document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc"
+    },
+    "credentials": {
+      "anthropic_configured": true,
+      "openai_configured": true,
+      "values_not_recorded": true
+    },
+    "critic_prompt": {
+      "actual_price_worst_case_usd": 0.092739,
+      "estimated_prompt_sha256": "f29efd2a46ccf85134469bbf8653abfa554d300635cbc47b40f7988d689237d0",
+      "fits_overall_budget": true,
+      "fits_phase_cap": true,
+      "input_chars": 129930,
+      "input_tokens_estimate": 32739,
+      "max_output_tokens": 12000,
+      "messages": 3,
+      "model": "gpt-6.1-terra",
+      "price_per_million": {
+        "cached_input_usd": 0.05,
+        "input_usd": 1.0,
+        "output_usd": 5.0
+      },
+      "prompt_sha256": "2b2410c16f5fd467c1408490e3dc5fb20ab9ce9e0e5cb992cc8c970a735ffe66",
+      "provider": "openai",
+      "shadow_price_worst_case_usd": 0.201848,
+      "worst_case_usd": 0.201848
+    },
+    "document_revision_field": 3,
+    "evidence": {
+      "chunks": 33,
+      "evidence_block_sha256": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f"
+    },
+    "external_writes": 0,
+    "generated_at_utc": "2026-12-26T09:30:27.911181+00:00",
+    "network_calls_made_by_preflight": 0,
+    "paid_calls_made_by_preflight": 0,
+    "parent": {
+      "audit_entry_id": "0004-audit-5180ab6de428e31b",
+      "audit_id": "audit-5180ab6de428e31b",
+      "document_sha256": "f8e1bae4a21483f28a37bc4c334009ade60acf374ca37d4e6b4d230a677e35f7",
+      "input_document_sha256": "8d3614f013cb2a30b5d24d32c550c9ea8c8db46a4cfbc8b192a91918cb7c1aef",
+      "snapshot_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+      "store_revision_3_audit_id": "audit-5180ab6de428e31b",
+      "store_revision_3_snapshot_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756"
+    },
+    "parent_revision": 3,
+    "phase": "5.14D",
+    "prior_phase514_attempt_exists": false,
+    "prior_phase514_audit_exists": false,
+    "ready_for_live": true,
+    "revision": 4,
+    "rules": {
+      "commercial_record_version": "5.14B-1",
+      "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
+      "live_config_version": "1.1.0",
+      "quality_pass_threshold": 0.72,
+      "rules_version": "5.14B-1",
+      "semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+      "severity_rules_version": "5.8B-1"
+    },
+    "run_id": "run-scenario-b-live-001",
+    "scenario_id": "scenario-b-positive-complete-v1",
+    "snapshot": {
+      "audit_id": "audit-462a27e9677a3d32",
+      "destinations": [
+        "jira",
+        "notion"
+      ],
+      "digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+      "plan_hash": "b3aaf9dd82ef",
+      "version": 4
+    },
+    "validation": {
+      "approved_ip_statement_present": true,
+      "b7_b8_b9_preserved": true,
+      "candidate": {
+        "blueprint_findings": [],
+        "consistency": [],
+        "errors": [],
+        "ok": true,
+        "schedule_findings": [],
+        "semantic": {
+          "citation_count": 47,
+          "claims": 37,
+          "claims_verified": 37,
+          "errors": [],
+          "grounding_formula": "compute_grounding (unchanged)",
+          "grounding_ratio": 1.0,
+          "known_evidence_chunks": 33,
+          "ok": true,
+          "semantic_verification_version": "scenario-b-semantic-support-5.13B-1"
+        }
+      },
+      "candidate_file_hash": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+      "candidate_matches_deterministic_rebuild": true,
+      "live_config_validation": {
+        "errors": [],
+        "ok": true
+      },
+      "offline_validation": {
+        "errors": [],
+        "ok": true
+      },
+      "open_clarifications": [],
+      "parent_matches_saved_audit_input": true,
+      "parent_matches_store_revision_3": true,
+      "pdf_consistency": {
+        "checks": [
+          {
+            "detail": "all clause headings and bodies present",
+            "name": "clauses_present",
+            "ok": true
+          },
+          {
+            "detail": "all structured fields present",
+            "name": "structured_fields_present",
+            "ok": true
+          },
+          {
+            "detail": "all compliance notes and assumptions present",
+            "name": "notes_present",
+            "ok": true
+          },
+          {
+            "detail": "all payment names, triggers and percentages present",
+            "name": "payment_schedule_present",
+            "ok": true
+          },
+          {
+            "detail": "all 2 attached schedule(s) present with every leaf value",
+            "name": "attached_schedules_present",
+            "ok": true
+          }
+        ],
+        "error": "",
+        "ok": true
+      },
+      "revision_numbering": {
+        "consistent": true,
+        "document_revision_index": 3,
+        "expected_user_facing_revision": 4,
+        "user_facing_revision": 4
+      }
+    }
+  },
+  "quality_score": 0.85,
+  "raw_audit_verdict": {
+    "blocking_findings": 1,
+    "findings_count": 3,
+    "passed": false,
+    "quality_score": 0.58,
+    "source": "raw_structured_response"
+  },
+  "raw_quality_score": 0.58,
+  "revision": {
+    "audit_id": "audit-462a27e9677a3d32",
+    "document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+    "number": 4,
+    "parent_audit_id": "audit-5180ab6de428e31b",
+    "parent_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+    "parent_number": 3,
+    "reason": "removed 1 specific defect(s); no new blockers",
+    "snapshot_digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+    "status": "rejected"
+  },
+  "revision_history": {
+    "final_revision": 4,
+    "revisions": [
+      {
+        "audit_id": "audit-18f09d8a59c1638e",
+        "audit_passed": false,
+        "audit_status": "FAIL",
+        "blocking_findings_count": 8,
+        "candidate_acceptance": null,
+        "created_at": "2026-12-25T15:10:15.218946+00:00",
+        "document_revision_field": 0,
+        "document_sha256": "88b49c6b130a676817f72b76cefb53d075c12e687da375051d8e12fc1de44c02",
+        "findings_count": 12,
+        "five_statuses": {
+          "audit_execution_status": "PASS",
+          "candidate_acceptance_status": "NOT_EVALUATED",
+          "document_quality_status": "FAIL",
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE"
+        },
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "number": 1,
+        "parent_audit_id": "",
+        "parent_digest": "",
+        "parent_number": 0,
+        "quality_score": 0.0,
+        "raw_quality_score": 0.48,
+        "reason": "initial generation audit failed with active findings; real provider and mandatory deterministic checks completed (system interpretation correction for the model-reported degraded flag); targeted repair follows",
+        "snapshot_digest": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+        "status": "audited"
+      },
+      {
+        "audit_id": "audit-d08d8040e4a26621",
+        "audit_passed": false,
+        "audit_status": "FAIL",
+        "blocking_findings_count": 5,
+        "candidate_acceptance": {
+          "accepted": false,
+          "audit_passed": false,
+          "candidate_acceptance_status": "REJECTED",
+          "change_summary": {
+            "acceptance_process_identical": true,
+            "added_clauses": [],
+            "changed_clause_numbers": [
+              "1",
+              "10",
+              "15",
+              "3",
+              "5",
+              "9"
+            ],
+            "changed_fields": [
+              "schedules"
+            ],
+            "clause_order_changed": false,
+            "expected_changed_clause_numbers": [
+              "1",
+              "10",
+              "15",
+              "3",
+              "5",
+              "9"
+            ],
+            "expected_changed_fields": [
+              "schedules"
+            ],
+            "material_regression": false,
+            "payment_schedule_identical": true,
+            "removed_clauses": [],
+            "schedules_identical": false,
+            "total_value_identical": true,
+            "unexpected_changed_clause_numbers": [],
+            "unexpected_changed_fields": []
+          },
+          "commercial_terms_report": {
+            "intact": true
+          },
+          "fresh_audit_complete": true,
+          "material_regression": false,
+          "new_blockers": [
+            "15 :: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing."
+          ],
+          "new_findings": [
+            "10 :: Deletion is required at the end of the test retention window, but neither its duration nor its start is defined. The parties cannot determine when deletion is due.",
+            "15 :: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+            "17 :: The precedence clause ranks the signature page, schedules and fixed Blueprint but does not rank the SOW's substantive clauses. A conflict between a clause and a schedule therefore has no specified resolution.",
+            "6 :: The hypercare response and restoration commitments apply to severity 1 incidents, but the draft defines no severity classification. The parties could dispute whether a particular incident triggers those commitments."
+          ],
+          "persisting": [
+            "10 :: Clause 10.2 requires deletion at the end of the test retention window, while Clause 10.3 permits archiving instead. A party could argue that retained archived data satisfies the latter despite the deletion requirement.",
+            "5 :: Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+            "5 :: Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+            "9 :: Clause 9 does not state the fixed general liability cap of USD 480,000.",
+            "9 :: Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit."
+          ],
+          "protected_terms_intact": false,
+          "reason": "a protected term was not preserved",
+          "removed": [
+            "1 :: clause 1 cites existing but substantively irrelevant evidence ['SYN-COMPLIANCE-01-C2']; allowed support=['SYN-COMPLIANCE-01-C1', 'SYN-LEGAL-REVIEW-01-C1']",
+            "15 :: The termination clause directs the Supplier to invoice fees for accepted milestones even when their acceptance-triggered payments have already been invoiced. It does not reconcile prior invoices or the kick-off payment, allowing a dispute over duplicate charges and the remaining balance.",
+            "15 :: clause 15 cites existing but substantively irrelevant evidence ['SYN-COMMERCIAL-01-C1']; allowed support=['SYN-TERMINATION-01-C1', 'SYN-TERMINATION-01-C2']",
+            "3 :: clause 3 cites existing but substantively irrelevant evidence ['SYN-GOVERNANCE-01-C2']; allowed support=['SYN-GOVERNANCE-01-C1']",
+            "3 and Schedule 1 :: Clause 3.1 directs the reader to dependencies in Schedule 1, and the deliverable promises story dependencies, but Schedule 1 omits the Blueprint's story-level dependency lists. A reader using the schedule cannot verify the promised sequencing.",
+            "3, 5 and Schedule 1 Definition of Done :: The milestone acceptance pack must evidence the applicable Definition of Done, but the only listed Definition of Done includes demonstrating all 13 stories. Read literally, this can prevent M1 acceptance until M4 is demonstrated, while SOWB-13 requires prior stories to be accepted before its pack is assembled.",
+            "schedule_basis and 3 :: Milestones are assigned consecutive elapsed weeks 1–16, but acceptance reviews are also said to run in addition to delivery weeks. The draft does not explain how the stated week ranges move when those additional review periods occur, creating a dispute over milestone deadlines."
+          ]
+        },
+        "created_at": "2026-12-25T15:19:43.269885+00:00",
+        "document_revision_field": 1,
+        "document_sha256": "a74c1ebb3ac15dad491ce5a1c8ec0bcbea52638f0d7d1b74717550bcb982bcb7",
+        "findings_count": 8,
+        "five_statuses": {
+          "audit_execution_status": "PASS",
+          "candidate_acceptance_status": "REJECTED",
+          "document_quality_status": "FAIL",
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE"
+        },
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "number": 2,
+        "parent_audit_id": "audit-18f09d8a59c1638e",
+        "parent_digest": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+        "parent_number": 1,
+        "quality_score": 0.0,
+        "raw_quality_score": 0.52,
+        "reason": "a protected term was not preserved",
+        "snapshot_digest": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+        "status": "rejected"
+      },
+      {
+        "audit_id": "audit-5180ab6de428e31b",
+        "audit_passed": false,
+        "audit_status": "FAIL",
+        "blocking_findings_count": 1,
+        "candidate_acceptance": {
+          "accepted": false,
+          "audit_passed": false,
+          "candidate_acceptance_status": "REJECTED",
+          "change_summary": {
+            "acceptance_process_identical": true,
+            "added_clauses": [],
+            "changed_clause_numbers": [
+              "10",
+              "15",
+              "17",
+              "6",
+              "7",
+              "9"
+            ],
+            "changed_fields": [
+              "assumptions_and_dependencies",
+              "change_control",
+              "compliance_notes",
+              "data_protection",
+              "executive_summary",
+              "payment_schedule",
+              "retrieved_evidence_ids",
+              "schedules",
+              "termination"
+            ],
+            "clause_order_changed": false,
+            "expected_changed_clause_numbers": [
+              "10",
+              "15",
+              "17",
+              "6",
+              "7",
+              "9"
+            ],
+            "expected_changed_fields": [
+              "assumptions_and_dependencies",
+              "change_control",
+              "compliance_notes",
+              "data_protection",
+              "executive_summary",
+              "payment_schedule",
+              "retrieved_evidence_ids",
+              "schedules",
+              "termination"
+            ],
+            "material_regression": false,
+            "payment_schedule_identical": false,
+            "removed_clauses": [],
+            "schedules_identical": false,
+            "total_value_identical": true,
+            "unexpected_changed_clause_numbers": [],
+            "unexpected_changed_fields": []
+          },
+          "commercial_terms_report": {
+            "acceptance_process_identical": true,
+            "intact": true,
+            "payment_schedule_identical_to_parent": false
+          },
+          "fresh_audit_complete": true,
+          "material_regression": false,
+          "new_blockers": [
+            "intellectual_property; clauses 9 and 14 :: The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability."
+          ],
+          "new_findings": [
+            "intellectual_property; clauses 9 and 14 :: The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability."
+          ],
+          "persisting": [
+            "9 :: Clause 9 does not state the fixed general liability cap of USD 480,000."
+          ],
+          "protected_terms_intact": true,
+          "reason": "the candidate introduces new blocking findings",
+          "removed": [
+            "10 :: Deletion is required at the end of the test retention window, but neither its duration nor its start is defined. The parties cannot determine when deletion is due.",
+            "15 :: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+            "17 :: The precedence clause ranks the signature page, schedules and fixed Blueprint but does not rank the SOW's substantive clauses. A conflict between a clause and a schedule therefore has no specified resolution.",
+            "5 :: Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+            "5 :: Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+            "6 :: The hypercare response and restoration commitments apply to severity 1 incidents, but the draft defines no severity classification. The parties could dispute whether a particular incident triggers those commitments.",
+            "9 :: Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit."
+          ]
+        },
+        "created_at": "2026-12-25T17:10:22.174960+00:00",
+        "document_revision_field": 2,
+        "document_sha256": "f8e1bae4a21483f28a37bc4c334009ade60acf374ca37d4e6b4d230a677e35f7",
+        "findings_count": 1,
+        "five_statuses": {
+          "audit_execution_status": "PASS",
+          "candidate_acceptance_status": "REJECTED",
+          "document_quality_status": "FAIL",
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE"
+        },
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "number": 3,
+        "parent_audit_id": "audit-d08d8040e4a26621",
+        "parent_digest": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+        "parent_number": 2,
+        "quality_score": 0.7,
+        "raw_quality_score": 0.7,
+        "reason": "the candidate introduces new blocking findings",
+        "snapshot_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+        "status": "rejected"
+      },
+      {
+        "audit_id": "audit-462a27e9677a3d32",
+        "audit_passed": false,
+        "audit_status": "FAIL",
+        "blocking_findings_count": 0,
+        "candidate_acceptance": {
+          "accepted": true,
+          "audit_passed": false,
+          "candidate_acceptance_status": "ACCEPTED",
+          "change_summary": {
+            "acceptance_process_identical": true,
+            "added_clauses": [],
+            "changed_clause_numbers": [],
+            "changed_fields": [
+              "intellectual_property"
+            ],
+            "clause_order_changed": false,
+            "expected_changed_clause_numbers": [],
+            "expected_changed_fields": [
+              "intellectual_property",
+              "schedules"
+            ],
+            "material_regression": false,
+            "payment_schedule_identical": true,
+            "removed_clauses": [],
+            "schedules_identical": true,
+            "total_value_identical": true,
+            "unexpected_changed_clause_numbers": [],
+            "unexpected_changed_fields": []
+          },
+          "commercial_terms_report": {
+            "acceptance_process_identical": true,
+            "intact": true,
+            "payment_schedule_identical_to_parent": true
+          },
+          "fresh_audit_complete": true,
+          "material_regression": false,
+          "new_blockers": [],
+          "new_findings": [
+            "15 :: The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+            "4; payment_schedule.P1 :: Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+            "5; Schedule 1, SOWB-13 :: M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6."
+          ],
+          "persisting": [],
+          "protected_terms_intact": true,
+          "reason": "removed 1 specific defect(s); no new blockers",
+          "removed": [
+            "intellectual_property; clauses 9 and 14 :: The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability."
+          ]
+        },
+        "created_at": "2026-12-26T09:31:05.619083+00:00",
+        "document_revision_field": 3,
+        "document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+        "findings_count": 3,
+        "five_statuses": {
+          "audit_execution_status": "PASS",
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "FAIL",
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE"
+        },
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "number": 4,
+        "parent_audit_id": "audit-5180ab6de428e31b",
+        "parent_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+        "parent_number": 3,
+        "quality_score": 0.85,
+        "raw_quality_score": 0.58,
+        "reason": "removed 1 specific defect(s); no new blockers",
+        "snapshot_digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+        "status": "rejected"
+      }
+    ],
+    "run_id": "run-scenario-b-live-001"
+  },
+  "revision_numbering": {
+    "db_revision_number": 4,
+    "document_revision_index": 3,
+    "pdf_status_note": "Revision 4",
+    "ui_revision": "Revision 4",
+    "user_facing_revision": 4
+  },
+  "rules_version": "5.14B-1",
+  "run_id": "run-scenario-b-live-001",
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+  "snapshot": {
+    "audit_id": "audit-462a27e9677a3d32",
+    "destinations": [
+      "jira",
+      "notion"
+    ],
+    "digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+    "plan_hash": "b3aaf9dd82ef",
+    "version": 4
+  },
+  "started_at_utc": "2026-12-26T09:30:27.930544+00:00",
+  "status": "rejected",
+  "technical_verdict": {
+    "audit_execution_status": "PASS",
+    "document_quality_status": "FAIL",
+    "findings_count": 3,
+    "passed": false,
+    "quality_score": 0.85
+  },
+  "workspace": {}
+}

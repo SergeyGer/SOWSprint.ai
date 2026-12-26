@@ -1,0 +1,404 @@
+{
+  "attempt": 3,
+  "audit_error": "",
+  "audit_execution_status": "PASS",
+  "audit_identifiers": {
+    "audit_id": "audit-462a27e9677a3d32",
+    "completion_tokens": 2522,
+    "configured_provider": "openai",
+    "cost_usd": 0.04182,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 29210,
+    "provider": "openai",
+    "revision": 4,
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase514-live-001",
+    "snapshot_hash": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+    "used_provider": "openai"
+  },
+  "audit_status": "FAIL",
+  "audit_status_reason": "all mandatory checks completed; active findings remain",
+  "audit_trace": {
+    "audit_status": "FAIL",
+    "audit_status_reason": "all mandatory checks completed; active findings remain",
+    "calibration": {
+      "blocking_after_calibration": 0,
+      "deterministic_checks_added": 0,
+      "dismissed": 0,
+      "final_blocking": 0,
+      "final_findings": 3,
+      "final_quality_score": 0.85,
+      "findings_after_calibration": 3,
+      "judge_blocking": 1,
+      "judge_findings": 3,
+      "judge_grounding_estimate": 1.0,
+      "judge_quality_score": 0.58,
+      "measured_grounding": 1.0,
+      "model_reported_degradation_interpretation": {
+        "changed": false
+      },
+      "scenario_b_commercial_consistency_ok": true,
+      "scenario_b_semantic_ok": true,
+      "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+      "severity_decisions": [
+        {
+          "action": "downgraded",
+          "after": "medium",
+          "before": "high",
+          "category": "ambiguity",
+          "location": "5; Schedule 1, SOWB-13",
+          "rationale": "the finding category (ambiguity) is advisory and no mandatory topic matched; severity capped at medium",
+          "rule_id": "advisory_category_ceiling"
+        },
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "ambiguity",
+          "location": "4; payment_schedule.P1",
+          "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+          "rule_id": "advisory_below_ceiling"
+        },
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "commercial_risk",
+          "location": "15",
+          "rationale": "the finding category is blocking; the model's severity is retained",
+          "rule_id": "blocking_category"
+        }
+      ],
+      "severity_rules_version": "5.8B-1",
+      "verdict_before_status_gate": false
+    },
+    "deterministic_checks": [
+      {
+        "added": 0,
+        "error": "",
+        "findings": [],
+        "name": "blueprint_conformance",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "error": "",
+        "findings": [],
+        "name": "schedule_completeness",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "claims": 37,
+        "claims_verified": 37,
+        "error": "",
+        "findings": [],
+        "grounding_formula": "compute_grounding (unchanged)",
+        "grounding_ratio": 1.0,
+        "name": "scenario_b_semantic_support",
+        "semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "checks": [
+          "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+          "derived liability text synchronised from the same structured record: intellectual_property, executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
+          "structured B8 P1 earning conditions and final termination reconciliation",
+          "structured B9 retention periods, Severity 1 classification and precedence ranking",
+          "no monetary service credits and no separate monthly run fee",
+          "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+          "intermediate milestone acceptance starts neither period",
+          "final payment bound to Final Acceptance without circularity",
+          "rendered PDF contains the synchronised text and both schedules"
+        ],
+        "error": "",
+        "findings": [],
+        "name": "scenario_b_commercial_consistency",
+        "status": "completed"
+      }
+    ],
+    "errors": [],
+    "identifiers": {
+      "audit_id": "audit-462a27e9677a3d32",
+      "completion_tokens": 2522,
+      "configured_provider": "openai",
+      "cost_usd": 0.04182,
+      "model": "gpt-6.1-terra",
+      "prompt_tokens": 29210,
+      "provider": "openai",
+      "revision": 4,
+      "run_id": "run-scenario-b-live-001",
+      "session_id": "phase514-live-001",
+      "snapshot_hash": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+      "used_provider": "openai"
+    },
+    "mandatory_checks_complete": true,
+    "normalization": {
+      "changed": 3,
+      "error": "",
+      "moved_locations": [
+        {
+          "after": "5; Schedule 1, SOWB-13",
+          "before": "5.1–5.7; Schedule 1, SOWB-13"
+        },
+        {
+          "after": "4; payment_schedule.P1",
+          "before": "4.2(a); payment_schedule.P1"
+        },
+        {
+          "after": "15",
+          "before": "15.5"
+        }
+      ]
+    },
+    "raw_finish_reason": "stop",
+    "raw_response_text": "{\n  \"passed\": false,\n  \"quality_score\": 0.58,\n  \"hallucination_score\": 0.0,\n  \"grounding_ratio\": 1.0,\n  \"summary\": \"The synthetic fixture preserves the approved liability caps, service-credit position, retention, severity classification and precedence. However, an M4 acceptance criterion can be read as requiring hypercare to begin before Final Acceptance, creating a material acceptance and payment deadlock. Two commercial timing ambiguities also remain. All cited evidence IDs exist; the evidence itself is synthetic.\",\n  \"findings\": [\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"high\",\n      \"location\": \"5.1–5.7; Schedule 1, SOWB-13\",\n      \"description\": \"M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6.\",\n      \"evidence\": \"Clause 5.1 requires M4 story criteria and all 13 stories to be demonstrated; SOWB-13 states 'GIVEN cutover is complete WHEN hypercare begins'; clauses 5.5–5.7 start hypercare only on Final Acceptance after M4 acceptance.\",\n      \"remediation\": \"Specify that SOWB-13's term-visibility criterion is demonstrated before M4 acceptance using a controlled synthetic future-event simulation that does not start contractual hypercare or warranty; retain Final Acceptance as their sole start point and do not condition acceptance on post-acceptance SLA results.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"medium\",\n      \"location\": \"4.2(a); payment_schedule.P1\",\n      \"description\": \"Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.\",\n      \"evidence\": \"Clause 4.2(a): 'the fixed Blueprint baseline recorded in the offline demonstration'; approved P1 terms require kick-off and recording of the initial agreed Blueprint, and the brief separately authorises controlled-live generation and audit.\",\n      \"remediation\": \"Align clause 4.2(a) with the structured P1 trigger: require synthetic kick-off and recording of the initial agreed Blueprint, without imposing a separate offline-demonstration condition; preserve the TEST ONLY and zero-external-write restrictions.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"medium\",\n      \"location\": \"15.5\",\n      \"description\": \"The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.\",\n      \"evidence\": \"Clause 15.5 requires repayment 'within 30 calendar days after final reconciliation' but sets no date by which the reconciliation must be prepared.\",\n      \"remediation\": \"Require the Supplier to issue the final reconciliation within a specified period after termination, such as 10 business days, while retaining the approved positive, zero and negative balance rules and the 30-calendar-day post-reconciliation refund period.\",\n      \"target_node\": \"legal\"\n    }\n  ],\n  \"degraded\": false,\n  \"checked_clauses\": 17,\n  \"unsupported_citations\": [],\n  \"repair_instructions\": [\n    \"Clarify the pre-acceptance synthetic demonstration of SOWB-13 without starting hypercare or warranty early.\",\n    \"Align the clause 4 P1 trigger with the approved kick-off and initial-Blueprint-recording conditions.\",\n    \"Add a deadline for issuing the termination reconciliation while preserving the approved B8 balance and refund rules.\"\n  ],\n  \"attempt\": 3\n}",
+    "raw_structured_response": {
+      "attempt": 3,
+      "audit_execution_status": "",
+      "calibration_record": {},
+      "candidate_acceptance_status": "",
+      "checked_clauses": 17,
+      "degradation_reason": "",
+      "degraded": false,
+      "dismissed": [],
+      "document_quality_status": "",
+      "final_audit_verdict": {},
+      "findings": [
+        {
+          "category": "ambiguity",
+          "description": "M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6.",
+          "evidence": "Clause 5.1 requires M4 story criteria and all 13 stories to be demonstrated; SOWB-13 states 'GIVEN cutover is complete WHEN hypercare begins'; clauses 5.5–5.7 start hypercare only on Final Acceptance after M4 acceptance.",
+          "location": "5.1–5.7; Schedule 1, SOWB-13",
+          "remediation": "Specify that SOWB-13's term-visibility criterion is demonstrated before M4 acceptance using a controlled synthetic future-event simulation that does not start contractual hypercare or warranty; retain Final Acceptance as their sole start point and do not condition acceptance on post-acceptance SLA results.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+          "evidence": "Clause 4.2(a): 'the fixed Blueprint baseline recorded in the offline demonstration'; approved P1 terms require kick-off and recording of the initial agreed Blueprint, and the brief separately authorises controlled-live generation and audit.",
+          "location": "4.2(a); payment_schedule.P1",
+          "remediation": "Align clause 4.2(a) with the structured P1 trigger: require synthetic kick-off and recording of the initial agreed Blueprint, without imposing a separate offline-demonstration condition; preserve the TEST ONLY and zero-external-write restrictions.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+          "evidence": "Clause 15.5 requires repayment 'within 30 calendar days after final reconciliation' but sets no date by which the reconciliation must be prepared.",
+          "location": "15.5",
+          "remediation": "Require the Supplier to issue the final reconciliation within a specified period after termination, such as 10 business days, while retaining the approved positive, zero and negative balance rules and the 30-calendar-day post-reconciliation refund period.",
+          "severity": "medium",
+          "target_node": "legal"
+        }
+      ],
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "human_approval_status": "",
+      "judge_grounding_estimate": null,
+      "measured_grounding": null,
+      "passed": false,
+      "publication_eligibility": "",
+      "quality_score": 0.58,
+      "raw_audit_verdict": {},
+      "raw_quality_score": null,
+      "repair_instructions": [
+        "Clarify the pre-acceptance synthetic demonstration of SOWB-13 without starting hypercare or warranty early.",
+        "Align the clause 4 P1 trigger with the approved kick-off and initial-Blueprint-recording conditions.",
+        "Add a deadline for issuing the termination reconciliation while preserving the approved B8 balance and refund rules."
+      ],
+      "summary": "The synthetic fixture preserves the approved liability caps, service-credit position, retention, severity classification and precedence. However, an M4 acceptance criterion can be read as requiring hypercare to begin before Final Acceptance, creating a material acceptance and payment deadlock. Two commercial timing ambiguities also remain. All cited evidence IDs exist; the evidence itself is synthetic.",
+      "unsupported_citations": []
+    },
+    "scenario_b_consistency": {
+      "checks": [
+        "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+        "derived liability text synchronised from the same structured record: intellectual_property, executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
+        "structured B8 P1 earning conditions and final termination reconciliation",
+        "structured B9 retention periods, Severity 1 classification and precedence ranking",
+        "no monetary service credits and no separate monthly run fee",
+        "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+        "intermediate milestone acceptance starts neither period",
+        "final payment bound to Final Acceptance without circularity",
+        "rendered PDF contains the synchronised text and both schedules"
+      ],
+      "findings": [],
+      "ok": true
+    },
+    "scenario_b_semantic_verification": {
+      "citation_count": 47,
+      "claims": 37,
+      "claims_verified": 37,
+      "errors": [],
+      "grounding_formula": "compute_grounding (unchanged)",
+      "grounding_ratio": 1.0,
+      "known_evidence_chunks": 33,
+      "ok": true,
+      "semantic_verification_version": "scenario-b-semantic-support-5.13B-1"
+    }
+  },
+  "calibration_record": {
+    "blocking_after_calibration": 0,
+    "deterministic_checks_added": 0,
+    "dismissed": 0,
+    "final_blocking": 0,
+    "final_findings": 3,
+    "final_quality_score": 0.85,
+    "findings_after_calibration": 3,
+    "judge_blocking": 1,
+    "judge_findings": 3,
+    "judge_grounding_estimate": 1.0,
+    "judge_quality_score": 0.58,
+    "measured_grounding": 1.0,
+    "model_reported_degradation_interpretation": {
+      "changed": false
+    },
+    "scenario_b_commercial_consistency_ok": true,
+    "scenario_b_semantic_ok": true,
+    "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+    "severity_decisions": [
+      {
+        "action": "downgraded",
+        "after": "medium",
+        "before": "high",
+        "category": "ambiguity",
+        "location": "5; Schedule 1, SOWB-13",
+        "rationale": "the finding category (ambiguity) is advisory and no mandatory topic matched; severity capped at medium",
+        "rule_id": "advisory_category_ceiling"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "ambiguity",
+        "location": "4; payment_schedule.P1",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+        "rule_id": "advisory_below_ceiling"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "commercial_risk",
+        "location": "15",
+        "rationale": "the finding category is blocking; the model's severity is retained",
+        "rule_id": "blocking_category"
+      }
+    ],
+    "severity_rules_version": "5.8B-1",
+    "verdict_before_status_gate": false
+  },
+  "candidate_acceptance": {
+    "accepted": true,
+    "audit_passed": false,
+    "candidate_acceptance_status": "ACCEPTED",
+    "change_summary": {
+      "acceptance_process_identical": true,
+      "added_clauses": [],
+      "changed_clause_numbers": [],
+      "changed_fields": [
+        "intellectual_property"
+      ],
+      "clause_order_changed": false,
+      "expected_changed_clause_numbers": [],
+      "expected_changed_fields": [
+        "intellectual_property",
+        "schedules"
+      ],
+      "material_regression": false,
+      "payment_schedule_identical": true,
+      "removed_clauses": [],
+      "schedules_identical": true,
+      "total_value_identical": true,
+      "unexpected_changed_clause_numbers": [],
+      "unexpected_changed_fields": []
+    },
+    "commercial_terms_report": {
+      "acceptance_process_identical": true,
+      "intact": true,
+      "payment_schedule_identical_to_parent": true
+    },
+    "fresh_audit_complete": true,
+    "material_regression": false,
+    "new_blockers": [],
+    "new_findings": [
+      "15 :: The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+      "4; payment_schedule.P1 :: Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+      "5; Schedule 1, SOWB-13 :: M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6."
+    ],
+    "persisting": [],
+    "protected_terms_intact": true,
+    "reason": "removed 1 specific defect(s); no new blockers",
+    "removed": [
+      "intellectual_property; clauses 9 and 14 :: The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability."
+    ]
+  },
+  "candidate_acceptance_status": "ACCEPTED",
+  "checked_clauses": 17,
+  "degradation_reason": "",
+  "degraded": false,
+  "dismissed": [],
+  "document_quality_status": "FAIL",
+  "final_audit_verdict": {
+    "audit_execution_status": "PASS",
+    "document_quality_status": "FAIL",
+    "findings_count": 3,
+    "passed": false,
+    "quality_score": 0.85
+  },
+  "findings": [
+    {
+      "category": "ambiguity",
+      "description": "M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6.",
+      "evidence": "Clause 5.1 requires M4 story criteria and all 13 stories to be demonstrated; SOWB-13 states 'GIVEN cutover is complete WHEN hypercare begins'; clauses 5.5–5.7 start hypercare only on Final Acceptance after M4 acceptance.",
+      "location": "5; Schedule 1, SOWB-13",
+      "remediation": "Specify that SOWB-13's term-visibility criterion is demonstrated before M4 acceptance using a controlled synthetic future-event simulation that does not start contractual hypercare or warranty; retain Final Acceptance as their sole start point and do not condition acceptance on post-acceptance SLA results.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+      "evidence": "Clause 4.2(a): 'the fixed Blueprint baseline recorded in the offline demonstration'; approved P1 terms require kick-off and recording of the initial agreed Blueprint, and the brief separately authorises controlled-live generation and audit.",
+      "location": "4; payment_schedule.P1",
+      "remediation": "Align clause 4.2(a) with the structured P1 trigger: require synthetic kick-off and recording of the initial agreed Blueprint, without imposing a separate offline-demonstration condition; preserve the TEST ONLY and zero-external-write restrictions.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+      "evidence": "Clause 15.5 requires repayment 'within 30 calendar days after final reconciliation' but sets no date by which the reconciliation must be prepared.",
+      "location": "15",
+      "remediation": "Require the Supplier to issue the final reconciliation within a specified period after termination, such as 10 business days, while retaining the approved positive, zero and negative balance rules and the 30-calendar-day post-reconciliation refund period.",
+      "severity": "medium",
+      "target_node": "legal"
+    }
+  ],
+  "findings_complete": true,
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "NOT_REQUESTED",
+  "judge_grounding_estimate": 1.0,
+  "measured_grounding": 1.0,
+  "passed": false,
+  "publication_eligibility": "NOT_ELIGIBLE",
+  "quality_score": 0.85,
+  "raw_audit_verdict": {
+    "blocking_findings": 1,
+    "findings_count": 3,
+    "passed": false,
+    "quality_score": 0.58,
+    "source": "raw_structured_response"
+  },
+  "raw_quality_score": 0.58,
+  "repair_instructions": [
+    "Clarify the pre-acceptance synthetic demonstration of SOWB-13 without starting hypercare or warranty early.",
+    "Align the clause 4 P1 trigger with the approved kick-off and initial-Blueprint-recording conditions.",
+    "Add a deadline for issuing the termination reconciliation while preserving the approved B8 balance and refund rules."
+  ],
+  "summary": "The synthetic fixture preserves the approved liability caps, service-credit position, retention, severity classification and precedence. However, an M4 acceptance criterion can be read as requiring hypercare to begin before Final Acceptance, creating a material acceptance and payment deadlock. Two commercial timing ambiguities also remain. All cited evidence IDs exist; the evidence itself is synthetic.",
+  "unsupported_citations": []
+}

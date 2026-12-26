@@ -1,0 +1,97 @@
+{
+  "commercial_record_version": "5.14B-1",
+  "customer_contacted": false,
+  "external_writes": 0,
+  "historical_rows": [
+    {
+      "request_id": "clar-0a9e8c33df3a3d3a",
+      "row_sha256": "f0441d36129d357714d7163e8d60785f3e5efe11ebb93f7265be54f03ca0517d",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-1d7b82796dc99df0",
+      "row_sha256": "7116b80c19dce015bb73c01d005461de6b74f045bd575a0431f720eea9014b4f",
+      "status": "answered"
+    }
+  ],
+  "label": "SYNTHETIC TEST FIXTURE — CLARIFICATION CLOSURES FROM B7-B9 — NOT A REAL CUSTOMER CONTACT OR APPROVAL",
+  "mappings": [
+    {
+      "answer": "Resolved from the already-approved synthetic owner decision B7 (source: docs/fin-509/phase5.13a-owner-decisions.json (B7); commercial record 5.14B-1 liability object in docs/fin-509/scenario-b/commercial-terms.json). No new commercial term was introduced.\n\nApplied wording: Clause 9.2 (combined aggregate liability cap of USD 960,000 for data-protection breaches, intellectual-property infringement and confidentiality breaches), Clause 9.3 (non-additive total USD 960,000; general cap USD 480,000 is a sub-limit; the same damage is counted once), Clause 9.4 (gross negligence, wilful misconduct, death or personal injury and mandatory-law exceptions), Clause 14.5, Schedule 2, the executive-summary liability bullet and the compliance note.\n\nImplementation verification: sowsprint.review.scenario_b_rules.consistency_findings(rev4_document, commercial 5.14B-1) reported no findings; validate_live_document passed semantic, blueprint, schedule, commercial and PDF checks; Schedule 2 carries the USD 480,000 general / USD 960,000 combined / non-additive / single-recovery fields.",
+      "answered_at": "2026-12-26T09:26:56.524920Z",
+      "answered_by": "SYNTHETIC B7-B9 OWNER DECISION RECORD 5.13A-2 / 5.14B-1 — NOT A REAL PERSON OR APPROVAL",
+      "applied_wording": "Clause 9.2 (combined aggregate liability cap of USD 960,000 for data-protection breaches, intellectual-property infringement and confidentiality breaches), Clause 9.3 (non-additive total USD 960,000; general cap USD 480,000 is a sub-limit; the same damage is counted once), Clause 9.4 (gross negligence, wilful misconduct, death or personal injury and mandatory-law exceptions), Clause 14.5, Schedule 2, the executive-summary liability bullet and the compliance note.",
+      "finding_key": "9 :: Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit.",
+      "history_preserved": {
+        "answer_sha256": "535a4ecb37130893ca4c47f995fe6ba3911eaa69a9be4a0e45cac746f31f186b",
+        "created_at_unchanged": true,
+        "question_unchanged": true
+      },
+      "implementation_verification": "sowsprint.review.scenario_b_rules.consistency_findings(rev4_document, commercial 5.14B-1) reported no findings; validate_live_document passed semantic, blueprint, schedule, commercial and PDF checks; Schedule 2 carries the USD 480,000 general / USD 960,000 combined / non-additive / single-recovery fields.",
+      "location": "9",
+      "matching_owner_decision": "B7",
+      "origin": "B7 owner decision; applied deterministically in Scenario B Revision 4",
+      "question": "The contract cannot state the commercial or organisational terms at 9 without customer input. Please provide the missing data the audit asks for: Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit.",
+      "request_id": "clar-82eaaedfe3a0552c",
+      "source": "docs/fin-509/phase5.13a-owner-decisions.json (B7); commercial record 5.14B-1 liability object in docs/fin-509/scenario-b/commercial-terms.json",
+      "source_revision": 4,
+      "status_after": "answered",
+      "status_before": "open"
+    },
+    {
+      "answer": "Resolved from the already-approved synthetic owner decision B8 (source: docs/fin-509/phase5.13a-owner-decisions.json (B8); commercial record 5.14B-1 termination_reconciliation object). No new commercial term was introduced.\n\nApplied wording: Clause 15.5: the final reconciliation tracks earned, invoiced, credited, paid and refunded separately; a positive balance produces an additional invoice; a zero balance produces no invoice; a negative balance produces a Credit Note reducing unpaid debt; an overpayment actually received above earned is returned within 30 calendar days after final reconciliation; no carry-forward. Clause 15.3 retains the P1 USD 48,000 earning conditions and the USD 480,000 maximum aggregate earned. Schedule 2 states the same structured position.\n\nImplementation verification: sowsprint.review.scenario_b_rules.consistency_findings(rev4_document, commercial 5.14B-1) reported no findings; the termination-reconciliation calculator and the B8 structured record are unchanged from the approved B8 decision; Schedule 2 received the same reconciliation object.",
+      "answered_at": "2026-12-26T09:26:56.531507Z",
+      "answered_by": "SYNTHETIC B7-B9 OWNER DECISION RECORD 5.13A-2 / 5.14B-1 — NOT A REAL PERSON OR APPROVAL",
+      "applied_wording": "Clause 15.5: the final reconciliation tracks earned, invoiced, credited, paid and refunded separately; a positive balance produces an additional invoice; a zero balance produces no invoice; a negative balance produces a Credit Note reducing unpaid debt; an overpayment actually received above earned is returned within 30 calendar days after final reconciliation; no carry-forward. Clause 15.3 retains the P1 USD 48,000 earning conditions and the USD 480,000 maximum aggregate earned. Schedule 2 states the same structured position.",
+      "finding_key": "15 :: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+      "history_preserved": {
+        "answer_sha256": "fec8110cf35fb1a888f8ee9442bf375dde0cf7615b4b9b71efbe1c37a613682d",
+        "created_at_unchanged": true,
+        "question_unchanged": true
+      },
+      "implementation_verification": "sowsprint.review.scenario_b_rules.consistency_findings(rev4_document, commercial 5.14B-1) reported no findings; the termination-reconciliation calculator and the B8 structured record are unchanged from the approved B8 decision; Schedule 2 received the same reconciliation object.",
+      "location": "15",
+      "matching_owner_decision": "B8",
+      "origin": "B8 owner decision; applied deterministically in Scenario B Revision 4",
+      "question": "The contract cannot state the commercial or organisational terms at 15 without customer input. Please provide the missing data the audit asks for: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+      "request_id": "clar-72bf433070f21ce2",
+      "source": "docs/fin-509/phase5.13a-owner-decisions.json (B8); commercial record 5.14B-1 termination_reconciliation object",
+      "source_revision": 4,
+      "status_after": "answered",
+      "status_before": "open"
+    },
+    {
+      "answer": "Resolved from the already-approved synthetic owner decision B7 (source: docs/fin-509/phase5.13a-owner-decisions.json (B7); Phase 5.14B owner-approved exact IP liability text (docs/fin-509/phase5.14b-owner-approved-ip-text.json); commercial record 5.14B-1 field liability.intellectual_property_liability_statement). No new commercial term was introduced.\n\nApplied wording: Liability for intellectual-property infringement is subject to the combined, non-additive aggregate liability cap of USD 960,000 applicable to data-protection breaches, intellectual-property infringement and confidentiality breaches, subject to the exceptions set out in Clause 9.4. The same damage shall not be recovered more than once.\n\nImplementation verification: Revision 4 intellectual_property contains the approved exact paragraph; Clause 9.4 sets out the same exceptions; Clause 14.5 allocates IP infringement under Clause 9.2; Schedule 2 states the same combined USD 960,000 cap; synchronise_scenario_b_commercial_text renders all of these from the single structured record and consistency_findings reported no contradiction.",
+      "answered_at": "2026-12-26T09:26:56.535410Z",
+      "answered_by": "SYNTHETIC B7-B9 OWNER DECISION RECORD 5.13A-2 / 5.14B-1 — NOT A REAL PERSON OR APPROVAL",
+      "applied_wording": "Liability for intellectual-property infringement is subject to the combined, non-additive aggregate liability cap of USD 960,000 applicable to data-protection breaches, intellectual-property infringement and confidentiality breaches, subject to the exceptions set out in Clause 9.4. The same damage shall not be recovered more than once.",
+      "finding_key": "intellectual_property; clauses 9 and 14 :: The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability.",
+      "history_preserved": {
+        "answer_sha256": "1943ec46d927835269a4db04a322e14374531ff0ef6debf2fb96c7744c98a27e",
+        "created_at_unchanged": true,
+        "question_unchanged": true
+      },
+      "implementation_verification": "Revision 4 intellectual_property contains the approved exact paragraph; Clause 9.4 sets out the same exceptions; Clause 14.5 allocates IP infringement under Clause 9.2; Schedule 2 states the same combined USD 960,000 cap; synchronise_scenario_b_commercial_text renders all of these from the single structured record and consistency_findings reported no contradiction.",
+      "location": "intellectual_property; clauses 9 and 14",
+      "matching_owner_decision": "B7",
+      "origin": "B7 owner decision; applied deterministically in Scenario B Revision 4",
+      "question": "The contract cannot state the commercial or organisational terms at intellectual_property; clauses 9 and 14 without customer input. Please provide the missing data the audit asks for: The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability.",
+      "request_id": "clar-6f79f88e3d6cff7f",
+      "source": "docs/fin-509/phase5.13a-owner-decisions.json (B7); Phase 5.14B owner-approved exact IP liability text (docs/fin-509/phase5.14b-owner-approved-ip-text.json); commercial record 5.14B-1 field liability.intellectual_property_liability_statement",
+      "source_revision": 4,
+      "status_after": "answered",
+      "status_before": "open"
+    }
+  ],
+  "no_new_commercial_terms": true,
+  "open_after": 0,
+  "open_before": 3,
+  "owner_decision_record": "docs/fin-509/phase5.13a-owner-decisions.json",
+  "phase": "5.14C",
+  "revision": 4,
+  "run_id": "run-scenario-b-live-001",
+  "store": "data/scenario_b_live/clarifications.db",
+  "store_sha256_after": "793a8cbb23f80fa8a3ac3c4aafd77d1eedebfcf1d80528cda7f30481171e62fd",
+  "store_sha256_before": "55604f96950dfb32a50bdc70bd914379e0c0d78e084c64c9f53b8f674e1d1640",
+  "synthetic": true
+}
