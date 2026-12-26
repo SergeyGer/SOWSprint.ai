@@ -1,0 +1,69 @@
+{
+  "blocking_after_calibration": 1,
+  "deterministic_checks_added": 0,
+  "dismissed": 0,
+  "final_blocking": 1,
+  "final_findings": 5,
+  "final_quality_score": 0.5,
+  "findings_after_calibration": 5,
+  "judge_blocking": 1,
+  "judge_findings": 5,
+  "judge_grounding_estimate": 1.0,
+  "judge_quality_score": 0.58,
+  "measured_grounding": 1.0,
+  "model_reported_degradation_interpretation": {
+    "changed": false
+  },
+  "scenario_b_commercial_consistency_ok": true,
+  "scenario_b_semantic_ok": true,
+  "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.15A-1",
+  "severity_decisions": [
+    {
+      "action": "retained",
+      "after": "high",
+      "before": "high",
+      "category": "commercial_risk",
+      "location": "5; Schedule 1, SOWB-13",
+      "rationale": "the finding category is blocking; the model's severity is retained",
+      "rule_id": "blocking_category"
+    },
+    {
+      "action": "retained",
+      "after": "medium",
+      "before": "medium",
+      "category": "scope_drift",
+      "location": "2",
+      "rationale": "the finding category is blocking; the model's severity is retained",
+      "rule_id": "blocking_category"
+    },
+    {
+      "action": "retained",
+      "after": "medium",
+      "before": "medium",
+      "category": "ambiguity",
+      "location": "3; schedule_basis",
+      "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+      "rule_id": "advisory_below_ceiling"
+    },
+    {
+      "action": "retained",
+      "after": "medium",
+      "before": "medium",
+      "category": "ambiguity",
+      "location": "5",
+      "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+      "rule_id": "advisory_below_ceiling"
+    },
+    {
+      "action": "retained",
+      "after": "low",
+      "before": "low",
+      "category": "commercial_risk",
+      "location": "4; 15",
+      "rationale": "the finding category is blocking; the model's severity is retained",
+      "rule_id": "blocking_category"
+    }
+  ],
+  "severity_rules_version": "5.8B-1",
+  "verdict_before_status_gate": false
+}

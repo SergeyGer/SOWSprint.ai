@@ -19,9 +19,10 @@ import re
 from collections.abc import Iterable
 from typing import Any
 
-SCENARIO_B_RULES_VERSION = "5.14B-1"
-COMMERCIAL_RECORD_VERSION = "5.14B-1"
-PREVIOUS_COMMERCIAL_RECORD_VERSION = "5.13A-2"
+SCENARIO_B_RULES_VERSION = "5.15A-1"
+COMMERCIAL_RECORD_VERSION = "5.15A-1"
+PREVIOUS_COMMERCIAL_RECORD_VERSION = "5.14B-1"
+SUPPORTED_COMMERCIAL_RECORD_VERSIONS = ("5.13A-2", "5.14B-1", "5.15A-1")
 
 # Owner-decision values (synthetic demo only).  They are intentionally fixed here so that a
 # commercial-terms fixture cannot silently drift from the recorded B7/B8/B9 decisions.
@@ -75,6 +76,37 @@ APPROVED_IP_LIABILITY_STATEMENT = (
     "set out in Clause 9.4. The same damage shall not be recovered more than once."
 )
 
+#: Phase 5.15A owner decision B10 (clarification clar-27044a5c96ee520f).  The exact sentence
+#: is the agreed P1 trigger; the separate offline-demonstration condition is removed.
+B10_P1_TRIGGER_STATEMENT = (
+    "P1 of USD 48,000 is earned upon completion of both the project kick-off and the "
+    "recording of the initial agreed Blueprint version. No separate offline demonstration is "
+    "required."
+)
+
+#: Phase 5.15A owner decision B11 (clarification clar-973239f3b694b20c).  The exact paragraph
+#: sets the Supplier's final-reconciliation deadline and the refund deadline that depends on it.
+B11_FINAL_RECONCILIATION_STATEMENT = (
+    "The Supplier shall prepare and deliver the final reconciliation statement to the Customer "
+    "within ten (10) Business Days following the effective date of termination for convenience. "
+    "Any actual overpayment shall be refunded within thirty (30) calendar days following the "
+    "earlier of the delivery of the final reconciliation statement or the expiry of that "
+    "ten-Business-Day period."
+)
+
+#: Phase 5.15A owner decision B12.  A synthetic, isolated M4 demonstration may confirm the
+#: SOWB-13 visibility criterion without starting the real Hypercare or Warranty periods.
+B12_ACCEPTANCE_DEMONSTRATION_STATEMENT = (
+    "A controlled synthetic simulation of a future Hypercare start within the M4 demonstration, "
+    "in an isolated test context, may be used to confirm the SOWB-13 acceptance criteria before "
+    "M4 acceptance. The simulation must not start actual Hypercare or Warranty, create Final "
+    "Acceptance, trigger P5 or P6, alter production records or call external integrations. "
+    "Final Acceptance remains the sole start point for Hypercare and Warranty."
+)
+
+B11_RECONCILIATION_DEADLINE_BUSINESS_DAYS = 10
+B11_REFUND_DAYS = 30
+
 FORBIDDEN_LIABILITY_FORMULAS = (
     "100% of the fees",
     "fees paid or payable in the twelve months",
@@ -85,6 +117,14 @@ FORBIDDEN_LIABILITY_FORMULAS = (
 
 def _lower(value: Any) -> str:
     return " ".join(str(value or "").lower().split())
+
+
+def _flat(value: Any) -> str:
+    return " ".join(str(value or "").split())
+
+
+def _has_exact(value: Any, statement: str) -> bool:
+    return _flat(statement) in _flat(value)
 
 
 def _segments(value: Any) -> list[str]:
@@ -148,6 +188,21 @@ def _new_owner_decision_record(commercial: dict[str, Any]) -> bool:
     return bool(commercial.get("termination_reconciliation") or commercial.get("retention"))
 
 
+def owner_decisions_5_15(commercial: dict[str, Any]) -> bool:
+    """True when the record carries the Phase 5.15A owner decisions B10-B12.
+
+    Historical Revision 3/4 rebuilds deliberately validate against their archived commercial
+    records.  The B10-B12 text checks therefore run only for the new record; this keeps the
+    historical rebuild hashes stable without weakening the active-record checks.
+    """
+    owner = commercial.get("owner_decisions") or {}
+    return bool(
+        commercial.get("commercial_record_version") == COMMERCIAL_RECORD_VERSION
+        or owner.get("record_version") == COMMERCIAL_RECORD_VERSION
+        or commercial.get("hypercare_acceptance_demonstration")
+    )
+
+
 # --------------------------------------------------------------------------------------
 # Structured commercial-parameter validation
 # --------------------------------------------------------------------------------------
@@ -162,19 +217,127 @@ def _concept_list_contains(values: Iterable[Any], required: str) -> bool:
     return False
 
 
-def validate_commercial_record(commercial: dict[str, Any]) -> list[str]:
-    """Validate the B7/B8/B9 structured record against the owner decisions.
+def _validate_b10_b12_commercial_record(commercial: dict[str, Any]) -> list[str]:
+    """Validate the structured Phase 5.15A owner decisions B10-B12."""
+    errors: list[str] = []
+    owner = commercial.get("owner_decisions") or {}
+    if str(owner.get("record_version") or "") != COMMERCIAL_RECORD_VERSION:
+        errors.append(
+            f"owner decision record version must be {COMMERCIAL_RECORD_VERSION!r}"
+        )
+    if list(owner.get("decision_ids") or []) != ["B10", "B11", "B12"]:
+        errors.append("owner decision record must list B10, B11 and B12")
+    if owner.get("synthetic") is not True or owner.get("is_real_approval") is not False:
+        errors.append("owner decision record must be synthetic and not a real approval")
+    links = owner.get("clarification_links") or {}
+    if links.get("B10") != "clar-27044a5c96ee520f":
+        errors.append("B10 must link to clarification clar-27044a5c96ee520f")
+    if links.get("B11") != "clar-973239f3b694b20c":
+        errors.append("B11 must link to clarification clar-973239f3b694b20c")
+
+    payments = commercial.get("payments") or []
+    if not payments or not _has_exact(
+        (payments[0] or {}).get("trigger"), B10_P1_TRIGGER_STATEMENT
+    ):
+        errors.append(
+            "B10 P1 trigger must contain the approved exact P1 earning statement"
+        )
+    trigger_rule = _lower(commercial.get("payment_trigger_rule"))
+    for required, label in (
+        ("p1", "P1"),
+        ("p6", "P6"),
+        ("final acceptance", "Final Acceptance"),
+        ("six triggers", "six triggers"),
+    ):
+        if required not in trigger_rule:
+            errors.append(f"B10 permitted-trigger rule must clarify {label}")
+    if (
+        "only m1, m2, m3, or m4" in trigger_rule
+        or "only m1, m2, m3 or m4" in trigger_rule
+    ):
+        errors.append(
+            "B10 permitted-trigger rule must not limit every trigger to M1-M4 (P1 and P6 "
+            "are not milestone payments)"
+        )
+
+    p1 = (commercial.get("termination_reconciliation") or {}).get("p1") or {}
+    if _flat(p1.get("earning_statement")) != _flat(B10_P1_TRIGGER_STATEMENT):
+        errors.append("B10 structured P1 earning statement must use the approved exact text")
+    if p1.get("no_separate_offline_demonstration_required") is not True:
+        errors.append("B10 must record that no separate offline demonstration is required")
+
+    reconciliation = (
+        (commercial.get("termination_reconciliation") or {}).get("reconciliation") or {}
+    )
+    if int(reconciliation.get("final_reconciliation_deadline_business_days") or 0) != (
+        B11_RECONCILIATION_DEADLINE_BUSINESS_DAYS
+    ):
+        errors.append("B11 final reconciliation deadline must be ten (10) Business Days")
+    deadline_basis = _lower(reconciliation.get("final_reconciliation_deadline_basis"))
+    if "effective date" not in deadline_basis or "termination for convenience" not in deadline_basis:
+        errors.append(
+            "B11 final reconciliation deadline must run from the effective date of termination "
+            "for convenience"
+        )
+    if _flat(reconciliation.get("final_reconciliation_statement")) != _flat(
+        B11_FINAL_RECONCILIATION_STATEMENT
+    ):
+        errors.append(
+            "B11 final reconciliation statement must use the approved exact text"
+        )
+    if reconciliation.get("late_reconciliation_does_not_extend_refund_deadline") is not True:
+        errors.append("B11 must record that late reconciliation does not extend the refund deadline")
+
+    demonstration = commercial.get("hypercare_acceptance_demonstration") or {}
+    if demonstration.get("story") != "SOWB-13" or demonstration.get("milestone") != "M4":
+        errors.append("B12 acceptance demonstration must be for SOWB-13 in M4")
+    if not _any((r"controlled\s+synthetic\s+simulation",), _lower(demonstration.get("mechanism"))):
+        errors.append("B12 must record a controlled synthetic simulation")
+    context = _lower(demonstration.get("context"))
+    if "isolated" not in context or "test" not in context:
+        errors.append("B12 simulation must be isolated and in a test context")
+    prohibited = [
+        _lower(item) for item in demonstration.get("prohibited_effects") or []
+    ]
+    for required in (
+        "actual hypercare",
+        "warranty",
+        "final acceptance",
+        "p5",
+        "p6",
+        "production records",
+        "external integrations",
+    ):
+        if not any(required in item for item in prohibited):
+            errors.append(f"B12 prohibited effect missing: {required}")
+    if str(demonstration.get("sole_start_point") or "") != "Final Acceptance":
+        errors.append("B12 must record Final Acceptance as the sole start point")
+    return errors
+
+
+def validate_commercial_record(
+    commercial: dict[str, Any], *, require_current: bool = False
+) -> list[str]:
+    """Validate the B7/B8/B9/B10-B12 structured record against the owner decisions.
 
     This is the parameter side of the text-to-parameter checks.  A failure here means the
     commercial fixture itself no longer records the owner decision; a failure in
-    :func:`consistency_findings` means the SOW text no longer matches the fixture.
+    :func:`consistency_findings` means the SOW text no longer matches the fixture.  Historical
+    archived records are accepted for deterministic rebuilds; the active validation passes
+    ``require_current=True`` so the active record must be the current version.
     """
     errors: list[str] = []
     if not _new_owner_decision_record(commercial):
         return errors
-    if commercial.get("commercial_record_version") != COMMERCIAL_RECORD_VERSION:
+    version = str(commercial.get("commercial_record_version") or "")
+    if require_current and version != COMMERCIAL_RECORD_VERSION:
         errors.append(
             f"commercial_record_version must be {COMMERCIAL_RECORD_VERSION!r}"
+        )
+    if version not in SUPPORTED_COMMERCIAL_RECORD_VERSIONS:
+        errors.append(
+            "commercial_record_version must be one of "
+            f"{', '.join(SUPPORTED_COMMERCIAL_RECORD_VERSIONS)}"
         )
 
     liability = commercial.get("liability") or {}
@@ -202,7 +365,7 @@ def validate_commercial_record(commercial: dict[str, Any]) -> list[str]:
         if not _concept_list_contains(exceptions, required):
             errors.append(f"B7 exception missing: {required}")
     ip_statement = str(liability.get("intellectual_property_liability_statement") or "")
-    if ip_statement.strip() != APPROVED_IP_LIABILITY_STATEMENT:
+    if version in {"5.14B-1", "5.15A-1"} and ip_statement.strip() != APPROVED_IP_LIABILITY_STATEMENT:
         errors.append(
             "B7 intellectual-property liability summary must use the approved exact Phase 5.14B "
             "text (B7 combined non-additive USD 960,000 cap, Clause 9.4 exceptions, single recovery)"
@@ -260,10 +423,25 @@ def validate_commercial_record(commercial: dict[str, Any]) -> list[str]:
         errors.append("B8 negative balance must require a Credit Note")
     if int(reconciliation.get("overpayment_refund_days") or 0) != B8_REFUND_DAYS:
         errors.append("B8 overpayment refund must be due within 30 calendar days")
-    if "final reconciliation" not in _lower(reconciliation.get("overpayment_refund_basis")):
+    refund_basis = _lower(reconciliation.get("overpayment_refund_basis"))
+    if owner_decisions_5_15(commercial):
+        if (
+            "earlier of" not in refund_basis
+            or "delivery" not in refund_basis
+            or "expiry" not in refund_basis
+            or "ten-business-day" not in refund_basis.replace("ten business day", "ten-business-day")
+        ):
+            errors.append(
+                "B11 refund period must run from the earlier of delivery of the final "
+                "reconciliation statement or expiry of the ten-Business-Day period"
+            )
+    elif "final reconciliation" not in refund_basis:
         errors.append("B8 refund period must run after final reconciliation")
     if reconciliation.get("no_carry_forward") is not True:
         errors.append("B8 must forbid carry-forward to future projects")
+
+    if owner_decisions_5_15(commercial):
+        errors.extend(_validate_b10_b12_commercial_record(commercial))
 
     retention = commercial.get("retention") or {}
     if int(retention.get("final_acceptance_days") or 0) != B9_RETENTION_FA_DAYS:
@@ -460,8 +638,8 @@ AFFIRMATIVE_WARRANTY_PRECONDITION_PATTERNS = (
 P1_CONDITION_PATTERNS = (
     r"kick[- ]?off",
     r"blueprint",
-    r"initial\s+version",
-    r"recorded",
+    r"\binitial\b",
+    r"record(?:ed|ing)",
 )
 P1_FEE_PATTERNS = (
     r"standalone\s+(?:mobilisation|mobilization)\s+fee",
@@ -487,7 +665,10 @@ RECONCILIATION_PATTERNS = {
     ),
     "no invoice": (r"no\s+invoice",),
     "credit note": (r"credit\s+note",),
-    "refund period": (r"30\s+calendar\s+days", r"final\s+reconciliation"),
+    "refund period": (
+        r"(?:30|thirty\s*\(30\))\s+calendar\s+days",
+        r"final\s+reconciliation",
+    ),
     "overpayment": (
         r"(?:(?:actually\s+paid|paid|actually\s+received)[^.]{0,80}"
         r"(?:above|exceeds?|more\s+than)[^.]{0,40}earned"
@@ -1238,6 +1419,780 @@ def _payment_schedule_findings(
     return findings
 
 
+def _clause_texts(document: dict[str, Any]) -> dict[str, str]:
+    return {
+        str(clause.get("number")): str(clause.get("body") or "")
+        for clause in document.get("clauses") or []
+    }
+
+
+def _schedule(document: dict[str, Any], identifier: str) -> dict[str, Any] | None:
+    for item in document.get("schedules") or []:
+        if not isinstance(item, dict):
+            continue
+        if str(item.get("schedule") or item.get("id") or "") == identifier:
+            return item
+    return None
+
+
+def _schedule_1_milestones(document: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    schedule = _schedule(document, "1") or {}
+    milestones: dict[str, dict[str, Any]] = {}
+    for milestone in schedule.get("milestones") or []:
+        if not isinstance(milestone, dict):
+            continue
+        identifier = str(milestone.get("id") or "").strip()
+        if identifier:
+            milestones[identifier] = milestone
+    return milestones
+
+
+def _sowb_13_criteria(document: dict[str, Any]) -> list[str]:
+    for milestone in _schedule_1_milestones(document).values():
+        for epic in milestone.get("epics") or []:
+            for story in epic.get("stories") or []:
+                if str(story.get("title") or "").startswith("SOWB-13"):
+                    return [str(item) for item in story.get("acceptance_criteria") or []]
+    return []
+
+
+def _b12_simulation_text_present(text: Any) -> bool:
+    lowered = _lower(text)
+    required = ("synthetic simulation", "hypercare", "warranty", "final acceptance", "p5", "p6")
+    if not all(_any((item,), lowered) for item in required):
+        return False
+    if not _any((r"isolated", r"test[- ]context", r"test context"), lowered):
+        return False
+    if not _any(
+        (r"must\s+not\s+start", r"does\s+not\s+start", r"without\s+starting", r"not\s+start"),
+        lowered,
+    ):
+        return False
+    if "production records" not in lowered or "external integrations" not in lowered:
+        return False
+    return "sole start point" in lowered
+
+
+def _cycle_path(graph: dict[str, set[str]]) -> list[str]:
+    """Return one dependency cycle as a node path, or an empty list when acyclic."""
+    visiting: set[str] = set()
+    visited: set[str] = set()
+    stack: list[str] = []
+
+    def visit(node: str) -> list[str]:
+        if node in visiting:
+            start = stack.index(node)
+            return [*stack[start:], node]
+        if node in visited:
+            return []
+        visiting.add(node)
+        stack.append(node)
+        for dependency in sorted(graph.get(node, set())):
+            found = visit(dependency)
+            if found:
+                return found
+        stack.pop()
+        visiting.remove(node)
+        visited.add(node)
+        return []
+
+    for node in sorted(graph):
+        found = visit(node)
+        if found:
+            return found
+    return []
+
+
+def _dependency_circularity_findings(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    blueprint_fixture: dict[str, Any] | None = None,
+) -> list[dict[str, str]]:
+    """Check that acceptance, Final Acceptance, Hypercare, Warranty and payments are acyclic."""
+    findings: list[dict[str, str]] = []
+    clauses = _clause_texts(document)
+    clause4 = clauses.get("4", "")
+    clause5 = clauses.get("5", "")
+    clause6 = clauses.get("6", "")
+    clause8 = clauses.get("8", "")
+
+    def add(location: str, description: str, remediation: str) -> None:
+        findings.append(
+            {"location": location, "description": description, "remediation": remediation}
+        )
+
+    graph: dict[str, set[str]] = {}
+
+    def depends(node: str, on: str) -> None:
+        graph.setdefault(node, set()).add(on)
+
+    depends("P2", "M1 acceptance")
+    depends("P3", "M2 acceptance")
+    depends("P4", "M3 acceptance")
+    depends("P5", "M4 acceptance")
+    depends("P6", "Final Acceptance")
+    depends("Final Acceptance", "M4 acceptance")
+    depends("Hypercare", "Final Acceptance")
+    depends("Warranty", "Final Acceptance")
+    depends("M4 acceptance", "SOWB-13")
+
+    simulation_in_clause5 = _b12_simulation_text_present(clause5)
+    simulation_criteria = _sowb_13_criteria(document)
+    simulation_in_schedule1 = any(
+        _b12_simulation_text_present(item) for item in simulation_criteria
+    )
+    if simulation_in_clause5 and simulation_in_schedule1:
+        depends("SOWB-13", "Simulated Hypercare Start")
+    else:
+        # The unsimulated criterion makes M4 acceptance depend on an actual future Hypercare
+        # start, which itself depends on Final Acceptance after M4 acceptance.
+        depends("SOWB-13", "Hypercare")
+
+    m4 = _schedule_1_milestones(document).get("M4") or {}
+    m4_objective = _lower(m4.get("objective"))
+    if "hypercare" in m4_objective and not _any(
+        (r"without\s+starting", r"without\s+requiring", r"not\s+start"), m4_objective
+    ):
+        depends("M4 acceptance", "Hypercare")
+
+    for index, payment in enumerate(document.get("payment_schedule") or []):
+        trigger = str((payment or {}).get("trigger") or "")
+        required_period = re.search(
+            r"(?:after|following|subject\s+to|conditional\s+on|requires?|completion\s+of)"
+            r"[^.]{0,100}(?:hypercare|warranty)",
+            trigger,
+            flags=re.IGNORECASE,
+        )
+        if required_period and index in {4, 5}:
+            depends(f"P{index + 1}", "Hypercare")
+
+    cycle = _cycle_path(graph)
+    if cycle:
+        add(
+            "5; Schedule 1, SOWB-13",
+            "The acceptance, Final Acceptance, Hypercare, Warranty and payment dependency "
+            "graph contains a cycle: "
+            + " -> ".join(cycle)
+            + ".",
+            "Use a controlled isolated synthetic simulation for SOWB-13 and keep Final "
+            "Acceptance as the sole actual start point.",
+        )
+    if not simulation_in_clause5:
+        add(
+            "5",
+            "Clause 5 does not state the B12 controlled synthetic simulation that breaks the "
+            "SOWB-13 hypercare-visibility circularity.",
+            "Add the isolated synthetic simulation carve-out with every prohibited effect.",
+        )
+    if not simulation_in_schedule1:
+        add(
+            "Schedule 1, SOWB-13",
+            "SOWB-13 does not state the isolated controlled synthetic simulation and its "
+            "prohibited effects, so its visibility criterion can depend on a future Hypercare "
+            "start.",
+            "Update the SOWB-13 criterion to the B12 acceptance demonstration.",
+        )
+    if not _any(HYPERCARE_START_FA_PATTERNS, clause6):
+        add(
+            "6",
+            "Clause 6 no longer starts the actual Hypercare period only on Final Acceptance.",
+            "Keep Final Acceptance as the sole start point.",
+        )
+    if not _any(WARRANTY_START_FA_PATTERNS, clause8):
+        add(
+            "8",
+            "Clause 8 no longer starts the actual Warranty only on Final Acceptance.",
+            "Keep Final Acceptance as the sole start point.",
+        )
+    if not _any(NO_WARRANTY_PRECONDITION_PATTERNS, clause5):
+        add(
+            "5",
+            "Clause 5 does not break the Final Acceptance / Warranty / payment circularity.",
+            "State that Final Acceptance is not conditional on warranty start or payment.",
+        )
+    if not _any(
+        (
+            r"does\s+not\s+require\s+any\s+separate\s+warranty[- ]start\s+event",
+            r"not\s+require[^.]{0,60}warranty[- ]start",
+        ),
+        clause4,
+    ):
+        add(
+            "4",
+            "Clause 4 does not preserve the rule that P6 requires no separate warranty-start event.",
+            "Bind P6 only to Final Acceptance and acceptance-pack handover.",
+        )
+    if not simulation_in_clause5 and owner_decisions_5_15(commercial):
+        # Reported once above; the marker keeps historical records from receiving a second
+        # B12-only finding.
+        pass
+    return findings
+
+
+def _document_payment_map(document: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    return {
+        str(payment.get("id") or payment.get("name") or ""): payment
+        for payment in document.get("payment_schedule") or []
+        if isinstance(payment, dict)
+    }
+
+
+def _payment_terms_consistency_findings(
+    document: dict[str, Any], commercial: dict[str, Any]
+) -> list[dict[str, str]]:
+    """Compare every payment term across Clause 4, the fields, Schedule 1/2 and the record."""
+    findings: list[dict[str, str]] = []
+    clauses = _clause_texts(document)
+    clause4 = clauses.get("4", "")
+    lower4 = _lower(clause4)
+    commercial_payments = list(commercial.get("payments") or [])
+    document_payments = list(document.get("payment_schedule") or [])
+    schedule2 = _schedule(document, "2") or {}
+    schedule2_payments = list(schedule2.get("payment_schedule") or [])
+
+    def add(location: str, description: str, remediation: str) -> None:
+        findings.append(
+            {"location": location, "description": description, "remediation": remediation}
+        )
+
+    if len(commercial_payments) != 6 or len(document_payments) != 6:
+        add(
+            "4",
+            "The six-payment schedule is not present in both the commercial record and the SOW.",
+            "Restore the six agreed payments without changing the payment count.",
+        )
+    if len(schedule2_payments) != len(commercial_payments):
+        add(
+            "Schedule 2",
+            "Schedule 2 does not carry the same complete payment schedule as the commercial record.",
+            "Regenerate Schedule 2 from the structured commercial record.",
+        )
+    for index in range(max(len(commercial_payments), len(document_payments))):
+        source = commercial_payments[index] if index < len(commercial_payments) else {}
+        target = document_payments[index] if index < len(document_payments) else {}
+        payment_id = str(source.get("id") or f"PAY-B-{index + 1}")
+        payment_label = f"P{index + 1}"
+        for key, label in (
+            ("name", "name"),
+            ("trigger", "trigger"),
+            ("percentage", "percentage"),
+            ("amount_usd", "amount"),
+        ):
+            if source.get(key) != target.get(key):
+                add(
+                    "4; payment_schedule",
+                    f"{payment_label} {label} differs between the commercial record and the SOW "
+                    "payment schedule.",
+                    "Synchronise the payment schedule from the structured record.",
+                )
+        if index < len(schedule2_payments):
+            schedule_entry = schedule2_payments[index] or {}
+            for key, label in (
+                ("id", "id"),
+                ("name", "name"),
+                ("trigger", "trigger"),
+                ("percentage", "percentage"),
+                ("amount_usd", "amount"),
+            ):
+                if source.get(key) != schedule_entry.get(key):
+                    add(
+                        "Schedule 2",
+                        f"{payment_id} {label} differs between the commercial record and "
+                        "Schedule 2.",
+                        "Regenerate Schedule 2 from the structured record.",
+                    )
+        amount = source.get("amount_usd")
+        percentage = source.get("percentage")
+        if isinstance(amount, (int, float)) and not _has_amount(clause4, float(amount)):
+            add(
+                "4",
+                f"Clause 4 does not state the agreed amount for {payment_label}.",
+                "State every fixed payment amount.",
+            )
+        if isinstance(percentage, (int, float)):
+            percent_text = f"{float(percentage):g}%"
+            if percent_text not in lower4.replace(" ", ""):
+                add(
+                    "4",
+                    f"Clause 4 does not state the agreed percentage for {payment_label}.",
+                    "State every fixed payment percentage.",
+                )
+        if not re.search(rf"\b{re.escape(payment_label.lower())}\b", lower4):
+            add(
+                "4",
+                f"Clause 4 does not identify {payment_label}.",
+                "List all six payment identifiers.",
+            )
+
+    if not _has_exact(clause4, B10_P1_TRIGGER_STATEMENT):
+        add(
+            "4; payment_schedule.P1",
+            "Clause 4 does not carry the approved B10 P1 earning statement (kick-off and "
+            "initial Blueprint recording only, with no separate offline demonstration).",
+            "Use the exact B10 P1 statement in Clause 4.2(a) and the payment schedule.",
+        )
+    if not _has_exact(
+        (document_payments[0] or {}).get("trigger") if document_payments else "",
+        B10_P1_TRIGGER_STATEMENT,
+    ):
+        add(
+            "payment_schedule.P1",
+            "The structured P1 trigger does not carry the approved B10 exact statement.",
+            "Use the exact B10 P1 statement.",
+        )
+    permitted = _lower(clause4)
+    if "p1" not in permitted or "p6" not in permitted:
+        add(
+            "4",
+            "Clause 4.4 does not clarify the permitted triggers for P1 and P6.",
+            "State separately how P1 and P6 are triggered and that P2-P5 reference M1-M4.",
+        )
+    if (
+        "a trigger references only m1, m2, m3 or m4" in permitted
+        or "a trigger references only m1, m2, m3, or m4" in permitted
+    ):
+        add(
+            "4",
+            "Clause 4.4 still says every trigger references only M1-M4, which excludes the "
+            "standalone P1 and the Final-Acceptance P6 trigger.",
+            "Clarify P1 and P6 separately; only P2-P5 are milestone payments.",
+        )
+    for milestone_index, payment_index in enumerate((1, 2, 3, 4), start=1):
+        milestone = f"M{milestone_index}"
+        trigger = str((document_payments[payment_index] or {}).get("trigger") or "")
+        if milestone not in trigger:
+            add(
+                "4",
+                f"The P{milestone_index + 1} trigger does not reference {milestone}.",
+                "Bind P2-P5 to their milestone acceptance certificate or deemed acceptance.",
+            )
+    p6_trigger = str((document_payments[5] or {}).get("trigger") or "")
+    if "Final Acceptance" not in p6_trigger:
+        add(
+            "4",
+            "The P6 trigger does not reference Final Acceptance.",
+            "Bind P6 to Final Acceptance and complete acceptance-pack handover.",
+        )
+    if "net 30 days" not in lower4:
+        add(
+            "4",
+            "Clause 4 does not state the net 30 day payment term from a valid invoice.",
+            "State the agreed invoicing term.",
+        )
+    if "net 30 days" not in _lower(commercial.get("payment_terms")):
+        add(
+            "commercial-terms",
+            "The commercial payment_terms field does not state net 30 days from a valid invoice.",
+            "Restore the agreed invoicing term.",
+        )
+    commercial_rule = _lower(commercial.get("payment_trigger_rule"))
+    if "only the six triggers" not in commercial_rule:
+        add(
+            "commercial-terms",
+            "The commercial payment_trigger_rule no longer limits payment to the six triggers.",
+            "Restore the six-trigger rule.",
+        )
+    if "only m1, m2, m3, or m4" in commercial_rule or "only m1, m2, m3 or m4" in commercial_rule:
+        add(
+            "commercial-terms",
+            "The commercial payment_trigger_rule still limits every trigger to M1-M4.",
+            "Clarify P1 and P6 separately.",
+        )
+    if int(schedule2.get("payment_count") or 0) != 6:
+        add(
+            "Schedule 2",
+            "Schedule 2 does not state six payments.",
+            "Regenerate Schedule 2 from the record.",
+        )
+    if abs(float(schedule2.get("payment_percentage_total") or 0.0) - 100.0) > 0.01:
+        add(
+            "Schedule 2",
+            "Schedule 2 payment percentages do not total 100%.",
+            "Regenerate Schedule 2 from the record.",
+        )
+    return findings
+
+
+def _financial_deadline_findings(
+    document: dict[str, Any], commercial: dict[str, Any]
+) -> list[dict[str, str]]:
+    """Every financial dependency must have a defined deadline."""
+    if not owner_decisions_5_15(commercial):
+        return []
+    findings: list[dict[str, str]] = []
+    clauses = _clause_texts(document)
+    clause4 = clauses.get("4", "")
+    clause5 = clauses.get("5", "")
+    clause15 = clauses.get("15", "")
+    schedule2 = _schedule(document, "2") or {}
+    termination = commercial.get("termination_reconciliation") or {}
+    reconciliation = termination.get("reconciliation") or {}
+
+    def add(location: str, description: str, remediation: str) -> None:
+        findings.append(
+            {"location": location, "description": description, "remediation": remediation}
+        )
+
+    if not _has_exact(clause15, B11_FINAL_RECONCILIATION_STATEMENT):
+        add(
+            "15",
+            "Clause 15 does not define the Supplier's final-reconciliation deadline and the "
+            "overpayment-refund deadline that depends on it.",
+            "Apply the approved B11 exact final-reconciliation wording within ten (10) Business "
+            "Days and refund within thirty (30) calendar days following the earlier of delivery "
+            "or expiry.",
+        )
+    if not _any(
+        (
+            r"late[^.]{0,120}(?:does|shall|will)\s+not\s+extend[^.]{0,120}refund",
+            r"late[^.]{0,120}does\s+not\s+extend[^.]{0,120}period",
+        ),
+        clause15,
+    ):
+        add(
+            "15",
+            "Clause 15 does not state that a late final reconciliation does not extend the "
+            "refund deadline.",
+            "Add the non-extension sentence from B11.",
+        )
+    if int(reconciliation.get("final_reconciliation_deadline_business_days") or 0) != (
+        B11_RECONCILIATION_DEADLINE_BUSINESS_DAYS
+    ):
+        add(
+            "commercial-terms",
+            "The structured final-reconciliation deadline is not ten (10) Business Days.",
+            "Record the B11 deadline in termination_reconciliation.reconciliation.",
+        )
+    if int(reconciliation.get("overpayment_refund_days") or 0) != B11_REFUND_DAYS:
+        add(
+            "commercial-terms",
+            "The structured overpayment refund period is not thirty (30) calendar days.",
+            "Keep B8's 30-day refund period subject to the B11 earlier-of trigger.",
+        )
+    if reconciliation.get("late_reconciliation_does_not_extend_refund_deadline") is not True:
+        add(
+            "commercial-terms",
+            "The record does not state that late reconciliation cannot extend the refund deadline.",
+            "Record the B11 non-extension rule.",
+        )
+    if int(schedule2.get("final_reconciliation_deadline_business_days") or 0) != (
+        B11_RECONCILIATION_DEADLINE_BUSINESS_DAYS
+    ):
+        add(
+            "Schedule 2",
+            "Schedule 2 does not carry the ten-Business-Day final-reconciliation deadline.",
+            "Synchronise Schedule 2 from the structured record.",
+        )
+    if not _any((r"earlier\s+of",), _lower(schedule2.get("overpayment_refund_basis"))):
+        add(
+            "Schedule 2",
+            "Schedule 2 does not carry the earlier-of overpayment-refund trigger.",
+            "Synchronise Schedule 2 from the structured record.",
+        )
+
+    # Financial obligations whose own deadlines are relied on by payment or refund duties.
+    if not _any((r"ten\s+business\s+days",), _lower(clause5)):
+        add(
+            "5",
+            "Clause 5 does not define the ten-business-day milestone acceptance review deadline "
+            "on which milestone payments depend.",
+            "Define the acceptance review deadline and deemed acceptance after it.",
+        )
+    if not _any((r"net\s+30\s+days",), _lower(clause4)):
+        add(
+            "4",
+            "Clause 4 does not define the net-30-day invoice payment deadline.",
+            "Define the invoice payment deadline.",
+        )
+    if not _any((r"30\s+days'?\s+written\s+notice",), _lower(clause15)):
+        add(
+            "15",
+            "Clause 15 does not define the 30-day convenience-termination notice that determines "
+            "the effective date used by the reconciliation deadline.",
+            "Restore the 30-day notice.",
+        )
+    return findings
+
+
+def _resolved_defect_recurrence_findings(
+    document: dict[str, Any], commercial: dict[str, Any]
+) -> list[dict[str, str]]:
+    """Registry checks for defects already resolved in Revision 1-4 audits/decisions."""
+    findings: list[dict[str, str]] = []
+    clauses = _clause_texts(document)
+    clause5 = clauses.get("5", "")
+    clause9 = clauses.get("9", "")
+    clause15 = clauses.get("15", "")
+    intellectual_property = str(document.get("intellectual_property") or "")
+    schedule1_m4 = _schedule_1_milestones(document).get("M4") or {}
+    simulation_criteria = _sowb_13_criteria(document)
+
+    def add(location: str, description: str, remediation: str) -> None:
+        findings.append(
+            {"location": location, "description": description, "remediation": remediation}
+        )
+
+    if "all 13 stories" in _lower(clause5) and "for an m1, m2 or m3 pack" not in _lower(clause5):
+        add(
+            "5",
+            "Previously resolved defect recurred: the engagement-wide all-13-stories "
+            "Definition of Done is applied to intermediate milestones.",
+            "Limit M1-M3 to their own stories and apply all 13 stories only to M4 and final "
+            "acceptance.",
+        )
+    if not _any(NO_WARRANTY_PRECONDITION_PATTERNS, clause5):
+        add(
+            "5",
+            "Previously resolved defect recurred: Final Acceptance can depend on warranty start "
+            "or payment.",
+            "Keep Final Acceptance independent of warranty start and payment.",
+        )
+    if not _any(
+        (
+            r"fixed\s+general\s+(?:aggregate\s+)?(?:liability\s+)?cap",
+            r"general\s+(?:aggregate\s+)?liability[^.]{0,80}480,?000",
+        ),
+        _lower(clause9),
+    ):
+        add(
+            "9",
+            "Previously resolved defect recurred: Clause 9 does not state the fixed general "
+            "liability cap.",
+            "Restore the B7 USD 480,000 general cap.",
+        )
+    if APPROVED_IP_LIABILITY_STATEMENT not in intellectual_property:
+        add(
+            "intellectual_property",
+            "Previously resolved defect recurred: the approved IP liability statement is absent "
+            "from the structured intellectual-property summary.",
+            "Restore the approved B7 exact statement.",
+        )
+    if re.search(OLD_NON_CREDIT_CONTRADICTION, _lower(clause15)):
+        add(
+            "15",
+            "Previously resolved defect recurred: earned amounts are said not to be credited.",
+            "Restore the B8 final reconciliation and Credit Note rule.",
+        )
+    if not _any((r"credit\s+note",), _lower(clause15)):
+        add(
+            "15",
+            "Previously resolved defect recurred: the negative-balance Credit Note rule is absent.",
+            "Restore the B8 Credit Note rule.",
+        )
+    if simulation_criteria and not any(
+        _b12_simulation_text_present(item) for item in simulation_criteria
+    ):
+        add(
+            "Schedule 1, SOWB-13",
+            "Previously resolved defect recurred: SOWB-13's hypercare-visibility criterion "
+            "again depends on an actual future Hypercare start.",
+            "Apply the B12 controlled synthetic simulation carve-out.",
+        )
+    if "hypercare" in _lower(schedule1_m4.get("objective")) and not _any(
+        (r"without\s+starting", r"without\s+requiring", r"not\s+start"), _lower(schedule1_m4.get("objective"))
+    ):
+        add(
+            "Schedule 1, M4",
+            "Previously resolved defect recurred: the M4 objective still reads as requiring "
+            "completion of hypercare before acceptance.",
+            "State readiness for the start of hypercare and warranty without starting either period.",
+        )
+    if not _has_exact(clauses.get("4", ""), B10_P1_TRIGGER_STATEMENT):
+        add(
+            "4; payment_schedule.P1",
+            "Previously resolved defect recurred: the P1 trigger again omits the approved B10 "
+            "statement or reintroduces a separate offline-demonstration condition.",
+            "Restore the exact B10 P1 statement.",
+        )
+    if "fixed blueprint baseline recorded in the offline demonstration" in _lower(
+        clauses.get("4", "")
+    ):
+        add(
+            "4",
+            "Previously resolved defect recurred: Clause 4.2(a) again requires the Blueprint "
+            "baseline to be recorded in an offline demonstration.",
+            "Remove the separate offline-demonstration condition.",
+        )
+    if not _has_exact(clause15, B11_FINAL_RECONCILIATION_STATEMENT):
+        add(
+            "15",
+            "Previously resolved defect recurred: the final reconciliation has no Supplier "
+            "deadline or the dependent refund deadline is undefined.",
+            "Restore the exact B11 reconciliation deadline and earlier-of refund trigger.",
+        )
+    return findings
+
+
+def _schedule_1_view(schedule: dict[str, Any]) -> list[dict[str, Any]]:
+    view: list[dict[str, Any]] = []
+    for milestone in schedule.get("milestones") or []:
+        view.append(
+            {
+                "id": milestone.get("id"),
+                "name": milestone.get("name"),
+                "objective": milestone.get("objective"),
+                "duration_weeks": milestone.get("duration_weeks"),
+                "epics": [
+                    {
+                        "key": epic.get("key"),
+                        "name": epic.get("name"),
+                        "objective": epic.get("objective"),
+                        "stories": [
+                            {
+                                "title": story.get("title"),
+                                "points": story.get("points"),
+                                "acceptance_criteria": list(
+                                    story.get("acceptance_criteria") or []
+                                ),
+                            }
+                            for story in epic.get("stories") or []
+                        ],
+                    }
+                    for epic in milestone.get("epics") or []
+                ],
+            }
+        )
+    return view
+
+
+def _cross_surface_consistency_findings(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    *,
+    blueprint_fixture: dict[str, Any] | None = None,
+    manifest: dict[str, Any] | None = None,
+    pdf_text: str | None = None,
+) -> list[dict[str, str]]:
+    """Check Blueprint, SOW, Schedule 1-2, evidence and (when supplied) the rendered PDF."""
+    findings: list[dict[str, str]] = []
+    schedule1 = _schedule(document, "1") or {}
+    schedule2 = _schedule(document, "2") or {}
+
+    def add(location: str, description: str, remediation: str) -> None:
+        findings.append(
+            {"location": location, "description": description, "remediation": remediation}
+        )
+
+    if not schedule1:
+        add(
+            "Schedule 1",
+            "The SOW does not attach Schedule 1.",
+            "Attach the Blueprint Schedule 1.",
+        )
+    if not schedule2:
+        add(
+            "Schedule 2",
+            "The SOW does not attach Schedule 2.",
+            "Attach the Commercial Terms Schedule 2.",
+        )
+    if blueprint_fixture:
+        if document.get("blueprint_id") != blueprint_fixture.get("id"):
+            add(
+                "blueprint",
+                "The SOW Blueprint id does not match the fixed Blueprint.",
+                "Use the fixed Blueprint SOWB-BLUEPRINT-001.",
+            )
+        if document.get("blueprint_version") != blueprint_fixture.get("version"):
+            add(
+                "blueprint",
+                "The SOW Blueprint version does not match the fixed Blueprint version "
+                f"{blueprint_fixture.get('version')!r}.",
+                "Synchronise the fixed Blueprint version.",
+            )
+        if document.get("blueprint_sha256") != blueprint_fixture.get("sha256"):
+            add(
+                "blueprint",
+                "The SOW Blueprint SHA-256 does not match the fixed Blueprint v"
+                f"{blueprint_fixture.get('version')}.",
+                "Synchronise the Blueprint SHA-256 and Schedule 1.",
+            )
+        from .scenario_b_fixtures import _schedule_1
+
+        expected = _schedule_1(blueprint_fixture["blueprint"])
+        if schedule1 and _schedule_1_view(schedule1) != _schedule_1_view(expected):
+            add(
+                "Schedule 1; Blueprint",
+                "Schedule 1 does not carry the fixed Blueprint's milestones, objectives, "
+                "durations, stories, points or acceptance criteria.",
+                "Regenerate Schedule 1 from the fixed Blueprint.",
+            )
+    if manifest:
+        expected_ids = {
+            str(chunk_id)
+            for source in manifest.get("sources") or []
+            for chunk_id in source.get("chunk_ids") or []
+        }
+        retrieved = {str(item) for item in document.get("retrieved_evidence_ids") or []}
+        if retrieved != expected_ids:
+            add(
+                "evidence",
+                "The SOW retrieved-evidence list does not equal the approved synthetic "
+                "evidence manifest.",
+                "Attach exactly the manifest chunk ids.",
+            )
+        citations = {
+            str(citation)
+            for clause in document.get("clauses") or []
+            for citation in clause.get("citations") or []
+        }
+        unknown = sorted(citations - expected_ids)
+        if unknown:
+            add(
+                "evidence",
+                "The SOW cites unknown evidence ids: " + ", ".join(unknown) + ".",
+                "Cite only manifest chunks.",
+            )
+        for clause in document.get("clauses") or []:
+            if not clause.get("citations"):
+                add(
+                    "evidence",
+                    f"Clause {clause.get('number')} has no evidence citation.",
+                    "Cite at least one approved synthetic evidence chunk per clause.",
+                )
+    if schedule2:
+        from .scenario_b_fixtures import _schedule_2
+
+        expected_schedule2 = _schedule_2(commercial)
+        if schedule2 != expected_schedule2:
+            changed = sorted(
+                key
+                for key in set(schedule2) | set(expected_schedule2)
+                if schedule2.get(key) != expected_schedule2.get(key)
+            )
+            add(
+                "Schedule 2; commercial-terms",
+                "Schedule 2 does not match the structured commercial record fields: "
+                + ", ".join(changed)
+                + ".",
+                "Regenerate Schedule 2 from the structured commercial record.",
+            )
+    if pdf_text is not None:
+        from .pdf_consistency import verify_pdf_consistency
+
+        result = verify_pdf_consistency(
+            document,
+            pdf_text,
+            require_all_schedules=False,
+            expected_schedules=["Schedule 1", "Schedule 2"],
+        )
+        if not result.get("ok"):
+            failed = [
+                str(check.get("name"))
+                for check in result.get("checks") or []
+                if not check.get("ok")
+            ]
+            add(
+                "PDF",
+                "The rendered PDF does not contain the synchronised SOW, Schedule 1, "
+                "Schedule 2 and payment terms: " + ", ".join(failed) + ".",
+                "Re-render the PDF from the synchronised document.",
+            )
+    if owner_decisions_5_15(commercial):
+        # The evidence/blueprint checks above are the deterministic cross-surface contract.
+        pass
+    return findings
+
+
 def _b2_b4_text_findings(
     clauses: dict[str, str], commercial: dict[str, Any]
 ) -> list[dict[str, str]]:
@@ -1341,8 +2296,139 @@ def _b2_b4_text_findings(
 # --------------------------------------------------------------------------------------
 
 
+def advanced_deterministic_checks(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    *,
+    blueprint_fixture: dict[str, Any] | None = None,
+    manifest: dict[str, Any] | None = None,
+    pdf_text: str | None = None,
+) -> dict[str, Any]:
+    """Run the five Phase 5.15B deterministic checks as a named result."""
+    checks = {
+        "dependency_circularity": _dependency_circularity_findings(
+            document, commercial, blueprint_fixture
+        ),
+        "payment_terms_consistency": _payment_terms_consistency_findings(
+            document, commercial
+        ),
+        "financial_deadlines": _financial_deadline_findings(document, commercial),
+        "resolved_defect_recurrence": _resolved_defect_recurrence_findings(
+            document, commercial
+        ),
+        "cross_surface_consistency": _cross_surface_consistency_findings(
+            document,
+            commercial,
+            blueprint_fixture=blueprint_fixture,
+            manifest=manifest,
+            pdf_text=pdf_text,
+        ),
+    }
+    return {
+        "ok": all(not findings for findings in checks.values()),
+        "checks": {
+            name: {"ok": not findings, "findings": findings}
+            for name, findings in checks.items()
+        },
+    }
+
+
+def revision_4_finding_resolution(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    blueprint_fixture: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Deterministically verify the three Revision 4 audit findings are fixed in a candidate."""
+    clauses = _clause_texts(document)
+    clause4 = clauses.get("4", "")
+    clause5 = clauses.get("5", "")
+    clause15 = clauses.get("15", "")
+    criteria = _sowb_13_criteria(document)
+    schedule1_m4 = _schedule_1_milestones(document).get("M4") or {}
+    payments = list(document.get("payment_schedule") or [])
+    p1_trigger = str((payments[0] or {}).get("trigger") or "") if payments else ""
+    sowb13_ok = bool(criteria) and any(
+        _b12_simulation_text_present(item) for item in criteria
+    )
+    m4_ok = not (
+        "hypercare" in _lower(schedule1_m4.get("objective"))
+        and not _any(
+            (r"without\s+starting", r"without\s+requiring", r"not\s+start"),
+            _lower(schedule1_m4.get("objective")),
+        )
+    )
+    p1_ok = (
+        _has_exact(clause4, B10_P1_TRIGGER_STATEMENT)
+        and _has_exact(p1_trigger, B10_P1_TRIGGER_STATEMENT)
+        and "fixed blueprint baseline recorded in the offline demonstration"
+        not in _lower(clause4)
+    )
+    reconciliation_ok = (
+        _has_exact(clause15, B11_FINAL_RECONCILIATION_STATEMENT)
+        and _any(
+            (
+                r"late[^.]{0,120}(?:does|shall|will)\s+not\s+extend[^.]{0,120}refund",
+                r"late[^.]{0,120}does\s+not\s+extend[^.]{0,120}period",
+            ),
+            clause15,
+        )
+    )
+    circular = _dependency_circularity_findings(
+        document, commercial, blueprint_fixture
+    )
+    sowb13_circularity_ok = (
+        bool(clauses.get("5")) and bool(clauses.get("6")) and bool(clauses.get("8"))
+        and sowb13_ok
+        and _b12_simulation_text_present(clause5)
+        and not any("cycle" in str(item.get("description", "")).lower() for item in circular)
+    )
+    checks = {
+        "5; Schedule 1, SOWB-13": {
+            "resolved": bool(sowb13_circularity_ok and m4_ok),
+            "sowb13_simulation_present": sowb13_ok,
+            "m4_objective_no_longer_requires_hypercare_completion": m4_ok,
+            "no_dependency_cycle": not any(
+                "cycle" in str(item.get("description", "")).lower() for item in circular
+            ),
+        },
+        "4; payment_schedule.P1": {
+            "resolved": bool(p1_ok),
+            "b10_exact_statement_in_clause_4": _has_exact(
+                clause4, B10_P1_TRIGGER_STATEMENT
+            ),
+            "b10_exact_statement_in_payment_schedule": _has_exact(
+                p1_trigger, B10_P1_TRIGGER_STATEMENT
+            ),
+            "offline_demonstration_condition_removed": (
+                "fixed blueprint baseline recorded in the offline demonstration"
+                not in _lower(clause4)
+            ),
+        },
+        "15": {
+            "resolved": bool(reconciliation_ok),
+            "b11_exact_deadline_and_refund": _has_exact(
+                clause15, B11_FINAL_RECONCILIATION_STATEMENT
+            ),
+            "late_reconciliation_no_extension": _any(
+                (
+                    r"late[^.]{0,120}(?:does|shall|will)\s+not\s+extend[^.]{0,120}refund",
+                    r"late[^.]{0,120}does\s+not\s+extend[^.]{0,120}period",
+                ),
+                clause15,
+            ),
+        },
+    }
+    checks["all_resolved"] = all(item["resolved"] for item in checks.values())
+    return checks
+
+
 def consistency_findings(
-    document: dict[str, Any], commercial: dict[str, Any]
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    *,
+    blueprint_fixture: dict[str, Any] | None = None,
+    manifest: dict[str, Any] | None = None,
+    pdf_text: str | None = None,
 ) -> list[dict[str, str]]:
     """Return parameter-driven commercial consistency findings for a Scenario B SOW."""
     clauses = {
@@ -1360,7 +2446,31 @@ def consistency_findings(
         findings.extend(_precedence_text_findings(clauses))
         findings.extend(_schedule_2_findings(document, commercial))
         findings.extend(_payment_schedule_findings(document, commercial))
-    return findings
+    if owner_decisions_5_15(commercial):
+        findings.extend(
+            _dependency_circularity_findings(document, commercial, blueprint_fixture)
+        )
+        findings.extend(_payment_terms_consistency_findings(document, commercial))
+        findings.extend(_financial_deadline_findings(document, commercial))
+        findings.extend(_resolved_defect_recurrence_findings(document, commercial))
+        findings.extend(
+            _cross_surface_consistency_findings(
+                document,
+                commercial,
+                blueprint_fixture=blueprint_fixture,
+                manifest=manifest,
+                pdf_text=pdf_text,
+            )
+        )
+    unique: list[dict[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for finding in findings:
+        key = (str(finding.get("location")), str(finding.get("description")))
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(finding)
+    return unique
 
 
 # --------------------------------------------------------------------------------------
@@ -1483,7 +2593,12 @@ def termination_reconciliation(
             "additional_invoice_usd": additional_invoice,
             "credit_note_usd": credit_note,
             "refund_due_usd": refund_due,
-            "refund_deadline": "30 calendar days after final reconciliation",
+            "refund_deadline": (
+                "thirty (30) calendar days following the earlier of delivery of the final "
+                "reconciliation statement or expiry of the ten (10) Business-Day period"
+                if owner_decisions_5_15(commercial)
+                else "30 calendar days after final reconciliation"
+            ),
             "no_carry_forward": True,
         },
     }
@@ -1529,4 +2644,35 @@ def validate_commercial_text_fields(commercial: dict[str, Any]) -> list[str]:
         p1_trigger = str(payments[0].get("trigger") or "")
         if not _all(P1_CONDITION_PATTERNS, _lower(p1_trigger)):
             errors.append("P1 trigger must require kick-off and initial Blueprint recording")
+    if owner_decisions_5_15(commercial):
+        if payments and not _has_exact(payments[0].get("trigger"), B10_P1_TRIGGER_STATEMENT):
+            errors.append("P1 trigger must contain the exact B10 P1 earning statement")
+        if payments and not _any(
+            (r"no\s+separate\s+offline\s+demonstration\s+is\s+required",),
+            payments[0].get("trigger"),
+        ):
+            errors.append("P1 trigger must state that no separate offline demonstration is required")
+        trigger_rule = str(commercial.get("payment_trigger_rule") or "")
+        if not _has_exact(trigger_rule, "P1") or not _has_exact(trigger_rule, "P6"):
+            errors.append("payment_trigger_rule must clarify P1 and P6")
+        if "only M1, M2, M3, or M4" in trigger_rule or "only M1, M2, M3 or M4" in trigger_rule:
+            errors.append(
+                "payment_trigger_rule must not limit P1/P6 to M1-M4"
+            )
+        acceptance = str(commercial.get("acceptance_process") or "")
+        if not _any((r"controlled\s+synthetic\s+simulation",), acceptance):
+            errors.append("acceptance_process must include the B12 controlled synthetic simulation")
+        if not _any(
+            (
+                r"does\s+not\s+start\s+(?:actual\s+)?hypercare\s+or\s+(?:the\s+)?warranty",
+                r"must\s+not\s+start\s+(?:actual\s+)?hypercare\s+or\s+(?:the\s+)?warranty",
+            ),
+            acceptance,
+        ):
+            errors.append("acceptance_process must state that the simulation starts neither period")
+        final_definition = str(commercial.get("final_acceptance_definition") or "")
+        if "sole start point" not in final_definition.lower():
+            errors.append(
+                "final_acceptance_definition must state that Final Acceptance is the sole start point"
+            )
     return errors

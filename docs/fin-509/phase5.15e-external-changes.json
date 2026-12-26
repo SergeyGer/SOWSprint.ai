@@ -1,0 +1,147 @@
+{
+  "phase": "5.15E",
+  "captured_at": "2026-12-26T13:02:09Z",
+  "store_changes": [
+    {
+      "store": "data/scenario_b_live/runs.db",
+      "start_sha256": "0b00921aef385394dcd5f70e0f6d0da4abda6868eefa89dab72e88de5ce9d242",
+      "current_sha256": "4e0f8de77c3c2b129b8792c88cca1222123c119fb38d069115d7e487ac3b5293",
+      "current_mtime_utc": "2026-12-26T12:58:57Z",
+      "changed_by_5_15e": false,
+      "reason": "concurrent Scenario B/Workspace Revision progress",
+      "runs_current": {
+        "run-scenario-b-live-001": {
+          "current_version": 5,
+          "status": "failed",
+          "stage": "critic"
+        }
+      },
+      "revisions_current": {
+        "1": "audited",
+        "2": "rejected",
+        "3": "rejected",
+        "4": "rejected",
+        "5": "rejected"
+      }
+    },
+    {
+      "store": "data/scenario_b_live/clarifications.db",
+      "start_sha256": "43a547d2c8028d110fc70fe9f0c8ff33990dcc214a2f552329d82ac307bdeeb9",
+      "current_sha256": "8a197c597d38d8de1d6ef0a52bb647b859a625de9e737b21d2dc42eff18d4af3",
+      "current_mtime_utc": "2026-12-26T12:58:57Z",
+      "changed_by_5_15e": false,
+      "reason": "concurrent Scenario B/Workspace update: clarification rows 7 -> 9",
+      "rows_before": {
+        "total": 7,
+        "status": {
+          "answered": 5,
+          "open": 2
+        }
+      },
+      "rows_after": {
+        "total": 9,
+        "status": {
+          "answered": 7,
+          "open": 2
+        }
+      },
+      "request_ids_unchanged": false
+    }
+  ],
+  "audit_trail_change": {
+    "files_at_backup": 62,
+    "files_current": 87,
+    "matches_backup": false
+  },
+  "new_sqlite_files_after_inventory": [
+    "data/workspace-5.15c/clarifications.db",
+    "data/workspace-5.15c/provisioning.db",
+    "data/workspace-5.15c/review_workflow.db",
+    "data/workspace-5.15c/runs.db"
+  ],
+  "final_sqlite_files": [
+    {
+      "path": "data/checkpoints.db",
+      "bytes": 3715903488,
+      "sha256": "506178c1ce67032c0f228dffc5dfd3f3ca547dc549157eae9db8543197f435e6",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/clarifications.db",
+      "bytes": 122880,
+      "sha256": "991c5c7783bc90faa167e51579620dc28284fca0360ecc01bba779ab6a9b79e2",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/provisioning.db",
+      "bytes": 12288,
+      "sha256": "57c378c421eb3fc59afe1bf3cc8799bb328fd4a4e63aa8b427c97f4d8bea3b28",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/review_decisions.db",
+      "bytes": 16384,
+      "sha256": "8f95635f958b8493f93b554ec1dbc1506ccf074e3fa2e113208f6dd4fba51754",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/review_workflow.db",
+      "bytes": 20480,
+      "sha256": "a6064a34d3be8b887431aa54d1ced58f50010f67144ce627139439e51eaec43c",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/runs.db",
+      "bytes": 128036864,
+      "sha256": "6caa6ef97511c2b85ae97805c77d26530a14039b2e97936e23f1a1a4411ee6c6",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/scenario_b_live/clarifications.db",
+      "bytes": 40960,
+      "sha256": "8a197c597d38d8de1d6ef0a52bb647b859a625de9e737b21d2dc42eff18d4af3",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/scenario_b_live/runs.db",
+      "bytes": 487424,
+      "sha256": "4e0f8de77c3c2b129b8792c88cca1222123c119fb38d069115d7e487ac3b5293",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/workspace-5.15c/clarifications.db",
+      "bytes": 32768,
+      "sha256": "39e8eb379e92d6e30ecfcde49d7f1788b2470850feda0036632ba5bad16f9a35",
+      "in_5_15e_inventory": false
+    },
+    {
+      "path": "data/workspace-5.15c/provisioning.db",
+      "bytes": 12288,
+      "sha256": "b33cfb5b9e2a8d6913cd866677c735f73a1adc190d6ad658a1ca6c61c4a78bfd",
+      "in_5_15e_inventory": false
+    },
+    {
+      "path": "data/workspace-5.15c/review_workflow.db",
+      "bytes": 16384,
+      "sha256": "f0fba1a34c971e6b26dbb45b7b987549e731b2d174c80f01a256c112e45de69c",
+      "in_5_15e_inventory": false
+    },
+    {
+      "path": "data/workspace-5.15c/runs.db",
+      "bytes": 401408,
+      "sha256": "8f66aa34bb8d3d2cb4331d9e4d2bc230c0d8039cbb7834c7ff1907389dc4cf3b",
+      "in_5_15e_inventory": false
+    }
+  ],
+  "backup_source_matches_at_backup": {
+    "data/runs.db": true,
+    "data/checkpoints.db": true,
+    "data/clarifications.db": true,
+    "data/review_workflow.db": true,
+    "data/provisioning.db": true,
+    "data/review_decisions.db": true,
+    "data/scenario_b_live/runs.db": true,
+    "data/scenario_b_live/clarifications.db": true
+  },
+  "note": "The 5.15E process only opens working stores read-only (mode=ro&immutable=1) and only opens /tmp copies read-write.  External concurrent Scenario B and Workspace changes are not attributable to this phase."
+}

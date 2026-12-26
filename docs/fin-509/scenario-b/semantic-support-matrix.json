@@ -3,7 +3,7 @@
   "synthetic": true,
   "label": "SYNTHETIC TEST FIXTURE — SEMANTIC SUPPORT MATRIX — CITATION RELEVANCE, NOT REAL ADVICE",
   "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
-  "semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+  "semantic_verification_version": "scenario-b-semantic-support-5.15A-1",
   "grounding_formula": "compute_grounding (unchanged; existence of cited evidence only)",
   "method": "For every material claim, at least one citation in the clause must belong to the claim's supporting chunks, and every citation in the clause must be allowed support for that clause. An existing but substantively irrelevant citation id is rejected.",
   "clauses": [
@@ -94,12 +94,13 @@
         {
           "claim_id": "SB-C04-3",
           "clause_number": "4",
-          "claim": "Payment triggers are objective, reference only M1 to M4, and release the final payment on Final Acceptance.",
+          "claim": "P1 is earned only by the project kick-off and initial Blueprint recording, with no separate offline demonstration; P2-P5 reference M1-M4; P6 is released on Final Acceptance; no M5 exists.",
           "material": true,
           "supporting_chunk_ids": [
+            "SYN-PAYMENTS-01-C1",
             "SYN-PAYMENTS-01-C2"
           ],
-          "supporting_requirement": "agreed synthetic payment schedule"
+          "supporting_requirement": "agreed synthetic payment schedule and B10 owner decision"
         }
       ]
     },
@@ -160,6 +161,17 @@
             "SYN-WARRANTY-01-C1"
           ],
           "supporting_requirement": "agreed synthetic commercial parameters"
+        },
+        {
+          "claim_id": "SB-C05-6",
+          "clause_number": "5",
+          "claim": "The SOWB-13 hypercare and warranty visibility criterion may be confirmed before M4 acceptance by an isolated controlled synthetic simulation that does not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations; Final Acceptance remains the sole start point.",
+          "material": true,
+          "supporting_chunk_ids": [
+            "SYN-ACCEPTANCE-01-C2",
+            "SYN-SLA-HYPERCARE-01-C1"
+          ],
+          "supporting_requirement": "B12 synthetic owner decision"
         }
       ]
     },
@@ -219,14 +231,14 @@
         {
           "claim_id": "SB-C07-2",
           "clause_number": "7",
-          "claim": "Synthetic owner decisions B7 to B9 are recorded as a synthetic Clause 7 variation and are not real signatures, approvals or legal opinions.",
+          "claim": "Synthetic owner decisions B7 to B9 and Phase 5.15A decisions B10 to B12 are recorded in synthetic owner-decision and Clause 7 variation records and are not real signatures, approvals or legal opinions.",
           "material": true,
           "supporting_chunk_ids": [
             "SYN-COMMERCIAL-01-C2",
             "SYN-GOVERNANCE-01-C2",
             "SYN-COMMERCIAL-VARIATION-01-C4"
           ],
-          "supporting_requirement": "B7-B9 synthetic owner decision record"
+          "supporting_requirement": "B7-B12 synthetic owner decision records"
         }
       ]
     },
@@ -451,13 +463,13 @@
         {
           "claim_id": "SB-C15-3",
           "clause_number": "15",
-          "claim": "P1 is earned only after kick-off and initial Blueprint recording; the final reconciliation tracks earned, invoiced, credited, paid and refunded and applies the credit-note and 30-day refund rules.",
+          "claim": "P1 is earned only after kick-off and initial Blueprint recording with no separate offline demonstration; the Supplier delivers the final reconciliation within ten (10) Business Days following the effective date of termination for convenience and any overpayment is refunded within thirty (30) calendar days following the earlier of delivery or expiry; Credit Note, separate tracking and no carry-forward still apply.",
           "material": true,
           "supporting_chunk_ids": [
             "SYN-TERMINATION-01-C2",
             "SYN-COMMERCIAL-VARIATION-01-C2"
           ],
-          "supporting_requirement": "B8 synthetic owner decision"
+          "supporting_requirement": "B8 and B11 synthetic owner decisions"
         }
       ]
     },
@@ -572,12 +584,13 @@
     {
       "claim_id": "SB-C04-3",
       "clause_number": "4",
-      "claim": "Payment triggers are objective, reference only M1 to M4, and release the final payment on Final Acceptance.",
+      "claim": "P1 is earned only by the project kick-off and initial Blueprint recording, with no separate offline demonstration; P2-P5 reference M1-M4; P6 is released on Final Acceptance; no M5 exists.",
       "material": true,
       "supporting_chunk_ids": [
+        "SYN-PAYMENTS-01-C1",
         "SYN-PAYMENTS-01-C2"
       ],
-      "supporting_requirement": "agreed synthetic payment schedule"
+      "supporting_requirement": "agreed synthetic payment schedule and B10 owner decision"
     },
     {
       "claim_id": "SB-C05-1",
@@ -634,6 +647,17 @@
       "supporting_requirement": "agreed synthetic commercial parameters"
     },
     {
+      "claim_id": "SB-C05-6",
+      "clause_number": "5",
+      "claim": "The SOWB-13 hypercare and warranty visibility criterion may be confirmed before M4 acceptance by an isolated controlled synthetic simulation that does not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations; Final Acceptance remains the sole start point.",
+      "material": true,
+      "supporting_chunk_ids": [
+        "SYN-ACCEPTANCE-01-C2",
+        "SYN-SLA-HYPERCARE-01-C1"
+      ],
+      "supporting_requirement": "B12 synthetic owner decision"
+    },
+    {
       "claim_id": "SB-C06-1",
       "clause_number": "6",
       "claim": "Hypercare starts on Final Acceptance and lasts 30 calendar days with the stated SLA targets.",
@@ -679,14 +703,14 @@
     {
       "claim_id": "SB-C07-2",
       "clause_number": "7",
-      "claim": "Synthetic owner decisions B7 to B9 are recorded as a synthetic Clause 7 variation and are not real signatures, approvals or legal opinions.",
+      "claim": "Synthetic owner decisions B7 to B9 and Phase 5.15A decisions B10 to B12 are recorded in synthetic owner-decision and Clause 7 variation records and are not real signatures, approvals or legal opinions.",
       "material": true,
       "supporting_chunk_ids": [
         "SYN-COMMERCIAL-01-C2",
         "SYN-GOVERNANCE-01-C2",
         "SYN-COMMERCIAL-VARIATION-01-C4"
       ],
-      "supporting_requirement": "B7-B9 synthetic owner decision record"
+      "supporting_requirement": "B7-B12 synthetic owner decision records"
     },
     {
       "claim_id": "SB-C08-1",
@@ -863,13 +887,13 @@
     {
       "claim_id": "SB-C15-3",
       "clause_number": "15",
-      "claim": "P1 is earned only after kick-off and initial Blueprint recording; the final reconciliation tracks earned, invoiced, credited, paid and refunded and applies the credit-note and 30-day refund rules.",
+      "claim": "P1 is earned only after kick-off and initial Blueprint recording with no separate offline demonstration; the Supplier delivers the final reconciliation within ten (10) Business Days following the effective date of termination for convenience and any overpayment is refunded within thirty (30) calendar days following the earlier of delivery or expiry; Credit Note, separate tracking and no carry-forward still apply.",
       "material": true,
       "supporting_chunk_ids": [
         "SYN-TERMINATION-01-C2",
         "SYN-COMMERCIAL-VARIATION-01-C2"
       ],
-      "supporting_requirement": "B8 synthetic owner decision"
+      "supporting_requirement": "B8 and B11 synthetic owner decisions"
     },
     {
       "claim_id": "SB-C16-1",

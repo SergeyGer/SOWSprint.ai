@@ -1,0 +1,378 @@
+"""Workspace review/approval service (Phase 5.15C).
+
+This is the single application-level entry point the Streamlit screens use.  It joins the read-only
+Scenario B revision/clarification/audit-trail stores with the separate approve/reject and provisioning
+ledgers, evaluates the approval gate, and enforces identity, digest binding, invalidation and the
+provisioning separation on the server side — buttons in the UI are only a convenience.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from ..provisioning import ProvisioningConfirmation, ProvisioningLedger
+from .config import WorkspaceConfig, get_workspace_config
+from .decisions import (
+    ApprovalBlockedError,
+    ProvisioningConfirmationRequiredError,
+    StaleDigestError,
+    UnauthenticatedDecisionError,
+    WorkspaceDecision,
+    WorkspaceDecisionError,
+    WorkspaceDecisionLedger,
+    read_provisioning_confirmation,
+)
+from .status import (
+    APPROVED,
+    AWAITING_PROVISIONING_CONFIRMATION,
+    CHANGES_REQUESTED,
+    BackendState,
+    GateResult,
+    business_status,
+    evaluate_gate,
+    final_status_reason,
+    provisioning_status,
+)
+from .store import RevisionRecord, RunSummary, WorkspaceReader
+
+PROVISIONING_DESTINATIONS = ("Jira", "Notion")
+
+
+@dataclass(frozen=True)
+class WorkspaceCase:
+    """Everything a screen needs to show one revision and whether it may be acted on."""
+
+    revision: RevisionRecord
+    state: BackendState
+    gate: GateResult
+    business_status: str
+    provisioning_status: str
+    status_reason: str
+    decision: WorkspaceDecision | None
+    stale_decisions: tuple[WorkspaceDecision, ...]
+    open_clarifications: tuple[dict, ...]
+    clarifications_error: str
+    audit_trail_entry: dict | None
+    audit_trail_detail: str
+    provisioning_confirmation: ProvisioningConfirmation | None
+    synthetic: bool
+
+    @property
+    def run_id(self) -> str:
+        return self.revision.run_id
+
+    @property
+    def revision_number(self) -> int:
+        return self.revision.number
+
+    @property
+    def revision_label(self) -> str:
+        return self.revision.revision_label
+
+    @property
+    def snapshot_digest(self) -> str:
+        return self.revision.snapshot_digest
+
+    @property
+    def latest(self) -> bool:
+        return self.revision.is_latest
+
+    @property
+    def is_approved(self) -> bool:
+        return self.decision is not None and self.decision.decision == "approve"
+
+    @property
+    def decision_required(self) -> bool:
+        return self.latest and self.decision is None
+
+    @property
+    def approvable(self) -> bool:
+        return self.decision_required and self.gate.allowed
+
+    @property
+    def can_reject(self) -> bool:
+        return self.decision_required
+
+    @property
+    def stale_approvals(self) -> tuple[WorkspaceDecision, ...]:
+        return tuple(decision for decision in self.stale_decisions if decision.is_approval)
+
+
+class WorkspaceService:
+    """Server-side review/approval rules over the configured isolated Scenario B stores."""
+
+    def __init__(self, config: WorkspaceConfig | None = None) -> None:
+        self.config = config or get_workspace_config()
+        self.reader = WorkspaceReader(self.config)
+        self.decisions = WorkspaceDecisionLedger(self.config.review_db)
+
+    # -- read ---------------------------------------------------------------------------
+    def runs(self) -> tuple[RunSummary, ...]:
+        return self.reader.runs()
+
+    def case(self, run_id: str, revision_number: int | None = None) -> WorkspaceCase | None:
+        if revision_number is None:
+            revision = self.reader.latest_revision(run_id)
+        else:
+            revision = self.reader.revision(run_id, int(revision_number))
+        return None if revision is None else self._build_case(revision)
+
+    def latest_case(self, run_id: str) -> WorkspaceCase | None:
+        return self.case(run_id)
+
+    def revisions(self, run_id: str) -> tuple[RevisionRecord, ...]:
+        return tuple(rev for rev in self.reader.revisions() if rev.run_id == run_id)
+
+    def decision_history(self, run_id: str) -> tuple[WorkspaceDecision, ...]:
+        return self.decisions.history(run_id)
+
+    def _build_case(self, revision: RevisionRecord) -> WorkspaceCase:
+        open_requests, clarifications_error = self.reader.open_clarifications(revision.run_id)
+        open_count = None if clarifications_error else len(open_requests)
+        findings = revision.findings
+        state = BackendState(
+            revision_number=revision.number,
+            snapshot_digest=revision.snapshot_digest,
+            revision_status=revision.revision_status,
+            audit_execution_status=revision.audit_execution_status,
+            document_quality_status=revision.document_quality_status,
+            candidate_acceptance_status=revision.candidate_acceptance_status,
+            findings_count=None if findings is None else len(findings),
+            blocking_findings_count=revision.blocking_findings_count,
+            open_clarifications=open_count,
+            revision_numbering_consistent=revision.numbering_consistent,
+            revision_numbering_detail=revision.numbering_detail,
+            latest=revision.is_latest,
+            clarifications_error=clarifications_error,
+            audit_report_error=revision.audit_report_error,
+        )
+        gate = evaluate_gate(state)
+        history = self.decisions.history(revision.run_id)
+        applicable = (
+            self.decisions.latest_for_digest(revision.run_id, revision.snapshot_digest)
+            if revision.is_latest
+            else None
+        )
+        stale_decisions = tuple(
+            decision
+            for decision in history
+            if decision.decision_id != (applicable.decision_id if applicable else None)
+        )
+        label = revision.revision_label
+        if applicable is not None:
+            reason = final_status_reason(
+                state,
+                human_decision=applicable.decision,
+                actor_id=applicable.actor_id,
+                human_reason=applicable.human_reason,
+                revision_label=label,
+            )
+            status = business_status(state, human_decision=applicable.decision)
+            approved = applicable.decision == "approve"
+        else:
+            reason = final_status_reason(state, human_decision=None, revision_label=label)
+            status = business_status(state, human_decision=None)
+            approved = False
+        confirmation = read_provisioning_confirmation(
+            self.config.provisioning_db, revision.run_id, revision.snapshot_digest
+        )
+        trail_entry, trail_detail = self.reader.audit_trail_entry(
+            revision.audit_id, revision.snapshot_digest
+        )
+        return WorkspaceCase(
+            revision=revision,
+            state=state,
+            gate=gate,
+            business_status=status,
+            provisioning_status=provisioning_status(
+                approved=approved and revision.is_latest, confirmed=confirmation is not None
+            ),
+            status_reason=reason,
+            decision=applicable,
+            stale_decisions=stale_decisions,
+            open_clarifications=open_requests,
+            clarifications_error=clarifications_error,
+            audit_trail_entry=trail_entry,
+            audit_trail_detail=trail_detail,
+            provisioning_confirmation=confirmation,
+            synthetic=self.config.synthetic or revision.synthetic,
+        )
+
+    # -- write --------------------------------------------------------------------------
+    @staticmethod
+    def _require_actor(actor_id: str) -> str:
+        actor = (actor_id or "").strip()
+        if not actor:
+            raise UnauthenticatedDecisionError(
+                "Sign in with an authenticated account before approving or rejecting a revision. "
+                "No reviewer is assumed and no fallback identity is used."
+            )
+        return actor
+
+    def _require_current(
+        self, case: WorkspaceCase | None, *, run_id: str, revision_number: int, snapshot_digest: str
+    ) -> WorkspaceCase:
+        if case is None:
+            raise WorkspaceDecisionError(f"run {run_id!r} has no saved revision")
+        if case.revision_number != int(revision_number):
+            raise StaleDigestError(
+                f"Revision {revision_number} is no longer current; the latest is "
+                f"{case.revision_label}. Reload and review the current revision."
+            )
+        if case.snapshot_digest != snapshot_digest:
+            raise StaleDigestError(
+                "The snapshot digest changed since this page was loaded. The document was modified; "
+                "reload and review the current revision before deciding."
+            )
+        return case
+
+    def approve(
+        self,
+        *,
+        run_id: str,
+        revision_number: int,
+        snapshot_digest: str,
+        actor_id: str,
+        actor_role: str = "",
+    ) -> WorkspaceCase:
+        actor = self._require_actor(actor_id)
+        case = self._require_current(
+            self.case(run_id),
+            run_id=run_id,
+            revision_number=revision_number,
+            snapshot_digest=snapshot_digest,
+        )
+        if case.decision is not None:
+            raise WorkspaceDecisionError(
+                f"this revision already has a recorded decision ({case.decision.decision})"
+            )
+        if not case.latest:
+            raise StaleDigestError("a superseded revision cannot be approved; review the latest one")
+        if not case.gate.allowed:
+            raise ApprovalBlockedError(case.gate.reason)
+        reason = final_status_reason(
+            case.state,
+            human_decision="approve",
+            actor_id=actor,
+            revision_label=case.revision_label,
+        )
+        self.decisions.record(
+            run_id=run_id,
+            revision_number=case.revision_number,
+            snapshot_digest=case.snapshot_digest,
+            decision="approve",
+            actor_id=actor,
+            actor_role=actor_role,
+            status_label=APPROVED,
+            status_reason=reason,
+            synthetic=case.synthetic,
+        )
+        updated = self.case(run_id)
+        if updated is None:  # pragma: no cover - the revision cannot disappear between two reads
+            raise WorkspaceDecisionError("the revision disappeared after the approval")
+        return updated
+
+    def reject(
+        self,
+        *,
+        run_id: str,
+        revision_number: int,
+        snapshot_digest: str,
+        actor_id: str,
+        reason: str,
+        actor_role: str = "",
+    ) -> WorkspaceCase:
+        actor = self._require_actor(actor_id)
+        human_reason = (reason or "").strip()
+        if not human_reason:
+            raise WorkspaceDecisionError("A rejection requires a reason.")
+        case = self._require_current(
+            self.case(run_id),
+            run_id=run_id,
+            revision_number=revision_number,
+            snapshot_digest=snapshot_digest,
+        )
+        if case.decision is not None:
+            raise WorkspaceDecisionError(
+                f"this revision already has a recorded decision ({case.decision.decision})"
+            )
+        if not case.latest:
+            raise StaleDigestError("a superseded revision cannot be rejected; review the latest one")
+        status_reason = final_status_reason(
+            case.state,
+            human_decision="reject",
+            actor_id=actor,
+            human_reason=human_reason,
+            revision_label=case.revision_label,
+        )
+        self.decisions.record(
+            run_id=run_id,
+            revision_number=case.revision_number,
+            snapshot_digest=case.snapshot_digest,
+            decision="reject",
+            actor_id=actor,
+            actor_role=actor_role,
+            status_label=CHANGES_REQUESTED,
+            status_reason=status_reason,
+            human_reason=human_reason,
+            synthetic=case.synthetic,
+        )
+        updated = self.case(run_id)
+        if updated is None:  # pragma: no cover
+            raise WorkspaceDecisionError("the revision disappeared after the rejection")
+        return updated
+
+    def confirm_provisioning(
+        self,
+        *,
+        run_id: str,
+        revision_number: int,
+        snapshot_digest: str,
+        actor_id: str,
+        destinations: tuple[str, ...] | list[str],
+        actor_role: str = "",
+        confirmed: bool = False,
+    ) -> WorkspaceCase:
+        """Record the separate, explicit provisioning confirmation.  No external system is called."""
+        actor = self._require_actor(actor_id)
+        if not confirmed:
+            raise ProvisioningConfirmationRequiredError(
+                "Provisioning requires a separate explicit confirmation; approval alone does not "
+                "authorise it."
+            )
+        case = self._require_current(
+            self.case(run_id),
+            run_id=run_id,
+            revision_number=revision_number,
+            snapshot_digest=snapshot_digest,
+        )
+        if not case.is_approved:
+            raise WorkspaceDecisionError(
+                "Provisioning confirmation requires a human approval of this exact revision."
+            )
+        if not case.gate.allowed:
+            raise ApprovalBlockedError(
+                "Provisioning is blocked while an approval gate fails: " + case.gate.reason
+            )
+        cleaned = tuple(dict.fromkeys(str(item).strip() for item in destinations if str(item).strip()))
+        if not cleaned:
+            raise WorkspaceDecisionError("A provisioning confirmation needs at least one destination.")
+        ProvisioningLedger(self.config.provisioning_db).confirm(
+            run_id=run_id,
+            revision=case.snapshot_digest,
+            reviewer=actor,
+            destinations=cleaned,
+        )
+        updated = self.case(run_id)
+        if updated is None:  # pragma: no cover
+            raise WorkspaceDecisionError("the revision disappeared after the confirmation")
+        return updated
+
+    def require_awaiting_provisioning(self, case: WorkspaceCase) -> bool:
+        """True only for an approved current revision whose provisioning is still unconfirmed."""
+        return (
+            case.latest
+            and case.is_approved
+            and case.provisioning_confirmation is None
+            and case.provisioning_status == AWAITING_PROVISIONING_CONFIRMATION
+        )

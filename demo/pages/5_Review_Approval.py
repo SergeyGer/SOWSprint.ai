@@ -17,8 +17,9 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "demo"))
 
 from navigation import render_sidebar  # noqa: E402
+from workspace_auth import current_identity, render_sign_in  # noqa: E402
 
-from sowsprint.demo_data import CASES, FINDINGS, PEOPLE, PRIOR_APPROVALS, WORKSPACE  # noqa: E402
+from sowsprint.demo_data import CASES, FINDINGS, PRIOR_APPROVALS, WORKSPACE  # noqa: E402
 from sowsprint.review.decisions import ACTIONS, ReviewerDecisions  # noqa: E402
 from sowsprint.review.workflow import (  # noqa: E402
     ApprovalLedger,
@@ -34,7 +35,9 @@ DECISION_LABELS = {
     "dismiss_with_reason": "Dismissed with reason",
     "mark_reviewed_with_reason": "Reviewed with justification",
 }
-DECISIONS_DB = ROOT / "data" / "review_workflow.db"
+from sowsprint.workspace.config import get_workspace_config  # noqa: E402
+
+DECISIONS_DB = get_workspace_config().review_db
 
 
 st.set_page_config(page_title="SOWSprint.ai — Review & approval", layout="wide")
@@ -67,6 +70,19 @@ stale_approvals = [label or rev for rev, _, label in recorded_approvals if rev !
 
 st.title("Review & approval")
 st.caption(f"{WORKSPACE} · {case['title']} · {case['revision']}")
+st.caption(
+    "Demonstration dataset (fictional cases). Review decisions and approvals are recorded under the "
+    "signed-in identity in the configured Workspace review ledger — never a hard-coded reviewer."
+)
+
+identity = current_identity()
+if identity is None:
+    st.subheader("Sign in to review")
+    render_sign_in(
+        key="workspace_review_approval_login",
+        intro="Sign in with the deployment's existing account configuration to record decisions.",
+    )
+    st.stop()
 
 if stale_approvals:
     st.warning(
@@ -116,25 +132,24 @@ with right:
         if current_approved:
             st.success(f"Approved for {case['revision']}.")
         elif st.button("Approve this revision", type="primary"):
-            approval_ledger.record(review_id=case["run_id"], revision=case["digest"], reviewer="Maya Chen")
+            approval_ledger.record(review_id=case["run_id"], revision=case["digest"],
+                                   reviewer=identity.username)
             st.rerun()
     if not allowed:
         st.error(f"Approval unavailable — {reason}.")
     st.caption("Approval applies to this revision only. A contract audit is never approved.")
-    st.caption("Owners: " + ", ".join(f"{name} ({role})" for name, role in PEOPLE.items()))
 
 st.divider()
 st.subheader("Record a reviewer decision")
 with st.form("reviewer_decision"):
     finding_id = st.selectbox("Finding", [f["id"] for f in findings])
     action = st.selectbox("Decision", list(ACTIONS), format_func=lambda a: DECISION_LABELS.get(a, a))
-    reviewer = st.text_input("Reviewer name", placeholder="e.g. Maya Chen")
     reason = st.text_input("Reason or justification")
     submitted = st.form_submit_button("Record decision")
 if submitted:
     try:
         store.record(review_id=case["run_id"], finding_id=finding_id, revision=case["digest"],
-                     reviewer=reviewer.strip(), action=action, reason=reason)
+                     reviewer=identity.username, action=action, reason=reason)
     except ValueError as exc:
         st.error(f"The decision was not recorded: {exc}")
     else:
@@ -148,13 +163,12 @@ if awaiting_corrections:
     with st.form("correction_outcome"):
         corr_finding = st.selectbox("Finding awaiting correction", awaiting_corrections)
         corr_kind = st.selectbox("Outcome", ["verified", "exception"])
-        corr_reviewer = st.text_input("Reviewer name", key="corr_reviewer")
         corr_justification = st.text_input("Justification (required for an exception)")
         corr_submitted = st.form_submit_button("Record correction outcome")
     if corr_submitted:
         try:
             res_store.record(review_id=case["run_id"], finding_id=corr_finding, revision=case["digest"],
-                             kind=corr_kind, reviewer=corr_reviewer.strip(),
+                             kind=corr_kind, reviewer=identity.username,
                              justification=corr_justification)
         except ValueError as exc:
             st.error(f"The outcome was not recorded: {exc}")

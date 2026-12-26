@@ -1,8 +1,20 @@
 {
   "id": "SOWB-BLUEPRINT-001",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "FIXED_BASELINE",
   "synthetic": true,
+  "previous_version": "1.0.0",
+  "change_history": [
+    {
+      "version": "1.0.0",
+      "sha256": "a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd",
+      "status": "superseded_baseline_preserved_in_archive"
+    },
+    {
+      "version": "1.1.0",
+      "change": "Phase 5.15A B12: clarified the M4 objective and the SOWB-13 acceptance criterion so a controlled synthetic simulation of a future Hypercare start in an isolated test context demonstrates the visibility of the 30-calendar-day Hypercare, 90-calendar-day Warranty, SLA and incident handling and start conditions before M4 acceptance. The simulation does not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole start point. Scope, four milestones, 13 stories, 73 story points, the 16-week timeline and cost are unchanged."
+    }
+  ],
   "label": "SYNTHETIC TEST FIXTURE — FIXED SCENARIO B TECHNICAL BLUEPRINT; NOT A REAL CLIENT APPROVAL",
   "approval_note": "This fixed baseline is a synthetic scenario input, not a real client sign-off.",
   "hash_algorithm": "SHA-256 over canonical JSON of this fixture excluding the sha256 field",
@@ -362,7 +374,7 @@
       },
       {
         "name": "M4 Compliance, Hardening and Acceptance",
-        "objective": "Complete synthetic compliance fixtures, hardening, cutover, hypercare, and the acceptance pack.",
+        "objective": "Complete synthetic compliance fixtures, hardening, cutover, and the acceptance pack; demonstrate readiness for the start of hypercare and warranty without starting either period.",
         "duration_weeks": 4,
         "epics": [
           {
@@ -469,9 +481,9 @@
                     "then": "it contains test results, open risks, synthetic confirmations, and a TEST ONLY notice"
                   },
                   {
-                    "given": "cutover is complete",
-                    "when": "hypercare begins",
-                    "then": "the 30-day hypercare and 90-day warranty terms are visible"
+                    "given": "the M4 acceptance pack is being prepared in an isolated test context",
+                    "when": "a controlled synthetic simulation of a future Hypercare start is run",
+                    "then": "the availability of information on the 30-calendar-day Hypercare, the 90-calendar-day Warranty, SLA and incident handling and the start conditions is demonstrated without starting actual Hypercare or Warranty, creating Final Acceptance, triggering P5 or P6, altering production records or calling external integrations; Final Acceptance remains the sole start point"
                   }
                 ],
                 "story_points": 5,
@@ -516,5 +528,5 @@
     "estimated_total_points": 73,
     "estimated_duration_weeks": 16
   },
-  "sha256": "a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd"
+  "sha256": "5c768162fb89df3e841c443ca5d56af24880bfbd40135e54c0fd674be29c6eaf"
 }

@@ -28,7 +28,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .scenario_b import load_source_scenario_b, sow_change_summary
+from .scenario_b import sow_change_summary
 from .scenario_b_audit_trail import artifact_path, list_audit_records, load_audit_record
 from .scenario_b_commercial_sync import synchronise_scenario_b_commercial_text
 from .scenario_b_fixtures import canonical_digest
@@ -60,6 +60,37 @@ REVISION_4_CHANGED_FIELDS = frozenset({"intellectual_property"})
 REVISION_4_DOCUMENT_REVISION = 3
 REVISION_4_RECORD_REVISION = 4
 REVISION_4_GENERATED_AT = "2026-12-26T09:30:00Z"
+#: Phase 5.15B Revision 5.  The expected sets are bound by the builder and Candidate
+#: Acceptance; any other change is a material regression.
+REVISION_5_CHANGED_CLAUSES = frozenset({"3", "4", "5", "6", "7", "8", "15"})
+REVISION_5_CHANGED_FIELDS = frozenset(
+    {
+        "blueprint_version",
+        "blueprint_sha256",
+        "payment_schedule",
+        "schedules",
+        "schedule_basis",
+        "assumptions_and_dependencies",
+        "executive_summary",
+        "compliance_notes",
+        "acceptance_process",
+        "termination",
+        "change_control",
+    }
+)
+REVISION_5_DOCUMENT_REVISION = 4
+REVISION_5_RECORD_REVISION = 5
+REVISION_5_GENERATED_AT = "2026-12-26T13:10:00Z"
+HISTORICAL_ARCHIVE_FILES = {
+    "5.14B-1": "commercial-terms-v5.14B-1.json",
+    "5.13A-2": "commercial-terms-v5.13A-2.json",
+}
+HISTORICAL_BLUEPRINT_FILE = "technical-blueprint-v1.0.0.json"
+HISTORICAL_SEMANTIC_FILE = "semantic-support-matrix-v5.13B-1.json"
+HISTORICAL_MANIFEST_FILE = "synthetic-evidence-sources-v5.14B-1.json"
+HISTORICAL_CONFIRMATIONS_FILE = "synthetic-confirmations-v5.14B-1.json"
+HISTORICAL_CONFIG_FILE = "controlled-live-config-v1.1.0.json"
+HISTORICAL_TEMPLATE_FILE = "sow-revision-2-candidate-v5.14B-1.json"
 LIVE_AUDIT_ROOT = Path("data") / "scenario_b_live" / "audit-trail"
 
 
@@ -123,34 +154,57 @@ def _replace_summary_lines(executive_summary: str) -> str:
     return text
 
 
+def _archive_dir() -> Path:
+    return repository_root() / "docs" / "fin-509" / "scenario-b" / "archive"
+
+
+def _read_archive_json(name: str) -> dict[str, Any]:
+    path = _archive_dir() / name
+    if not path.is_file():
+        raise FileNotFoundError(f"historical Scenario B archive file is missing: {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def _approval_template() -> dict[str, Any]:
-    scenario = load_source_scenario_b()
-    return scenario["candidate_artifact"]["document"]
+    """Historical template clauses for deterministic Revision 3 rebuilds.
+
+    The active offline candidate advances with the owner decisions, but the Revision 3 hash
+    must remain stable.  The pre-5.15 candidate is therefore archived byte-for-byte.
+    """
+    return _read_archive_json(HISTORICAL_TEMPLATE_FILE)["document"]
 
 
 def _revision_3_historical_inputs(live_inputs: dict[str, Any] | None) -> dict[str, Any]:
-    """Use the Revision 3 commercial record for a historical Revision 3 rebuild.
-
-    The active record advanced to 5.14B-1 (the approved exact IP text).  Revision 3 was
-    assembled against 5.13A-2; keeping that snapshot keeps the historical rebuild and its
-    validation coherent without weakening the current record.
-    """
+    """Use the archived Revision 3 commercial record and fixed inputs for a rebuild."""
     inputs = live_inputs or load_live_inputs()
-    commercial = inputs.get("commercial") or {}
-    if commercial.get("commercial_record_version") == "5.13A-2":
-        return inputs
-    archived = (
-        repository_root()
-        / "docs"
-        / "fin-509"
-        / "scenario-b"
-        / "archive"
-        / "commercial-terms-v5.13A-2.json"
-    )
-    if not archived.is_file():
+    if (inputs.get("commercial") or {}).get("commercial_record_version") == "5.13A-2":
         return inputs
     historical = copy.deepcopy(inputs)
-    historical["commercial"] = json.loads(archived.read_text(encoding="utf-8"))
+    historical["commercial"] = _read_archive_json(HISTORICAL_ARCHIVE_FILES["5.13A-2"])
+    blueprint_fixture = _read_archive_json(HISTORICAL_BLUEPRINT_FILE)
+    historical["blueprint_fixture"] = blueprint_fixture
+    historical["blueprint"] = blueprint_fixture["blueprint"]
+    historical["manifest"] = _read_archive_json(HISTORICAL_MANIFEST_FILE)
+    historical["semantic_matrix"] = _read_archive_json(HISTORICAL_SEMANTIC_FILE)
+    historical["confirmations"] = _read_archive_json(HISTORICAL_CONFIRMATIONS_FILE)
+    historical["config"] = _read_archive_json(HISTORICAL_CONFIG_FILE)
+    return historical
+
+
+def _revision_4_historical_inputs(live_inputs: dict[str, Any] | None) -> dict[str, Any]:
+    """Use the archived Revision 4 commercial record and fixed inputs for a rebuild."""
+    inputs = live_inputs or load_live_inputs()
+    if (inputs.get("commercial") or {}).get("commercial_record_version") == "5.14B-1":
+        return inputs
+    historical = copy.deepcopy(inputs)
+    historical["commercial"] = _read_archive_json(HISTORICAL_ARCHIVE_FILES["5.14B-1"])
+    blueprint_fixture = _read_archive_json(HISTORICAL_BLUEPRINT_FILE)
+    historical["blueprint_fixture"] = blueprint_fixture
+    historical["blueprint"] = blueprint_fixture["blueprint"]
+    historical["manifest"] = _read_archive_json(HISTORICAL_MANIFEST_FILE)
+    historical["semantic_matrix"] = _read_archive_json(HISTORICAL_SEMANTIC_FILE)
+    historical["confirmations"] = _read_archive_json(HISTORICAL_CONFIRMATIONS_FILE)
+    historical["config"] = _read_archive_json(HISTORICAL_CONFIG_FILE)
     return historical
 
 
@@ -265,7 +319,7 @@ def build_scenario_b_revision_4_candidate(
     Revision 3 when the record is the approved 5.14B-1 record.  No model, network or database
     call is made.
     """
-    inputs = live_inputs or load_live_inputs()
+    inputs = _revision_4_historical_inputs(live_inputs)
     commercial = inputs["commercial"]
     version = str(commercial.get("commercial_record_version") or "")
     if version != "5.14B-1":
@@ -340,6 +394,102 @@ def revision_4_acceptance_expectations() -> dict[str, Any]:
         "expected_changed_fields": set(REVISION_4_CHANGED_FIELDS),
         "document_revision_field": REVISION_4_DOCUMENT_REVISION,
         "record_revision": REVISION_4_RECORD_REVISION,
+    }
+
+
+def build_scenario_b_revision_5_candidate(
+    parent_document: dict[str, Any],
+    *,
+    live_inputs: dict[str, Any] | None = None,
+    generated_at: str | None = None,
+) -> dict[str, Any]:
+    """Deterministically build Revision 5 from the saved Revision 4.
+
+    The Phase 5.15A owner decisions B10-B12, commercial sync, Blueprint v1.1.0 and the new
+    deterministic checks are applied without any model or network call.
+    """
+    from .scenario_b_rules import (
+        B10_P1_TRIGGER_STATEMENT,
+        B11_FINAL_RECONCILIATION_STATEMENT,
+        owner_decisions_5_15,
+    )
+
+    inputs = live_inputs or load_live_inputs()
+    commercial = inputs["commercial"]
+    if not owner_decisions_5_15(commercial):
+        raise ValueError(
+            "Revision 5 requires the Phase 5.15A commercial record with owner decisions "
+            f"B10-B12; got {commercial.get('commercial_record_version')!r}"
+        )
+    blueprint_fixture = inputs.get("blueprint_fixture") or {}
+    if blueprint_fixture.get("version") != "1.1.0":
+        raise ValueError(
+            "Revision 5 requires Blueprint SOWB-BLUEPRINT-001 v1.1.0; got "
+            f"{blueprint_fixture.get('version')!r}"
+        )
+    synchronised = synchronise_scenario_b_commercial_text(
+        parent_document, commercial, blueprint_fixture=blueprint_fixture
+    )
+    candidate = synchronised["document"]
+    revision = int(parent_document.get("revision") or 0) + 1
+    timestamp = generated_at if generated_at is not None else REVISION_5_GENERATED_AT
+    candidate = normalize_generated_document(
+        candidate,
+        inputs,
+        revision=revision,
+        generated_at=timestamp,
+    )
+    change_summary = sow_change_summary(
+        parent_document,
+        candidate,
+        expected_changed_clauses=set(REVISION_5_CHANGED_CLAUSES),
+        expected_changed_fields=set(REVISION_5_CHANGED_FIELDS),
+    )
+    if change_summary["unexpected_changed_clause_numbers"]:
+        raise ValueError(
+            "unexpected Revision 5 clause changes: "
+            + ", ".join(change_summary["unexpected_changed_clause_numbers"])
+        )
+    if change_summary["unexpected_changed_fields"]:
+        raise ValueError(
+            "unexpected Revision 5 field changes: "
+            + ", ".join(change_summary["unexpected_changed_fields"])
+        )
+    clauses = {
+        str(clause.get("number")): str(clause.get("body") or "")
+        for clause in candidate.get("clauses") or []
+    }
+    p1_trigger = str((candidate.get("payment_schedule") or [{}])[0].get("trigger") or "")
+    if B10_P1_TRIGGER_STATEMENT not in " ".join(p1_trigger.split()):
+        raise ValueError("Revision 5 does not carry the approved exact B10 P1 statement")
+    if B11_FINAL_RECONCILIATION_STATEMENT not in " ".join(clauses.get("15", "").split()):
+        raise ValueError("Revision 5 does not carry the approved exact B11 statement")
+    validation = validate_live_document(candidate, inputs)
+    if not validation["ok"]:
+        raise ValueError(
+            "deterministic Revision 5 candidate failed live validation: "
+            + "; ".join(validation["errors"])
+        )
+    return {
+        "document": candidate,
+        "document_revision_field": revision,
+        "record_revision": REVISION_5_RECORD_REVISION,
+        "expected_changed_clauses": sorted(REVISION_5_CHANGED_CLAUSES),
+        "expected_changed_fields": sorted(REVISION_5_CHANGED_FIELDS),
+        "change_summary": change_summary,
+        "sync_report": synchronised["report"],
+        "validation": validation,
+        "document_sha256": canonical_digest(candidate),
+    }
+
+
+def revision_5_acceptance_expectations() -> dict[str, Any]:
+    """Expose the exact change sets a later live audit must pass to Candidate Acceptance."""
+    return {
+        "expected_changed_clauses": set(REVISION_5_CHANGED_CLAUSES),
+        "expected_changed_fields": set(REVISION_5_CHANGED_FIELDS),
+        "document_revision_field": REVISION_5_DOCUMENT_REVISION,
+        "record_revision": REVISION_5_RECORD_REVISION,
     }
 
 

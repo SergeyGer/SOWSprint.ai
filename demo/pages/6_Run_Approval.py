@@ -1,9 +1,14 @@
-"""Run approval — the Workspace view of a real run waiting for a reviewer decision (#266).
+"""Workspace review & approval — the Scenario B isolated workspace (Phase 5.15C).
 
-Reads the run store: the revision saved before the approval interrupt, its snapshot digest and the audit report.
-Reviewer decisions, correction outcomes and the final approval are written under the pair the publication path
-looks up -- (run_id, digest). The publication status comes from `workspace_review_state`, so the page and the
-approval node share one rule.
+The page reads the Scenario B run/revision, clarification and audit-trail stores through the
+env-configured :mod:`sowsprint.workspace` service, never the Scenario A working stores.  It records
+reviewer decisions under the authenticated identity, bound to the exact ``(run_id, snapshot_digest)`` of
+the shown revision.  Approval and provisioning are separate human actions: approving never writes to an
+external system, and provisioning needs its own explicit confirmation.
+
+The real Scenario B document is never approved here; the screen is exercised with clearly labelled
+``SYNTHETIC TEST STATE`` fixtures and an isolated copy (see the report and
+``scripts/phase515c_workspace_setup.py``).
 """
 
 from __future__ import annotations
@@ -18,199 +23,356 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "demo"))
 
 from navigation import render_sidebar  # noqa: E402
+from workspace_auth import current_identity, render_sign_in  # noqa: E402
 
-from sowsprint.cases import pending_approval_cases  # noqa: E402
-from sowsprint.provisioning import ProvisioningLedger  # noqa: E402
-from sowsprint.review.decisions import ACTIONS, ReviewerDecisions  # noqa: E402
-from sowsprint.review.report import ExportRow, build_export, docx_bytes, pdf_bytes  # noqa: E402
-from sowsprint.review.sow_review import workspace_review_state  # noqa: E402
-from sowsprint.review.workflow import (  # noqa: E402
-    ApprovalLedger,
-    CorrectionResolutions,
-    approval_allowed,
-    summarise_workflow,
+from sowsprint.review.report import docx_bytes, pdf_bytes  # noqa: E402
+from sowsprint.workspace.config import get_workspace_config  # noqa: E402
+from sowsprint.workspace.decisions import (  # noqa: E402
+    ApprovalBlockedError,
+    StaleDigestError,
+    UnauthenticatedDecisionError,
+    WorkspaceDecisionError,
+)
+from sowsprint.workspace.export import review_export_content  # noqa: E402
+from sowsprint.workspace.revisions import describe_mapping  # noqa: E402
+from sowsprint.workspace.service import (  # noqa: E402
+    PROVISIONING_DESTINATIONS,
+    WorkspaceCase,
+    WorkspaceService,
+)
+from sowsprint.workspace.store import WorkspaceStoreError  # noqa: E402
+
+PAGE_TITLE = "Workspace review & approval"
+SIGNED_IN_NOTE = (
+    "Review decisions are recorded under the signed-in identity. A deployment without authentication "
+    "has no reviewer and cannot approve or reject."
 )
 
-DECISION_LABELS = {
-    "confirm_finding": "Finding confirmed",
-    "request_correction": "Correction requested",
-    "refer_to_specialist": "Referred to specialist",
-    "dismiss_with_reason": "Dismissed with reason",
-    "mark_reviewed_with_reason": "Reviewed with justification",
-}
-DB = ROOT / "data" / "review_workflow.db"
-RUNS = ROOT / "data" / "runs.db"
 
-st.set_page_config(page_title="SOWSprint.ai — Run approval", layout="wide")
-render_sidebar("Run approvals")
-st.title("Runs awaiting approval")
-st.caption("Review the findings of a generated Statement of Work, record decisions and approve this revision.")
-
-cases = pending_approval_cases(RUNS)
-if not cases:
-    st.info(
-        "No run is waiting for approval with a saved revision. Start a draft in the conversational interface; "
-        "the revision is saved before the approval request and appears here."
-    )
-    st.stop()
-
-labels = {c["run_id"]: f"{c['title'][:70]} — {c['revision']} · {c['run_id']}" for c in cases}
-run_id = st.selectbox("Run", list(labels), format_func=lambda rid: labels[rid])
-case = next(c for c in cases if c["run_id"] == run_id)
-revision = case["digest"]
-raw_findings = (case.get("critique") or {}).get("findings") or []
-finding_ids = [f"F-{i}" for i in range(1, len(raw_findings) + 1)]
-
-store = ReviewerDecisions(DB)
-res_store = CorrectionResolutions(DB)
-approval_ledger = ApprovalLedger(DB)
-persisted = {d.finding_id: d for d in store.for_review(run_id, revision=revision)}
-actions = {fid: d.action for fid, d in persisted.items()}
-resolutions = res_store.for_review(run_id, revision=revision)
-summary = summarise_workflow(finding_ids=finding_ids, decisions=actions, resolutions=resolutions)
-review_outstanding = workspace_review_state(decisions_path=DB, approvals_path=DB, review_id=run_id,
-                                            revision=revision, critique=case.get("critique"))
-allowed, reason = approval_allowed(summary, workflow="sow_draft", approved_revision="",
-                                   current_revision=revision)
-
-st.caption(f"Customer context is preserved from the run: **{case['title'][:60]}** · digest `{revision}`")
-cols = st.columns(4)
-cols[0].metric("Awaiting reviewer decision", summary.counts["awaiting_decision"])
-cols[1].metric("Awaiting correction", summary.counts["awaiting_correction"])
-cols[2].metric("Resolved findings", summary.counts["resolved"])
-cols[3].metric("Total outstanding", summary.counts["outstanding"])
-
-if review_outstanding == 0:
-    st.success("Publication eligible — every finding is resolved and this revision is approved.")
-elif summary.total_outstanding:
-    st.warning(f"{summary.total_outstanding} finding(s) require action. Publication is blocked until they are resolved and this revision is approved.")
-else:
-    st.info("Review complete — record the approval for this revision to make publication eligible.")
-
-st.subheader("Findings — automated assessment, reviewer decision and workflow status")
-for index, raw in enumerate(raw_findings):
-    fid = finding_ids[index]
-    decision = persisted.get(fid)
-    if fid in summary.resolved:
-        status = "Resolved"
-    elif fid in summary.awaiting_correction:
-        status = "Awaiting correction"
+def _decision_error(exc: Exception) -> None:
+    if isinstance(
+        exc, (ApprovalBlockedError, StaleDigestError, UnauthenticatedDecisionError, WorkspaceDecisionError)
+    ):
+        st.error(str(exc))
     else:
-        status = "Awaiting reviewer decision"
-    decision_text = DECISION_LABELS.get(decision.action, decision.action) if decision else "Not decided"
-    if decision and decision.reason:
-        decision_text += f" — {decision.reason}"
-    with st.container(border=True):
-        st.markdown(f"**{fid}** — {str(raw.get('description') or raw.get('claim') or '')[:200]}")
-        c1, c2, c3 = st.columns(3)
-        c1.markdown(f"Automated assessment  \n**{str(raw.get('severity') or raw.get('category') or 'see report').capitalize()}**")
-        c2.markdown(f"Reviewer decision  \n**{decision_text}**")
-        c3.markdown(f"Workflow status  \n**{status}**")
+        st.error(f"The action failed ({type(exc).__name__}). No decision was recorded.")
 
-with st.form("run_decision"):
-    finding_id = st.selectbox("Finding", finding_ids)
-    action = st.selectbox("Decision", list(ACTIONS), format_func=lambda a: DECISION_LABELS.get(a, a))
-    reviewer = st.text_input("Reviewer name", placeholder="e.g. Maya Chen")
-    reason = st.text_input("Reason or justification")
-    if st.form_submit_button("Record decision"):
+
+def _status_card(case: WorkspaceCase) -> None:
+    with st.container(border=True):
+        st.markdown(f"## {case.business_status}")
+        st.caption(
+            f"{case.revision_label} · snapshot digest `{case.snapshot_digest}` · run `{case.run_id}`"
+        )
+        st.markdown(f"**Status reason:** {case.status_reason}")
+        st.markdown(f"**Provisioning:** {case.provisioning_status}")
+        if case.synthetic:
+            st.caption(
+                "SYNTHETIC TEST STATE — this revision is a test fixture, not a real approval, "
+                "publication or legal opinion."
+            )
+
+
+def _backend_columns(case: WorkspaceCase) -> None:
+    revision = case.revision
+    human = case.decision.decision.upper() if case.decision else "NOT_REQUESTED"
+    cols = st.columns(5)
+    cols[0].metric("Audit execution", case.state.audit_execution_upper)
+    cols[1].metric("Document quality", case.state.document_quality_upper)
+    cols[2].metric("Candidate Acceptance", case.state.candidate_acceptance_upper)
+    cols[3].metric("Human decision", human.replace("_", " "))
+    cols[4].metric("Open clarifications", len(case.open_clarifications))
+    st.caption(describe_mapping(revision.number))
+    if revision.candidate_acceptance_reason:
+        st.caption(
+            "Candidate Acceptance reason (not a human approval): "
+            f"{revision.candidate_acceptance_reason}"
+        )
+    if case.audit_trail_detail:
+        st.caption(f"Audit trail provenance: {case.audit_trail_detail}")
+
+
+def _gate_panel(case: WorkspaceCase) -> None:
+    with st.expander("Approval gate checks", expanded=True):
+        for check in case.gate.checks:
+            mark = "✅" if check.ok else "❌"
+            st.markdown(f"{mark} **{check.label}** — {check.detail}")
+        if not case.gate.allowed:
+            st.error(case.gate.reason)
+
+
+def _findings_panel(case: WorkspaceCase) -> None:
+    findings = case.revision.findings
+    if findings is None:
+        st.warning("The audit report does not contain a readable findings list; approval is blocked.")
+        return
+    st.subheader(f"Findings for {case.revision_label} ({len(findings)})")
+    if not findings:
+        st.success("No active findings remain in this revision's audit report.")
+        return
+    for index, finding in enumerate(findings, start=1):
+        with st.container(border=True):
+            st.markdown(
+                f"**F-{index} · {str(finding.get('severity') or 'unknown').capitalize()}** — "
+                f"{finding.get('location') or 'location not recorded'!s}"
+            )
+            st.write(str(finding.get("description") or finding.get("claim") or "No description."))
+            if finding.get("remediation"):
+                st.caption(f"Suggested remediation: {finding['remediation']}")
+
+
+def _clarifications_panel(case: WorkspaceCase) -> None:
+    if case.clarifications_error:
+        st.warning(f"Clarification store: {case.clarifications_error}")
+        return
+    if not case.open_clarifications:
+        return
+    st.subheader("Open clarification requests")
+    for request in case.open_clarifications:
+        with st.container(border=True):
+            st.markdown(f"**{request.get('location') or 'Document'} — {request.get('category')}**")
+            st.write(str(request.get("question") or ""))
+            st.caption(f"Status: {request.get('status')} · {request.get('request_id')}")
+
+
+def _stale_decisions(case: WorkspaceCase) -> None:
+    if not case.stale_decisions:
+        return
+    for decision in case.stale_decisions:
+        verb = "Approval" if decision.is_approval else "Rejection"
+        st.warning(
+            f"{verb} recorded for Revision {decision.revision_number} "
+            f"(snapshot digest `{decision.snapshot_digest[:12]}…`) is no longer valid for "
+            f"{case.revision_label}: the document changed. A new human decision is required for the "
+            "current revision."
+        )
+
+
+def _decision_panel(
+    service: WorkspaceService, case: WorkspaceCase, actor_id: str, actor_role: str
+) -> None:
+    st.subheader("Human decision")
+    if case.decision is not None:
+        decision = case.decision
+        if decision.is_approval:
+            st.success(
+                f"**Approved** by {decision.actor_id} for {case.revision_label} "
+                f"(recorded {decision.created_at})."
+            )
+        else:
+            st.warning(
+                f"**Changes requested** by {decision.actor_id} for {case.revision_label} "
+                f"(recorded {decision.created_at})."
+            )
+        if decision.human_reason:
+            st.markdown(f"**Reviewer reason:** {decision.human_reason}")
+        st.caption(f"Stored status reason: {decision.status_reason}")
+        st.caption(
+            f"Bound to run `{decision.run_id}` and snapshot digest `{decision.snapshot_digest}`. "
+            "Any new revision invalidates this decision."
+        )
+        if decision.synthetic:
+            st.caption("This decision belongs to a SYNTHETIC TEST STATE fixture.")
+        return
+
+    if not case.latest:
+        st.info("This revision is superseded; decisions apply only to the latest revision.")
+        return
+
+    st.write("Approve the current revision, or request changes with a reason.")
+    if case.approvable:
+        if st.button("Approve this revision", type="primary", key="workspace_approve"):
+            try:
+                service.approve(
+                    run_id=case.run_id,
+                    revision_number=case.revision_number,
+                    snapshot_digest=case.snapshot_digest,
+                    actor_id=actor_id,
+                    actor_role=actor_role,
+                )
+            except Exception as exc:
+                _decision_error(exc)
+            else:
+                st.rerun()
+    else:
+        st.button("Approve this revision", disabled=True, key="workspace_approve_disabled")
+        st.caption("Approve is unavailable — every gate check must pass first.")
+    with st.form("workspace_reject_form"):
+        reason = st.text_area(
+            "Reason for requesting changes (required)",
+            key="workspace_reject_reason",
+            placeholder="Explain the correction the author must make.",
+        )
+        reject = st.form_submit_button("Request changes")
+    if reject:
         try:
-            store.record(review_id=run_id, finding_id=finding_id, revision=revision,
-                         reviewer=reviewer.strip(), action=action, reason=reason)
-        except ValueError as exc:
-            st.error(f"The decision was not recorded: {exc}")
+            service.reject(
+                run_id=case.run_id,
+                revision_number=case.revision_number,
+                snapshot_digest=case.snapshot_digest,
+                actor_id=actor_id,
+                reason=reason,
+                actor_role=actor_role,
+            )
+        except Exception as exc:
+            _decision_error(exc)
         else:
             st.rerun()
 
-if summary.awaiting_correction:
-    with st.form("run_correction"):
-        corr_finding = st.selectbox("Finding awaiting correction", list(summary.awaiting_correction))
-        corr_kind = st.selectbox("Outcome", ["verified", "exception"])
-        corr_reviewer = st.text_input("Reviewer name", key="run_corr_reviewer")
-        corr_just = st.text_input("Justification (required for an exception)")
-        if st.form_submit_button("Record correction outcome"):
-            try:
-                res_store.record(review_id=run_id, finding_id=corr_finding, revision=revision,
-                                 kind=corr_kind, reviewer=corr_reviewer.strip(), justification=corr_just)
-            except ValueError as exc:
-                st.error(f"The outcome was not recorded: {exc}")
-            else:
-                st.rerun()
 
-approved_current = any(rev == revision for rev, _, _ in approval_ledger.approvals(run_id))
-if approved_current:
-    st.success(f"Approved for this revision (`{revision}`).")
-elif summary.total_outstanding == 0:
-    if st.button("Approve this revision", type="primary"):
-        approval_ledger.record(review_id=run_id, revision=revision, reviewer="Maya Chen")
-        st.rerun()
-else:
-    st.button("Approve this revision", disabled=True)
-    st.caption(f"Approval unavailable — {reason}.")
-st.caption("Approval applies to this revision only and never provisions external systems by itself.")
-
-# Separate explicit provisioning confirmation (#298): approval says the revision is fit to publish; writing to
-# external systems is a second, separate human action bound to the same revision.
-PROVISIONING_DB = ROOT / "data" / "provisioning.db"
-provisioning = ProvisioningLedger(PROVISIONING_DB)
-confirmation = provisioning.latest(run_id, revision)
-st.subheader("Provisioning")
-st.caption("Approval never writes to external systems. Provisioning requires a separate confirmation for this revision.")
-if confirmation:
-    st.success(
-        f"Provisioning confirmed for this revision by **{confirmation.reviewer}** "
-        f"to {', '.join(confirmation.destinations)}."
+def _provisioning_panel(
+    service: WorkspaceService, case: WorkspaceCase, actor_id: str, actor_role: str
+) -> None:
+    st.subheader("Provisioning")
+    st.caption(
+        "Approval never provisions anything. Provisioning is a separate explicit confirmation bound to "
+        "the same run and snapshot digest; this Workspace does not call Jira, Notion or any external "
+        "system."
     )
-elif approved_current:
-    with st.form("provisioning_confirmation"):
-        destinations = st.multiselect("Destinations", ["Jira", "Notion"], default=["Jira", "Notion"])
-        confirming = st.text_input("Confirming reviewer", placeholder="e.g. Maya Chen")
-        agree = st.checkbox("I confirm provisioning of this revision to the selected external systems.")
-        if st.form_submit_button("Confirm provisioning"):
-            if not agree:
-                st.error("Tick the confirmation box to confirm provisioning.")
-            elif not confirming.strip():
-                st.error("A named reviewer is required to confirm provisioning.")
-            elif not destinations:
-                st.error("Select at least one destination.")
-            else:
-                provisioning.confirm(run_id=run_id, revision=revision, reviewer=confirming.strip(),
-                                     destinations=destinations)
-                st.rerun()
-else:
-    st.info("Provisioning becomes available once this revision is approved.")
-
-# Manager-facing export from the same records the page shows (UX-06).
-export_rows = []
-for index, raw in enumerate(raw_findings):
-    fid = finding_ids[index]
-    decision = persisted.get(fid)
-    action = decision.action if decision else None
-    status = ("Resolved" if fid in summary.resolved
-              else "Awaiting correction" if fid in summary.awaiting_correction
-              else "Awaiting reviewer decision")
-    decision_text = DECISION_LABELS.get(action, action) if action else "Not decided"
-    if decision:
-        decision_text += f" ({decision.reviewer})"
-        if decision.reason:
-            decision_text += f" — justification: {decision.reason}"
-    export_rows.append(
-        ExportRow(fid, str(raw.get("description") or raw.get("claim") or "")[:200],
-                  str(raw.get("severity") or raw.get("category") or "see report"), decision_text, status)
+    if case.provisioning_confirmation is not None:
+        confirmation = case.provisioning_confirmation
+        st.success(
+            f"Provisioning confirmed for this revision by **{confirmation.reviewer}** for "
+            f"{', '.join(confirmation.destinations)}. No external system was called."
+        )
+        return
+    if not case.is_approved:
+        st.info("Provisioning is unavailable until the current revision is approved.")
+        return
+    st.info(
+        "**Awaiting provisioning confirmation** — the revision is approved, but no provisioning "
+        "confirmation has been recorded."
     )
-export_content = build_export(
-    customer="Northwind Logistics",
-    document=case["title"],
-    revision=revision,
-    workflow="sow_draft",
-    approved=approved_current,
-    rows=export_rows,
-    outstanding=summary.counts["outstanding"],
-    limitations=list((case.get("critique") or {}).get("limitations") or []),
+    with st.form("workspace_provisioning_form"):
+        destinations = st.multiselect(
+            "Destinations (local recording only; nothing is sent)",
+            list(PROVISIONING_DESTINATIONS),
+            key="workspace_provisioning_destinations",
+        )
+        confirmed = st.checkbox(
+            "I explicitly confirm provisioning for this exact revision and snapshot digest.",
+            key="workspace_provisioning_confirm",
+        )
+        submitted = st.form_submit_button("Confirm provisioning")
+    if submitted:
+        try:
+            service.confirm_provisioning(
+                run_id=case.run_id,
+                revision_number=case.revision_number,
+                snapshot_digest=case.snapshot_digest,
+                actor_id=actor_id,
+                destinations=destinations,
+                actor_role=actor_role,
+                confirmed=confirmed,
+            )
+        except Exception as exc:
+            _decision_error(exc)
+        else:
+            st.rerun()
+
+
+def _history_panel(service: WorkspaceService, case: WorkspaceCase) -> None:
+    with st.expander("Revision history", expanded=False):
+        for revision in service.revisions(case.run_id):
+            marker = " **(current)**" if revision.is_latest else ""
+            st.markdown(
+                f"- **{revision.revision_label}**{marker} · internal document index "
+                f"{revision.internal_document_index} · status `{revision.revision_status or 'unknown'}` "
+                f"· digest `{revision.snapshot_digest[:12]}…`"
+            )
+        history = service.decision_history(case.run_id)
+        if history:
+            st.caption(
+                "Recorded decisions: "
+                + "; ".join(
+                    f"Revision {item.revision_number} {item.decision} by {item.actor_id} at "
+                    f"{item.created_at}"
+                    for item in history
+                )
+            )
+
+
+def _export_panel(case: WorkspaceCase) -> None:
+    st.subheader("Export this review")
+    content = review_export_content(case)
+    st.caption(
+        f"PDF/Word revision label: **{case.revision_label}** (internal index "
+        f"{case.revision.internal_document_index})"
+    )
+    st.download_button(
+        "Download review report — PDF",
+        pdf_bytes(content),
+        file_name="workspace-review.pdf",
+        mime="application/pdf",
+    )
+    st.download_button(
+        "Download review report — Word",
+        docx_bytes(content),
+        file_name="workspace-review.docx",
+        mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    )
+
+
+st.set_page_config(page_title=f"SOWSprint.ai — {PAGE_TITLE}", layout="wide")
+render_sidebar(PAGE_TITLE)
+
+config = get_workspace_config()
+identity = current_identity()
+
+st.title(PAGE_TITLE)
+st.caption(
+    "Scenario B isolated stores only: revisions, clarifications and audit trail are read-only; "
+    "review decisions and provisioning confirmations are separate local ledgers."
 )
-st.subheader("Export")
-export_word = "Approved" if approved_current else ("Completed" if summary.counts["outstanding"] == 0 else "Draft")
-st.download_button(f"Download {export_word} review — PDF", pdf_bytes(export_content),
-                   file_name="review-report.pdf", mime="application/pdf")
-st.download_button(f"Download {export_word} review — Word", docx_bytes(export_content),
-                   file_name="review-report.docx",
-                   mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+if config.synthetic:
+    st.warning(
+        "**SYNTHETIC TEST STATE** — this Workspace is an isolated demonstration with synthetic test "
+        "states. Nothing shown or recorded here is a real human approval, publication, provisioning "
+        "or legal opinion for the Scenario B document."
+    )
+
+if identity is None:
+    st.subheader("Sign in to review")
+    render_sign_in(
+        key="workspace_run_approval_login",
+        intro=(
+            "Sign in with the deployment's existing account configuration. No reviewer name is "
+            "pre-filled and no identity is assumed. " + SIGNED_IN_NOTE
+        ),
+    )
+    st.stop()
+
+st.caption(f"Signed in as **{identity.label}** ({identity.role or 'account'}).")
+try:
+    service = WorkspaceService(config)
+    runs = service.runs()
+except WorkspaceStoreError as exc:
+    st.error(f"The configured Scenario B runs store is unavailable: {exc}")
+    st.stop()
+
+if not runs:
+    st.info(
+        "No Scenario B revision is available in the configured store. Point SOWSPRINT_WORKSPACE_* at "
+        "an isolated workspace copy (see scripts/phase515c_workspace_setup.py) or the Scenario B store."
+    )
+    st.stop()
+
+run_labels = {run.run_id: f"{run.title} · latest {run.latest_label}" for run in runs}
+run_id = st.selectbox(
+    "Run", list(run_labels), format_func=lambda value: run_labels[value], key="workspace_run"
+)
+case = service.case(run_id)
+if case is None:
+    st.info("This run has no saved revision to review.")
+    st.stop()
+
+_stale_decisions(case)
+_status_card(case)
+_backend_columns(case)
+_gate_panel(case)
+_clarifications_panel(case)
+_findings_panel(case)
+_decision_panel(service, case, identity.username, identity.role)
+_provisioning_panel(service, case, identity.username, identity.role)
+_history_panel(service, case)
+_export_panel(case)

@@ -22,6 +22,7 @@ import contextlib
 import copy
 import json
 import re
+import tempfile
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
@@ -43,7 +44,7 @@ from ..models import (
     score_from_findings,
 )
 from ..rag.retriever import RetrievalDiagnostics, RetrievalResult, RetrievedChunk
-from ..review.acceptance import evaluate_candidate
+from ..review.acceptance import classify_finding_origin, evaluate_candidate
 from ..review.audit_status import (
     QUALITY_PASS_THRESHOLD,
     AuditStatus,
@@ -72,6 +73,7 @@ from ..review.scenario_b_fixtures import (
     SYNTHETIC_MARKER,
     canonical_digest,
 )
+from ..review.scenario_b_rules import owner_decisions_5_15
 from ..telemetry.pricing import SHADOW_PRICE, lookup
 from ..telemetry.tracker import estimate_tokens
 
@@ -167,6 +169,10 @@ def _live_business_brief(brief: dict[str, Any]) -> dict[str, Any]:
     for requirement in live.get("requirements") or []:
         if requirement.get("id") == "REQ-B-06":
             requirement["statement"] = requirement.get("statement", "").replace(
+                "30-calendar-day hypercare plan, and 90-calendar-day warranty process",
+                "30-calendar-day hypercare plan and 90-calendar-day warranty process, each "
+                "starting only on Final Acceptance",
+            ).replace(
                 "30-day hypercare plan, and 90-day warranty process",
                 "30-calendar-day hypercare plan and 90-calendar-day warranty process, each "
                 "starting only on Final Acceptance",
@@ -924,6 +930,19 @@ def prune_irrelevant_citations(
     return candidate, removed
 
 
+def _live_pdf_text(document: dict[str, Any]) -> str:
+    """Render the candidate to a temporary PDF and extract its text deterministically."""
+    from pypdf import PdfReader
+
+    from ..export.sow_pdf import render_sow_pdf
+
+    with tempfile.TemporaryDirectory(prefix="scenario-b-live-") as temporary:
+        path = Path(temporary) / "scenario-b-live.pdf"
+        render_sow_pdf(SOWDocument.model_validate(document), path)
+        reader = PdfReader(str(path))
+        return "\n".join(page.extract_text() or "" for page in reader.pages)
+
+
 def validate_live_document(
     document: dict[str, Any], live_inputs: dict[str, Any]
 ) -> dict[str, Any]:
@@ -1010,7 +1029,14 @@ def validate_live_document(
         errors.append(f"SOW has {len(schedule_findings)} schedule-completeness finding(s)")
     semantic = semantic_verification_report(data, matrix, manifest)
     errors.extend(semantic.get("errors") or [])
-    consistency = scenario_b_consistency_findings(data, commercial)
+    pdf_text = _live_pdf_text(data) if owner_decisions_5_15(commercial) else None
+    consistency = scenario_b_consistency_findings(
+        data,
+        commercial,
+        blueprint_fixture=live_inputs.get("blueprint_fixture"),
+        manifest=manifest,
+        pdf_text=pdf_text,
+    )
     errors.extend(f"SOW consistency: {finding['description']}" for finding in consistency)
     headings = [
         {"number": str(entry["number"]), "heading": str(entry["heading"])}
@@ -1099,6 +1125,15 @@ def normalize_generated_document(
     commercial = live_inputs["commercial"]
     blueprint = live_inputs["blueprint"]
     manifest = live_inputs["manifest"]
+    blueprint_fixture = live_inputs.get("blueprint_fixture") or {}
+    candidate["blueprint_id"] = blueprint_fixture.get("id", candidate.get("blueprint_id"))
+    candidate["blueprint_version"] = blueprint_fixture.get(
+        "version", candidate.get("blueprint_version")
+    )
+    if candidate.get("blueprint_sha256") or owner_decisions_5_15(commercial):
+        candidate["blueprint_sha256"] = blueprint_fixture.get(
+            "sha256", candidate.get("blueprint_sha256")
+        )
     candidate["jurisdiction"] = "EU"
     candidate["governing_law"] = commercial["governing_law"]
     candidate["total_value_usd"] = commercial["total_value_usd"]
@@ -1406,6 +1441,8 @@ def candidate_acceptance(
     live_inputs: dict[str, Any],
     expected_changed_clauses: set[str],
     expected_changed_fields: set[str] | None = None,
+    earlier_findings: list[dict[str, Any]] | None = None,
+    pre_existing: dict[str, bool] | None = None,
 ) -> dict[str, Any]:
     """Apply the unchanged Candidate Acceptance rule to a repaired live candidate.
 
@@ -1413,6 +1450,8 @@ def candidate_acceptance(
     example the B8 P1 trigger and Schedule 2) to exact expected field changes.  It does not
     loosen the rule: any other changed field remains a material regression.
     """
+    from dataclasses import asdict
+
     from .scenario_b import sow_change_summary
 
     protected_terms_intact = bool(
@@ -1465,6 +1504,15 @@ def candidate_acceptance(
             ),
         },
         "change_summary": change_summary,
+        "finding_classification": [
+            asdict(item)
+            for item in classify_finding_origin(
+                previous=list(parent_audit.get("findings") or []),
+                current=list(candidate_audit.get("findings") or []),
+                earlier=list(earlier_findings or []),
+                pre_existing=pre_existing,
+            )
+        ],
         "candidate_acceptance_status": "ACCEPTED" if decision.accepted else "REJECTED",
     }
 

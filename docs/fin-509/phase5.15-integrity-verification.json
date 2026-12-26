@@ -1,0 +1,95 @@
+{
+  "all_historical_invariants_ok": true,
+  "budget_attempts": {
+    "attempt_count": 5,
+    "historical_attempt_rows_1_to_4_unchanged": true
+  },
+  "current_open_clarifications": [
+    "clar-11d9a3a2664814fe",
+    "clar-3de6027021e7a282"
+  ],
+  "database_writes": 0,
+  "external_writes": 0,
+  "generated_at_utc": "2026-12-26T13:04:03.571695+00:00",
+  "historical_audit_entries": {
+    "0001-audit-18f09d8a59c1638e": {
+      "files_unchanged": true,
+      "provenance_unchanged": true
+    },
+    "0002-audit-d08d8040e4a26621": {
+      "files_unchanged": true,
+      "provenance_unchanged": true
+    },
+    "0003-freeze-audit-5180ab6de428e31b": {
+      "files_unchanged": true,
+      "provenance_unchanged": true
+    },
+    "0004-audit-5180ab6de428e31b": {
+      "files_unchanged": true,
+      "provenance_unchanged": true
+    },
+    "0005-freeze-audit-462a27e9677a3d32": {
+      "files_unchanged": true,
+      "provenance_unchanged": true
+    },
+    "0006-audit-462a27e9677a3d32": {
+      "files_unchanged": true,
+      "provenance_unchanged": true
+    }
+  },
+  "historical_clarification_rows": {
+    "clar-0a9e8c33df3a3d3a": {
+      "status": "answered",
+      "unchanged": true
+    },
+    "clar-1d7b82796dc99df0": {
+      "status": "answered",
+      "unchanged": true
+    },
+    "clar-6f79f88e3d6cff7f": {
+      "status": "answered",
+      "unchanged": true
+    },
+    "clar-72bf433070f21ce2": {
+      "status": "answered",
+      "unchanged": true
+    },
+    "clar-82eaaedfe3a0552c": {
+      "status": "answered",
+      "unchanged": true
+    }
+  },
+  "historical_scenario_b_revisions": {
+    "1": {
+      "status": "audited",
+      "unchanged": true
+    },
+    "2": {
+      "status": "rejected",
+      "unchanged": true
+    },
+    "3": {
+      "status": "rejected",
+      "unchanged": true
+    },
+    "4": {
+      "status": "rejected",
+      "unchanged": true
+    }
+  },
+  "phase": "5.15D",
+  "scenario_a_files": {
+    "data/artifacts/run-0627ffc6a2ac/backlog.json": true,
+    "data/artifacts/run-0627ffc6a2ac/backlog.md": true,
+    "data/artifacts/run-0627ffc6a2ac/jira_backlog.csv": true,
+    "data/artifacts/run-0627ffc6a2ac/negotiation_playbook.json": true,
+    "data/artifacts/run-0627ffc6a2ac/negotiation_playbook.md": true,
+    "data/artifacts/run-0627ffc6a2ac/quality_audit.md": true,
+    "data/artifacts/run-0627ffc6a2ac/revision_0_to_1.md": true,
+    "data/artifacts/run-0627ffc6a2ac/run_report.json": true,
+    "data/artifacts/run-0627ffc6a2ac/statement_of_work.md": true,
+    "data/artifacts/run-0627ffc6a2ac/statement_of_work.pdf": true,
+    "data/clarifications.db": true,
+    "data/runs.db": true
+  }
+}

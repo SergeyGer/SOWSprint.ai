@@ -1,0 +1,196 @@
+{
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "scenario_family": "B",
+  "scenario_kind": "positive_complete_synthetic_workflow",
+  "synthetic": true,
+  "label": "SYNTHETIC TEST FIXTURE — SCENARIO B POSITIVE / COMPLETE SELF-CONTAINED WORKFLOW",
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+  "synthetic_disclaimer": "This is an offline test fixture. It is not a real customer requirement, not a real procurement, not legal advice, and not an approval.",
+  "requirement_scope": {
+    "title": "Synthetic Customer Operations Platform — Scenario B",
+    "client_name": "SYNTHETIC TEST CUSTOMER GmbH — NOT A REAL CUSTOMER",
+    "vendor_name": "SYNTHETIC TEST VENDOR — SOWSprint Demo",
+    "business_goal": "Stand up a synthetic customer-operations case-management platform with evidence-linked documents and a TEST ONLY Jira/Notion delivery-workspace plan.",
+    "problem_statement": "The synthetic customer needs a deterministic, auditable positive scenario that exercises intake, assignment, SLA tracking, controlled document generation, and a test-only integration plan without real customer data or external writes.",
+    "deliverables": [
+      "A fixed four-milestone delivery Blueprint with epics, stories, acceptance criteria, dependencies, story points, NFRs, and Definition of Done.",
+      "A synthetic case-management application covering intake, assignment, SLA tracking, template versioning, and evidence-linked PDF generation.",
+      "A complete SOW dataset with agreed commercial terms, six payments, pro-rata termination rules, a 90-day warranty, a liability cap, and German law.",
+      "A TEST ONLY Jira and Notion dry-run payload plan with validation output and no external writes.",
+      "A deterministic audit/acceptance trail and an approval-binding expectation for the exact final revision."
+    ],
+    "out_of_scope": [
+      "Any real customer, supplier, data subject, or personal data.",
+      "Production Jira, Notion, or identity-provider configuration.",
+      "Live LLM generation, paid provider calls, or real API writes.",
+      "Real legal advice, real approvals, real signatures, or real payments.",
+      "Production availability targets beyond the synthetic test window."
+    ],
+    "constraints": [
+      "Offline-only validation; no network calls.",
+      "All confirmations must be marked as synthetic test fixtures.",
+      "The Blueprint is fixed before the workflow starts and must not drift.",
+      "Commercial totals, payment percentages, warranty, liability cap, and pro-rata rules are fixed protected terms."
+    ],
+    "integrations": [
+      "Synthetic Jira TEST ONLY project placeholder (no real project).",
+      "Synthetic Notion TEST ONLY parent-page placeholder (no real page).",
+      "Synthetic identity provider for test users only.",
+      "Synthetic evidence corpus with labelled chunk ids and a semantic support matrix."
+    ],
+    "target_users": [
+      "Synthetic operations administrator",
+      "Synthetic case worker",
+      "Synthetic compliance lead",
+      "Synthetic DPO persona",
+      "Synthetic delivery lead"
+    ],
+    "success_metrics": [
+      "All 13 stories have testable Given/When/Then acceptance criteria.",
+      "The final candidate passes blueprint conformance, schedule completeness, commercial consistency, PDF consistency, and the deterministic mock audit.",
+      "The final candidate is accepted by the existing Candidate Acceptance function after removing one specific defect.",
+      "No high or critical finding remains in the final audit.",
+      "The dry-run plan validates with zero external calls.",
+      "No approval is recorded automatically; the exact-revision approval remains pending a real human decision."
+    ],
+    "assumptions": [
+      "The scenario is a test fixture, not a real procurement.",
+      "The fixed Blueprint and commercial terms are synthetic baselines.",
+      "The synthetic evidence and confirmations are sufficient for the offline demonstration only.",
+      "A later owner decision is required before any live generation or real Jira/Notion test-environment creation."
+    ],
+    "risks": [
+      "A reader could mistake a synthetic confirmation for a real approval; every artifact therefore carries the synthetic marker and explicit non-real flags.",
+      "A mock audit must never be mistaken for a real Critic call; it carries a MOCK AUDIT label and zero-call counters.",
+      "The deterministic PDF check can be sensitive to unrendered schedule fields; the fixture schedules contain only fields the existing renderer emits."
+    ],
+    "compliance_flags": [
+      "GDPR",
+      "German Works Council Constitution Act (BetrVG) section 87(1)(6)",
+      "Data protection by design",
+      "Synthetic test data only"
+    ],
+    "jurisdiction": "EU",
+    "timeline_weeks": 16,
+    "budget_range": "USD 480,000 fixed price — synthetic test fixture, not a real budget",
+    "team_size": 8,
+    "status": "COMPLETE",
+    "confidence": 1.0,
+    "clarifying_questions": [],
+    "missing_variables": [],
+    "detected_signals": {
+      "scenario": [
+        "scenario-b",
+        "pre-fixed-blueprint"
+      ]
+    },
+    "revision": 0
+  },
+  "requirements": [
+    {
+      "id": "REQ-B-01",
+      "type": "functional",
+      "priority": "Must",
+      "statement": "Provide synthetic identity, role-based access, an immutable audit-event backbone, and a reproducible offline test environment.",
+      "acceptance_criteria": [
+        "Synthetic test users can sign in and are restricted by role.",
+        "Every relevant case or document action creates an ordered audit event.",
+        "CI runs lint, unit, and synthetic smoke checks without live credentials."
+      ],
+      "mapped_stories": [
+        "SOWB-1",
+        "SOWB-2",
+        "SOWB-3"
+      ],
+      "verification": "Story acceptance criteria and automated synthetic smoke tests."
+    },
+    {
+      "id": "REQ-B-02",
+      "type": "functional",
+      "priority": "Must",
+      "statement": "Support synthetic case intake and validation, assignment to eligible test users, and SLA clocks with pause/resume handling.",
+      "acceptance_criteria": [
+        "Invalid synthetic case payloads are rejected with clear errors.",
+        "Assignment changes status and records an audit event.",
+        "SLA due dates and alerts are deterministic under the test calendar."
+      ],
+      "mapped_stories": [
+        "SOWB-4",
+        "SOWB-5",
+        "SOWB-6"
+      ],
+      "verification": "Story acceptance criteria and deterministic synthetic test cases."
+    },
+    {
+      "id": "REQ-B-03",
+      "type": "functional",
+      "priority": "Must",
+      "statement": "Provide template versioning, evidence-linked PDF generation, and a TEST ONLY Jira/Notion payload adapter that validates before any external write.",
+      "acceptance_criteria": [
+        "Template versions are immutable after publication.",
+        "The generated PDF contains every supplied synthetic clause and citation.",
+        "The integration plan validates in dry-run mode with zero external writes."
+      ],
+      "mapped_stories": [
+        "SOWB-7",
+        "SOWB-8",
+        "SOWB-9"
+      ],
+      "verification": "Story acceptance criteria, PDF consistency check, and plan preview."
+    },
+    {
+      "id": "REQ-B-04",
+      "type": "compliance",
+      "priority": "Must",
+      "statement": "Apply synthetic data minimisation, retention, DPO consultation fixtures, and a clearly labelled synthetic Works Council consultation record.",
+      "acceptance_criteria": [
+        "No real personal data is used and retention is test-only.",
+        "Every compliance confirmation is marked as a synthetic test fixture.",
+        "No synthetic confirmation is presented as a real legal opinion or approval."
+      ],
+      "mapped_stories": [
+        "SOWB-9",
+        "SOWB-10",
+        "SOWB-11"
+      ],
+      "verification": "Evidence-manifest labels and synthetic-confirmation flags."
+    },
+    {
+      "id": "REQ-B-05",
+      "type": "non_functional",
+      "priority": "Must",
+      "statement": "Meet the synthetic test profile for availability, API latency, security hardening, accessibility, observability, and audit retention.",
+      "acceptance_criteria": [
+        "The synthetic test profile reports at least 99.0% availability.",
+        "p95 API latency is at most 400 ms for the synthetic test profile.",
+        "No critical vulnerability or secret is present, and synthetic traces carry ids."
+      ],
+      "mapped_stories": [
+        "SOWB-3",
+        "SOWB-12"
+      ],
+      "verification": "Story acceptance criteria and synthetic non-functional checks."
+    },
+    {
+      "id": "REQ-B-06",
+      "type": "functional",
+      "priority": "Must",
+      "statement": "Deliver an acceptance pack, cutover plan, 30-day hypercare plan, and 90-day warranty process with a clear TEST ONLY notice.",
+      "acceptance_criteria": [
+        "The acceptance pack contains test results, open risks, and synthetic confirmation statuses.",
+        "Hypercare starts on the Acceptance Date and the 90-day warranty is documented.",
+        "The pack states that no real approval or external write has occurred."
+      ],
+      "mapped_stories": [
+        "SOWB-13"
+      ],
+      "verification": "Story acceptance criteria and SOW structured fields."
+    }
+  ],
+  "open_questions": [],
+  "clarification_rounds": 0,
+  "pre_fixed_blueprint_id": "SOWB-BLUEPRINT-001",
+  "pre_fixed_blueprint_version": "1.0.0",
+  "commercial_terms_file": "commercial-terms.json",
+  "evidence_manifest_file": "synthetic-evidence-sources.json"
+}

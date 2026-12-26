@@ -1,0 +1,17 @@
+SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL
+
+# Synthetic Compliance Lead Review Record
+
+This is a fabricated offline test fixture. It records no advice from a real professional, no real approval, and no real organisation. Do not use it as a legal opinion or as evidence of a real consultation.
+
+## SYN-COMPLIANCE-01-C1
+
+The synthetic Compliance Lead checks that every output is labelled TEST ONLY, that audit events exist, and that no production data is used.
+
+## SYN-COMPLIANCE-01-C2
+
+The synthetic compliance review uses the evidence manifest, reviews the synthetic evidence before final acceptance, and records the test-only acceptance position without claiming a real approval. Every substantive clause must be supported only by synthetic evidence from the manifest. Every confirmation is a synthetic test fixture, not a real legal opinion or approval.
+
+## Fixture status
+
+SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL — offline demonstration only.

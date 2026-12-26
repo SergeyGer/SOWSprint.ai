@@ -67,6 +67,8 @@ credentials.json
 data/artifacts/
 data/*.sqlite
 data/*.db
+# Phase 5.15C isolated synthetic Workspace copy (never the real Scenario B store)
+data/workspace-5.15c/
 *.log
 
 # Chainlit runtime cache

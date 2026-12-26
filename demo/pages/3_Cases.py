@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "demo"))
 from navigation import render_sidebar  # noqa: E402
 
 from sowsprint.demo_data import PEOPLE, WORKSPACE, case_summaries  # noqa: E402
+from sowsprint.demo_data import REVIEWER as DEMO_REVIEWER  # noqa: E402
 
 st.set_page_config(page_title="SOWSprint.ai — Cases", layout="wide")
 render_sidebar("Cases")
@@ -56,7 +57,7 @@ for row in rows:
         continue
     if status_filter in ("Awaiting review", "Review complete") and row["status"] != status_filter:
         continue
-    if assigned and row["assigned_to"] != "Maya Chen":
+    if assigned and row["assigned_to"] != DEMO_REVIEWER:
         continue
     filtered.append(row)
 

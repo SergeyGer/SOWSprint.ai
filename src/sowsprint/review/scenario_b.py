@@ -119,10 +119,20 @@ SCENARIO_B_CONSISTENCY_CHECKS = [
     "executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
     "structured B8 P1 earning conditions and final termination reconciliation",
     "structured B9 retention periods, Severity 1 classification and precedence ranking",
+    "B10 P1 exact trigger without a separate offline demonstration and P1/P6 trigger clarity",
+    "B11 Supplier final-reconciliation deadline and dependent earlier-of refund deadline",
+    "B12 isolated synthetic SOWB-13 simulation without starting Hypercare or Warranty",
     "no monetary service credits and no separate monthly run fee",
     "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
     "intermediate milestone acceptance starts neither period",
     "final payment bound to Final Acceptance without circularity",
+    "no circular dependency among milestone acceptance, Final Acceptance, Hypercare, Warranty "
+    "and payment triggers",
+    "payment terms identical across Clause 4, structured fields, the SOW payment schedule and "
+    "Schedule 2",
+    "deadlines defined for obligations on which payment or refund duties depend",
+    "no recurrence of previously resolved Revision 1-4 defects",
+    "Blueprint, SOW, Schedule 1-2, evidence and rendered PDF are consistent",
     "rendered PDF contains the synchronised text and both schedules",
 ]
 
@@ -630,7 +640,7 @@ def validate_commercial_terms(
         commercial.get("warranty_start") == "Final Acceptance",
         "warranty must start on Final Acceptance",
     )
-    errors.extend(validate_commercial_record(commercial))
+    errors.extend(validate_commercial_record(commercial, require_current=True))
     errors.extend(validate_commercial_text_fields(commercial))
     governing_law = str(commercial.get("governing_law") or "")
     _record_error(
@@ -1239,9 +1249,14 @@ def semantic_verification_report(
 
 
 def scenario_b_consistency_findings(
-    document: dict[str, Any], commercial: dict[str, Any]
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    *,
+    blueprint_fixture: dict[str, Any] | None = None,
+    manifest: dict[str, Any] | None = None,
+    pdf_text: str | None = None,
 ) -> list[dict[str, str]]:
-    """Deterministic B2/B3/B4/B7/B8/B9 checks for a Scenario B SOW.
+    """Deterministic B2/B3/B4/B7/B8/B9/B10-B12 checks for a Scenario B SOW.
 
     The commercial parameters are the source of truth.  Requirements are checked by their
     structured meaning (amount, object, polarity, event ordering) rather than by one exact
@@ -1257,7 +1272,13 @@ def scenario_b_consistency_findings(
             "description": finding["description"],
             "remediation": finding["remediation"],
         }
-        for finding in _structured_consistency_findings(document, commercial)
+        for finding in _structured_consistency_findings(
+            document,
+            commercial,
+            blueprint_fixture=blueprint_fixture,
+            manifest=manifest,
+            pdf_text=pdf_text,
+        )
     ]
 
 

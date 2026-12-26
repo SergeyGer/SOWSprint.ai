@@ -1,6 +1,6 @@
 SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL
 
-# Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B9
+# Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B12
 
 This is a fabricated offline test fixture. It records no advice from a real professional, no real approval, and no real organisation. Do not use it as a legal opinion or as evidence of a real consultation.
 
@@ -18,7 +18,7 @@ B9 remaining points: synthetic test data is deleted 90 calendar days after Final
 
 ## SYN-COMMERCIAL-VARIATION-01-C4
 
-The B7 to B9 commercial decisions are recorded under the Clause 7 procedure as a synthetic written variation for the offline demonstration. The record is fabricated, is not a real variation, and contains no real signature, no real approval and no real legal opinion.
+The B7 to B9 commercial decisions are recorded under the Clause 7 procedure as a synthetic written variation for the offline demonstration. Phase 5.15A owner decisions B10 to B12 are recorded in the Phase 5.15A owner-decision record and applied in Revision 5: B10 confirms the P1 kick-off and initial Blueprint earning conditions with no separate offline demonstration; B11 sets the final-reconciliation and dependent refund deadlines; B12 permits an isolated controlled synthetic simulation for the SOWB-13 visibility criterion without starting actual Hypercare or Warranty. The records are fabricated, are not real variations, and contain no real signature, no real approval and no real legal opinion.
 
 ## Fixture status
 

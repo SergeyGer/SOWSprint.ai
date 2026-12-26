@@ -1,0 +1,554 @@
+{
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "synthetic": true,
+  "label": "SYNTHETIC TEST FIXTURE — EXPECTED REVISION / AUDIT / ACCEPTANCE TRAIL — MOCK AUDIT",
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+  "mock_audit": true,
+  "mock_audit_label": "MOCK AUDIT — OFFLINE SCRIPTED CRITIC; NOT A REAL CRITIC CALL OR REAL AUDIT VERDICT",
+  "mock_disclaimer": "This trail demonstrates the deterministic checks and Candidate Acceptance offline. The Critic step is a labelled scripted mock, not a real model audit. A real audit and a real human Workspace approval are still required before any controlled live generation or external write.",
+  "run_id": "run-scenario-b-synthetic-001",
+  "review_id": "run-scenario-b-synthetic-001",
+  "live_llm_calls": 0,
+  "paid_llm_calls": 0,
+  "network_calls": 0,
+  "revisions": [
+    {
+      "revision_number": 1,
+      "document_revision_field": 0,
+      "artifact_file": "sow-revision-1-parent.json",
+      "document_sha256": "3cf851eb56b2b34cfdde8e08ec22fa993390d8ef87cf98288d75867e8f87d9d8",
+      "audit_time_snapshot": {
+        "digest": "fadbae627fbacdf415e2d771ece8c72ca6a6319c9fd088c10cb49e55142b3ae0",
+        "short": "fadbae627fba",
+        "version": 1,
+        "audit_id": "audit-scenario-b-rev1-mock-001",
+        "plan_hash": "621d51202f38",
+        "destinations": []
+      },
+      "deterministic_checks": {
+        "blueprint_conformance": {
+          "name": "blueprint_conformance",
+          "status": "completed",
+          "findings": [
+            {
+              "category": "scope_drift",
+              "severity": "high",
+              "location": "milestones",
+              "description": "The approved blueprint defines 4 milestone(s) (M1, M2, M3, M4), but the document references M5, which do not exist in the blueprint.",
+              "remediation": "Remove every reference to M5 and map the affected obligations to the defined milestones M1, M2, M3, M4."
+            }
+          ],
+          "added": 1,
+          "error": ""
+        },
+        "schedule_completeness": {
+          "name": "schedule_completeness",
+          "status": "completed",
+          "findings": [],
+          "added": 0,
+          "error": ""
+        },
+        "findings_count": 1,
+        "errors": [],
+        "commercial_contradictions": [],
+        "attached_schedules": [
+          "Schedule 1",
+          "Schedule 2"
+        ],
+        "missing_schedules": [],
+        "grounding_ratio": 1.0
+      },
+      "audit": {
+        "passed": false,
+        "quality_score": 0.7,
+        "hallucination_score": 0.0,
+        "grounding_ratio": 1.0,
+        "summary": "MOCK AUDIT — OFFLINE SCRIPTED CRITIC; NOT A REAL CRITIC CALL OR REAL AUDIT VERDICT: raw scripted judge returned passed=true with zero findings. No provider call was made. Deterministic checks added 1 finding(s); final offline verdict is FAIL.",
+        "findings": [
+          {
+            "category": "scope_drift",
+            "severity": "high",
+            "location": "milestones",
+            "description": "The approved blueprint defines 4 milestone(s) (M1, M2, M3, M4), but the document references M5, which do not exist in the blueprint.",
+            "evidence": "Deterministic check against the approved Blueprint.",
+            "remediation": "Remove every reference to M5 and map the affected obligations to the defined milestones M1, M2, M3, M4.",
+            "target_node": "legal"
+          }
+        ],
+        "degraded": false,
+        "degradation_reason": "",
+        "dismissed": [],
+        "raw_quality_score": 0.95,
+        "measured_grounding": 1.0,
+        "judge_grounding_estimate": 0.95,
+        "checked_clauses": 12,
+        "unsupported_citations": [],
+        "repair_instructions": [],
+        "attempt": 0,
+        "audit_status": "FAIL",
+        "audit_status_reason": "all mandatory checks completed; active findings remain",
+        "audit_error": "",
+        "findings_complete": true,
+        "audit_identifiers": {
+          "run_id": "run-scenario-b-synthetic-001",
+          "session_id": "run-scenario-b-synthetic-001",
+          "revision": 1,
+          "audit_id": "audit-scenario-b-rev1-mock-001",
+          "snapshot_hash": "fadbae627fbacdf415e2d771ece8c72ca6a6319c9fd088c10cb49e55142b3ae0",
+          "model": "offline-scripted-mock-critic",
+          "provider": "offline-scripted",
+          "configured_provider": "mock",
+          "used_provider": "offline-scripted",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0
+        },
+        "audit_trace": {
+          "mock": true,
+          "mock_label": "MOCK AUDIT — OFFLINE SCRIPTED CRITIC; NOT A REAL CRITIC CALL OR REAL AUDIT VERDICT",
+          "audit_mode": "offline_scripted_mock_critic",
+          "note": "Offline demonstration only. This is not a provider call, not a real Critic verdict, and not persisted to a production run store by this module.",
+          "provider_calls": 0,
+          "paid_llm_calls": 0,
+          "network_calls": 0,
+          "raw_structured_response": {
+            "passed": true,
+            "quality_score": 0.95,
+            "summary": "MOCK AUDIT — OFFLINE SCRIPTED CRITIC; NOT A REAL CRITIC CALL OR REAL AUDIT VERDICT: raw scripted judge returned passed=true with zero findings. No provider call was made.",
+            "findings": [],
+            "mock": true,
+            "mock_label": "MOCK AUDIT — OFFLINE SCRIPTED CRITIC; NOT A REAL CRITIC CALL OR REAL AUDIT VERDICT"
+          },
+          "normalization": {
+            "changed": 0,
+            "error": "",
+            "moved_locations": []
+          },
+          "calibration": {
+            "judge_findings": 0,
+            "judge_blocking": 0,
+            "judge_quality_score": 0.95,
+            "judge_grounding_estimate": 0.95,
+            "findings_after_calibration": 1,
+            "blocking_after_calibration": 1,
+            "dismissed": 0,
+            "measured_grounding": 1.0,
+            "final_findings": 1,
+            "final_blocking": 1,
+            "final_quality_score": 0.7,
+            "verdict_before_status_gate": false,
+            "severity_rules_version": "scenario-b-offline-mock",
+            "source": "offline_scripted_mock_critic",
+            "mock": true
+          },
+          "deterministic_checks": [
+            {
+              "name": "blueprint_conformance",
+              "status": "completed",
+              "findings": [
+                {
+                  "category": "scope_drift",
+                  "severity": "high",
+                  "location": "milestones",
+                  "description": "The approved blueprint defines 4 milestone(s) (M1, M2, M3, M4), but the document references M5, which do not exist in the blueprint.",
+                  "remediation": "Remove every reference to M5 and map the affected obligations to the defined milestones M1, M2, M3, M4."
+                }
+              ],
+              "added": 1,
+              "error": ""
+            },
+            {
+              "name": "schedule_completeness",
+              "status": "completed",
+              "findings": [],
+              "added": 0,
+              "error": ""
+            }
+          ],
+          "mandatory_checks_complete": true,
+          "errors": [],
+          "identifiers": {
+            "run_id": "run-scenario-b-synthetic-001",
+            "session_id": "run-scenario-b-synthetic-001",
+            "revision": 1,
+            "audit_id": "audit-scenario-b-rev1-mock-001",
+            "snapshot_hash": "fadbae627fbacdf415e2d771ece8c72ca6a6319c9fd088c10cb49e55142b3ae0",
+            "model": "offline-scripted-mock-critic",
+            "provider": "offline-scripted",
+            "configured_provider": "mock",
+            "used_provider": "offline-scripted",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "candidate_acceptance": null,
+        "audit_execution_status": "PASS",
+        "document_quality_status": "FAIL",
+        "candidate_acceptance_status": "NOT_EVALUATED",
+        "human_approval_status": "NOT_REQUESTED",
+        "publication_eligibility": "NOT_ELIGIBLE",
+        "raw_audit_verdict": {
+          "passed": true,
+          "quality_score": 0.95,
+          "findings_count": 0,
+          "blocking_findings": 0,
+          "source": "raw_structured_response"
+        },
+        "calibration_record": {
+          "judge_findings": 0,
+          "judge_blocking": 0,
+          "judge_quality_score": 0.95,
+          "judge_grounding_estimate": 0.95,
+          "findings_after_calibration": 1,
+          "blocking_after_calibration": 1,
+          "dismissed": 0,
+          "measured_grounding": 1.0,
+          "final_findings": 1,
+          "final_blocking": 1,
+          "final_quality_score": 0.7,
+          "verdict_before_status_gate": false,
+          "severity_rules_version": "scenario-b-offline-mock",
+          "source": "offline_scripted_mock_critic",
+          "mock": true
+        },
+        "final_audit_verdict": {
+          "passed": false,
+          "quality_score": 0.7,
+          "findings_count": 1,
+          "audit_execution_status": "PASS",
+          "document_quality_status": "FAIL"
+        }
+      },
+      "statuses": {
+        "audit_execution_status": "PASS",
+        "document_quality_status": "FAIL",
+        "candidate_acceptance_status": "NOT_EVALUATED",
+        "human_approval_status": "NOT_REQUESTED",
+        "publication_eligibility": "NOT_ELIGIBLE"
+      },
+      "candidate_acceptance": {
+        "status": "NOT_EVALUATED",
+        "reason": "The initial draft is the parent, not a repair candidate."
+      }
+    },
+    {
+      "revision_number": 2,
+      "document_revision_field": 1,
+      "artifact_file": "sow-revision-2-candidate.json",
+      "document_sha256": "ce9bdd436aa0b386ad7f8144f931c5a6fa64e3415b146dde0581dad4ba043b02",
+      "audit_time_snapshot": {
+        "digest": "790ce12a49332d1b7dd1f46c8dfe462d431c4ec472b54c9d52f93ae66644068e",
+        "short": "790ce12a4933",
+        "version": 2,
+        "audit_id": "audit-scenario-b-rev2-mock-001",
+        "plan_hash": "621d51202f38",
+        "destinations": []
+      },
+      "approval_time_snapshot": {
+        "digest": "eb287231fe07c58bca2f81461dfed7764312d0aac50e85e594d1a485f86f49e2",
+        "short": "eb287231fe07",
+        "version": 2,
+        "audit_id": "audit-scenario-b-rev2-mock-001",
+        "plan_hash": "b3aaf9dd82ef",
+        "destinations": [
+          "jira",
+          "notion"
+        ]
+      },
+      "same_document_at_approval": true,
+      "plan_added_at_approval": true,
+      "deterministic_checks": {
+        "blueprint_conformance": {
+          "name": "blueprint_conformance",
+          "status": "completed",
+          "findings": [],
+          "added": 0,
+          "error": ""
+        },
+        "schedule_completeness": {
+          "name": "schedule_completeness",
+          "status": "completed",
+          "findings": [],
+          "added": 0,
+          "error": ""
+        },
+        "findings_count": 0,
+        "errors": [],
+        "commercial_contradictions": [],
+        "attached_schedules": [
+          "Schedule 1",
+          "Schedule 2"
+        ],
+        "missing_schedules": [],
+        "grounding_ratio": 1.0
+      },
+      "change_summary": {
+        "changed_fields": [],
+        "expected_changed_fields": [],
+        "unexpected_changed_fields": [],
+        "added_clauses": [],
+        "removed_clauses": [],
+        "changed_clause_numbers": [
+          "3"
+        ],
+        "clause_order_changed": false,
+        "expected_changed_clause_numbers": [
+          "3"
+        ],
+        "unexpected_changed_clause_numbers": [],
+        "material_regression": false,
+        "payment_schedule_identical": true,
+        "acceptance_process_identical": true,
+        "total_value_identical": true,
+        "schedules_identical": true
+      },
+      "audit": {
+        "passed": true,
+        "quality_score": 1.0,
+        "hallucination_score": 0.0,
+        "grounding_ratio": 1.0,
+        "summary": "MOCK AUDIT — OFFLINE SCRIPTED CRITIC; NOT A REAL CRITIC CALL OR REAL AUDIT VERDICT: raw scripted judge returned passed=true with zero findings. No provider call was made. Deterministic checks added no findings; final offline verdict is PASS in this mock only. A real Critic audit is still required.",
+        "findings": [],
+        "degraded": false,
+        "degradation_reason": "",
+        "dismissed": [],
+        "raw_quality_score": 0.95,
+        "measured_grounding": 1.0,
+        "judge_grounding_estimate": 0.95,
+        "checked_clauses": 12,
+        "unsupported_citations": [],
+        "repair_instructions": [],
+        "attempt": 0,
+        "audit_status": "PASS",
+        "audit_status_reason": "all mandatory checks completed; agreed thresholds met; no active findings",
+        "audit_error": "",
+        "findings_complete": true,
+        "audit_identifiers": {
+          "run_id": "run-scenario-b-synthetic-001",
+          "session_id": "run-scenario-b-synthetic-001",
+          "revision": 2,
+          "audit_id": "audit-scenario-b-rev2-mock-001",
+          "snapshot_hash": "790ce12a49332d1b7dd1f46c8dfe462d431c4ec472b54c9d52f93ae66644068e",
+          "model": "offline-scripted-mock-critic",
+          "provider": "offline-scripted",
+          "configured_provider": "mock",
+          "used_provider": "offline-scripted",
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0.0
+        },
+        "audit_trace": {
+          "mock": true,
+          "mock_label": "MOCK AUDIT — OFFLINE SCRIPTED CRITIC; NOT A REAL CRITIC CALL OR REAL AUDIT VERDICT",
+          "audit_mode": "offline_scripted_mock_critic",
+          "note": "Offline demonstration only. This is not a provider call, not a real Critic verdict, and not persisted to a production run store by this module.",
+          "provider_calls": 0,
+          "paid_llm_calls": 0,
+          "network_calls": 0,
+          "raw_structured_response": {
+            "passed": true,
+            "quality_score": 0.95,
+            "summary": "MOCK AUDIT — OFFLINE SCRIPTED CRITIC; NOT A REAL CRITIC CALL OR REAL AUDIT VERDICT: raw scripted judge returned passed=true with zero findings. No provider call was made.",
+            "findings": [],
+            "mock": true,
+            "mock_label": "MOCK AUDIT — OFFLINE SCRIPTED CRITIC; NOT A REAL CRITIC CALL OR REAL AUDIT VERDICT"
+          },
+          "normalization": {
+            "changed": 0,
+            "error": "",
+            "moved_locations": []
+          },
+          "calibration": {
+            "judge_findings": 0,
+            "judge_blocking": 0,
+            "judge_quality_score": 0.95,
+            "judge_grounding_estimate": 0.95,
+            "findings_after_calibration": 0,
+            "blocking_after_calibration": 0,
+            "dismissed": 0,
+            "measured_grounding": 1.0,
+            "final_findings": 0,
+            "final_blocking": 0,
+            "final_quality_score": 1.0,
+            "verdict_before_status_gate": true,
+            "severity_rules_version": "scenario-b-offline-mock",
+            "source": "offline_scripted_mock_critic",
+            "mock": true
+          },
+          "deterministic_checks": [
+            {
+              "name": "blueprint_conformance",
+              "status": "completed",
+              "findings": [],
+              "added": 0,
+              "error": ""
+            },
+            {
+              "name": "schedule_completeness",
+              "status": "completed",
+              "findings": [],
+              "added": 0,
+              "error": ""
+            }
+          ],
+          "mandatory_checks_complete": true,
+          "errors": [],
+          "identifiers": {
+            "run_id": "run-scenario-b-synthetic-001",
+            "session_id": "run-scenario-b-synthetic-001",
+            "revision": 2,
+            "audit_id": "audit-scenario-b-rev2-mock-001",
+            "snapshot_hash": "790ce12a49332d1b7dd1f46c8dfe462d431c4ec472b54c9d52f93ae66644068e",
+            "model": "offline-scripted-mock-critic",
+            "provider": "offline-scripted",
+            "configured_provider": "mock",
+            "used_provider": "offline-scripted",
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "cost_usd": 0.0
+          }
+        },
+        "candidate_acceptance": {
+          "accepted": true,
+          "reason": "removed 1 specific defect(s); no new blockers",
+          "removed": [
+            "milestones :: The approved blueprint defines 4 milestone(s) (M1, M2, M3, M4), but the document references M5, which do not exist in the blueprint."
+          ],
+          "persisting": [],
+          "new_findings": [],
+          "new_blockers": [],
+          "fresh_audit_complete": true,
+          "audit_passed": true,
+          "protected_terms_intact": true,
+          "material_regression": false,
+          "commercial_terms_intact": true,
+          "candidate_acceptance_status": "ACCEPTED"
+        },
+        "audit_execution_status": "PASS",
+        "document_quality_status": "PASS",
+        "candidate_acceptance_status": "ACCEPTED",
+        "human_approval_status": "NOT_REQUESTED",
+        "publication_eligibility": "NOT_ELIGIBLE",
+        "raw_audit_verdict": {
+          "passed": true,
+          "quality_score": 0.95,
+          "findings_count": 0,
+          "blocking_findings": 0,
+          "source": "raw_structured_response"
+        },
+        "calibration_record": {
+          "judge_findings": 0,
+          "judge_blocking": 0,
+          "judge_quality_score": 0.95,
+          "judge_grounding_estimate": 0.95,
+          "findings_after_calibration": 0,
+          "blocking_after_calibration": 0,
+          "dismissed": 0,
+          "measured_grounding": 1.0,
+          "final_findings": 0,
+          "final_blocking": 0,
+          "final_quality_score": 1.0,
+          "verdict_before_status_gate": true,
+          "severity_rules_version": "scenario-b-offline-mock",
+          "source": "offline_scripted_mock_critic",
+          "mock": true
+        },
+        "final_audit_verdict": {
+          "passed": true,
+          "quality_score": 1.0,
+          "findings_count": 0,
+          "audit_execution_status": "PASS",
+          "document_quality_status": "PASS"
+        }
+      },
+      "statuses": {
+        "audit_execution_status": "PASS",
+        "document_quality_status": "PASS",
+        "candidate_acceptance_status": "ACCEPTED",
+        "human_approval_status": "NOT_REQUESTED",
+        "publication_eligibility": "NOT_ELIGIBLE"
+      },
+      "candidate_acceptance": {
+        "accepted": true,
+        "reason": "removed 1 specific defect(s); no new blockers",
+        "removed": [
+          "milestones :: The approved blueprint defines 4 milestone(s) (M1, M2, M3, M4), but the document references M5, which do not exist in the blueprint."
+        ],
+        "persisting": [],
+        "new_findings": [],
+        "new_blockers": [],
+        "fresh_audit_complete": true,
+        "audit_passed": true,
+        "protected_terms_intact": true,
+        "material_regression": false,
+        "commercial_terms_intact": true,
+        "candidate_acceptance_status": "ACCEPTED"
+      }
+    }
+  ],
+  "commercial_integrity": {
+    "intact": true,
+    "locked_status": "intact",
+    "changed_locked_clauses": [],
+    "payment_schedule_intact": true,
+    "total_value_intact": true,
+    "acceptance_process_intact": true,
+    "changed_commercial_clauses": [],
+    "contradictions": [],
+    "commercial_clause_numbers": [
+      "10",
+      "12",
+      "14",
+      "15",
+      "2",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ]
+  },
+  "approval": {
+    "scenario_id": "scenario-b-positive-complete-v1",
+    "synthetic": true,
+    "label": "SYNTHETIC TEST FIXTURE — APPROVAL-BINDING EXPECTATION — NO REAL APPROVAL RECORDED",
+    "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+    "review_id": "run-scenario-b-synthetic-001",
+    "revision_number": 2,
+    "document_revision_field": 1,
+    "document_sha256": "ce9bdd436aa0b386ad7f8144f931c5a6fa64e3415b146dde0581dad4ba043b02",
+    "snapshot": {
+      "digest": "eb287231fe07c58bca2f81461dfed7764312d0aac50e85e594d1a485f86f49e2",
+      "short": "eb287231fe07",
+      "version": 2,
+      "audit_id": "audit-scenario-b-rev2-mock-001",
+      "plan_hash": "b3aaf9dd82ef",
+      "destinations": [
+        "jira",
+        "notion"
+      ]
+    },
+    "approval_revision": "eb287231fe07c58bca2f81461dfed7764312d0aac50e85e594d1a485f86f49e2",
+    "audit_id": "audit-scenario-b-rev2-mock-001",
+    "approval_status": "PENDING_REAL_HUMAN_APPROVAL",
+    "approval_recorded": false,
+    "recorded_approvals": [],
+    "real_human_approval_required": true,
+    "not_auto_approved": true,
+    "binding_rule": "A real reviewer records approval in the Workspace against this exact snapshot digest. Any edit, plan change, or destination change produces a different digest and makes the approval stale. A passing audit alone does not approve or publish.",
+    "workspace_flow": {
+      "author_cannot_approve": true,
+      "review_decisions_required_for_remaining_findings": true,
+      "approval_ledger": "not written by this fixture",
+      "provisioning_confirmation": "A separate explicit confirmation bound to the same revision is required before any external write."
+    },
+    "test_only_simulation": "Tests may use temporary SQLite ledgers and a synthetic test reviewer to demonstrate the flow. No production store is written and no real human decision is fabricated.",
+    "expected_after_real_workspace_approval": {
+      "human_approval_status": "APPROVED",
+      "review_outstanding": 0,
+      "publication_eligibility": "ELIGIBLE"
+    }
+  }
+}

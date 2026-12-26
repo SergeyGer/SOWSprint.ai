@@ -1,0 +1,16 @@
+group,classification,store,table,rows
+incident_residual,incident-residual,data/checkpoints.db,checkpoints,107
+incident_residual,incident-residual,data/checkpoints.db,writes,1114
+pytest_owned_runs,test-only-deletable,data/runs.db,runs,6997
+pytest_owned_runs,test-only-deletable,data/runs.db,revisions,9535
+pytest_owned_runs,test-only-deletable,data/runs.db,decisions,1694
+pytest_owned_runs,test-only-deletable,data/runs.db,events,2879
+pytest_owned_runs,test-only-deletable,data/runs.db,operations,42468
+pytest_owned_checkpoints,test-only-deletable,data/checkpoints.db,checkpoints,53656
+pytest_owned_checkpoints,test-only-deletable,data/checkpoints.db,writes,527149
+pytest_orphan_checkpoints,orphan,data/checkpoints.db,checkpoints,8162
+pytest_orphan_checkpoints,orphan,data/checkpoints.db,writes,84165
+pytest_clarifications,test-only-deletable,data/clarifications.db,clarification_requests,63
+pytest_orphan_clarifications,orphan,data/clarifications.db,clarification_requests,47
+pytest_orphan_revisions,orphan,data/runs.db,revisions,246
+pytest_orphan_operations,orphan,data/runs.db,operations,26524

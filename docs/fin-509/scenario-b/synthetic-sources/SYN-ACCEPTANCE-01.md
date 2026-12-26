@@ -10,7 +10,7 @@ The Supplier submits a complete acceptance pack for each milestone. The pack con
 
 ## SYN-ACCEPTANCE-01-C2
 
-Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, when the Customer issues the final acceptance certificate or final deemed acceptance. Final Acceptance starts the 30-calendar-day hypercare period and the 90-calendar-day warranty and releases the final payment. Intermediate milestone acceptance does not start hypercare or the warranty.
+Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, when the Customer issues the final acceptance certificate or final deemed acceptance. Final Acceptance starts the 30-calendar-day hypercare period and the 90-calendar-day warranty and releases the final payment. Intermediate milestone acceptance does not start hypercare or the warranty. Before M4 acceptance, the SOWB-13 visibility criterion may be confirmed by a controlled synthetic simulation of a future Hypercare start in an isolated test context; the simulation must not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole actual start point.
 
 ## SYN-ACCEPTANCE-01-C3
 
