@@ -1,21 +1,28 @@
 {
   "scenario_id": "scenario-b-positive-complete-v1",
-  "commercial_record_version": "5.15A-1",
-  "previous_commercial_record_version": "5.14B-1",
-  "previous_commercial_record_file": "archive/commercial-terms-v5.14B-1.json",
-  "owner_decision_record": "docs/fin-509/phase5.15a-owner-decisions.json",
+  "commercial_record_version": "5.16A-1",
+  "previous_commercial_record_version": "5.15A-1",
+  "previous_commercial_record_file": "archive/commercial-terms-v5.15A-1.json",
+  "owner_decision_record": "docs/fin-509/phase5.16a-owner-decisions.json",
   "owner_decision_history": {
     "phase_5.13a": "docs/fin-509/phase5.13a-owner-decisions.json",
     "phase_5.15a": "docs/fin-509/phase5.15a-owner-decisions.json",
+    "phase_5.16a": "docs/fin-509/phase5.16a-owner-decisions.json",
     "prior_decisions_preserved": [
       "B7",
       "B8",
-      "B9"
-    ],
-    "new_decisions": [
+      "B9",
       "B10",
       "B11",
       "B12"
+    ],
+    "new_decisions": [
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18"
     ]
   },
   "synthetic": true,
@@ -73,14 +80,14 @@
       "name": "P6 Final acceptance and handover",
       "percentage": 15.0,
       "amount_usd": 72000.0,
-      "trigger": "Final acceptance certificate or final deemed acceptance under clause 5 following complete acceptance-pack handover; Final Acceptance starts the 30-calendar-day hypercare and the 90-calendar-day warranty and releases this payment.",
+      "trigger": "Final acceptance certificate or final deemed acceptance under clause 5 after the ten-Business-Day Final Acceptance review period that starts on the later of M4 acceptance, including deemed acceptance, and delivery of the complete Final Acceptance Pack; Final Acceptance starts the 30-calendar-day hypercare and the 90-calendar-day warranty and releases this payment.",
       "milestone": ""
     }
   ],
   "payment_terms": "Each payment is invoiced after its objective trigger is satisfied and is payable net 30 days from a valid invoice. Amounts are fixed and exclusive of any synthetic tax placeholder.",
   "payment_trigger_rule": "Only the six triggers above release payment. P1 is earned only under Clause 4.2(a) and is not a milestone payment. P2, P3, P4 and P5 reference only M1, M2, M3 and M4 respectively, with deemed acceptance under Clause 5 available for each. P6 is released only on Final Acceptance and complete acceptance-pack handover under Clause 5. No other trigger releases payment, and M5 or any later milestone is not part of the approved Blueprint.",
-  "acceptance_process": "Each milestone requires a complete acceptance pack containing the deliverables, test results, open risks, synthetic confirmations, the TEST ONLY notice, and evidence that the applicable acceptance criteria and Definition of Done are met. The Customer has ten business days to issue a written acceptance certificate or a written reasoned rejection. A rejection identifies the non-conforming items; the Supplier may remediate and resubmit within ten business days, and the resubmission receives a new ten-business-day review. Deemed acceptance applies only after the review period. Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, and only then start hypercare and the warranty and release the final payment. For the M4 acceptance pack, the SOWB-13 visibility criterion is demonstrated by a controlled synthetic simulation of a future Hypercare start in an isolated test context. The simulation must not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole start point for Hypercare and Warranty.",
-  "final_acceptance_definition": "Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, when the Customer issues the final acceptance certificate or final deemed acceptance. Final Acceptance starts hypercare and the warranty and releases the final payment. It is not conditional on warranty start or on payment. Final Acceptance remains the sole start point for Hypercare and Warranty; a controlled synthetic simulation under the acceptance procedure is not Final Acceptance.",
+  "acceptance_process": "Each milestone requires a complete acceptance pack containing the deliverables, test results, open risks, synthetic confirmations, the TEST ONLY notice, and evidence that the applicable acceptance criteria and Definition of Done are met. The Customer has ten (10) Business Days to issue a written acceptance certificate or a written reasoned rejection. A rejection identifies the non-conforming items; the Supplier may remediate and resubmit within ten (10) Business Days, and the resubmission receives a new ten (10) Business-Day review. Deemed acceptance applies only after the review period. Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, and only then start hypercare and the warranty and release the final payment. For the M4 acceptance pack, the SOWB-13 visibility criterion is demonstrated by a controlled synthetic simulation of a future Hypercare start in an isolated test context. The simulation must not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole start point for Hypercare and Warranty. Before the SOWB-13 acceptance pack, SOWB-10, SOWB-11 and SOWB-12 are individually accepted: the Supplier delivers the story results, Given/When/Then acceptance criteria, test evidence and confirmation of the applicable Definition of Done elements; the Customer has five (5) Business Days to confirm acceptance in writing or send a written reasoned rejection listing the failed acceptance criteria; after a reasoned rejection the Supplier may fix the identified failures within ten (10) Business Days and resubmit, and the resubmission receives a new five (5) Business-Day review period; if the Customer does not respond, the story is escalated to an authorised Customer representative who has two (2) additional Business Days to respond; and if no reasoned rejection is sent by the end of the escalation period, the story is deemed accepted solely for the SOWB-13 prerequisite and forming the M4 acceptance pack. Individual story acceptance, including deemed acceptance, is not M4 acceptance, Final Acceptance or authorisation of P5 or P6, and automatic acceptance for sequencing does not create financial confirmation of story points; the pro-rata calculation on early termination counts only story points accepted by the Customer in writing. SOWB-13 is accepted together with M4 and needs no separate preliminary acceptance to form the M4 acceptance pack; for SOWB-1 to SOWB-9 the SOWB-13 prerequisite is confirmed by acceptance of the relevant prior milestones. The ten-Business-Day Final Acceptance review period shall commence on the later of the acceptance of Milestone M4, including deemed acceptance, and the delivery of the complete Final Acceptance Pack; a pack delivered before M4 acceptance remains valid if current and complete, and without a reasoned rejection or written acceptance in the period Final deemed acceptance occurs. The existing correction and re-review rules remain. An isolated time simulation in an isolated test context may verify retention-period expiry, mandatory deletion, temporary archiving and deletion-event logging in the audit trail; it must not change actual retention periods, delete working data or create Final Acceptance.",
+  "final_acceptance_definition": "Final Acceptance occurs only after M4 acceptance, including deemed acceptance, and delivery of the complete Final Acceptance Pack, when the Customer issues the final acceptance certificate or final deemed acceptance occurs. The ten-Business-Day Final Acceptance review period shall commence on the later of the acceptance of Milestone M4, including deemed acceptance, and the delivery of the complete Final Acceptance Pack. A Final Acceptance Pack delivered before M4 acceptance remains valid if current and complete; the review period starts after M4 acceptance. Without a reasoned rejection or written acceptance in the period, Final deemed acceptance occurs on expiry of the review period. The existing correction and re-review rules remain. Final Acceptance starts hypercare and the warranty and releases the final payment. It is not conditional on warranty start or on payment. Final Acceptance remains the sole start point for Hypercare and Warranty; a controlled synthetic simulation under the acceptance procedure is not Final Acceptance.",
   "hypercare_acceptance_demonstration": {
     "story": "SOWB-13",
     "milestone": "M4",
@@ -99,20 +106,122 @@
     "sole_start_point": "Final Acceptance"
   },
   "owner_decisions": {
-    "record_version": "5.15A-1",
-    "record_file": "docs/fin-509/phase5.15a-owner-decisions.json",
+    "record_version": "5.16A-1",
+    "record_file": "docs/fin-509/phase5.16a-owner-decisions.json",
     "decision_ids": [
-      "B10",
-      "B11",
-      "B12"
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18"
     ],
     "synthetic": true,
     "is_real_approval": false,
     "is_real_legal_opinion": false,
     "clarification_links": {
+      "B13": "clar-3de6027021e7a282",
+      "B14": "clar-11d9a3a2664814fe"
+    },
+    "prior_clarification_links": {
       "B10": "clar-27044a5c96ee520f",
       "B11": "clar-973239f3b694b20c"
-    }
+    },
+    "prior_decision_ids_preserved": [
+      "B7",
+      "B8",
+      "B9",
+      "B10",
+      "B11",
+      "B12"
+    ]
+  },
+  "individual_story_acceptance": {
+    "applies_before": "SOWB-13 acceptance pack",
+    "stories": [
+      "SOWB-10",
+      "SOWB-11",
+      "SOWB-12"
+    ],
+    "supplier_delivery": [
+      "story results",
+      "Given/When/Then acceptance criteria",
+      "test evidence",
+      "confirmation of the applicable Definition of Done elements"
+    ],
+    "customer_review_business_days": 5,
+    "customer_response": "written acceptance confirmation or written reasoned rejection listing the failed acceptance criteria",
+    "rejection_fix_business_days": 10,
+    "resubmission_review_business_days": 5,
+    "escalation_business_days": 2,
+    "escalation_target": "authorised Customer representative",
+    "deemed_acceptance_condition": "no reasoned rejection after expiry of the escalation period",
+    "deemed_acceptance_scope": "solely the SOWB-13 prerequisite and forming the M4 acceptance pack",
+    "deemed_acceptance_is_financial_confirmation": false,
+    "pro_rata_basis": "only story points accepted in writing by the Customer",
+    "is_m4_acceptance": false,
+    "is_final_acceptance": false,
+    "authorises_p5_or_p6": false,
+    "sowb_13_acceptance": "SOWB-13 is accepted together with M4 and needs no separate preliminary acceptance to form the M4 acceptance pack",
+    "prior_stories_prerequisite": "for SOWB-1 to SOWB-9 the SOWB-13 prerequisite is confirmed by acceptance of the relevant prior milestones",
+    "recording": "all decisions, rejections, deadlines and escalations are recorded in the audit trail with the story ID and a timestamp"
+  },
+  "third_party_costs": {
+    "statement": "Documented non-refundable third-party costs at actual cost.",
+    "treatment": "reimbursed at actual cost on a termination for convenience under Clause 15",
+    "no_double_recovery": true,
+    "maximum_aggregate_earned_usd": 480000.0,
+    "included_within_maximum_aggregate_earned": true
+  },
+  "delivery_schedule": {
+    "basis": "sequential_work_weeks",
+    "kickoff_start": "M1 starts at the project kick-off",
+    "work_week_ranges": [
+      {
+        "milestone": "M1",
+        "start": 1,
+        "end": 3,
+        "duration_weeks": 3
+      },
+      {
+        "milestone": "M2",
+        "start": 4,
+        "end": 7,
+        "duration_weeks": 4
+      },
+      {
+        "milestone": "M3",
+        "start": 8,
+        "end": 12,
+        "duration_weeks": 5
+      },
+      {
+        "milestone": "M4",
+        "start": 13,
+        "end": 16,
+        "duration_weeks": 4
+      }
+    ],
+    "total_work_weeks": 16,
+    "next_milestone_start_rule": "each next dependent milestone starts only after completion of the preceding milestone's work and acceptance of the preceding milestone, including deemed acceptance",
+    "acceptance_review_business_days": 10,
+    "acceptance_correction_rereview_periods_included": true,
+    "acceptance_periods_extend_calendar_beyond_work_period": true,
+    "parallel_activities_not_double_counted": true,
+    "other_schedule_changes": "Clause 7 written variation"
+  },
+  "final_acceptance_review": {
+    "review_period_business_days": 10,
+    "commencement": "later of formal or contractual deemed acceptance of M4, and delivery of the complete Final Acceptance Pack",
+    "exact_wording": "The ten-Business-Day Final Acceptance review period shall commence on the later of the acceptance of Milestone M4, including deemed acceptance, and the delivery of the complete Final Acceptance Pack.",
+    "early_pack": "a Final Acceptance Pack delivered before M4 acceptance remains valid if current and complete; the review period starts after M4 acceptance",
+    "deemed_acceptance": "without a reasoned rejection or written acceptance in the period, Final deemed acceptance occurs on expiry of the review period",
+    "correction_and_re_review": "existing Clause 5.4 rules remain",
+    "sole_trigger_for": [
+      "Hypercare",
+      "Warranty",
+      "P6"
+    ]
   },
   "hypercare_days": 30,
   "hypercare_start": "Final Acceptance",
@@ -121,8 +230,8 @@
   "defect_remediation": "The Supplier repairs or re-performs a notified non-conformity at no additional charge during the 90-calendar-day warranty period.",
   "pro_rata": {
     "termination_for_convenience": "The Customer may terminate for convenience on 30 days' written notice.",
-    "partial_milestone_basis": "For the in-flight milestone, the Supplier invoices the milestone fee multiplied by accepted story points divided by the milestone's total story points.",
-    "third_party_costs": "Documented non-refundable third-party costs are reimbursed at actual cost.",
+    "partial_milestone_basis": "For the in-flight milestone, the Supplier invoices the milestone fee multiplied by story points accepted in writing by the Customer divided by the milestone's total story points; deemed acceptance for sequencing does not count as written acceptance.",
+    "third_party_costs": "Documented non-refundable third-party costs at actual cost.",
     "already_earned": "The value of fully accepted milestones is earned and is included in the final reconciliation without double counting; earned milestone values are not reopened.",
     "cap": "The maximum aggregate earned amount and the total of all invoices under this fixture may not exceed USD 480,000."
   },
@@ -174,7 +283,7 @@
       "value of fully accepted milestones",
       "pro-rata value of the unfinished milestone",
       "P6 only on Final Acceptance and acceptance-pack transfer conditions",
-      "documented non-refundable third-party costs at actual cost"
+      "Documented non-refundable third-party costs at actual cost."
     ],
     "milestone_fees": [
       {
@@ -235,7 +344,27 @@
     "early_termination_days": 30,
     "earlier_period_applies": true,
     "archiving_intermediate_only": true,
-    "deletion_logged_in_audit_trail": true
+    "deletion_logged_in_audit_trail": true,
+    "mandatory_final_deletion": true,
+    "simulation": {
+      "allowed": true,
+      "context": "isolated test context",
+      "mechanism": "isolated time simulation",
+      "verifies": [
+        "retention-period expiry",
+        "mandatory deletion",
+        "temporary archiving",
+        "deletion-event logging in the audit trail"
+      ],
+      "must_not": [
+        "change actual retention periods",
+        "delete working data",
+        "create Final Acceptance"
+      ],
+      "actual_retention_unchanged": true,
+      "final_deletion_mandatory": true,
+      "statement": "Before M4 acceptance, an isolated time simulation in an isolated test context may verify retention-period expiry, mandatory deletion, temporary archiving and deletion-event logging in the audit trail. The simulation must not change actual retention periods, delete working data or create Final Acceptance. Synthetic test data is deleted 90 calendar days after Final Acceptance or 30 calendar days after early termination, whichever applicable period occurs earlier, and final deletion remains mandatory."
+    }
   },
   "service_levels": {
     "availability_percent": 99.0,
@@ -270,26 +399,35 @@
       "B9",
       "B10",
       "B11",
-      "B12"
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18"
     ],
     "previous_decision_ids": [
       "B7",
       "B8",
-      "B9"
+      "B9",
+      "B10",
+      "B11",
+      "B12"
     ],
-    "additional_decision_record": "docs/fin-509/phase5.15a-owner-decisions.json",
+    "additional_decision_record": "docs/fin-509/phase5.16a-owner-decisions.json",
     "synthetic": true,
     "real_signature": false,
     "real_legal_opinion": false,
     "real_approval": false,
-    "note": "Synthetic Clause 7 variation record for the offline demonstration; B10-B12 are recorded in the Phase 5.15A owner-decision record and linked here. No real signature, approval or legal opinion is represented."
+    "note": "Synthetic Clause 7 variation record for the offline demonstration; B10-B12 are recorded in the Phase 5.15A owner-decision record and B13-B18 in the Phase 5.16A owner-decision record, and both are linked here. No real signature, approval or legal opinion is represented."
   },
   "warranty_days": 90,
   "warranty_scope": "For 90 calendar days from Final Acceptance, the Supplier repairs or re-performs a notified non-conformity against the fixed Blueprint and the SOW at no additional charge. Intermediate milestone acceptance does not start the warranty.",
   "governing_law": "Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods (CISG) and conflict-of-laws rules.",
   "place_of_jurisdiction": "Berlin, Germany",
   "jurisdiction_city": "Berlin",
-  "commercial_change_control": "No change to the total value, six-payment schedule, percentages, pro-rata rule, acceptance procedure, hypercare, warranty, liability caps, retention, Severity 1 classification or order of precedence is effective without an explicit written variation under Clause 7. Synthetic owner decisions B7 to B9 are recorded as a synthetic written variation in SYN-COMMERCIAL-VARIATION-01. Phase 5.15A owner decisions B10 to B12 are recorded in the Phase 5.15A owner-decision record and applied in this fixture; they are synthetic and contain no real approval.",
+  "commercial_change_control": "No change to the total value, six-payment schedule, percentages, pro-rata rule, acceptance procedure, delivery schedule, final acceptance review, individual story acceptance, third-party cost treatment, hypercare, warranty, liability caps, retention, Severity 1 classification or order of precedence is effective without an explicit written variation under Clause 7. Synthetic owner decisions B7 to B9 are recorded as a synthetic written variation in SYN-COMMERCIAL-VARIATION-01. Phase 5.15A owner decisions B10 to B12 and Phase 5.16A owner decisions B13 to B18 are recorded in their owner-decision records and applied in this fixture; they are synthetic and contain no real approval.",
   "confirmation_ids": [
     "CONF-B-DPO",
     "CONF-B-COMPLIANCE",

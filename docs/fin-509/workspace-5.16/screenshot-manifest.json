@@ -1,0 +1,198 @@
+{
+  "phase": "5.16D",
+  "note": "Real captures of the running Workspace. Synthetic screenshots are labelled SYNTHETIC TEST STATE; they are test fixtures, not a real approval, publication or legal opinion. No password, hash or token is included.",
+  "real_url": "http://127.0.0.1:8517",
+  "synthetic_url": "http://127.0.0.1:8518",
+  "screenshots": [
+    {
+      "file": "docs/fin-509/workspace-5.16/01-real-current-state-desktop.png",
+      "name": "01-real-current-state-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "current real Scenario B state (not approved)"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/02-real-publication-eligibility-desktop.png",
+      "name": "02-real-publication-eligibility-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "publication eligibility and audit-trail integrity (not eligible)"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/03-real-full-sow-desktop.png",
+      "name": "03-real-full-sow-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "full SOW open in the Workspace"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/04-real-downloads-desktop.png",
+      "name": "04-real-downloads-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "contract PDF and separate review-report download controls"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/05-real-findings-clarifications-desktop.png",
+      "name": "05-real-findings-clarifications-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "current real findings and clarification requests"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/06-real-revision-history-diff-desktop.png",
+      "name": "06-real-revision-history-diff-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "revision history and canonical revision diff"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/01-real-current-state-mobile.png",
+      "name": "01-real-current-state-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "current real Scenario B state (not approved)"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/02-real-publication-eligibility-mobile.png",
+      "name": "02-real-publication-eligibility-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "publication eligibility and audit-trail integrity (not eligible)"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/03-real-full-sow-mobile.png",
+      "name": "03-real-full-sow-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "full SOW open in the Workspace"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/04-real-downloads-mobile.png",
+      "name": "04-real-downloads-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "contract PDF and separate review-report download controls"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/05-real-findings-clarifications-mobile.png",
+      "name": "05-real-findings-clarifications-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "current real findings and clarification requests"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/06-real-revision-history-diff-mobile.png",
+      "name": "06-real-revision-history-diff-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "revision history and canonical revision diff"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/07-synthetic-approve-request-controls-desktop.png",
+      "name": "07-synthetic-approve-request-controls-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": true,
+      "state": "SYNTHETIC TEST STATE — approve and request-changes controls"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/08-synthetic-approved-awaiting-provisioning-desktop.png",
+      "name": "08-synthetic-approved-awaiting-provisioning-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": true,
+      "state": "SYNTHETIC TEST STATE — human approval recorded; awaiting separate provisioning confirmation"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/09-synthetic-changes-requested-desktop.png",
+      "name": "09-synthetic-changes-requested-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": true,
+      "state": "SYNTHETIC TEST STATE — human Request changes recorded with reason"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/07-synthetic-approve-request-controls-mobile.png",
+      "name": "07-synthetic-approve-request-controls-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": true,
+      "state": "SYNTHETIC TEST STATE — approve and request-changes controls"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/08-synthetic-approved-awaiting-provisioning-mobile.png",
+      "name": "08-synthetic-approved-awaiting-provisioning-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": true,
+      "state": "SYNTHETIC TEST STATE — human approval recorded; awaiting separate provisioning confirmation"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.16/09-synthetic-changes-requested-mobile.png",
+      "name": "09-synthetic-changes-requested-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": true,
+      "state": "SYNTHETIC TEST STATE — human Request changes recorded with reason"
+    }
+  ],
+  "download_verification": [
+    {
+      "viewport": "desktop",
+      "contract": {
+        "label": "Download contract PDF",
+        "suggested_filename": "scenario-b-revision-6.pdf",
+        "bytes": 69570
+      },
+      "review_report": {
+        "label": "Download review report — PDF",
+        "suggested_filename": "workspace-review.pdf",
+        "bytes": 3223
+      }
+    },
+    {
+      "viewport": "mobile",
+      "contract": {
+        "label": "Download contract PDF",
+        "suggested_filename": "scenario-b-revision-6.pdf",
+        "bytes": 69570
+      },
+      "review_report": {
+        "label": "Download review report — PDF",
+        "suggested_filename": "workspace-review.pdf",
+        "bytes": 3223
+      }
+    }
+  ]
+}

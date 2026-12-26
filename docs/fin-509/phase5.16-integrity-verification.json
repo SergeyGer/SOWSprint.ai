@@ -1,0 +1,195 @@
+{
+  "audit_trail": {
+    "audit_entry_ids": [
+      "0001-audit-18f09d8a59c1638e",
+      "0002-audit-d08d8040e4a26621",
+      "0003-freeze-audit-5180ab6de428e31b",
+      "0004-audit-5180ab6de428e31b",
+      "0005-freeze-audit-462a27e9677a3d32",
+      "0006-audit-462a27e9677a3d32",
+      "0007-freeze-audit-11faa7aab9b44f38",
+      "0008-audit-11faa7aab9b44f38",
+      "0009-freeze-audit-14a898e3385500ea",
+      "0010-audit-14a898e3385500ea",
+      "0011-freeze-audit-14a898e3385500ea",
+      "0012-audit-14a898e3385500ea",
+      "0013-freeze-audit-14a898e3385500ea",
+      "0014-audit-14a898e3385500ea"
+    ],
+    "checked_files": 162,
+    "errors": [],
+    "ok": true,
+    "phase_516c_entries": [
+      {
+        "audit_entry_id": "0009-freeze-audit-14a898e3385500ea",
+        "audit_ordinal": 1,
+        "audit_role": "primary",
+        "record_type": "input_freeze",
+        "revision": 6
+      },
+      {
+        "audit_entry_id": "0010-audit-14a898e3385500ea",
+        "audit_ordinal": 1,
+        "audit_role": "primary",
+        "record_type": "",
+        "revision": 6
+      },
+      {
+        "audit_entry_id": "0011-freeze-audit-14a898e3385500ea",
+        "audit_ordinal": 2,
+        "audit_role": "diagnostic",
+        "record_type": "input_freeze",
+        "revision": 6
+      },
+      {
+        "audit_entry_id": "0012-audit-14a898e3385500ea",
+        "audit_ordinal": 2,
+        "audit_role": "diagnostic",
+        "record_type": "",
+        "revision": 6
+      },
+      {
+        "audit_entry_id": "0013-freeze-audit-14a898e3385500ea",
+        "audit_ordinal": 3,
+        "audit_role": "diagnostic",
+        "record_type": "input_freeze",
+        "revision": 6
+      },
+      {
+        "audit_entry_id": "0014-audit-14a898e3385500ea",
+        "audit_ordinal": 3,
+        "audit_role": "diagnostic",
+        "record_type": "",
+        "revision": 6
+      }
+    ],
+    "records": 14
+  },
+  "budget": {
+    "historical_attempts_preserved": true,
+    "ledger_phase": "5.16C",
+    "phase516_attempts": [
+      {
+        "audit_ordinal": 1,
+        "audit_role": "primary",
+        "spent_usd": 0.054531,
+        "status": "FAIL"
+      },
+      {
+        "audit_ordinal": 2,
+        "audit_role": "diagnostic",
+        "spent_usd": 0.015395,
+        "status": "FAIL"
+      },
+      {
+        "audit_ordinal": 3,
+        "audit_role": "diagnostic",
+        "spent_usd": 0.013885,
+        "status": "FAIL"
+      }
+    ],
+    "phase516_remaining_usd": 2.916189,
+    "phase516_spent_usd": 0.083811,
+    "remaining_usd": 3.741628,
+    "spent_usd": 1.258372,
+    "total_approved_remaining_usd": 8.982231,
+    "total_approved_spent_usd": 15.017769
+  },
+  "budget_consistent": true,
+  "clarifications": {
+    "historical_rows_unchanged_in_baseline": true,
+    "new_open_after_audits": [
+      "clar-3d31703c9521380e",
+      "clar-63f6172e067c6d6c",
+      "clar-6a1572c91b7aaf34",
+      "clar-92b960e9c5231cf6",
+      "clar-c0c9f3c13af1f6dc"
+    ],
+    "open_after_audits": [
+      "clar-3d31703c9521380e",
+      "clar-63f6172e067c6d6c",
+      "clar-6a1572c91b7aaf34",
+      "clar-92b960e9c5231cf6",
+      "clar-c0c9f3c13af1f6dc"
+    ]
+  },
+  "external_writes": 0,
+  "historical_invariants": {
+    "audit_trail": {
+      "audit_entry_ids": [
+        "0001-audit-18f09d8a59c1638e",
+        "0002-audit-d08d8040e4a26621",
+        "0003-freeze-audit-5180ab6de428e31b",
+        "0004-audit-5180ab6de428e31b",
+        "0005-freeze-audit-462a27e9677a3d32",
+        "0006-audit-462a27e9677a3d32",
+        "0007-freeze-audit-11faa7aab9b44f38",
+        "0008-audit-11faa7aab9b44f38",
+        "0009-freeze-audit-14a898e3385500ea",
+        "0010-audit-14a898e3385500ea",
+        "0011-freeze-audit-14a898e3385500ea",
+        "0012-audit-14a898e3385500ea",
+        "0013-freeze-audit-14a898e3385500ea",
+        "0014-audit-14a898e3385500ea"
+      ],
+      "checked_files": 162,
+      "errors": [],
+      "ok": true,
+      "records": 14
+    },
+    "budget_attempts_preserved": true,
+    "errors": [],
+    "ok": true,
+    "protected_files_checked": 342
+  },
+  "historical_revisions_1_to_5_unchanged": true,
+  "phase": "5.16C",
+  "prior_audit_entries_0001_to_0008_unchanged": true,
+  "protected_baseline": "docs/fin-509/phase5.16-protected-baseline.json",
+  "scenario_a_unchanged": true,
+  "scenario_b_revisions": {
+    "1": {
+      "audit_id": "audit-18f09d8a59c1638e",
+      "number": 1,
+      "parent_number": 0,
+      "status": "audited"
+    },
+    "2": {
+      "audit_id": "audit-d08d8040e4a26621",
+      "number": 2,
+      "parent_number": 1,
+      "status": "rejected"
+    },
+    "3": {
+      "audit_id": "audit-5180ab6de428e31b",
+      "number": 3,
+      "parent_number": 2,
+      "status": "rejected"
+    },
+    "4": {
+      "audit_id": "audit-462a27e9677a3d32",
+      "number": 4,
+      "parent_number": 3,
+      "status": "rejected"
+    },
+    "5": {
+      "audit_id": "audit-11faa7aab9b44f38",
+      "number": 5,
+      "parent_number": 4,
+      "status": "rejected"
+    },
+    "6": {
+      "audit_id": "audit-14a898e3385500ea",
+      "number": 6,
+      "parent_number": 5,
+      "status": "rejected"
+    }
+  },
+  "scenario_b_run": {
+    "current_version": 6,
+    "halt_reason": "Primary Critic audit execution PASS but document quality FAIL with 5 active findings (0 high/critical blocking); Candidate Acceptance ACCEPTED relative to Revision 5; Revision 6 rejected. Diagnostic audits also failed document quality with 4 and 3 active findings. No retry or additional paid call was made.",
+    "publication_mode": "dry_run",
+    "stage": "critic",
+    "status": "failed"
+  }
+}

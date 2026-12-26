@@ -1,0 +1,60 @@
+{
+  "blocking_after_calibration": 0,
+  "deterministic_checks_added": 0,
+  "dismissed": 0,
+  "final_blocking": 0,
+  "final_findings": 4,
+  "final_quality_score": 0.8,
+  "findings_after_calibration": 4,
+  "judge_blocking": 0,
+  "judge_findings": 4,
+  "judge_grounding_estimate": 1.0,
+  "judge_quality_score": 0.7,
+  "measured_grounding": 1.0,
+  "model_reported_degradation_interpretation": {
+    "changed": false
+  },
+  "scenario_b_commercial_consistency_ok": true,
+  "scenario_b_semantic_ok": true,
+  "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.16A-1",
+  "severity_decisions": [
+    {
+      "action": "retained",
+      "after": "medium",
+      "before": "medium",
+      "category": "ambiguity",
+      "location": "4, 5A and Schedule 2",
+      "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+      "rule_id": "advisory_below_ceiling"
+    },
+    {
+      "action": "retained",
+      "after": "medium",
+      "before": "medium",
+      "category": "ambiguity",
+      "location": "5A",
+      "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+      "rule_id": "advisory_below_ceiling"
+    },
+    {
+      "action": "retained",
+      "after": "medium",
+      "before": "medium",
+      "category": "scope_drift",
+      "location": "5 and Schedule 1, SOWB-13",
+      "rationale": "the finding category is blocking; the model's severity is retained",
+      "rule_id": "blocking_category"
+    },
+    {
+      "action": "retained",
+      "after": "low",
+      "before": "low",
+      "category": "ambiguity",
+      "location": "revision, Clause 7 and SYN-COMMERCIAL-VARIATION-01-C4",
+      "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+      "rule_id": "advisory_below_ceiling"
+    }
+  ],
+  "severity_rules_version": "5.8B-1",
+  "verdict_before_status_gate": false
+}

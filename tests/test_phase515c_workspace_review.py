@@ -210,7 +210,8 @@ def test_approval_and_rejection_block_without_an_authenticated_identity(target, 
             revision_number=5,
             snapshot_digest=case.snapshot_digest,
             actor_id="",
-        )
+        actor_role="approver",
+    )
     with pytest.raises(UnauthenticatedDecisionError):
         service.reject(
             run_id=READY_A,
@@ -218,7 +219,8 @@ def test_approval_and_rejection_block_without_an_authenticated_identity(target, 
             snapshot_digest=case.snapshot_digest,
             actor_id="   ",
             reason="missing identity",
-        )
+        actor_role="approver",
+    )
     assert service.decision_history(READY_A) == ()
 
 
@@ -231,6 +233,7 @@ def test_the_signed_in_actor_is_the_recorded_reviewer(target, monkeypatch) -> No
         revision_number=5,
         snapshot_digest=case.snapshot_digest,
         actor_id="workspace-reviewer",
+        actor_role="approver",
     )
     assert updated.decision is not None
     assert updated.decision.actor_id == "workspace-reviewer"
@@ -301,6 +304,7 @@ def test_a_synthetic_decision_does_not_write_the_read_only_runs_or_clarification
         revision_number=5,
         snapshot_digest=case.snapshot_digest,
         actor_id="workspace-reviewer",
+        actor_role="approver",
     )
     service.confirm_provisioning(
         run_id=READY_A,
@@ -309,6 +313,7 @@ def test_a_synthetic_decision_does_not_write_the_read_only_runs_or_clarification
         actor_id="workspace-reviewer",
         destinations=["Jira"],
         confirmed=True,
+        actor_role="provisioning_authorizer",
     )
     after = {
         name: hashlib.sha256((target / name).read_bytes()).hexdigest()
@@ -359,6 +364,7 @@ def test_the_case_label_and_approval_record_use_the_canonical_revision_number(ta
         revision_number=5,
         snapshot_digest=case.snapshot_digest,
         actor_id="workspace-reviewer",
+        actor_role="approver",
     )
     assert updated.decision is not None
     assert updated.decision.revision_number == 5
@@ -392,7 +398,8 @@ def test_a_document_index_mismatch_blocks_approval(target, monkeypatch) -> None:
             revision_number=5,
             snapshot_digest=case.snapshot_digest,
             actor_id="workspace-reviewer",
-        )
+        actor_role="approver",
+    )
 
 
 def test_the_real_scenario_b_revision_4_uses_the_canonical_numbering(tmp_path) -> None:
@@ -432,7 +439,8 @@ def _assert_blocked(target, monkeypatch, run_id: str, expected_code: str) -> Non
             revision_number=case.revision_number,
             snapshot_digest=case.snapshot_digest,
             actor_id="workspace-reviewer",
-        )
+        actor_role="approver",
+    )
     assert service.decision_history(run_id) == ()
 
 
@@ -523,7 +531,8 @@ def test_reject_requires_a_reason_and_records_the_actor_reason_and_final_status(
             snapshot_digest=case.snapshot_digest,
             actor_id="workspace-reviewer",
             reason="   ",
-        )
+        actor_role="approver",
+    )
     assert service.decision_history(READY_B) == ()
     updated = service.reject(
         run_id=READY_B,
@@ -531,6 +540,7 @@ def test_reject_requires_a_reason_and_records_the_actor_reason_and_final_status(
         snapshot_digest=case.snapshot_digest,
         actor_id="workspace-reviewer",
         reason="Align the synthetic payment clause.",
+        actor_role="approver",
     )
     assert updated.business_status == CHANGES_REQUESTED
     assert updated.decision is not None
@@ -553,14 +563,16 @@ def test_a_decision_with_another_or_changed_digest_cannot_be_recorded(target, mo
                 revision_number=5,
                 snapshot_digest=digest,
                 actor_id="workspace-reviewer",
-            )
+        actor_role="approver",
+    )
     with pytest.raises(StaleDigestError):
         service.approve(
             run_id=READY_C,
             revision_number=4,
             snapshot_digest=case.snapshot_digest,
             actor_id="workspace-reviewer",
-        )
+        actor_role="approver",
+    )
     assert service.decision_history(READY_C) == ()
 
 
@@ -574,6 +586,7 @@ def test_a_new_revision_invalidates_the_earlier_approval_and_requires_a_new_deci
         revision_number=5,
         snapshot_digest=old_digest,
         actor_id="workspace-reviewer",
+        actor_role="approver",
     )
     new_digest = _add_revision(target, READY_D, 6, title=case.revision.title)
     refreshed = _service(monkeypatch, target)
@@ -592,12 +605,14 @@ def test_a_new_revision_invalidates_the_earlier_approval_and_requires_a_new_deci
             revision_number=5,
             snapshot_digest=old_digest,
             actor_id="workspace-reviewer",
-        )
+        actor_role="approver",
+    )
     approved = refreshed.approve(
         run_id=READY_D,
         revision_number=6,
         snapshot_digest=new_digest,
         actor_id="workspace-reviewer",
+        actor_role="approver",
     )
     assert approved.business_status == APPROVED
     assert approved.decision is not None
@@ -618,7 +633,8 @@ def test_a_superseded_revision_cannot_be_approved_or_rejected(target, monkeypatc
             revision_number=5,
             snapshot_digest=old.snapshot_digest,
             actor_id="workspace-reviewer",
-        )
+        actor_role="approver",
+    )
     with pytest.raises(StaleDigestError):
         service.reject(
             run_id=READY_D,
@@ -626,7 +642,8 @@ def test_a_superseded_revision_cannot_be_approved_or_rejected(target, monkeypatc
             snapshot_digest=old.snapshot_digest,
             actor_id="workspace-reviewer",
             reason="superseded",
-        )
+        actor_role="approver",
+    )
 
 
 # --- 8. provisioning separation --------------------------------------------------------------
@@ -639,6 +656,7 @@ def test_approval_alone_never_provisions_and_confirmation_is_explicit(target, mo
         revision_number=5,
         snapshot_digest=case.snapshot_digest,
         actor_id="workspace-reviewer",
+        actor_role="approver",
     )
     assert approved.business_status == APPROVED
     assert approved.provisioning_status == AWAITING_PROVISIONING_CONFIRMATION
@@ -651,7 +669,8 @@ def test_approval_alone_never_provisions_and_confirmation_is_explicit(target, mo
             actor_id="workspace-reviewer",
             destinations=PROVISIONING_DESTINATIONS[:1],
             confirmed=False,
-        )
+        actor_role="provisioning_authorizer",
+    )
     assert service.case(READY_A).provisioning_confirmation is None
     with pytest.raises(UnauthenticatedDecisionError):
         service.confirm_provisioning(
@@ -661,7 +680,8 @@ def test_approval_alone_never_provisions_and_confirmation_is_explicit(target, mo
             actor_id="",
             destinations=PROVISIONING_DESTINATIONS[:1],
             confirmed=True,
-        )
+        actor_role="provisioning_authorizer",
+    )
     with pytest.raises(WorkspaceDecisionError, match="destination"):
         service.confirm_provisioning(
             run_id=READY_A,
@@ -670,7 +690,8 @@ def test_approval_alone_never_provisions_and_confirmation_is_explicit(target, mo
             actor_id="workspace-reviewer",
             destinations=[],
             confirmed=True,
-        )
+        actor_role="provisioning_authorizer",
+    )
     confirmed = service.confirm_provisioning(
         run_id=READY_A,
         revision_number=5,
@@ -678,6 +699,7 @@ def test_approval_alone_never_provisions_and_confirmation_is_explicit(target, mo
         actor_id="workspace-reviewer",
         destinations=["Jira", "Notion"],
         confirmed=True,
+        actor_role="provisioning_authorizer",
     )
     assert confirmed.provisioning_status.startswith("Provisioning confirmed")
     assert confirmed.provisioning_confirmation is not None
@@ -697,7 +719,8 @@ def test_provisioning_confirmation_requires_approval_and_the_current_digest(targ
             actor_id="workspace-reviewer",
             destinations=["Jira"],
             confirmed=True,
-        )
+        actor_role="provisioning_authorizer",
+    )
     with pytest.raises(StaleDigestError):
         service.confirm_provisioning(
             run_id=READY_B,
@@ -706,7 +729,8 @@ def test_provisioning_confirmation_requires_approval_and_the_current_digest(targ
             actor_id="workspace-reviewer",
             destinations=["Jira"],
             confirmed=True,
-        )
+        actor_role="provisioning_authorizer",
+    )
 
 
 # --- 9. business status mapping --------------------------------------------------------------
@@ -733,6 +757,7 @@ def test_business_status_mapping_and_labels(target, monkeypatch) -> None:
         revision_number=5,
         snapshot_digest=ready.snapshot_digest,
         actor_id="workspace-reviewer",
+        actor_role="approver",
     )
     assert approved.business_status == APPROVED
     assert approved.provisioning_status == AWAITING_PROVISIONING_CONFIRMATION
@@ -744,6 +769,7 @@ def test_business_status_mapping_and_labels(target, monkeypatch) -> None:
         snapshot_digest=rejected_case.snapshot_digest,
         actor_id="workspace-reviewer",
         reason="synthetic reviewer request",
+        actor_role="approver",
     )
     assert rejected.business_status == CHANGES_REQUESTED
 
@@ -794,6 +820,7 @@ def test_an_approval_reason_reflects_approval_not_the_pending_wording(target, mo
         revision_number=5,
         snapshot_digest=case.snapshot_digest,
         actor_id="workspace-reviewer",
+        actor_role="approver",
     )
     assert approved.decision is not None
     assert "Awaiting human approval" not in approved.decision.status_reason
@@ -861,6 +888,7 @@ def test_synthetic_decisions_are_marked_and_reset_only_removes_synthetic_rows(tm
         revision_number=5,
         snapshot_digest=case.snapshot_digest,
         actor_id="workspace-reviewer",
+        actor_role="approver",
     )
     assert updated.decision is not None and updated.decision.synthetic is True
     removed = reset_synthetic_decisions(tmp_path / "ws")

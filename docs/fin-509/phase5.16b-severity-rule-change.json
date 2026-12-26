@@ -1,0 +1,91 @@
+{
+  "activated_for_phase_5_16c_audits": false,
+  "active_severity_rules_version": "5.8B-1",
+  "approval_required_before_activation": true,
+  "candidate_acceptance_unchanged": true,
+  "examples": [
+    {
+      "category": "ambiguity",
+      "default_5_8B_1": {
+        "action": "downgraded",
+        "after": "medium",
+        "before": "high",
+        "rule_id": "advisory_category_ceiling"
+      },
+      "description": "Clause 5 says SOWB-10 must be accepted before the M4 pack but no timed procedure exists, so the Customer can withhold acceptance and block payment P5 and Final Acceptance.",
+      "name": "positive_acceptance_blocking_contradiction",
+      "prepared_5_16B_1": {
+        "action": "retained",
+        "after": "high",
+        "before": "high",
+        "rule_id": "acceptance_payment_blocking_contradiction"
+      },
+      "severity": "high"
+    },
+    {
+      "category": "ambiguity",
+      "default_5_8B_1": {
+        "action": "downgraded",
+        "after": "medium",
+        "before": "high",
+        "rule_id": "advisory_category_ceiling"
+      },
+      "description": "Clause 4 and Schedule 2 conflict on the P1 trigger and the circular condition can prevent payment.",
+      "name": "positive_payment_blocking_contradiction",
+      "prepared_5_16B_1": {
+        "action": "retained",
+        "after": "high",
+        "before": "high",
+        "rule_id": "acceptance_payment_blocking_contradiction"
+      },
+      "severity": "high"
+    },
+    {
+      "category": "ambiguity",
+      "default_5_8B_1": {
+        "action": "downgraded",
+        "after": "medium",
+        "before": "high",
+        "rule_id": "advisory_category_ceiling"
+      },
+      "description": "The term 'timely' is stylistically ambiguous in Clause 12.",
+      "name": "negative_stylistic_ambiguity",
+      "prepared_5_16B_1": {
+        "action": "downgraded",
+        "after": "medium",
+        "before": "high",
+        "rule_id": "advisory_category_ceiling"
+      },
+      "severity": "high"
+    },
+    {
+      "category": "ambiguity",
+      "default_5_8B_1": {
+        "action": "downgraded",
+        "after": "medium",
+        "before": "high",
+        "rule_id": "advisory_category_ceiling"
+      },
+      "description": "The acceptance section uses inconsistent capitalization and headings.",
+      "name": "negative_acceptance_style_not_blocking",
+      "prepared_5_16B_1": {
+        "action": "downgraded",
+        "after": "medium",
+        "before": "high",
+        "rule_id": "advisory_category_ceiling"
+      },
+      "severity": "high"
+    }
+  ],
+  "phase": "5.16B",
+  "prepared_severity_rules_version": "5.16B-1",
+  "quality_thresholds_unchanged": true,
+  "rule_id": "acceptance_payment_blocking_contradiction",
+  "scope": "Contradictions, circularity or unresolvable conditions that can block a milestone acceptance, Final Acceptance, Hypercare, Warranty or payment trigger remain HIGH instead of receiving the advisory HIGH->MEDIUM ceiling.",
+  "status": "prepared_not_activated",
+  "tests": {
+    "default_rule_still_downgrades_positive_examples": true,
+    "negative_examples_stay_advisory": true,
+    "positive_rule_keeps_high": true
+  }
+}

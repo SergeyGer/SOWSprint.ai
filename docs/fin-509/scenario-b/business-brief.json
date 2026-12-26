@@ -190,7 +190,7 @@
   "open_questions": [],
   "clarification_rounds": 0,
   "pre_fixed_blueprint_id": "SOWB-BLUEPRINT-001",
-  "pre_fixed_blueprint_version": "1.1.0",
+  "pre_fixed_blueprint_version": "1.2.0",
   "commercial_terms_file": "commercial-terms.json",
   "evidence_manifest_file": "synthetic-evidence-sources.json"
 }

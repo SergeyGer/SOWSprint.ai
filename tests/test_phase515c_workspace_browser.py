@@ -80,7 +80,9 @@ def running_workspace(tmp_path_factory: pytest.TempPathFactory) -> dict:
     target = tmp_path_factory.mktemp("phase515c-browser") / "workspace"
     build_workspace(target, copy_live=False)
     create_local_account(
-        target / "local-auth-credentials.json", target / "local-auth-users.json"
+        target / "local-auth-credentials.json",
+        target / "local-auth-users.json",
+        role="approver,provisioning_authorizer",
     )
     port = _free_port()
     log_path = target / "streamlit-test.log"

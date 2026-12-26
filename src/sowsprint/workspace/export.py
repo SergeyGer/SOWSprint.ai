@@ -9,8 +9,30 @@ from __future__ import annotations
 
 from dataclasses import replace
 
+from ..export.sow_markdown import render_sow_diff
+from ..models import SOWDocument, diff_sow
 from ..review.report import ExportContent, ExportRow, build_export
 from .service import WorkspaceCase
+
+
+def revision_diff_markdown(
+    previous: SOWDocument,
+    current: SOWDocument,
+    *,
+    previous_label: str,
+    current_label: str,
+) -> str:
+    """Clause-level diff labelled with the canonical, user-facing revision numbers.
+
+    ``render_sow_diff`` uses the internal 0-based document index in its heading.  The Workspace
+    replaces that heading with the same canonical labels the screen and the approval ledger use, so
+    a diff can never show a different revision number than the decision it supports.
+    """
+    diff = diff_sow(previous, current)
+    rendered = render_sow_diff(diff)
+    internal_heading = f"# Revision {diff.from_revision} → {diff.to_revision}"
+    canonical_heading = f"# {previous_label} → {current_label}"
+    return rendered.replace(internal_heading, canonical_heading, 1)
 
 
 def review_export_content(case: WorkspaceCase) -> ExportContent:

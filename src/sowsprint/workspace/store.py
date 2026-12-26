@@ -337,8 +337,8 @@ class WorkspaceReader:
         )
 
     # -- clarifications -----------------------------------------------------------------
-    def open_clarifications(self, run_id: str) -> tuple[tuple[dict[str, Any], ...], str]:
-        """Open/partially answered requests for a run, plus an error string when unverifiable."""
+    def clarification_requests(self, run_id: str) -> tuple[tuple[dict[str, Any], ...], str]:
+        """Every clarification request for a run (open, answered or closed), plus an error string."""
         path = self.config.clarifications_db
         if not path.exists():
             return (), f"clarification store not found at {path}"
@@ -354,14 +354,29 @@ class WorkspaceReader:
                     return (), "the clarification store has no clarification_requests table"
                 rows = connection.execute(
                     "SELECT request_id, run_id, finding_key, category, location, question, why, status, "
-                    "source_revision, created_at FROM clarification_requests "
-                    "WHERE run_id = ? AND status IN ('open', 'partially_answered') "
+                    "answer, answered_by, answered_at, source_revision, created_at, origin "
+                    "FROM clarification_requests WHERE run_id = ? "
                     "ORDER BY created_at, request_id",
                     (run_id,),
                 ).fetchall()
             return tuple(dict(row) for row in rows), ""
         except sqlite3.Error as exc:
             return (), f"clarification store unavailable ({type(exc).__name__})"
+
+    def open_clarifications(self, run_id: str) -> tuple[tuple[dict[str, Any], ...], str]:
+        """Open/partially answered requests for a run, plus an error string when unverifiable."""
+        requests, error = self.clarification_requests(run_id)
+        if error:
+            return (), error
+        return (
+            tuple(
+                request
+                for request in requests
+                if str(request.get("status") or "").strip().lower()
+                in {"open", "partially_answered"}
+            ),
+            "",
+        )
 
     # -- audit trail provenance (read only) ---------------------------------------------
     def audit_trail_entry(self, audit_id: str, snapshot_digest: str) -> tuple[dict[str, Any] | None, str]:

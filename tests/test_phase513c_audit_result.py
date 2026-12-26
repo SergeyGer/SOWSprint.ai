@@ -24,6 +24,7 @@ LIVE_RESULT = DOCS / "phase5.13c-live-result.json"
 BASELINE = DOCS / "phase5.13c-protected-baseline.json"
 BUDGET = DOCS / "phase5.12b-budget.json"
 BUDGET_SUMMARY = DOCS / "phase5.13c-budget.json"
+POST_CLEANUP = DOCS / "phase5.16e-post-cleanup-verification.json"
 
 requires_audit = pytest.mark.skipif(
     not LIVE_RESULT.is_file() or not (AUDIT_ROOT / "audits").is_dir(),
@@ -203,9 +204,20 @@ def test_scenario_a_and_historical_revision_files_are_unchanged_against_baseline
     for relative, expected in baseline["protected_files"].items():
         path = ROOT / relative
         assert path.is_file(), f"protected file removed: {relative}"
-        if relative == "data/runs.db" or relative.startswith("docs/fin-509/scenario-b/"):
-            # The shared Scenario A SQLite store was briefly written by a full-suite attempt
-            # during Phase 5.13C; its Scenario A history is verified row-for-row below.
+        if relative in {"data/runs.db", "data/clarifications.db"}:
+            # Approved Phase 5.16E test-store cleanup removed only test-only rows from the
+            # shared stores; the protected Scenario A rows and Scenario B fingerprint were
+            # verified unchanged. Lock the approved post-cleanup file hashes instead of the
+            # superseded pre-cleanup baseline hashes.
+            post_cleanup = _read(POST_CLEANUP)
+            assert post_cleanup["pass"] is True
+            assert _sha(path) == post_cleanup["current_main_file_sha256"][relative], (
+                f"protected file changed after approved cleanup: {relative}"
+            )
+            continue
+        if relative.startswith("docs/fin-509/scenario-b/"):
+            # Phase 5.14B and 5.15A legitimately advanced the active Scenario B fixture set;
+            # the pre-change snapshots are protected under docs/fin-509/scenario-b/archive/.
             continue
         assert _sha(path) == expected["sha256"], f"protected file changed: {relative}"
 
@@ -283,35 +295,78 @@ def test_budget_accounting_matches_the_single_recorded_critic_call() -> None:
     ledger = _read(BUDGET)
     summary = _read(BUDGET_SUMMARY)
     attempts = ledger["attempts"]
-    assert len(attempts) >= 3
-    assert attempts[0]["attempt_label"].startswith("phase512b-live-2026-12-25T15:06")
-    assert attempts[1]["attempt_label"].startswith(
-        "phase512b-live-continuation1-2026-12-25T15:17"
+
+    def only_attempt(label_prefix: str | None = None, phase: str | None = None) -> dict:
+        matches = [
+            item
+            for item in attempts
+            if (label_prefix is None or str(item.get("attempt_label") or "").startswith(label_prefix))
+            and (phase is None or item.get("phase") == phase)
+        ]
+        assert len(matches) == 1, (label_prefix, phase, len(matches))
+        return matches[0]
+
+    # Locate the immutable Phase 5.12B attempts by label, not by ledger position.
+    initial = only_attempt(label_prefix="phase512b-live-2026-12-25T15:06")
+    continuation = only_attempt(
+        label_prefix="phase512b-live-continuation1-2026-12-25T15:17"
     )
-    assert attempts[2]["phase"] == "5.13C"
-    assert attempts[2]["calls"][0]["prompt_tokens"] == 29104
-    assert attempts[2]["calls"][0]["completion_tokens"] == 1947
-    assert attempts[2]["calls"][0]["cost_usd"] == pytest.approx(0.038839)
-    assert len(attempts[2]["calls"]) == 1
-    assert attempts[2]["result_summary"]["fresh_audits_used"] == 1
-    assert attempts[2]["result_summary"]["legal_calls_used"] == 0
-    # The ledger now includes the later Phase 5.14D and 5.15D attempts; the Phase 5.13C
-    # summary and attempts 0-2 above remain byte-for-byte historical inputs.
-    assert len(attempts) >= 4
-    assert attempts[3]["phase"] == "5.14D"
-    assert attempts[3]["calls"][0]["cost_usd"] == pytest.approx(0.04182)
-    if len(attempts) >= 5:
-        assert attempts[4]["phase"] == "5.15D"
-        assert attempts[4]["calls"][0]["cost_usd"] == pytest.approx(0.051536)
-        assert ledger["spent_usd"] == pytest.approx(1.174561)
-        assert ledger["remaining_usd"] == pytest.approx(3.825439)
-        assert ledger["total_approved_spent_usd"] == pytest.approx(14.933958)
-        assert ledger["total_approved_remaining_usd"] == pytest.approx(9.066042)
-    else:
-        assert ledger["spent_usd"] == pytest.approx(1.123025)
-        assert ledger["remaining_usd"] == pytest.approx(3.876975)
-        assert ledger["total_approved_spent_usd"] == pytest.approx(14.882422)
-        assert ledger["total_approved_remaining_usd"] == pytest.approx(9.117578)
+    assert [call["label"] for call in initial["calls"]] == ["legal", "critic"]
+    assert initial["calls"][0]["cost_usd"] == pytest.approx(0.56356)
+    assert initial["calls"][1]["cost_usd"] == pytest.approx(0.039492)
+    assert initial["calls"][1]["prompt_tokens"] == 26157
+    assert initial["calls"][1]["completion_tokens"] == 2667
+    assert initial["spent_usd"] == pytest.approx(0.603052)
+    assert [call["label"] for call in continuation["calls"]] == ["legal", "critic"]
+    assert continuation["calls"][0]["cost_usd"] == pytest.approx(0.402916)
+    assert continuation["calls"][1]["cost_usd"] == pytest.approx(0.036398)
+    assert continuation["calls"][1]["prompt_tokens"] == 27207
+    assert continuation["calls"][1]["completion_tokens"] == 2216
+    assert continuation["spent_usd"] == pytest.approx(0.439314)
+
+    # The single recorded Phase 5.13C critic call is located by phase.
+    critic_attempt = only_attempt(phase="5.13C")
+    assert critic_attempt["attempt_label"] == summary["ledger_attempt_label"]
+    assert critic_attempt["attempt_label"].startswith("phase513c-live-2026-12-25T17:09")
+    assert critic_attempt["calls"][0]["prompt_tokens"] == 29104
+    assert critic_attempt["calls"][0]["completion_tokens"] == 1947
+    assert critic_attempt["calls"][0]["cost_usd"] == pytest.approx(0.038839)
+    assert len(critic_attempt["calls"]) == 1
+    assert critic_attempt["result_summary"]["fresh_audits_used"] == 1
+    assert critic_attempt["result_summary"]["legal_calls_used"] == 0
+    assert summary["calls"][0]["prompt_tokens"] == critic_attempt["calls"][0]["prompt_tokens"]
+    assert (
+        summary["calls"][0]["completion_tokens"]
+        == critic_attempt["calls"][0]["completion_tokens"]
+    )
+    assert summary["calls"][0]["cost_usd"] == pytest.approx(
+        critic_attempt["calls"][0]["cost_usd"]
+    )
+
+    # The ledger now includes later Phase 5.14D, 5.15D and 5.16C attempts; locate the
+    # historical ones by phase rather than fixed list indices.
+    assert only_attempt(phase="5.14D")["calls"][0]["cost_usd"] == pytest.approx(0.04182)
+    assert only_attempt(phase="5.15D")["calls"][0]["cost_usd"] == pytest.approx(0.051536)
+    assert any(item.get("phase") == "5.16C" for item in attempts)
+
+    # Every recorded call must be accounted for in the running ledger totals.
+    recorded_spend = sum(
+        call["cost_usd"] for item in attempts for call in item["calls"]
+    )
+    assert sum(item["spent_usd"] for item in attempts) == pytest.approx(recorded_spend)
+    assert ledger["prior_total_spent_usd"] == pytest.approx(13.759397)
+    assert ledger["approved_budget_usd"] == pytest.approx(24.0)
+    assert ledger["cap_usd"] == pytest.approx(5.0)
+    assert ledger["spent_usd"] == pytest.approx(recorded_spend)
+    assert ledger["remaining_usd"] == pytest.approx(ledger["cap_usd"] - recorded_spend)
+    assert ledger["total_approved_spent_usd"] == pytest.approx(
+        ledger["prior_total_spent_usd"] + recorded_spend
+    )
+    assert ledger["total_approved_remaining_usd"] == pytest.approx(
+        ledger["approved_budget_usd"] - ledger["total_approved_spent_usd"]
+    )
+
+    # The Phase 5.13C summary is an immutable historical record and remains unchanged.
     assert summary["spent_this_continuation_usd"] == pytest.approx(0.038839)
     assert summary["phase_remaining_after_usd"] == pytest.approx(3.918795)
     assert summary["total_approved_remaining_usd"] == pytest.approx(9.159398)

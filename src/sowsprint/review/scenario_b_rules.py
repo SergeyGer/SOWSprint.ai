@@ -19,10 +19,15 @@ import re
 from collections.abc import Iterable
 from typing import Any
 
-SCENARIO_B_RULES_VERSION = "5.15A-1"
-COMMERCIAL_RECORD_VERSION = "5.15A-1"
-PREVIOUS_COMMERCIAL_RECORD_VERSION = "5.14B-1"
-SUPPORTED_COMMERCIAL_RECORD_VERSIONS = ("5.13A-2", "5.14B-1", "5.15A-1")
+SCENARIO_B_RULES_VERSION = "5.16A-1"
+COMMERCIAL_RECORD_VERSION = "5.16A-1"
+PREVIOUS_COMMERCIAL_RECORD_VERSION = "5.15A-1"
+SUPPORTED_COMMERCIAL_RECORD_VERSIONS = (
+    "5.13A-2",
+    "5.14B-1",
+    "5.15A-1",
+    "5.16A-1",
+)
 
 # Owner-decision values (synthetic demo only).  They are intentionally fixed here so that a
 # commercial-terms fixture cannot silently drift from the recorded B7/B8/B9 decisions.
@@ -106,6 +111,35 @@ B12_ACCEPTANCE_DEMONSTRATION_STATEMENT = (
 
 B11_RECONCILIATION_DEADLINE_BUSINESS_DAYS = 10
 B11_REFUND_DAYS = 30
+
+#: Phase 5.16A owner decision B14 (clarification clar-11d9a3a2664814fe).  The exact phrase
+#: must appear wherever third-party costs are described.
+B14_THIRD_PARTY_COST_STATEMENT = (
+    "Documented non-refundable third-party costs at actual cost."
+)
+#: Phase 5.16A owner decision B17 exact final-review wording.
+B17_FINAL_ACCEPTANCE_REVIEW_STATEMENT = (
+    "The ten-Business-Day Final Acceptance review period shall commence on the later of the "
+    "acceptance of Milestone M4, including deemed acceptance, and the delivery of the "
+    "complete Final Acceptance Pack."
+)
+#: Phase 5.16A owner decision B16 approved sequential work weeks.
+B16_WORK_WEEK_RANGES = (
+    ("M1", 1, 3, 3),
+    ("M2", 4, 7, 4),
+    ("M3", 8, 12, 5),
+    ("M4", 13, 16, 4),
+)
+B16_TOTAL_WORK_WEEKS = 16
+B16_ACCEPTANCE_REVIEW_BUSINESS_DAYS = 10
+#: Phase 5.16A owner decision B13 individual story acceptance procedure.
+B13_STORIES = ("SOWB-10", "SOWB-11", "SOWB-12")
+B13_REVIEW_BUSINESS_DAYS = 5
+B13_FIX_BUSINESS_DAYS = 10
+B13_REREVIEW_BUSINESS_DAYS = 5
+B13_ESCALATION_BUSINESS_DAYS = 2
+#: Phase 5.16A owner decision B18 retention-period simulation.
+B18_RETENTION_DAYS = (90, 30)
 
 FORBIDDEN_LIABILITY_FORMULAS = (
     "100% of the fees",
@@ -197,9 +231,19 @@ def owner_decisions_5_15(commercial: dict[str, Any]) -> bool:
     """
     owner = commercial.get("owner_decisions") or {}
     return bool(
-        commercial.get("commercial_record_version") == COMMERCIAL_RECORD_VERSION
-        or owner.get("record_version") == COMMERCIAL_RECORD_VERSION
+        str(commercial.get("commercial_record_version") or "") in {"5.15A-1", "5.16A-1"}
+        or str(owner.get("record_version") or "") in {"5.15A-1", "5.16A-1"}
         or commercial.get("hypercare_acceptance_demonstration")
+    )
+
+
+def owner_decisions_5_16(commercial: dict[str, Any]) -> bool:
+    """True when the record carries the Phase 5.16A owner decisions B13-B18."""
+    owner = commercial.get("owner_decisions") or {}
+    return bool(
+        str(commercial.get("commercial_record_version") or "") == "5.16A-1"
+        and str(owner.get("record_version") or "") == "5.16A-1"
+        and list(owner.get("decision_ids") or []) == ["B13", "B14", "B15", "B16", "B17", "B18"]
     )
 
 
@@ -221,19 +265,40 @@ def _validate_b10_b12_commercial_record(commercial: dict[str, Any]) -> list[str]
     """Validate the structured Phase 5.15A owner decisions B10-B12."""
     errors: list[str] = []
     owner = commercial.get("owner_decisions") or {}
-    if str(owner.get("record_version") or "") != COMMERCIAL_RECORD_VERSION:
+    owner_version = str(owner.get("record_version") or "")
+    if owner_version not in {"5.15A-1", "5.16A-1"}:
         errors.append(
-            f"owner decision record version must be {COMMERCIAL_RECORD_VERSION!r}"
+            "owner decision record version must be 5.15A-1 or 5.16A-1"
         )
-    if list(owner.get("decision_ids") or []) != ["B10", "B11", "B12"]:
-        errors.append("owner decision record must list B10, B11 and B12")
+    if owner_version == "5.15A-1":
+        if list(owner.get("decision_ids") or []) != ["B10", "B11", "B12"]:
+            errors.append("owner decision record must list B10, B11 and B12")
+    elif owner_version == "5.16A-1":
+        if list(owner.get("decision_ids") or []) != [
+            "B13", "B14", "B15", "B16", "B17", "B18"
+        ]:
+            errors.append("owner decision record must list B13 to B18")
+        preserved = list(owner.get("prior_decision_ids_preserved") or [])
+        if not {"B10", "B11", "B12"} <= set(preserved):
+            errors.append("owner decision record must preserve B10, B11 and B12")
     if owner.get("synthetic") is not True or owner.get("is_real_approval") is not False:
         errors.append("owner decision record must be synthetic and not a real approval")
     links = owner.get("clarification_links") or {}
-    if links.get("B10") != "clar-27044a5c96ee520f":
-        errors.append("B10 must link to clarification clar-27044a5c96ee520f")
-    if links.get("B11") != "clar-973239f3b694b20c":
-        errors.append("B11 must link to clarification clar-973239f3b694b20c")
+    prior_links = owner.get("prior_clarification_links") or {}
+    if owner_version == "5.15A-1":
+        if links.get("B10") != "clar-27044a5c96ee520f":
+            errors.append("B10 must link to clarification clar-27044a5c96ee520f")
+        if links.get("B11") != "clar-973239f3b694b20c":
+            errors.append("B11 must link to clarification clar-973239f3b694b20c")
+    else:
+        if links.get("B13") != "clar-3de6027021e7a282":
+            errors.append("B13 must link to clarification clar-3de6027021e7a282")
+        if links.get("B14") != "clar-11d9a3a2664814fe":
+            errors.append("B14 must link to clarification clar-11d9a3a2664814fe")
+        if prior_links.get("B10") != "clar-27044a5c96ee520f":
+            errors.append("prior B10 clarification link must be preserved")
+        if prior_links.get("B11") != "clar-973239f3b694b20c":
+            errors.append("prior B11 clarification link must be preserved")
 
     payments = commercial.get("payments") or []
     if not payments or not _has_exact(
@@ -315,6 +380,111 @@ def _validate_b10_b12_commercial_record(commercial: dict[str, Any]) -> list[str]
     return errors
 
 
+def _validate_b13_b18_commercial_record(commercial: dict[str, Any]) -> list[str]:
+    """Validate the structured Phase 5.16A owner decisions B13-B18."""
+    errors: list[str] = []
+    owner = commercial.get("owner_decisions") or {}
+    links = owner.get("clarification_links") or {}
+    if links.get("B13") != "clar-3de6027021e7a282":
+        errors.append("B13 must link to clarification clar-3de6027021e7a282")
+    if links.get("B14") != "clar-11d9a3a2664814fe":
+        errors.append("B14 must link to clarification clar-11d9a3a2664814fe")
+
+    individual = commercial.get("individual_story_acceptance") or {}
+    if list(individual.get("stories") or []) != list(B13_STORIES):
+        errors.append("B13 must cover SOWB-10, SOWB-11 and SOWB-12")
+    if int(individual.get("customer_review_business_days") or 0) != B13_REVIEW_BUSINESS_DAYS:
+        errors.append("B13 customer review must be five (5) Business Days")
+    if int(individual.get("rejection_fix_business_days") or 0) != B13_FIX_BUSINESS_DAYS:
+        errors.append("B13 correction period must be ten (10) Business Days")
+    if int(individual.get("resubmission_review_business_days") or 0) != B13_REREVIEW_BUSINESS_DAYS:
+        errors.append("B13 resubmission review must be five (5) Business Days")
+    if int(individual.get("escalation_business_days") or 0) != B13_ESCALATION_BUSINESS_DAYS:
+        errors.append("B13 escalation period must be two (2) additional Business Days")
+    if individual.get("deemed_acceptance_is_financial_confirmation") is not False:
+        errors.append("B13 deemed acceptance must not be a financial confirmation of story points")
+    if individual.get("is_m4_acceptance") is not False or individual.get("is_final_acceptance") is not False:
+        errors.append("B13 individual story acceptance must not be M4 or Final Acceptance")
+    if individual.get("authorises_p5_or_p6") is not False:
+        errors.append("B13 individual story acceptance must not authorise P5 or P6")
+    if "accepted together with m4" not in _lower(individual.get("sowb_13_acceptance")):
+        errors.append("B13 must record that SOWB-13 is accepted together with M4")
+    if "no separate preliminary acceptance" not in _lower(individual.get("sowb_13_acceptance")):
+        errors.append("B13 must record that SOWB-13 needs no separate preliminary acceptance")
+    if "prior milestones" not in _lower(individual.get("prior_stories_prerequisite")):
+        errors.append("B13 must confirm SOWB-1 to SOWB-9 through prior milestone acceptance")
+    if "story id" not in _lower(individual.get("recording")) or "timestamp" not in _lower(
+        individual.get("recording")
+    ):
+        errors.append("B13 must record decisions with story ID and timestamp")
+
+    third_party = commercial.get("third_party_costs") or {}
+    if str(third_party.get("statement") or "").strip() != B14_THIRD_PARTY_COST_STATEMENT:
+        errors.append("B14 structured statement must use the approved exact third-party-cost text")
+    if third_party.get("no_double_recovery") is not True:
+        errors.append("B14 must record no double recovery")
+    if abs(float(third_party.get("maximum_aggregate_earned_usd") or 0.0) - 480000.0) > 0.01:
+        errors.append("B14 third-party costs must remain within the USD 480,000 maximum")
+
+    schedule = commercial.get("delivery_schedule") or {}
+    ranges = [
+        (
+            str(item.get("milestone")),
+            int(item.get("start") or 0),
+            int(item.get("end") or 0),
+            int(item.get("duration_weeks") or 0),
+        )
+        for item in schedule.get("work_week_ranges") or []
+    ]
+    if ranges != list(B16_WORK_WEEK_RANGES):
+        errors.append("B16 delivery weeks must be M1 1-3, M2 4-7, M3 8-12 and M4 13-16")
+    if int(schedule.get("total_work_weeks") or 0) != B16_TOTAL_WORK_WEEKS:
+        errors.append("B16 total delivery work weeks must be 16")
+    if schedule.get("acceptance_correction_rereview_periods_included") is not True:
+        errors.append("B16 contractual review periods must be included in the calendar schedule")
+    if schedule.get("parallel_activities_not_double_counted") is not True:
+        errors.append("B16 parallel activities must not be double-counted")
+    if "clause 7" not in _lower(schedule.get("other_schedule_changes")):
+        errors.append("B16 other schedule changes must use Clause 7")
+
+    final_review = commercial.get("final_acceptance_review") or {}
+    if int(final_review.get("review_period_business_days") or 0) != B16_ACCEPTANCE_REVIEW_BUSINESS_DAYS:
+        errors.append("B17 Final Acceptance review must be ten (10) Business Days")
+    if str(final_review.get("exact_wording") or "").strip() != B17_FINAL_ACCEPTANCE_REVIEW_STATEMENT:
+        errors.append("B17 Final Acceptance review must use the approved exact wording")
+    if "later of" not in _lower(final_review.get("commencement")):
+        errors.append("B17 review period must start on the later of M4 acceptance and pack delivery")
+    if "remains valid" not in _lower(final_review.get("early_pack")):
+        errors.append("B17 a pack delivered before M4 acceptance must remain valid if current and complete")
+
+    retention = commercial.get("retention") or {}
+    simulation = retention.get("simulation") or {}
+    if simulation.get("allowed") is not True:
+        errors.append("B18 must allow an isolated time simulation")
+    if "isolated" not in _lower(simulation.get("context")):
+        errors.append("B18 simulation must be in an isolated test context")
+    verifies = " ".join(_lower(item) for item in simulation.get("verifies") or [])
+    for required in (
+        "retention-period expiry",
+        "mandatory deletion",
+        "temporary archiving",
+        "deletion-event logging",
+    ):
+        if required not in verifies:
+            errors.append(f"B18 simulation must verify {required}")
+    must_not = " ".join(_lower(item) for item in simulation.get("must_not") or [])
+    for required in ("change actual retention periods", "delete working data", "create final acceptance"):
+        if required not in must_not:
+            errors.append(f"B18 simulation must not {required}")
+    if int(retention.get("final_acceptance_days") or 0) != B18_RETENTION_DAYS[0]:
+        errors.append("B18 must keep 90 calendar days after Final Acceptance")
+    if int(retention.get("early_termination_days") or 0) != B18_RETENTION_DAYS[1]:
+        errors.append("B18 must keep 30 calendar days after early termination")
+    if retention.get("mandatory_final_deletion") is not True:
+        errors.append("B18 final deletion must remain mandatory")
+    return errors
+
+
 def validate_commercial_record(
     commercial: dict[str, Any], *, require_current: bool = False
 ) -> list[str]:
@@ -365,7 +535,7 @@ def validate_commercial_record(
         if not _concept_list_contains(exceptions, required):
             errors.append(f"B7 exception missing: {required}")
     ip_statement = str(liability.get("intellectual_property_liability_statement") or "")
-    if version in {"5.14B-1", "5.15A-1"} and ip_statement.strip() != APPROVED_IP_LIABILITY_STATEMENT:
+    if version in {"5.14B-1", "5.15A-1", "5.16A-1"} and ip_statement.strip() != APPROVED_IP_LIABILITY_STATEMENT:
         errors.append(
             "B7 intellectual-property liability summary must use the approved exact Phase 5.14B "
             "text (B7 combined non-additive USD 960,000 cap, Clause 9.4 exceptions, single recovery)"
@@ -442,6 +612,8 @@ def validate_commercial_record(
 
     if owner_decisions_5_15(commercial):
         errors.extend(_validate_b10_b12_commercial_record(commercial))
+    if owner_decisions_5_16(commercial):
+        errors.extend(_validate_b13_b18_commercial_record(commercial))
 
     retention = commercial.get("retention") or {}
     if int(retention.get("final_acceptance_days") or 0) != B9_RETENTION_FA_DAYS:
@@ -1891,7 +2063,7 @@ def _financial_deadline_findings(
         )
 
     # Financial obligations whose own deadlines are relied on by payment or refund duties.
-    if not _any((r"ten\s+business\s+days",), _lower(clause5)):
+    if not _any((r"ten\s+(?:\(10\)\s+)?business\s+days",), _lower(clause5)):
         add(
             "5",
             "Clause 5 does not define the ten-business-day milestone acceptance review deadline "
@@ -2296,6 +2468,842 @@ def _b2_b4_text_findings(
 # --------------------------------------------------------------------------------------
 
 
+# --------------------------------------------------------------------------------------
+# Phase 5.16B deterministic checks (B13-B18 and Revision 5 regression)
+# --------------------------------------------------------------------------------------
+
+
+def _all_strings(value: Any) -> list[str]:
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [text for item in value.values() for text in _all_strings(item)]
+    if isinstance(value, (list, tuple)):
+        return [text for item in value for text in _all_strings(item)]
+    return []
+
+
+def _b18_retention_simulation_text_present(text: Any) -> bool:
+    lowered = _lower(text)
+    required = (
+        "isolated time simulation",
+        "retention-period expiry",
+        "mandatory deletion",
+        "temporary archiving",
+        "deletion-event logging",
+        "must not change actual retention periods",
+        "delete working data",
+        "create final acceptance",
+    )
+    return all(item in lowered for item in required)
+
+
+def _b18_sowb_10_criterion_present(document: dict[str, Any]) -> bool:
+    for milestone in _schedule_1_milestones(document).values():
+        for epic in milestone.get("epics") or []:
+            for story in epic.get("stories") or []:
+                if str(story.get("title") or "").startswith("SOWB-10"):
+                    return any(
+                        _b18_retention_simulation_text_present(item)
+                        for item in story.get("acceptance_criteria") or []
+                    )
+    return False
+
+
+def _mandatory_prerequisite_procedure_findings(
+    document: dict[str, Any], commercial: dict[str, Any]
+) -> list[dict[str, str]]:
+    """Check every mandatory acceptance prerequisite has a described procedure."""
+    findings: list[dict[str, str]] = []
+    clauses = _clause_texts(document)
+    clause5 = _lower(clauses.get("5", ""))
+    acceptance = _lower(document.get("acceptance_process", ""))
+
+    def add(location: str, description: str, remediation: str) -> None:
+        findings.append(
+            {"location": location, "description": description, "remediation": remediation}
+        )
+
+    if "complete acceptance pack" not in clause5:
+        add(
+            "5",
+            "The milestone acceptance procedure does not define a complete acceptance pack.",
+            "Define the complete pack and the review period.",
+        )
+    if not _all(
+        (r"ten\s*\(10\)\s+business\s+days", r"written\s+(?:acceptance|acceptance\s+certificate)", r"reasoned\s+rejection"),
+        clause5,
+    ):
+        add(
+            "5",
+            "The milestone acceptance procedure does not describe the ten-Business-Day written "
+            "acceptance or reasoned rejection route.",
+            "State the written acceptance and reasoned rejection procedure for each milestone pack.",
+        )
+    if not _any((r"deemed\s+acceptance",), clause5):
+        add(
+            "5",
+            "The milestone acceptance procedure has no deemed-acceptance rule.",
+            "State that deemed acceptance applies only after the review period expires.",
+        )
+    required_story_patterns = {
+        "SOWB-10/11/12 scope": r"sowb-10[^.]{0,200}sowb-11[^.]{0,200}sowb-12|sowb-10,\s*sowb-11\s+and\s+sowb-12",
+        "5-Business-Day review": r"five\s*\(5\)\s+business\s+days",
+        "10-Business-Day correction": r"ten\s*\(10\)\s+business\s+days",
+        "5-Business-Day re-review": r"new\s+five\s*\(5\)\s+business[- ]day\s+review",
+        "2-Business-Day escalation": r"two\s*\(2\)\s+additional\s+business\s+days",
+        "escalation to authorised representative": r"authori[sz]ed\s+customer\s+representative",
+        "limited deemed acceptance": r"solely[^.]{0,120}sowb-13\s+prerequisite|sowb-13\s+prerequisite[^.]{0,120}forming\s+the\s+m4",
+        "not financial confirmation": r"automatic\s+acceptance\s+for\s+sequencing\s+does\s+not\s+create\s+financial\s+confirmation",
+        "written-only pro-rata": r"pro-rata[^.]{0,200}(?:only\s+)?story\s+points\s+accepted\s+by\s+the\s+customer\s+in\s+writing|only\s+story\s+points\s+accepted[^.]{0,80}in\s+writing",
+        "not M4 or Final Acceptance": r"not\s+m4\s+acceptance,\s*final\s+acceptance",
+        "not P5/P6 authorisation": r"authori[sz]ation\s+of\s+p5\s+or\s+p6",
+        "SOWB-13 accepted with M4": r"sowb-13\s+is\s+accepted\s+together\s+with\s+m4",
+        "no separate preliminary acceptance": r"no\s+separate\s+preliminary\s+acceptance",
+        "SOWB-1 to 9 prior-milestone prerequisite": r"sowb-1\s+to\s+sowb-9[^.]{0,160}prior\s+milestones",
+        "audit record with story ID and timestamp": r"story\s+id[^.]{0,120}timestamp",
+    }
+    combined = clause5 + "\n" + acceptance
+    for label, pattern in required_story_patterns.items():
+        if not re.search(pattern, combined, flags=re.IGNORECASE | re.DOTALL):
+            add(
+                "5",
+                f"The individual story-acceptance procedure is missing: {label}.",
+                "Apply the approved B13 procedure to SOWB-10, SOWB-11 and SOWB-12.",
+            )
+    if B17_FINAL_ACCEPTANCE_REVIEW_STATEMENT.lower() not in _lower(clause5):
+        add(
+            "5",
+            "Final Acceptance does not contain the approved B17 later-of review-period wording.",
+            "Apply the exact B17 Final Acceptance review statement.",
+        )
+    if not (
+        "final deemed acceptance" in clause5
+        and ("later of" in clause5)
+        and ("ten-business-day final acceptance review" in clause5 or "ten (10) business-day final acceptance review" in clause5)
+    ):
+        add(
+            "5",
+            "Final Acceptance does not define the review period start and final deemed acceptance.",
+            "State the later-of start, early-pack validity and final deemed acceptance.",
+        )
+    procedure = commercial.get("individual_story_acceptance") or {}
+    if not procedure:
+        add(
+            "commercial-terms",
+            "The structured commercial record has no individual story-acceptance procedure.",
+            "Record the B13 procedure in the structured commercial record.",
+        )
+    return findings
+
+
+def _blueprint_reference_consistency_findings(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    *,
+    blueprint_fixture: dict[str, Any] | None = None,
+    pdf_text: str | None = None,
+    word_text: str | None = None,
+    plan_text: str | None = None,
+) -> list[dict[str, str]]:
+    """Every active Blueprint reference must come from the one current version source."""
+    findings: list[dict[str, str]] = []
+    fixture = blueprint_fixture or {}
+    current = str(fixture.get("version") or "")
+    blueprint_id = str(fixture.get("id") or "SOWB-BLUEPRINT-001")
+
+    def add(location: str, description: str, remediation: str) -> None:
+        findings.append(
+            {"location": location, "description": description, "remediation": remediation}
+        )
+
+    if not current:
+        add(
+            "blueprint",
+            "The Blueprint fixture does not provide a single version source.",
+            "Provide the fixed Blueprint version from one authoritative fixture.",
+        )
+        return findings
+    if document.get("blueprint_version") != current:
+        add(
+            "blueprint",
+            f"The SOW Blueprint version {document.get('blueprint_version')!r} does not match the "
+            f"single current version {current!r}.",
+            "Synchronise every Blueprint reference from the current fixed Blueprint.",
+        )
+    if document.get("blueprint_sha256") != fixture.get("sha256"):
+        add(
+            "blueprint",
+            "The SOW Blueprint SHA-256 does not match the current fixed Blueprint.",
+            "Synchronise the Blueprint SHA-256 and Schedule 1.",
+        )
+    version_pattern = re.compile(
+        rf"{re.escape(blueprint_id)}\s+(?:version|v)\s*(\d+(?:\.\d+)+)", re.IGNORECASE
+    )
+    surfaces = {
+        "document": "\n".join(_all_strings(document)),
+        "clauses": "\n".join(str(clause.get("body") or "") for clause in document.get("clauses") or []),
+        "schedules": "\n".join(_all_strings(document.get("schedules") or [])),
+        "metadata": "\n".join(
+            [
+                str(document.get("title") or ""),
+                str(document.get("executive_summary") or ""),
+                str(document.get("acceptance_process") or ""),
+                str(document.get("schedule_basis") or ""),
+                "\n".join(str(item) for item in document.get("assumptions_and_dependencies") or []),
+                "\n".join(str(item) for item in document.get("compliance_notes") or []),
+            ]
+        ),
+    }
+    if pdf_text is not None:
+        surfaces["pdf"] = pdf_text
+    if word_text is not None:
+        surfaces["word"] = word_text
+    if plan_text is not None:
+        surfaces["jira_notion_plan"] = plan_text
+    for surface, text in surfaces.items():
+        versions = {match.group(1) for match in version_pattern.finditer(text)}
+        stale = sorted(version for version in versions if version != current)
+        if stale:
+            add(
+                surface,
+                f"The {surface} surface contains stale Blueprint version reference(s): "
+                + ", ".join(stale)
+                + f" (current {current}).",
+                "Regenerate every Blueprint reference from the current Blueprint version source.",
+            )
+        for match in re.finditer(
+            rf"{re.escape(blueprint_id)}[^\n]{{0,100}}?\bversion\s+(\d+(?:\.\d+)+)",
+            text,
+            flags=re.IGNORECASE,
+        ):
+            if match.group(1) != current:
+                add(
+                    surface,
+                    f"The {surface} surface ties {blueprint_id} to version {match.group(1)} "
+                    f"instead of {current}.",
+                    "Regenerate the reference from the current Blueprint version source.",
+                )
+    clause2 = _lower(_clause_texts(document).get("2", ""))
+    if f"{blueprint_id.lower()} version {current.lower()}" not in clause2:
+        add(
+            "2",
+            f"Clause 2.1 does not state the current fixed Blueprint version {current}.",
+            "Synchronise Clause 2.1 to the current fixed Blueprint version.",
+        )
+    if plan_text is not None and blueprint_id not in plan_text:
+        add(
+            "jira-notion-plan",
+            "The Jira/Notion plan has no Blueprint reference.",
+            "Regenerate the plan from the current Blueprint fixture.",
+        )
+    return findings
+
+
+def _is_business_day(day: Any) -> bool:
+    return day.weekday() < 5
+
+
+def _next_business_day(day: Any) -> Any:
+    from datetime import timedelta
+
+    current = day + timedelta(days=1)
+    while not _is_business_day(current):
+        current += timedelta(days=1)
+    return current
+
+
+def _add_business_days(start: Any, days: int) -> Any:
+    from datetime import timedelta
+
+    current = start
+    added = 0
+    while added < days:
+        current += timedelta(days=1)
+        if _is_business_day(current):
+            added += 1
+    return current
+
+
+def _work_completion_date(start: Any, weeks: int) -> Any:
+    from datetime import timedelta
+
+    current = start
+    if not _is_business_day(current):
+        current = _next_business_day(current)
+    remaining = max(1, weeks * 5) - 1
+    while remaining > 0:
+        current += timedelta(days=1)
+        if _is_business_day(current):
+            remaining -= 1
+    return current
+
+
+def compute_delivery_calendar_schedule(
+    commercial: dict[str, Any],
+    events: dict[str, dict[str, Any]] | None = None,
+    *,
+    kickoff_date: Any | None = None,
+) -> dict[str, Any]:
+    """Compute the B16 calendar schedule from sequential work weeks and review periods.
+
+    ``events`` maps a milestone to an acceptance outcome.  Supported outcomes are ``timely``
+    (written acceptance on the last review day), ``early`` (written acceptance on the supplied
+    Business Day), ``no_response`` (deemed acceptance on expiry of the review period) and
+    ``rejection`` (reasoned rejection, correction and resubmission/re-review).  By default every
+    milestone is reviewed for the full contractual period.
+    """
+    from datetime import date
+
+    schedule = commercial.get("delivery_schedule") or {}
+    ranges = schedule.get("work_week_ranges") or []
+    if len(ranges) != 4:
+        raise ValueError("delivery_schedule must contain four milestone work-week ranges")
+    start_date = kickoff_date or date(2027, 1, 4)
+    if not _is_business_day(start_date):
+        start_date = _next_business_day(start_date)
+    review_bd = int(
+        schedule.get("acceptance_review_business_days")
+        or B16_ACCEPTANCE_REVIEW_BUSINESS_DAYS
+    )
+    events = events or {}
+    milestones: list[dict[str, Any]] = []
+    previous_acceptance = None
+    total_work_days = 0
+    total_review_days = 0
+    for item in ranges:
+        milestone = str(item.get("milestone"))
+        duration = int(item.get("duration_weeks") or 0)
+        event = dict(events.get(milestone) or {"outcome": "timely"})
+        outcome = str(event.get("outcome") or "timely")
+        work_start = (
+            start_date
+            if previous_acceptance is None
+            else _next_business_day(previous_acceptance)
+        )
+        completion = _work_completion_date(work_start, duration)
+        if outcome == "rejection":
+            initial = int(event.get("initial_review_business_days") or review_bd)
+            fix = int(event.get("fix_business_days") or 10)
+            rereview = int(event.get("re_review_business_days") or review_bd)
+            resubmission = str(event.get("resubmission_outcome") or "timely")
+            if resubmission == "early":
+                rereview = int(event.get("early_acceptance_business_days") or rereview)
+            acceptance_bd = initial + fix + rereview
+            acceptance = _add_business_days(completion, acceptance_bd)
+            deemed = resubmission == "no_response"
+            rejection_cycles = 1
+        elif outcome == "early":
+            acceptance_bd = int(event.get("acceptance_business_days") or review_bd)
+            acceptance_bd = max(1, min(acceptance_bd, review_bd))
+            acceptance = _add_business_days(completion, acceptance_bd)
+            deemed = False
+            rejection_cycles = 0
+        elif outcome == "no_response":
+            acceptance_bd = review_bd
+            acceptance = _add_business_days(completion, acceptance_bd)
+            deemed = True
+            rejection_cycles = 0
+        elif outcome == "timely":
+            acceptance_bd = review_bd
+            acceptance = _add_business_days(completion, acceptance_bd)
+            deemed = False
+            rejection_cycles = 0
+        else:
+            raise ValueError(f"unknown acceptance outcome {outcome!r} for {milestone}")
+        work_days = duration * 5
+        total_work_days += work_days
+        total_review_days += acceptance_bd
+        milestones.append(
+            {
+                "milestone": milestone,
+                "work_week_start": int(item.get("start") or 0),
+                "work_week_end": int(item.get("end") or 0),
+                "duration_weeks": duration,
+                "work_start_date": work_start.isoformat(),
+                "work_completion_date": completion.isoformat(),
+                "acceptance_date": acceptance.isoformat(),
+                "acceptance_outcome": outcome,
+                "deemed_acceptance": deemed,
+                "review_business_days": acceptance_bd,
+                "rejection_cycles": rejection_cycles,
+                "calendar_days_from_kickoff": (acceptance - start_date).days,
+            }
+        )
+        previous_acceptance = acceptance
+    last_acceptance = previous_acceptance
+    elapsed_days = (last_acceptance - start_date).days if last_acceptance else 0
+    return {
+        "kickoff_date": start_date.isoformat(),
+        "milestones": milestones,
+        "total_work_weeks": int(schedule.get("total_work_weeks") or B16_TOTAL_WORK_WEEKS),
+        "total_work_business_days": total_work_days,
+        "total_review_business_days": total_review_days,
+        "total_business_days": total_work_days + total_review_days,
+        "elapsed_calendar_days": elapsed_days,
+        "elapsed_calendar_weeks": round(elapsed_days / 7, 3),
+        "review_periods_included": True,
+        "parallel_activities_double_counted": False,
+        "contractual_review_periods_automatically_included": True,
+    }
+
+
+def _calendar_arithmetic_findings(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    blueprint_fixture: dict[str, Any] | None = None,
+) -> list[dict[str, str]]:
+    findings: list[dict[str, str]] = []
+    clauses = _clause_texts(document)
+    clause3 = _lower(clauses.get("3", ""))
+    schedule = commercial.get("delivery_schedule") or {}
+
+    def add(location: str, description: str, remediation: str) -> None:
+        findings.append(
+            {"location": location, "description": description, "remediation": remediation}
+        )
+
+    ranges = [
+        (
+            str(item.get("milestone")),
+            int(item.get("start") or 0),
+            int(item.get("end") or 0),
+            int(item.get("duration_weeks") or 0),
+        )
+        for item in schedule.get("work_week_ranges") or []
+    ]
+    if ranges != list(B16_WORK_WEEK_RANGES):
+        add(
+            "3; commercial-terms",
+            "The approved delivery weeks are not recorded as M1 1-3, M2 4-7, M3 8-12 and M4 "
+            "13-16.",
+            "Restore the approved B16 work-week ranges.",
+        )
+    blueprint = (blueprint_fixture or {}).get("blueprint") or {}
+    if blueprint:
+        blueprint_ranges = [
+            (milestone.get("name", "").split(" ", 1)[0], int(milestone.get("duration_weeks") or 0))
+            for milestone in blueprint.get("milestones") or []
+        ]
+        expected_blueprint = [
+            (milestone, duration) for milestone, _start, _end, duration in B16_WORK_WEEK_RANGES
+        ]
+        if blueprint_ranges != expected_blueprint:
+            add(
+                "Schedule 1; Blueprint",
+                "The Blueprint durations do not match the approved B16 work-week durations.",
+                "Keep Blueprint durations at 3, 4, 5 and 4 weeks.",
+            )
+        if int(blueprint.get("estimated_duration_weeks") or 0) != B16_TOTAL_WORK_WEEKS:
+            add(
+                "Blueprint",
+                "The Blueprint total duration is not 16 weeks.",
+                "Keep the fixed total delivery effort at 16 weeks.",
+            )
+    required_clause3 = {
+        "sequential work weeks": r"sequential\s+work\s+weeks",
+        "M1 starts at kick-off": r"m1\s+starts\s+at\s+(?:the\s+)?(?:synthetic\s+)?project\s+kick-?off",
+        "M2-M4 start after completion and acceptance": r"after\s+(?:both\s+)?completion\s+of\s+(?:the\s+)?(?:preceding|c)\s*milestone'?s?\s+work\s+and\s+acceptance",
+        "deemed acceptance included": r"including\s+(?:permitted\s+)?deemed\s+acceptance",
+        "review periods extend calendar duration": r"extend\s+(?:the\s+)?calendar\s+(?:project\s+)?duration",
+        "review periods automatically included": r"automatically\s+included",
+        "parallel activities not double-counted": r"parallel\s+activities?[^.]{0,80}not\s+(?:be\s+)?double-counted",
+        "other changes via Clause 7": r"clause\s+7",
+    }
+    for label, pattern in required_clause3.items():
+        if not re.search(pattern, clause3, flags=re.IGNORECASE):
+            add(
+                "3",
+                f"Clause 3.1 does not state the B16 calendar rule: {label}.",
+                "State the approved sequential work-week and review-period rule in Clause 3.1.",
+            )
+    schedule_basis = _lower(document.get("schedule_basis", ""))
+    assumptions = " ".join(_lower(item) for item in document.get("assumptions_and_dependencies") or [])
+    for field, text in (("schedule_basis", schedule_basis), ("assumptions", assumptions)):
+        for label, pattern in required_clause3.items():
+            if not re.search(pattern, text, flags=re.IGNORECASE):
+                add(
+                    field,
+                    f"The {field} does not state the B16 calendar rule: {label}.",
+                    "Synchronise the schedule basis and assumptions.",
+                )
+    try:
+        timely = compute_delivery_calendar_schedule(commercial)
+    except Exception as exc:  # pragma: no cover - defensive
+        add(
+            "commercial-terms",
+            f"The B16 calendar calculation cannot run: {type(exc).__name__}: {exc}.",
+            "Fix the structured delivery schedule.",
+        )
+    else:
+        if timely.get("total_work_weeks") != B16_TOTAL_WORK_WEEKS:
+            add(
+                "commercial-terms",
+                "The calendar calculation does not use 16 work weeks.",
+                "Use the approved work-week total.",
+            )
+        if not timely.get("review_periods_included"):
+            add(
+                "commercial-terms",
+                "The calendar calculation does not automatically include the contractual review periods.",
+                "Include the ten-Business-Day review period for each milestone.",
+            )
+        expected_work_days = B16_TOTAL_WORK_WEEKS * 5
+        if timely.get("total_work_business_days") != expected_work_days:
+            add(
+                "commercial-terms",
+                "The calendar calculation double-counts or omits work days.",
+                "Keep sequential work days at 16 x 5.",
+            )
+        if timely.get("elapsed_calendar_days", 0) <= B16_TOTAL_WORK_WEEKS * 7:
+            add(
+                "commercial-terms",
+                "The calendar calculation omits the extension caused by acceptance review periods.",
+                "Include review periods in the elapsed calendar duration.",
+            )
+    return findings
+
+
+def _commercial_terminology_findings(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    *,
+    manifest: dict[str, Any] | None = None,
+    evidence_text: str | None = None,
+    pdf_text: str | None = None,
+) -> list[dict[str, str]]:
+    findings: list[dict[str, str]] = []
+    clauses = _clause_texts(document)
+    schedule2 = _schedule(document, "2") or {}
+    statement = B14_THIRD_PARTY_COST_STATEMENT
+
+    def add(location: str, description: str, remediation: str) -> None:
+        findings.append(
+            {"location": location, "description": description, "remediation": remediation}
+        )
+
+    if statement not in clauses.get("4", ""):
+        add(
+            "4",
+            "Clause 4.1 does not use the approved B14 third-party-cost wording.",
+            "Use the exact sentence 'Documented non-refundable third-party costs at actual cost.'",
+        )
+    if statement not in clauses.get("15", ""):
+        add(
+            "15",
+            "Clause 15.3 does not use the approved B14 third-party-cost wording.",
+            "Use the exact sentence and retain no double recovery.",
+        )
+    if "Documented non-refundable third-party costs at actual cost." not in _flat(schedule2):
+        add(
+            "Schedule 2",
+            "Schedule 2 does not carry the approved B14 third-party-cost wording.",
+            "Regenerate Schedule 2 from the structured commercial record.",
+        )
+    if str(commercial.get("pro_rata", {}).get("third_party_costs") or "").strip() != statement:
+        add(
+            "commercial-terms",
+            "The structured pro-rata third-party-cost wording is not the approved exact text.",
+            "Use the exact B14 sentence in the structured field.",
+        )
+    if str((commercial.get("third_party_costs") or {}).get("statement") or "").strip() != statement:
+        add(
+            "commercial-terms",
+            "The structured third-party-cost statement is not the approved exact text.",
+            "Use the exact B14 sentence in the structured field.",
+        )
+    if statement not in _flat(document.get("termination", "")):
+        add(
+            "termination",
+            "The termination narrative field does not carry the approved B14 wording.",
+            "Synchronise the termination narrative from the commercial record.",
+        )
+    corpus = "\n".join(_all_strings(document))
+    lowered = _lower(corpus)
+    if "non-cancellable" in lowered:
+        add(
+            "4; 15; Schedule 2",
+            "The prohibited third-party-cost adjective 'non-cancellable' remains in the active document.",
+            "Replace it with the approved exact B14 wording.",
+        )
+    for sentence in re.findall(r"[^.]*third[- ]party\s+costs?[^.]*\.", corpus, flags=re.IGNORECASE):
+        lowered_sentence = _lower(sentence)
+        if (
+            "reimburs" in lowered_sentence
+            or "at actual cost" in lowered_sentence
+            or "at cost" in lowered_sentence
+        ) and "Documented non-refundable third-party costs at actual cost." not in sentence:
+            add(
+                "third-party costs",
+                "A third-party-cost reimbursement sentence does not use the approved exact B14 "
+                "wording: " + sentence.strip()[:180],
+                "Use the exact sentence consistently.",
+            )
+    if "no double recovery" not in lowered and "without double recovery" not in lowered:
+        add(
+            "commercial-terms",
+            "The B14 no-double-recovery rule is not stated.",
+            "State that third-party costs are not recovered twice and count within USD 480,000.",
+        )
+    if evidence_text is not None and statement not in evidence_text:
+        add(
+            "evidence",
+            "The synthetic evidence does not carry the approved B14 third-party-cost wording.",
+            "Synchronise the evidence source chunk.",
+        )
+    if pdf_text is not None and statement not in pdf_text:
+        add(
+            "PDF",
+            "The rendered PDF does not contain the approved B14 third-party-cost wording.",
+            "Re-render the PDF from the synchronised document.",
+        )
+    return findings
+
+
+def _future_event_demonstration_findings(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    blueprint_fixture: dict[str, Any] | None = None,
+) -> list[dict[str, str]]:
+    findings: list[dict[str, str]] = []
+    clauses = _clause_texts(document)
+    clause5 = clauses.get("5", "")
+    clause10 = clauses.get("10", "")
+    schedule1_m4 = _schedule_1_milestones(document).get("M4") or {}
+    simulation_criteria = _sowb_13_criteria(document)
+
+    def add(location: str, description: str, remediation: str) -> None:
+        findings.append(
+            {"location": location, "description": description, "remediation": remediation}
+        )
+
+    if not _b12_simulation_text_present(clause5):
+        add(
+            "5",
+            "The B12 isolated synthetic simulation for Hypercare/Warranty visibility is absent.",
+            "Restore the isolated simulation and prohibited effects.",
+        )
+    if not any(_b12_simulation_text_present(item) for item in simulation_criteria):
+        add(
+            "Schedule 1, SOWB-13",
+            "SOWB-13 does not demonstrate Hypercare/Warranty visibility through the isolated simulation.",
+            "Restore the B12 SOWB-13 criterion.",
+        )
+    if "hypercare" in _lower(schedule1_m4.get("objective")) and not _any(
+        (r"without\s+starting", r"without\s+requiring", r"not\s+start"),
+        _lower(schedule1_m4.get("objective")),
+    ):
+        add(
+            "Schedule 1, M4",
+            "The M4 objective requires the actual Hypercare/Warranty period before acceptance.",
+            "State readiness without starting either period.",
+        )
+    # B18: retention-period expiry must be demonstrable before M4 acceptance.
+    retention_text = _lower(clause10 + "\n" + str(commercial.get("retention") or {}))
+    if not _b18_retention_simulation_text_present(clause10):
+        add(
+            "10",
+            "Clause 10 does not permit the isolated time simulation for retention-period expiry, "
+            "mandatory deletion, temporary archiving and deletion-event logging.",
+            "Add the B18 isolated time simulation with every prohibition.",
+        )
+    if not _b18_sowb_10_criterion_present(document):
+        add(
+            "Schedule 1, SOWB-10",
+            "SOWB-10 does not demonstrate retention-period expiry through the isolated time "
+            "simulation, so its acceptance can depend on a future Final Acceptance.",
+            "Add the B18 retention simulation to the SOWB-10 criterion.",
+        )
+    if "final acceptance" in retention_text and not _b18_retention_simulation_text_present(clause10):
+        add(
+            "10; Schedule 1, SOWB-10",
+            "The retention-period demonstration still requires an event that occurs after M4 "
+            "acceptance (Final Acceptance).",
+            "Use the isolated time simulation; do not change the actual retention periods.",
+        )
+    actual_retention = (commercial.get("retention") or {})
+    if int(actual_retention.get("final_acceptance_days") or 0) != 90:
+        add(
+            "commercial-terms",
+            "The actual retention period after Final Acceptance is no longer 90 calendar days.",
+            "Keep the approved 90-calendar-day retention.",
+        )
+    if int(actual_retention.get("early_termination_days") or 0) != 30:
+        add(
+            "commercial-terms",
+            "The actual retention period after early termination is no longer 30 calendar days.",
+            "Keep the approved 30-calendar-day retention.",
+        )
+    if actual_retention.get("mandatory_final_deletion") is not True:
+        add(
+            "commercial-terms",
+            "Final deletion is no longer mandatory.",
+            "Keep mandatory final deletion.",
+        )
+    return findings
+
+
+def _dependency_circularity_516_findings(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    blueprint_fixture: dict[str, Any] | None = None,
+) -> list[dict[str, str]]:
+    """Acyclic graph including story acceptance, retention simulation and final review."""
+    findings: list[dict[str, str]] = []
+    graph: dict[str, set[str]] = {}
+
+    def depends(node: str, on: str) -> None:
+        graph.setdefault(node, set()).add(on)
+
+    blueprint = (blueprint_fixture or {}).get("blueprint") or {}
+    for milestone in blueprint.get("milestones") or []:
+        for epic in milestone.get("epics") or []:
+            for story in epic.get("stories") or []:
+                for dependency in story.get("depends_on") or []:
+                    depends(str(story.get("key")), str(dependency))
+    for story in B13_STORIES:
+        depends(f"{story} acceptance", story)
+        depends("SOWB-13", f"{story} acceptance")
+    depends("M4 acceptance", "SOWB-13")
+    depends("P2", "M1 acceptance")
+    depends("P3", "M2 acceptance")
+    depends("P4", "M3 acceptance")
+    depends("P5", "M4 acceptance")
+    depends("P6", "Final Acceptance")
+    depends("Final Acceptance", "M4 acceptance")
+    depends("Final Acceptance", "Final Acceptance Pack delivery")
+    depends("Hypercare", "Final Acceptance")
+    depends("Warranty", "Final Acceptance")
+    if _b18_retention_simulation_text_present(_clause_texts(document).get("10", "")) and (
+        _b18_sowb_10_criterion_present(document)
+    ):
+        depends("SOWB-10 acceptance", "Simulated retention expiry")
+    else:
+        depends("SOWB-10 acceptance", "Retention expiry")
+        depends("Retention expiry", "Final Acceptance")
+    cycle = _cycle_path(graph)
+    if cycle:
+        findings.append(
+            {
+                "location": "5; 10; Schedule 1",
+                "description": (
+                    "The story, milestone, Final Acceptance, Hypercare, Warranty, retention and "
+                    "payment dependency graph contains a cycle: " + " -> ".join(cycle) + "."
+                ),
+                "remediation": (
+                    "Use the B13 individual story-acceptance procedure and the B18 isolated time "
+                    "simulation; keep Final Acceptance as the sole actual start point."
+                ),
+            }
+        )
+    return findings
+
+
+def advanced_deterministic_checks_516(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    *,
+    blueprint_fixture: dict[str, Any] | None = None,
+    manifest: dict[str, Any] | None = None,
+    evidence_text: str | None = None,
+    pdf_text: str | None = None,
+    word_text: str | None = None,
+    plan_text: str | None = None,
+) -> dict[str, Any]:
+    """Run the seven Phase 5.16B checks and return a named result."""
+    checks = {
+        "mandatory_prerequisite_procedures": _mandatory_prerequisite_procedure_findings(
+            document, commercial
+        ),
+        "acceptance_dependency_circularity": _dependency_circularity_516_findings(
+            document, commercial, blueprint_fixture
+        ),
+        "blueprint_reference_consistency": _blueprint_reference_consistency_findings(
+            document,
+            commercial,
+            blueprint_fixture=blueprint_fixture,
+            pdf_text=pdf_text,
+            word_text=word_text,
+            plan_text=plan_text,
+        ),
+        "calendar_arithmetic_consistency": _calendar_arithmetic_findings(
+            document, commercial, blueprint_fixture
+        ),
+        "commercial_terminology_consistency": _commercial_terminology_findings(
+            document,
+            commercial,
+            manifest=manifest,
+            evidence_text=evidence_text,
+            pdf_text=pdf_text,
+        ),
+        "future_event_demonstration": _future_event_demonstration_findings(
+            document, commercial, blueprint_fixture
+        ),
+        "revision_5_regression": revision_5_finding_resolution(
+            document, commercial, blueprint_fixture
+        )["findings"],
+    }
+    return {
+        "ok": all(not findings for findings in checks.values()),
+        "checks": {
+            name: {"ok": not findings, "findings": findings}
+            for name, findings in checks.items()
+        },
+    }
+
+
+def revision_5_finding_resolution(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    blueprint_fixture: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Deterministically verify the five Revision 5 Critic findings are fixed."""
+    clauses = _clause_texts(document)
+    clause2 = _lower(clauses.get("2", ""))
+    clause4 = clauses.get("4", "")
+    clause5 = clauses.get("5", "")
+    clause15 = clauses.get("15", "")
+    schedule2 = _schedule(document, "2") or {}
+    current = str((blueprint_fixture or {}).get("version") or "")
+    findings = _mandatory_prerequisite_procedure_findings(document, commercial)
+    individual_story_ok = not any(
+        "individual story-acceptance procedure" in _lower(item.get("description"))
+        for item in findings
+    ) and bool(_any((r"sowb-10,\s*sowb-11\s+and\s+sowb-12",), _lower(clause5)))
+    blueprint_ok = bool(current) and f"sowb-blueprint-001 version {current}" in clause2
+    calendar_ok = not _calendar_arithmetic_findings(document, commercial, blueprint_fixture)
+    final_review_ok = B17_FINAL_ACCEPTANCE_REVIEW_STATEMENT.lower() in _lower(clause5)
+    terminology_ok = (
+        B14_THIRD_PARTY_COST_STATEMENT in clause4
+        and B14_THIRD_PARTY_COST_STATEMENT in clause15
+        and B14_THIRD_PARTY_COST_STATEMENT in _flat(schedule2)
+    )
+    checks = {
+        "5; Schedule 1, SOWB-13": {
+            "resolved": bool(individual_story_ok),
+            "individual_story_acceptance_procedure": bool(individual_story_ok),
+        },
+        "2": {
+            "resolved": bool(blueprint_ok),
+            "clause_2_1_uses_current_blueprint_version": bool(blueprint_ok),
+        },
+        "3; schedule_basis": {
+            "resolved": bool(calendar_ok),
+            "calendar_arithmetic_consistent": bool(calendar_ok),
+        },
+        "5": {
+            "resolved": bool(final_review_ok),
+            "b17_final_review_statement": bool(final_review_ok),
+        },
+        "4; 15": {
+            "resolved": bool(terminology_ok),
+            "approved_third_party_wording": bool(terminology_ok),
+        },
+    }
+    checks["all_resolved"] = all(item["resolved"] for item in checks.values())
+    return {"checks": checks, "all_resolved": checks["all_resolved"], "findings": findings}
+
+
 def advanced_deterministic_checks(
     document: dict[str, Any],
     commercial: dict[str, Any],
@@ -2675,4 +3683,50 @@ def validate_commercial_text_fields(commercial: dict[str, Any]) -> list[str]:
             errors.append(
                 "final_acceptance_definition must state that Final Acceptance is the sole start point"
             )
+    if owner_decisions_5_16(commercial):
+        acceptance = _lower(commercial.get("acceptance_process"))
+        for required in (
+            "sowb-10",
+            "sowb-11",
+            "sowb-12",
+            "five (5) business days",
+            "ten (10) business days",
+            "two (2) additional business days",
+            "sowb-13 is accepted together with m4",
+            "story points accepted by the customer in writing",
+        ):
+            if required not in acceptance:
+                errors.append(
+                    f"B13 acceptance_process must include the individual story procedure ({required})"
+                )
+        if str(commercial.get("pro_rata", {}).get("third_party_costs") or "").strip() != (
+            B14_THIRD_PARTY_COST_STATEMENT
+        ):
+            errors.append("B14 pro_rata third-party cost statement must use the approved exact text")
+        third_party = commercial.get("third_party_costs") or {}
+        if str(third_party.get("statement") or "").strip() != B14_THIRD_PARTY_COST_STATEMENT:
+            errors.append("B14 structured third-party cost statement must use the approved exact text")
+        final_definition = str(commercial.get("final_acceptance_definition") or "")
+        if B17_FINAL_ACCEPTANCE_REVIEW_STATEMENT not in final_definition:
+            errors.append(
+                "B17 final_acceptance_definition must contain the approved exact review wording"
+            )
+        if "later of" not in _lower(final_definition):
+            errors.append("B17 final_acceptance_definition must state the later-of review start")
+        simulation = (commercial.get("retention") or {}).get("simulation") or {}
+        statement = _lower(simulation.get("statement"))
+        for required in (
+            "isolated time simulation",
+            "retention-period expiry",
+            "mandatory deletion",
+            "temporary archiving",
+            "deletion-event logging",
+            "must not change actual retention periods",
+            "delete working data",
+            "create final acceptance",
+        ):
+            if required not in statement:
+                errors.append(
+                    f"B18 retention simulation statement must include {required!r}"
+                )
     return errors

@@ -1,0 +1,15 @@
+store,table,before,after,deleted,expected_after,ok
+data/runs.db,decisions,1694,0,1694,0,True
+data/runs.db,events,2879,0,2879,0,True
+data/runs.db,operations,90886,21894,68992,21894,True
+data/runs.db,revisions,9944,163,9781,163,True
+data/runs.db,runs,7239,242,6997,242,True
+data/checkpoints.db,checkpoints,64788,2863,61925,2863,True
+data/checkpoints.db,writes,639205,26777,612428,26777,True
+data/clarifications.db,clarification_requests,129,19,110,19,True
+data/review_workflow.db,approvals,3,3,0,3,True
+data/review_workflow.db,correction_resolutions,25,25,0,25,True
+data/review_workflow.db,review_decisions,25,25,0,25,True
+data/provisioning.db,provisioning_confirmations,3,3,0,3,True
+data/review_decisions.db,correction_resolutions,0,0,0,0,True
+data/review_decisions.db,review_decisions,0,0,0,0,True

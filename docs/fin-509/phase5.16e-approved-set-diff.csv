@@ -1,0 +1,16 @@
+group,table,proposed_ids,derived_ids,missing_from_derived,new_in_derived,proposed_rows,derived_rows,ids_match,rows_match
+incident_residual,checkpoints,13,13,0,0,107,107,true,true
+incident_residual,writes,13,13,0,0,1114,1114,true,true
+pytest_owned_runs,runs,6997,6997,0,0,6997,6997,true,true
+pytest_owned_runs,revisions,6997,6997,0,0,9535,9535,true,true
+pytest_owned_runs,decisions,6997,6997,0,0,1694,1694,true,true
+pytest_owned_runs,events,6997,6997,0,0,2879,2879,true,true
+pytest_owned_runs,operations,6997,6997,0,0,42468,42468,true,true
+pytest_owned_checkpoints,checkpoints,6024,6024,0,0,53656,53656,true,true
+pytest_owned_checkpoints,writes,6024,6024,0,0,527149,527149,true,true
+pytest_orphan_checkpoints,checkpoints,1206,1206,0,0,8162,8162,true,true
+pytest_orphan_checkpoints,writes,1206,1206,0,0,84165,84165,true,true
+pytest_clarifications,clarification_requests,63,63,0,0,63,63,true,true
+pytest_orphan_clarifications,clarification_requests,47,47,0,0,47,47,true,true
+pytest_orphan_revisions,revisions,152,152,0,0,246,246,true,true
+pytest_orphan_operations,operations,1396,1396,0,0,26524,26524,true,true

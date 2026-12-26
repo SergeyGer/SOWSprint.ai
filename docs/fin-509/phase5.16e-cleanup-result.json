@@ -1,0 +1,1887 @@
+{
+  "phase": "5.16E",
+  "started_at": "2026-12-26T15:00:29Z",
+  "completed_at": "2026-12-26T15:03:48Z",
+  "pass": true,
+  "deleted_rows": {
+    "data/runs.db::operations": 68992,
+    "data/runs.db::events": 2879,
+    "data/runs.db::decisions": 1694,
+    "data/runs.db::revisions": 9781,
+    "data/runs.db::runs": 6997,
+    "data/checkpoints.db::writes": 612428,
+    "data/checkpoints.db::checkpoints": 61925,
+    "data/clarifications.db::clarification_requests": 110
+  },
+  "deleted_total": 764806,
+  "dryrun_vs_actual": {
+    "dryrun_pass": true,
+    "dryrun_deleted_rows": {
+      "data/runs.db::operations": 68992,
+      "data/runs.db::events": 2879,
+      "data/runs.db::decisions": 1694,
+      "data/runs.db::revisions": 9781,
+      "data/runs.db::runs": 6997,
+      "data/checkpoints.db::writes": 612428,
+      "data/checkpoints.db::checkpoints": 61925,
+      "data/clarifications.db::clarification_requests": 110
+    },
+    "dryrun_deleted_total": 764806,
+    "actual_deleted_rows": {
+      "data/runs.db::operations": 68992,
+      "data/runs.db::events": 2879,
+      "data/runs.db::decisions": 1694,
+      "data/runs.db::revisions": 9781,
+      "data/runs.db::runs": 6997,
+      "data/checkpoints.db::writes": 612428,
+      "data/checkpoints.db::checkpoints": 61925,
+      "data/clarifications.db::clarification_requests": 110
+    },
+    "actual_deleted_total": 764806,
+    "match": true
+  },
+  "store_reports": {
+    "data/runs.db": {
+      "store": "data/runs.db",
+      "journal_mode": "wal",
+      "deleted_rows": {
+        "data/runs.db::operations": 68992,
+        "data/runs.db::events": 2879,
+        "data/runs.db::decisions": 1694,
+        "data/runs.db::revisions": 9781,
+        "data/runs.db::runs": 6997
+      },
+      "deleted_total": 90343,
+      "size_before": 128036864,
+      "committed": true,
+      "wal_checkpoint": {
+        "busy": 0,
+        "log_frames": 0,
+        "checkpointed_frames": 0
+      },
+      "wal_size_after": 0,
+      "size_after": 128036864,
+      "size_unchanged": true,
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_ok": true,
+      "tables_after": {
+        "decisions": 0,
+        "events": 0,
+        "operations": 21894,
+        "revisions": 163,
+        "runs": 242
+      }
+    },
+    "data/checkpoints.db": {
+      "store": "data/checkpoints.db",
+      "journal_mode": "wal",
+      "deleted_rows": {
+        "data/checkpoints.db::writes": 612428,
+        "data/checkpoints.db::checkpoints": 61925
+      },
+      "deleted_total": 674353,
+      "size_before": 3715903488,
+      "committed": true,
+      "wal_checkpoint": {
+        "busy": 0,
+        "log_frames": 0,
+        "checkpointed_frames": 0
+      },
+      "wal_size_after": 0,
+      "size_after": 3715903488,
+      "size_unchanged": true,
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_ok": true,
+      "tables_after": {
+        "checkpoints": 2863,
+        "writes": 26777
+      }
+    },
+    "data/clarifications.db": {
+      "store": "data/clarifications.db",
+      "journal_mode": "delete",
+      "deleted_rows": {
+        "data/clarifications.db::clarification_requests": 110
+      },
+      "deleted_total": 110,
+      "size_before": 122880,
+      "committed": true,
+      "wal_checkpoint": null,
+      "wal_size_after": 0,
+      "size_after": 122880,
+      "size_unchanged": true,
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_ok": true,
+      "tables_after": {
+        "clarification_requests": 19
+      }
+    }
+  },
+  "counts": [
+    {
+      "store": "data/runs.db",
+      "table": "decisions",
+      "before": 1694,
+      "after": 0,
+      "deleted": 1694,
+      "expected_after": 0,
+      "ok": true
+    },
+    {
+      "store": "data/runs.db",
+      "table": "events",
+      "before": 2879,
+      "after": 0,
+      "deleted": 2879,
+      "expected_after": 0,
+      "ok": true
+    },
+    {
+      "store": "data/runs.db",
+      "table": "operations",
+      "before": 90886,
+      "after": 21894,
+      "deleted": 68992,
+      "expected_after": 21894,
+      "ok": true
+    },
+    {
+      "store": "data/runs.db",
+      "table": "revisions",
+      "before": 9944,
+      "after": 163,
+      "deleted": 9781,
+      "expected_after": 163,
+      "ok": true
+    },
+    {
+      "store": "data/runs.db",
+      "table": "runs",
+      "before": 7239,
+      "after": 242,
+      "deleted": 6997,
+      "expected_after": 242,
+      "ok": true
+    },
+    {
+      "store": "data/checkpoints.db",
+      "table": "checkpoints",
+      "before": 64788,
+      "after": 2863,
+      "deleted": 61925,
+      "expected_after": 2863,
+      "ok": true
+    },
+    {
+      "store": "data/checkpoints.db",
+      "table": "writes",
+      "before": 639205,
+      "after": 26777,
+      "deleted": 612428,
+      "expected_after": 26777,
+      "ok": true
+    },
+    {
+      "store": "data/clarifications.db",
+      "table": "clarification_requests",
+      "before": 129,
+      "after": 19,
+      "deleted": 110,
+      "expected_after": 19,
+      "ok": true
+    },
+    {
+      "store": "data/review_workflow.db",
+      "table": "approvals",
+      "before": 3,
+      "after": 3,
+      "deleted": 0,
+      "expected_after": 3,
+      "ok": true
+    },
+    {
+      "store": "data/review_workflow.db",
+      "table": "correction_resolutions",
+      "before": 25,
+      "after": 25,
+      "deleted": 0,
+      "expected_after": 25,
+      "ok": true
+    },
+    {
+      "store": "data/review_workflow.db",
+      "table": "review_decisions",
+      "before": 25,
+      "after": 25,
+      "deleted": 0,
+      "expected_after": 25,
+      "ok": true
+    },
+    {
+      "store": "data/provisioning.db",
+      "table": "provisioning_confirmations",
+      "before": 3,
+      "after": 3,
+      "deleted": 0,
+      "expected_after": 3,
+      "ok": true
+    },
+    {
+      "store": "data/review_decisions.db",
+      "table": "correction_resolutions",
+      "before": 0,
+      "after": 0,
+      "deleted": 0,
+      "expected_after": 0,
+      "ok": true
+    },
+    {
+      "store": "data/review_decisions.db",
+      "table": "review_decisions",
+      "before": 0,
+      "after": 0,
+      "deleted": 0,
+      "expected_after": 0,
+      "ok": true
+    }
+  ],
+  "counts_csv": "phase5.16e-cleanup-counts.csv",
+  "affected_remaining_hash_checks": {
+    "data/runs.db::decisions": {
+      "rows": 0,
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_dryrun_remaining": {
+        "rows": 0,
+        "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "match": true
+    },
+    "data/runs.db::events": {
+      "rows": 0,
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_dryrun_remaining": {
+        "rows": 0,
+        "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "match": true
+    },
+    "data/runs.db::operations": {
+      "rows": 21894,
+      "logical_sha256": "419378c951402e0eb585c2d9373fbc75e53b61f0d943af2e9d4894a35a2d775b",
+      "expected_dryrun_remaining": {
+        "rows": 21894,
+        "logical_sha256": "419378c951402e0eb585c2d9373fbc75e53b61f0d943af2e9d4894a35a2d775b"
+      },
+      "match": true
+    },
+    "data/runs.db::revisions": {
+      "rows": 163,
+      "logical_sha256": "fbb4214a5d690b317c94066e76bbd0d96a244b6ab3840008a22dd55475ebc656",
+      "expected_dryrun_remaining": {
+        "rows": 163,
+        "logical_sha256": "fbb4214a5d690b317c94066e76bbd0d96a244b6ab3840008a22dd55475ebc656"
+      },
+      "match": true
+    },
+    "data/runs.db::runs": {
+      "rows": 242,
+      "logical_sha256": "5a758c6f591bf806b58d0e4412a8d86cc079032ee789ddd78074243c6038dc55",
+      "expected_dryrun_remaining": {
+        "rows": 242,
+        "logical_sha256": "5a758c6f591bf806b58d0e4412a8d86cc079032ee789ddd78074243c6038dc55"
+      },
+      "match": true
+    },
+    "data/checkpoints.db::checkpoints": {
+      "rows": 2863,
+      "logical_sha256": "b974581ffaf00f3eef71f213c202fba0af4a95ec8f44672a69859134d0996e2c",
+      "expected_dryrun_remaining": {
+        "rows": 2863,
+        "logical_sha256": "b974581ffaf00f3eef71f213c202fba0af4a95ec8f44672a69859134d0996e2c"
+      },
+      "match": true
+    },
+    "data/checkpoints.db::writes": {
+      "rows": 26777,
+      "logical_sha256": "e2c6c512404f582d6428523c9b684495523165119d7b2bec6e06c577d404aa0d",
+      "expected_dryrun_remaining": {
+        "rows": 26777,
+        "logical_sha256": "e2c6c512404f582d6428523c9b684495523165119d7b2bec6e06c577d404aa0d"
+      },
+      "match": true
+    },
+    "data/clarifications.db::clarification_requests": {
+      "rows": 19,
+      "logical_sha256": "e5edb10b012c944a6c7c01482eb8fb5a05cc49654f8950ffbb411920d5a18c9c",
+      "expected_dryrun_remaining": {
+        "rows": 19,
+        "logical_sha256": "e5edb10b012c944a6c7c01482eb8fb5a05cc49654f8950ffbb411920d5a18c9c"
+      },
+      "match": true
+    }
+  },
+  "untouched_main_hash_checks": {
+    "data/review_workflow.db::approvals": {
+      "rows": 3,
+      "logical_sha256": "0bc4a848787382dcfbfbc53caf25286ecb96a0481ecfc98f94451fe3bcdc6432",
+      "match": true
+    },
+    "data/review_workflow.db::correction_resolutions": {
+      "rows": 25,
+      "logical_sha256": "864336ade7f68f6833adf63a0bc7696636569a65653223f15dd230953541873e",
+      "match": true
+    },
+    "data/review_workflow.db::review_decisions": {
+      "rows": 25,
+      "logical_sha256": "dec2ab663eca65217ff909cabee113ce84e4e9afc2634eb57bd9a9515e5c7ab0",
+      "match": true
+    },
+    "data/provisioning.db::provisioning_confirmations": {
+      "rows": 3,
+      "logical_sha256": "5ba5394d60d45a03e2af4e439471c57a582e187a651b55c34c962ecf97d47f16",
+      "match": true
+    },
+    "data/review_decisions.db::correction_resolutions": {
+      "rows": 0,
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    "data/review_decisions.db::review_decisions": {
+      "rows": 0,
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    }
+  },
+  "target_remaining_checks": [
+    {
+      "group": "incident_residual",
+      "store": "data/checkpoints.db",
+      "table": "checkpoints",
+      "remaining": 0
+    },
+    {
+      "group": "incident_residual",
+      "store": "data/checkpoints.db",
+      "table": "writes",
+      "remaining": 0
+    },
+    {
+      "group": "pytest_owned_runs",
+      "store": "data/runs.db",
+      "table": "runs",
+      "remaining": 0
+    },
+    {
+      "group": "pytest_owned_runs",
+      "store": "data/runs.db",
+      "table": "revisions",
+      "remaining": 0
+    },
+    {
+      "group": "pytest_owned_runs",
+      "store": "data/runs.db",
+      "table": "decisions",
+      "remaining": 0
+    },
+    {
+      "group": "pytest_owned_runs",
+      "store": "data/runs.db",
+      "table": "events",
+      "remaining": 0
+    },
+    {
+      "group": "pytest_owned_runs",
+      "store": "data/runs.db",
+      "table": "operations",
+      "remaining": 0
+    },
+    {
+      "group": "pytest_owned_checkpoints",
+      "store": "data/checkpoints.db",
+      "table": "checkpoints",
+      "remaining": 0
+    },
+    {
+      "group": "pytest_owned_checkpoints",
+      "store": "data/checkpoints.db",
+      "table": "writes",
+      "remaining": 0
+    },
+    {
+      "group": "pytest_orphan_checkpoints",
+      "store": "data/checkpoints.db",
+      "table": "checkpoints",
+      "remaining": 0
+    },
+    {
+      "group": "pytest_orphan_checkpoints",
+      "store": "data/checkpoints.db",
+      "table": "writes",
+      "remaining": 0
+    },
+    {
+      "group": "pytest_clarifications",
+      "store": "data/clarifications.db",
+      "table": "clarification_requests",
+      "remaining": 0
+    },
+    {
+      "group": "pytest_orphan_clarifications",
+      "store": "data/clarifications.db",
+      "table": "clarification_requests",
+      "remaining": 0
+    },
+    {
+      "group": "pytest_orphan_revisions",
+      "store": "data/runs.db",
+      "table": "revisions",
+      "remaining": 0
+    },
+    {
+      "group": "pytest_orphan_operations",
+      "store": "data/runs.db",
+      "table": "operations",
+      "remaining": 0
+    }
+  ],
+  "target_row_checks_after": [
+    {
+      "group": "incident_residual",
+      "store": "data/checkpoints.db",
+      "table": "checkpoints",
+      "expected_rows": 107,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "incident_residual",
+      "store": "data/checkpoints.db",
+      "table": "writes",
+      "expected_rows": 1114,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "pytest_owned_runs",
+      "store": "data/runs.db",
+      "table": "runs",
+      "expected_rows": 6997,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "pytest_owned_runs",
+      "store": "data/runs.db",
+      "table": "revisions",
+      "expected_rows": 9535,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "pytest_owned_runs",
+      "store": "data/runs.db",
+      "table": "decisions",
+      "expected_rows": 1694,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "pytest_owned_runs",
+      "store": "data/runs.db",
+      "table": "events",
+      "expected_rows": 2879,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "pytest_owned_runs",
+      "store": "data/runs.db",
+      "table": "operations",
+      "expected_rows": 42468,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "pytest_owned_checkpoints",
+      "store": "data/checkpoints.db",
+      "table": "checkpoints",
+      "expected_rows": 53656,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "pytest_owned_checkpoints",
+      "store": "data/checkpoints.db",
+      "table": "writes",
+      "expected_rows": 527149,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "pytest_orphan_checkpoints",
+      "store": "data/checkpoints.db",
+      "table": "checkpoints",
+      "expected_rows": 8162,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "pytest_orphan_checkpoints",
+      "store": "data/checkpoints.db",
+      "table": "writes",
+      "expected_rows": 84165,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "pytest_clarifications",
+      "store": "data/clarifications.db",
+      "table": "clarification_requests",
+      "expected_rows": 63,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "pytest_orphan_clarifications",
+      "store": "data/clarifications.db",
+      "table": "clarification_requests",
+      "expected_rows": 47,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "pytest_orphan_revisions",
+      "store": "data/runs.db",
+      "table": "revisions",
+      "expected_rows": 246,
+      "actual_rows": 0,
+      "ok": false
+    },
+    {
+      "group": "pytest_orphan_operations",
+      "store": "data/runs.db",
+      "table": "operations",
+      "expected_rows": 26524,
+      "actual_rows": 0,
+      "ok": false
+    }
+  ],
+  "protected_presence_before": {
+    "scenario_a": {
+      "run_ids": {
+        "expected": 1,
+        "missing": []
+      },
+      "thread_ids": {
+        "expected": 1,
+        "missing": []
+      },
+      "clarification_request_ids": {
+        "expected": 9,
+        "missing": []
+      },
+      "ok": true
+    },
+    "scenario_b": {
+      "scenario_b": {
+        "missing_runs": [],
+        "missing_revision_numbers": [],
+        "missing_clarifications": []
+      },
+      "ok": true
+    },
+    "approvals_provisioning": {
+      "review_ids": {
+        "expected": 3,
+        "missing_approvals": [],
+        "missing_decisions": [],
+        "missing_resolutions": [],
+        "missing_provisioning": []
+      },
+      "approval_ids": {
+        "expected": 3,
+        "missing": []
+      },
+      "review_decision_ids": {
+        "expected": 25,
+        "missing": []
+      },
+      "correction_resolution_ids": {
+        "expected": 25,
+        "missing": []
+      },
+      "provisioning_keys": {
+        "expected": 3,
+        "missing": []
+      },
+      "ok": true
+    },
+    "replay": {
+      "revision_run_ids": {
+        "expected": 2,
+        "missing": []
+      },
+      "clarification_request_ids": {
+        "expected": 10,
+        "missing": []
+      },
+      "revision_keys": {
+        "expected": 2,
+        "missing": []
+      },
+      "ok": true
+    },
+    "baseline_pending_owner_decision": {
+      "run_ids": {
+        "expected": 213,
+        "missing": []
+      },
+      "thread_ids": {
+        "expected": 300,
+        "missing": []
+      },
+      "ok": true
+    },
+    "workspace_approval_demo_other": {
+      "run_ids": {
+        "expected": 13,
+        "missing": []
+      },
+      "thread_ids": {
+        "expected": 13,
+        "missing": []
+      },
+      "ok": true
+    },
+    "workspace_approval_demo_orphan_threads": {
+      "thread_ids": {
+        "expected": 2,
+        "missing": []
+      },
+      "ok": true
+    },
+    "demo_orphan_threads": {
+      "thread_ids": {
+        "expected": 1,
+        "missing": []
+      },
+      "ok": true
+    },
+    "deferred_demo_benchmark_orphan_operations": {
+      "operation_run_ids": {
+        "expected": 25,
+        "missing": []
+      },
+      "ok": true
+    },
+    "unproven_orphan_operations": {
+      "operation_run_ids": {
+        "expected": 5,
+        "missing": []
+      },
+      "ok": true
+    },
+    "anonymous_runs": {
+      "run_ids": {
+        "expected": 14,
+        "missing": []
+      },
+      "ok": true
+    },
+    "dbg_run": {
+      "run_ids": {
+        "expected": 1,
+        "missing": []
+      },
+      "thread_ids": {
+        "expected": 1,
+        "missing": []
+      },
+      "ok": true
+    },
+    "all_remaining_after_proposed_cleanup": {
+      "run_ids": {
+        "expected": 242,
+        "missing": []
+      },
+      "thread_ids": {
+        "expected": 318,
+        "missing": []
+      },
+      "clarification_request_ids": {
+        "expected": 19,
+        "missing": []
+      },
+      "ok": true
+    }
+  },
+  "protected_presence_after": {
+    "scenario_a": {
+      "run_ids": {
+        "expected": 1,
+        "missing": []
+      },
+      "thread_ids": {
+        "expected": 1,
+        "missing": []
+      },
+      "clarification_request_ids": {
+        "expected": 9,
+        "missing": []
+      },
+      "ok": true
+    },
+    "scenario_b": {
+      "scenario_b": {
+        "missing_runs": [],
+        "missing_revision_numbers": [],
+        "missing_clarifications": []
+      },
+      "ok": true
+    },
+    "approvals_provisioning": {
+      "review_ids": {
+        "expected": 3,
+        "missing_approvals": [],
+        "missing_decisions": [],
+        "missing_resolutions": [],
+        "missing_provisioning": []
+      },
+      "approval_ids": {
+        "expected": 3,
+        "missing": []
+      },
+      "review_decision_ids": {
+        "expected": 25,
+        "missing": []
+      },
+      "correction_resolution_ids": {
+        "expected": 25,
+        "missing": []
+      },
+      "provisioning_keys": {
+        "expected": 3,
+        "missing": []
+      },
+      "ok": true
+    },
+    "replay": {
+      "revision_run_ids": {
+        "expected": 2,
+        "missing": []
+      },
+      "clarification_request_ids": {
+        "expected": 10,
+        "missing": []
+      },
+      "revision_keys": {
+        "expected": 2,
+        "missing": []
+      },
+      "ok": true
+    },
+    "baseline_pending_owner_decision": {
+      "run_ids": {
+        "expected": 213,
+        "missing": []
+      },
+      "thread_ids": {
+        "expected": 300,
+        "missing": []
+      },
+      "ok": true
+    },
+    "workspace_approval_demo_other": {
+      "run_ids": {
+        "expected": 13,
+        "missing": []
+      },
+      "thread_ids": {
+        "expected": 13,
+        "missing": []
+      },
+      "ok": true
+    },
+    "workspace_approval_demo_orphan_threads": {
+      "thread_ids": {
+        "expected": 2,
+        "missing": []
+      },
+      "ok": true
+    },
+    "demo_orphan_threads": {
+      "thread_ids": {
+        "expected": 1,
+        "missing": []
+      },
+      "ok": true
+    },
+    "deferred_demo_benchmark_orphan_operations": {
+      "operation_run_ids": {
+        "expected": 25,
+        "missing": []
+      },
+      "ok": true
+    },
+    "unproven_orphan_operations": {
+      "operation_run_ids": {
+        "expected": 5,
+        "missing": []
+      },
+      "ok": true
+    },
+    "anonymous_runs": {
+      "run_ids": {
+        "expected": 14,
+        "missing": []
+      },
+      "ok": true
+    },
+    "dbg_run": {
+      "run_ids": {
+        "expected": 1,
+        "missing": []
+      },
+      "thread_ids": {
+        "expected": 1,
+        "missing": []
+      },
+      "ok": true
+    },
+    "all_remaining_after_proposed_cleanup": {
+      "run_ids": {
+        "expected": 242,
+        "missing": []
+      },
+      "thread_ids": {
+        "expected": 318,
+        "missing": []
+      },
+      "clarification_request_ids": {
+        "expected": 19,
+        "missing": []
+      },
+      "ok": true
+    }
+  },
+  "protected_fingerprints": {
+    "scenario_a": {
+      "before": {
+        "data/runs.db::runs": {
+          "rows": 1,
+          "logical_sha256": "416b10d50503dc79e506af56f1fa562730d405f996280cf7f7ad84c97fb070c0"
+        },
+        "data/runs.db::revisions": {
+          "rows": 6,
+          "logical_sha256": "854a756a87125e164fad8c078c81858c3b0766e969974c47c582be2ba9eac39c"
+        },
+        "data/runs.db::decisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::events": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::operations": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/checkpoints.db::checkpoints": {
+          "rows": 11,
+          "logical_sha256": "3597348e1bc5c8faffd2c78384cd42ecdba2cfbf75daf1280cffdfb37e46b6f6"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 87,
+          "logical_sha256": "301fd7e0808a5595824061cbb3aa9072622771144e5c93bda0fd42c993cc921e"
+        },
+        "data/clarifications.db::clarification_requests": {
+          "rows": 9,
+          "logical_sha256": "d3c0e099762efad475fbda60b45388c606df462b33b848206f239bd577c7d1fb"
+        }
+      },
+      "after": {
+        "data/runs.db::runs": {
+          "rows": 1,
+          "logical_sha256": "416b10d50503dc79e506af56f1fa562730d405f996280cf7f7ad84c97fb070c0"
+        },
+        "data/runs.db::revisions": {
+          "rows": 6,
+          "logical_sha256": "854a756a87125e164fad8c078c81858c3b0766e969974c47c582be2ba9eac39c"
+        },
+        "data/runs.db::decisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::events": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::operations": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/checkpoints.db::checkpoints": {
+          "rows": 11,
+          "logical_sha256": "3597348e1bc5c8faffd2c78384cd42ecdba2cfbf75daf1280cffdfb37e46b6f6"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 87,
+          "logical_sha256": "301fd7e0808a5595824061cbb3aa9072622771144e5c93bda0fd42c993cc921e"
+        },
+        "data/clarifications.db::clarification_requests": {
+          "rows": 9,
+          "logical_sha256": "d3c0e099762efad475fbda60b45388c606df462b33b848206f239bd577c7d1fb"
+        }
+      },
+      "match": true
+    },
+    "approvals_provisioning": {
+      "before": {
+        "data/review_workflow.db::approvals": {
+          "rows": 3,
+          "logical_sha256": "0bc4a848787382dcfbfbc53caf25286ecb96a0481ecfc98f94451fe3bcdc6432"
+        },
+        "data/review_workflow.db::review_decisions": {
+          "rows": 25,
+          "logical_sha256": "dec2ab663eca65217ff909cabee113ce84e4e9afc2634eb57bd9a9515e5c7ab0"
+        },
+        "data/review_workflow.db::correction_resolutions": {
+          "rows": 25,
+          "logical_sha256": "864336ade7f68f6833adf63a0bc7696636569a65653223f15dd230953541873e"
+        },
+        "data/provisioning.db::provisioning_confirmations": {
+          "rows": 3,
+          "logical_sha256": "5ba5394d60d45a03e2af4e439471c57a582e187a651b55c34c962ecf97d47f16"
+        }
+      },
+      "after": {
+        "data/review_workflow.db::approvals": {
+          "rows": 3,
+          "logical_sha256": "0bc4a848787382dcfbfbc53caf25286ecb96a0481ecfc98f94451fe3bcdc6432"
+        },
+        "data/review_workflow.db::review_decisions": {
+          "rows": 25,
+          "logical_sha256": "dec2ab663eca65217ff909cabee113ce84e4e9afc2634eb57bd9a9515e5c7ab0"
+        },
+        "data/review_workflow.db::correction_resolutions": {
+          "rows": 25,
+          "logical_sha256": "864336ade7f68f6833adf63a0bc7696636569a65653223f15dd230953541873e"
+        },
+        "data/provisioning.db::provisioning_confirmations": {
+          "rows": 3,
+          "logical_sha256": "5ba5394d60d45a03e2af4e439471c57a582e187a651b55c34c962ecf97d47f16"
+        }
+      },
+      "match": true
+    },
+    "replay": {
+      "before": {
+        "data/runs.db::revisions": {
+          "rows": 2,
+          "logical_sha256": "d35b043e46b857a514ba63db6f4ea5a3f59f81a27806002c27ee6bceb9c4b868"
+        },
+        "data/clarifications.db::clarification_requests": {
+          "rows": 10,
+          "logical_sha256": "65b76d1fc61e1782e8fead17f0725d6f2582ade21fe063b777a9cc445cee1a2c"
+        }
+      },
+      "after": {
+        "data/runs.db::revisions": {
+          "rows": 2,
+          "logical_sha256": "d35b043e46b857a514ba63db6f4ea5a3f59f81a27806002c27ee6bceb9c4b868"
+        },
+        "data/clarifications.db::clarification_requests": {
+          "rows": 10,
+          "logical_sha256": "65b76d1fc61e1782e8fead17f0725d6f2582ade21fe063b777a9cc445cee1a2c"
+        }
+      },
+      "match": true
+    },
+    "baseline_pending_owner_decision": {
+      "before": {
+        "data/runs.db::runs": {
+          "rows": 213,
+          "logical_sha256": "4e01803621110a52189ff79782b5528553f638a853697da44259676df708f716"
+        },
+        "data/runs.db::revisions": {
+          "rows": 129,
+          "logical_sha256": "b13c4dcaedadea6e89d5ea6e11ccacd94bfb24c04e700673b04b7d5f685eb8e3"
+        },
+        "data/runs.db::decisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::events": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::operations": {
+          "rows": 6603,
+          "logical_sha256": "02098713a99d026346bf668711d3c27e0a150c45f55aae73a576aa9b02adaf0f"
+        },
+        "data/checkpoints.db::checkpoints": {
+          "rows": 2681,
+          "logical_sha256": "6ca7343607da908de19b45bcc71a7f8c2ac3bf30238b80db46fcdbdf96eb1a59"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 25022,
+          "logical_sha256": "f8889144495801627e5424e6f52c830300c4d4f00d8178b8a025d9abb3914ac8"
+        }
+      },
+      "after": {
+        "data/runs.db::runs": {
+          "rows": 213,
+          "logical_sha256": "4e01803621110a52189ff79782b5528553f638a853697da44259676df708f716"
+        },
+        "data/runs.db::revisions": {
+          "rows": 129,
+          "logical_sha256": "b13c4dcaedadea6e89d5ea6e11ccacd94bfb24c04e700673b04b7d5f685eb8e3"
+        },
+        "data/runs.db::decisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::events": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::operations": {
+          "rows": 6603,
+          "logical_sha256": "02098713a99d026346bf668711d3c27e0a150c45f55aae73a576aa9b02adaf0f"
+        },
+        "data/checkpoints.db::checkpoints": {
+          "rows": 2681,
+          "logical_sha256": "6ca7343607da908de19b45bcc71a7f8c2ac3bf30238b80db46fcdbdf96eb1a59"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 25022,
+          "logical_sha256": "f8889144495801627e5424e6f52c830300c4d4f00d8178b8a025d9abb3914ac8"
+        }
+      },
+      "match": true
+    },
+    "workspace_approval_demo_other": {
+      "before": {
+        "data/runs.db::runs": {
+          "rows": 13,
+          "logical_sha256": "61155f9eb6eb828038dec6d7d2af7fbe5927aa8b3535e0fd0db615fe6c913125"
+        },
+        "data/runs.db::revisions": {
+          "rows": 24,
+          "logical_sha256": "0b64ad66dcd366556abdc83400cb5922d0ee68893f1138cb099a3cab970e018b"
+        },
+        "data/runs.db::decisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::events": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::operations": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/checkpoints.db::checkpoints": {
+          "rows": 135,
+          "logical_sha256": "3297c59b4b76b7f9af3d01752df04cf64d80d0948272fd1b3bbce76384028b93"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 1324,
+          "logical_sha256": "f71c038bd762b836cfb731024ecd4a26670ecf64e4e3ebe1dc5af2ced626511a"
+        }
+      },
+      "after": {
+        "data/runs.db::runs": {
+          "rows": 13,
+          "logical_sha256": "61155f9eb6eb828038dec6d7d2af7fbe5927aa8b3535e0fd0db615fe6c913125"
+        },
+        "data/runs.db::revisions": {
+          "rows": 24,
+          "logical_sha256": "0b64ad66dcd366556abdc83400cb5922d0ee68893f1138cb099a3cab970e018b"
+        },
+        "data/runs.db::decisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::events": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::operations": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/checkpoints.db::checkpoints": {
+          "rows": 135,
+          "logical_sha256": "3297c59b4b76b7f9af3d01752df04cf64d80d0948272fd1b3bbce76384028b93"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 1324,
+          "logical_sha256": "f71c038bd762b836cfb731024ecd4a26670ecf64e4e3ebe1dc5af2ced626511a"
+        }
+      },
+      "match": true
+    },
+    "workspace_approval_demo_orphan_threads": {
+      "before": {
+        "data/checkpoints.db::checkpoints": {
+          "rows": 18,
+          "logical_sha256": "89966bef96ad48cd7568452afb5b20f21f2afc2b3006a978d4981e00a940abda"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 172,
+          "logical_sha256": "7f2c0f64048ecc6cb60f1f985f4a2480b3535a8c9897b8e28fcda71f7c032ca6"
+        }
+      },
+      "after": {
+        "data/checkpoints.db::checkpoints": {
+          "rows": 18,
+          "logical_sha256": "89966bef96ad48cd7568452afb5b20f21f2afc2b3006a978d4981e00a940abda"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 172,
+          "logical_sha256": "7f2c0f64048ecc6cb60f1f985f4a2480b3535a8c9897b8e28fcda71f7c032ca6"
+        }
+      },
+      "match": true
+    },
+    "demo_orphan_threads": {
+      "before": {
+        "data/checkpoints.db::checkpoints": {
+          "rows": 9,
+          "logical_sha256": "3d63bf4468e9d09d474f90436870cfbdf1eea140eb9eb2a540da3d4335472f12"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 81,
+          "logical_sha256": "f0da72e86b5a41cb57104842bda9dbb52b641886d3bb2397f655e365544352ed"
+        }
+      },
+      "after": {
+        "data/checkpoints.db::checkpoints": {
+          "rows": 9,
+          "logical_sha256": "3d63bf4468e9d09d474f90436870cfbdf1eea140eb9eb2a540da3d4335472f12"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 81,
+          "logical_sha256": "f0da72e86b5a41cb57104842bda9dbb52b641886d3bb2397f655e365544352ed"
+        }
+      },
+      "match": true
+    },
+    "deferred_demo_benchmark_orphan_operations": {
+      "before": {
+        "data/runs.db::operations": {
+          "rows": 775,
+          "logical_sha256": "b77cd6a85f21e2e50dccbb809978867b0c02fa17512e1f096cd6ff4bdb63f33d"
+        }
+      },
+      "after": {
+        "data/runs.db::operations": {
+          "rows": 775,
+          "logical_sha256": "b77cd6a85f21e2e50dccbb809978867b0c02fa17512e1f096cd6ff4bdb63f33d"
+        }
+      },
+      "match": true
+    },
+    "unproven_orphan_operations": {
+      "before": {
+        "data/runs.db::operations": {
+          "rows": 5,
+          "logical_sha256": "481eaaa28a2bec9433507d9c68c34fccd0b24733de39bf44c6b3ac7a957e6cfb"
+        }
+      },
+      "after": {
+        "data/runs.db::operations": {
+          "rows": 5,
+          "logical_sha256": "481eaaa28a2bec9433507d9c68c34fccd0b24733de39bf44c6b3ac7a957e6cfb"
+        }
+      },
+      "match": true
+    },
+    "anonymous_runs": {
+      "before": {
+        "data/runs.db::runs": {
+          "rows": 14,
+          "logical_sha256": "2a07e49f1ee77f08cb32c64e08409f63c500966d80247fa7d8ed65cb7d24c4b0"
+        },
+        "data/runs.db::revisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::decisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::events": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::operations": {
+          "rows": 34,
+          "logical_sha256": "6f0f65078d9e75d67fb6413475070b4e12ebc65d6d935ef8544045811a063bd2"
+        }
+      },
+      "after": {
+        "data/runs.db::runs": {
+          "rows": 14,
+          "logical_sha256": "2a07e49f1ee77f08cb32c64e08409f63c500966d80247fa7d8ed65cb7d24c4b0"
+        },
+        "data/runs.db::revisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::decisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::events": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::operations": {
+          "rows": 34,
+          "logical_sha256": "6f0f65078d9e75d67fb6413475070b4e12ebc65d6d935ef8544045811a063bd2"
+        }
+      },
+      "match": true
+    },
+    "dbg_run": {
+      "before": {
+        "data/runs.db::runs": {
+          "rows": 1,
+          "logical_sha256": "7e6f86022eb5d3a3eb2cb4a4b500eaebc97b56d497c6da2eab0e33146f154e15"
+        },
+        "data/runs.db::revisions": {
+          "rows": 2,
+          "logical_sha256": "096278f422e4c2a10c998754bf4b376927c18298c1739de17d494fa0a957d5a8"
+        },
+        "data/runs.db::decisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::events": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::operations": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/checkpoints.db::checkpoints": {
+          "rows": 9,
+          "logical_sha256": "33fc7890f88b75a145b8f0c4a1010f8e11ba333bdfc25e669d90dfb9107e86fa"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 91,
+          "logical_sha256": "b72bb6af7df16f0bb7fa44fba4401057b5d2fa8b4311ddb6f1432d84425da4d1"
+        }
+      },
+      "after": {
+        "data/runs.db::runs": {
+          "rows": 1,
+          "logical_sha256": "7e6f86022eb5d3a3eb2cb4a4b500eaebc97b56d497c6da2eab0e33146f154e15"
+        },
+        "data/runs.db::revisions": {
+          "rows": 2,
+          "logical_sha256": "096278f422e4c2a10c998754bf4b376927c18298c1739de17d494fa0a957d5a8"
+        },
+        "data/runs.db::decisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::events": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::operations": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/checkpoints.db::checkpoints": {
+          "rows": 9,
+          "logical_sha256": "33fc7890f88b75a145b8f0c4a1010f8e11ba333bdfc25e669d90dfb9107e86fa"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 91,
+          "logical_sha256": "b72bb6af7df16f0bb7fa44fba4401057b5d2fa8b4311ddb6f1432d84425da4d1"
+        }
+      },
+      "match": true
+    },
+    "all_remaining_after_proposed_cleanup": {
+      "before": {
+        "data/runs.db::runs": {
+          "rows": 242,
+          "logical_sha256": "5a758c6f591bf806b58d0e4412a8d86cc079032ee789ddd78074243c6038dc55"
+        },
+        "data/runs.db::revisions": {
+          "rows": 161,
+          "logical_sha256": "e3857d6b14fa5faf22dfa40991b750661f73d1d26ee4c9148ff35cda605cbcaf"
+        },
+        "data/runs.db::decisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::events": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::operations": {
+          "rows": 6637,
+          "logical_sha256": "7eb470f61d46b754ea58fb870779111d24f01ae1269fddf1ef7d7ee8bc7cb7cd"
+        },
+        "data/checkpoints.db::checkpoints": {
+          "rows": 2863,
+          "logical_sha256": "b974581ffaf00f3eef71f213c202fba0af4a95ec8f44672a69859134d0996e2c"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 26777,
+          "logical_sha256": "e2c6c512404f582d6428523c9b684495523165119d7b2bec6e06c577d404aa0d"
+        },
+        "data/clarifications.db::clarification_requests": {
+          "rows": 19,
+          "logical_sha256": "e5edb10b012c944a6c7c01482eb8fb5a05cc49654f8950ffbb411920d5a18c9c"
+        }
+      },
+      "after": {
+        "data/runs.db::runs": {
+          "rows": 242,
+          "logical_sha256": "5a758c6f591bf806b58d0e4412a8d86cc079032ee789ddd78074243c6038dc55"
+        },
+        "data/runs.db::revisions": {
+          "rows": 161,
+          "logical_sha256": "e3857d6b14fa5faf22dfa40991b750661f73d1d26ee4c9148ff35cda605cbcaf"
+        },
+        "data/runs.db::decisions": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::events": {
+          "rows": 0,
+          "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "data/runs.db::operations": {
+          "rows": 6637,
+          "logical_sha256": "7eb470f61d46b754ea58fb870779111d24f01ae1269fddf1ef7d7ee8bc7cb7cd"
+        },
+        "data/checkpoints.db::checkpoints": {
+          "rows": 2863,
+          "logical_sha256": "b974581ffaf00f3eef71f213c202fba0af4a95ec8f44672a69859134d0996e2c"
+        },
+        "data/checkpoints.db::writes": {
+          "rows": 26777,
+          "logical_sha256": "e2c6c512404f582d6428523c9b684495523165119d7b2bec6e06c577d404aa0d"
+        },
+        "data/clarifications.db::clarification_requests": {
+          "rows": 19,
+          "logical_sha256": "e5edb10b012c944a6c7c01482eb8fb5a05cc49654f8950ffbb411920d5a18c9c"
+        }
+      },
+      "match": true
+    }
+  },
+  "scenario_a_extra_before": {
+    "run_id": "run-0627ffc6a2ac",
+    "revision_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "clarification_request_ids": [
+      "clar-0ebadc4b9000ef47",
+      "clar-2f49050f177f1b51",
+      "clar-323b50ff0748e6ea",
+      "clar-80d62c766a0c9674",
+      "clar-9bbfd39d702b5748",
+      "clar-ad69c1e5bea8c09c",
+      "clar-afed73dfe80e95a5",
+      "clar-cc97f81c4a5bbb0d",
+      "clar-cfe3a5c23ef78b56"
+    ]
+  },
+  "scenario_a_extra_after": {
+    "run_id": "run-0627ffc6a2ac",
+    "revision_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "clarification_request_ids": [
+      "clar-0ebadc4b9000ef47",
+      "clar-2f49050f177f1b51",
+      "clar-323b50ff0748e6ea",
+      "clar-80d62c766a0c9674",
+      "clar-9bbfd39d702b5748",
+      "clar-ad69c1e5bea8c09c",
+      "clar-afed73dfe80e95a5",
+      "clar-cc97f81c4a5bbb0d",
+      "clar-cfe3a5c23ef78b56"
+    ]
+  },
+  "scenario_b_fingerprint_before": {
+    "data/scenario_b_live/runs.db::decisions": {
+      "rows": 0,
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "data/scenario_b_live/runs.db::events": {
+      "rows": 0,
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "data/scenario_b_live/runs.db::operations": {
+      "rows": 0,
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "data/scenario_b_live/runs.db::revisions": {
+      "rows": 6,
+      "logical_sha256": "4e4da9d8e976d0205a9cf0511d25b78a507502a5f2e3751fd163d9b8366844e3"
+    },
+    "data/scenario_b_live/runs.db::runs": {
+      "rows": 1,
+      "logical_sha256": "3f140191f125394f42bb40b93221239e9c66797a42f1ada6e557a029ed51e63a"
+    },
+    "data/scenario_b_live/clarifications.db::clarification_requests": {
+      "rows": 14,
+      "logical_sha256": "e556e70fe08c494ad44833eab6d69264af1932d2f0dd98861ade9b2c463d133d"
+    }
+  },
+  "scenario_b_fingerprint_after": {
+    "data/scenario_b_live/runs.db::decisions": {
+      "rows": 0,
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "data/scenario_b_live/runs.db::events": {
+      "rows": 0,
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "data/scenario_b_live/runs.db::operations": {
+      "rows": 0,
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "data/scenario_b_live/runs.db::revisions": {
+      "rows": 6,
+      "logical_sha256": "4e4da9d8e976d0205a9cf0511d25b78a507502a5f2e3751fd163d9b8366844e3"
+    },
+    "data/scenario_b_live/runs.db::runs": {
+      "rows": 1,
+      "logical_sha256": "3f140191f125394f42bb40b93221239e9c66797a42f1ada6e557a029ed51e63a"
+    },
+    "data/scenario_b_live/clarifications.db::clarification_requests": {
+      "rows": 14,
+      "logical_sha256": "e556e70fe08c494ad44833eab6d69264af1932d2f0dd98861ade9b2c463d133d"
+    }
+  },
+  "scenario_b_files_before": {
+    "data/scenario_b_live/runs.db": "ced91de5901390573ff28f2a961b4fbec52a94b63ab2c6c8c11b4182558ba56f",
+    "data/scenario_b_live/clarifications.db": "cd69cf3381423b19dc7e7c870aaff4020a8d8cae01831667ee9243e5c6c529bd"
+  },
+  "scenario_b_files_after": {
+    "data/scenario_b_live/runs.db": "ced91de5901390573ff28f2a961b4fbec52a94b63ab2c6c8c11b4182558ba56f",
+    "data/scenario_b_live/clarifications.db": "cd69cf3381423b19dc7e7c870aaff4020a8d8cae01831667ee9243e5c6c529bd"
+  },
+  "audit_trail_before": {
+    "files": 177,
+    "bytes": 5784193,
+    "manifest_sha256": "873aacb10a87863d98e1b2acf575bc3e9849aa597b377681b4017fe87a0f647a"
+  },
+  "audit_trail_after": {
+    "files": 177,
+    "bytes": 5784193,
+    "manifest_sha256": "873aacb10a87863d98e1b2acf575bc3e9849aa597b377681b4017fe87a0f647a"
+  },
+  "workspace_files_before_count": 270,
+  "workspace_files_after_count": 270,
+  "untouched_main_files_before": {
+    "data/review_workflow.db": "a6064a34d3be8b887431aa54d1ced58f50010f67144ce627139439e51eaec43c",
+    "data/provisioning.db": "57c378c421eb3fc59afe1bf3cc8799bb328fd4a4e63aa8b427c97f4d8bea3b28",
+    "data/review_decisions.db": "8f95635f958b8493f93b554ec1dbc1506ccf074e3fa2e113208f6dd4fba51754"
+  },
+  "untouched_main_files_after": {
+    "data/review_workflow.db": "a6064a34d3be8b887431aa54d1ced58f50010f67144ce627139439e51eaec43c",
+    "data/provisioning.db": "57c378c421eb3fc59afe1bf3cc8799bb328fd4a4e63aa8b427c97f4d8bea3b28",
+    "data/review_decisions.db": "8f95635f958b8493f93b554ec1dbc1506ccf074e3fa2e113208f6dd4fba51754"
+  },
+  "integrity": {
+    "data/runs.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_ok": true
+    },
+    "data/checkpoints.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_ok": true
+    },
+    "data/clarifications.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_ok": true
+    },
+    "data/review_workflow.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_ok": true
+    },
+    "data/provisioning.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_ok": true
+    },
+    "data/review_decisions.db": {
+      "integrity_check": [
+        "ok"
+      ],
+      "integrity_ok": true,
+      "foreign_key_rows": 0,
+      "foreign_key_ok": true
+    }
+  },
+  "remaining_orphans": {
+    "revisions": 2,
+    "operations": 15257,
+    "decisions": 0,
+    "events": 0,
+    "clarification_requests": 10,
+    "checkpoint_threads": 90,
+    "checkpoints": 791,
+    "writes": 7224,
+    "expected": {
+      "revisions": 2,
+      "operations": 15257,
+      "checkpoint_threads": 90,
+      "checkpoints": 791,
+      "writes": 7224,
+      "clarification_requests": 10,
+      "decisions": 0,
+      "events": 0
+    },
+    "ok": true,
+    "composition": {
+      "orphan_revisions": {
+        "total_rows": 2,
+        "replay_run_ids": [
+          "replay-opus",
+          "replay-sonnet"
+        ],
+        "other_run_ids": []
+      },
+      "orphan_operations": {
+        "total_rows": 15257,
+        "baseline_orphan_rows": 14477,
+        "demo_benchmark_rows": 775,
+        "unproven_rows": 5,
+        "other_rows": 0
+      },
+      "orphan_threads": {
+        "total_threads": 90,
+        "baseline_threads": 87,
+        "other_threads": 3,
+        "baseline_checkpoints": 764,
+        "other_checkpoints": 27,
+        "baseline_writes": 6971,
+        "other_writes": 253
+      },
+      "orphan_clarifications": {
+        "replay_run_ids": [
+          "replay-opus",
+          "replay-sonnet"
+        ],
+        "total_rows": 10
+      }
+    }
+  },
+  "remaining_ids": {
+    "runs": {
+      "expected": 242,
+      "actual": 242,
+      "match": true
+    },
+    "threads": {
+      "expected": 318,
+      "actual": 318,
+      "match": true
+    },
+    "clarifications": {
+      "expected": 19,
+      "actual": 19,
+      "match": true
+    }
+  },
+  "main_file_sizes": {
+    "data/runs.db": {
+      "before": 128036864,
+      "after": 128036864,
+      "unchanged": true
+    },
+    "data/checkpoints.db": {
+      "before": 3715903488,
+      "after": 3715903488,
+      "unchanged": true
+    },
+    "data/clarifications.db": {
+      "before": 122880,
+      "after": 122880,
+      "unchanged": true
+    },
+    "data/review_workflow.db": {
+      "before": 20480,
+      "after": 20480,
+      "unchanged": true
+    },
+    "data/provisioning.db": {
+      "before": 12288,
+      "after": 12288,
+      "unchanged": true
+    },
+    "data/review_decisions.db": {
+      "before": 16384,
+      "after": 16384,
+      "unchanged": true
+    }
+  },
+  "sidecars_before": {
+    "data/runs.db": {
+      "-wal": null,
+      "-shm": null
+    },
+    "data/checkpoints.db": {
+      "-wal": null,
+      "-shm": null
+    },
+    "data/clarifications.db": {
+      "-wal": null,
+      "-shm": null
+    },
+    "data/review_workflow.db": {
+      "-wal": null,
+      "-shm": null
+    },
+    "data/provisioning.db": {
+      "-wal": null,
+      "-shm": null
+    },
+    "data/review_decisions.db": {
+      "-wal": null,
+      "-shm": null
+    }
+  },
+  "sidecars_after": {
+    "data/runs.db": {
+      "-wal": null,
+      "-shm": null
+    },
+    "data/checkpoints.db": {
+      "-wal": null,
+      "-shm": null
+    },
+    "data/clarifications.db": {
+      "-wal": null,
+      "-shm": null
+    },
+    "data/review_workflow.db": {
+      "-wal": null,
+      "-shm": null
+    },
+    "data/provisioning.db": {
+      "-wal": null,
+      "-shm": null
+    },
+    "data/review_decisions.db": {
+      "-wal": null,
+      "-shm": null
+    }
+  },
+  "no_vacuum": true,
+  "no_reindex": true,
+  "no_analyze": true,
+  "no_rebuild": true,
+  "artifact_directories_before": 9429,
+  "artifact_directories_after": 9429,
+  "backup": {
+    "directory": "/root/projects/SOWSprint-backups/phase516",
+    "sha256sums": "/root/projects/SOWSprint-backups/phase516/SHA256SUMS",
+    "sha256sums_docs_copy": "/root/projects/SOWSprint/docs/fin-509/phase5.16e-backup-SHA256SUMS.txt",
+    "files_verified": 209,
+    "restore_verification_all_ok": true,
+    "store_backup_sha256": {
+      "data/runs.db": "6caa6ef97511c2b85ae97805c77d26530a14039b2e97936e23f1a1a4411ee6c6",
+      "data/checkpoints.db": "506178c1ce67032c0f228dffc5dfd3f3ca547dc549157eae9db8543197f435e6",
+      "data/clarifications.db": "991c5c7783bc90faa167e51579620dc28284fca0360ecc01bba779ab6a9b79e2",
+      "data/review_workflow.db": "a6064a34d3be8b887431aa54d1ced58f50010f67144ce627139439e51eaec43c",
+      "data/provisioning.db": "57c378c421eb3fc59afe1bf3cc8799bb328fd4a4e63aa8b427c97f4d8bea3b28",
+      "data/review_decisions.db": "8f95635f958b8493f93b554ec1dbc1506ccf074e3fa2e113208f6dd4fba51754"
+    }
+  },
+  "preconditions": {
+    "inventory_ok": true,
+    "approved_set_exactly_764806": true,
+    "dryrun_pass": true,
+    "backup_restore_all_ok": true,
+    "sums_check": {
+      "path": "/root/projects/SOWSprint-backups/phase516/SHA256SUMS",
+      "files_verified": 209,
+      "docs_copy_matches": true
+    },
+    "main_matches_inventory": {
+      "data/runs.db": true,
+      "data/checkpoints.db": true,
+      "data/clarifications.db": true,
+      "data/review_workflow.db": true,
+      "data/provisioning.db": true,
+      "data/review_decisions.db": true
+    },
+    "main_matches_backup": {
+      "data/runs.db": true,
+      "data/checkpoints.db": true,
+      "data/clarifications.db": true,
+      "data/review_workflow.db": true,
+      "data/provisioning.db": true,
+      "data/review_decisions.db": true
+    },
+    "main_wal_empty": {
+      "data/runs.db": true,
+      "data/checkpoints.db": true,
+      "data/clarifications.db": true,
+      "data/review_workflow.db": true,
+      "data/provisioning.db": true,
+      "data/review_decisions.db": true
+    },
+    "process": {
+      "captured_at": "2026-12-26T15:01:34Z",
+      "processes_of_interest": [
+        {
+          "pid": 710408,
+          "ppid": 1,
+          "etime": "17-00:14:10",
+          "stat": "S",
+          "cmd": "/root/projects/SOWSprint/.venv/bin/python -m pytest -p vscode_pytest --collect-only tests -o addopts= -q --rootdir=/root/projects/SOWSprint",
+          "wchan": "wait_for_partner",
+          "state": "S (sleeping)"
+        },
+        {
+          "pid": 865849,
+          "ppid": 3945679,
+          "etime": "01:04",
+          "stat": "Ss",
+          "cmd": "bash -c cd /root/projects/SOWSprint && sleep 120; pgrep -af \"phase516e\" | grep -vE \"grep|bash -c\" | head -4 | cut -c1-120 | sed 's/^/  proc: /'; .venv/bin/python - <<'PY' import json, pathlib for n in (\"phase5.16e-cleanup-attempt1-failed.json\",\"phase5.16e-cleanup-result.json\"):     p = pathlib.Path(\"docs/fin-509\")/n     if p.exists():         d = json.loads(p.read_text()); print(\" \", n, \"->\", str(d)[:500]) PY"
+        },
+        {
+          "pid": 865852,
+          "ppid": 3945679,
+          "etime": "01:04",
+          "stat": "Ss",
+          "cmd": "bash -c cd /root/projects/SOWSprint/scripts && ../.venv/bin/python phase516e_cleanup.py > /tmp/phase516e-cleanup2.out 2>&1; echo \"exit=$?\" >> /tmp/phase516e-cleanup2.out"
+        },
+        {
+          "pid": 1249055,
+          "ppid": 1,
+          "etime": "54-18:08:56",
+          "stat": "Sl",
+          "cmd": "/root/projects/DerivLab/.venv/bin/python -m pytest -p vscode_pytest --collect-only tests --rootdir=/root/projects/DerivLab"
+        },
+        {
+          "pid": 1739746,
+          "ppid": 1736180,
+          "etime": "4-01:23:20",
+          "stat": "Sl",
+          "cmd": "/root/projects/SOWSprint/.venv/bin/ruff server"
+        }
+      ],
+      "pytest_processes_for_this_repo": [
+        {
+          "pid": 710408,
+          "ppid": 1,
+          "etime": "17-00:14:10",
+          "stat": "S",
+          "cmd": "/root/projects/SOWSprint/.venv/bin/python -m pytest -p vscode_pytest --collect-only tests -o addopts= -q --rootdir=/root/projects/SOWSprint",
+          "wchan": "wait_for_partner",
+          "state": "S (sleeping)"
+        }
+      ],
+      "open_handles_on_checked_stores": [],
+      "main_store_sidecars": {
+        "data/runs.db": {},
+        "data/checkpoints.db": {},
+        "data/clarifications.db": {},
+        "data/review_workflow.db": {},
+        "data/provisioning.db": {},
+        "data/review_decisions.db": {}
+      },
+      "main_store_mtime_utc": {
+        "data/runs.db": "2026-12-25T17:15:56Z",
+        "data/checkpoints.db": "2026-12-25T17:17:24Z",
+        "data/clarifications.db": "2026-12-25T13:50:34Z",
+        "data/review_workflow.db": "2026-12-18T10:15:47Z",
+        "data/provisioning.db": "2026-12-18T10:15:47Z",
+        "data/review_decisions.db": "2026-12-16T19:00:07Z"
+      },
+      "note": "A sleeping VSCode `pytest --collect-only` collector may exist for this repository. It holds no database file descriptors; the condition enforced here is that no process has any main store open and that mtimes/hashes are stable. The Phase 5.16E agent never runs pytest."
+    }
+  },
+  "conditions": {
+    "core": {
+      "sums_verified": true,
+      "deleted_counts_match_approved": true,
+      "counts_after_match_expected": true,
+      "no_target_rows_remain": true,
+      "affected_remaining_hashes_match_dryrun": true,
+      "untouched_main_hashes_match_backup": true,
+      "remaining_ids_exact": true,
+      "integrity_all_ok": true,
+      "foreign_keys_all_clean": true,
+      "protected_presence_before": true,
+      "protected_presence_after": true,
+      "protected_fingerprints_unchanged": true,
+      "scenario_a_revisions_answers_unchanged": true,
+      "remaining_orphans_match_expected_residuals": true,
+      "remaining_orphan_composition_matches_protected_groups": true
+    },
+    "protected_live": {
+      "scenario_b_files_unchanged": true,
+      "scenario_b_fingerprint_unchanged": true,
+      "workspace_files_unchanged": true,
+      "audit_trail_unchanged": true,
+      "untouched_main_files_unchanged": true,
+      "artifact_directories_unchanged": true
+    }
+  },
+  "before_snapshot": "phase5.16e-snapshots-before.json",
+  "after_snapshot": "phase5.16e-snapshots-after.json",
+  "dryrun_result": "phase5.16e-dryrun-result.json",
+  "report": "phase5.16e-cleanup-report.md",
+  "note": "One transaction per store, child-first. No VACUUM, REINDEX, ANALYZE or rebuild. The approved 764,806 test rows were deleted only from runs/checkpoints/clarifications; all other stores, audit trail, artifacts and protected rows were untouched."
+}

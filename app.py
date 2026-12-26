@@ -2213,8 +2213,44 @@ async def _run_revision(session: ScopingSession, instruction: str) -> None:
     await _present_outcome(result)
 
 
+def _legacy_workspace_approval_refusal(run_id: str) -> str:
+    """Phase 5.16D: a Workspace-managed run cannot be approved through the legacy Chainlit path.
+
+    The Workspace review ledger is the single source of active decisions for such a run.  A legacy
+    "Approve & provision" action must not bypass the Workspace approval, audit-trail integrity and
+    separate provisioning confirmation.  A missing/unreadable Workspace store simply does not claim
+    the run (the legacy flow then keeps its existing own guard).
+    """
+    try:
+        from sowsprint.workspace.config import get_workspace_config
+        from sowsprint.workspace.publication import legacy_chainlit_approval_blocked
+
+        blocked, reason = legacy_chainlit_approval_blocked(get_workspace_config(), run_id)
+    except Exception:
+        return ""
+    return reason if blocked else ""
+
+
 async def _provision(session: ScopingSession, approved: bool) -> None:
     """Resume the graph past the approval gate."""
+    if approved:
+        refusal = _legacy_workspace_approval_refusal(str(getattr(session, "run_id", "") or ""))
+        if refusal:
+            await cl.Message(
+                content="\n".join(
+                    [
+                        "### 🔒 Approval refused — use the Workspace review",
+                        "",
+                        f"**Why:** {refusal}",
+                        "",
+                        (
+                            "**Nothing was sent to Jira or Notion.** The contract remains available "
+                            "for review and export."
+                        ),
+                    ]
+                )
+            ).send()
+            return
     verb = "✅ Approved" if approved else "🛑 Rejected"
     await cl.Message(
         content=(

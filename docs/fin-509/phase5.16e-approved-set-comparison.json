@@ -1,0 +1,292 @@
+{
+  "proposed_total_rows": 764806,
+  "derived_total_rows": 764806,
+  "ids_match_all_groups": true,
+  "rows_match_all_groups": true,
+  "groups": {
+    "incident_residual": {
+      "checkpoints": {
+        "key_column": "thread_id",
+        "proposed_ids": 13,
+        "derived_ids": 13,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 107,
+        "derived_rows": 107,
+        "rows_match": true
+      },
+      "writes": {
+        "key_column": "thread_id",
+        "proposed_ids": 13,
+        "derived_ids": 13,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 1114,
+        "derived_rows": 1114,
+        "rows_match": true
+      }
+    },
+    "pytest_owned_runs": {
+      "runs": {
+        "key_column": "run_id",
+        "proposed_ids": 6997,
+        "derived_ids": 6997,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 6997,
+        "derived_rows": 6997,
+        "rows_match": true
+      },
+      "revisions": {
+        "key_column": "run_id",
+        "proposed_ids": 6997,
+        "derived_ids": 6997,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 9535,
+        "derived_rows": 9535,
+        "rows_match": true
+      },
+      "decisions": {
+        "key_column": "run_id",
+        "proposed_ids": 6997,
+        "derived_ids": 6997,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 1694,
+        "derived_rows": 1694,
+        "rows_match": true
+      },
+      "events": {
+        "key_column": "run_id",
+        "proposed_ids": 6997,
+        "derived_ids": 6997,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 2879,
+        "derived_rows": 2879,
+        "rows_match": true
+      },
+      "operations": {
+        "key_column": "run_id",
+        "proposed_ids": 6997,
+        "derived_ids": 6997,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 42468,
+        "derived_rows": 42468,
+        "rows_match": true
+      }
+    },
+    "pytest_owned_checkpoints": {
+      "checkpoints": {
+        "key_column": "thread_id",
+        "proposed_ids": 6024,
+        "derived_ids": 6024,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 53656,
+        "derived_rows": 53656,
+        "rows_match": true
+      },
+      "writes": {
+        "key_column": "thread_id",
+        "proposed_ids": 6024,
+        "derived_ids": 6024,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 527149,
+        "derived_rows": 527149,
+        "rows_match": true
+      }
+    },
+    "pytest_orphan_checkpoints": {
+      "checkpoints": {
+        "key_column": "thread_id",
+        "proposed_ids": 1206,
+        "derived_ids": 1206,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 8162,
+        "derived_rows": 8162,
+        "rows_match": true
+      },
+      "writes": {
+        "key_column": "thread_id",
+        "proposed_ids": 1206,
+        "derived_ids": 1206,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 84165,
+        "derived_rows": 84165,
+        "rows_match": true
+      }
+    },
+    "pytest_clarifications": {
+      "clarification_requests": {
+        "key_column": "request_id",
+        "proposed_ids": 63,
+        "derived_ids": 63,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 63,
+        "derived_rows": 63,
+        "rows_match": true
+      }
+    },
+    "pytest_orphan_clarifications": {
+      "clarification_requests": {
+        "key_column": "request_id",
+        "proposed_ids": 47,
+        "derived_ids": 47,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 47,
+        "derived_rows": 47,
+        "rows_match": true
+      }
+    },
+    "pytest_orphan_revisions": {
+      "revisions": {
+        "key_column": "run_id",
+        "proposed_ids": 152,
+        "derived_ids": 152,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 246,
+        "derived_rows": 246,
+        "rows_match": true
+      }
+    },
+    "pytest_orphan_operations": {
+      "operations": {
+        "key_column": "run_id",
+        "proposed_ids": 1396,
+        "derived_ids": 1396,
+        "id_diff": {
+          "missing_from_derived": [],
+          "new_in_derived": []
+        },
+        "ids_match": true,
+        "proposed_rows": 26524,
+        "derived_rows": 26524,
+        "rows_match": true
+      }
+    }
+  },
+  "table_totals": {
+    "data/checkpoints.db::checkpoints": {
+      "proposed": 61925,
+      "derived": 61925,
+      "match": true
+    },
+    "data/checkpoints.db::writes": {
+      "proposed": 612428,
+      "derived": 612428,
+      "match": true
+    },
+    "data/runs.db::runs": {
+      "proposed": 6997,
+      "derived": 6997,
+      "match": true
+    },
+    "data/runs.db::revisions": {
+      "proposed": 9781,
+      "derived": 9781,
+      "match": true
+    },
+    "data/runs.db::decisions": {
+      "proposed": 1694,
+      "derived": 1694,
+      "match": true
+    },
+    "data/runs.db::events": {
+      "proposed": 2879,
+      "derived": 2879,
+      "match": true
+    },
+    "data/runs.db::operations": {
+      "proposed": 68992,
+      "derived": 68992,
+      "match": true
+    },
+    "data/clarifications.db::clarification_requests": {
+      "proposed": 110,
+      "derived": 110,
+      "match": true
+    }
+  },
+  "remaining_after_cleanup": {
+    "runs": {
+      "expected": 242,
+      "actual": 242,
+      "match": true
+    },
+    "threads": {
+      "expected": 318,
+      "actual": 318,
+      "match": true
+    },
+    "clarifications": {
+      "expected": 19,
+      "actual": 19,
+      "match": true
+    }
+  },
+  "targets_disjoint_from_protected": true,
+  "overlap_with_protected": {
+    "run_ids": [],
+    "thread_ids": [],
+    "request_ids": []
+  },
+  "incident_rows_outside_checkpoints": {
+    "runs": [],
+    "revisions": [],
+    "operations": [],
+    "clarifications": []
+  },
+  "incident_only_checkpoints": true,
+  "pass": true
+}

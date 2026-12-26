@@ -1,0 +1,45 @@
+{
+  "all_reproduced": true,
+  "candidate_revision": 6,
+  "checks": {
+    "acceptance_dependency_circularity": {
+      "findings_on_revision_5": 1,
+      "findings_on_revision_6": 0,
+      "reproduces_defect": true
+    },
+    "blueprint_reference_consistency": {
+      "findings_on_revision_5": 12,
+      "findings_on_revision_6": 0,
+      "reproduces_defect": true
+    },
+    "calendar_arithmetic_consistency": {
+      "findings_on_revision_5": 22,
+      "findings_on_revision_6": 0,
+      "reproduces_defect": true
+    },
+    "commercial_terminology_consistency": {
+      "findings_on_revision_5": 10,
+      "findings_on_revision_6": 0,
+      "reproduces_defect": true
+    },
+    "future_event_demonstration": {
+      "findings_on_revision_5": 3,
+      "findings_on_revision_6": 0,
+      "reproduces_defect": true
+    },
+    "mandatory_prerequisite_procedures": {
+      "findings_on_revision_5": 18,
+      "findings_on_revision_6": 0,
+      "reproduces_defect": true
+    },
+    "revision_5_regression": {
+      "findings_on_revision_5": 18,
+      "findings_on_revision_6": 0,
+      "reproduces_defect": true
+    }
+  },
+  "generated_at_utc": "2026-12-26T14:10:12.779908+00:00",
+  "historical_revision": 5,
+  "method": "The same Phase 5.16 deterministic checks were run on the saved Revision 5 document and on Revision 6 with the current approved inputs. A defect is reproduced when the check reports a finding on Revision 5 and no finding on Revision 6.",
+  "phase": "5.16B"
+}

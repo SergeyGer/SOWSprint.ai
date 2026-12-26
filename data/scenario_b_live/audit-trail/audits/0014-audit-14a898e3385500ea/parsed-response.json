@@ -1,0 +1,66 @@
+{
+  "attempt": 5,
+  "audit_execution_status": "",
+  "calibration_record": {},
+  "candidate_acceptance_status": "",
+  "checked_clauses": 17,
+  "degradation_reason": "",
+  "degraded": false,
+  "dismissed": [
+    "All 17 approved template headings are present, and every cited evidence ID exists.",
+    "The fixed USD 480,000 general cap, combined USD 960,000 increased cap and non-additive ceiling match the supplied terms, subject to the stated exceptions.",
+    "The draft specifies no monetary service credits or separate monthly run fee; hypercare and warranty start only on Final Acceptance.",
+    "P1 conditions and the positive, zero and negative termination-reconciliation rules match the supplied synthetic terms.",
+    "B9 retention, Severity 1 classification and precedence; B13 story acceptance; and B14 third-party-cost wording are represented.",
+    "Current Blueprint references use version 1.2.0; B16 scheduling, B17 final-review commencement and B18 isolated retention simulation are represented.",
+    "The six payment percentages total 100%; milestone payment triggers cross-reference the defined acceptance procedure."
+  ],
+  "document_quality_status": "",
+  "final_audit_verdict": {},
+  "findings": [
+    {
+      "category": "ambiguity",
+      "description": "P6 is described as following a final acceptance certificate or deemed acceptance after the ten-Business-Day review period, while Clause 5 permits a certificate during that period and says Final Acceptance alone releases P6. The parties could disagree whether an early certificate releases P6 immediately or only after the period expires.",
+      "evidence": "Clause 4.2(f): 'Final acceptance certificate or final deemed acceptance ... after the ten-Business-Day Final Acceptance review period'; Clause 5.6: 'Final Acceptance alone is the trigger'.",
+      "location": "4.2(f), 5.5–5.6, Schedule 2 P6",
+      "remediation": "Obtain the owner's decision under Clause 7 and align every P6 trigger and Final Acceptance provision. If early certification releases P6, state that a certificate takes effect after both M4 acceptance and complete-pack delivery, while deemed acceptance occurs only on expiry of the applicable review period.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "unsupported_claim",
+      "description": "The clause states that GDPR principles are implemented through three listed controls. The cited synthetic DPO record describes those test controls but does not substantiate implementation of all GDPR principles or a real compliance conclusion.",
+      "evidence": "SYN-DPO-01-C2 describes synthetic records, minimisation, processing records and test retention; it does not assess compliance with all GDPR principles.",
+      "location": "10.2",
+      "remediation": "Recast Clause 10.2 as a description of simulated data-minimisation, recordkeeping and retention controls, expressly avoiding a real GDPR-compliance conclusion. Retain the synthetic-fixture qualification.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "The draft identifies itself as Revision 5 and says decisions B13–B18 are applied in this Revision, while the cited variation record identifies their application in Revision 6. This creates uncertainty about the exact revision to which the synthetic decision history applies.",
+      "evidence": "Draft: 'revision': 5; SYN-COMMERCIAL-VARIATION-01-C4 says B13–B18 are applied in Revision 6.",
+      "location": "revision; Clause 7",
+      "remediation": "Verify the candidate's revision against the controlled decision record, then align the revision field and decision-history wording or correct the record through the authorised process. Do not represent a synthetic decision as real approval.",
+      "severity": "low",
+      "target_node": "legal"
+    }
+  ],
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "",
+  "judge_grounding_estimate": null,
+  "measured_grounding": null,
+  "passed": false,
+  "publication_eligibility": "",
+  "quality_score": 0.8,
+  "raw_audit_verdict": {},
+  "raw_quality_score": null,
+  "repair_instructions": [
+    "Resolve the P6 early-certificate timing conflict through the Clause 7 process and synchronise all affected fields.",
+    "Qualify Clause 10.2 as synthetic controls rather than a comprehensive GDPR-compliance assertion.",
+    "Reconcile the draft revision number with the B13–B18 decision record."
+  ],
+  "summary": "The synthetic draft has two substantive findings and one revision-provenance finding. All cited IDs exist; their existence does not establish semantic support. All required headings are present.",
+  "unsupported_citations": []
+}

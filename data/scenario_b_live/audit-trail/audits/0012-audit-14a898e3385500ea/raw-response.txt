@@ -1,0 +1,55 @@
+{
+  "passed": false,
+  "quality_score": 0.7,
+  "hallucination_score": 0.0,
+  "grounding_ratio": 1.0,
+  "summary": "All required headings are present and the cited chunk IDs exist. Four issues remain concerning payment timing, re-review, acceptance-pack content and revision traceability.",
+  "findings": [
+    {
+      "category": "ambiguity",
+      "severity": "medium",
+      "location": "4.2(f), 4.4, 5.5–5.5A and Schedule 2",
+      "description": "P6 is described as following a final acceptance certificate or deemed acceptance after the ten-Business-Day review period, while Final Acceptance can occur upon a certificate issued during that period and is stated to release P6. The parties could dispute whether an early certificate releases payment immediately or only after the period expires.",
+      "evidence": "Clause 5.5 permits Final Acceptance when the Customer issues the final certificate; the P6 trigger refers to Final Acceptance after the ten-Business-Day review period.",
+      "remediation": "Reconcile the P6 trigger and Final Acceptance wording across the SOW and Schedule 2. Obtain an explicit written variation if the chosen treatment changes the approved payment trigger; state expressly when P6 is released following a certificate issued before review expiry.",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "severity": "medium",
+      "location": "5.4–5.5A",
+      "description": "A repeated rejection is limited to previously stated non-conformities, including on final-pack re-review. A supplier could argue that a serious defect introduced by remediation cannot be rejected, leading to acceptance of a non-conforming resubmission.",
+      "evidence": "Clause 5.4: 'Any repeated rejection is limited to the non-conformities stated in the earlier rejection.' Clause 5.5A applies that rule to Final Acceptance.",
+      "remediation": "Obtain an explicit written variation to permit reasoned rejection of defects introduced by remediation and defects that could not reasonably have been detected during the earlier review, while retaining the agreed review periods.",
+      "target_node": "legal"
+    },
+    {
+      "category": "scope_drift",
+      "severity": "medium",
+      "location": "5.1 and Schedule 1, SOWB-13",
+      "description": "The acceptance-pack contents do not expressly require the pack to state that no real approval or external write has occurred. A pack could satisfy the listed contents without making both statements, contrary to the approved business brief.",
+      "evidence": "REQ-B-06 requires the pack to state that no real approval or external write has occurred; Clause 5.1 lists synthetic confirmations and a TEST ONLY notice but not those statements.",
+      "remediation": "Add an acceptance-pack requirement for an explicit, evidence-backed statement that no real approval and no external write has occurred, and mirror it in the SOWB-13 acceptance criteria and Schedule 2.",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "severity": "low",
+      "location": "revision, Clause 7 and SYN-COMMERCIAL-VARIATION-01-C4",
+      "description": "The draft identifies itself as Revision 5 and says decisions B13–B18 are applied in this Revision, while the cited variation record associates their application with Revision 6. This weakens traceability for approval of the exact final revision.",
+      "evidence": "Draft revision: 5; SYN-COMMERCIAL-VARIATION-01-C4: B13–B18 are applied in Revision 6.",
+      "remediation": "Verify the authoritative revision history and align the draft revision identifier and decision-application wording with it; preserve the pending status of any real human approval.",
+      "target_node": "legal"
+    }
+  ],
+  "degraded": false,
+  "checked_clauses": 17,
+  "unsupported_citations": [],
+  "repair_instructions": [
+    "Resolve the P6 timing conflict through the approved variation process if necessary.",
+    "Provide a re-review route for newly introduced or previously undetectable defects.",
+    "Require the acceptance pack to state that no real approval or external write has occurred.",
+    "Align the revision identifier and owner-decision traceability with the authoritative history."
+  ],
+  "attempt": 5
+}

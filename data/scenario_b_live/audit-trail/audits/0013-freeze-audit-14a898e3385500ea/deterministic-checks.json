@@ -1,0 +1,146 @@
+{
+  "advanced_5_15_checks": {
+    "checks": {
+      "cross_surface_consistency": {
+        "findings": [],
+        "ok": true
+      },
+      "dependency_circularity": {
+        "findings": [],
+        "ok": true
+      },
+      "financial_deadlines": {
+        "findings": [],
+        "ok": true
+      },
+      "payment_terms_consistency": {
+        "findings": [],
+        "ok": true
+      },
+      "resolved_defect_recurrence": {
+        "findings": [],
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "blueprint_sha256": "d24d1e6805feca68c1c41f3c6b9fde44bc8f332f1b42e5a33c5ad118a21b4553",
+  "blueprint_surfaces": {
+    "clauses": "checked",
+    "document": "checked",
+    "jira_notion_plan": "checked",
+    "metadata": "checked",
+    "pdf": "checked",
+    "schedules": "checked",
+    "word": "checked"
+  },
+  "blueprint_version": "1.2.0",
+  "candidate_document_sha256": "51fbc44679668dd8b21e062a66a2b42cc6653c321daa280203032c52cd2efae0",
+  "commercial_record_version": "5.16A-1",
+  "deterministic_findings_count": 0,
+  "external_writes": 0,
+  "generated_at_utc": "2026-12-26T14:10:12.797450+00:00",
+  "live_validation_errors": [],
+  "live_validation_ok": true,
+  "pdf_consistency": {
+    "checks": [
+      {
+        "detail": "all clause headings and bodies present",
+        "name": "clauses_present",
+        "ok": true
+      },
+      {
+        "detail": "all structured fields present",
+        "name": "structured_fields_present",
+        "ok": true
+      },
+      {
+        "detail": "all compliance notes and assumptions present",
+        "name": "notes_present",
+        "ok": true
+      },
+      {
+        "detail": "all payment names, triggers and percentages present",
+        "name": "payment_schedule_present",
+        "ok": true
+      },
+      {
+        "detail": "all 2 attached schedule(s) present with every leaf value",
+        "name": "attached_schedules_present",
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "phase": "5.16B",
+  "phase516_checks": {
+    "checks": {
+      "acceptance_dependency_circularity": {
+        "findings": [],
+        "ok": true
+      },
+      "blueprint_reference_consistency": {
+        "findings": [],
+        "ok": true
+      },
+      "calendar_arithmetic_consistency": {
+        "findings": [],
+        "ok": true
+      },
+      "commercial_terminology_consistency": {
+        "findings": [],
+        "ok": true
+      },
+      "future_event_demonstration": {
+        "findings": [],
+        "ok": true
+      },
+      "mandatory_prerequisite_procedures": {
+        "findings": [],
+        "ok": true
+      },
+      "revision_5_regression": {
+        "findings": [],
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "pre_critic_ready": true,
+  "revision_5_findings_resolved": {
+    "all_resolved": true,
+    "checks": {
+      "2": {
+        "clause_2_1_uses_current_blueprint_version": true,
+        "resolved": true
+      },
+      "3; schedule_basis": {
+        "calendar_arithmetic_consistent": true,
+        "resolved": true
+      },
+      "4; 15": {
+        "approved_third_party_wording": true,
+        "resolved": true
+      },
+      "5": {
+        "b17_final_review_statement": true,
+        "resolved": true
+      },
+      "5; Schedule 1, SOWB-13": {
+        "individual_story_acceptance_procedure": true,
+        "resolved": true
+      },
+      "all_resolved": true
+    },
+    "findings": []
+  },
+  "semantic_claims": 45,
+  "semantic_claims_verified": 45,
+  "severity_policy": {
+    "analysis": "docs/fin-509/phase5.16b-severity-rule-change.md",
+    "changed_for_audits": false,
+    "prepared_severity_rules_version": "5.16B-1",
+    "separate_approval_required_for_activation": true,
+    "severity_rules_version_active": "5.8B-1"
+  }
+}

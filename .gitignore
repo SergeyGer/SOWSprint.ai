@@ -69,6 +69,9 @@ data/*.sqlite
 data/*.db
 # Phase 5.15C isolated synthetic Workspace copy (never the real Scenario B store)
 data/workspace-5.15c/
+# Phase 5.16D isolated Workspace: real review contour + synthetic demo contour + local credentials.
+# Never commit any of these; the real store is refreshed separately from read-only live input.
+data/workspace-5.16d/
 *.log
 
 # Chainlit runtime cache

@@ -41,6 +41,7 @@ OWNER_DECISIONS = DOCS / "phase5.15a-owner-decisions.json"
 CLOSURES = DOCS / "phase5.15a-clarification-closures.json"
 SNAPSHOT = DOCS / "phase5.15a-pre-change-snapshot.json"
 PHASE514_BASELINE = DOCS / "phase5.14-protected-baseline.json"
+POST_CLEANUP = DOCS / "phase5.16e-post-cleanup-verification.json"
 SEVERITY_ANALYSIS = DOCS / "phase5.15b-severity-downgrade-analysis.md"
 LIVE_RESULT = DOCS / "phase5.15-live-result.json"
 AUDIT_REPORT = DOCS / "phase5.15-audit-report.json"
@@ -85,16 +86,22 @@ def _clause(document: dict, number: str) -> str:
 def test_b10_b11_b12_owner_decisions_are_versioned_and_preserve_prior_history() -> None:
     commercial = sb.load_scenario_b()["commercial"]
     blueprint = sb.load_scenario_b()["blueprint"]
-    archive = _read(ARCHIVE / "commercial-terms-v5.14B-1.json")
+    archive = _read(ARCHIVE / "commercial-terms-v5.15A-1.json")
     old_blueprint = _read(ARCHIVE / "technical-blueprint-v1.0.0.json")
-    assert commercial["commercial_record_version"] == "5.15A-1"
-    assert commercial["previous_commercial_record_version"] == "5.14B-1"
-    assert archive["commercial_record_version"] == "5.14B-1"
-    assert archive["previous_commercial_record_version"] == "5.13A-2"
-    assert blueprint["version"] == "1.1.0"
+    previous_blueprint = _read(ARCHIVE / "technical-blueprint-v1.1.0.json")
+    assert commercial["commercial_record_version"] == "5.16A-1"
+    assert commercial["previous_commercial_record_version"] == "5.15A-1"
+    assert archive["commercial_record_version"] == "5.15A-1"
+    assert archive["previous_commercial_record_version"] == "5.14B-1"
+    assert blueprint["version"] == "1.2.0"
     assert old_blueprint["version"] == "1.0.0"
+    assert previous_blueprint["version"] == "1.1.0"
     assert any(
         item.get("version") == "1.0.0" and item.get("sha256") == old_blueprint["sha256"]
+        for item in blueprint["change_history"]
+    )
+    assert any(
+        item.get("version") == "1.1.0" and item.get("sha256") == previous_blueprint["sha256"]
         for item in blueprint["change_history"]
     )
     owner = _read(OWNER_DECISIONS)
@@ -147,9 +154,10 @@ def test_revision_5_synchronises_p1_trigger_clause_4_4_calendar_and_b11() -> Non
 
 
 def test_blueprint_v1_1_0_changes_only_the_b12_objective_and_criterion() -> None:
-    blueprint = sb.load_scenario_b()["blueprint"]
-    report = sb.validate_blueprint(blueprint)
-    assert report == []
+    blueprint = _read(ARCHIVE / "technical-blueprint-v1.1.0.json")
+    from sowsprint.review.scenario_b_fixtures import blueprint_digest
+
+    assert blueprint_digest(blueprint) == blueprint["sha256"]
     assert blueprint["version"] == "1.1.0"
     old = _read(ARCHIVE / "technical-blueprint-v1.0.0.json")
     new_payload = blueprint["blueprint"]
@@ -483,8 +491,13 @@ def test_historical_audit_store_clarification_and_budget_invariants() -> None:
         snapshot["budget_attempts_sha256"]
     )
     baseline = _read(PHASE514_BASELINE)
+    post_cleanup = _read(POST_CLEANUP)
+    assert post_cleanup["pass"] is True
     for relative in ("data/runs.db", "data/clarifications.db"):
-        assert _sha(ROOT / relative) == baseline["protected_files"][relative]["sha256"]
+        # Approved Phase 5.16E cleanup removed only test-only rows from these shared
+        # stores; lock the approved post-cleanup file hashes rather than the superseded
+        # pre-cleanup baseline hashes.
+        assert _sha(ROOT / relative) == post_cleanup["current_main_file_sha256"][relative]
     for relative, expected in baseline["protected_files"].items():
         if relative.startswith("data/artifacts/run-0627ffc6a2ac"):
             assert _sha(ROOT / relative) == expected["sha256"], relative
@@ -537,7 +550,7 @@ def test_revision_5_audit_failed_and_is_persisted_rejected(
     run = store.get_run(sb.LIVE_RUN_ID)
     assert run is not None
     assert run.status == "failed"
-    assert run.current_version == 5
+    assert run.current_version == 6
     assert run.publication_mode == "dry_run"
 
 
@@ -563,7 +576,7 @@ def test_revision_5_audit_report_entry_0007_0008_and_prior_entries_are_preserved
     assert "0008-audit-11faa7aab9b44f38" in records
     verification = trail.verify_audit_store(AUDIT_ROOT)
     assert verification["ok"] is True
-    assert verification["records"] == 8
+    assert verification["records"] == 14
     assert verification["audit_entry_ids"][:6] == [
         "0001-audit-18f09d8a59c1638e",
         "0002-audit-d08d8040e4a26621",
@@ -601,7 +614,8 @@ def test_phase_5_15_budget_and_single_call_are_recorded() -> None:
     summary = _read(BUDGET_SUMMARY)
     result = _read(LIVE_RESULT)
     attempts = ledger["attempts"]
-    assert len(attempts) == 5
+    assert len(attempts) == 8
+    assert [item.get("phase") for item in attempts[5:]] == ["5.16C", "5.16C", "5.16C"]
     attempt = attempts[4]
     assert attempt["phase"] == "5.15D"
     assert len(attempt["calls"]) == 1
@@ -617,10 +631,10 @@ def test_phase_5_15_budget_and_single_call_are_recorded() -> None:
     assert attempt["result_summary"]["targeted_repairs_used"] == 0
     assert attempt["phase515_authorisation_cap_usd"] == 3.0
     assert attempt["phase515_remaining_after_usd"] == pytest.approx(2.948464)
-    assert ledger["spent_usd"] == pytest.approx(1.174561)
-    assert ledger["remaining_usd"] == pytest.approx(3.825439)
-    assert ledger["total_approved_spent_usd"] == pytest.approx(14.933958)
-    assert ledger["total_approved_remaining_usd"] == pytest.approx(9.066042)
+    assert ledger["spent_usd"] == pytest.approx(1.258372)
+    assert ledger["remaining_usd"] == pytest.approx(3.741628)
+    assert ledger["total_approved_spent_usd"] == pytest.approx(15.017769)
+    assert ledger["total_approved_remaining_usd"] == pytest.approx(8.982231)
     assert [item.get("phase") for item in attempts[:4]] == [
         None,
         None,
