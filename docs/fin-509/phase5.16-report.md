@@ -376,7 +376,7 @@ or made here. The Prepared HIGH→MEDIUM rule remains prepared but not activated
   [historical reproduction](phase5.16b-historical-repro-checks.json),
   [Blueprint surfaces](phase5.16b-blueprint-surfaces.json),
   [candidate PDF](phase5.16b-revision-6-candidate.pdf),
-  [candidate Word](phase5.16b-revision-6-word.docx).
+  `phase5.16b-revision-6-word.docx`.
 - **Prepared severity change:** [analysis](phase5.16b-severity-rule-change.md),
   [machine result](phase5.16b-severity-rule-change.json).
 - **Execution and audits:** [preflight](phase5.16-preflight.json),
