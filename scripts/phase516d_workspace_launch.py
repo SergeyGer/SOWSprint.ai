@@ -10,7 +10,7 @@ external system.
 The app binds to 127.0.0.1 by default (a non-loopback address is refused).  The owner reaches it from
 their own computer through an encrypted SSH local port-forward:
 
-    ssh -N -L 8517:127.0.0.1:8517 root@188.245.2.148
+    ssh -N -L 8517:127.0.0.1:8517 root@<VPS_PUBLIC_HOST>
 
 Usage::
 

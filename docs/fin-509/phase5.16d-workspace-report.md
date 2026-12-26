@@ -123,7 +123,7 @@ target directory, and that the live source hashes are unchanged.
 
 ## 3. D2 — owner access (secure VPS tunnel)
 
-Environment inspection: the VPS public address is `188.245.2.148`; `sshd` listens on port 22;
+Environment inspection: the VPS public address is `<VPS_PUBLIC_HOST>`; `sshd` listens on port 22;
 `pubkeyauthentication yes`, `passwordauthentication no`, `permitrootlogin yes`, `allowtcpforwarding yes`,
 `gatewayports no`. The Workspace launcher refuses a non-loopback bind and the running services listen
 only on `127.0.0.1:8517` (real) and `127.0.0.1:8518` (synthetic). No unencrypted public port is
@@ -132,13 +132,13 @@ exposed.
 Owner access from the owner's own computer (SSH key already authorized on the VPS):
 
 ```bash
-ssh -N -o ExitOnForwardFailure=yes -L 8517:127.0.0.1:8517 root@188.245.2.148
+ssh -N -o ExitOnForwardFailure=yes -L 8517:127.0.0.1:8517 root@<VPS_PUBLIC_HOST>
 # keep that terminal open, then browse:
 #   http://127.0.0.1:8517/Run_Approval
 ```
 
 If local port 8517 is occupied, use a different local port, e.g.
-`ssh -N -o ExitOnForwardFailure=yes -L 18517:127.0.0.1:8517 root@188.245.2.148` and browse
+`ssh -N -o ExitOnForwardFailure=yes -L 18517:127.0.0.1:8517 root@<VPS_PUBLIC_HOST>` and browse
 `http://127.0.0.1:18517/Run_Approval`. The synthetic demo contour is optional:
 `-L 8518:127.0.0.1:8518` → `http://127.0.0.1:8518/Run_Approval`.
 
