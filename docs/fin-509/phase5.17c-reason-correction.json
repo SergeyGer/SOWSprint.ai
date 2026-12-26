@@ -1,0 +1,17 @@
+{
+  "audit_rows_unchanged": true,
+  "audit_verdicts_unchanged": true,
+  "budget_unchanged": true,
+  "generated_at_utc": "2026-12-26T22:11:07.484115+00:00",
+  "historical_revisions_unchanged": true,
+  "human_approval_status": "NOT_REQUESTED",
+  "phase": "5.17C",
+  "primary_outcome": "FAIL",
+  "publication_eligibility": "NOT_ELIGIBLE",
+  "reason_after": "Primary Critic audit execution PASS but document quality FAIL with 1 active finding(s) (0 high/critical blocking); Candidate Acceptance ACCEPTED relative to Revision 6; Revision 7 rejected. diagnostic audit 2 document quality PASS with 0 active finding(s); diagnostic audit 3 document quality FAIL with 2 active finding(s). 2 new material diagnostic finding(s). No retry or additional paid call was made.",
+  "reason_before_revision_row": "removed 4 specific defect(s); no new blockers",
+  "reason_before_run_halt": "removed 4 specific defect(s); no new blockers",
+  "revision": 7,
+  "revision_status": "rejected",
+  "run_id": "run-scenario-b-live-001"
+}

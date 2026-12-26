@@ -43,6 +43,7 @@ from sowsprint.workspace.synthetic import (  # noqa: E402
     build_workspace,
     reset_synthetic_decisions,
     synthetic_run_title,
+    write_synthetic_audit_group,
 )
 from sowsprint.workspace.synthetic import (  # noqa: E402
     REVIEW_REQUIRED as REVIEW_REQUIRED_RUN,
@@ -232,6 +233,18 @@ def _add_new_revision(target: Path, run_id: str, title: str, number: int = 6) ->
         "publication_eligibility": "NOT_ELIGIBLE",
     }
     document = {"revision": number - 1, "title": title, "clauses": []}
+    report["audit_group"] = write_synthetic_audit_group(
+        target / "audit-trail",
+        run_id=run_id,
+        audit_id="audit-browser-new",
+        digest=digest,
+        revision_number=number,
+        document=document,
+        audit_execution_status="PASS",
+        document_quality_status="PASS",
+        candidate_acceptance_status="ACCEPTED",
+        findings=[],
+    )
     with sqlite3.connect(target / "runs.db") as connection:
         connection.execute(
             "INSERT OR REPLACE INTO revisions (run_id, number, snapshot_hash, audit_passed, "
@@ -253,7 +266,7 @@ def _add_new_revision(target: Path, run_id: str, title: str, number: int = 6) ->
                 0,
                 "",
                 "audit-browser-new",
-                "audited",
+                "accepted",
                 "SYNTHETIC TEST STATE — new revision",
                 "2026-12-26T00:00:00+00:00",
             ),

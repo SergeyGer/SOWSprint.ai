@@ -19,14 +19,15 @@ import re
 from collections.abc import Iterable
 from typing import Any
 
-SCENARIO_B_RULES_VERSION = "5.16A-1"
-COMMERCIAL_RECORD_VERSION = "5.16A-1"
-PREVIOUS_COMMERCIAL_RECORD_VERSION = "5.15A-1"
+SCENARIO_B_RULES_VERSION = "5.17A-1"
+COMMERCIAL_RECORD_VERSION = "5.17A-1"
+PREVIOUS_COMMERCIAL_RECORD_VERSION = "5.16A-1"
 SUPPORTED_COMMERCIAL_RECORD_VERSIONS = (
     "5.13A-2",
     "5.14B-1",
     "5.15A-1",
     "5.16A-1",
+    "5.17A-1",
 )
 
 # Owner-decision values (synthetic demo only).  They are intentionally fixed here so that a
@@ -141,6 +142,92 @@ B13_ESCALATION_BUSINESS_DAYS = 2
 #: Phase 5.16A owner decision B18 retention-period simulation.
 B18_RETENTION_DAYS = (90, 30)
 
+# --------------------------------------------------------------------------------------
+# Phase 5.17A owner decisions B19-B25 (business days, invoice cap, repeated rejection,
+# acceptance-pack statement and GDPR evidence).
+# --------------------------------------------------------------------------------------
+
+#: B19 (answers both P6 clarifications clar-c0c9f3c13af1f6dc and clar-63f6172e067c6d6c).
+B19_P6_FINAL_ACCEPTANCE_STATEMENT = (
+    "P6 becomes eligible for invoicing immediately upon Final Acceptance, whether by an "
+    "express Final Acceptance Certificate issued before the review deadline or by deemed "
+    "acceptance upon expiry of the applicable review period. In all cases, M4 acceptance "
+    "and complete Final Acceptance Pack delivery are mandatory prerequisites. Payment "
+    "remains due within 30 calendar days following receipt of a valid invoice."
+)
+
+#: B20 (answer to clarification clar-92b960e9c5231cf6).
+B20_NET_INVOICED_FORMULA = "Net Invoiced = Total Invoices − Valid Credit Notes"
+B20_MAXIMUM_NET_INVOICED_USD = 480_000.0
+B20_ADDITIONAL_INVOICE_FORMULA = "Additional Invoice = max(0, Earned Amount − Net Invoiced)"
+B20_CREDIT_NOTE_RULE = (
+    "A Credit Note must be documented, linked to the corrected accruals and applied only "
+    "once; credits and refunds are not double-counted."
+)
+
+#: B21 (answer to clarification clar-6a1572c91b7aaf34).
+B21_BUSINESS_DAY_DEFINITION = (
+    "Business Day means any day from Monday to Friday, excluding statutory public holidays "
+    "applicable in Berlin, Germany. All contractual dates and deadlines shall be calculated "
+    "using the Europe/Berlin time zone."
+)
+B21_BUSINESS_DAY_RULE = (
+    "The event day is excluded from every Business-Day period and counting starts on the "
+    "next Business Day. For document review, correction, re-review, reconciliation and "
+    "escalation deadlines the deadline is 17:00 Europe/Berlin on the last Business Day. "
+    "The Severity 1 one-Business-Day restoration deadline ends at the corresponding local "
+    "time on the next Business Day; the 4-hour Severity 1 response remains continuous. "
+    "Calendar-day periods are unchanged."
+)
+
+#: B22 (answer to clarification clar-3d31703c9521380e).
+B22_REVISION_TRACEABILITY_FIELDS = (
+    "revision_index",
+    "revision_number",
+    "revision_label",
+)
+B22_OWNER_DECISION_HISTORY = (
+    "B7 to B9 were first applied in Revision 3 and persist in every later revision; "
+    "B10 to B12 were first applied in Revision 4 and persist in every later revision; "
+    "B13 to B18 were first applied in Revision 6 and persist in every later revision; "
+    "B19 to B25 are first applied in Revision 7 and persist in every later revision."
+)
+
+#: B23 (repeated rejection / remediation).  Not tied to an open clarification request.
+B23_REPEATED_REJECTION_GROUNDS = (
+    "a previously registered defect was not fully fixed",
+    "the fix introduced a new material defect or regression",
+    "a material defect objectively could not have been detected in the prior review",
+    "the fix violated a related acceptance criterion or mandatory requirement",
+)
+B23_REPEATED_REJECTION_RULE = (
+    "A repeated reasoned rejection is permitted only on one or more of the following "
+    "grounds: (1) a previously registered defect was not fully fixed; (2) the fix "
+    "introduced a new material defect or regression; (3) a material defect objectively "
+    "could not have been detected in the prior review; or (4) the fix violated a related "
+    "acceptance criterion or mandatory requirement. Each repeated rejection must describe "
+    "the violation and cite the applicable criterion. Re-review must not introduce new "
+    "requirements outside the agreed scope. The review, correction, re-review and "
+    "escalation periods remain unchanged."
+)
+
+#: B24 (acceptance pack REQ-B-06).  The exact wording is used only while the current-run
+#: state actually confirms that no real approval or external write has occurred.
+B24_ACCEPTANCE_PACK_STATEMENT = (
+    "TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, "
+    "no real customer approval, legal approval, external provisioning or Jira/Notion write "
+    "has been performed under this synthetic scenario."
+)
+
+#: B25 (GDPR evidence).  A narrow statement of demonstrable controls; no compliance
+#: certification claim is made.
+B25_GDPR_EVIDENCE_STATEMENT = (
+    "The synthetic scenario demonstrates selected data-protection controls, including data "
+    "minimisation, maintenance of synthetic processing records, retention-period simulation "
+    "and deletion-event logging. These demonstrations do not establish or certify "
+    "compliance with the GDPR."
+)
+
 FORBIDDEN_LIABILITY_FORMULAS = (
     "100% of the fees",
     "fees paid or payable in the twelve months",
@@ -151,6 +238,17 @@ FORBIDDEN_LIABILITY_FORMULAS = (
 
 def _lower(value: Any) -> str:
     return " ".join(str(value or "").lower().split())
+
+
+def _all_text(value: Any) -> list[str]:
+    """Every string in a nested document/schedule value (used for residual-wording checks)."""
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [text for item in value.values() for text in _all_text(item)]
+    if isinstance(value, (list, tuple)):
+        return [text for item in value for text in _all_text(item)]
+    return []
 
 
 def _flat(value: Any) -> str:
@@ -231,19 +329,38 @@ def owner_decisions_5_15(commercial: dict[str, Any]) -> bool:
     """
     owner = commercial.get("owner_decisions") or {}
     return bool(
-        str(commercial.get("commercial_record_version") or "") in {"5.15A-1", "5.16A-1"}
-        or str(owner.get("record_version") or "") in {"5.15A-1", "5.16A-1"}
+        str(commercial.get("commercial_record_version") or "")
+        in {"5.15A-1", "5.16A-1", "5.17A-1"}
+        or str(owner.get("record_version") or "") in {"5.15A-1", "5.16A-1", "5.17A-1"}
         or commercial.get("hypercare_acceptance_demonstration")
     )
 
 
 def owner_decisions_5_16(commercial: dict[str, Any]) -> bool:
-    """True when the record carries the Phase 5.16A owner decisions B13-B18."""
+    """True when the record carries the Phase 5.16A owner decisions B13-B18.
+
+    A later Phase 5.17A record keeps B13-B18 and adds B19-B25, so the predicate is
+    cumulative rather than tied to one exact record version.
+    """
     owner = commercial.get("owner_decisions") or {}
+    decisions = list(owner.get("decision_ids") or [])
     return bool(
-        str(commercial.get("commercial_record_version") or "") == "5.16A-1"
-        and str(owner.get("record_version") or "") == "5.16A-1"
-        and list(owner.get("decision_ids") or []) == ["B13", "B14", "B15", "B16", "B17", "B18"]
+        str(commercial.get("commercial_record_version") or "") in {"5.16A-1", "5.17A-1"}
+        and str(owner.get("record_version") or "") in {"5.16A-1", "5.17A-1"}
+        and decisions
+        and set(decisions[:6]) == {"B13", "B14", "B15", "B16", "B17", "B18"}
+    )
+
+
+def owner_decisions_5_17(commercial: dict[str, Any]) -> bool:
+    """True when the record carries the Phase 5.17A owner decisions B19-B25."""
+    owner = commercial.get("owner_decisions") or {}
+    decisions = list(owner.get("decision_ids") or [])
+    return bool(
+        str(commercial.get("commercial_record_version") or "") == "5.17A-1"
+        and str(owner.get("record_version") or "") == "5.17A-1"
+        and decisions
+        and set(decisions[-7:]) == {"B19", "B20", "B21", "B22", "B23", "B24", "B25"}
     )
 
 
@@ -266,18 +383,21 @@ def _validate_b10_b12_commercial_record(commercial: dict[str, Any]) -> list[str]
     errors: list[str] = []
     owner = commercial.get("owner_decisions") or {}
     owner_version = str(owner.get("record_version") or "")
-    if owner_version not in {"5.15A-1", "5.16A-1"}:
+    if owner_version not in {"5.15A-1", "5.16A-1", "5.17A-1"}:
         errors.append(
-            "owner decision record version must be 5.15A-1 or 5.16A-1"
+            "owner decision record version must be 5.15A-1, 5.16A-1 or 5.17A-1"
         )
     if owner_version == "5.15A-1":
         if list(owner.get("decision_ids") or []) != ["B10", "B11", "B12"]:
             errors.append("owner decision record must list B10, B11 and B12")
-    elif owner_version == "5.16A-1":
-        if list(owner.get("decision_ids") or []) != [
-            "B13", "B14", "B15", "B16", "B17", "B18"
-        ]:
+    elif owner_version in {"5.16A-1", "5.17A-1"}:
+        decisions = list(owner.get("decision_ids") or [])
+        if decisions[:6] != ["B13", "B14", "B15", "B16", "B17", "B18"]:
             errors.append("owner decision record must list B13 to B18")
+        if owner_version == "5.17A-1" and decisions[6:] != [
+            "B19", "B20", "B21", "B22", "B23", "B24", "B25"
+        ]:
+            errors.append("owner decision record must list B19 to B25 after B13 to B18")
         preserved = list(owner.get("prior_decision_ids_preserved") or [])
         if not {"B10", "B11", "B12"} <= set(preserved):
             errors.append("owner decision record must preserve B10, B11 and B12")
@@ -485,6 +605,179 @@ def _validate_b13_b18_commercial_record(commercial: dict[str, Any]) -> list[str]
     return errors
 
 
+def _validate_b19_b25_commercial_record(commercial: dict[str, Any]) -> list[str]:
+    """Validate the structured Phase 5.17A owner decisions B19-B25."""
+    errors: list[str] = []
+    owner = commercial.get("owner_decisions") or {}
+    links = owner.get("clarification_links") or {}
+    for decision, request_id in (
+        ("B19", "clar-c0c9f3c13af1f6dc"),
+        ("B20", "clar-92b960e9c5231cf6"),
+        ("B21", "clar-6a1572c91b7aaf34"),
+        ("B22", "clar-3d31703c9521380e"),
+    ):
+        if links.get(decision) != request_id:
+            errors.append(f"{decision} must link to clarification {request_id}")
+    if (owner.get("secondary_clarification_links") or {}).get("B19") != (
+        "clar-63f6172e067c6d6c"
+    ):
+        errors.append("B19 must also link to clarification clar-63f6172e067c6d6c")
+
+    invoicing = commercial.get("final_acceptance_invoicing") or {}
+    if str(invoicing.get("statement") or "").strip() != B19_P6_FINAL_ACCEPTANCE_STATEMENT:
+        errors.append("B19 structured statement must use the approved exact P6 wording")
+    if invoicing.get("eligible_immediately_on_final_acceptance") is not True:
+        errors.append("B19 must make P6 immediately eligible on Final Acceptance")
+    if invoicing.get("express_certificate_before_deadline") is not True:
+        errors.append("B19 must permit an express Final Acceptance Certificate before the deadline")
+    if invoicing.get("deemed_acceptance_on_expiry") is not True:
+        errors.append("B19 must permit deemed acceptance on expiry of the review period")
+    prerequisites = " ".join(
+        _lower(item) for item in invoicing.get("prerequisites") or []
+    )
+    if "m4 acceptance" not in prerequisites or "final acceptance pack" not in prerequisites:
+        errors.append("B19 must record M4 acceptance and complete pack delivery as prerequisites")
+    if int(invoicing.get("payment_due_calendar_days_after_valid_invoice") or 0) != 30:
+        errors.append("B19 must keep payment due within 30 calendar days of a valid invoice")
+    payments = commercial.get("payments") or []
+    if not payments or str((payments[-1] or {}).get("trigger") or "").strip() != (
+        B19_P6_FINAL_ACCEPTANCE_STATEMENT
+    ):
+        errors.append("B19 P6 payment-schedule trigger must use the approved exact wording")
+    trigger_rule = str(commercial.get("payment_trigger_rule") or "")
+    if B19_P6_FINAL_ACCEPTANCE_STATEMENT not in trigger_rule:
+        errors.append("B19 payment_trigger_rule must carry the approved exact P6 wording")
+    final_definition = str(commercial.get("final_acceptance_definition") or "")
+    if B19_P6_FINAL_ACCEPTANCE_STATEMENT not in final_definition:
+        errors.append("B19 final_acceptance_definition must carry the approved exact P6 wording")
+    if "Final Acceptance remains the sole trigger" not in final_definition and (
+        "sole trigger" not in final_definition
+    ):
+        errors.append("B19 must keep Final Acceptance as the P6 trigger")
+
+    invoice_cap = commercial.get("invoice_cap") or {}
+    if str(invoice_cap.get("net_invoiced_formula") or "").strip() != B20_NET_INVOICED_FORMULA:
+        errors.append("B20 must record the exact Net Invoiced formula")
+    if abs(
+        float(invoice_cap.get("maximum_net_invoiced_usd") or 0.0)
+        - B20_MAXIMUM_NET_INVOICED_USD
+    ) > 0.01:
+        errors.append("B20 maximum net invoiced must be USD 480,000")
+    if str(invoice_cap.get("additional_invoice_formula") or "").strip() != (
+        B20_ADDITIONAL_INVOICE_FORMULA
+    ):
+        errors.append("B20 must record the exact Additional Invoice formula")
+    if invoice_cap.get("additional_invoice_cannot_breach_net_cap") is not True:
+        errors.append("B20 must prohibit an additional invoice that breaches the Net Invoiced cap")
+    if invoice_cap.get("valid_credit_note_documented") is not True:
+        errors.append("B20 must require a documented Credit Note")
+    if invoice_cap.get("valid_credit_note_linked_to_corrected_accruals") is not True:
+        errors.append("B20 must link each Credit Note to corrected accruals")
+    if invoice_cap.get("no_double_counting_of_credits_or_refunds") is not True:
+        errors.append("B20 must prohibit double-counting credits or refunds")
+    if str(invoice_cap.get("credit_note_rule") or "").strip() != B20_CREDIT_NOTE_RULE:
+        errors.append("B20 must record the approved Credit Note rule")
+    if abs(float(invoice_cap.get("earned_amount_max_usd") or 0.0) - 480_000.0) > 0.01:
+        errors.append("B20 must keep the earned amount capped at USD 480,000")
+
+    business_day = commercial.get("business_day") or {}
+    if str(business_day.get("definition") or "").strip() != B21_BUSINESS_DAY_DEFINITION:
+        errors.append("B21 must use the approved exact Business Day definition")
+    if str(business_day.get("timezone") or "") != "Europe/Berlin":
+        errors.append("B21 timezone must be Europe/Berlin")
+    if business_day.get("event_day_excluded") is not True:
+        errors.append("B21 must exclude the event day from Business-Day periods")
+    if business_day.get("count_starts_next_business_day") is not True:
+        errors.append("B21 must start counting on the next Business Day")
+    if str(business_day.get("document_deadline_local_time") or "") != "17:00":
+        errors.append("B21 document deadlines must end at 17:00 Europe/Berlin")
+    if business_day.get("severity_1_response_continuous") is not True:
+        errors.append("B21 must keep the 4-hour Severity 1 response continuous")
+    if business_day.get("calendar_day_periods_unchanged") is not True:
+        errors.append("B21 must keep calendar-day periods unchanged")
+    for year, expected_dates in BERLIN_PUBLIC_HOLIDAY_TABLE.items():
+        recorded = tuple(str(item) for item in business_day.get(f"holidays_{year}") or [])
+        if recorded != expected_dates:
+            errors.append(f"B21 Berlin holiday table for {year} is incomplete or inaccurate")
+    if "corresponding local time" not in _lower(business_day.get("severity_1_restoration")):
+        errors.append("B21 must use the corresponding local time on the next Business Day for restoration")
+
+    traceability = commercial.get("revision_traceability") or {}
+    if int(traceability.get("current_revision_index") or -1) != 6:
+        errors.append("B22 current revision index must be 6 (0-based)")
+    if int(traceability.get("current_revision_number") or 0) != 7:
+        errors.append("B22 current revision number must be 7 (1-based)")
+    if str(traceability.get("current_revision_label") or "") != "Revision 7":
+        errors.append("B22 current revision label must be 'Revision 7'")
+    history = " ".join(
+        str(item.get("decision_group") or "") + " " + str(item.get("first_applied_revision") or "")
+        for item in traceability.get("decision_application_history") or []
+    )
+    for required in ("B7", "B9", "B10", "B12", "B13", "B18", "B19", "B25"):
+        if required not in history:
+            errors.append(f"B22 decision history missing {required}")
+    if traceability.get("no_retroactive_change_to_history") is not True:
+        errors.append("B22 must not retroactively change historical decisions or audit entries")
+
+    repeated = commercial.get("repeated_rejection") or {}
+    grounds = " ".join(_lower(item) for item in repeated.get("grounds") or [])
+    for required in (
+        "not fully fixed",
+        "new material defect or regression",
+        "could not have been detected",
+        "violated a related acceptance criterion",
+    ):
+        if required not in grounds:
+            errors.append(f"B23 repeated-rejection grounds missing: {required}")
+    if repeated.get("must_describe_violation") is not True:
+        errors.append("B23 repeated rejection must describe the violation")
+    if repeated.get("must_cite_applicable_criterion") is not True:
+        errors.append("B23 repeated rejection must cite the applicable criterion")
+    if repeated.get("no_new_requirements_outside_scope") is not True:
+        errors.append("B23 re-review must not introduce requirements outside agreed scope")
+    applies_to = " ".join(_lower(item) for item in repeated.get("applies_to") or [])
+    for required in ("individual stories", "milestone acceptance", "final acceptance"):
+        if required not in applies_to:
+            errors.append(f"B23 must apply to {required}")
+    if repeated.get("periods_unchanged") is not True:
+        errors.append("B23 must keep the review, fix and escalation periods")
+
+    statement = commercial.get("acceptance_pack_statement") or {}
+    if str(statement.get("statement") or "").strip() != B24_ACCEPTANCE_PACK_STATEMENT:
+        errors.append("B24 must use the approved exact acceptance-pack statement")
+    for flag in (
+        "real_customer_approval",
+        "legal_approval",
+        "external_provisioning",
+        "jira_notion_write",
+    ):
+        if statement.get(flag) is not False:
+            errors.append(f"B24 current-run flag {flag} must be false")
+    if statement.get("confirmed_by_current_run_state") is not True:
+        errors.append("B24 statement must be confirmed by actual current-run data")
+    if statement.get("dynamic_at_generation") is not True:
+        errors.append("B24 wording must reflect actual state at generation time")
+
+    gdpr = commercial.get("gdpr_evidence") or {}
+    if str(gdpr.get("statement") or "").strip() != B25_GDPR_EVIDENCE_STATEMENT:
+        errors.append("B25 must use the approved exact GDPR evidence wording")
+    if gdpr.get("claims_compliance_or_certification") is not False:
+        errors.append("B25 must not claim GDPR compliance or certification")
+    demonstrated = " ".join(_lower(item) for item in gdpr.get("demonstrated_controls") or [])
+    for required in (
+        "data minimisation",
+        "synthetic processing records",
+        "retention-period simulation",
+        "deletion-event logging",
+    ):
+        if required not in demonstrated:
+            errors.append(f"B25 demonstrated controls missing: {required}")
+    for flag in ("dpo_fixture_preserved", "dpia_fixture_preserved", "synthetic_limits_preserved"):
+        if gdpr.get(flag) is not True:
+            errors.append(f"B25 must preserve {flag}")
+    return errors
+
+
 def validate_commercial_record(
     commercial: dict[str, Any], *, require_current: bool = False
 ) -> list[str]:
@@ -535,7 +828,7 @@ def validate_commercial_record(
         if not _concept_list_contains(exceptions, required):
             errors.append(f"B7 exception missing: {required}")
     ip_statement = str(liability.get("intellectual_property_liability_statement") or "")
-    if version in {"5.14B-1", "5.15A-1", "5.16A-1"} and ip_statement.strip() != APPROVED_IP_LIABILITY_STATEMENT:
+    if version in {"5.14B-1", "5.15A-1", "5.16A-1", "5.17A-1"} and ip_statement.strip() != APPROVED_IP_LIABILITY_STATEMENT:
         errors.append(
             "B7 intellectual-property liability summary must use the approved exact Phase 5.14B "
             "text (B7 combined non-additive USD 960,000 cap, Clause 9.4 exceptions, single recovery)"
@@ -614,6 +907,8 @@ def validate_commercial_record(
         errors.extend(_validate_b10_b12_commercial_record(commercial))
     if owner_decisions_5_16(commercial):
         errors.extend(_validate_b13_b18_commercial_record(commercial))
+    if owner_decisions_5_17(commercial):
+        errors.extend(_validate_b19_b25_commercial_record(commercial))
 
     retention = commercial.get("retention") or {}
     if int(retention.get("final_acceptance_days") or 0) != B9_RETENTION_FA_DAYS:
@@ -1186,11 +1481,10 @@ def _derived_liability_summary_findings(
     for index, note in enumerate(document.get("compliance_notes") or []):
         text = str(note or "")
         if not re.search(
-            r"(?:USD\s*)?(?:480,?000|960,?000)|general liability cap|combined increased "
-            r"aggregate cap",
+            r"\bliability\b|general liability cap|combined increased aggregate cap",
             text,
             flags=re.IGNORECASE,
-        ):
+        ) or not re.search(r"(?:USD\s*)?(?:480,?000|960,?000)", text, flags=re.IGNORECASE):
             continue
         problems = _liability_summary_problems(
             text,
@@ -1945,16 +2239,21 @@ def _payment_terms_consistency_findings(
             "The P6 trigger does not reference Final Acceptance.",
             "Bind P6 to Final Acceptance and complete acceptance-pack handover.",
         )
-    if "net 30 days" not in lower4:
+    if "net 30 days" not in lower4 and (
+        "30 calendar days following receipt of a valid invoice" not in lower4
+    ):
         add(
             "4",
-            "Clause 4 does not state the net 30 day payment term from a valid invoice.",
+            "Clause 4 does not state the 30-day valid-invoice payment term.",
             "State the agreed invoicing term.",
         )
-    if "net 30 days" not in _lower(commercial.get("payment_terms")):
+    payment_terms_lower = _lower(commercial.get("payment_terms"))
+    if "net 30 days" not in payment_terms_lower and (
+        "30 calendar days following receipt of a valid invoice" not in payment_terms_lower
+    ):
         add(
             "commercial-terms",
-            "The commercial payment_terms field does not state net 30 days from a valid invoice.",
+            "The commercial payment_terms field does not state the 30-day valid-invoice due term.",
             "Restore the agreed invoicing term.",
         )
     commercial_rule = _lower(commercial.get("payment_trigger_rule"))
@@ -2070,10 +2369,13 @@ def _financial_deadline_findings(
             "on which milestone payments depend.",
             "Define the acceptance review deadline and deemed acceptance after it.",
         )
-    if not _any((r"net\s+30\s+days",), _lower(clause4)):
+    clause4_lower = _lower(clause4)
+    if not _any((r"net\s+30\s+days",), clause4_lower) and (
+        "30 calendar days following receipt of a valid invoice" not in clause4_lower
+    ):
         add(
             "4",
-            "Clause 4 does not define the net-30-day invoice payment deadline.",
+            "Clause 4 does not define the 30-day valid-invoice payment deadline.",
             "Define the invoice payment deadline.",
         )
     if not _any((r"30\s+days'?\s+written\s+notice",), _lower(clause15)):
@@ -2700,8 +3002,185 @@ def _blueprint_reference_consistency_findings(
     return findings
 
 
+#: Berlin statutory public holidays for the years required by the B21 owner decision.  The
+#: table is canonical (fixed national holidays, Berlin's International Women's Day and
+#: Reformation Day, and the Easter-derived holidays).  ``berlin_public_holidays`` computes
+#: the same set for any Gregorian year so a contract date outside 2026/2027 is still
+#: calendar-correct; the explicit table documents the official source used for the tests.
+#: Source: Berlin statutory public-holiday calendar (Gesetz über die Sonn- und Feiertage,
+#: Berlin) as published by the State of Berlin; values cross-checked for 2026 and 2027.
+BERLIN_ONE_OFF_HOLIDAYS: frozenset[Any] = frozenset()
+BERLIN_PUBLIC_HOLIDAY_TABLE: dict[int, tuple[str, ...]] = {
+    2026: (
+        "2026-01-01",
+        "2026-03-08",
+        "2026-04-03",
+        "2026-04-06",
+        "2026-05-01",
+        "2026-05-14",
+        "2026-05-25",
+        "2026-10-03",
+        "2026-10-31",
+        "2026-12-25",
+        "2026-12-26",
+    ),
+    2027: (
+        "2027-01-01",
+        "2027-03-08",
+        "2027-03-26",
+        "2027-03-29",
+        "2027-05-01",
+        "2027-05-06",
+        "2027-05-17",
+        "2027-10-03",
+        "2027-10-31",
+        "2027-12-25",
+        "2027-12-26",
+    ),
+}
+
+
+def _easter_sunday(year: int) -> Any:
+    """Gregorian Easter Sunday (anonymous Gregorian algorithm)."""
+    from datetime import date
+
+    a = year % 19
+    b = year // 100
+    c = year % 100
+    d = b // 4
+    e = b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i = c // 4
+    k = c % 4
+    el = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * el) // 451
+    month = (h + el - 7 * m + 114) // 31
+    day = ((h + el - 7 * m + 114) % 31) + 1
+    return date(year, month, day)
+
+
+def berlin_public_holidays(year: int) -> frozenset[Any]:
+    """Return the Berlin statutory public holidays for one Gregorian year."""
+    from datetime import date, timedelta
+
+    easter = _easter_sunday(int(year))
+    holidays = {
+        date(int(year), 1, 1),  # New Year's Day
+        date(int(year), 3, 8),  # International Women's Day (Berlin)
+        easter - timedelta(days=2),  # Good Friday
+        easter + timedelta(days=1),  # Easter Monday
+        date(int(year), 5, 1),  # Labour Day
+        easter + timedelta(days=39),  # Ascension Day
+        easter + timedelta(days=50),  # Whit Monday
+        date(int(year), 10, 3),  # German Unity Day
+        date(int(year), 10, 31),  # Reformation Day (Berlin)
+        date(int(year), 12, 25),  # Christmas Day
+        date(int(year), 12, 26),  # Second Christmas Day
+    }
+    for one_off in BERLIN_ONE_OFF_HOLIDAYS:
+        if getattr(one_off, "year", None) == int(year):
+            holidays.add(one_off)
+    return frozenset(holidays)
+
+
 def _is_business_day(day: Any) -> bool:
-    return day.weekday() < 5
+    """B21: Monday-Friday excluding Berlin statutory public holidays."""
+    return day.weekday() < 5 and day not in berlin_public_holidays(day.year)
+
+
+def next_business_day(day: Any) -> Any:
+    """Return the next Business Day after ``day`` (event day excluded)."""
+    from datetime import timedelta
+
+    current = day + timedelta(days=1)
+    while not _is_business_day(current):
+        current += timedelta(days=1)
+    return current
+
+
+def add_business_days(start: Any, days: int) -> Any:
+    """Add ``days`` Business Days, excluding the start (event) day."""
+    from datetime import timedelta
+
+    if int(days) < 0:
+        raise ValueError("Business-Day offset cannot be negative")
+    current = start
+    added = 0
+    while added < int(days):
+        current += timedelta(days=1)
+        if _is_business_day(current):
+            added += 1
+    return current
+
+
+def business_day_deadline(day: Any, *, hour: int = 17, minute: int = 0) -> Any:
+    """Return the 17:00 Europe/Berlin deadline on a Business Day (B21)."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    local = datetime(day.year, day.month, day.day, hour, minute, tzinfo=ZoneInfo("Europe/Berlin"))
+    return local
+
+
+def business_day_deadline_utc(day: Any, *, hour: int = 17, minute: int = 0) -> Any:
+    """Return the same deadline converted to UTC (DST-aware)."""
+    return business_day_deadline(day, hour=hour, minute=minute).astimezone(
+        __import__("datetime").UTC
+    )
+
+
+def severity1_restoration_deadline(registered: Any, *, business_days: int = 1) -> Any:
+    """B21 Severity 1 restoration deadline: same local time on the target Business Day.
+
+    The registration day is excluded and counting starts on the next Business Day.  The
+    4-hour response continues to run continuously and is not converted to Business Days.
+    """
+    from datetime import datetime, time
+
+    target_day = add_business_days(registered.date(), business_days)
+    local_time = registered.timetz().replace(tzinfo=None)
+    return datetime.combine(target_day, time(local_time.hour, local_time.minute, local_time.second), tzinfo=registered.tzinfo)
+
+
+def invoice_reconciliation(
+    *,
+    earned_amount_usd: float,
+    total_invoices_usd: float,
+    valid_credit_notes_usd: float = 0.0,
+    maximum_net_invoiced_usd: float = 480_000.0,
+) -> dict[str, Any]:
+    """B20 arithmetic: net invoiced, additional invoice or Credit Note and cap checks.
+
+    ``Net Invoiced = Total Invoices - Valid Credit Notes``; the cap USD 480,000 limits net
+    invoiced; ``Additional Invoice = max(0, Earned Amount - Net Invoiced)``.  An additional
+    invoice can never take Net Invoiced above the cap because Earned Amount itself is capped.
+    """
+    earned = round(float(earned_amount_usd), 2)
+    invoices = round(float(total_invoices_usd), 2)
+    credits = round(float(valid_credit_notes_usd), 2)
+    if earned < 0 or invoices < 0 or credits < 0:
+        raise ValueError("invoice reconciliation amounts cannot be negative")
+    net_invoiced = round(invoices - credits, 2)
+    balance = round(earned - net_invoiced, 2)
+    additional_invoice = round(max(0.0, balance), 2)
+    credit_note = round(max(0.0, -balance), 2)
+    post_invoice_net = round(net_invoiced + additional_invoice, 2)
+    return {
+        "earned_amount_usd": earned,
+        "total_invoices_usd": invoices,
+        "valid_credit_notes_usd": credits,
+        "net_invoiced_usd": net_invoiced,
+        "maximum_net_invoiced_usd": maximum_net_invoiced_usd,
+        "additional_invoice_usd": additional_invoice,
+        "credit_note_usd": credit_note,
+        "post_additional_net_invoiced_usd": post_invoice_net,
+        "net_cap_breached_initially": net_invoiced > maximum_net_invoiced_usd + 0.01,
+        "net_cap_breached_after_additional_invoice": post_invoice_net
+        > maximum_net_invoiced_usd + 0.01,
+        "earned_cap_breached": earned > maximum_net_invoiced_usd + 0.01,
+    }
 
 
 def _next_business_day(day: Any) -> Any:
@@ -3302,6 +3781,499 @@ def revision_5_finding_resolution(
     }
     checks["all_resolved"] = all(item["resolved"] for item in checks.values())
     return {"checks": checks, "all_resolved": checks["all_resolved"], "findings": findings}
+
+
+def _check_finding(location: str, description: str, remediation: str) -> dict[str, str]:
+    return {"location": location, "description": description, "remediation": remediation}
+
+
+def _blueprint_story_text(blueprint_fixture: dict[str, Any] | None, story_key: str) -> str:
+    blueprint = (blueprint_fixture or {}).get("blueprint") or {}
+    for milestone in blueprint.get("milestones") or []:
+        for epic in milestone.get("epics") or []:
+            for story in epic.get("stories") or []:
+                if str(story.get("key")) == story_key:
+                    criteria = " ".join(
+                        f"GIVEN {item.get('given')} WHEN {item.get('when')} THEN {item.get('then')}"
+                        for item in story.get("acceptance_criteria") or []
+                    )
+                    return f"{story.get('title')} {criteria}"
+    return ""
+
+
+def _b19_p6_timing_findings(
+    document: dict[str, Any], commercial: dict[str, Any]
+) -> list[dict[str, str]]:
+    findings: list[dict[str, str]] = []
+    clauses = _clause_texts(document)
+    schedule2 = _schedule(document, "2") or {}
+    statement = B19_P6_FINAL_ACCEPTANCE_STATEMENT
+    payments = document.get("payment_schedule") or []
+    final_trigger = str((payments[-1] or {}).get("trigger") or "") if payments else ""
+    if statement not in _flat(clauses.get("4", "")):
+        findings.append(
+            _check_finding(
+                "4",
+                "Clause 4 does not state the B19 immediate-P6-on-Final-Acceptance rule.",
+                "Apply the exact B19 wording to Clauses 4.2(f), 4.4 and 4.5.",
+            )
+        )
+    if statement not in _flat(clauses.get("5", "")):
+        findings.append(
+            _check_finding(
+                "5",
+                "Clause 5 does not state the B19 immediate-P6-on-Final-Acceptance rule.",
+                "Apply the exact B19 wording to Clauses 5.5-5.7 and keep the B17 later-of rule.",
+            )
+        )
+    if statement not in _flat(final_trigger):
+        findings.append(
+            _check_finding(
+                "payment_schedule.P6",
+                "The P6 payment-schedule trigger does not use the approved B19 wording.",
+                "Render the P6 trigger from B19.",
+            )
+        )
+    if statement not in _flat(schedule2.get("payment_schedule") or []):
+        findings.append(
+            _check_finding(
+                "Schedule 2 payment_schedule.P6",
+                "Schedule 2 P6 does not use the approved B19 wording.",
+                "Synchronise Schedule 2 from the commercial record.",
+            )
+        )
+    if statement not in _flat(schedule2.get("final_acceptance_definition")):
+        findings.append(
+            _check_finding(
+                "Schedule 2 final_acceptance_definition",
+                "Schedule 2 final acceptance definition does not carry the B19 wording.",
+                "Synchronise the final acceptance definition.",
+            )
+        )
+    combined = _flat(_all_text(document))
+    if "after the ten-Business-Day Final Acceptance review period" in combined:
+        findings.append(
+            _check_finding(
+                "4; 5; Schedule 2",
+                "A P6 trigger still requires the full ten-Business-Day review period to expire, "
+                "contradicting B19 early Final Acceptance invoicing.",
+                "Remove the residual post-review-period wording.",
+            )
+        )
+    if "Final Acceptance remains the sole trigger" not in combined and (
+        "sole trigger" not in combined
+    ):
+        findings.append(
+            _check_finding(
+                "5",
+                "The document no longer records Final Acceptance as the sole release trigger.",
+                "Keep the sole-trigger rule alongside B19.",
+            )
+        )
+    return findings
+
+
+def _b20_invoice_cap_findings(
+    document: dict[str, Any], commercial: dict[str, Any]
+) -> list[dict[str, str]]:
+    findings: list[dict[str, str]] = []
+    clauses = _clause_texts(document)
+    schedule2 = _schedule(document, "2") or {}
+    clause15 = _flat(clauses.get("15", ""))
+    for required in (
+        B20_NET_INVOICED_FORMULA,
+        "Maximum Net Invoiced = USD 480,000",
+        B20_ADDITIONAL_INVOICE_FORMULA,
+    ):
+        if required not in clause15:
+            findings.append(
+                _check_finding(
+                    "15",
+                    f"Clause 15 does not state the B20 net-invoiced rule: {required}.",
+                    "Apply the B20 cap, Credit Note and additional-invoice rules.",
+                )
+            )
+    for required in (
+        B20_NET_INVOICED_FORMULA,
+        B20_ADDITIONAL_INVOICE_FORMULA,
+    ):
+        if required not in _flat(schedule2):
+            findings.append(
+                _check_finding(
+                    "Schedule 2",
+                    f"Schedule 2 does not state the B20 formula: {required}.",
+                    "Synchronise Schedule 2 from the commercial record.",
+                )
+            )
+    combined = _flat(_all_text(document))
+    if "The total of all invoices may not exceed" in combined:
+        findings.append(
+            _check_finding(
+                "15; Schedule 2",
+                "A gross-invoice cap still conflicts with the B20 net-invoiced/Credit Note "
+                "reconciliation.",
+                "Remove the gross-invoice ceiling and apply the net-invoiced cap.",
+            )
+        )
+    expected = (
+        ("480000", "0", "480000", 0.0, 0.0),
+        ("480000", "30000", "470000", 20000.0, 0.0),
+        ("480000", "30000", "480000", 30000.0, 0.0),
+        ("480000", "0", "450000", 0.0, 30000.0),
+    )
+    for invoices, credits, earned, additional, credit_note in expected:
+        result = invoice_reconciliation(
+            earned_amount_usd=float(earned),
+            total_invoices_usd=float(invoices),
+            valid_credit_notes_usd=float(credits),
+        )
+        if (
+            abs(result["additional_invoice_usd"] - additional) > 0.01
+            or abs(result["credit_note_usd"] - credit_note) > 0.01
+            or result["net_cap_breached_initially"]
+            or result["net_cap_breached_after_additional_invoice"]
+        ):
+            findings.append(
+                _check_finding(
+                    "15",
+                    "The B20 invoice-cap arithmetic fails the approved worked example "
+                    f"({invoices}/{credits}/{earned}).",
+                    "Apply the net-invoiced cap and Credit Note arithmetic.",
+                )
+            )
+    return findings
+
+
+def _b21_business_day_findings(
+    document: dict[str, Any], commercial: dict[str, Any]
+) -> list[dict[str, str]]:
+    from datetime import date
+
+    findings: list[dict[str, str]] = []
+    clauses = _clause_texts(document)
+    if B21_BUSINESS_DAY_DEFINITION not in _flat(clauses.get("1", "")):
+        findings.append(
+            _check_finding(
+                "1",
+                "Clause 1 does not state the B21 Berlin Business Day definition and timezone.",
+                "Add the exact B21 definition to Clause 1.",
+            )
+        )
+    clause5 = _flat(clauses.get("5", ""))
+    if "17:00 Europe/Berlin" not in clause5:
+        findings.append(
+            _check_finding(
+                "5",
+                "Clause 5 does not state the 17:00 Europe/Berlin deadline on the last Business Day.",
+                "State the B21 deadline rule for review, correction, re-review and escalation.",
+            )
+        )
+    clause15 = _flat(clauses.get("15", ""))
+    if "17:00 Europe/Berlin" not in clause15:
+        findings.append(
+            _check_finding(
+                "15",
+                "Clause 15 does not state the 17:00 Europe/Berlin reconciliation deadline.",
+                "Apply the B21 deadline rule to reconciliation.",
+            )
+        )
+    clause6 = _flat(clauses.get("6", ""))
+    if "corresponding local time on the next Business Day" not in clause6:
+        findings.append(
+            _check_finding(
+                "6",
+                "Clause 6 does not state the B21 Severity 1 restoration time-of-day rule.",
+                "Apply the corresponding local time on the next Business Day and keep the "
+                "4-hour response continuous.",
+            )
+        )
+    if (
+        next_business_day(date(2026, 12, 24)) != date(2026, 12, 28)
+        or _is_business_day(date(2026, 12, 25))
+        or _is_business_day(date(2026, 12, 26))
+        or _is_business_day(date(2026, 12, 27))
+        or _is_business_day(date(2026, 5, 14))
+    ):
+        findings.append(
+            _check_finding(
+                "1; commercial-terms",
+                "The Berlin holiday calendar does not skip 25 December 2026 and Ascension Day.",
+                "Use the official Berlin holiday calendar.",
+            )
+        )
+    before = business_day_deadline(date(2026, 3, 27))
+    after = business_day_deadline(date(2026, 3, 30))
+    if before.utcoffset().total_seconds() != 3600 or after.utcoffset().total_seconds() != 7200:
+        findings.append(
+            _check_finding(
+                "1",
+                "The Europe/Berlin deadline helper does not handle the DST change.",
+                "Use the Europe/Berlin timezone.",
+            )
+        )
+    return findings
+
+
+def _b22_revision_traceability_findings(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    *,
+    evidence_text: str | None = None,
+) -> list[dict[str, str]]:
+    findings: list[dict[str, str]] = []
+    index = document.get("revision_index")
+    number = document.get("revision_number")
+    label = str(document.get("revision_label") or "")
+    internal = document.get("revision")
+    if index != 6 or number != 7 or label != "Revision 7":
+        findings.append(
+            _check_finding(
+                "revision metadata",
+                "The document does not carry the B22 Revision 7 fields "
+                "(revision_index 6, revision_number 7, revision_label 'Revision 7').",
+                "Add the B22 structured revision fields.",
+            )
+        )
+    if internal != index:
+        findings.append(
+            _check_finding(
+                "revision metadata",
+                "The legacy 0-based revision field does not agree with revision_index.",
+                "Keep the 0-based index aligned for backward compatibility.",
+            )
+        )
+    clause7 = _flat(_clause_texts(document).get("7", ""))
+    if B22_OWNER_DECISION_HISTORY not in clause7:
+        findings.append(
+            _check_finding(
+                "7",
+                "Clause 7 does not show when each owner-decision group was first applied and "
+                "that it persists in later revisions.",
+                "Add the B22 decision-application history.",
+            )
+        )
+    if evidence_text is not None and (
+        "Revision 7" not in evidence_text or "persist" not in evidence_text
+    ):
+        findings.append(
+            _check_finding(
+                "evidence",
+                "The evidence record does not show the Revision 7 decision history.",
+                "Synchronise the owner-decision evidence record.",
+            )
+        )
+    return findings
+
+
+def _b23_repeated_rejection_findings(
+    document: dict[str, Any], commercial: dict[str, Any]
+) -> list[dict[str, str]]:
+    findings: list[dict[str, str]] = []
+    clauses = _clause_texts(document)
+    clause5 = _flat(clauses.get("5", ""))
+    for required in (
+        "previously registered defect was not fully fixed",
+        "new material defect or regression",
+        "objectively could not have been detected",
+        "violated a related acceptance criterion or mandatory requirement",
+        "Each repeated rejection must describe the violation and cite the applicable criterion",
+        "must not introduce new requirements outside the agreed scope",
+    ):
+        if required not in clause5:
+            findings.append(
+                _check_finding(
+                    "5",
+                    f"Clause 5 does not state the B23 repeated-rejection rule: {required}.",
+                    "Apply the B23 grounds to stories, milestones and Final Acceptance.",
+                )
+            )
+    if "new material defect or regression" not in _flat(document.get("acceptance_process")):
+        findings.append(
+            _check_finding(
+                "acceptance_process",
+                "acceptance_process does not carry the B23 repeated-rejection rule.",
+                "Synchronise the acceptance narrative fields.",
+            )
+        )
+    if "new material defect or regression" not in _flat(
+        (_schedule(document, "2") or {}).get("final_acceptance_definition")
+    ):
+        findings.append(
+            _check_finding(
+                "Schedule 2 final_acceptance_definition",
+                "Schedule 2 final_acceptance_definition does not carry the B23 "
+                "repeated-rejection rule.",
+                "Synchronise Schedule 2.",
+            )
+        )
+    if "new material defect or regression" not in _flat((_schedule(document, "2") or {}).get("acceptance_process")):
+        findings.append(
+            _check_finding(
+                "Schedule 2 acceptance_process",
+                "Schedule 2 does not carry the B23 repeated-rejection rule.",
+                "Synchronise Schedule 2.",
+            )
+        )
+    return findings
+
+
+def _b24_acceptance_pack_findings(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    blueprint_fixture: dict[str, Any] | None = None,
+) -> list[dict[str, str]]:
+    findings: list[dict[str, str]] = []
+    statement = B24_ACCEPTANCE_PACK_STATEMENT
+    clauses = _clause_texts(document)
+    schedule2 = _schedule(document, "2") or {}
+    if statement not in _flat(clauses.get("5", "")):
+        findings.append(
+            _check_finding(
+                "5.1",
+                "Clause 5.1 does not require the exact B24 acceptance-pack statement.",
+                "Add the B24 statement to the acceptance-pack contents.",
+            )
+        )
+    if statement not in _flat(_sowb_13_criteria(document)):
+        findings.append(
+            _check_finding(
+                "Schedule 1 SOWB-13",
+                "The SOWB-13 acceptance criteria do not require the exact B24 statement.",
+                "Synchronise the Blueprint and Schedule 1.",
+            )
+        )
+    if statement not in _flat(schedule2):
+        findings.append(
+            _check_finding(
+                "Schedule 2",
+                "Schedule 2 does not record the exact B24 acceptance-pack statement.",
+                "Synchronise Schedule 2.",
+            )
+        )
+    if str(document.get("acceptance_pack_statement") or "") != statement:
+        findings.append(
+            _check_finding(
+                "acceptance_pack_statement",
+                "The structured document does not carry the exact B24 statement.",
+                "Set the B24 structured field.",
+            )
+        )
+    if blueprint_fixture is not None and statement not in _blueprint_story_text(
+        blueprint_fixture, "SOWB-13"
+    ):
+        findings.append(
+            _check_finding(
+                "Blueprint SOWB-13",
+                "The fixed Blueprint SOWB-13 acceptance criteria do not require the B24 statement.",
+                "Advance the Blueprint version with the B24 criterion and preserve history.",
+            )
+        )
+    state = commercial.get("acceptance_pack_statement") or {}
+    if state.get("confirmed_by_current_run_state") is not True:
+        findings.append(
+            _check_finding(
+                "acceptance pack",
+                "The B24 statement is not confirmed by the current-run state.",
+                "Generate the statement from the actual approval/external-write state.",
+            )
+        )
+    return findings
+
+
+def _b25_gdpr_evidence_findings(
+    document: dict[str, Any], commercial: dict[str, Any]
+) -> list[dict[str, str]]:
+    findings: list[dict[str, str]] = []
+    clauses = _clause_texts(document)
+    clause10 = _flat(clauses.get("10", ""))
+    if B25_GDPR_EVIDENCE_STATEMENT not in clause10:
+        findings.append(
+            _check_finding(
+                "10.2",
+                "Clause 10.2 does not use the approved narrow B25 GDPR evidence wording.",
+                "Replace the broad GDPR-principles claim with the B25 statement.",
+            )
+        )
+    combined = _flat(_all_text(document))
+    if "GDPR principles are implemented" in combined:
+        findings.append(
+            _check_finding(
+                "10",
+                "The document still claims implementation of GDPR principles.",
+                "Use the B25 demonstrable-controls wording.",
+            )
+        )
+    if "do not establish or certify compliance with the GDPR" not in combined:
+        findings.append(
+            _check_finding(
+                "10",
+                "The document does not disclaim GDPR compliance certification.",
+                "Apply the B25 statement.",
+            )
+        )
+    return findings
+
+
+def advanced_deterministic_checks_517(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    *,
+    blueprint_fixture: dict[str, Any] | None = None,
+    evidence_text: str | None = None,
+) -> dict[str, Any]:
+    """Run the seven Phase 5.17B checks for the seven unique Revision 6 findings."""
+    checks = {
+        "p6_final_acceptance_timing": _b19_p6_timing_findings(document, commercial),
+        "invoice_cap_credit_notes": _b20_invoice_cap_findings(document, commercial),
+        "business_day_definition": _b21_business_day_findings(document, commercial),
+        "revision_traceability": _b22_revision_traceability_findings(
+            document, commercial, evidence_text=evidence_text
+        ),
+        "repeated_rejection_remediation": _b23_repeated_rejection_findings(
+            document, commercial
+        ),
+        "acceptance_pack_statement": _b24_acceptance_pack_findings(
+            document, commercial, blueprint_fixture
+        ),
+        "gdpr_evidence": _b25_gdpr_evidence_findings(document, commercial),
+    }
+    return {
+        "ok": all(not findings for findings in checks.values()),
+        "checks": {
+            name: {"ok": not findings, "findings": findings}
+            for name, findings in checks.items()
+        },
+    }
+
+
+def revision_6_finding_resolution(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    blueprint_fixture: dict[str, Any] | None = None,
+    *,
+    evidence_text: str | None = None,
+) -> dict[str, Any]:
+    """Deterministically verify the seven unique Revision 6 findings are fixed."""
+    checks = advanced_deterministic_checks_517(
+        document,
+        commercial,
+        blueprint_fixture=blueprint_fixture,
+        evidence_text=evidence_text,
+    )["checks"]
+    resolved = {name: item["ok"] for name, item in checks.items()}
+    return {
+        "checks": {
+            name: {
+                "resolved": item["ok"],
+                "findings": item["findings"],
+            }
+            for name, item in checks.items()
+        },
+        "all_resolved": all(resolved.values()),
+        "findings": [
+            finding for item in checks.values() for finding in item["findings"]
+        ],
+    }
 
 
 def advanced_deterministic_checks(

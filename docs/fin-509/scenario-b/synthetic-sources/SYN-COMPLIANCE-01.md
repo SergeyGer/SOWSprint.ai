@@ -10,7 +10,7 @@ The synthetic Compliance Lead checks that every output is labelled TEST ONLY, th
 
 ## SYN-COMPLIANCE-01-C2
 
-The synthetic compliance review uses the evidence manifest, reviews the synthetic evidence before final acceptance, and records the test-only acceptance position without claiming a real approval. Every substantive clause must be supported only by synthetic evidence from the manifest. Every confirmation is a synthetic test fixture, not a real legal opinion or approval.
+The synthetic compliance review uses the evidence manifest, reviews the synthetic evidence before final acceptance, and records the test-only acceptance position without claiming a real approval. Every substantive clause must be supported only by synthetic evidence from the manifest. Every confirmation is a synthetic test fixture, not a real legal opinion or approval. TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario.
 
 ## Fixture status
 

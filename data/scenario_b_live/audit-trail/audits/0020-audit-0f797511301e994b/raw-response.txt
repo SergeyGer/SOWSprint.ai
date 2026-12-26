@@ -1,0 +1,35 @@
+{
+  "passed": false,
+  "quality_score": 0.84,
+  "hallucination_score": 0.0,
+  "grounding_ratio": 1.0,
+  "summary": "All 17 required headings are present and all clause citation IDs exist. Two inconsistencies remain in acceptance and dry-run requirements. Automated conformance and PDF checks are reserved for the separate runner.",
+  "findings": [
+    {
+      "category": "ambiguity",
+      "severity": "medium",
+      "location": "acceptance_process; Clause 5.4; Schedule 2",
+      "description": "The top-level acceptance process limits every repeated rejection to previously stated non-conformities, while Clause 5.4 and Schedule 2 also permit specified newly introduced or previously undetectable defects. The Customer and Supplier could dispute whether those defects can be rejected on re-review.",
+      "evidence": "acceptance_process: 'Any repeated rejection is limited to the stated non-conformities.' Clause 5.4 permits, among other grounds, a new material defect or regression introduced by a fix.",
+      "remediation": "Replace the restrictive sentence in the top-level acceptance process with the four repeated-rejection grounds and criterion-citation requirement in Clause 5.4 and Schedule 2; keep the review periods unchanged.",
+      "target_node": "legal"
+    },
+    {
+      "category": "scope_drift",
+      "severity": "medium",
+      "location": "Clause 2.2(d); Schedule 1, SOWB-9",
+      "description": "The dry-run acceptance criterion prohibits external writes but does not prohibit external calls. A validation that calls an external endpoint without writing could pass the stated criterion, contrary to the approved brief's zero-external-calls success metric.",
+      "evidence": "Approved business brief: 'The dry-run plan validates with zero external calls.' Schedule 1, SOWB-9 requires that 'zero external writes occur.'",
+      "remediation": "Add an explicit acceptance requirement that dry-run plan validation makes zero external calls, including read-only calls, and demonstrate it with test evidence; retain the existing zero-write and test-only safeguards.",
+      "target_node": "legal"
+    }
+  ],
+  "degraded": false,
+  "checked_clauses": 17,
+  "unsupported_citations": [],
+  "repair_instructions": [
+    "Align the top-level repeated-rejection wording with Clause 5.4 and Schedule 2.",
+    "Add and verify the approved zero-external-calls requirement for dry-run validation."
+  ],
+  "attempt": 6
+}

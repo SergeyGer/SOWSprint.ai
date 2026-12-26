@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from ..provisioning import ProvisioningConfirmation, ProvisioningLedger
+from .audit_binding import AuditBindingVerification, verify_audit_binding
 from .config import WorkspaceConfig, get_workspace_config
 from .decisions import (
     ApprovalBlockedError,
@@ -57,6 +58,7 @@ class WorkspaceCase:
     audit_trail_detail: str
     provisioning_confirmation: ProvisioningConfirmation | None
     synthetic: bool
+    audit_binding: AuditBindingVerification | None = None
 
     @property
     def run_id(self) -> str:
@@ -98,6 +100,21 @@ class WorkspaceCase:
     def stale_approvals(self) -> tuple[WorkspaceDecision, ...]:
         return tuple(decision for decision in self.stale_decisions if decision.is_approval)
 
+    @property
+    def primary_audit_result(self) -> dict | None:
+        binding = self.audit_binding
+        return binding.primary.as_dict() if binding and binding.primary else None
+
+    @property
+    def diagnostic_audit_results(self) -> tuple[dict, ...]:
+        binding = self.audit_binding
+        return tuple(item.as_dict() for item in (binding.diagnostics if binding else ()))
+
+    @property
+    def audit_summary(self) -> dict:
+        binding = self.audit_binding
+        return binding.as_dict() if binding else {"ok": False, "errors": ["binding unavailable"]}
+
 
 class WorkspaceService:
     """Server-side review/approval rules over the configured isolated Scenario B stores."""
@@ -135,6 +152,35 @@ class WorkspaceService:
         open_requests, clarifications_error = self.reader.open_clarifications(revision.run_id)
         open_count = None if clarifications_error else len(open_requests)
         findings = revision.findings
+        binding = verify_audit_binding(
+            revision.audit_report,
+            audit_root=self.config.audit_trail,
+            expected_audit_id=revision.audit_id,
+            expected_snapshot_digest=revision.snapshot_digest,
+            expected_revision_number=revision.number,
+        )
+        diagnostic_findings = (
+            binding.diagnostic_findings_count
+            if binding.binding_ok and binding.diagnostics
+            else None
+        )
+        if not binding.binding_ok:
+            diagnostic_detail = "diagnostic audit results are unavailable without a verified binding"
+        elif binding.diagnostics_complete:
+            diagnostic_detail = (
+                "both independent diagnostic audits completed with PASS/PASS/ACCEPTED and "
+                f"{diagnostic_findings or 0} active finding(s)"
+            )
+        else:
+            failed = [
+                item.role
+                for item in binding.diagnostics
+                if not item.complete
+            ]
+            diagnostic_detail = (
+                "diagnostic audit incomplete: "
+                + ", ".join(failed or ["missing diagnostic audit"])
+            )
         state = BackendState(
             revision_number=revision.number,
             snapshot_digest=revision.snapshot_digest,
@@ -150,6 +196,22 @@ class WorkspaceService:
             latest=revision.is_latest,
             clarifications_error=clarifications_error,
             audit_report_error=revision.audit_report_error,
+            audit_binding_ok=binding.binding_ok,
+            audit_binding_detail=(
+                binding.detail
+                if binding.binding_ok
+                else "the audit report has no verified explicit primary/diagnostic binding: "
+                + "; ".join(binding.errors[:3])
+            ),
+            diagnostic_audits_complete=binding.diagnostics_complete
+            if binding.binding_ok
+            else False,
+            diagnostic_findings_count=diagnostic_findings,
+            diagnostic_detail=diagnostic_detail,
+            audit_trail_ok=binding.trail_ok,
+            audit_trail_detail=binding.detail if binding.trail_ok else
+            "the whole audit-trail integrity could not be verified: "
+            + "; ".join(error for error in binding.errors if "artifact" in error or "audit trail" in error)[:300],
         )
         gate = evaluate_gate(state)
         history = self.decisions.history(revision.run_id)
@@ -181,9 +243,19 @@ class WorkspaceService:
         confirmation = read_provisioning_confirmation(
             self.config.provisioning_db, revision.run_id, revision.snapshot_digest
         )
-        trail_entry, trail_detail = self.reader.audit_trail_entry(
-            revision.audit_id, revision.snapshot_digest
-        )
+        if binding.primary_entry_id:
+            trail_entry = {
+                "entry_id": binding.primary_entry_id,
+                "sequence": binding.primary_sequence,
+            }
+            trail_detail = (
+                f"audit trail entry {binding.primary_entry_id} is the explicitly bound primary "
+                f"audit for audit group {binding.audit_group_id}"
+            )
+        else:
+            trail_entry, trail_detail = self.reader.audit_trail_entry(
+                revision.audit_id, revision.snapshot_digest
+            )
         return WorkspaceCase(
             revision=revision,
             state=state,
@@ -201,6 +273,7 @@ class WorkspaceService:
             audit_trail_detail=trail_detail,
             provisioning_confirmation=confirmation,
             synthetic=self.config.synthetic or revision.synthetic,
+            audit_binding=binding,
         )
 
     # -- write --------------------------------------------------------------------------
@@ -256,6 +329,21 @@ class WorkspaceService:
             raise StaleDigestError("a superseded revision cannot be approved; review the latest one")
         if not case.gate.allowed:
             raise ApprovalBlockedError(case.gate.reason)
+        # P0.3: verify the whole audit trail and the explicit binding again immediately before
+        # the real approval is recorded.  A store tampered with after the page loaded must not
+        # be approvable.
+        live_binding = verify_audit_binding(
+            case.revision.audit_report,
+            audit_root=self.config.audit_trail,
+            expected_audit_id=case.revision.audit_id,
+            expected_snapshot_digest=case.snapshot_digest,
+            expected_revision_number=case.revision_number,
+        )
+        if not live_binding.ok:
+            raise ApprovalBlockedError(
+                "Approval blocked immediately before recording: the audit trail or explicit "
+                "audit binding failed verification. " + live_binding.detail
+            )
         reason = final_status_reason(
             case.state,
             human_decision="approve",

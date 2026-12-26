@@ -1,0 +1,214 @@
+{
+  "activation_status": "active_after_this_offline_recalculation",
+  "any_blocking_count_changed": false,
+  "any_severity_changed": false,
+  "audit_records_recalculated": 8,
+  "generated_at_utc": "2026-12-26T22:04:49.513673+00:00",
+  "historical_verdicts_rewritten": false,
+  "legacy_severity_rules_version": "5.8B-1",
+  "phase": "5.17B",
+  "prepared_severity_rules_version": "5.16B-1",
+  "purpose": "Offline historical recalculation of Scenario B severities before activating the prepared acceptance_payment_blocking_contradiction rule; historical verdicts are not rewritten.",
+  "rows": [
+    {
+      "audit_entry_id": "0001-audit-18f09d8a59c1638e",
+      "audit_id": "audit-18f09d8a59c1638e",
+      "audit_role": "primary (legacy single audit)",
+      "blocking_count_changed": false,
+      "legacy_counts": {
+        "blocking": 2,
+        "critical": 0,
+        "high": 2,
+        "low": 0,
+        "medium": 4,
+        "total": 6
+      },
+      "prepared_counts": {
+        "blocking": 2,
+        "critical": 0,
+        "high": 2,
+        "low": 0,
+        "medium": 4,
+        "total": 6
+      },
+      "revision_number": 1,
+      "severity_changes": [],
+      "stored_calibration_severity_rules_version": "5.8B-1"
+    },
+    {
+      "audit_entry_id": "0002-audit-d08d8040e4a26621",
+      "audit_id": "audit-d08d8040e4a26621",
+      "audit_role": "primary (legacy single audit)",
+      "blocking_count_changed": false,
+      "legacy_counts": {
+        "blocking": 2,
+        "critical": 0,
+        "high": 2,
+        "low": 0,
+        "medium": 3,
+        "total": 5
+      },
+      "prepared_counts": {
+        "blocking": 2,
+        "critical": 0,
+        "high": 2,
+        "low": 0,
+        "medium": 3,
+        "total": 5
+      },
+      "revision_number": 2,
+      "severity_changes": [],
+      "stored_calibration_severity_rules_version": "5.8B-1"
+    },
+    {
+      "audit_entry_id": "0004-audit-5180ab6de428e31b",
+      "audit_id": "audit-5180ab6de428e31b",
+      "audit_role": "primary (legacy single audit)",
+      "blocking_count_changed": false,
+      "legacy_counts": {
+        "blocking": 1,
+        "critical": 0,
+        "high": 1,
+        "low": 0,
+        "medium": 0,
+        "total": 1
+      },
+      "prepared_counts": {
+        "blocking": 1,
+        "critical": 0,
+        "high": 1,
+        "low": 0,
+        "medium": 0,
+        "total": 1
+      },
+      "revision_number": 3,
+      "severity_changes": [],
+      "stored_calibration_severity_rules_version": "5.8B-1"
+    },
+    {
+      "audit_entry_id": "0006-audit-462a27e9677a3d32",
+      "audit_id": "audit-462a27e9677a3d32",
+      "audit_role": "primary (legacy single audit)",
+      "blocking_count_changed": false,
+      "legacy_counts": {
+        "blocking": 0,
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 3,
+        "total": 3
+      },
+      "prepared_counts": {
+        "blocking": 0,
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 3,
+        "total": 3
+      },
+      "revision_number": 4,
+      "severity_changes": [],
+      "stored_calibration_severity_rules_version": "5.8B-1"
+    },
+    {
+      "audit_entry_id": "0008-audit-11faa7aab9b44f38",
+      "audit_id": "audit-11faa7aab9b44f38",
+      "audit_role": "primary (legacy single audit)",
+      "blocking_count_changed": false,
+      "legacy_counts": {
+        "blocking": 1,
+        "critical": 0,
+        "high": 1,
+        "low": 1,
+        "medium": 3,
+        "total": 5
+      },
+      "prepared_counts": {
+        "blocking": 1,
+        "critical": 0,
+        "high": 1,
+        "low": 1,
+        "medium": 3,
+        "total": 5
+      },
+      "revision_number": 5,
+      "severity_changes": [],
+      "stored_calibration_severity_rules_version": "5.8B-1"
+    },
+    {
+      "audit_entry_id": "0010-audit-14a898e3385500ea",
+      "audit_id": "audit-14a898e3385500ea",
+      "audit_role": "primary",
+      "blocking_count_changed": false,
+      "legacy_counts": {
+        "blocking": 0,
+        "critical": 0,
+        "high": 0,
+        "low": 1,
+        "medium": 4,
+        "total": 5
+      },
+      "prepared_counts": {
+        "blocking": 0,
+        "critical": 0,
+        "high": 0,
+        "low": 1,
+        "medium": 4,
+        "total": 5
+      },
+      "revision_number": 6,
+      "severity_changes": [],
+      "stored_calibration_severity_rules_version": "5.8B-1"
+    },
+    {
+      "audit_entry_id": "0012-audit-14a898e3385500ea",
+      "audit_id": "audit-14a898e3385500ea",
+      "audit_role": "diagnostic",
+      "blocking_count_changed": false,
+      "legacy_counts": {
+        "blocking": 0,
+        "critical": 0,
+        "high": 0,
+        "low": 1,
+        "medium": 3,
+        "total": 4
+      },
+      "prepared_counts": {
+        "blocking": 0,
+        "critical": 0,
+        "high": 0,
+        "low": 1,
+        "medium": 3,
+        "total": 4
+      },
+      "revision_number": 6,
+      "severity_changes": [],
+      "stored_calibration_severity_rules_version": "5.8B-1"
+    },
+    {
+      "audit_entry_id": "0014-audit-14a898e3385500ea",
+      "audit_id": "audit-14a898e3385500ea",
+      "audit_role": "diagnostic",
+      "blocking_count_changed": false,
+      "legacy_counts": {
+        "blocking": 0,
+        "critical": 0,
+        "high": 0,
+        "low": 1,
+        "medium": 2,
+        "total": 3
+      },
+      "prepared_counts": {
+        "blocking": 0,
+        "critical": 0,
+        "high": 0,
+        "low": 1,
+        "medium": 2,
+        "total": 3
+      },
+      "revision_number": 6,
+      "severity_changes": [],
+      "stored_calibration_severity_rules_version": "5.8B-1"
+    }
+  ]
+}

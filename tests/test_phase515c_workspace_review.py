@@ -69,6 +69,7 @@ from sowsprint.workspace.synthetic import (
     SyntheticWorkspaceError,
     build_workspace,
     reset_synthetic_decisions,
+    write_synthetic_audit_group,
 )
 from sowsprint.workspace.synthetic import (
     REVIEW_REQUIRED as REVIEW_REQUIRED_RUN,
@@ -138,7 +139,7 @@ def _add_revision(
     number: int,
     *,
     title: str,
-    status: str = "audited",
+    status: str = "accepted",
     audit_execution_status: str = "PASS",
     document_quality_status: str = "PASS",
     candidate_acceptance_status: str = "ACCEPTED",
@@ -161,6 +162,18 @@ def _add_revision(
         "summary": "SYNTHETIC TEST STATE — new revision fixture",
     }
     document = {"revision": number - 1, "title": title, "clauses": []}
+    report["audit_group"] = write_synthetic_audit_group(
+        target / "audit-trail",
+        run_id=run_id,
+        audit_id="audit-synthetic-new",
+        digest=digest,
+        revision_number=number,
+        document=document,
+        audit_execution_status=audit_execution_status,
+        document_quality_status=document_quality_status,
+        candidate_acceptance_status=candidate_acceptance_status,
+        findings=findings or [],
+    )
     with sqlite3.connect(target / "runs.db") as connection:
         connection.execute(
             "INSERT OR REPLACE INTO revisions (run_id, number, snapshot_hash, audit_passed, "

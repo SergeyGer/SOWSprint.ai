@@ -13,10 +13,29 @@ from sowsprint.review import scenario_b_live as sbl
 
 ROOT = Path(__file__).resolve().parents[1]
 REVISION_6_CANDIDATE = ROOT / "docs" / "fin-509" / "phase5.16b-revision-6-candidate.json"
+ARCHIVE = ROOT / "docs" / "fin-509" / "scenario-b" / "archive"
+
+
+def _read(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _inputs() -> dict:
-    return sbl.load_live_inputs()
+    """Historical Revision 6 context: the archived 5.16A-1/v1.2.0 live inputs."""
+    inputs = sbl.load_live_inputs()
+    if inputs["commercial"].get("commercial_record_version") == "5.16A-1":
+        return inputs
+    inputs["commercial"] = _read(ARCHIVE / "commercial-terms-v5.16A-1.json")
+    blueprint_fixture = _read(ARCHIVE / "technical-blueprint-v1.2.0.json")
+    inputs["blueprint_fixture"] = blueprint_fixture
+    inputs["blueprint"] = blueprint_fixture["blueprint"]
+    inputs["manifest"] = _read(ARCHIVE / "synthetic-evidence-sources-v5.16A-1.json")
+    inputs["semantic_matrix"] = _read(ARCHIVE / "semantic-support-matrix-v5.16A-1.json")
+    inputs["confirmations"] = _read(ARCHIVE / "synthetic-confirmations-v5.16A-1.json")
+    inputs["config"] = _read(ARCHIVE / "controlled-live-config-v1.3.0.json")
+    inputs["test_plan"] = _read(ARCHIVE / "jira-notion-test-plan-v5.16A-1.json")
+    inputs["business_brief"] = _read(ARCHIVE / "business-brief-v5.16A-1.json")
+    return inputs
 
 
 def _approved_revision_6_document() -> dict:

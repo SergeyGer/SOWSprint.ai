@@ -1,0 +1,25 @@
+{
+  "passed": false,
+  "quality_score": 0.88,
+  "hallucination_score": 0.0,
+  "grounding_ratio": 1.0,
+  "summary": "The template headings and cited evidence IDs are present. The acceptance summary conflicts with the approved repeated-rejection grounds. The fixture remains synthetic and does not record real approval.",
+  "findings": [
+    {
+      "category": "ambiguity",
+      "severity": "medium",
+      "location": "acceptance_process, paragraphs 3 and 8",
+      "description": "The summary limits repeated rejection to previously stated non-conformities, but later permits rejection for new material regressions and previously undetectable material defects. A party could invoke the narrower statement to contest an otherwise permitted rejection.",
+      "evidence": "Paragraph 3: 'Any repeated rejection is limited to the stated non-conformities.' Paragraph 8 and Clause 5.4 permit four broader repeated-rejection grounds.",
+      "remediation": "Replace the paragraph 3 limitation with a cross-reference to the four repeated-rejection grounds in Clause 5.4, preserving the approved review and correction periods.",
+      "target_node": "legal"
+    }
+  ],
+  "degraded": false,
+  "checked_clauses": 17,
+  "unsupported_citations": [],
+  "repair_instructions": [
+    "Align the top-level acceptance-process summary with the four approved repeated-rejection grounds in Clause 5.4."
+  ],
+  "attempt": 6
+}

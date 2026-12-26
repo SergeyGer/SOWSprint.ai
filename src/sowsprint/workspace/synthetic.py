@@ -152,9 +152,11 @@ def _audit_report(
     findings: list[dict[str, Any]],
     revision_number: int,
     acceptance_reason: str = _SYNTHETIC_ACCEPTANCE_REASON,
+    audit_group: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     digest = _digest(run_id, revision_number)
     return {
+        "audit_group": audit_group or {},
         "attempt": 1,
         "audit_error": (
             "simulated incomplete audit for SYNTHETIC TEST STATE"
@@ -196,6 +198,130 @@ def _audit_report(
     }
 
 
+def write_synthetic_audit_group(
+    audit_root: Path,
+    *,
+    run_id: str,
+    audit_id: str = "",
+    digest: str,
+    revision_number: int,
+    document: dict[str, Any],
+    audit_execution_status: str,
+    document_quality_status: str,
+    candidate_acceptance_status: str,
+    findings: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Write the three immutable fixture audit entries and return the explicit binding.
+
+    Phase 5.17B P0.2: the synthetic Workspace must exercise the same explicit
+    primary/diagnostic binding as the real three-audit protocol.
+    """
+    from ..models import SEVERITY_RULES_VERSION
+    from ..review.scenario_b_audit_trail import write_audit_record
+    from ..review.scenario_b_rules import SCENARIO_B_RULES_VERSION
+
+    audit_id = audit_id or _audit_id(run_id)
+    group_id = f"synthetic-audit-group-{run_id}-{revision_number}"
+    entries: list[dict[str, Any]] = []
+    for ordinal, role in ((1, "primary"), (2, "diagnostic"), (3, "diagnostic")):
+        if role == "primary":
+            execution = audit_execution_status
+            quality = document_quality_status
+            acceptance = candidate_acceptance_status
+            verdict_findings = findings
+        else:
+            execution = "PASS"
+            quality = "PASS"
+            acceptance = "ACCEPTED"
+            verdict_findings = []
+        final_verdict = {
+            "audit_execution_status": execution,
+            "document_quality_status": quality,
+            "candidate_acceptance_status": acceptance,
+            "findings": verdict_findings,
+            "human_approval_status": "NOT_REQUESTED",
+            "publication_eligibility": "NOT_ELIGIBLE",
+            "synthetic": True,
+        }
+        record = write_audit_record(
+            audit_root,
+            audit_id=audit_id,
+            run_id=run_id,
+            revision_number=revision_number,
+            attempt=ordinal,
+            input_document=document,
+            blueprint={"synthetic": True, "scenario": "SYNTHETIC TEST STATE"},
+            evidence_block=(
+                "SYNTHETIC TEST STATE — generated fixture evidence; not a real audit."
+            ),
+            template_rules={
+                "rules_version": SCENARIO_B_RULES_VERSION,
+                "synthetic": True,
+            },
+            critic_request={"synthetic": True, "audit_role": role},
+            raw_response_text="SYNTHETIC TEST STATE — simulated audit response.",
+            parsed_response={"synthetic": True, "audit_role": role},
+            calibration={
+                "severity_rules_version": SEVERITY_RULES_VERSION,
+                "synthetic": True,
+            },
+            deterministic_checks=[],
+            final_verdict=final_verdict,
+            snapshot_digest=digest,
+            identifiers={
+                "run_id": run_id,
+                "session_id": f"synthetic-workspace-audit-{ordinal}",
+                "revision": revision_number,
+                "audit_role": role,
+                "audit_ordinal": ordinal,
+                "primary_or_diagnostic": role,
+                "audit_id": audit_id,
+                "audit_group_id": group_id,
+                "snapshot_hash": digest,
+                "model": "SYNTHETIC TEST STATE — no model was called",
+                "synthetic": True,
+            },
+            cost={"synthetic": True, "cost_usd": 0.0},
+            provenance={"synthetic_test_state": True, "audit_role": role},
+        )
+        blocking = sum(
+            1
+            for item in verdict_findings
+            if str(item.get("severity") or "").lower() in {"high", "critical"}
+        )
+        entries.append(
+            {
+                "role": role,
+                "audit_entry_id": record["audit_entry_id"],
+                "audit_id": audit_id,
+                "snapshot_digest": digest,
+                "rules_version": SCENARIO_B_RULES_VERSION,
+                "severity_rules_version": SEVERITY_RULES_VERSION,
+                "results": {
+                    "audit_execution_status": execution,
+                    "document_quality_status": quality,
+                    "candidate_acceptance_status": acceptance,
+                    "findings_count": len(verdict_findings),
+                    "blocking_findings_count": blocking,
+                    "quality_score": 0.95 if quality == "PASS" else 0.60,
+                    "grounding_ratio": 1.0,
+                },
+            }
+        )
+    primary = next(item for item in entries if item["role"] == "primary")
+    diagnostics = [item for item in entries if item["role"] == "diagnostic"]
+    return {
+        "audit_group_id": group_id,
+        "audit_id": audit_id,
+        "primary_audit_entry_id": primary["audit_entry_id"],
+        "diagnostic_audit_entry_ids": [item["audit_entry_id"] for item in diagnostics],
+        "snapshot_digest": digest,
+        "rules_version": SCENARIO_B_RULES_VERSION,
+        "severity_rules_version": SEVERITY_RULES_VERSION,
+        "audits": entries,
+    }
+
+
 def _document(*, title: str, revision_number: int) -> dict[str, Any]:
     return {
         "revision": revision_number - 1,
@@ -217,7 +343,7 @@ def _specifications() -> list[dict[str, Any]]:
             "run_id": READY_A,
             "title": SYNTHETIC_TITLE_PREFIX + "Ready for approval A (approve, then awaiting provisioning)",
             "run_status": "awaiting_approval",
-            "revision_status": "audited",
+            "revision_status": "accepted",
             "row_reason": "SYNTHETIC TEST STATE — all checks passed; awaiting a human decision",
             "audit_execution_status": "PASS",
             "document_quality_status": "PASS",
@@ -228,7 +354,7 @@ def _specifications() -> list[dict[str, Any]]:
             "run_id": READY_B,
             "title": SYNTHETIC_TITLE_PREFIX + "Ready for approval B (reject to request changes)",
             "run_status": "awaiting_approval",
-            "revision_status": "audited",
+            "revision_status": "accepted",
             "row_reason": "SYNTHETIC TEST STATE — all checks passed; awaiting a human decision",
             "audit_execution_status": "PASS",
             "document_quality_status": "PASS",
@@ -239,7 +365,7 @@ def _specifications() -> list[dict[str, Any]]:
             "run_id": READY_C,
             "title": SYNTHETIC_TITLE_PREFIX + "Ready for approval C (left undecided)",
             "run_status": "awaiting_approval",
-            "revision_status": "audited",
+            "revision_status": "accepted",
             "row_reason": "SYNTHETIC TEST STATE — all checks passed; awaiting a human decision",
             "audit_execution_status": "PASS",
             "document_quality_status": "PASS",
@@ -250,7 +376,7 @@ def _specifications() -> list[dict[str, Any]]:
             "run_id": READY_D,
             "title": SYNTHETIC_TITLE_PREFIX + "Ready for approval D (revision-invalidation fixture)",
             "run_status": "awaiting_approval",
-            "revision_status": "audited",
+            "revision_status": "accepted",
             "row_reason": "SYNTHETIC TEST STATE — all checks passed; awaiting a human decision",
             "audit_execution_status": "PASS",
             "document_quality_status": "PASS",
@@ -296,7 +422,7 @@ def _specifications() -> list[dict[str, Any]]:
             "run_id": CLARIFICATION,
             "title": SYNTHETIC_TITLE_PREFIX + "Awaiting clarification (open synthetic request)",
             "run_status": "awaiting_clarification",
-            "revision_status": "audited",
+            "revision_status": "accepted",
             "row_reason": "SYNTHETIC TEST STATE — an open clarification blocks approval",
             "audit_execution_status": "PASS",
             "document_quality_status": "PASS",
@@ -449,6 +575,19 @@ def build_workspace(
         for spec in _specifications():
             run_id = spec["run_id"]
             title = spec["title"]
+            document = _document(title=title, revision_number=revision_number)
+            digest = _digest(run_id, revision_number)
+            audit_group = write_synthetic_audit_group(
+                audit_target,
+                run_id=run_id,
+                digest=digest,
+                revision_number=revision_number,
+                document=document,
+                audit_execution_status=spec["audit_execution_status"],
+                document_quality_status=spec["document_quality_status"],
+                candidate_acceptance_status=spec["candidate_acceptance_status"],
+                findings=spec["findings"],
+            )
             report = _audit_report(
                 run_id=run_id,
                 audit_execution_status=spec["audit_execution_status"],
@@ -456,9 +595,8 @@ def build_workspace(
                 candidate_acceptance_status=spec["candidate_acceptance_status"],
                 findings=spec["findings"],
                 revision_number=revision_number,
+                audit_group=audit_group,
             )
-            document = _document(title=title, revision_number=revision_number)
-            digest = _digest(run_id, revision_number)
             connection.execute(
                 "INSERT OR REPLACE INTO runs (run_id, title, owner_id, reviewer_id, status, stage, "
                 "current_version, publication_mode, jurisdiction, customer_scope, brief, halt_reason, "

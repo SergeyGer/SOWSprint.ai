@@ -73,7 +73,11 @@ from ..review.scenario_b_fixtures import (
     SYNTHETIC_MARKER,
     canonical_digest,
 )
-from ..review.scenario_b_rules import owner_decisions_5_15, owner_decisions_5_16
+from ..review.scenario_b_rules import (
+    owner_decisions_5_15,
+    owner_decisions_5_16,
+    owner_decisions_5_17,
+)
 from ..telemetry.pricing import SHADOW_PRICE, lookup
 from ..telemetry.tracker import estimate_tokens
 
@@ -559,7 +563,20 @@ def make_critic_wrapper(
             attempt=attempt,
             required_clauses=scenario_b_required_clauses,
         )
-        return append_context(messages, build_audit_context(live_inputs))
+        context = build_audit_context(live_inputs)
+        revision_label = str(draft_sow.get("revision_label") or "")
+        revision_number = draft_sow.get("revision_number")
+        revision_index = draft_sow.get("revision_index")
+        if revision_label:
+            context += (
+                "\n\n## Revision traceability (B22)\n"
+                f"The audited draft is user-facing {revision_label}. Its structured fields are "
+                f"revision_index={revision_index}, revision_number={revision_number}, "
+                f"revision_label={revision_label!r}. Owner-decision application history must be "
+                "shown by revision; historical decisions and audit entries are not changed "
+                "retroactively."
+            )
+        return append_context(messages, context)
 
     return wrapper
 
@@ -996,7 +1013,13 @@ def word_surface_text(document: dict[str, Any]) -> str:
     word = Document()
     word.add_heading(str(document.get("title") or "Scenario B SOW"), level=0)
     word.add_paragraph(f"Revision: {document.get('revision')}")
+    if document.get("revision_label"):
+        word.add_paragraph(f"User-facing revision: {document.get('revision_label')}")
     for key in (
+        "revision_index",
+        "revision_number",
+        "revision_label",
+        "acceptance_pack_statement",
         "client_name",
         "vendor_name",
         "effective_date",
@@ -1081,6 +1104,30 @@ def phase516_checks(
         pdf_text=pdf_text,
         word_text=word_text,
         plan_text=plan_text,
+    )
+    result["applicable"] = True
+    return result
+
+
+def phase517_checks(
+    document: dict[str, Any],
+    live_inputs: dict[str, Any],
+    *,
+    evidence_text: str | None = None,
+) -> dict[str, Any]:
+    """Run the Phase 5.17B deterministic checks against the approved live inputs."""
+    from .scenario_b_rules import advanced_deterministic_checks_517
+
+    commercial = live_inputs.get("commercial") or {}
+    if not owner_decisions_5_17(commercial):
+        return {"ok": True, "checks": {}, "applicable": False}
+    if evidence_text is None:
+        evidence_text = build_evidence(live_inputs)[0]
+    result = advanced_deterministic_checks_517(
+        document,
+        commercial,
+        blueprint_fixture=live_inputs.get("blueprint_fixture"),
+        evidence_text=evidence_text,
     )
     result["applicable"] = True
     return result
@@ -1187,6 +1234,12 @@ def validate_live_document(
             errors.append(
                 f"SOW {check_name}: {finding.get('description')}"
             )
+    phase517 = phase517_checks(data, live_inputs)
+    for check_name, check in (phase517.get("checks") or {}).items():
+        for finding in check.get("findings") or []:
+            errors.append(
+                f"SOW {check_name}: {finding.get('description')}"
+            )
     headings = [
         {"number": str(entry["number"]), "heading": str(entry["heading"])}
         for entry in (matrix.get("clauses") or [])
@@ -1223,6 +1276,7 @@ def validate_live_document(
         "semantic": semantic,
         "consistency": consistency,
         "phase516_checks": phase516,
+        "phase517_checks": phase517,
         "blueprint_findings": blueprint_findings,
         "schedule_findings": schedule_findings,
     }
@@ -1306,8 +1360,25 @@ def normalize_generated_document(
         for chunk_id in source["chunk_ids"]
     ]
     candidate["revision"] = revision
+    if owner_decisions_5_17(commercial):
+        candidate["revision_index"] = revision
+        candidate["revision_number"] = revision + 1
+        candidate["revision_label"] = f"Revision {revision + 1}"
+        statement = commercial.get("acceptance_pack_statement") or {}
+        candidate["acceptance_pack_statement"] = str(statement.get("statement") or "")
     candidate["generated_at"] = generated_at
-    return SOWDocument.model_validate(candidate).model_dump(mode="json")
+    result = SOWDocument.model_validate(candidate).model_dump(mode="json")
+    # Historical rebuilds must stay byte-stable: the B22/B24 fields are only serialised when
+    # they were actually set.  Older revisions never carried them.
+    if candidate.get("revision_index") is None:
+        result.pop("revision_index", None)
+    if candidate.get("revision_number") is None:
+        result.pop("revision_number", None)
+    if not candidate.get("revision_label"):
+        result.pop("revision_label", None)
+    if not candidate.get("acceptance_pack_statement"):
+        result.pop("acceptance_pack_statement", None)
+    return result
 
 
 def clear_model_reported_degradation(payload: dict[str, Any]) -> dict[str, Any]:
@@ -1495,6 +1566,49 @@ def merge_scenario_b_checks(
             "applicable": bool(phase516.get("applicable")),
         }
     )
+
+    phase517 = phase517_checks(document, live_inputs)
+    phase517_findings: list[dict[str, Any]] = []
+    for check_name, check in (phase517.get("checks") or {}).items():
+        for item in check.get("findings") or []:
+            key = (
+                FindingCategory.COMMERCIAL_RISK.value,
+                str(item.get("location")),
+                str(item.get("description")),
+            )
+            if key in known:
+                continue
+            finding = CriticFinding(
+                category=FindingCategory.COMMERCIAL_RISK,
+                severity=Severity.HIGH,
+                location=str(item.get("location")),
+                description=str(item.get("description")),
+                evidence=f"Deterministic Scenario B Phase 5.17 check: {check_name}.",
+                remediation=str(item.get("remediation")),
+            )
+            report.findings.append(finding)
+            known.add(key)
+            phase517_findings.append(
+                {
+                    "category": finding.category.value,
+                    "severity": finding.severity.value,
+                    "location": finding.location,
+                    "description": finding.description,
+                    "remediation": finding.remediation,
+                    "check": check_name,
+                }
+            )
+    deterministic_checks.append(
+        {
+            "name": "scenario_b_phase517_checks",
+            "status": "completed",
+            "findings": phase517_findings,
+            "added": len(phase517_findings),
+            "error": "",
+            "checks": phase517.get("checks") or {},
+            "applicable": bool(phase517.get("applicable")),
+        }
+    )
     deterministic_checks.append(
         {
             "name": "scenario_b_semantic_support",
@@ -1566,7 +1680,9 @@ def merge_scenario_b_checks(
             "scenario_b_semantic_ok": semantic.get("ok"),
             "scenario_b_commercial_consistency_ok": not consistency,
             "deterministic_checks_added": len(semantic_findings)
-            + len(consistency_findings),
+            + len(consistency_findings)
+            + len(phase516_findings)
+            + len(phase517_findings),
             "model_reported_degradation_interpretation": degradation_interpretation,
         }
     )

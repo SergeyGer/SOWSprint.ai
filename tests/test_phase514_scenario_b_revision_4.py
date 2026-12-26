@@ -68,7 +68,7 @@ def _findings_for(document: dict) -> list[dict]:
 def test_commercial_record_5_14b_1_carries_the_approved_exact_ip_text_and_preserves_history() -> None:
     # Later phases advanced the active record; the 5.14B-1 record is preserved
     # byte-for-byte in the archive and this historical assertion still applies to it.
-    assert sb.load_scenario_b()["commercial"]["commercial_record_version"] == "5.16A-1"
+    assert sb.load_scenario_b()["commercial"]["commercial_record_version"] == "5.17A-1"
     commercial = sb._read_json(
         sb.scenario_b_dir() / "archive", "commercial-terms-v5.14B-1.json"
     )
@@ -603,7 +603,7 @@ def test_revision_4_is_persisted_rejected_with_parent_revision_3(
     assert run is not None
     assert run.status == "failed"
     # Later phases advanced the run; the Revision 4 row above is unchanged.
-    assert run.current_version == 6
+    assert run.current_version == 7
 
 
 def test_the_single_phase_5_14d_call_cost_and_budget_are_recorded() -> None:
@@ -639,11 +639,14 @@ def test_the_single_phase_5_14d_call_cost_and_budget_are_recorded() -> None:
             "5.16C",
             "5.16C",
             "5.16C",
+            "5.17D",
+            "5.17D",
+            "5.17D",
         ]
-        assert ledger["spent_usd"] == pytest.approx(1.258372)
-        assert ledger["remaining_usd"] == pytest.approx(3.741628)
-        assert ledger["total_approved_spent_usd"] == pytest.approx(15.017769)
-        assert ledger["total_approved_remaining_usd"] == pytest.approx(8.982231)
+        assert ledger["spent_usd"] == pytest.approx(1.340548)
+        assert ledger["remaining_usd"] == pytest.approx(3.659452)
+        assert ledger["total_approved_spent_usd"] == pytest.approx(15.099945)
+        assert ledger["total_approved_remaining_usd"] == pytest.approx(8.900055)
     # Historical attempts 1-3 are unchanged and still precede the new row.
     assert [item["attempt_label"].split("-")[0] for item in attempts[:3]] == [
         "phase512b",

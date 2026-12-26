@@ -409,7 +409,17 @@ class SOWDocument(BaseModel):
     #: Schedules/annexes attached to this SOW (Phase 5.3): the same set is given to Critic, Workspace and Export.
     schedules: list[dict[str, Any]] = Field(default_factory=list)
     retrieved_evidence_ids: list[str] = Field(default_factory=list)
+    #: Legacy 0-based internal revision index.  Kept for backward compatibility with saved
+    #: Scenario B revisions and rebuilds.
     revision: int = Field(default=0, ge=0, description="Incremented by each revision.")
+    #: Phase 5.17A B22 explicit revision traceability.  ``revision_index`` is the 0-based
+    #: internal index, ``revision_number`` the 1-based user-facing number and
+    #: ``revision_label`` the single display label (for example ``Revision 7``).
+    revision_index: int | None = Field(default=None, ge=0)
+    revision_number: int | None = Field(default=None, ge=1)
+    revision_label: str = ""
+    #: Phase 5.17A B24 exact acceptance-pack statement at generation time.
+    acceptance_pack_statement: str = ""
     generated_at: datetime = Field(default_factory=datetime.utcnow)
 
     def locked_numbers(self) -> list[str]:
@@ -794,14 +804,20 @@ BLOCKING_CATEGORIES: frozenset[FindingCategory] = frozenset(
 #: Severity ceiling applied to advisory categories when the model over-escalates.
 ADVISORY_SEVERITY_CEILING = Severity.MEDIUM
 
-#: Version of the deterministic severity rules.  Stored alongside a calibration record so a derived report
-#: names the rules it was produced under.
-SEVERITY_RULES_VERSION = "5.8B-1"
+#: Legacy deterministic severity rules.  Stored alongside historical calibration records so a
+#: derived report names the rules it was produced under.  Phase 5.17B activates the prepared
+#: ``5.16B-1`` rule set; the legacy rules remain selectable for offline historical
+#: recalculation without rewriting any stored audit verdict.
+LEGACY_SEVERITY_RULES_VERSION = "5.8B-1"
 
-#: Phase 5.16B *prepared* severity rule version.  It is NOT active for the Phase 5.16C
-#: reproducibility audits: those calls keep the current ``5.8B-1`` calibration.  The prepared
-#: rule protects contradictions that can block acceptance or payment from the automatic
-#: HIGH->MEDIUM advisory-category ceiling.
+#: Version of the deterministic severity rules.  Phase 5.17B activates the previously prepared
+#: ``5.16B-1`` rule set (including ``acceptance_payment_blocking_contradiction``).  Quality
+#: thresholds, grounding and Candidate Acceptance are unchanged.
+SEVERITY_RULES_VERSION = "5.16B-1"
+
+#: Phase 5.16B prepared severity rule version, now active in Phase 5.17B.  The rule protects
+#: contradictions that can block acceptance or payment from the automatic HIGH->MEDIUM
+#: advisory-category ceiling.  Kept as a named constant for backward compatibility.
 PREPARED_SEVERITY_RULES_VERSION = "5.16B-1"
 
 
@@ -891,12 +907,12 @@ MANDATORY_SEVERITY_RULES: tuple[MandatorySeverityRule, ...] = (
 )
 
 
-#: Prepared Phase 5.16B rule.  A contradiction or unresolvable condition that touches an
-#: acceptance, Final Acceptance, payment, milestone, Hypercare or Warranty gate must stay
+#: Phase 5.16B rule, activated in Phase 5.17B after the positive/negative regression tests and
+#: the offline historical recalculation.  A contradiction or unresolvable condition that touches
+#: an acceptance, Final Acceptance, payment, milestone, Hypercare or Warranty gate stays
 #: blocking; it is not stylistic ambiguity.  The three required patterns are deliberately
 #: narrow and evidence-anchored so ordinary drafting ambiguity still receives the advisory
-#: ceiling.  This rule is active only when a caller explicitly selects
-#: ``PREPARED_SEVERITY_RULES_VERSION``; the live Phase 5.16C audits keep ``5.8B-1``.
+#: ceiling.  Historical recalculation can still select ``LEGACY_SEVERITY_RULES_VERSION``.
 ACCEPTANCE_PAYMENT_CONTRADICTION_RULE = MandatorySeverityRule(
     rule_id="acceptance_payment_blocking_contradiction",
     label="Contradiction capable of blocking acceptance or payment",

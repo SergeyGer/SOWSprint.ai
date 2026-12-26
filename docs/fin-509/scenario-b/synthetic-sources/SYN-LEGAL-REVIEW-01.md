@@ -6,7 +6,7 @@ This is a fabricated offline test fixture. It records no advice from a real prof
 
 ## SYN-LEGAL-REVIEW-01-C1
 
-The synthetic review confirms that the fixture uses German law, Berlin jurisdiction, and a clearly marked synthetic-only status.
+The synthetic review confirms that the fixture uses German law, Berlin jurisdiction, and a clearly marked synthetic-only status. Business Day means any day from Monday to Friday, excluding statutory public holidays applicable in Berlin, Germany. All contractual dates and deadlines shall be calculated using the Europe/Berlin time zone.
 
 ## SYN-LEGAL-REVIEW-01-C2
 

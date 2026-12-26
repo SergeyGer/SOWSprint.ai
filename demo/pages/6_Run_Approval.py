@@ -1,4 +1,4 @@
-"""Workspace review & approval — the Scenario B review contour (Phase 5.16D).
+"""Workspace review & approval — the Scenario B review contour (Phase 5.17E).
 
 The page reads the Scenario B run/revision, clarification and audit-trail stores through the
 env-configured :mod:`sowsprint.workspace` service, never the Scenario A working stores.  It records
@@ -6,11 +6,11 @@ reviewer decisions under the authenticated identity, bound to the exact ``(run_i
 of the shown revision.  Approval and provisioning are separate human actions: approving never writes to
 an external system, and provisioning needs its own explicit confirmation by a Provisioning Authorizer.
 
-Phase 5.16D adds server-enforced roles (Viewer, Reviewer, Approver, Provisioning Authorizer), the full
-SOW, the contract PDF, a separate review report, revision history and diffs, and the offline publication
-eligibility handoff with mandatory audit-trail integrity verification.  The real Scenario B document is
-never approved here; the real review contour is a read-only isolated copy and the demo states are
-clearly labelled ``SYNTHETIC TEST STATE``.
+Phase 5.17E adds separate primary/diagnostic audit views, a consolidated findings table, a mandatory-
+check dashboard, the Jira/Notion dry-run plan bound to the frozen revision digest, the contract Word
+download, full clarification question/answer history with decision mapping, and quick Revision 6→7
+and Revision 1→7 diff presets.  The real Scenario B document is never approved here; the real review
+contour is a read-only isolated copy and the demo states are clearly labelled ``SYNTHETIC TEST STATE``.
 """
 
 from __future__ import annotations
@@ -41,8 +41,21 @@ from sowsprint.workspace.decisions import (  # noqa: E402
     WorkspaceDecisionError,
 )
 from sowsprint.workspace.export import (  # noqa: E402
+    contract_docx_bytes,
     review_export_content,
     revision_diff_markdown,
+)
+from sowsprint.workspace.insights import (  # noqa: E402
+    AuditBundle,
+    AuditView,
+    DocumentConsistency,
+    PlanBinding,
+    build_checks_dashboard,
+    build_document_consistency,
+    clarification_decision_mapping,
+    consolidate_findings,
+    load_audit_bundle,
+    load_plan_binding,
 )
 from sowsprint.workspace.publication import (  # noqa: E402
     evaluate_workspace_publication,
@@ -130,13 +143,13 @@ def _backend_columns(case: WorkspaceCase) -> None:
     human = case.decision.decision.upper() if case.decision else "NOT_REQUESTED"
     open_text = "UNVERIFIED" if case.clarifications_error else str(len(case.open_clarifications))
     metrics = [
-        ("Audit execution", case.state.audit_execution_upper),
-        ("Document quality", case.state.document_quality_upper),
-        ("Candidate Acceptance", case.state.candidate_acceptance_upper),
+        ("Primary audit execution", case.state.audit_execution_upper),
+        ("Primary document quality", case.state.document_quality_upper),
+        ("Primary Candidate Acceptance", case.state.candidate_acceptance_upper),
         ("Human decision", human.replace("_", " ")),
         ("Open clarifications", open_text),
         (
-            "Active findings",
+            "Primary active findings",
             "UNVERIFIED" if case.revision.findings is None else str(len(case.revision.findings)),
         ),
     ]
@@ -203,6 +216,23 @@ def _publication_panel(config, run_id: str) -> None:
         )
 
 
+def _contract_status_note(case: WorkspaceCase) -> str:
+    if case.synthetic:
+        ending = "SYNTHETIC TEST STATE — test fixture, not a real approval or publication"
+    elif case.is_approved:
+        ending = (
+            "REAL SCENARIO B copy — approved for this exact revision; publication and provisioning "
+            "remain separate, no external write"
+        )
+    elif case.decision is not None:
+        ending = "REAL SCENARIO B copy — changes requested; not approved for publication"
+    else:
+        ending = (
+            "REAL SCENARIO B copy — not approved for publication; no real human approval recorded"
+        )
+    return f"{case.revision_label} · {case.business_status} · {ending}"
+
+
 @st.cache_data(show_spinner=False, max_entries=8)
 def _contract_pdf_bytes(document_json: str, status_note: str) -> bytes:
     sow = SOWDocument.model_validate(json.loads(document_json))
@@ -213,39 +243,59 @@ def _contract_pdf_bytes(document_json: str, status_note: str) -> bytes:
         return path.read_bytes()
 
 
+@st.cache_data(show_spinner=False, max_entries=8)
+def _contract_word_bytes(document_json: str, revision_label: str, status_note: str) -> bytes:
+    return contract_docx_bytes(
+        json.loads(document_json), revision_label=revision_label, status_note=status_note
+    )
+
+
+@st.cache_data(show_spinner=False, max_entries=4)
+def _document_consistency(
+    document_json: str, revision_label: str, status_note: str
+) -> DocumentConsistency:
+    return build_document_consistency(
+        json.loads(document_json), revision_label=revision_label, status_note=status_note
+    )
+
+
 def _downloads_panel(case: WorkspaceCase) -> None:
     st.subheader("Downloads")
     content = review_export_content(case)
     st.caption(
-        f"Both downloads carry **{case.revision_label}** and the current business status "
-        f"**{case.business_status}**. The review report is a separate document from the contract."
+        f"The contract PDF and contract Word downloads carry **{case.revision_label}** and the "
+        f"current business status **{case.business_status}**. The review report is a separate "
+        "document from the contract."
     )
     document = case.revision.document
     if isinstance(document, dict):
         try:
             document_json = json.dumps(document, ensure_ascii=False, sort_keys=True)
-            status_note = (
-                f"{case.revision_label} · {case.business_status} · "
-                + (
-                    "SYNTHETIC TEST STATE — test fixture, not a real approval or publication"
-                    if case.synthetic
-                    else "REAL SCENARIO B copy — not approved for publication; no real human "
-                    "approval recorded"
-                )
-            )
+            status_note = _contract_status_note(case)
+            stem = f"scenario-b-{case.revision_label.lower().replace(' ', '-')}"
             pdf = _contract_pdf_bytes(document_json, status_note)
             st.download_button(
                 "Download contract PDF",
                 pdf,
-                file_name=f"scenario-b-{case.revision_label.lower().replace(' ', '-')}.pdf",
+                file_name=f"{stem}.pdf",
                 mime="application/pdf",
                 key="workspace_contract_pdf",
             )
+            word = _contract_word_bytes(document_json, case.revision_label, status_note)
+            st.download_button(
+                "Download contract Word",
+                word,
+                file_name=f"{stem}.docx",
+                mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                key="workspace_contract_docx",
+            )
         except Exception as exc:
-            st.warning(f"The contract PDF could not be rendered ({type(exc).__name__}).")
+            st.warning(
+                f"The contract PDF/Word could not be rendered ({type(exc).__name__})."
+            )
             st.caption(f"Document parse/render error: {exc}")
     else:
-        st.warning("The revision has no readable document, so no contract PDF is offered.")
+        st.warning("The revision has no readable document, so no contract download is offered.")
     st.download_button(
         "Download review report — PDF",
         pdf_bytes(content),
@@ -281,6 +331,12 @@ def _full_sow_panel(case: WorkspaceCase) -> None:
         f"{case.revision_label} · {len(sow.clauses)} clauses · {sow.word_count():,} words · "
         f"{len(sow.schedules)} attached schedule(s) · run `{case.run_id}`"
     )
+    st.caption(
+        "Document revision fields: "
+        f"revision_index={sow.revision_index if sow.revision_index is not None else 'not set'} · "
+        f"revision_number={sow.revision_number if sow.revision_number is not None else 'not set'} · "
+        f"revision_label={sow.revision_label or 'not set'} · legacy revision field={sow.revision}"
+    )
     st.markdown(render_sow_markdown(sow))
 
 
@@ -289,9 +345,13 @@ def _findings_panel(case: WorkspaceCase) -> None:
     if findings is None:
         st.warning("The audit report does not contain a readable findings list; approval is blocked.")
         return
-    st.subheader(f"Findings for {case.revision_label} ({len(findings)})")
+    st.subheader(f"Findings for {case.revision_label} ({len(findings)}) — primary audit")
+    st.caption(
+        "These are the primary audit's findings. Diagnostic audit findings are shown separately in "
+        "the Three audits tab and deduplicated in Consolidated findings."
+    )
     if not findings:
-        st.success("No active findings remain in this revision's audit report.")
+        st.success("No active findings remain in this revision's primary audit report.")
         return
     for index, finding in enumerate(findings, start=1):
         with st.container(border=True):
@@ -304,6 +364,16 @@ def _findings_panel(case: WorkspaceCase) -> None:
                 st.caption(f"Suggested remediation: {finding['remediation']}")
 
 
+def _clarification_mapping_label(request: dict) -> str:
+    mapping = clarification_decision_mapping(request)
+    if mapping:
+        return "Decision mapping: " + ", ".join(mapping)
+    status = str(request.get("status") or "").strip().lower()
+    if status in {"open", "partially_answered"}:
+        return "Decision mapping: none — owner/customer input is still required"
+    return "Decision mapping: none recorded in this row (see origin and answer)"
+
+
 def _clarifications_panel(service: WorkspaceService, case: WorkspaceCase) -> None:
     requests, error = service.clarifications(case.run_id)
     if error:
@@ -314,7 +384,12 @@ def _clarifications_panel(service: WorkspaceService, case: WorkspaceCase) -> Non
         for request in requests
         if str(request.get("status") or "").strip().lower() in {"open", "partially_answered"}
     ]
-    st.subheader(f"Clarification requests ({len(requests)})")
+    closed = [request for request in requests if request not in open_requests]
+    st.subheader(f"Clarification question/answer history ({len(requests)})")
+    st.caption(
+        f"Open: {len(open_requests)} · Answered/closed: {len(closed)}. Decision mappings are read "
+        "from the recorded origin/answer text; an empty mapping is shown explicitly."
+    )
     if not requests:
         st.caption("No clarification requests are recorded for this run.")
         return
@@ -322,19 +397,38 @@ def _clarifications_panel(service: WorkspaceService, case: WorkspaceCase) -> Non
         st.markdown("**Open requests**")
         for request in open_requests:
             with st.container(border=True):
-                st.markdown(f"**{request.get('location') or 'Document'} — {request.get('category')}**")
-                st.write(str(request.get("question") or ""))
-                st.caption(f"Status: {request.get('status')} · {request.get('request_id')}")
-    closed = [request for request in requests if request not in open_requests]
+                st.markdown(
+                    f"**{request.get('location') or 'Document'} — "
+                    f"{request.get('category') or 'uncategorised'}**"
+                )
+                st.markdown(f"**Question:** {request.get('question') or ''}")
+                if request.get("why"):
+                    st.caption(f"Why it matters: {request.get('why')}")
+                st.caption(
+                    f"Status: `{request.get('status')}` · request `{request.get('request_id')}` · "
+                    f"source revision {request.get('source_revision')} · origin "
+                    f"{request.get('origin') or 'not recorded'}"
+                )
+                st.caption(_clarification_mapping_label(request))
     if closed:
         with st.expander(f"Answered / closed requests ({len(closed)})", expanded=False):
             for request in closed:
-                st.markdown(
-                    f"- **{request.get('location') or 'Document'} — {request.get('category')}** · "
-                    f"status `{request.get('status')}` · {request.get('question') or ''}"
-                )
-                if request.get("answer"):
-                    st.caption(f"Answer: {request.get('answer')}")
+                with st.container(border=True):
+                    st.markdown(
+                        f"**{request.get('location') or 'Document'} — "
+                        f"{request.get('category') or 'uncategorised'}**"
+                    )
+                    st.markdown(f"**Question:** {request.get('question') or ''}")
+                    st.markdown(f"**Answer:** {request.get('answer') or '_No answer text recorded._'}")
+                    st.caption(
+                        f"Status: `{request.get('status')}` · request `{request.get('request_id')}` · "
+                        f"source revision {request.get('source_revision')} · answered by "
+                        f"{request.get('answered_by') or 'not recorded'} · answered at "
+                        f"{request.get('answered_at') or 'not recorded'}"
+                    )
+                    if request.get("origin"):
+                        st.caption(f"Origin: {request.get('origin')}")
+                    st.caption(_clarification_mapping_label(request))
 
 
 def _stale_decisions(case: WorkspaceCase) -> None:
@@ -542,6 +636,32 @@ def _revision_diff_panel(revisions) -> None:
         for revision in ordered
     }
     numbers = [revision.number for revision in ordered]
+    latest = numbers[-1]
+    quick = st.columns(2)
+    if (
+        latest > 1
+        and latest - 1 in numbers
+        and quick[0].button(
+            f"Show Revision {latest - 1} → Revision {latest}",
+            key="workspace_diff_latest_pair",
+            width="stretch",
+        )
+    ):
+        st.session_state["workspace_diff_from"] = latest - 1
+        st.session_state["workspace_diff_to"] = latest
+        st.rerun()
+    if (
+        latest > 1
+        and 1 in numbers
+        and quick[1].button(
+            f"Show Revision 1 → Revision {latest}",
+            key="workspace_diff_first_to_latest",
+            width="stretch",
+        )
+    ):
+        st.session_state["workspace_diff_from"] = 1
+        st.session_state["workspace_diff_to"] = latest
+        st.rerun()
     with st.form("workspace_diff_form"):
         cols = st.columns(2)
         previous_number = cols[0].selectbox(
@@ -579,6 +699,427 @@ def _revision_diff_panel(revisions) -> None:
             current_label=current.revision_label,
         )
     )
+
+
+def _clip(text: str, limit: int = 200) -> str:
+    cleaned = " ".join(str(text or "").split())
+    return cleaned if len(cleaned) <= limit else cleaned[: limit - 1].rstrip() + "…"
+
+
+def _diagnostic_gate_checks(case: WorkspaceCase):
+    return tuple(
+        check
+        for check in case.gate.checks
+        if "diagnostic" in f"{check.code} {check.label}".lower()
+    )
+
+
+def _audit_separation_banner(case: WorkspaceCase, bundle: AuditBundle) -> None:
+    primary = bundle.primary
+    with st.container(border=True):
+        st.markdown("### Audit separation — primary vs diagnostics")
+        columns = st.columns(2)
+        with columns[0]:
+            st.markdown("**Primary audit (audit 1)**")
+            if primary.found:
+                st.write(
+                    f"Execution **{primary.audit_execution_status}** · document quality "
+                    f"**{primary.document_quality_status}** · Candidate Acceptance "
+                    f"**{primary.candidate_acceptance_status}** · "
+                    f"**{primary.final_findings_count}** finding(s) · "
+                    f"audit `{primary.audit_id or 'n/a'}` · entry `{primary.audit_entry_label}`"
+                )
+            else:
+                st.error(primary.error)
+        with columns[1]:
+            st.markdown("**Diagnostic audits (audits 2 and 3)**")
+            for diagnostic in bundle.diagnostics:
+                if diagnostic.found:
+                    st.write(
+                        f"**{diagnostic.label}**: execution **"
+                        f"{diagnostic.audit_execution_status}** · document quality "
+                        f"**{diagnostic.document_quality_status}** · "
+                        f"**{diagnostic.final_findings_count}** finding(s) · entry "
+                        f"`{diagnostic.audit_entry_label}`"
+                    )
+                else:
+                    st.warning(f"**{diagnostic.label}**: not present — {diagnostic.error}")
+        if bundle.audit_group_id or bundle.binding_detail:
+            st.markdown(
+                f"**Audit group:** `{bundle.audit_group_id or 'not recorded'}` · "
+                f"**explicit primary/diagnostic binding:** "
+                f"{'PASS' if bundle.binding_ok else 'FAIL'}"
+            )
+            if bundle.binding_detail:
+                st.caption(bundle.binding_detail)
+        if bundle.primary.source == "revision_audit_report":
+            st.caption(
+                "The primary result is read from the saved revision audit report because this "
+                "contour has no separate immutable primary audit-trail entry."
+            )
+        if bundle.primary_mismatch:
+            st.error(bundle.primary_mismatch)
+        diagnostic_checks = _diagnostic_gate_checks(case)
+        for check in diagnostic_checks:
+            mark = "✅" if check.ok else "❌"
+            st.markdown(f"{mark} **{check.label}** — {check.detail}")
+        if any(not check.ok for check in diagnostic_checks):
+            st.error(
+                "**Diagnostic audits block approval.** "
+                f"{case.gate.reason}"
+            )
+        elif bundle.diagnostic_findings:
+            if case.gate.allowed:
+                st.warning(
+                    "Diagnostic audits report unresolved findings, but the server gate reports the "
+                    "revision eligible for a decision. The server gate is authoritative; the "
+                    "diagnostic findings are shown separately so they are not overlooked."
+                )
+            else:
+                st.warning(
+                    "Diagnostic audits report unresolved findings. Approval remains blocked by "
+                    f"the server gate: {case.gate.reason}"
+                )
+        if not bundle.missing_diagnostics and bundle.present_count == 3:
+            st.caption(
+                "All three audits are present for this exact revision digest and are displayed "
+                "separately below."
+            )
+
+
+def _audit_card(view: AuditView) -> None:
+    header = (
+        f"{view.label} · execution {view.audit_execution_status} · document quality "
+        f"{view.document_quality_status} · {view.final_findings_count} finding(s)"
+    )
+    with st.expander(header, expanded=view.is_primary):
+        if not view.found:
+            st.warning(view.error)
+            return
+        st.caption(
+            f"Entry `{view.audit_entry_label}` · audit id `{view.audit_id or 'n/a'}` · "
+            f"{view.model or 'model not recorded'} via {view.provider or 'provider not recorded'}"
+        )
+        st.markdown(
+            f"**Raw verdict:** {view.raw_label}  \n"
+            f"**Calibrated verdict:** {view.calibrated_label}  \n"
+            f"**Deterministic verdict:** {view.deterministic_label}"
+        )
+        score_columns = st.columns(5)
+        score_columns[0].metric("Raw quality", f"{view.raw_quality_score:g}" if view.raw_quality_score is not None else "n/a")
+        score_columns[1].metric(
+            "Calibrated quality",
+            f"{view.calibrated_quality_score:g}"
+            if view.calibrated_quality_score is not None
+            else "n/a",
+        )
+        score_columns[2].metric(
+            "Judge quality", f"{view.judge_quality_score:g}" if view.judge_quality_score is not None else "n/a"
+        )
+        score_columns[3].metric(
+            "Grounding", f"{view.grounding_ratio:g}" if view.grounding_ratio is not None else "n/a"
+        )
+        score_columns[4].metric("Findings", str(view.final_findings_count))
+        st.markdown(
+            f"**Audit execution** {view.audit_execution_status} · **Document quality** "
+            f"{view.document_quality_status} · **Candidate Acceptance** "
+            f"{view.candidate_acceptance_status} · **Human approval** "
+            f"{view.human_approval_status} · **Publication** {view.publication_eligibility} · "
+            f"**Blocking findings** {view.final_blocking_count} · **Dismissed** "
+            f"{view.dismissed_count}"
+        )
+        st.caption(
+            f"Cost: **{view.cost_label}** · prompt tokens {view.prompt_tokens:,} · completion "
+            f"tokens {view.completion_tokens:,} · cached tokens {view.cached_tokens:,}"
+        )
+        if view.audit_status_reason:
+            st.caption(f"Audit status reason: {view.audit_status_reason}")
+        with st.expander("Raw / calibrated verdict JSON", expanded=False):
+            if view.raw_verdict:
+                st.markdown("**Raw verdict**")
+                st.json(view.raw_verdict)
+            if view.calibration:
+                st.markdown("**Calibration / calibrated verdict**")
+                st.json(view.calibration)
+        with st.expander(
+            f"Deterministic checks ({len(view.deterministic_checks)} group(s))", expanded=False
+        ):
+            if not view.deterministic_checks:
+                st.info("No deterministic check artifact is recorded in this audit entry.")
+            for item in view.deterministic_checks:
+                name = str(item.get("name") or "unnamed check")
+                status = str(item.get("status") or "unknown")
+                added = item.get("added")
+                error = str(item.get("error") or "")
+                line = f"**{name}** — `{status}`"
+                if added:
+                    line += f" · added {added} finding(s)"
+                if error:
+                    line += f" · error: {error}"
+                st.markdown(line)
+                nested = item.get("checks") or {}
+                nested_items = nested.items() if isinstance(nested, dict) else ()
+                for nested_name, nested_value in nested_items:
+                    if isinstance(nested_value, dict):
+                        mark = "✅" if nested_value.get("ok") else "❌"
+                        st.caption(f"{mark} {nested_name}")
+        st.markdown(f"**Findings reported by this audit ({len(view.findings)})**")
+        if not view.findings:
+            st.caption("This audit recorded no active findings.")
+        for index, finding in enumerate(view.findings, start=1):
+            st.markdown(
+                f"**{index}. {finding.severity.upper()} · {finding.category} · "
+                f"{finding.location or 'location not recorded'}**"
+            )
+            st.write(finding.description)
+            if finding.classification:
+                st.caption(
+                    f"Candidate-acceptance classification: {finding.classification}"
+                    + (
+                        f" (confidence {finding.confidence:g})"
+                        if finding.confidence is not None
+                        else ""
+                    )
+                )
+            if finding.evidence:
+                st.caption(f"Evidence: {finding.evidence}")
+            if finding.remediation:
+                st.caption(f"Remediation: {finding.remediation}")
+
+
+def _audits_panel(bundle: AuditBundle) -> None:
+    st.subheader("Three audits — primary and diagnostics displayed separately")
+    st.caption(
+        "Each result is read from its own immutable audit-trail entry (primary = audit 1; "
+        "diagnostics = audits 2 and 3). The primary is selected by role/ordinal, never by whichever "
+        "diagnostic record was written last."
+    )
+    if bundle.trail_present:
+        st.caption(
+            f"Audit-trail verification: {'PASS' if bundle.trail_ok else 'FAIL'} — "
+            f"{bundle.trail_files} artifact hash(es) in {bundle.trail_records} record(s)."
+        )
+        if bundle.trail_errors:
+            for error in bundle.trail_errors:
+                st.caption(f"Audit-trail error: {error}")
+    else:
+        st.caption(f"Audit-trail verification unavailable: {bundle.trail_error}")
+    if bundle.audit_group_id or bundle.binding_detail:
+        st.markdown(
+            f"**Audit group:** `{bundle.audit_group_id or 'not recorded'}` · "
+            f"**explicit binding:** {'PASS' if bundle.binding_ok else 'FAIL'} · "
+            f"**primary entry:** `{bundle.binding_primary_entry_id or 'not recorded'}` · "
+            f"**diagnostic entries:** "
+            + (
+                ", ".join(f"`{item}`" for item in bundle.binding_diagnostic_entry_ids)
+                or "not recorded"
+            )
+        )
+        if bundle.binding_detail:
+            st.caption(bundle.binding_detail)
+    st.markdown("### Audit group and cost")
+    rows = []
+    for view in bundle.audits:
+        rows.append(
+            {
+                "Audit": view.label,
+                "Found": "yes" if view.found else "NO",
+                "Entry": view.audit_entry_label if view.found else "missing",
+                "Raw": view.raw_label if view.found else "n/a",
+                "Calibrated": view.calibrated_label if view.found else "n/a",
+                "Deterministic": view.deterministic_label if view.found else "n/a",
+                "Findings": view.final_findings_count if view.found else "n/a",
+                "Cost": view.cost_label if view.found else "n/a",
+            }
+        )
+    st.dataframe(rows, hide_index=True, width="stretch")
+    st.caption(
+        f"Total recorded cost across the three audits: **${bundle.total_cost:.6f}** · "
+        f"present audits: {bundle.present_count} of 3 · run `{bundle.audits[0].identifiers.get('run_id') or ''}` · "
+        f"snapshot digest `{bundle.audits[0].identifiers.get('snapshot_hash') or ''}`"
+    )
+    for view in bundle.audits:
+        _audit_card(view)
+
+
+def _consolidated_findings_panel(bundle: AuditBundle, findings) -> None:
+    st.subheader("Consolidated findings — unique across the three audits")
+    st.caption(
+        "Grouping method: explicit finding identifiers where present; otherwise normalized "
+        "description similarity (Jaccard ≥ 0.20). Distinct wording that does not clear the "
+        "threshold remains a separate row. Coverage and per-audit occurrence are shown so a unique "
+        "finding is never hidden."
+    )
+    st.caption(
+        f"Audits present: {bundle.present_count} of 3 · unique consolidated findings: {len(findings)} · "
+        "classification counts them across primary, diagnostic 1 and diagnostic 2."
+    )
+    st.caption(
+        "Table columns: ID · Finding · Classification · Severity · Acceptance classification · "
+        "Sources · Primary · Diagnostic 1 · Diagnostic 2."
+    )
+    if not findings:
+        if bundle.present_count == 3:
+            st.success("No findings are recorded in any of the three audits for this revision.")
+        else:
+            st.info("No findings are available from the audits that are present.")
+        return
+    rows = []
+    for finding in findings:
+        per_audit = dict(finding.per_audit)
+        rows.append(
+            {
+                "ID": finding.finding_id,
+                "Finding": _clip(finding.title, 180),
+                "Classification": finding.classification,
+                "Severity": finding.severity,
+                "Acceptance classification": ", ".join(finding.acceptance_classes),
+                "Sources": finding.sources_label,
+                "Primary": f"×{per_audit.get(1, 0)}" if per_audit.get(1) else "—",
+                "Diagnostic 1": f"×{per_audit.get(2, 0)}" if per_audit.get(2) else "—",
+                "Diagnostic 2": f"×{per_audit.get(3, 0)}" if per_audit.get(3) else "—",
+            }
+        )
+    st.dataframe(rows, hide_index=True, width="stretch")
+    for finding in findings:
+        with st.expander(
+            f"{finding.finding_id} · {finding.classification} · {finding.severity} · "
+            f"{finding.occurrence_label}"
+        ):
+            st.markdown(f"**{finding.title}**")
+            st.caption(
+                f"Category: {', '.join(finding.categories) or 'not recorded'} · Candidate-acceptance "
+                f"classification: {', '.join(finding.acceptance_classes) or 'not recorded'}"
+                + (f" · explicit key `{finding.issue_key}`" if finding.issue_key else "")
+            )
+            for member in finding.members:
+                st.markdown(
+                    f"**{member.audit_label}** · {member.finding.severity} · "
+                    f"{member.finding.category} · {member.finding.location or 'location not recorded'}"
+                )
+                st.write(member.finding.description)
+                if member.finding.classification:
+                    st.caption(
+                        f"Candidate-acceptance classification: {member.finding.classification}"
+                    )
+                if member.finding.evidence:
+                    st.caption(f"Evidence: {member.finding.evidence}")
+                if member.finding.remediation:
+                    st.caption(f"Remediation: {member.finding.remediation}")
+
+
+def _checks_panel(case: WorkspaceCase, bundle: AuditBundle, checks) -> None:
+    st.subheader("Mandatory checks — status dashboard")
+    st.caption(
+        "Read-only status of the audit evidence, consistency checks and the server-side approval "
+        "gate. Only the server gate decides whether the owner may approve; the other rows explain "
+        "the evidence behind it and never override it."
+    )
+    marks = {
+        "PASS": "✅",
+        "FAIL": "❌",
+        "UNVERIFIED": "⚠️",
+        "NOT APPLICABLE": "➖",
+    }
+    if case.synthetic:
+        st.caption(
+            "SYNTHETIC TEST STATE — fixture checks are demonstrations only and are not evidence "
+            "about the real Scenario B document."
+        )
+    for check in checks:
+        with st.container(border=True):
+            st.markdown(
+                f"**{marks.get(check.status, '•')} {check.label} — {check.status}**"
+            )
+            st.caption(check.detail)
+            if check.details:
+                with st.expander(f"Evidence rows ({len(check.details)})", expanded=False):
+                    for detail in check.details:
+                        st.caption(detail)
+    if not bundle.primary_mismatch and bundle.primary.source == "audit_trail":
+        st.caption(
+            f"Primary audit entry bound to this view: `{bundle.primary.entry_id}` · audit id "
+            f"`{bundle.primary.audit_id}`"
+            + (
+                f" · audit group `{bundle.audit_group_id}`."
+                if bundle.audit_group_id
+                else "."
+            )
+        )
+
+
+def _plan_call_target(arguments: dict) -> str:
+    parts = []
+    for key in ("project_key", "parent_page_id", "summary", "name", "title"):
+        if arguments.get(key):
+            parts.append(f"{key}={arguments[key]}")
+    return _clip("; ".join(parts), 180)
+
+
+def _plan_panel(case: WorkspaceCase, plan: PlanBinding) -> None:
+    st.subheader("Jira/Notion dry-run plan — preliminary, bound to the final revision digest")
+    st.caption(
+        "The plan is read from the immutable primary audit input freeze. It is a dry-run plan only: "
+        "no Jira, Notion or other external system is called, and no credentials are used."
+    )
+    if not plan.available:
+        st.error(
+            "No Jira/Notion dry-run plan could be bound to the exact revision digest: "
+            + (plan.error or "plan unavailable")
+        )
+        st.caption(f"Expected snapshot digest: `{case.snapshot_digest}`")
+        return
+    if plan.bound:
+        st.success(
+            f"BOUND — plan `{plan.label}` is frozen against the exact revision digest "
+            f"`{case.snapshot_digest}`."
+        )
+    else:
+        st.error(
+            "NOT BOUND — the plan exists but its freeze could not be verified against this exact "
+            "revision digest."
+        )
+        for item in plan.verification:
+            st.caption(f"Binding check: {item}")
+    st.markdown(
+        f"**Freeze entry:** `{plan.freeze_entry_id}` · **audit id:** `{plan.audit_id}` · "
+        f"**plan SHA-256:** `{plan.plan_sha256}`"
+    )
+    st.markdown(f"**Exact revision snapshot digest:** `{plan.snapshot_digest or case.snapshot_digest}`")
+    st.caption(f"Plan label: {plan.label}")
+    environment = plan.plan.get("environment")
+    st.markdown(
+        f"**Environment:** {environment or 'not recorded'} · **dry_run:** "
+        f"{plan.plan.get('dry_run')} · **live execution allowed:** "
+        f"{plan.plan.get('live_execution_allowed')} · **external calls executed:** "
+        f"{plan.plan.get('external_calls_executed')} · **owner authorisation required:** "
+        f"{plan.plan.get('owner_authorisation_required')}"
+    )
+    if plan.summary:
+        st.write(plan.summary)
+    if plan.counts:
+        st.markdown("**Plan counts**")
+        st.json(plan.counts)
+    if plan.verification:
+        st.caption("Binding checks: " + "; ".join(plan.verification))
+    calls = plan.calls
+    with st.expander(f"Planned tool calls ({len(calls)}) — preview only, no execution", expanded=False):
+        if not calls:
+            st.info("The frozen plan contains no calls.")
+        else:
+            rows = [
+                {
+                    "Tool": str(call.get("tool") or ""),
+                    "Target / arguments": _plan_call_target(call.get("arguments") or {}),
+                    "Rationale": _clip(str(call.get("rationale") or ""), 200),
+                }
+                for call in calls
+            ]
+            st.dataframe(rows, hide_index=True, width="stretch")
+    guardrails = plan.plan.get("dry_run_guardrails")
+    if guardrails:
+        with st.expander("Dry-run guardrails", expanded=False):
+            st.json(guardrails)
 
 
 def _run_option_label(run, *, contour_synthetic: bool) -> str:
@@ -664,13 +1205,38 @@ if case is None:
     st.info("This run has no saved revision to review.")
     st.stop()
 
-review_tab, sow_tab, history_tab = st.tabs(
-    ["Review & decision", "Full SOW", "Revision history & diffs"]
+audit_bundle = load_audit_bundle(config, case)
+plan_binding = load_plan_binding(config, case, audit_bundle)
+consolidated_findings = consolidate_findings(audit_bundle)
+document_consistency = None
+if isinstance(case.revision.document, dict):
+    try:
+        document_consistency = _document_consistency(
+            json.dumps(case.revision.document, ensure_ascii=False, sort_keys=True),
+            case.revision_label,
+            _contract_status_note(case),
+        )
+    except Exception:
+        document_consistency = None
+mandatory_checks = build_checks_dashboard(
+    case, audit_bundle, document_consistency=document_consistency
+)
+
+review_tab, audits_tab, findings_tab, checks_tab, sow_tab, history_tab = st.tabs(
+    [
+        "Review & decision",
+        "Three audits",
+        "Consolidated findings",
+        "Checks & dry-run plan",
+        "Full SOW",
+        "Revision history & diffs",
+    ]
 )
 with review_tab:
     _stale_decisions(case)
     _status_card(case)
     _backend_columns(case)
+    _audit_separation_banner(case, audit_bundle)
     _gate_panel(case)
     _publication_panel(config, run_id)
     _downloads_panel(case)
@@ -678,6 +1244,14 @@ with review_tab:
     _findings_panel(case)
     _decision_panel(service, case, identity.username, identity.role)
     _provisioning_panel(service, case, identity.username, identity.role)
+with audits_tab:
+    _audits_panel(audit_bundle)
+with findings_tab:
+    _consolidated_findings_panel(audit_bundle, consolidated_findings)
+with checks_tab:
+    _checks_panel(case, audit_bundle, mandatory_checks)
+    st.divider()
+    _plan_panel(case, plan_binding)
 with sow_tab:
     _full_sow_panel(case)
 with history_tab:

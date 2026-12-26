@@ -1,0 +1,336 @@
+{
+  "phase": "5.17E",
+  "note": "Real captures of the running Workspace. Synthetic screenshots are labelled SYNTHETIC TEST STATE; they are test fixtures, not a real approval, publication or legal opinion. No password, token, VPS address or private infrastructure detail is included. No real approval, publication or provisioning was recorded by this script.",
+  "real_url": "http://127.0.0.1:8517",
+  "synthetic_url": "http://127.0.0.1:8518",
+  "screenshots": [
+    {
+      "file": "docs/fin-509/workspace-5.17/01-real-current-state-desktop.png",
+      "name": "01-real-current-state-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "real current Scenario B state, primary/diagnostic separation and server gate"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/02-real-three-audits-overview-desktop.png",
+      "name": "02-real-three-audits-overview-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "three-audit group: primary and both diagnostics, roles, verdicts and cost"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/02b-real-primary-audit-desktop.png",
+      "name": "02b-real-primary-audit-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "primary audit (entry 0016) opened separately with raw/calibrated/deterministic verdicts and its finding"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/03-real-diagnostic-audit-1-desktop.png",
+      "name": "03-real-diagnostic-audit-1-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "diagnostic audit 1 opened separately with raw/calibrated/deterministic verdicts and findings"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/03b-real-diagnostic-audit-2-desktop.png",
+      "name": "03b-real-diagnostic-audit-2-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "diagnostic audit 2 opened separately with its own verdicts and findings"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/04-real-consolidated-findings-desktop.png",
+      "name": "04-real-consolidated-findings-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "consolidated findings table with IDs, sources, severity, classification and per-audit occurrence"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/05-real-checks-dashboard-desktop.png",
+      "name": "05-real-checks-dashboard-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "mandatory-check dashboard (deterministic, semantic, audit trail, commercial, PDF/Word, server gate)"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/06-real-jira-notion-plan-desktop.png",
+      "name": "06-real-jira-notion-plan-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "Jira/Notion dry-run plan bound to the exact final revision digest"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/07-real-downloads-desktop.png",
+      "name": "07-real-downloads-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "contract PDF and Word plus separate review-report download controls"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/08-real-clarification-history-desktop.png",
+      "name": "08-real-clarification-history-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "clarification question/answer history with decision mapping"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/08b-real-clarification-closed-history-desktop.png",
+      "name": "08b-real-clarification-closed-history-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "all closed clarification questions and answers, origin and decision mapping"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/09-real-diff-latest-pair-desktop.png",
+      "name": "09-real-diff-latest-pair-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "canonical revision diff Revision 6 → Revision 7"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/10-real-diff-first-to-latest-desktop.png",
+      "name": "10-real-diff-first-to-latest-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "canonical revision diff Revision 1 → Revision 7"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/01-real-current-state-mobile.png",
+      "name": "01-real-current-state-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "real current Scenario B state, primary/diagnostic separation and server gate"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/02-real-three-audits-overview-mobile.png",
+      "name": "02-real-three-audits-overview-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "three-audit group: primary and both diagnostics, roles, verdicts and cost"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/02b-real-primary-audit-mobile.png",
+      "name": "02b-real-primary-audit-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "primary audit (entry 0016) opened separately with raw/calibrated/deterministic verdicts and its finding"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/03-real-diagnostic-audit-1-mobile.png",
+      "name": "03-real-diagnostic-audit-1-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "diagnostic audit 1 opened separately with raw/calibrated/deterministic verdicts and findings"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/03b-real-diagnostic-audit-2-mobile.png",
+      "name": "03b-real-diagnostic-audit-2-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "diagnostic audit 2 opened separately with its own verdicts and findings"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/04-real-consolidated-findings-mobile.png",
+      "name": "04-real-consolidated-findings-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "consolidated findings table with IDs, sources, severity, classification and per-audit occurrence"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/05-real-checks-dashboard-mobile.png",
+      "name": "05-real-checks-dashboard-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "mandatory-check dashboard (deterministic, semantic, audit trail, commercial, PDF/Word, server gate)"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/06-real-jira-notion-plan-mobile.png",
+      "name": "06-real-jira-notion-plan-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "Jira/Notion dry-run plan bound to the exact final revision digest"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/07-real-downloads-mobile.png",
+      "name": "07-real-downloads-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "contract PDF and Word plus separate review-report download controls"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/08-real-clarification-history-mobile.png",
+      "name": "08-real-clarification-history-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "clarification question/answer history with decision mapping"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/08b-real-clarification-closed-history-mobile.png",
+      "name": "08b-real-clarification-closed-history-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "all closed clarification questions and answers, origin and decision mapping"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/09-real-diff-latest-pair-mobile.png",
+      "name": "09-real-diff-latest-pair-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "canonical revision diff Revision 6 → Revision 7"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/10-real-diff-first-to-latest-mobile.png",
+      "name": "10-real-diff-first-to-latest-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "canonical revision diff Revision 1 → Revision 7"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/11-synthetic-positive-approved-provisioned-desktop.png",
+      "name": "11-synthetic-positive-approved-provisioned-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": true,
+      "state": "SYNTHETIC TEST STATE — positive: synthetic approval and separate provisioning confirmation recorded; not a real approval"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/12-synthetic-negative-review-required-desktop.png",
+      "name": "12-synthetic-negative-review-required-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": true,
+      "state": "SYNTHETIC TEST STATE — negative: primary audit failure, approval blocked"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/13-synthetic-negative-awaiting-clarification-desktop.png",
+      "name": "13-synthetic-negative-awaiting-clarification-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": true,
+      "state": "SYNTHETIC TEST STATE — negative: open clarification, approval blocked"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/11-synthetic-positive-approved-provisioned-mobile.png",
+      "name": "11-synthetic-positive-approved-provisioned-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": true,
+      "state": "SYNTHETIC TEST STATE — positive: synthetic approval and separate provisioning confirmation recorded; not a real approval"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/12-synthetic-negative-review-required-mobile.png",
+      "name": "12-synthetic-negative-review-required-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": true,
+      "state": "SYNTHETIC TEST STATE — negative: primary audit failure, approval blocked"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17/13-synthetic-negative-awaiting-clarification-mobile.png",
+      "name": "13-synthetic-negative-awaiting-clarification-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": true,
+      "state": "SYNTHETIC TEST STATE — negative: open clarification, approval blocked"
+    }
+  ],
+  "download_verification": [
+    {
+      "viewport": "desktop",
+      "contract_pdf": {
+        "suggested_filename": "scenario-b-revision-7.pdf",
+        "bytes": 88589
+      },
+      "contract_word": {
+        "label": "Download contract Word",
+        "suggested_filename": "scenario-b-revision-7.docx",
+        "bytes": 63903,
+        "paragraphs": 774,
+        "has_revision_label": true,
+        "revision_label": "Revision 7"
+      },
+      "review_report_pdf": {
+        "suggested_filename": "workspace-review.pdf",
+        "bytes": 2661
+      }
+    },
+    {
+      "viewport": "mobile",
+      "contract_pdf": {
+        "suggested_filename": "scenario-b-revision-7.pdf",
+        "bytes": 88589
+      },
+      "contract_word": {
+        "label": "Download contract Word",
+        "suggested_filename": "scenario-b-revision-7.docx",
+        "bytes": 63903,
+        "paragraphs": 774,
+        "has_revision_label": true,
+        "revision_label": "Revision 7"
+      },
+      "review_report_pdf": {
+        "suggested_filename": "workspace-review.pdf",
+        "bytes": 2661
+      }
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "historical_verdicts_rewritten": false,
+  "historical_verification": {
+    "audit_trail": {
+      "audit_entry_ids": [
+        "0001-audit-18f09d8a59c1638e",
+        "0002-audit-d08d8040e4a26621",
+        "0003-freeze-audit-5180ab6de428e31b",
+        "0004-audit-5180ab6de428e31b",
+        "0005-freeze-audit-462a27e9677a3d32",
+        "0006-audit-462a27e9677a3d32",
+        "0007-freeze-audit-11faa7aab9b44f38",
+        "0008-audit-11faa7aab9b44f38",
+        "0009-freeze-audit-14a898e3385500ea",
+        "0010-audit-14a898e3385500ea",
+        "0011-freeze-audit-14a898e3385500ea",
+        "0012-audit-14a898e3385500ea",
+        "0013-freeze-audit-14a898e3385500ea",
+        "0014-audit-14a898e3385500ea",
+        "0015-freeze-audit-0f797511301e994b",
+        "0016-audit-0f797511301e994b",
+        "0017-freeze-audit-0f797511301e994b",
+        "0018-audit-0f797511301e994b",
+        "0019-freeze-audit-0f797511301e994b",
+        "0020-audit-0f797511301e994b"
+      ],
+      "checked_files": 246,
+      "errors": [],
+      "ok": true,
+      "records": 20
+    },
+    "baseline_ok": true,
+    "budget_attempts_preserved": true,
+    "errors": [],
+    "protected_files_checked": 521,
+    "scenario_a_sha256": {
+      "data/clarifications.db": "7339759d5df5a7d60b6ff585d2b8f87aeb672d282c725cd2431098b0e2306223",
+      "data/runs.db": "6b1d57d4d1a9299f89ca2416bba4b97577b40ccdc4910d1a93486dc636f9ba61"
+    },
+    "scenario_b_clarifications": {
+      "exists": true,
+      "open_count": 0,
+      "rows": {
+        "clar-0a9e8c33df3a3d3a": "f0441d36129d357714d7163e8d60785f3e5efe11ebb93f7265be54f03ca0517d",
+        "clar-11d9a3a2664814fe": "541e5e94b571461052c33cf147a211a4d207e7c94f2c6f69c6e655622470737b",
+        "clar-1d7b82796dc99df0": "7116b80c19dce015bb73c01d005461de6b74f045bd575a0431f720eea9014b4f",
+        "clar-27044a5c96ee520f": "f8036af27f68788df13b6af9108157f87f40fd6f4779aa21ba3800e8353ecfcb",
+        "clar-3d31703c9521380e": "d7872634bc61c4cbf3966baab123db418f1f0355fbf70ea3efad3552a7a89ae0",
+        "clar-3de6027021e7a282": "5361de7f93cd6cb97b285d9deee8c15bba5dab9f8065c7b52035f387a499d42a",
+        "clar-63f6172e067c6d6c": "d451b6f9dbf7d04e53194e3d75f21cd27783c2474923ccab390ee67474d82777",
+        "clar-6a1572c91b7aaf34": "2467b17a5dce3f623ae1cfa89d3e20a43332ecbc4aad2baf8b0569a98c2ad8a5",
+        "clar-6f79f88e3d6cff7f": "7176be9f52d32220bb60a33879dc55c2f95119577ff34cd18bdadcbb530ebbbe",
+        "clar-72bf433070f21ce2": "83f1552c3e3bd7231edc4a5bbaf0789de1f44cd7f959f5b6e84046489919cba8",
+        "clar-82eaaedfe3a0552c": "f383ea587fb1e953c013cc0e7fe1a25beceffecdbd9f26252a23c5bbd5264838",
+        "clar-92b960e9c5231cf6": "2f9c20a64832a7a5dd54c96e6331eff31ca9178240403894ace0a4e3a1059ba8",
+        "clar-973239f3b694b20c": "a7454570bf6edd1fabef36a95dfd5817c421da8d159b9e108373ddaaee3f938e",
+        "clar-c0c9f3c13af1f6dc": "9463af19f8fcc536b7d2fee79eaef621e5aa7258c4e2b04b6be2e580a57482ed"
+      }
+    },
+    "scenario_b_store": {
+      "exists": true,
+      "revisions": {
+        "1": {
+          "audit_id": "audit-18f09d8a59c1638e",
+          "number": 1,
+          "parent_audit_id": "",
+          "parent_digest": "",
+          "parent_number": 0,
+          "sha256": "47cafe9d6d530356cac4d0b54cf74e983f2b906ed27d0c4d90e7860108d5c970",
+          "snapshot_hash": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+          "status": "audited"
+        },
+        "2": {
+          "audit_id": "audit-d08d8040e4a26621",
+          "number": 2,
+          "parent_audit_id": "audit-18f09d8a59c1638e",
+          "parent_digest": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+          "parent_number": 1,
+          "sha256": "408aab1efbbbd96f187d5eefe2f5cc830a292644d10712529225cdadd53dcbe9",
+          "snapshot_hash": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+          "status": "rejected"
+        },
+        "3": {
+          "audit_id": "audit-5180ab6de428e31b",
+          "number": 3,
+          "parent_audit_id": "audit-d08d8040e4a26621",
+          "parent_digest": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+          "parent_number": 2,
+          "sha256": "4bfa1d10c9f515b6bded7b59048e6ac2f749f6c70d39dc5afc99da266dd9b5f7",
+          "snapshot_hash": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+          "status": "rejected"
+        },
+        "4": {
+          "audit_id": "audit-462a27e9677a3d32",
+          "number": 4,
+          "parent_audit_id": "audit-5180ab6de428e31b",
+          "parent_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+          "parent_number": 3,
+          "sha256": "527f0768a91331640211a2f2da0a64272e8ece3322a5e41fdd36e1881d31e362",
+          "snapshot_hash": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+          "status": "rejected"
+        },
+        "5": {
+          "audit_id": "audit-11faa7aab9b44f38",
+          "number": 5,
+          "parent_audit_id": "audit-462a27e9677a3d32",
+          "parent_digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+          "parent_number": 4,
+          "sha256": "bc0eec08cbc7fa2677b38a402742cf2a64618201c91610a0cba319fdc6e48bbc",
+          "snapshot_hash": "83342afb87fea04ccda2396a9acec7d4a02256f04ebb61fc11b1506f62b3e624",
+          "status": "rejected"
+        }
+      },
+      "run_immutable_fields": {
+        "brief": "SYNTHETIC TEST FIXTURE — Scenario B controlled live generation; no real customer.",
+        "created_at": "2026-12-25T15:06:41.035697+00:00",
+        "customer_scope": "",
+        "jurisdiction": "EU",
+        "owner_id": "scenario-b-live-owner",
+        "publication_mode": "dry_run",
+        "reviewer_id": "",
+        "run_id": "run-scenario-b-live-001",
+        "title": "Scenario B Synthetic Customer Operations Platform — TEST ONLY"
+      }
+    }
+  },
+  "open_clarifications": 0,
+  "phase": "5.17D",
+  "revisions": [
+    {
+      "audit_id": "audit-18f09d8a59c1638e",
+      "number": 1,
+      "snapshot_hash": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+      "status": "audited"
+    },
+    {
+      "audit_id": "audit-d08d8040e4a26621",
+      "number": 2,
+      "snapshot_hash": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+      "status": "rejected"
+    },
+    {
+      "audit_id": "audit-5180ab6de428e31b",
+      "number": 3,
+      "snapshot_hash": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+      "status": "rejected"
+    },
+    {
+      "audit_id": "audit-462a27e9677a3d32",
+      "number": 4,
+      "snapshot_hash": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+      "status": "rejected"
+    },
+    {
+      "audit_id": "audit-11faa7aab9b44f38",
+      "number": 5,
+      "snapshot_hash": "83342afb87fea04ccda2396a9acec7d4a02256f04ebb61fc11b1506f62b3e624",
+      "status": "rejected"
+    },
+    {
+      "audit_id": "audit-14a898e3385500ea",
+      "number": 6,
+      "snapshot_hash": "81da638331ae173e852d3d8ecaef7f86a2611d6df2dde93a9f524a587f89b856",
+      "status": "rejected"
+    },
+    {
+      "audit_id": "audit-0f797511301e994b",
+      "number": 7,
+      "snapshot_hash": "873c1b5fcfd6432a95a6ef4344d8c94824518608c0d8b037ad7eda367eb3d94b",
+      "status": "rejected"
+    }
+  ],
+  "run": {
+    "current_version": 7,
+    "halt_reason": "Primary Critic audit execution PASS but document quality FAIL with 1 active finding(s) (0 high/critical blocking); Candidate Acceptance ACCEPTED relative to Revision 6; Revision 7 rejected. diagnostic audit 2 document quality PASS with 0 active finding(s); diagnostic audit 3 document quality FAIL with 2 active finding(s). 2 new material diagnostic finding(s). No retry or additional paid call was made.",
+    "status": "failed"
+  }
+}

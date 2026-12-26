@@ -36,12 +36,8 @@ from typing import Any
 
 from ..policy import Decision as PolicyDecision
 from ..policy import PublicationMode, Snapshot, evaluate_publication
-from ..review.scenario_b_audit_trail import (
-    AuditTrailError,
-    list_audit_records,
-    load_audit_record,
-    verify_audit_store,
-)
+from ..review.scenario_b_audit_trail import load_audit_record
+from .audit_binding import verify_audit_binding
 from .config import WorkspaceConfig
 from .decisions import WorkspaceDecision
 from .roles import WorkspaceRole, parse_workspace_roles
@@ -197,90 +193,59 @@ def _legacy_approvals(config: WorkspaceConfig, run_id: str, snapshot_digest: str
 
 
 def _audit_trail_verification(
-    config: WorkspaceConfig, *, run_id: str, revision_number: int, snapshot_digest: str, audit_id: str
+    config: WorkspaceConfig,
+    *,
+    run_id: str,
+    revision_number: int,
+    snapshot_digest: str,
+    audit_id: str,
+    audit_report: dict[str, Any] | None = None,
 ) -> AuditTrailVerification:
-    verification = verify_audit_store(config.audit_trail)
-    errors = tuple(str(item) for item in verification.get("errors") or ())
-    checked = int(verification.get("checked_files") or 0)
-    records = int(verification.get("records") or 0)
-    base_ok = bool(verification.get("ok"))
-    if not config.audit_trail.exists():
-        return AuditTrailVerification(
-            ok=False,
-            checked_files=checked,
-            records=records,
-            errors=("audit trail did not exist",),
-            detail="the audit trail could not be verified because it is missing",
-        )
-    try:
-        entries = list_audit_records(config.audit_trail)
-    except Exception as exc:
-        return AuditTrailVerification(
-            ok=False,
-            checked_files=checked,
-            records=records,
-            errors=(*errors, f"audit trail unreadable ({type(exc).__name__})"),
-            detail="the audit trail records could not be enumerated",
-        )
-    matches = []
-    for record in entries:
+    """Verify the explicit primary/diagnostic binding and the whole audit trail.
+
+    Phase 5.17B P0.2/P0.3: the primary entry is resolved from the explicit binding, never by
+    ``matches[-1]``; the same verification also checks both diagnostic entries and every
+    stored artifact hash.
+    """
+    binding = verify_audit_binding(
+        audit_report,
+        audit_root=config.audit_trail,
+        expected_audit_id=audit_id,
+        expected_snapshot_digest=snapshot_digest,
+        expected_revision_number=revision_number,
+    )
+    calibration_sha256 = ""
+    if binding.primary_entry_id:
         try:
-            record_revision = int(record.get("revision_number"))
-        except (TypeError, ValueError):
-            continue
-        if (
-            record.get("run_id") == run_id
-            and record_revision == int(revision_number)
-            and record.get("snapshot_digest") == snapshot_digest
-            and record.get("audit_id") == audit_id
-            and str(record.get("calibration_sha256") or "").strip()
-        ):
-            matches.append(record)
-    if not matches:
+            record = load_audit_record(config.audit_trail, binding.primary_entry_id)
+            calibration_sha256 = str(record.get("calibration_sha256") or "")
+        except Exception:
+            calibration_sha256 = ""
+    if not binding.ok:
         return AuditTrailVerification(
             ok=False,
-            checked_files=checked,
-            records=records,
-            errors=(
-                *errors,
-                "no audit-trail record matches this run, revision, snapshot digest and audit id",
-            ),
-            detail="no audit-trail provenance entry matches this exact revision",
-        )
-    record = matches[-1]
-    entry_id = str(record.get("audit_entry_id") or "")
-    try:
-        load_audit_record(config.audit_trail, entry_id)
-    except AuditTrailError as exc:
-        errors = (*errors, str(exc))
-        base_ok = False
-    except Exception as exc:
-        errors = (*errors, f"audit record could not be loaded ({type(exc).__name__})")
-        base_ok = False
-    if not base_ok:
-        return AuditTrailVerification(
-            ok=False,
-            checked_files=checked,
-            records=records,
-            errors=errors,
-            entry_id=entry_id,
-            sequence=record.get("sequence"),
-            calibration_sha256=str(record.get("calibration_sha256") or ""),
-            matched=True,
-            detail="audit-trail integrity verification failed",
+            checked_files=binding.trail_checked_files,
+            records=binding.trail_records,
+            errors=binding.errors,
+            entry_id=binding.primary_entry_id,
+            sequence=binding.primary_sequence,
+            calibration_sha256=calibration_sha256,
+            matched=bool(binding.primary_entry_id),
+            detail=binding.detail,
         )
     return AuditTrailVerification(
         ok=True,
-        checked_files=checked,
-        records=records,
+        checked_files=binding.trail_checked_files,
+        records=binding.trail_records,
         errors=(),
-        entry_id=entry_id,
-        sequence=record.get("sequence"),
-        calibration_sha256=str(record.get("calibration_sha256") or ""),
+        entry_id=binding.primary_entry_id,
+        sequence=binding.primary_sequence,
+        calibration_sha256=calibration_sha256,
         matched=True,
         detail=(
-            f"audit trail entry {entry_id} verified: {checked} artifact hashes checked, "
-            "audit id and snapshot digest match"
+            f"audit trail explicit binding {binding.audit_group_id} verified: primary entry "
+            f"{binding.primary_entry_id}, two diagnostic entries, "
+            f"{binding.trail_checked_files} artifact hashes checked"
         ),
     )
 
@@ -485,6 +450,7 @@ def evaluate_workspace_publication(
         revision_number=case.revision_number,
         snapshot_digest=case.snapshot_digest,
         audit_id=case.revision.audit_id,
+        audit_report=case.revision.audit_report,
     )
     audit_ok = trail.ok
     if not audit_ok:
