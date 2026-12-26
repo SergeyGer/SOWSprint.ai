@@ -437,13 +437,15 @@ def test_attached_schedules_use_the_schedule_field_and_saved_rows_have_no_false_
 
 
 @pytest.mark.skipif(not (Path("data/runs.db").exists() and Path("data/clarifications.db").exists()), reason="saved run data is local and not tracked in CI")
-def test_saved_revision_1_and_3_schedules_are_attached_after_the_fix() -> None:
+def test_saved_revision_1_and_3_schedules_are_attached_after_the_fix(
+    read_only_run_store,
+) -> None:
     import pathlib
 
     root = pathlib.Path(__file__).resolve().parent.parent
     if not (root / "data" / "runs.db").exists():
         pytest.skip("saved run store is not present")
-    store = RunStore.from_url(f"sqlite:///{root / 'data' / 'runs.db'}")
+    store = read_only_run_store(root / "data" / "runs.db")
     for number in (1, 3):
         row = store.get_revision("run-0627ffc6a2ac", number)
         assert row is not None
@@ -490,13 +492,22 @@ def test_every_deterministic_finding_category_and_severity_is_valid() -> None:
 
 
 @pytest.mark.skipif(not (Path("data/runs.db").exists() and Path("data/clarifications.db").exists()), reason="saved run data is local and not tracked in CI")
-def test_plan_uses_all_nine_answers_and_authorises_the_eighth_structured_fields() -> None:
+def test_plan_uses_all_nine_answers_and_authorises_the_eighth_structured_fields(
+    read_only_run_store, read_only_clarification_store
+) -> None:
     import pathlib
 
     root = pathlib.Path(__file__).resolve().parent.parent
     if not (root / "data" / "runs.db").exists():
         pytest.skip("saved run store is not present")
-    plan = build_change_plan_for_run("run-0627ffc6a2ac", working_revision=1)
+    run_store = read_only_run_store(root / "data" / "runs.db")
+    clarification_store = read_only_clarification_store(root / "data" / "clarifications.db")
+    plan = build_change_plan_for_run(
+        "run-0627ffc6a2ac",
+        working_revision=1,
+        clarification_store=clarification_store,
+        run_store=run_store,
+    )
     assert len(plan["answers"]) == 9
     assert "clar-2f49050f177f1b51" in plan["answered_request_ids"]
     assert "clar-0ebadc4b9000ef47" in plan["answered_request_ids"]
@@ -519,7 +530,7 @@ def test_plan_uses_all_nine_answers_and_authorises_the_eighth_structured_fields(
     assert len(plan["clarification_changes"]) == 9
     assert all(change["answers"] for change in plan["clarification_changes"])
 
-    store = RunStore.from_url(f"sqlite:///{root / 'data' / 'runs.db'}")
+    store = run_store
     parent = store.get_revision("run-0627ffc6a2ac", 1)
     assert parent is not None
     assert target_authorised(plan, parent.document, "intellectual_property")[0] is True
@@ -530,14 +541,23 @@ def test_plan_uses_all_nine_answers_and_authorises_the_eighth_structured_fields(
 
 
 @pytest.mark.skipif(not (Path("data/runs.db").exists() and Path("data/clarifications.db").exists()), reason="saved run data is local and not tracked in CI")
-def test_pro_rata_methodology_and_convenience_notice_are_protected_terms() -> None:
+def test_pro_rata_methodology_and_convenience_notice_are_protected_terms(
+    read_only_run_store, read_only_clarification_store
+) -> None:
     import pathlib
 
     root = pathlib.Path(__file__).resolve().parent.parent
     if not (root / "data" / "runs.db").exists():
         pytest.skip("saved run store is not present")
-    plan = build_change_plan_for_run("run-0627ffc6a2ac", working_revision=1)
-    store = RunStore.from_url(f"sqlite:///{root / 'data' / 'runs.db'}")
+    store = read_only_run_store(root / "data" / "runs.db")
+    plan = build_change_plan_for_run(
+        "run-0627ffc6a2ac",
+        working_revision=1,
+        clarification_store=read_only_clarification_store(
+            root / "data" / "clarifications.db"
+        ),
+        run_store=store,
+    )
     parent = store.get_revision("run-0627ffc6a2ac", 1)
     assert parent is not None
     candidate = copy.deepcopy(parent.document)
@@ -601,7 +621,9 @@ def test_consistency_verification_covers_text_fields_appendices_and_pdf() -> Non
 
 
 @pytest.mark.skipif(not (Path("data/runs.db").exists() and Path("data/clarifications.db").exists()), reason="saved run data is local and not tracked in CI")
-def test_structured_ip_and_termination_edits_apply_only_with_the_eighth_answer() -> None:
+def test_structured_ip_and_termination_edits_apply_only_with_the_eighth_answer(
+    read_only_run_store, read_only_clarification_store
+) -> None:
     import pathlib
 
     from sowsprint.agents.targeted import apply_targeted_proposal
@@ -610,10 +632,16 @@ def test_structured_ip_and_termination_edits_apply_only_with_the_eighth_answer()
     root = pathlib.Path(__file__).resolve().parent.parent
     if not (root / "data" / "runs.db").exists():
         pytest.skip("saved run store is not present")
-    store = RunStore.from_url(f"sqlite:///{root / 'data' / 'runs.db'}")
+    store = read_only_run_store(root / "data" / "runs.db")
+    clarification_store = read_only_clarification_store(root / "data" / "clarifications.db")
     parent = store.get_revision("run-0627ffc6a2ac", 1)
     assert parent is not None
-    plan = build_change_plan_for_run("run-0627ffc6a2ac", working_revision=1)
+    plan = build_change_plan_for_run(
+        "run-0627ffc6a2ac",
+        working_revision=1,
+        clarification_store=clarification_store,
+        run_store=store,
+    )
     document = parent.document
     ip_original = (
         "2. Foreground IP. Rights in deliverables created for the Customer vest in the Customer when the "
@@ -653,7 +681,11 @@ def test_structured_ip_and_termination_edits_apply_only_with_the_eighth_answer()
 
     seven_ids = [item for item in plan["answered_request_ids"] if item != "clar-2f49050f177f1b51"]
     plan_without_eighth = build_change_plan_for_run(
-        "run-0627ffc6a2ac", working_revision=1, request_ids=seven_ids
+        "run-0627ffc6a2ac",
+        working_revision=1,
+        request_ids=seven_ids,
+        clarification_store=clarification_store,
+        run_store=store,
     )
     allowed, reason = target_authorised(plan_without_eighth, document, "termination")
     assert allowed is False and "clause 23" in reason

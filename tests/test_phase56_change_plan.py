@@ -13,8 +13,7 @@ from sowsprint.review.change_plan import (
     render_change_instruction,
     validate_targeted_changes,
 )
-from sowsprint.review.clarification_workflow import ClarificationRequest, ClarificationStore
-from sowsprint.storage.store import RunStore
+from sowsprint.review.clarification_workflow import ClarificationRequest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RUN_ID = "run-0627ffc6a2ac"
@@ -35,20 +34,22 @@ EXPECTED_ANSWERS = {
 }
 
 
-def _real_inputs():
-    store = ClarificationStore(ROOT / "data" / "clarifications.db")
+def _real_inputs(read_only_run_store, read_only_clarification_store):
+    store = read_only_clarification_store(ROOT / "data" / "clarifications.db")
     try:
         requests = store.list_requests(RUN_ID)
     finally:
         store.close()
-    run_store = RunStore.from_url(f"sqlite:///{ROOT / 'data' / 'runs.db'}")
+    run_store = read_only_run_store(ROOT / "data" / "runs.db")
     row = run_store.get_revision(RUN_ID, 1)
     assert row is not None
     return requests, row.document, row.audit_report["findings"]
 
 
-def _real_plan():
-    requests, document, findings = _real_inputs()
+def _real_plan(read_only_run_store, read_only_clarification_store):
+    requests, document, findings = _real_inputs(
+        read_only_run_store, read_only_clarification_store
+    )
     return build_change_plan(
         run_id=RUN_ID,
         working_revision=1,
@@ -73,8 +74,10 @@ def _request(location: str, answer: str = "Payment triggers must reflect accepta
     )
 
 
-def test_plan_links_all_nine_answered_requests_and_never_authorises_1_15_22() -> None:
-    plan, _document = _real_plan()
+def test_plan_links_all_nine_answered_requests_and_never_authorises_1_15_22(
+    read_only_run_store, read_only_clarification_store
+) -> None:
+    plan, _document = _real_plan(read_only_run_store, read_only_clarification_store)
     assert len(plan["answers"]) == 9
     assert set(plan["answered_request_ids"]) == EXPECTED_ANSWERS
     assert all(record["status"] == "answered" and record["answer"].strip() for record in plan["answers"])
@@ -102,15 +105,31 @@ def test_plan_links_all_nine_answered_requests_and_never_authorises_1_15_22() ->
     assert "RepairProposal" in instruction
 
 
-def test_plan_can_be_loaded_from_the_run_store_without_a_model_call() -> None:
-    plan = build_change_plan_for_run(RUN_ID, working_revision=1)
+def test_plan_can_be_loaded_from_the_run_store_without_a_model_call(
+    read_only_run_store, read_only_clarification_store
+) -> None:
+    clarification_store = read_only_clarification_store(
+        ROOT / "data" / "clarifications.db"
+    )
+    run_store = read_only_run_store(ROOT / "data" / "runs.db")
+    try:
+        plan = build_change_plan_for_run(
+            RUN_ID,
+            working_revision=1,
+            clarification_store=clarification_store,
+            run_store=run_store,
+        )
+    finally:
+        clarification_store.close()
     assert plan["run_id"] == RUN_ID
     assert set(plan["answered_request_ids"]) == EXPECTED_ANSWERS
     assert plan["plan_id"].startswith("plan-")
 
 
-def test_allowed_payment_trigger_change_passes() -> None:
-    plan, document = _real_plan()
+def test_allowed_payment_trigger_change_passes(
+    read_only_run_store, read_only_clarification_store
+) -> None:
+    plan, document = _real_plan(read_only_run_store, read_only_clarification_store)
     candidate = copy.deepcopy(document)
     for index, item in enumerate(candidate["payment_schedule"]):
         item["trigger"] = f"{item['trigger']} (aligned with the customer answer, index {index})"
@@ -120,8 +139,10 @@ def test_allowed_payment_trigger_change_passes() -> None:
     assert not result["changed_clauses"]
 
 
-def test_payment_amount_percentage_name_order_count_currency_and_total_changes_fail() -> None:
-    plan, document = _real_plan()
+def test_payment_amount_percentage_name_order_count_currency_and_total_changes_fail(
+    read_only_run_store, read_only_clarification_store
+) -> None:
+    plan, document = _real_plan(read_only_run_store, read_only_clarification_store)
     mutations = {
         "amount": lambda doc: doc["payment_schedule"][0].__setitem__("amount_usd", 1.0),
         "percentage": lambda doc: doc["payment_schedule"][0].__setitem__("percentage", 99.0),
@@ -171,8 +192,10 @@ def test_trigger_of_an_unrelated_payment_is_rejected() -> None:
     assert any("payment trigger 1" in reason for reason in result["reasons"])
 
 
-def test_forbidden_commercial_clauses_fail_but_a_non_commercial_clause_change_is_allowed() -> None:
-    plan, document = _real_plan()
+def test_forbidden_commercial_clauses_fail_but_a_non_commercial_clause_change_is_allowed(
+    read_only_run_store, read_only_clarification_store
+) -> None:
+    plan, document = _real_plan(read_only_run_store, read_only_clarification_store)
     for number in ("1", "15", "22"):
         candidate = copy.deepcopy(document)
         clause = next(item for item in candidate["clauses"] if item["number"] == number)

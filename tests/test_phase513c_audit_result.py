@@ -135,7 +135,7 @@ def test_revision_3_is_persisted_rejected_with_the_correct_parent_lineage() -> N
     import sqlite3
 
     path = ROOT / "data" / "scenario_b_live" / "runs.db"
-    with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as connection:
+    with sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True) as connection:
         connection.row_factory = sqlite3.Row
         rows = {
             row["number"]: dict(row)
@@ -205,7 +205,9 @@ def test_scenario_a_and_historical_revision_files_are_unchanged_against_baseline
         assert _sha(path) == expected["sha256"], f"protected file changed: {relative}"
 
     recorded = _read(DOCS / "phase5.12a-artifact-hashes.json")
-    with sqlite3.connect(f"file:{ROOT / 'data' / 'runs.db'}?mode=ro", uri=True) as connection:
+    with sqlite3.connect(
+        f"file:{ROOT / 'data' / 'runs.db'}?mode=ro&immutable=1", uri=True
+    ) as connection:
         connection.row_factory = sqlite3.Row
         run = dict(
             connection.execute(
@@ -234,7 +236,7 @@ def test_scenario_a_and_historical_revision_files_are_unchanged_against_baseline
     assert all_revision_numbers == [1, 2, 3, 4, 5, 6]
 
     with sqlite3.connect(
-        f"file:{ROOT / 'data' / 'clarifications.db'}?mode=ro", uri=True
+        f"file:{ROOT / 'data' / 'clarifications.db'}?mode=ro&immutable=1", uri=True
     ) as connection:
         connection.row_factory = sqlite3.Row
         answers = [
@@ -257,13 +259,11 @@ def test_scenario_a_and_historical_revision_files_are_unchanged_against_baseline
             assert _sha(Path(current[entry_id]["directory"]) / filename) == digest
 
 
-def test_historical_scenario_b_store_revisions_are_unchanged() -> None:
-    from sowsprint.storage.store import RunStore
-
+def test_historical_scenario_b_store_revisions_are_unchanged(
+    read_only_run_store,
+) -> None:
     baseline = _read(BASELINE)
-    store = RunStore.from_url(
-        f"sqlite:///{ROOT / 'data' / 'scenario_b_live' / 'runs.db'}"
-    )
+    store = read_only_run_store(ROOT / "data" / "scenario_b_live" / "runs.db")
     for number in (1, 2):
         row = store.get_revision("run-scenario-b-live-001", number)
         assert row is not None

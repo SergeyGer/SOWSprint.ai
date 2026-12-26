@@ -9,8 +9,6 @@ from pathlib import Path
 
 import pytest
 
-from sowsprint.storage.store import RunStore
-
 ROOT = Path(__file__).resolve().parent.parent
 SAVED = ROOT / "data" / "runs.db"
 CLARIFICATIONS = ROOT / "data" / "clarifications.db"
@@ -36,7 +34,7 @@ def _sha(value: object) -> str:
 
 
 def _rows(path: Path, query: str, params: tuple) -> list[dict]:
-    connection = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    connection = sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True)
     connection.row_factory = sqlite3.Row
     try:
         return [dict(row) for row in connection.execute(query, params).fetchall()]
@@ -87,13 +85,15 @@ def test_revisions_1_to_6_answers_run_row_and_historical_artifacts_are_unchanged
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
 
 
-def test_no_revision_7_row_was_inserted_and_revision_1_remains_working() -> None:
+def test_no_revision_7_row_was_inserted_and_revision_1_remains_working(
+    read_only_run_store,
+) -> None:
     artifact = _artifact()
     assert artifact["validations"]["historical_integrity"]["revision_7_row_absent_before_and_after"]
     assert _rows(
         SAVED, "SELECT * FROM revisions WHERE run_id = ? AND number = 7", (RUN_ID,)
     ) == []
-    store = RunStore.from_url(f"sqlite:///{SAVED}")
+    store = read_only_run_store(SAVED)
     assert store.working_revision_number(RUN_ID) == 1
     assert store.get_revision(RUN_ID, 1) is not None
     revision_6 = store.get_revision(RUN_ID, 6)
