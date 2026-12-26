@@ -333,7 +333,7 @@ orphan remains.
    manager as a plain function. `processed_stores=[]`, `deleted_total=0`, no restore. All six main
    store file hashes remained identical to inventory. Preserved:
    [phase5.16e-cleanup-attempt1-failed.json](phase5.16e-cleanup-attempt1-failed.json) and
-   [phase5.16e-cleanup-attempt1.log](phase5.16e-cleanup-attempt1.log). The retry succeeded.
+   `phase5.16e-cleanup-attempt1.log`. The retry succeeded.
 2. **Tracked stale sidecars (resolved):** the failed open/close of the WAL-mode `data/runs.db`
    caused SQLite to remove its pre-existing tracked empty companions `data/runs.db-shm` and
    `data/runs.db-wal` (0-byte WAL). Main store bytes were unchanged by that attempt. Both files
