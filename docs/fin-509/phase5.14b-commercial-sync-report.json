@@ -1,0 +1,36 @@
+{
+  "approved_exact_text": "Liability for intellectual-property infringement is subject to the combined, non-additive aggregate liability cap of USD 960,000 applicable to data-protection breaches, intellectual-property infringement and confidentiality breaches, subject to the exceptions set out in Clause 9.4. The same damage shall not be recovered more than once.",
+  "artifacts": {
+    "candidate": "docs/fin-509/phase5.14b-revision-4-candidate.json",
+    "diff_json": "docs/fin-509/phase5.14b-revision-3-to-4-diff.json",
+    "diff_md": "docs/fin-509/phase5.14b-revision-3-to-4-diff.md",
+    "owner_approved_text": "docs/fin-509/phase5.14b-owner-approved-ip-text.json"
+  },
+  "candidate_document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+  "commercial_record_version": "5.14B-1",
+  "consistency_findings": [],
+  "phase": "5.14B",
+  "sync_report": {
+    "approved_ip_liability_statement": "Liability for intellectual-property infringement is subject to the combined, non-additive aggregate liability cap of USD 960,000 applicable to data-protection breaches, intellectual-property infringement and confidentiality breaches, subject to the exceptions set out in Clause 9.4. The same damage shall not be recovered more than once.",
+    "changed": [
+      "intellectual_property"
+    ],
+    "commercial_record_version": "5.14B-1",
+    "derived_fields": [
+      "intellectual_property",
+      "executive_summary",
+      "compliance_notes",
+      "clause_9",
+      "clause_14_5",
+      "schedule_2"
+    ],
+    "unchanged": [
+      "executive_summary",
+      "compliance_notes",
+      "clause_9",
+      "clause_14_5",
+      "schedule_2"
+    ]
+  },
+  "validation_ok": true
+}

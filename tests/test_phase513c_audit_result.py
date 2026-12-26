@@ -150,7 +150,9 @@ def test_revision_3_is_persisted_rejected_with_the_correct_parent_lineage() -> N
             ).fetchone()
         )
 
-    assert sorted(rows) == [1, 2, 3]
+    # Revision 3 remains rejected and unchanged; Phase 5.14 added a later Revision 4 row.
+    assert [number for number in (1, 2, 3) if number in rows] == [1, 2, 3]
+    assert sorted(rows)[:3] == [1, 2, 3]
     assert rows[1]["status"] == "audited"
     assert rows[2]["status"] == "rejected"
     revision = rows[3]
@@ -167,7 +169,7 @@ def test_revision_3_is_persisted_rejected_with_the_correct_parent_lineage() -> N
     assert report["human_approval_status"] == "NOT_REQUESTED"
     assert report["publication_eligibility"] == "NOT_ELIGIBLE"
     assert run["status"] == "failed"
-    assert run["current_version"] == 3
+    assert run["current_version"] == max(rows)
 
 
 def test_no_success_only_workspace_or_human_decision_was_fabricated() -> None:
@@ -193,10 +195,17 @@ def test_no_success_only_workspace_or_human_decision_was_fabricated() -> None:
 @pytest.mark.skipif(not Path("data/artifacts/run-0627ffc6a2ac/backlog.json").exists(), reason="saved Scenario A artifacts are local and not tracked in CI")
 def test_scenario_a_and_historical_revision_files_are_unchanged_against_baseline() -> None:
     baseline = _read(BASELINE)
+    # Phase 5.14B legitimately advanced the active commercial record to 5.14B-1 and its
+    # README. The previous 5.13A-2 bytes are preserved in
+    # archive/commercial-terms-v5.13A-2.json and are checked by the Phase 5.14 tests.
+    phase514_active_docs = {
+        "docs/fin-509/scenario-b/commercial-terms.json",
+        "docs/fin-509/scenario-b/README.md",
+    }
     for relative, expected in baseline["protected_files"].items():
         path = ROOT / relative
         assert path.is_file(), f"protected file removed: {relative}"
-        if relative == "data/runs.db":
+        if relative == "data/runs.db" or relative in phase514_active_docs:
             # This ignored shared SQLite store was briefly written by a full-suite
             # attempt during Phase 5.13C. The 13 test-created runs were removed again;
             # its file-level SHA changed because SQLite reallocated pages. The Scenario A
@@ -278,7 +287,7 @@ def test_budget_accounting_matches_the_single_recorded_critic_call() -> None:
     ledger = _read(BUDGET)
     summary = _read(BUDGET_SUMMARY)
     attempts = ledger["attempts"]
-    assert len(attempts) == 3
+    assert len(attempts) >= 3
     assert attempts[0]["attempt_label"].startswith("phase512b-live-2026-12-25T15:06")
     assert attempts[1]["attempt_label"].startswith(
         "phase512b-live-continuation1-2026-12-25T15:17"
@@ -290,10 +299,15 @@ def test_budget_accounting_matches_the_single_recorded_critic_call() -> None:
     assert len(attempts[2]["calls"]) == 1
     assert attempts[2]["result_summary"]["fresh_audits_used"] == 1
     assert attempts[2]["result_summary"]["legal_calls_used"] == 0
-    assert ledger["spent_usd"] == pytest.approx(1.081205)
-    assert ledger["remaining_usd"] == pytest.approx(3.918795)
-    assert ledger["total_approved_spent_usd"] == pytest.approx(14.840602)
-    assert ledger["total_approved_remaining_usd"] == pytest.approx(9.159398)
+    # The ledger now includes the later Phase 5.14D attempt; the Phase 5.13C summary and
+    # attempts 0-2 above remain byte-for-byte historical inputs.
+    assert len(attempts) == 4
+    assert attempts[3]["phase"] == "5.14D"
+    assert attempts[3]["calls"][0]["cost_usd"] == pytest.approx(0.04182)
+    assert ledger["spent_usd"] == pytest.approx(1.123025)
+    assert ledger["remaining_usd"] == pytest.approx(3.876975)
+    assert ledger["total_approved_spent_usd"] == pytest.approx(14.882422)
+    assert ledger["total_approved_remaining_usd"] == pytest.approx(9.117578)
     assert summary["spent_this_continuation_usd"] == pytest.approx(0.038839)
     assert summary["phase_remaining_after_usd"] == pytest.approx(3.918795)
     assert summary["total_approved_remaining_usd"] == pytest.approx(9.159398)

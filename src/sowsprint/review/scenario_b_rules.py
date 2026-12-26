@@ -19,9 +19,9 @@ import re
 from collections.abc import Iterable
 from typing import Any
 
-SCENARIO_B_RULES_VERSION = "5.13B-1"
-COMMERCIAL_RECORD_VERSION = "5.13A-2"
-PREVIOUS_COMMERCIAL_RECORD_VERSION = "5.12B-1"
+SCENARIO_B_RULES_VERSION = "5.14B-1"
+COMMERCIAL_RECORD_VERSION = "5.14B-1"
+PREVIOUS_COMMERCIAL_RECORD_VERSION = "5.13A-2"
 
 # Owner-decision values (synthetic demo only).  They are intentionally fixed here so that a
 # commercial-terms fixture cannot silently drift from the recorded B7/B8/B9 decisions.
@@ -63,6 +63,16 @@ B9_PRECEDENCE = (
     "substantive SOW clauses",
     "Schedule 1 (Delivery Blueprint)",
     "fixed Blueprint SOWB-BLUEPRINT-001",
+)
+
+#: Owner-approved exact text for the structured intellectual-property liability summary
+#: (Phase 5.14B; closes clarification clar-6f79f88e3d6cff7f).  The commercial record carries
+#: this value and the renderer synchronises every derived text field from that record.
+APPROVED_IP_LIABILITY_STATEMENT = (
+    "Liability for intellectual-property infringement is subject to the combined, non-additive "
+    "aggregate liability cap of USD 960,000 applicable to data-protection breaches, "
+    "intellectual-property infringement and confidentiality breaches, subject to the exceptions "
+    "set out in Clause 9.4. The same damage shall not be recovered more than once."
 )
 
 FORBIDDEN_LIABILITY_FORMULAS = (
@@ -191,6 +201,12 @@ def validate_commercial_record(commercial: dict[str, Any]) -> list[str]:
     for required in B7_EXCEPTIONS:
         if not _concept_list_contains(exceptions, required):
             errors.append(f"B7 exception missing: {required}")
+    ip_statement = str(liability.get("intellectual_property_liability_statement") or "")
+    if ip_statement.strip() != APPROVED_IP_LIABILITY_STATEMENT:
+        errors.append(
+            "B7 intellectual-property liability summary must use the approved exact Phase 5.14B "
+            "text (B7 combined non-additive USD 960,000 cap, Clause 9.4 exceptions, single recovery)"
+        )
     cap_basis = _lower(liability.get("cap_basis"))
     for forbidden in FORBIDDEN_LIABILITY_FORMULAS:
         if forbidden in cap_basis:
@@ -331,6 +347,7 @@ SAME_DAMAGE_PATTERNS = (
     r"may\s+not\s+be\s+recovered\s+twice",
     r"recovered\s+only\s+once",
     r"counted\s+only\s+once",
+    r"(?:shall|may|will)\s+not\s+be\s+recovered\s+more\s+than\s+once",
 )
 INDEPENDENT_OF_PAYMENTS_PATTERNS = (
     r"(?:fixed|cap|amounts?)[^.]{0,100}(?:independent\s+of|not\s+depend(?:ent)?\s+on)[^.]{0,50}payments?",
@@ -369,6 +386,20 @@ NEGATION_PATTERNS = (
     r"\bshall\s+not\b",
     r"\bwill\s+not\b",
 )
+ADDITIVE_ASSERTION_PATTERNS = (
+    r"caps?\s+(?:add|are\s+additive|are\s+cumulative|become\s+additive)"
+    r"[^.;]{0,50}(?:to\s+)?(?:usd\s*)?1,?440,?000",
+    r"(?:total|aggregate)[^.;]{0,50}(?:is|becomes|reaches|equals|of)\s*"
+    r"(?:usd\s*)?1,?440,?000",
+    r"(?:usd\s*)?1,?440,?000[^.;]{0,50}(?:total|aggregate)\s+"
+    r"(?:cap|ceiling|liability|exposure)",
+)
+
+
+def _additive_assertion(text: Any) -> bool:
+    return _any(ADDITIVE_ASSERTION_PATTERNS, str(text or ""))
+
+
 
 NO_MONETARY_CREDITS_PATTERNS = (
     r"\bno\s+(?:monetary\s+)?service\s+credits?\b",
@@ -561,11 +592,7 @@ def _liability_text_findings(
         for segment in segments9
     )
     non_additive_ok = _any(NON_ADDITIVE_PATTERNS, clause9) and _has_amount(clause9, total_cap)
-    additive_assertion = any(
-        _mentions_any_amount(segment, (1_440_000.0,))
-        and not _any(NEGATION_PATTERNS, segment)
-        for segment in segments9
-    )
+    additive_assertion = _additive_assertion(clause9)
     missing: list[str] = []
     if not general_ok:
         missing.append(f"the general cap of USD {general:,.0f}")
@@ -626,11 +653,251 @@ def _liability_text_findings(
             "or outside the agreed aggregate.",
             "Bring those categories inside the combined USD 960,000 aggregate.",
         )
+    exception_match = re.search(
+        r"9\.4\s+Exceptions\..*?(?=\s+9\.5\b|$)", clause9, flags=re.IGNORECASE | re.DOTALL
+    )
+    exception_segment = exception_match.group(0) if exception_match else ""
+    if exception_segment and _any(
+        (r"data[- ]protection", r"intellectual[- ]property", r"confidentiality"),
+        exception_segment,
+    ):
+        add(
+            "Clause 9.4 treats data-protection, intellectual-property or confidentiality "
+            "breaches as an exception to the caps, contradicting the combined USD 960,000 "
+            "aggregate.",
+            "Keep those three categories inside the combined cap and retain only the agreed "
+            "exceptions (gross negligence, wilful misconduct, death/personal injury, mandatory law).",
+        )
     for forbidden in FORBIDDEN_LIABILITY_FORMULAS:
         if forbidden in _lower(clause9):
             add(
                 f"Clause 9 contains the forbidden fees-based liability formula {forbidden!r}.",
                 "Use only the agreed fixed caps.",
+            )
+    return findings
+
+
+def _has_liability_summary_categories(text: Any) -> bool:
+    lowered = _lower(text)
+    return all(
+        re.search(pattern, lowered)
+        for pattern in (
+            r"data[- ]protection",
+            r"intellectual[- ]property|\bip\b",
+            r"confidentiality",
+        )
+    )
+
+
+def _liability_summary_problems(
+    text: Any,
+    commercial: dict[str, Any],
+    *,
+    require_general: bool,
+    require_total: bool,
+    require_same_damage: bool,
+    require_exceptions: bool = False,
+) -> list[str]:
+    """Check one derived liability summary against the structured commercial parameters."""
+    liability = commercial.get("liability") or {}
+    general = float(liability.get("general_cap_usd") or 0.0)
+    increased = float(liability.get("increased_aggregate_cap_usd") or 0.0)
+    total = float(liability.get("total_limited_liability_cap_usd") or 0.0)
+    problems: list[str] = []
+    if require_general and not _has_amount(text, general):
+        problems.append(f"the fixed general cap of USD {general:,.0f}")
+    if not _has_amount(text, increased):
+        problems.append(f"the combined increased aggregate cap of USD {increased:,.0f}")
+    if require_total and not _has_amount(text, total):
+        problems.append(f"the total limited liability ceiling of USD {total:,.0f}")
+    if not _has_liability_summary_categories(text):
+        problems.append("data-protection, intellectual-property and confidentiality categories")
+    if not _any(NON_ADDITIVE_PATTERNS, text):
+        problems.append("the non-additive/combined character of the caps")
+    if require_same_damage and not _any(SAME_DAMAGE_PATTERNS, text):
+        problems.append("the rule that the same damage is recovered only once")
+    if require_exceptions and not (
+        _any((r"clause\s+9\.4",), text)
+        or sum(1 for patterns in EXCEPTION_PATTERNS.values() if _any(patterns, text)) >= 3
+    ):
+        problems.append("the Clause 9.4 exceptions (or a reference to them)")
+    if _any(UNCAPPED_CATEGORY_PATTERNS, text):
+        problems.append("an uncapped/outside-the-cap statement for the three capped categories")
+    if _additive_assertion(text):
+        problems.append("an additive USD 1,440,000 total")
+    for segment in _segments(text):
+        if not _has_liability_summary_categories(segment):
+            continue
+        if not _any((r"\bcap|capped|ceiling|aggregate",), segment):
+            continue
+        if _any(NEGATION_PATTERNS, segment):
+            continue
+        disallowed = sorted(
+            {
+                value
+                for value in _numbers(segment)
+                if value >= 1000
+                and value not in {general, increased, total, 1_440_000.0}
+            }
+        )
+        if disallowed:
+            problems.append(
+                "an unapproved liability cap amount "
+                + ", ".join(f"USD {value:,.0f}" for value in disallowed)
+            )
+    return problems
+
+
+def _derived_liability_summary_findings(
+    document: dict[str, Any], commercial: dict[str, Any]
+) -> list[dict[str, str]]:
+    """Check the structured and narrative fields derived from the commercial record.
+
+    Revision 3 failed because the free-text ``intellectual_property`` summary contradicted
+    Clause 9 / Clause 14.5 / Schedule 2 while every clause-level check passed.  These checks
+    cover the other derived text in the same document, so a contradiction is caught before any
+    Critic call rather than by the Critic.
+    """
+    findings: list[dict[str, str]] = []
+    reminder = (
+        "Synchronise this field from the approved structured commercial parameters and render "
+        "it again; do not hand-edit one summary."
+    )
+
+    def add(location: str, description: str) -> None:
+        findings.append(
+            {"location": location, "description": description, "remediation": reminder}
+        )
+
+    intellectual_property = str(document.get("intellectual_property") or "")
+    has_ip_liability_summary = bool(
+        APPROVED_IP_LIABILITY_STATEMENT in intellectual_property
+        or re.search(
+            r"(?im)^\s*liability[^\n]*(?:intellectual[- ]property|infringement)?[^\n]*"
+            r"(?:cap|limitation)",
+            intellectual_property,
+        )
+        or any(
+            re.search(r"intellectual[- ]property", part, flags=re.IGNORECASE)
+            and re.search(r"\bcap|liability", part, flags=re.IGNORECASE)
+            and re.search(r"outside|no separate|uncapped|excluded", part, flags=re.IGNORECASE)
+            for part in re.split(r"\n\s*\n", intellectual_property)
+        )
+    )
+    if has_ip_liability_summary:
+        problems = _liability_summary_problems(
+            intellectual_property,
+            commercial,
+            require_general=False,
+            require_total=False,
+            require_same_damage=True,
+            require_exceptions=True,
+        )
+        if APPROVED_IP_LIABILITY_STATEMENT not in intellectual_property:
+            problems.insert(
+                0,
+                "the owner-approved exact IP liability statement required by B7/Phase 5.14B",
+            )
+        if problems:
+            add(
+                "intellectual_property",
+                "The structured intellectual-property summary does not match the commercial "
+                "record: " + "; ".join(dict.fromkeys(problems)) + ".",
+            )
+
+    executive_summary = str(document.get("executive_summary") or "")
+    liability_bullet = next(
+        (
+            line.strip()
+            for line in executive_summary.splitlines()
+            if re.match(r"^\s*-?\s*Liability\s*:", line, flags=re.IGNORECASE)
+        ),
+        "",
+    )
+    if liability_bullet:
+        problems = _liability_summary_problems(
+            liability_bullet,
+            commercial,
+            require_general=True,
+            require_total=True,
+            require_same_damage=True,
+        )
+        if problems:
+            add(
+                "executive_summary",
+                "The executive-summary liability bullet contradicts the commercial record: "
+                + "; ".join(dict.fromkeys(problems))
+                + ".",
+            )
+
+    for index, note in enumerate(document.get("compliance_notes") or []):
+        text = str(note or "")
+        if not re.search(
+            r"(?:USD\s*)?(?:480,?000|960,?000)|general liability cap|combined increased "
+            r"aggregate cap",
+            text,
+            flags=re.IGNORECASE,
+        ):
+            continue
+        problems = _liability_summary_problems(
+            text,
+            commercial,
+            require_general=True,
+            require_total=True,
+            require_same_damage=False,
+        )
+        if problems:
+            add(
+                f"compliance_notes[{index}]",
+                "A compliance note contradicts the commercial record: "
+                + "; ".join(dict.fromkeys(problems))
+                + ".",
+            )
+
+    clause14 = next(
+        (
+            str(clause.get("body") or "")
+            for clause in document.get("clauses") or []
+            if str(clause.get("number")) == "14"
+        ),
+        "",
+    )
+    clause_14_5 = next(
+        (
+            part.strip()
+            for part in re.split(r"\n\s*\n", clause14)
+            if part.strip().startswith("14.5")
+        ),
+        "",
+    )
+    if clause_14_5:
+        contradictions = _liability_summary_problems(
+            clause_14_5,
+            commercial,
+            require_general=False,
+            require_total=False,
+            require_same_damage=False,
+        )
+        # Clause 14.5 is a cross-reference, not a full restatement.  It is acceptable for it
+        # not to repeat the caps, but it must point at Clause 9 and must not contradict it.
+        contradictions = [
+            item
+            for item in contradictions
+            if item
+            not in {
+                f"the combined increased aggregate cap of USD {float((commercial.get('liability') or {}).get('increased_aggregate_cap_usd') or 0.0):,.0f}",
+                "data-protection, intellectual-property and confidentiality categories",
+                "the non-additive/combined character of the caps",
+            }
+        ]
+        if not re.search(r"clause\s+9(?:\.2)?|usd\s*960,?000", clause_14_5, flags=re.IGNORECASE):
+            contradictions.append("a reference to Clause 9.2 or the combined USD 960,000 cap")
+        if contradictions:
+            add(
+                "14.5",
+                "Clause 14.5 contradicts the commercial record: "
+                + "; ".join(dict.fromkeys(contradictions))
+                + ".",
             )
     return findings
 
@@ -886,10 +1153,28 @@ def _schedule_2_findings(
     ]
     if "termination_reconciliation" not in schedule2:
         mismatches.append("final-reconciliation rule")
-    if "liability_increased_aggregate_categories" not in schedule2:
+    if (
+        "liability_increased_aggregate_categories" not in schedule2
+        or {
+            str(item)
+            for item in schedule2.get("liability_increased_aggregate_categories") or []
+        }
+        != set(liability.get("increased_aggregate_categories") or [])
+    ):
         mismatches.append("increased-cap categories")
-    if "liability_exception_heads" not in schedule2:
+    if (
+        "liability_exception_heads" not in schedule2
+        or {
+            str(item) for item in schedule2.get("liability_exception_heads") or []
+        }
+        != set(liability.get("excluded_heads") or [])
+    ):
         mismatches.append("liability exceptions")
+    basis = _lower(schedule2.get("liability_cap_basis"))
+    if "not additive" not in basis and "non-additive" not in basis:
+        mismatches.append("non-additive cap basis")
+    if _additive_assertion(str(schedule2.get("liability_cap_basis") or "")):
+        mismatches.append("additive USD 1,440,000 cap basis")
     if mismatches:
         return [
             {
@@ -1067,6 +1352,8 @@ def consistency_findings(
     findings = _b2_b4_text_findings(clauses, commercial)
     if _new_owner_decision_record(commercial):
         findings.extend(_liability_text_findings(clauses, commercial))
+        if (commercial.get("liability") or {}).get("intellectual_property_liability_statement"):
+            findings.extend(_derived_liability_summary_findings(document, commercial))
         findings.extend(_termination_text_findings(clauses, commercial))
         findings.extend(_retention_text_findings(clauses))
         findings.extend(_severity_text_findings(clauses))

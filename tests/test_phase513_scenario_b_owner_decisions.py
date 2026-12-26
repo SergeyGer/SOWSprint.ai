@@ -36,17 +36,22 @@ def _reconcile(**overrides):
 
 def test_commercial_record_is_versioned_and_keeps_the_prior_history() -> None:
     commercial = _commercial()
-    assert commercial["commercial_record_version"] == "5.13A-2"
-    assert commercial["previous_commercial_record_version"] == "5.12B-1"
+    assert commercial["commercial_record_version"] == "5.14B-1"
+    assert commercial["previous_commercial_record_version"] == "5.13A-2"
     assert commercial["previous_commercial_record_file"] == (
-        "archive/commercial-terms-v5.12B-1.json"
+        "archive/commercial-terms-v5.13A-2.json"
     )
-    archived_path = sb.scenario_b_dir() / "archive" / "commercial-terms-v5.12B-1.json"
+    archived_path = sb.scenario_b_dir() / "archive" / "commercial-terms-v5.13A-2.json"
     assert archived_path.is_file()
     archived = sb._read_json(archived_path.parent, archived_path.name)
-    assert "commercial_record_version" not in archived
+    assert archived["commercial_record_version"] == "5.13A-2"
     assert archived["liability"]["general_cap_usd"] == 480000.0
-    assert "increased_aggregate_cap_usd" not in archived["liability"]
+    assert "increased_aggregate_cap_usd" in archived["liability"]
+    assert "intellectual_property_liability_statement" not in archived["liability"]
+    older_path = sb.scenario_b_dir() / "archive" / "commercial-terms-v5.12B-1.json"
+    older = sb._read_json(older_path.parent, older_path.name)
+    assert "commercial_record_version" not in older
+    assert "increased_aggregate_cap_usd" not in older["liability"]
     assert rules.validate_commercial_record(commercial) == []
     assert sb.validate_commercial_terms(commercial, sb.load_scenario_b()["blueprint"]["blueprint"]) == []
 

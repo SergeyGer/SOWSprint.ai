@@ -37,8 +37,9 @@ Scenario A artifacts.
 | --- | --- |
 | `business-brief.json` | Fully specified requirements, scope, constraints, metrics, risks, and compliance flags. |
 | `technical-blueprint.json` | Fixed Blueprint (`SOWB-BLUEPRINT-001` v1.0.0) with 4 milestones, 13 stories, 73 points, 16 weeks, AC, dependencies, NFRs, DoD, and SHA-256. |
-| `commercial-terms.json` | Active versioned commercial-requirements record (`5.13A-2`) with B7–B9 structured parameters, six payments / 100%, payment triggers, pro-rata and final reconciliation, liability caps, 90-day warranty, German law and Berlin jurisdiction. |
+| `commercial-terms.json` | Active versioned commercial-requirements record (`5.14B-1`) with B7–B9 structured parameters, the approved exact IP liability summary, six payments / 100%, payment triggers, pro-rata and final reconciliation, liability caps, 90-day warranty, German law and Berlin jurisdiction. |
 | `archive/commercial-terms-v5.12B-1.json` | Immutable prior commercial-requirements snapshot preserved for history and the Revision 2 recompute. |
+| `archive/commercial-terms-v5.13A-2.json` | Immutable `5.13A-2` snapshot that introduced B7–B9; it is the exact input used to build and audit the saved live Revision 3. |
 | `archive/semantic-support-matrix-v5.12B-1.json` | Immutable prior semantic-support snapshot used for the saved-parameter recompute. |
 | `synthetic-evidence-sources.json` | Manifest of 15 synthetic sources (five confirmation sources, nine prior evidence-only support sources and the synthetic Clause 7 variation record) with file paths, SHA-256 values, 33 chunk ids, and explicit non-real flags. |
 | `synthetic-confirmations.json` | DPO, Compliance Lead, Works Council, liability-cap, and legal-review confirmations marked unusable as real opinions/approvals. |
@@ -57,7 +58,11 @@ Related implementation and tests:
 - `src/sowsprint/review/scenario_b.py` — validation, mock audit, Candidate Acceptance example,
   PDF/commercial checks, dry-run plan guardrails, and exact-revision approval demo.
 - `src/sowsprint/review/scenario_b_rules.py` — B7–B9 structured commercial rules,
-  equivalence-aware text-to-parameter checks, and the B8 reconciliation calculator.
+  equivalence-aware text-to-parameter checks, derived-text consistency checks, and the B8
+  reconciliation calculator.
+- `src/sowsprint/review/scenario_b_commercial_sync.py` — renders the derived liability fields
+  (IP summary, executive summary, compliance notes, Clause 9, Clause 14.5, Schedule 2) from
+  the single structured commercial record.
 - `src/sowsprint/review/scenario_b_upgrade.py` — read-only saved-Revision-2 loader and
   deterministic Revision 3 candidate builder (`build_scenario_b_revision_3_candidate`).
 - `scripts/scenario_b_build.py` — writes the generated fixtures under this folder.
@@ -118,3 +123,11 @@ Revision 2 offline (`docs/fin-509/phase5.13b-rules-recompute.json`) and writes a
 should run a fresh full Critic audit of that candidate; no Legal call is needed for the
 deterministic assembly. The historical `scripts/phase512b_resume.py` path must not be rerun
 because it targets the Phase 5.12 result files.
+
+## Phase 5.14B Revision 4
+
+Phase 5.14B records the owner-approved exact IP liability summary in commercial record
+`5.14B-1` and renders every derived liability text field from that structured record. The
+Revision 3 candidate (rejected) remains immutable; Revision 4 is built deterministically from
+it by `scripts/phase514b_build.py` and differs only in `intellectual_property` plus the
+revision/generated-at metadata. The B7–B9 decisions are unchanged.

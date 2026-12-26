@@ -1,0 +1,71 @@
+{
+  "attempt": 3,
+  "audit_entry_id": "0005-freeze-audit-462a27e9677a3d32",
+  "audit_id": "audit-462a27e9677a3d32",
+  "blueprint_sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+  "cost_guard": {
+    "input_tokens_estimate": 32739,
+    "max_output_tokens": 12000,
+    "model": "gpt-6.1-terra",
+    "phase514_authorisation_cap_usd": 3.0,
+    "phase514_authorisation_remaining_before_usd": 3.0,
+    "phase_remaining_before_usd": 3.918795,
+    "worst_case_usd": 0.201848
+  },
+  "created_at_utc": "2026-12-26T09:30:28.392286+00:00",
+  "critic_request_sha256": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+  "evidence_block_sha256": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+  "files": {
+    "blueprint.json": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+    "clarification-closures.json": "6a236ecbc9149b173fdef3050b6e6d3ddce2247952b95b71e16a5d8ed0a93b5f",
+    "critic-request.json": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+    "evidence-block.txt": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+    "input-document.json": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+    "input-pdf.pdf": "383e09a84093dc07cffb91c71816fee2334f4fe72e3c166fddeaf281d20ea7df",
+    "owner-approved-ip-text.json": "aeb7f7eed1bf3681e1e14ec33f9fa92fcc2d5fc330bca0c2556ce7b695fd6716",
+    "revision-3-to-4-diff.json": "cfea49f196f7b405a911ec1eb5646ef145bde4d208cdaad7ea2c8641355686aa",
+    "template-rules.json": "b85fcf53790035278a73ef784b5f9993ee8ab6bf2169fd87f45ba7341433fea5"
+  },
+  "identifiers": {
+    "audit_id": "audit-462a27e9677a3d32",
+    "document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+    "input_pdf_sha256": "383e09a84093dc07cffb91c71816fee2334f4fe72e3c166fddeaf281d20ea7df",
+    "model": "gpt-6.1-terra",
+    "provider": "openai",
+    "revision": 4,
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase514-live-001",
+    "snapshot_hash": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12"
+  },
+  "immutable": true,
+  "input_document_sha256": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+  "provenance": {
+    "clarification_closures_sha256": "6a236ecbc9149b173fdef3050b6e6d3ddce2247952b95b71e16a5d8ed0a93b5f",
+    "critic_prompt_sha256": "f29efd2a46ccf85134469bbf8653abfa554d300635cbc47b40f7988d689237d0",
+    "external_writes": 0,
+    "legal_calls": 0,
+    "no_expected_verdict": true,
+    "no_reference_sow": true,
+    "open_clarifications": 0,
+    "owner_approved_ip_text_sha256": "aeb7f7eed1bf3681e1e14ec33f9fa92fcc2d5fc330bca0c2556ce7b695fd6716",
+    "parent": {
+      "audit_entry_id": "0004-audit-5180ab6de428e31b",
+      "audit_id": "audit-5180ab6de428e31b",
+      "document_sha256": "f8e1bae4a21483f28a37bc4c334009ade60acf374ca37d4e6b4d230a677e35f7",
+      "input_document_sha256": "8d3614f013cb2a30b5d24d32c550c9ea8c8db46a4cfbc8b192a91918cb7c1aef",
+      "snapshot_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+      "store_revision_3_audit_id": "audit-5180ab6de428e31b",
+      "store_revision_3_snapshot_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756"
+    },
+    "phase": "5.14D",
+    "phase514_authorisation_cap_usd": 3.0,
+    "purpose": "freeze exact inputs and request before the single authorised paid call",
+    "repairs": 0,
+    "revision_3_to_4_diff_sha256": "cfea49f196f7b405a911ec1eb5646ef145bde4d208cdaad7ea2c8641355686aa"
+  },
+  "record_type": "input_freeze",
+  "revision_number": 4,
+  "run_id": "run-scenario-b-live-001",
+  "sequence": 5,
+  "snapshot_digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12"
+}

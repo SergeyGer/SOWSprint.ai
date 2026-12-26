@@ -65,11 +65,23 @@ def evaluate_candidate(
                 outcome.status == REQUIRES_CLARIFICATION and not outcome.matched_key
             )
 
+        # The candidate findings are the actual findings under classification.  Count each
+        # candidate finding exactly once, either as persisting (matched to the parent) or new.
+        # The reverse pass can add an "uncertain possible re-description" outcome for a parent
+        # finding; that entry is not a candidate finding and must not also be reported as
+        # persisting while its candidate counterpart is reported as new (Phase 5.14C dedupe).
+        current_outcomes = outcomes[: len(candidate)]
+        candidate_keys = {finding_key(item) for item in candidate}
         removed = tuple(sorted({finding_key(o.finding) for o in outcomes if o.status == RESOLVED}))
         persisting = tuple(sorted({
-            finding_key(o.finding) for o in outcomes if o.status not in (RESOLVED, NEW, REINTRODUCED) and o.matched_key
-        }))
-        new_findings = tuple(sorted({finding_key(o.finding) for o in outcomes if _is_new(o)}))
+            finding_key(o.finding) for o in current_outcomes
+            if o.matched_key and not _is_new(o)
+        } & candidate_keys))
+        new_findings = tuple(sorted({
+            finding_key(o.finding) for o in current_outcomes if _is_new(o)
+        } & candidate_keys))
+        if set(persisting) & set(new_findings):  # defensive: classification must be unique
+            raise RuntimeError("a finding was classified as both persisting and new")
         parent_by_key = {finding_key(f): f for f in parent}
         escalated = {
             finding_key(o.finding) for o in outcomes

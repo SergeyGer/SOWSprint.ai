@@ -1,0 +1,129 @@
+{
+  "audit_trail": {
+    "audit_entry_ids": [
+      "0001-audit-18f09d8a59c1638e",
+      "0002-audit-d08d8040e4a26621",
+      "0003-freeze-audit-5180ab6de428e31b",
+      "0004-audit-5180ab6de428e31b",
+      "0005-freeze-audit-462a27e9677a3d32",
+      "0006-audit-462a27e9677a3d32"
+    ],
+    "checked_files": 55,
+    "errors": [],
+    "ok": true,
+    "records": 6
+  },
+  "full_suite": {
+    "command": ".venv/bin/python -m pytest tests/ -o addopts=\"\" -q",
+    "exit_code": 0,
+    "isolation": "tests/conftest.py temporary stores + SQLite write guard",
+    "log_path": "docs/fin-509/phase5.14-full-suite.txt",
+    "log_sha256": "e1777631f5c6490f8fec95b51b5c40f604413136c284b4810feae908ef34a508",
+    "summary": "1952 passed, 36 skipped, 1 warning in 250.75s"
+  },
+  "generated_at_utc": "2026-12-26T09:37:54.723191+00:00",
+  "live_result_expected": {
+    "audit_trail_entry_id": "0006-audit-462a27e9677a3d32",
+    "final_success": false,
+    "five_statuses": {
+      "audit_execution_status": "PASS",
+      "candidate_acceptance_status": "ACCEPTED",
+      "document_quality_status": "FAIL",
+      "human_approval_status": "NOT_REQUESTED",
+      "publication_eligibility": "NOT_ELIGIBLE"
+    },
+    "revision": {
+      "audit_id": "audit-462a27e9677a3d32",
+      "document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+      "number": 4,
+      "parent_audit_id": "audit-5180ab6de428e31b",
+      "parent_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+      "parent_number": 3,
+      "reason": "removed 1 specific defect(s); no new blockers",
+      "snapshot_digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+      "status": "rejected"
+    },
+    "status": "rejected"
+  },
+  "note": "The pre-call baseline (captured before the single paid audit) and the after-suite check both pass; the full suite only used temporary isolated stores.",
+  "phase": "5.14F",
+  "protected_baseline_check_after_full_suite": {
+    "audit_trail_ok": true,
+    "budget_attempts_preserved": true,
+    "errors": [],
+    "ok": true,
+    "protected_files_checked": 145
+  },
+  "protected_baseline_check_before_call": {
+    "errors": [],
+    "ok": true
+  },
+  "scenario_b_store_current": {
+    "budget_attempt_count": 4,
+    "budget_remaining_usd": 3.876975,
+    "budget_spent_usd": 1.123025,
+    "clarification_open_count": 2,
+    "clarification_open_ids": [
+      "clar-27044a5c96ee520f",
+      "clar-973239f3b694b20c"
+    ],
+    "clarification_rows": {
+      "clar-0a9e8c33df3a3d3a": "f0441d36129d357714d7163e8d60785f3e5efe11ebb93f7265be54f03ca0517d",
+      "clar-1d7b82796dc99df0": "7116b80c19dce015bb73c01d005461de6b74f045bd575a0431f720eea9014b4f",
+      "clar-27044a5c96ee520f": "610ea5402d62eed7beeddd2f1a985bb20d27ddcbec3e678bd0e6f563fe018a0d",
+      "clar-6f79f88e3d6cff7f": "7176be9f52d32220bb60a33879dc55c2f95119577ff34cd18bdadcbb530ebbbe",
+      "clar-72bf433070f21ce2": "83f1552c3e3bd7231edc4a5bbaf0789de1f44cd7f959f5b6e84046489919cba8",
+      "clar-82eaaedfe3a0552c": "f383ea587fb1e953c013cc0e7fe1a25beceffecdbd9f26252a23c5bbd5264838",
+      "clar-973239f3b694b20c": "6f692ded558e021f62fa26ff0624df8122d84b69c5270226cd687f74384fb588"
+    },
+    "cost_usd": 1.123025,
+    "current_version": 4,
+    "revisions": {
+      "1": {
+        "audit_id": "audit-18f09d8a59c1638e",
+        "document_sha256": "88b49c6b130a676817f72b76cefb53d075c12e687da375051d8e12fc1de44c02",
+        "parent_digest": "",
+        "parent_number": 0,
+        "snapshot_hash": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+        "status": "audited"
+      },
+      "2": {
+        "audit_id": "audit-d08d8040e4a26621",
+        "document_sha256": "a74c1ebb3ac15dad491ce5a1c8ec0bcbea52638f0d7d1b74717550bcb982bcb7",
+        "parent_digest": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+        "parent_number": 1,
+        "snapshot_hash": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+        "status": "rejected"
+      },
+      "3": {
+        "audit_id": "audit-5180ab6de428e31b",
+        "document_sha256": "f8e1bae4a21483f28a37bc4c334009ade60acf374ca37d4e6b4d230a677e35f7",
+        "parent_digest": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+        "parent_number": 2,
+        "snapshot_hash": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+        "status": "rejected"
+      },
+      "4": {
+        "audit_id": "audit-462a27e9677a3d32",
+        "document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+        "parent_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+        "parent_number": 3,
+        "snapshot_hash": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+        "status": "rejected"
+      }
+    },
+    "run_status": "failed",
+    "total_approved_remaining_usd": 9.117578,
+    "total_approved_spent_usd": 14.882422
+  },
+  "working_store_baseline_hashes": {
+    "data/clarifications.db": "991c5c7783bc90faa167e51579620dc28284fca0360ecc01bba779ab6a9b79e2",
+    "data/runs.db": "6caa6ef97511c2b85ae97805c77d26530a14039b2e97936e23f1a1a4411ee6c6"
+  },
+  "working_store_file_sha256_current": {
+    "data/clarifications.db": "991c5c7783bc90faa167e51579620dc28284fca0360ecc01bba779ab6a9b79e2",
+    "data/runs.db": "6caa6ef97511c2b85ae97805c77d26530a14039b2e97936e23f1a1a4411ee6c6",
+    "data/scenario_b_live/clarifications.db": "43a547d2c8028d110fc70fe9f0c8ff33990dcc214a2f552329d82ac307bdeeb9",
+    "data/scenario_b_live/runs.db": "0b00921aef385394dcd5f70e0f6d0da4abda6868eefa89dab72e88de5ce9d242"
+  }
+}

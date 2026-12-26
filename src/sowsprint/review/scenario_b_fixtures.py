@@ -858,9 +858,9 @@ def _commercial_terms() -> dict[str, Any]:
     ]
     return {
         "scenario_id": SCENARIO_ID,
-        "commercial_record_version": "5.13A-2",
-        "previous_commercial_record_version": "5.12B-1",
-        "previous_commercial_record_file": "archive/commercial-terms-v5.12B-1.json",
+        "commercial_record_version": "5.14B-1",
+        "previous_commercial_record_version": "5.13A-2",
+        "previous_commercial_record_file": "archive/commercial-terms-v5.13A-2.json",
         "owner_decision_record": "docs/fin-509/phase5.13a-owner-decisions.json",
         "synthetic": True,
         "label": (
@@ -953,6 +953,13 @@ def _commercial_terms() -> dict[str, Any]:
                 "Fixed general cap of USD 480,000 and one combined increased aggregate cap of "
                 "USD 960,000, recorded in synthetic confirmation CONF-B-LIABILITY-CAP and "
                 "synthetic variation SYN-COMMERCIAL-VARIATION-01. The caps are not additive."
+            ),
+            "intellectual_property_liability_statement": (
+                "Liability for intellectual-property infringement is subject to the combined, "
+                "non-additive aggregate liability cap of USD 960,000 applicable to "
+                "data-protection breaches, intellectual-property infringement and "
+                "confidentiality breaches, subject to the exceptions set out in Clause 9.4. "
+                "The same damage shall not be recovered more than once."
             ),
             "excluded_heads": [
                 "gross negligence",

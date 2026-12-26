@@ -115,12 +115,15 @@ RAW_SCRIPTED_JUDGE_SCORE = 0.95
 SCENARIO_B_CONSISTENCY_CHECKS = [
     "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased "
     "aggregate, non-additive total, no fees-based formula",
+    "derived liability text synchronised from the same structured record: intellectual_property, "
+    "executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
     "structured B8 P1 earning conditions and final termination reconciliation",
     "structured B9 retention periods, Severity 1 classification and precedence ranking",
     "no monetary service credits and no separate monthly run fee",
     "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
     "intermediate milestone acceptance starts neither period",
     "final payment bound to Final Acceptance without circularity",
+    "rendered PDF contains the synchronised text and both schedules",
 ]
 
 _FIXTURE_FILES = {
