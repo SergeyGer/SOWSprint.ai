@@ -175,10 +175,10 @@
       "id": "REQ-B-06",
       "type": "functional",
       "priority": "Must",
-      "statement": "Deliver an acceptance pack, cutover plan, 30-day hypercare plan, and 90-day warranty process with a clear TEST ONLY notice.",
+      "statement": "Deliver an acceptance pack, cutover plan, 30-calendar-day hypercare plan, and 90-calendar-day warranty process with a clear TEST ONLY notice.",
       "acceptance_criteria": [
         "The acceptance pack contains test results, open risks, and synthetic confirmation statuses.",
-        "Hypercare starts on the Acceptance Date and the 90-day warranty is documented.",
+        "Final Acceptance is the sole start point for the 30-calendar-day hypercare and the 90-calendar-day warranty, and the warranty is documented.",
         "The pack states that no real approval or external write has occurred."
       ],
       "mapped_stories": [
@@ -190,7 +190,7 @@
   "open_questions": [],
   "clarification_rounds": 0,
   "pre_fixed_blueprint_id": "SOWB-BLUEPRINT-001",
-  "pre_fixed_blueprint_version": "1.0.0",
+  "pre_fixed_blueprint_version": "1.1.0",
   "commercial_terms_file": "commercial-terms.json",
   "evidence_manifest_file": "synthetic-evidence-sources.json"
 }

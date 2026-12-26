@@ -1,0 +1,520 @@
+{
+  "id": "SOWB-BLUEPRINT-001",
+  "version": "1.0.0",
+  "status": "FIXED_BASELINE",
+  "synthetic": true,
+  "label": "SYNTHETIC TEST FIXTURE — FIXED SCENARIO B TECHNICAL BLUEPRINT; NOT A REAL CLIENT APPROVAL",
+  "approval_note": "This fixed baseline is a synthetic scenario input, not a real client sign-off.",
+  "hash_algorithm": "SHA-256 over canonical JSON of this fixture excluding the sha256 field",
+  "blueprint": {
+    "solution_overview": "A synthetic modular case-management platform for an offline positive workflow. It demonstrates intake, assignment, SLA clocks, template versioning, evidence-linked PDF generation, and a TEST ONLY integration plan; it uses no real customer data and performs no live writes.",
+    "architecture_style": "Modular service-oriented application with event-driven workers, deployed to a synthetic test environment.",
+    "tech_stack": [
+      {
+        "layer": "frontend",
+        "technology": "React 19 + TypeScript",
+        "rationale": "Component-level synthetic UI tests and typed contracts.",
+        "alternatives_considered": [
+          "Vue 3",
+          "SvelteKit"
+        ]
+      },
+      {
+        "layer": "backend",
+        "technology": "Python 3.12 + FastAPI",
+        "rationale": "Clean schema validation and deterministic test tooling.",
+        "alternatives_considered": [
+          "Node.js NestJS",
+          "Django"
+        ]
+      },
+      {
+        "layer": "data",
+        "technology": "PostgreSQL 16",
+        "rationale": "Transactional synthetic cases, audit events, and document metadata.",
+        "alternatives_considered": [
+          "MySQL 8",
+          "SQLite"
+        ]
+      },
+      {
+        "layer": "async",
+        "technology": "Celery workers on Redis",
+        "rationale": "SLA timers and document-rendering jobs in the synthetic profile.",
+        "alternatives_considered": [
+          "Temporal",
+          "Dramatiq"
+        ]
+      },
+      {
+        "layer": "documents",
+        "technology": "ReportLab synthetic PDF pipeline",
+        "rationale": "Offline PDF generation with deterministic consistency checks.",
+        "alternatives_considered": [
+          "WeasyPrint",
+          "LaTeX"
+        ]
+      },
+      {
+        "layer": "observability",
+        "technology": "Structured logs + synthetic trace ids",
+        "rationale": "Correlates every synthetic action without external telemetry.",
+        "alternatives_considered": [
+          "Hosted APM"
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "name": "M1 Foundation and Discovery",
+        "objective": "Establish the synthetic test stack, identity baseline, audit-event backbone, and delivery governance.",
+        "duration_weeks": 3,
+        "epics": [
+          {
+            "key": "SOWB-E1",
+            "name": "Platform Foundation",
+            "objective": "Secure, observable, reproducible foundation for the demo.",
+            "stories": [
+              {
+                "key": "SOWB-1",
+                "title": "Identity and SSO baseline",
+                "as_a": "synthetic operations administrator",
+                "i_want": "single sign-on and role-based access for test users",
+                "so_that": "only authorised synthetic personas can access test case data",
+                "acceptance_criteria": [
+                  {
+                    "given": "synthetic test users",
+                    "when": "they sign in through the synthetic identity provider",
+                    "then": "role-based access is enforced and audited"
+                  },
+                  {
+                    "given": "an unauthenticated request",
+                    "when": "it reaches a protected endpoint",
+                    "then": "access is denied and logged"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "Highest",
+                "labels": [
+                  "foundation",
+                  "identity"
+                ],
+                "depends_on": []
+              },
+              {
+                "key": "SOWB-2",
+                "title": "Audit event backbone",
+                "as_a": "synthetic compliance lead",
+                "i_want": "an immutable audit trail",
+                "so_that": "test evidence can be reconstructed in order",
+                "acceptance_criteria": [
+                  {
+                    "given": "a synthetic case or document action",
+                    "when": "it succeeds or fails",
+                    "then": "an immutable audit event records actor, time, and target"
+                  },
+                  {
+                    "given": "audit events are searched by synthetic case",
+                    "when": "the query is executed",
+                    "then": "all related events are returned in order"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "foundation",
+                  "audit"
+                ],
+                "depends_on": [
+                  "SOWB-1"
+                ]
+              },
+              {
+                "key": "SOWB-3",
+                "title": "Test environment and CI baseline",
+                "as_a": "synthetic delivery lead",
+                "i_want": "a reproducible offline test environment",
+                "so_that": "the demo can be validated without external writes",
+                "acceptance_criteria": [
+                  {
+                    "given": "the repository",
+                    "when": "CI runs",
+                    "then": "lint, unit tests, and synthetic smoke checks execute without live credentials"
+                  },
+                  {
+                    "given": "the test environment",
+                    "when": "it is provisioned",
+                    "then": "it is labelled TEST ONLY and contains no production data"
+                  }
+                ],
+                "story_points": 3,
+                "priority": "High",
+                "labels": [
+                  "foundation",
+                  "ci"
+                ],
+                "depends_on": [
+                  "SOWB-1"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "M2 Core Case Management",
+        "objective": "Deliver synthetic case intake, assignment, and SLA handling.",
+        "duration_weeks": 4,
+        "epics": [
+          {
+            "key": "SOWB-E2",
+            "name": "Case Lifecycle",
+            "objective": "Deterministic lifecycle for synthetic customer operations.",
+            "stories": [
+              {
+                "key": "SOWB-4",
+                "title": "Case intake and validation",
+                "as_a": "synthetic case worker",
+                "i_want": "to submit and validate synthetic cases",
+                "so_that": "only complete cases enter the workflow",
+                "acceptance_criteria": [
+                  {
+                    "given": "a synthetic case payload",
+                    "when": "required fields are valid",
+                    "then": "a case is created with a generated id and status New"
+                  },
+                  {
+                    "given": "a synthetic case payload with missing required fields",
+                    "when": "it is submitted",
+                    "then": "clear errors are returned and no case is created"
+                  }
+                ],
+                "story_points": 8,
+                "priority": "Highest",
+                "labels": [
+                  "case",
+                  "validation"
+                ],
+                "depends_on": [
+                  "SOWB-2"
+                ]
+              },
+              {
+                "key": "SOWB-5",
+                "title": "Assignment workflow",
+                "as_a": "synthetic delivery lead",
+                "i_want": "to assign an eligible synthetic case worker",
+                "so_that": "work is owned and auditable",
+                "acceptance_criteria": [
+                  {
+                    "given": "an unassigned synthetic case",
+                    "when": "it is assigned to an eligible test user",
+                    "then": "status becomes Assigned and an audit event is recorded"
+                  },
+                  {
+                    "given": "an ineligible synthetic user",
+                    "when": "assignment is attempted",
+                    "then": "the assignment is rejected"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "case",
+                  "assignment"
+                ],
+                "depends_on": [
+                  "SOWB-4"
+                ]
+              },
+              {
+                "key": "SOWB-6",
+                "title": "SLA clock and alerts",
+                "as_a": "synthetic case worker",
+                "i_want": "deterministic SLA clocks and alerts",
+                "so_that": "synthetic deadlines are transparent",
+                "acceptance_criteria": [
+                  {
+                    "given": "an active synthetic case",
+                    "when": "its synthetic due date is reached",
+                    "then": "an alert is raised with the case id"
+                  },
+                  {
+                    "given": "a customer dependency pauses a synthetic case",
+                    "when": "the dependency is resolved",
+                    "then": "the SLA clock resumes with the configured calendar"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "case",
+                  "sla"
+                ],
+                "depends_on": [
+                  "SOWB-4",
+                  "SOWB-5"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "M3 Document Automation and Integrations",
+        "objective": "Deliver template versioning, evidence-linked PDF output, and a TEST ONLY Jira/Notion payload adapter.",
+        "duration_weeks": 5,
+        "epics": [
+          {
+            "key": "SOWB-E3",
+            "name": "Document Automation",
+            "objective": "Controlled synthetic documents and integration payloads.",
+            "stories": [
+              {
+                "key": "SOWB-7",
+                "title": "Template versioning",
+                "as_a": "synthetic compliance lead",
+                "i_want": "immutable approved template versions",
+                "so_that": "documents always reference a known template",
+                "acceptance_criteria": [
+                  {
+                    "given": "an approved synthetic template",
+                    "when": "a newer version is published",
+                    "then": "new documents use the new version and existing documents keep the original"
+                  },
+                  {
+                    "given": "a template version change",
+                    "when": "it is published",
+                    "then": "the new version is audited"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "document",
+                  "versioning"
+                ],
+                "depends_on": [
+                  "SOWB-4"
+                ]
+              },
+              {
+                "key": "SOWB-8",
+                "title": "Evidence-linked PDF generation",
+                "as_a": "synthetic case worker",
+                "i_want": "a PDF whose clauses and citations match the synthetic structure",
+                "so_that": "the demo proves deterministic document consistency",
+                "acceptance_criteria": [
+                  {
+                    "given": "a synthetic case with citations",
+                    "when": "its PDF is generated",
+                    "then": "every rendered clause, field, payment, and attached schedule appears"
+                  },
+                  {
+                    "given": "a synthetic citation",
+                    "when": "it is not present in the evidence manifest",
+                    "then": "generation fails with a clear error"
+                  }
+                ],
+                "story_points": 8,
+                "priority": "Highest",
+                "labels": [
+                  "document",
+                  "pdf"
+                ],
+                "depends_on": [
+                  "SOWB-2",
+                  "SOWB-7"
+                ]
+              },
+              {
+                "key": "SOWB-9",
+                "title": "Jira and Notion test-environment adapter",
+                "as_a": "synthetic delivery lead",
+                "i_want": "a dry-run payload plan for TEST ONLY Jira and Notion placeholders",
+                "so_that": "integration structure is validated without external writes",
+                "acceptance_criteria": [
+                  {
+                    "given": "a dry-run payload plan",
+                    "when": "it is validated in TEST ONLY mode",
+                    "then": "every call matches the tool schema and zero external writes occur"
+                  },
+                  {
+                    "given": "the adapter is asked to run live",
+                    "when": "the test-only guard is absent",
+                    "then": "the operation is refused"
+                  }
+                ],
+                "story_points": 8,
+                "priority": "High",
+                "labels": [
+                  "integration",
+                  "test-only"
+                ],
+                "depends_on": [
+                  "SOWB-3",
+                  "SOWB-7"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "M4 Compliance, Hardening and Acceptance",
+        "objective": "Complete synthetic compliance fixtures, hardening, cutover, hypercare, and the acceptance pack.",
+        "duration_weeks": 4,
+        "epics": [
+          {
+            "key": "SOWB-E4",
+            "name": "Production Readiness",
+            "objective": "Evidence-backed readiness under synthetic constraints.",
+            "stories": [
+              {
+                "key": "SOWB-10",
+                "title": "GDPR retention and data-minimisation controls",
+                "as_a": "synthetic DPO persona",
+                "i_want": "test-only retention and minimisation controls",
+                "so_that": "the synthetic processing record is coherent",
+                "acceptance_criteria": [
+                  {
+                    "given": "synthetic personal data",
+                    "when": "the test retention period elapses",
+                    "then": "data is purged or archived and an audit event is recorded"
+                  },
+                  {
+                    "given": "the synthetic processing record",
+                    "when": "it is reviewed",
+                    "then": "the data inventory matches the synthetic DPO fixture"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "compliance",
+                  "retention"
+                ],
+                "depends_on": [
+                  "SOWB-2"
+                ]
+              },
+              {
+                "key": "SOWB-11",
+                "title": "Works Council consultation record",
+                "as_a": "synthetic delivery lead",
+                "i_want": "a clearly labelled synthetic Works Council record",
+                "so_that": "the demo never claims a real consultation",
+                "acceptance_criteria": [
+                  {
+                    "given": "the synthetic consultation fixture",
+                    "when": "consultation status is checked",
+                    "then": "the record carries the synthetic marker and makes no real-approval claim"
+                  },
+                  {
+                    "given": "the consultation record",
+                    "when": "it is updated",
+                    "then": "its version and change are audited"
+                  }
+                ],
+                "story_points": 3,
+                "priority": "Medium",
+                "labels": [
+                  "compliance",
+                  "works-council"
+                ],
+                "depends_on": [
+                  "SOWB-10"
+                ]
+              },
+              {
+                "key": "SOWB-12",
+                "title": "Security and performance hardening",
+                "as_a": "synthetic delivery lead",
+                "i_want": "the synthetic platform to meet its test security and latency profile",
+                "so_that": "the acceptance pack has deterministic performance evidence",
+                "acceptance_criteria": [
+                  {
+                    "given": "the synthetic test load profile",
+                    "when": "the p95 API latency check runs",
+                    "then": "latency is at most 400 ms"
+                  },
+                  {
+                    "given": "the synthetic repository and test output",
+                    "when": "the security scan runs",
+                    "then": "no critical vulnerability, secret, or live credential is present"
+                  }
+                ],
+                "story_points": 8,
+                "priority": "Highest",
+                "labels": [
+                  "hardening",
+                  "security"
+                ],
+                "depends_on": [
+                  "SOWB-1",
+                  "SOWB-4",
+                  "SOWB-8"
+                ]
+              },
+              {
+                "key": "SOWB-13",
+                "title": "Cutover, hypercare and acceptance pack",
+                "as_a": "synthetic delivery lead",
+                "i_want": "an acceptance pack and cutover plan with a TEST ONLY notice",
+                "so_that": "the final candidate can be reviewed deterministically",
+                "acceptance_criteria": [
+                  {
+                    "given": "all prior synthetic stories are accepted",
+                    "when": "the acceptance pack is assembled",
+                    "then": "it contains test results, open risks, synthetic confirmations, and a TEST ONLY notice"
+                  },
+                  {
+                    "given": "cutover is complete",
+                    "when": "hypercare begins",
+                    "then": "the 30-day hypercare and 90-day warranty terms are visible"
+                  }
+                ],
+                "story_points": 5,
+                "priority": "High",
+                "labels": [
+                  "acceptance",
+                  "handover"
+                ],
+                "depends_on": [
+                  "SOWB-10",
+                  "SOWB-11",
+                  "SOWB-12"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "non_functional_requirements": [
+      "Synthetic test-environment availability is at least 99.0% during the acceptance window.",
+      "p95 API latency is at most 400 ms for the synthetic test profile.",
+      "All substantive SOW clauses cite a synthetic evidence chunk id from the fixture manifest.",
+      "Audit events are append-only and retained for the synthetic test period.",
+      "No real personal data, production credential, or real customer record is used.",
+      "Generated documents carry the synthetic fixture marker and a TEST ONLY notice.",
+      "Synthetic UI flows target WCAG 2.2 AA for the tested views.",
+      "Every synthetic run emits structured logs with a trace id."
+    ],
+    "definition_of_done": [
+      "All 13 stories are demonstrated with synthetic test evidence.",
+      "Lint, unit tests, and synthetic smoke tests pass without live credentials or network calls.",
+      "Blueprint conformance and schedule completeness deterministic checks pass on the final candidate.",
+      "Commercial terms, payment schedule, and PDF consistency checks pass.",
+      "No high or critical findings remain in the final mock audit.",
+      "DPO, Compliance Lead, Works Council, liability-cap, and legal-review items are present only as clearly labelled synthetic test fixtures.",
+      "The test environment and generated documents are labelled TEST ONLY.",
+      "The 90-day warranty, liability cap, and pro-rata termination terms are documented.",
+      "No external Jira or Notion write occurs without separate owner authorisation and test-environment credentials.",
+      "A real human approval for the exact final revision is recorded in the Workspace before any live provisioning."
+    ],
+    "estimated_total_points": 73,
+    "estimated_duration_weeks": 16
+  },
+  "sha256": "a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd"
+}

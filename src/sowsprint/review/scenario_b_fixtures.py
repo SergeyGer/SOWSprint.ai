@@ -29,7 +29,8 @@ SCENARIO_ID = "scenario-b-positive-complete-v1"
 SCENARIO_LABEL = "SYNTHETIC TEST FIXTURE — SCENARIO B POSITIVE / COMPLETE SELF-CONTAINED WORKFLOW"
 SYNTHETIC_MARKER = "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL"
 BLUEPRINT_ID = "SOWB-BLUEPRINT-001"
-BLUEPRINT_VERSION = "1.0.0"
+BLUEPRINT_VERSION = "1.1.0"
+PREVIOUS_BLUEPRINT_VERSION = "1.0.0"
 RUN_ID = "run-scenario-b-synthetic-001"
 REVIEW_ID = RUN_ID
 AUDIT_ID = "audit-scenario-b-rev2-mock-001"
@@ -62,9 +63,9 @@ EVIDENCE_SUPPORT_ROLES = (
     "commercial_variation",
 )
 
-SEMANTIC_VERIFICATION_VERSION = "scenario-b-semantic-support-5.13B-1"
+SEMANTIC_VERIFICATION_VERSION = "scenario-b-semantic-support-5.15A-1"
 LIVE_CONFIG_ID = "SCENARIO-B-CONTROLLED-LIVE-001"
-LIVE_CONFIG_VERSION = "1.1.0"
+LIVE_CONFIG_VERSION = "1.2.0"
 LIVE_RUN_ID = "run-scenario-b-live-001"
 LIVE_SESSION_ID = "phase512b-live-001"
 LIVE_STORE_PATH = "data/scenario_b_live/runs.db"
@@ -296,13 +297,14 @@ def _business_brief() -> dict[str, Any]:
                 "type": "functional",
                 "priority": "Must",
                 "statement": (
-                    "Deliver an acceptance pack, cutover plan, 30-day hypercare plan, and 90-day "
-                    "warranty process with a clear TEST ONLY notice."
+                    "Deliver an acceptance pack, cutover plan, 30-calendar-day hypercare plan, and "
+                    "90-calendar-day warranty process with a clear TEST ONLY notice."
                 ),
                 "acceptance_criteria": [
                     "The acceptance pack contains test results, open risks, and synthetic "
                     "confirmation statuses.",
-                    "Hypercare starts on the Acceptance Date and the 90-day warranty is documented.",
+                    "Final Acceptance is the sole start point for the 30-calendar-day hypercare "
+                    "and the 90-calendar-day warranty, and the warranty is documented.",
                     "The pack states that no real approval or external write has occurred.",
                 ],
                 "mapped_stories": ["SOWB-13"],
@@ -658,8 +660,9 @@ def _blueprint_fixture() -> dict[str, Any]:
                 {
                     "name": "M4 Compliance, Hardening and Acceptance",
                     "objective": (
-                        "Complete synthetic compliance fixtures, hardening, cutover, hypercare, "
-                        "and the acceptance pack."
+                        "Complete synthetic compliance fixtures, hardening, cutover, and the "
+                        "acceptance pack; demonstrate readiness for the start of hypercare and "
+                        "warranty without starting either period."
                     ),
                     "duration_weeks": 4,
                     "epics": [
@@ -754,9 +757,18 @@ def _blueprint_fixture() -> dict[str, Any]:
                                             "it contains test results, open risks, synthetic confirmations, and a TEST ONLY notice",
                                         ),
                                         _criterion(
-                                            "cutover is complete",
-                                            "hypercare begins",
-                                            "the 30-day hypercare and 90-day warranty terms are visible",
+                                            "the M4 acceptance pack is being prepared in an "
+                                            "isolated test context",
+                                            "a controlled synthetic simulation of a future "
+                                            "Hypercare start is run",
+                                            "the availability of information on the "
+                                            "30-calendar-day Hypercare, the 90-calendar-day "
+                                            "Warranty, SLA and incident handling and the start "
+                                            "conditions is demonstrated without starting actual "
+                                            "Hypercare or Warranty, creating Final Acceptance, "
+                                            "triggering P5 or P6, altering production records or "
+                                            "calling external integrations; Final Acceptance "
+                                            "remains the sole start point",
                                         ),
                                     ],
                                 ),
@@ -797,6 +809,28 @@ def _blueprint_fixture() -> dict[str, Any]:
         "version": BLUEPRINT_VERSION,
         "status": "FIXED_BASELINE",
         "synthetic": True,
+        "previous_version": PREVIOUS_BLUEPRINT_VERSION,
+        "change_history": [
+            {
+                "version": PREVIOUS_BLUEPRINT_VERSION,
+                "sha256": "a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd",
+                "status": "superseded_baseline_preserved_in_archive",
+            },
+            {
+                "version": BLUEPRINT_VERSION,
+                "change": (
+                    "Phase 5.15A B12: clarified the M4 objective and the SOWB-13 acceptance "
+                    "criterion so a controlled synthetic simulation of a future Hypercare start "
+                    "in an isolated test context demonstrates the visibility of the "
+                    "30-calendar-day Hypercare, 90-calendar-day Warranty, SLA and incident "
+                    "handling and start conditions before M4 acceptance. The simulation does not "
+                    "start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or "
+                    "P6, alter production records or call external integrations. Final Acceptance "
+                    "remains the sole start point. Scope, four milestones, 13 stories, 73 story "
+                    "points, the 16-week timeline and cost are unchanged."
+                ),
+            },
+        ],
         "label": (
             "SYNTHETIC TEST FIXTURE — FIXED SCENARIO B TECHNICAL BLUEPRINT; NOT A REAL CLIENT "
             "APPROVAL"
@@ -831,10 +865,10 @@ def _commercial_terms() -> dict[str, Any]:
     ]
     triggers = [
         (
-            "Synthetic project kick-off held AND the initial version of the agreed Blueprint "
-            "SOWB-BLUEPRINT-001 recorded; P1 is a standalone mobilisation fee and becomes fully "
-            "earned and non-refundable solely due to early termination once both conditions are "
-            "met."
+            "P1 of USD 48,000 is earned upon completion of both the project kick-off and the "
+            "recording of the initial agreed Blueprint version. No separate offline demonstration "
+            "is required. P1 is a standalone mobilisation fee and becomes fully earned and "
+            "non-refundable solely due to early termination once both conditions are met."
         ),
         "M1 acceptance certificate issued under clause 5, or M1 deemed acceptance under clause 5.",
         "M2 acceptance certificate issued under clause 5, or M2 deemed acceptance under clause 5.",
@@ -858,10 +892,16 @@ def _commercial_terms() -> dict[str, Any]:
     ]
     return {
         "scenario_id": SCENARIO_ID,
-        "commercial_record_version": "5.14B-1",
-        "previous_commercial_record_version": "5.13A-2",
-        "previous_commercial_record_file": "archive/commercial-terms-v5.13A-2.json",
-        "owner_decision_record": "docs/fin-509/phase5.13a-owner-decisions.json",
+        "commercial_record_version": "5.15A-1",
+        "previous_commercial_record_version": "5.14B-1",
+        "previous_commercial_record_file": "archive/commercial-terms-v5.14B-1.json",
+        "owner_decision_record": "docs/fin-509/phase5.15a-owner-decisions.json",
+        "owner_decision_history": {
+            "phase_5.13a": "docs/fin-509/phase5.13a-owner-decisions.json",
+            "phase_5.15a": "docs/fin-509/phase5.15a-owner-decisions.json",
+            "prior_decisions_preserved": ["B7", "B8", "B9"],
+            "new_decisions": ["B10", "B11", "B12"],
+        },
         "synthetic": True,
         "label": (
             "SYNTHETIC TEST FIXTURE — COMMERCIAL TERMS — NOT A REAL AGREEMENT OR REAL PAYMENT"
@@ -878,13 +918,17 @@ def _commercial_terms() -> dict[str, Any]:
         "payment_count": 6,
         "payments": payments,
         "payment_terms": (
-            "Each milestone payment is invoiced after its objective trigger is satisfied and is "
-            "payable net 30 days from a valid invoice. Amounts are fixed and exclusive of any "
-            "synthetic tax placeholder."
+            "Each payment is invoiced after its objective trigger is satisfied and is payable net "
+            "30 days from a valid invoice. Amounts are fixed and exclusive of any synthetic tax "
+            "placeholder."
         ),
         "payment_trigger_rule": (
-            "Only the six triggers above release payment. A trigger may reference only M1, M2, "
-            "M3, or M4; M5 or any later milestone is not part of the approved Blueprint."
+            "Only the six triggers above release payment. P1 is earned only under Clause 4.2(a) "
+            "and is not a milestone payment. P2, P3, P4 and P5 reference only M1, M2, M3 and M4 "
+            "respectively, with deemed acceptance under Clause 5 available for each. P6 is "
+            "released only on Final Acceptance and complete acceptance-pack handover under Clause "
+            "5. No other trigger releases payment, and M5 or any later milestone is not part of "
+            "the approved Blueprint."
         ),
         "acceptance_process": (
             "Each milestone requires a complete acceptance pack containing the deliverables, test "
@@ -896,14 +940,60 @@ def _commercial_terms() -> dict[str, Any]:
             "new ten-business-day review. Deemed acceptance applies only after the review period. "
             "Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack "
             "handover, and only then start hypercare and the warranty and release the final "
-            "payment."
+            "payment. For the M4 acceptance pack, the SOWB-13 visibility criterion is demonstrated "
+            "by a controlled synthetic simulation of a future Hypercare start in an isolated test "
+            "context. The simulation must not start actual Hypercare or Warranty, create Final "
+            "Acceptance, trigger P5 or P6, alter production records or call external "
+            "integrations. Final Acceptance remains the sole start point for Hypercare and "
+            "Warranty."
         ),
         "final_acceptance_definition": (
             "Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack "
             "handover, when the Customer issues the final acceptance certificate or final deemed "
             "acceptance. Final Acceptance starts hypercare and the warranty and releases the "
-            "final payment. It is not conditional on warranty start or on payment."
+            "final payment. It is not conditional on warranty start or on payment. Final "
+            "Acceptance remains the sole start point for Hypercare and Warranty; a controlled "
+            "synthetic simulation under the acceptance procedure is not Final Acceptance."
         ),
+        "hypercare_acceptance_demonstration": {
+            "story": "SOWB-13",
+            "milestone": "M4",
+            "mechanism": (
+                "controlled synthetic simulation of a future Hypercare start within the M4 "
+                "demonstration"
+            ),
+            "context": "isolated test context",
+            "statement": (
+                "A controlled synthetic simulation of a future Hypercare start within the M4 "
+                "demonstration, in an isolated test context, may be used to confirm the SOWB-13 "
+                "acceptance criteria before M4 acceptance. The simulation must not start actual "
+                "Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter "
+                "production records or call external integrations. Final Acceptance remains the "
+                "sole start point for Hypercare and Warranty."
+            ),
+            "prohibited_effects": [
+                "start actual Hypercare",
+                "start actual Warranty",
+                "create Final Acceptance",
+                "trigger P5",
+                "trigger P6",
+                "alter production records",
+                "call external integrations",
+            ],
+            "sole_start_point": "Final Acceptance",
+        },
+        "owner_decisions": {
+            "record_version": "5.15A-1",
+            "record_file": "docs/fin-509/phase5.15a-owner-decisions.json",
+            "decision_ids": ["B10", "B11", "B12"],
+            "synthetic": True,
+            "is_real_approval": False,
+            "is_real_legal_opinion": False,
+            "clarification_links": {
+                "B10": "clar-27044a5c96ee520f",
+                "B11": "clar-973239f3b694b20c",
+            },
+        },
         "hypercare_days": 30,
         "hypercare_start": "Final Acceptance",
         "warranty_start": "Final Acceptance",
@@ -987,6 +1077,12 @@ def _commercial_terms() -> dict[str, Any]:
                     "project kick-off held",
                     "initial version of the agreed Blueprint recorded",
                 ],
+                "earning_statement": (
+                    "P1 of USD 48,000 is earned upon completion of both the project kick-off and "
+                    "the recording of the initial agreed Blueprint version. No separate offline "
+                    "demonstration is required."
+                ),
+                "no_separate_offline_demonstration_required": True,
                 "conditions_conjunctive": True,
                 "fully_earned_once_conditions_met": True,
                 "non_refundable_solely_due_to_early_termination_after_conditions": True,
@@ -1037,7 +1133,23 @@ def _commercial_terms() -> dict[str, Any]:
                 "negative_balance": "Credit Note reducing unpaid debt",
                 "overpayment_refund_trigger": "amount actually paid above earned",
                 "overpayment_refund_days": 30,
-                "overpayment_refund_basis": "30 calendar days after final reconciliation",
+                "final_reconciliation_deadline_business_days": 10,
+                "final_reconciliation_deadline_basis": (
+                    "ten (10) Business Days following the effective date of termination for "
+                    "convenience"
+                ),
+                "final_reconciliation_statement": (
+                    "The Supplier shall prepare and deliver the final reconciliation statement to "
+                    "the Customer within ten (10) Business Days following the effective date of "
+                    "termination for convenience. Any actual overpayment shall be refunded within "
+                    "thirty (30) calendar days following the earlier of the delivery of the final "
+                    "reconciliation statement or the expiry of that ten-Business-Day period."
+                ),
+                "overpayment_refund_basis": (
+                    "thirty (30) calendar days following the earlier of the delivery of the final "
+                    "reconciliation statement or the expiry of the ten-Business-Day period"
+                ),
+                "late_reconciliation_does_not_extend_refund_deadline": True,
                 "no_carry_forward": True,
             },
         },
@@ -1076,13 +1188,16 @@ def _commercial_terms() -> dict[str, Any]:
         "variation_record": {
             "id": "SYN-COMMERCIAL-VARIATION-01",
             "clause": "7",
-            "decision_ids": ["B7", "B8", "B9"],
+            "decision_ids": ["B7", "B8", "B9", "B10", "B11", "B12"],
+            "previous_decision_ids": ["B7", "B8", "B9"],
+            "additional_decision_record": "docs/fin-509/phase5.15a-owner-decisions.json",
             "synthetic": True,
             "real_signature": False,
             "real_legal_opinion": False,
             "real_approval": False,
             "note": (
-                "Synthetic Clause 7 variation record for the offline demonstration; no real "
+                "Synthetic Clause 7 variation record for the offline demonstration; B10-B12 are "
+                "recorded in the Phase 5.15A owner-decision record and linked here. No real "
                 "signature, approval or legal opinion is represented."
             ),
         },
@@ -1103,7 +1218,9 @@ def _commercial_terms() -> dict[str, Any]:
             "acceptance procedure, hypercare, warranty, liability caps, retention, Severity 1 "
             "classification or order of precedence is effective without an explicit written "
             "variation under Clause 7. Synthetic owner decisions B7 to B9 are recorded as a "
-            "synthetic written variation in SYN-COMMERCIAL-VARIATION-01."
+            "synthetic written variation in SYN-COMMERCIAL-VARIATION-01. Phase 5.15A owner "
+            "decisions B10 to B12 are recorded in the Phase 5.15A owner-decision record and "
+            "applied in this fixture; they are synthetic and contain no real approval."
         ),
         "confirmation_ids": [
             "CONF-B-DPO",
@@ -1241,7 +1358,7 @@ def _source_specs() -> list[dict[str, Any]]:
             "chunks": {
                 "SYN-GOVERNANCE-01-C1": (
                     "The engagement is organised into exactly four milestones, M1 through M4, "
-                    "exactly as defined in the fixed Blueprint SOWB-BLUEPRINT-001 version 1.0.0. "
+                    "exactly as defined in the fixed Blueprint SOWB-BLUEPRINT-001 version 1.1.0. "
                     "There is no M5 or later milestone. Milestones follow the sequencing and "
                     "dependencies in Schedule 1."
                 ),
@@ -1285,7 +1402,9 @@ def _source_specs() -> list[dict[str, Any]]:
                     "system unavailability, critical data loss or corruption, or unavailability of "
                     "a critical function with no acceptable workaround. The responsible Service "
                     "Manager classifies initially; if disputed, the higher criticality applies "
-                    "pending agreement."
+                    "pending agreement. A controlled synthetic simulation used for the SOWB-13 "
+                    "demonstration in an isolated test context does not start the actual "
+                    "Hypercare or Warranty period."
                 ),
                 "SYN-SLA-HYPERCARE-01-C2": (
                     "No monetary service credits apply during the synthetic hypercare period "
@@ -1314,7 +1433,12 @@ def _source_specs() -> list[dict[str, Any]]:
                     "certificate or final deemed acceptance. Final Acceptance starts the "
                     "30-calendar-day hypercare period and the 90-calendar-day warranty and "
                     "releases the final payment. Intermediate milestone acceptance does not start "
-                    "hypercare or the warranty."
+                    "hypercare or the warranty. Before M4 acceptance, the SOWB-13 visibility "
+                    "criterion may be confirmed by a controlled synthetic simulation of a future "
+                    "Hypercare start in an isolated test context; the simulation must not start "
+                    "actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, "
+                    "alter production records or call external integrations. Final Acceptance "
+                    "remains the sole actual start point."
                 ),
                 "SYN-ACCEPTANCE-01-C3": (
                     "The Customer may reject a pack in writing within ten business days, "
@@ -1334,12 +1458,13 @@ def _source_specs() -> list[dict[str, Any]]:
             "title": "Synthetic Commercial Terms Record",
             "chunks": {
                 "SYN-COMMERCIAL-01-C1": (
-                    "The total fixed fee is USD 480,000 in USD. P1 is a standalone mobilisation fee "
-                    "of USD 48,000, fully earned once the project kick-off has been held and the "
-                    "initial version of the agreed Blueprint has been recorded. P2 to P5 follow "
-                    "M1 to M4 acceptance and P6 follows Final Acceptance. No other fee applies, "
-                    "except that documented non-refundable third-party costs are reimbursed at "
-                    "actual cost on a termination for convenience."
+                    "The total fixed fee is USD 480,000 in USD. P1 of USD 48,000 is earned upon "
+                    "completion of both the project kick-off and the recording of the initial "
+                    "agreed Blueprint version; no separate offline demonstration is required. P1 "
+                    "is a standalone mobilisation fee. P2 to P5 follow M1 to M4 acceptance and P6 "
+                    "follows Final Acceptance. No other fee applies, except that documented "
+                    "non-refundable third-party costs are reimbursed at actual cost on a "
+                    "termination for convenience."
                 ),
                 "SYN-COMMERCIAL-01-C2": (
                     "No change to the total value, the six-payment schedule, the percentages, the "
@@ -1347,9 +1472,11 @@ def _source_specs() -> list[dict[str, Any]]:
                     "classification or order of precedence is effective without a written change "
                     "request and an explicit written variation. Synthetic owner decisions B7 to B9 "
                     "are recorded as a synthetic written variation under Clause 7 in "
-                    "SYN-COMMERCIAL-VARIATION-01. The order of precedence is the signature page, "
-                    "Schedule 2 (Commercial Terms), the substantive SOW clauses, Schedule 1 "
-                    "(Delivery Blueprint), then the fixed Blueprint SOWB-BLUEPRINT-001."
+                    "SYN-COMMERCIAL-VARIATION-01; Phase 5.15A owner decisions B10 to B12 are "
+                    "recorded in the Phase 5.15A owner-decision record and applied in this "
+                    "fixture. The order of precedence is the signature page, Schedule 2 "
+                    "(Commercial Terms), the substantive SOW clauses, Schedule 1 (Delivery "
+                    "Blueprint), then the fixed Blueprint SOWB-BLUEPRINT-001."
                 ),
             },
         },
@@ -1361,16 +1488,19 @@ def _source_specs() -> list[dict[str, Any]]:
             "chunks": {
                 "SYN-PAYMENTS-01-C1": (
                     "The fixed fee is paid in six payments: 10%, 15%, 20%, 20%, 20% and 15%, "
-                    "summing to 100% of USD 480,000. P1 is a standalone mobilisation fee of USD "
-                    "48,000 that becomes fully earned only once both the project kick-off has been "
-                    "held and the initial version of the agreed Blueprint has been recorded. P2 to "
-                    "P5 are payable on M1 to M4 acceptance; P6 is payable on Final Acceptance."
+                    "summing to 100% of USD 480,000. P1 of USD 48,000 is earned upon completion of "
+                    "both the project kick-off and the recording of the initial agreed Blueprint "
+                    "version; no separate offline demonstration is required. P1 is a standalone "
+                    "mobilisation fee. P2 to P5 are payable on M1 to M4 acceptance; P6 is payable "
+                    "on Final Acceptance."
                 ),
                 "SYN-PAYMENTS-01-C2": (
                     "Each payment is invoiced after its objective trigger is satisfied and is "
                     "payable net 30 days from a valid invoice. The final payment is released "
-                    "only after Final Acceptance and complete acceptance-pack handover. Payment "
-                    "triggers reference only M1 to M4; there is no M5."
+                    "only after Final Acceptance and complete acceptance-pack handover. Only the "
+                    "six defined triggers release payment: P1 is not a milestone payment, P2 to "
+                    "P5 reference M1 to M4, and P6 is released on Final Acceptance. There is no "
+                    "M5 or later milestone."
                 ),
             },
         },
@@ -1412,9 +1542,14 @@ def _source_specs() -> list[dict[str, Any]]:
                     "at actual cost. The maximum aggregate earned and total invoices are USD "
                     "480,000. A final reconciliation tracks earned, invoiced, credited, paid and "
                     "refunded separately; a positive balance is additionally invoiced, a zero "
-                    "balance is not invoiced, and a negative balance produces a Credit Note. "
-                    "Overpayments actually received above earned are returned within 30 calendar "
-                    "days after final reconciliation, with no carry-forward."
+                    "balance is not invoiced, and a negative balance produces a Credit Note. The "
+                    "Supplier shall prepare and deliver the final reconciliation statement to the "
+                    "Customer within ten (10) Business Days following the effective date of "
+                    "termination for convenience. Any actual overpayment shall be refunded within "
+                    "thirty (30) calendar days following the earlier of the delivery of the final "
+                    "reconciliation statement or the expiry of that ten-Business-Day period. A "
+                    "late reconciliation does not extend the refund deadline. There is no "
+                    "carry-forward."
                 ),
             },
         },
@@ -1438,8 +1573,8 @@ def _source_specs() -> list[dict[str, Any]]:
         {
             "id": "SYN-COMMERCIAL-VARIATION-01",
             "role": "commercial_variation",
-            "role_label": "Commercial variation (synthetic owner decisions B7-B9)",
-            "title": "Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B9",
+            "role_label": "Commercial variation (synthetic owner decisions B7-B12)",
+            "title": "Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B12",
             "chunks": {
                 "SYN-COMMERCIAL-VARIATION-01-C1": (
                     "B7 liability caps: the fixed general aggregate cap is USD 480,000. The "
@@ -1485,9 +1620,15 @@ def _source_specs() -> list[dict[str, Any]]:
                 ),
                 "SYN-COMMERCIAL-VARIATION-01-C4": (
                     "The B7 to B9 commercial decisions are recorded under the Clause 7 procedure as "
-                    "a synthetic written variation for the offline demonstration. The record is "
-                    "fabricated, is not a real variation, and contains no real signature, no real "
-                    "approval and no real legal opinion."
+                    "a synthetic written variation for the offline demonstration. Phase 5.15A "
+                    "owner decisions B10 to B12 are recorded in the Phase 5.15A owner-decision "
+                    "record and applied in Revision 5: B10 confirms the P1 kick-off and initial "
+                    "Blueprint earning conditions with no separate offline demonstration; B11 sets "
+                    "the final-reconciliation and dependent refund deadlines; B12 permits an "
+                    "isolated controlled synthetic simulation for the SOWB-13 visibility criterion "
+                    "without starting actual Hypercare or Warranty. The records are fabricated, "
+                    "are not real variations, and contain no real signature, no real approval and "
+                    "no real legal opinion."
                 ),
             },
         },
@@ -1735,6 +1876,52 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
         "p1_earning_conditions": copy.deepcopy(
             commercial["termination_reconciliation"]["p1"]["earning_conditions"]
         ),
+        **(
+            {
+                "p1_earning_statement": commercial["termination_reconciliation"]["p1"][
+                    "earning_statement"
+                ],
+                "payment_schedule": [
+                    {
+                        "id": payment["id"],
+                        "name": payment["name"],
+                        "percentage": payment["percentage"],
+                        "amount_usd": payment["amount_usd"],
+                        "trigger": payment["trigger"],
+                    }
+                    for payment in commercial.get("payments") or []
+                ],
+                "payment_trigger_rule": commercial["payment_trigger_rule"],
+                "final_reconciliation_deadline_business_days": commercial[
+                    "termination_reconciliation"
+                ]["reconciliation"]["final_reconciliation_deadline_business_days"],
+                "final_reconciliation_deadline_basis": commercial[
+                    "termination_reconciliation"
+                ]["reconciliation"]["final_reconciliation_deadline_basis"],
+                "final_reconciliation_statement": commercial[
+                    "termination_reconciliation"
+                ]["reconciliation"]["final_reconciliation_statement"],
+                "overpayment_refund_basis": commercial["termination_reconciliation"][
+                    "reconciliation"
+                ]["overpayment_refund_basis"],
+                "late_reconciliation_does_not_extend_refund_deadline": commercial[
+                    "termination_reconciliation"
+                ]["reconciliation"][
+                    "late_reconciliation_does_not_extend_refund_deadline"
+                ],
+                "hypercare_acceptance_demonstration": copy.deepcopy(
+                    commercial.get("hypercare_acceptance_demonstration") or {}
+                ),
+                "owner_decision_record_version": (
+                    commercial.get("owner_decisions") or {}
+                ).get("record_version"),
+                "variation_decision_ids": copy.deepcopy(
+                    (commercial.get("variation_record") or {}).get("decision_ids") or []
+                ),
+            }
+            if commercial.get("commercial_record_version") == "5.15A-1"
+            else {}
+        ),
         "maximum_aggregate_earned_usd": commercial["termination_reconciliation"][
             "maximum_aggregate_earned_usd"
         ],
@@ -1808,10 +1995,39 @@ def _sow_clauses() -> list[dict[str, Any]]:
             "number": "4",
             "heading": "Fees, Payment Schedule and Currency",
             "body": (
-                "The total fixed fee is USD 480,000. The six milestone payments in Schedule 2 "
-                "sum to 100% of that total and are invoiced net 30 days from a valid invoice. "
-                "Payment triggers are objective and reference only M1 to M4, with the final "
-                "payment released on Final Acceptance under clause 5."
+                "4.1 Fixed fee. The total fixed fee is USD 480,000, payable in USD. No other fee "
+                "applies, except that documented non-cancellable third-party costs are reimbursed "
+                "at cost on a termination for convenience under Clause 15.\n\n"
+                "4.2 Payment schedule. The fixed fee is paid in six payments, totalling 100% "
+                "(USD 480,000): (a) P1 — 10% (USD 48,000). Trigger: P1 of USD 48,000 is earned "
+                "upon completion of both the project kick-off and the recording of the initial "
+                "agreed Blueprint version. No separate offline demonstration is required. P1 is "
+                "a standalone mobilisation fee and becomes fully earned and non-refundable "
+                "solely due to early termination once both conditions are met. (b) P2 — 15% "
+                "(USD 72,000). Trigger: the M1 acceptance certificate, or M1 deemed acceptance "
+                "under Clause 5. (c) P3 — 20% (USD 96,000). Trigger: the M2 acceptance "
+                "certificate, or M2 deemed acceptance under Clause 5. (d) P4 — 20% (USD 96,000). "
+                "Trigger: the M3 acceptance certificate, or M3 deemed acceptance under Clause 5. "
+                "(e) P5 — 20% (USD 96,000). Trigger: the M4 acceptance certificate, or M4 deemed "
+                "acceptance under Clause 5. (f) P6 — 15% (USD 72,000). Trigger: the final "
+                "acceptance certificate, or final deemed acceptance under Clause 5, following "
+                "complete acceptance-pack handover.\n\n"
+                "4.3 Invoicing and payment terms. Each payment is invoiced after its objective "
+                "trigger is satisfied and is payable net 30 days from a valid invoice. Amounts "
+                "are fixed and exclusive of any synthetic tax placeholder.\n\n"
+                "4.4 Permitted triggers. Only the six triggers above release payment. P1 is "
+                "earned only under Clause 4.2(a) and is not a milestone payment. P2, P3, P4 and "
+                "P5 reference only M1, M2, M3 and M4 respectively, with deemed acceptance under "
+                "Clause 5 available for each. P6 is released only on Final Acceptance and "
+                "complete acceptance-pack handover under Clause 5. No other trigger releases "
+                "payment, and M5 or any later milestone is not part of the approved "
+                "Blueprint.\n\n"
+                "4.5 Final payment. The final payment is released only after Final Acceptance "
+                "and complete acceptance-pack handover. It does not require any separate "
+                "warranty-start event. Hypercare service-level results are not a condition of "
+                "it.\n\n"
+                "4.6 Synthetic status. No real invoice or real payment is issued under this "
+                "synthetic fixture."
             ),
             "citations": [
                 "SYN-COMMERCIAL-01-C1",
@@ -1840,7 +2056,13 @@ def _sow_clauses() -> list[dict[str, Any]]:
                 "30-calendar-day hypercare period and the 90-calendar-day warranty and releases "
                 "the final payment under Schedule 2. Intermediate milestone acceptance does not "
                 "start hypercare or the warranty. Final Acceptance is not conditional on the "
-                "start of the warranty or on payment."
+                "start of the warranty or on payment. For the avoidance of doubt, a controlled "
+                "synthetic simulation of a future Hypercare start within the M4 demonstration, in "
+                "an isolated test context, may be used to confirm the SOWB-13 acceptance criteria "
+                "before M4 acceptance. The simulation must not start actual Hypercare or "
+                "Warranty, create Final Acceptance, trigger P5 or P6, alter production records or "
+                "call external integrations. Final Acceptance remains the sole start point for "
+                "Hypercare and Warranty."
             ),
             "citations": [
                 "SYN-ACCEPTANCE-01-C1",
@@ -1891,8 +2113,10 @@ def _sow_clauses() -> list[dict[str, Any]]:
                 "request and an explicit written variation. The fixed Blueprint and Schedule 2 "
                 "may be changed only through that process. Synthetic owner commercial decisions "
                 "B7 to B9 are recorded as a synthetic written variation under this Clause 7 in "
-                "SYN-COMMERCIAL-VARIATION-01; that record is a test fixture and contains no real "
-                "signature, no real approval and no real legal opinion."
+                "SYN-COMMERCIAL-VARIATION-01; Phase 5.15A owner decisions B10 to B12 are recorded "
+                "in the Phase 5.15A owner-decision record and applied in this fixture. Those "
+                "records are test fixtures and contain no real signature, no real approval and no "
+                "real legal opinion."
             ),
             "citations": [
                 "SYN-COMMERCIAL-01-C2",
@@ -2054,7 +2278,8 @@ def _sow_clauses() -> list[dict[str, Any]]:
                 "the termination takes effect, the project kick-off has been held and the initial "
                 "version of the agreed Blueprint has been recorded. P1 is a standalone "
                 "mobilisation fee and, once both conditions are met, is fully earned and "
-                "non-refundable solely due to early termination; (b) the value of milestones "
+                "non-refundable solely due to early termination; no separate offline demonstration "
+                "is required; (b) the value of milestones "
                 "fully accepted before termination; (c) the pro-rata value of the unfinished "
                 "milestone under Clause 15.4; (d) P6 only if Final Acceptance has occurred and "
                 "the acceptance-pack transfer conditions were satisfied before termination; and "
@@ -2064,15 +2289,19 @@ def _sow_clauses() -> list[dict[str, Any]]:
                 "milestone fee multiplied by its accepted story points, divided by that "
                 "milestone's total story points: M1 is USD 72,000 with 13 points; M2 is USD "
                 "96,000 with 18 points; M3 is USD 96,000 with 21 points; and M4 is USD 96,000 "
-                "with 21 points. 15.5 Final reconciliation. The Supplier prepares a final "
-                "reconciliation statement that tracks earned, invoiced, credited, paid and "
-                "refunded amounts separately. If earned exceeds invoiced less credits, the "
-                "Supplier issues an additional invoice for the difference. If they are equal, no "
-                "invoice is issued. If invoiced less credits exceeds earned, the Supplier issues "
-                "a Credit Note for the difference; the Credit Note reduces unpaid debt. Any "
-                "amount actually paid above the earned amount is returned to the Customer within "
-                "30 calendar days after final reconciliation. No credit or overpayment is carried "
-                "forward to any future project. 15.6 Earned milestone values are not reopened, "
+                "with 21 points. 15.5 Final reconciliation. The Supplier shall prepare and deliver "
+                "the final reconciliation statement to the Customer within ten (10) Business Days "
+                "following the effective date of termination for convenience. Any actual "
+                "overpayment shall be refunded within thirty (30) calendar days following the "
+                "earlier of the delivery of the final reconciliation statement or the expiry of "
+                "that ten-Business-Day period. A late delivery of the final reconciliation "
+                "statement does not extend this refund period. The final reconciliation statement "
+                "tracks earned, invoiced, credited, paid and refunded amounts separately. If "
+                "earned exceeds invoiced less credits, the Supplier issues an additional invoice "
+                "for the difference. If they are equal, no invoice is issued. If invoiced less "
+                "credits exceeds earned, the Supplier issues a Credit Note for the difference; the "
+                "Credit Note reduces unpaid debt. No credit or overpayment is carried forward to "
+                "any future project. 15.6 Earned milestone values are not reopened, "
                 "but the final reconciliation and Credit Note rule apply. Schedule 2 states the "
                 "same structured commercial position."
             ),
@@ -2130,6 +2359,7 @@ def _sow_document(
     blueprint_payload: dict[str, Any],
     commercial: dict[str, Any],
     manifest: dict[str, Any],
+    blueprint_fixture: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     evidence_ids = [chunk_id for source in manifest["sources"] for chunk_id in source["chunk_ids"]]
     clauses = _sow_clauses()
@@ -2150,14 +2380,20 @@ def _sow_document(
         "review period. Final Acceptance occurs only after M4 acceptance and complete final "
         "acceptance-pack handover, and only then start the 30-calendar-day hypercare and the "
         "90-calendar-day warranty and release the final payment. Intermediate milestone "
-        "acceptance starts neither period."
+        "acceptance starts neither period. For the M4 acceptance pack, SOWB-13 is demonstrated "
+        "by a controlled synthetic simulation of a future Hypercare start in an isolated test "
+        "context. The simulation must not start actual Hypercare or Warranty, create Final "
+        "Acceptance, trigger P5 or P6, alter production records or call external integrations. "
+        "Final Acceptance remains the sole start point for Hypercare and Warranty."
     )
     change_control = (
         "Changes require a written change request and an explicit written variation and may "
         "not alter the fixed Blueprint, total value, payment schedule, acceptance procedure, "
         "hypercare, warranty, liability caps, retention, Severity 1 classification, order of "
         "precedence, or pro-rata rule without explicit agreement. Synthetic owner decisions B7 "
-        "to B9 are recorded as a synthetic written variation under Clause 7."
+        "to B9 are recorded as a synthetic written variation under Clause 7; Phase 5.15A owner "
+        "decisions B10 to B12 are recorded in the Phase 5.15A owner-decision record and applied "
+        "in this fixture."
     )
     data_protection = (
         "Synthetic records only; DPO consultation and DPIA before synthetic go-live; synthetic "
@@ -2168,24 +2404,36 @@ def _sow_document(
     )
     intellectual_property = (
         "Foreground IP in synthetic deliverables is assigned on milestone payment. The Supplier "
-        "retains pre-existing tools. Accepted-milestone licences survive termination."
+        "retains pre-existing tools. Accepted-milestone licences survive termination.\n\n"
+        "Liability for intellectual-property infringement is subject to the combined, "
+        "non-additive aggregate liability cap of USD 960,000 applicable to data-protection "
+        "breaches, intellectual-property infringement and confidentiality breaches, subject to "
+        "the exceptions set out in Clause 9.4. The same damage shall not be recovered more than "
+        "once."
     )
     termination = (
         "Terminate for material breach after a 30-day cure, or for convenience on 30 days' "
         "notice. Earned amounts include P1 of USD 48,000 only after kick-off and initial "
-        "Blueprint recording, fully accepted milestones, the pro-rata share of the in-flight "
-        "milestone, P6 only on Final Acceptance and acceptance-pack transfer, and documented "
-        "non-refundable third-party costs at actual cost. A final reconciliation tracks earned, "
-        "invoiced, credited, paid and refunded separately; positive balances are invoiced, "
-        "negative balances produce a Credit Note, and overpayments are refunded within 30 "
-        "calendar days after final reconciliation with no carry-forward. Maximum aggregate "
-        "earned is USD 480,000."
+        "Blueprint recording (no separate offline demonstration), fully accepted milestones, "
+        "the pro-rata share of the in-flight milestone, P6 only on Final Acceptance and "
+        "acceptance-pack transfer, and documented non-refundable third-party costs at actual "
+        "cost. The Supplier prepares and delivers the final reconciliation statement within ten "
+        "(10) Business Days following the effective date of termination for convenience; it "
+        "tracks earned, invoiced, credited, paid and refunded separately; positive balances are "
+        "invoiced, negative balances produce a Credit Note, and any actual overpayment is "
+        "refunded within thirty (30) calendar days following the earlier of delivery of the "
+        "final reconciliation statement or expiry of that ten-Business-Day period; no "
+        "carry-forward and no extension for late reconciliation. Maximum aggregate earned is "
+        "USD 480,000."
     )
     document = {
         "title": "Statement of Work - Synthetic Customer Operations Platform (Scenario B Test Fixture)",
         "client_name": "SYNTHETIC TEST CUSTOMER GmbH — NOT A REAL CUSTOMER",
         "vendor_name": "SYNTHETIC TEST VENDOR — SOWSprint Demo",
         "effective_date": FIXTURE_DATE,
+        "blueprint_id": (blueprint_fixture or {}).get("id", BLUEPRINT_ID),
+        "blueprint_version": (blueprint_fixture or {}).get("version", BLUEPRINT_VERSION),
+        "blueprint_sha256": (blueprint_fixture or {}).get("sha256", ""),
         "jurisdiction": "EU",
         "governing_law": commercial["governing_law"],
         "executive_summary": (
@@ -2226,11 +2474,20 @@ def _sow_document(
                 "Hypercare (30 calendar days) and warranty (90 calendar days) start only on "
                 "Final Acceptance."
             ),
+            (
+                "P1 requires only the project kick-off and the recording of the initial agreed "
+                "Blueprint version; no separate offline demonstration is required. The Supplier "
+                "delivers the final reconciliation within ten (10) Business Days following the "
+                "effective date of termination for convenience, and any overpayment is refunded "
+                "within thirty (30) calendar days following the earlier of delivery or expiry of "
+                "that period. SOWB-13 is demonstrated by an isolated synthetic simulation that "
+                "starts neither Hypercare nor Warranty."
+            ),
         ],
         "assumptions_and_dependencies": [
             "All customer, supplier, evidence, and confirmation content is a SYNTHETIC TEST FIXTURE and is not real.",
             (
-                "The fixed Blueprint SOWB-BLUEPRINT-001 v1.0.0 is the baseline for this "
+                "The fixed Blueprint SOWB-BLUEPRINT-001 v1.1.0 is the baseline for this "
                 "scenario; no real client sign-off is claimed."
             ),
             (
@@ -2243,8 +2500,10 @@ def _sow_document(
             ),
             (
                 "Synthetic owner commercial decisions B7 to B9 are recorded as a synthetic written "
-                "variation under Clause 7 in SYN-COMMERCIAL-VARIATION-01; they contain no real "
-                "signature, approval or legal opinion."
+                "variation under Clause 7 in SYN-COMMERCIAL-VARIATION-01; Phase 5.15A owner "
+                "decisions B10 to B12 are recorded in the Phase 5.15A owner-decision record and "
+                "applied in this fixture; they contain no real signature, approval or legal "
+                "opinion."
             ),
             (
                 "A real human approval for the exact Workspace revision remains required before "
@@ -2258,6 +2517,18 @@ def _sow_document(
             (
                 "Payment amounts are in USD and inclusive of the fixed fee; any tax value is a "
                 "synthetic placeholder."
+            ),
+            (
+                "The project calendar starts on the date the synthetic project kick-off is held; "
+                "P1 is earned only upon completion of both the project kick-off and the recording "
+                "of the initial agreed Blueprint version, with no separate offline demonstration."
+            ),
+            (
+                "The SOWB-13 hypercare and warranty visibility criterion is demonstrated before M4 "
+                "acceptance by a controlled synthetic simulation in an isolated test context; the "
+                "simulation does not start actual Hypercare or Warranty, create Final Acceptance, "
+                "trigger P5 or P6, alter production records or call external integrations. Final "
+                "Acceptance remains the sole start point."
             ),
         ],
         "acceptance_process": acceptance_process,
@@ -2578,9 +2849,9 @@ def _semantic_support_matrix() -> dict[str, Any]:
         _semantic_claim(
             "SB-C04-3",
             "4",
-            "Payment triggers are objective, reference only M1 to M4, and release the final payment on Final Acceptance.",
-            ["SYN-PAYMENTS-01-C2"],
-            "agreed synthetic payment schedule",
+            "P1 is earned only by the project kick-off and initial Blueprint recording, with no separate offline demonstration; P2-P5 reference M1-M4; P6 is released on Final Acceptance; no M5 exists.",
+            ["SYN-PAYMENTS-01-C1", "SYN-PAYMENTS-01-C2"],
+            "agreed synthetic payment schedule and B10 owner decision",
         ),
         _semantic_claim(
             "SB-C05-1",
@@ -2623,6 +2894,13 @@ def _semantic_support_matrix() -> dict[str, Any]:
             "agreed synthetic commercial parameters",
         ),
         _semantic_claim(
+            "SB-C05-6",
+            "5",
+            "The SOWB-13 hypercare and warranty visibility criterion may be confirmed before M4 acceptance by an isolated controlled synthetic simulation that does not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations; Final Acceptance remains the sole start point.",
+            ["SYN-ACCEPTANCE-01-C2", "SYN-SLA-HYPERCARE-01-C1"],
+            "B12 synthetic owner decision",
+        ),
+        _semantic_claim(
             "SB-C06-1",
             "6",
             "Hypercare starts on Final Acceptance and lasts 30 calendar days with the stated SLA targets.",
@@ -2653,13 +2931,13 @@ def _semantic_support_matrix() -> dict[str, Any]:
         _semantic_claim(
             "SB-C07-2",
             "7",
-            "Synthetic owner decisions B7 to B9 are recorded as a synthetic Clause 7 variation and are not real signatures, approvals or legal opinions.",
+            "Synthetic owner decisions B7 to B9 and Phase 5.15A decisions B10 to B12 are recorded in synthetic owner-decision and Clause 7 variation records and are not real signatures, approvals or legal opinions.",
             [
                 "SYN-COMMERCIAL-01-C2",
                 "SYN-GOVERNANCE-01-C2",
                 "SYN-COMMERCIAL-VARIATION-01-C4",
             ],
-            "B7-B9 synthetic owner decision record",
+            "B7-B12 synthetic owner decision records",
         ),
         _semantic_claim(
             "SB-C08-1",
@@ -2784,9 +3062,9 @@ def _semantic_support_matrix() -> dict[str, Any]:
         _semantic_claim(
             "SB-C15-3",
             "15",
-            "P1 is earned only after kick-off and initial Blueprint recording; the final reconciliation tracks earned, invoiced, credited, paid and refunded and applies the credit-note and 30-day refund rules.",
+            "P1 is earned only after kick-off and initial Blueprint recording with no separate offline demonstration; the Supplier delivers the final reconciliation within ten (10) Business Days following the effective date of termination for convenience and any overpayment is refunded within thirty (30) calendar days following the earlier of delivery or expiry; Credit Note, separate tracking and no carry-forward still apply.",
             ["SYN-TERMINATION-01-C2", "SYN-COMMERCIAL-VARIATION-01-C2"],
-            "B8 synthetic owner decision",
+            "B8 and B11 synthetic owner decisions",
         ),
         _semantic_claim(
             "SB-C16-1",
@@ -3058,6 +3336,7 @@ def build_source_fixtures() -> dict[str, str]:
         blueprint_payload=blueprint_fixture["blueprint"],
         commercial=commercial,
         manifest=manifest,
+        blueprint_fixture=blueprint_fixture,
     )
     candidate = _candidate_document(parent)
     parent_defect = check_blueprint_conformance(parent, blueprint_fixture["blueprint"])

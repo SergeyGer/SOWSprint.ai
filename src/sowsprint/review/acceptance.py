@@ -24,6 +24,179 @@ class CandidateDecision:
     new_blockers: tuple[str, ...] = ()
 
 
+#: Phase 5.15B audit-completeness taxonomy.  Candidate Acceptance keeps its blocking rule;
+#: this taxonomy records *when* a finding originated, not whether it blocks acceptance.
+RESOLVED = "Resolved"
+PERSISTING = "Persisting"
+NEWLY_DETECTED_EXISTING = "Newly detected existing"
+INTRODUCED_REGRESSION = "Introduced regression"
+UNCERTAIN = "Uncertain"
+FINDING_ORIGIN_STATUSES = (
+    RESOLVED,
+    PERSISTING,
+    NEWLY_DETECTED_EXISTING,
+    INTRODUCED_REGRESSION,
+    UNCERTAIN,
+)
+
+
+@dataclass(frozen=True)
+class FindingOriginClassification:
+    finding: dict
+    status: str
+    matched_key: str = ""
+    confidence: float = 0.0
+    rationale: str = ""
+    origin_evidence: str = ""
+
+
+def classify_finding_origin(
+    *,
+    previous: list[dict],
+    current: list[dict],
+    earlier: list[dict] | None = None,
+    pre_existing: dict[str, bool] | None = None,
+) -> list[FindingOriginClassification]:
+    """Classify current findings and resolved prior findings into the five origin states.
+
+    ``pre_existing`` maps a current finding key to the verified fact that the objectional
+    wording already existed in the parent document.  Without that evidence a new-looking
+    finding is ``Uncertain`` rather than being guessed as newly detected or as a regression.
+    The function reuses the conservative Phase 4 tracking matcher, so a reworded finding is
+    never silently counted as resolved.
+    """
+    from . import tracking
+
+    flags = pre_existing or {}
+    outcomes = tracking.track_transition(previous, current, earlier=earlier)
+    current_outcomes = outcomes[: len(current)]
+    prior_outcomes = outcomes[len(current) :]
+    classified: list[FindingOriginClassification] = []
+    for outcome in current_outcomes:
+        finding = outcome.finding
+        key = finding_key(finding)
+        status = outcome.status
+        if status in (tracking.PERSISTING, tracking.PARTIALLY_RESOLVED):
+            classified.append(
+                FindingOriginClassification(
+                    finding=finding,
+                    status=PERSISTING,
+                    matched_key=outcome.matched_key,
+                    confidence=outcome.confidence,
+                    rationale=(
+                        "the same defect was reported in the previous audit"
+                        if status == tracking.PERSISTING
+                        else "wording, clause number or section changed but the defect persists"
+                    ),
+                    origin_evidence=outcome.reason,
+                )
+            )
+        elif status == tracking.UNCERTAIN:
+            classified.append(
+                FindingOriginClassification(
+                    finding=finding,
+                    status=UNCERTAIN,
+                    matched_key=outcome.matched_key,
+                    confidence=outcome.confidence,
+                    rationale="possible re-description; human review required",
+                    origin_evidence=outcome.reason,
+                )
+            )
+        else:
+            verified = flags.get(key)
+            if verified is True:
+                classified.append(
+                    FindingOriginClassification(
+                        finding=finding,
+                        status=NEWLY_DETECTED_EXISTING,
+                        matched_key=outcome.matched_key,
+                        confidence=outcome.confidence,
+                        rationale=(
+                            "the audited wording already existed in the parent revision but was "
+                            "not reported in the previous audit"
+                        ),
+                        origin_evidence="verified pre-existing parent text",
+                    )
+                )
+            elif verified is False:
+                classified.append(
+                    FindingOriginClassification(
+                        finding=finding,
+                        status=INTRODUCED_REGRESSION,
+                        matched_key=outcome.matched_key,
+                        confidence=outcome.confidence,
+                        rationale=(
+                            "the audited wording was absent from the parent revision; the "
+                            "candidate introduced it"
+                        ),
+                        origin_evidence="verified new candidate text",
+                    )
+                )
+            elif status in (tracking.NEW, tracking.REQUIRES_CLARIFICATION):
+                classified.append(
+                    FindingOriginClassification(
+                        finding=finding,
+                        status=UNCERTAIN,
+                        matched_key=outcome.matched_key,
+                        confidence=outcome.confidence,
+                        rationale=(
+                            "no previous audit match and no verified parent-text evidence; origin "
+                            "not determined"
+                        ),
+                        origin_evidence=outcome.reason,
+                    )
+                )
+            elif status == tracking.REINTRODUCED:
+                classified.append(
+                    FindingOriginClassification(
+                        finding=finding,
+                        status=UNCERTAIN,
+                        matched_key=outcome.matched_key,
+                        confidence=outcome.confidence,
+                        rationale=(
+                            "the finding resembles an earlier revision finding but the revision "
+                            "that introduced it is not proven"
+                        ),
+                        origin_evidence=outcome.reason,
+                    )
+                )
+            else:
+                classified.append(
+                    FindingOriginClassification(
+                        finding=finding,
+                        status=UNCERTAIN,
+                        matched_key=outcome.matched_key,
+                        confidence=outcome.confidence,
+                        rationale="origin not determined",
+                        origin_evidence=outcome.reason,
+                    )
+                )
+    for outcome in prior_outcomes:
+        if outcome.status == tracking.RESOLVED:
+            classified.append(
+                FindingOriginClassification(
+                    finding=outcome.finding,
+                    status=RESOLVED,
+                    matched_key=outcome.matched_key,
+                    confidence=outcome.confidence,
+                    rationale="absent from the current revision and no plausible re-description",
+                    origin_evidence=outcome.reason,
+                )
+            )
+        elif outcome.status == tracking.UNCERTAIN:
+            classified.append(
+                FindingOriginClassification(
+                    finding=outcome.finding,
+                    status=UNCERTAIN,
+                    matched_key=outcome.matched_key,
+                    confidence=outcome.confidence,
+                    rationale="possibly re-described by a current finding; human review required",
+                    origin_evidence=outcome.reason,
+                )
+            )
+    return classified
+
+
 def finding_key(finding: dict) -> str:
     """A stable identity for a finding across audit reports: its location and description."""
     location = str(finding.get("location") or "").strip()

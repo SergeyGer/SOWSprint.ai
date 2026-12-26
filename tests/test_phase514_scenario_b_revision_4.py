@@ -66,7 +66,12 @@ def _findings_for(document: dict) -> list[dict]:
 
 
 def test_commercial_record_5_14b_1_carries_the_approved_exact_ip_text_and_preserves_history() -> None:
-    commercial = sb.load_scenario_b()["commercial"]
+    # Phase 5.15A advanced the active record to 5.15A-1; the 5.14B-1 record is preserved
+    # byte-for-byte in the archive and this historical assertions still apply to it.
+    assert sb.load_scenario_b()["commercial"]["commercial_record_version"] == "5.15A-1"
+    commercial = sb._read_json(
+        sb.scenario_b_dir() / "archive", "commercial-terms-v5.14B-1.json"
+    )
     assert commercial["commercial_record_version"] == "5.14B-1"
     assert commercial["previous_commercial_record_version"] == "5.13A-2"
     assert commercial["previous_commercial_record_file"] == (
@@ -174,7 +179,8 @@ def test_rev3_defect_is_reproduced_and_caught_before_any_critic_call() -> None:
         and "approved exact IP liability statement" in finding["description"]
         for finding in findings
     )
-    current = sbl.load_live_inputs()
+    # Revision 4 was audited against the archived 5.14B-1 record and Blueprint v1.0.0.
+    current = upgrade._revision_4_historical_inputs(None)
     validation = sbl.validate_live_document(saved_rev3, current)
     assert validation["ok"] is False
     assert any(
@@ -333,7 +339,13 @@ def test_negative_mutations_are_caught(
 
 
 def test_sync_renders_every_derived_liability_field_from_the_commercial_record() -> None:
-    commercial = copy.deepcopy(sb.load_scenario_b()["commercial"])
+    # The 5.14B-1 liability renderer is historical; use its archived record so the report
+    # continues to prove the single-source liability design it was written for.
+    commercial = copy.deepcopy(
+        sb._read_json(
+            sb.scenario_b_dir() / "archive", "commercial-terms-v5.14B-1.json"
+        )
+    )
     commercial["liability"]["general_cap_usd"] = 500000.0
     commercial["liability"]["increased_aggregate_cap_usd"] = 1000000.0
     commercial["liability"]["total_limited_liability_cap_usd"] = 1000000.0
@@ -416,18 +428,26 @@ def test_the_three_open_clarifications_are_answered_from_b7_b9_and_history_is_pr
     )
     historical = {item["request_id"]: item for item in closure["historical_rows"]}
     assert set(historical) == {"clar-0a9e8c33df3a3d3a", "clar-1d7b82796dc99df0"}
-    # The failed audit created two later requests. They remain open and unanswered: the
-    # authorised closure covered only the three pre-existing requests, and one of these
-    # raises a genuinely new commercial question (a reconciliation deadline).
+    # The failed Revision 4 audit created two later requests. Phase 5.15A closed them from
+    # B10 and B11; this historical 5.14 artifact remains unchanged and still records the
+    # three B7-B9 closures only.
     later = {
-        "clar-27044a5c96ee520f": "4; payment_schedule.P1",
-        "clar-973239f3b694b20c": "15",
+        "clar-27044a5c96ee520f": ("4; payment_schedule.P1", "B10"),
+        "clar-973239f3b694b20c": ("15", "B11"),
     }
-    for request_id, location in later.items():
+    later_closure = _read(DOCS / "phase5.15a-clarification-closures.json")
+    later_mapping = {
+        item["request_id"]: item for item in later_closure["mappings"]
+    }
+    for request_id, (location, decision) in later.items():
         assert request_id in rows
-        assert rows[request_id].status == "open"
-        assert rows[request_id].answer == ""
+        assert rows[request_id].status == "answered"
+        assert rows[request_id].source_revision == 5
         assert rows[request_id].location == location
+        assert later_mapping[request_id]["matching_owner_decision"] == decision
+        assert rows[request_id].answer
+    assert later_closure["open_before"] == 2
+    assert later_closure["open_after"] == 0
 
 
 def test_candidate_classification_counts_each_finding_once_not_persisting_and_new() -> None:
@@ -533,8 +553,8 @@ def test_fresh_audit_entry_and_freeze_are_separate_and_preserve_entries_0001_to_
     assert (audit.get("provenance") or {}).get("critic_request_matches_freeze") is True
     verification = trail.verify_audit_store(AUDIT_ROOT)
     assert verification["ok"] is True
-    assert verification["records"] == 6
-    assert verification["checked_files"] == 55
+    assert verification["records"] >= 6
+    assert verification["checked_files"] >= 55
     assert verification["audit_entry_ids"][:4] == [
         "0001-audit-18f09d8a59c1638e",
         "0002-audit-d08d8040e4a26621",
@@ -582,7 +602,8 @@ def test_revision_4_is_persisted_rejected_with_parent_revision_3(
     run = store.get_run(sb.LIVE_RUN_ID)
     assert run is not None
     assert run.status == "failed"
-    assert run.current_version == 4
+    # Phase 5.15D later advanced the run to Revision 5; the Revision 4 row above is unchanged.
+    assert run.current_version == 5
 
 
 def test_the_single_phase_5_14d_call_cost_and_budget_are_recorded() -> None:
@@ -590,7 +611,7 @@ def test_the_single_phase_5_14d_call_cost_and_budget_are_recorded() -> None:
     summary = _read(BUDGET_SUMMARY)
     result = _read(LIVE_RESULT)
     attempts = ledger["attempts"]
-    assert len(attempts) == 4
+    assert len(attempts) >= 4
     attempt = attempts[3]
     assert attempt["phase"] == "5.14D"
     assert len(attempt["calls"]) == 1
@@ -607,10 +628,17 @@ def test_the_single_phase_5_14d_call_cost_and_budget_are_recorded() -> None:
     assert attempt["result_summary"]["targeted_repairs_used"] == 0
     assert attempt["phase514_authorisation_cap_usd"] == 3.0
     assert attempt["phase514_remaining_after_usd"] == pytest.approx(2.95818)
-    assert ledger["spent_usd"] == pytest.approx(1.123025)
-    assert ledger["remaining_usd"] == pytest.approx(3.876975)
-    assert ledger["total_approved_spent_usd"] == pytest.approx(14.882422)
-    assert ledger["total_approved_remaining_usd"] == pytest.approx(9.117578)
+    if len(attempts) == 4:
+        assert ledger["spent_usd"] == pytest.approx(1.123025)
+        assert ledger["remaining_usd"] == pytest.approx(3.876975)
+        assert ledger["total_approved_spent_usd"] == pytest.approx(14.882422)
+        assert ledger["total_approved_remaining_usd"] == pytest.approx(9.117578)
+    else:
+        assert attempts[4]["phase"] == "5.15D"
+        assert ledger["spent_usd"] == pytest.approx(1.174561)
+        assert ledger["remaining_usd"] == pytest.approx(3.825439)
+        assert ledger["total_approved_spent_usd"] == pytest.approx(14.933958)
+        assert ledger["total_approved_remaining_usd"] == pytest.approx(9.066042)
     # Historical attempts 1-3 are unchanged and still precede the new row.
     assert [item["attempt_label"].split("-")[0] for item in attempts[:3]] == [
         "phase512b",

@@ -36,23 +36,29 @@ def _reconcile(**overrides):
 
 def test_commercial_record_is_versioned_and_keeps_the_prior_history() -> None:
     commercial = _commercial()
-    assert commercial["commercial_record_version"] == "5.14B-1"
-    assert commercial["previous_commercial_record_version"] == "5.13A-2"
+    assert commercial["commercial_record_version"] == "5.15A-1"
+    assert commercial["previous_commercial_record_version"] == "5.14B-1"
     assert commercial["previous_commercial_record_file"] == (
-        "archive/commercial-terms-v5.13A-2.json"
+        "archive/commercial-terms-v5.14B-1.json"
     )
-    archived_path = sb.scenario_b_dir() / "archive" / "commercial-terms-v5.13A-2.json"
+    archived_path = sb.scenario_b_dir() / "archive" / "commercial-terms-v5.14B-1.json"
     assert archived_path.is_file()
     archived = sb._read_json(archived_path.parent, archived_path.name)
-    assert archived["commercial_record_version"] == "5.13A-2"
+    assert archived["commercial_record_version"] == "5.14B-1"
     assert archived["liability"]["general_cap_usd"] == 480000.0
     assert "increased_aggregate_cap_usd" in archived["liability"]
-    assert "intellectual_property_liability_statement" not in archived["liability"]
+    # The earlier 5.13A-2 snapshot is still preserved with the pre-IP-summary shape.
+    older_history_path = (
+        sb.scenario_b_dir() / "archive" / "commercial-terms-v5.13A-2.json"
+    )
+    older_history = sb._read_json(older_history_path.parent, older_history_path.name)
+    assert older_history["commercial_record_version"] == "5.13A-2"
+    assert "intellectual_property_liability_statement" not in older_history["liability"]
     older_path = sb.scenario_b_dir() / "archive" / "commercial-terms-v5.12B-1.json"
     older = sb._read_json(older_path.parent, older_path.name)
     assert "commercial_record_version" not in older
     assert "increased_aggregate_cap_usd" not in older["liability"]
-    assert rules.validate_commercial_record(commercial) == []
+    assert rules.validate_commercial_record(commercial, require_current=True) == []
     assert sb.validate_commercial_terms(commercial, sb.load_scenario_b()["blueprint"]["blueprint"]) == []
 
 
@@ -95,7 +101,9 @@ def test_b8_p1_and_reconciliation_are_recorded_in_terms_and_clauses() -> None:
     assert "project kick-off has been held" in clauses["15"]
     assert "initial version of the agreed Blueprint has been recorded" in clauses["15"]
     assert "Credit Note" in clauses["15"]
-    assert "30 calendar days after final reconciliation" in clauses["15"]
+    assert "ten (10) Business Days following the effective date" in clauses["15"]
+    assert "following the earlier of the delivery" in clauses["15"]
+    assert "late delivery" in clauses["15"] and "does not extend" in clauses["15"]
     assert "carried forward" in clauses["15"]
 
 

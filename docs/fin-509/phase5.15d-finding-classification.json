@@ -1,0 +1,186 @@
+{
+  "blocking_finding": {
+    "location": "5; Schedule 1, SOWB-13",
+    "severity": "high",
+    "status": "Newly detected existing"
+  },
+  "candidate_acceptance_is_not_rewritten": true,
+  "generated_at_utc": "2026-12-26T13:04:03.014443+00:00",
+  "historical_audit_entry_id": "0008-audit-11faa7aab9b44f38",
+  "historical_audit_modified": false,
+  "historical_audit_sha256": "909eec72f5cdc07626f7debef3a324708edcde6e73628224c9c6a1acc5ea0526",
+  "note": "The live Candidate Acceptance record conservatively marked one Revision 4 P1 finding as Uncertain because a new unrelated finding shared Clause 4. The deterministic resolution check and the absence of the P1 offline-demonstration defect from the Revision 5 audit confirm it is Resolved. This artifact records that analysis without changing the historical audit or Candidate Acceptance result.",
+  "offline_only": true,
+  "phase": "5.15D",
+  "pre_existing_flags": {
+    "2 :: The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.": false,
+    "3; schedule_basis :: The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.": true,
+    "4; 15 :: Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.": true,
+    "5 :: The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.": true,
+    "5; Schedule 1, SOWB-13 :: The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance.": true
+  },
+  "pre_existing_verification": {
+    "2": {
+      "pre_existing": false,
+      "rev4_blueprint_version": "1.0.0",
+      "rev4_clause_2_version_1_0_0": true,
+      "rev5_blueprint_version": "1.1.0",
+      "rev5_clause_2_version_1_0_0": true
+    },
+    "3; schedule_basis": {
+      "rev4_clause_3_delivery_weeks_from_kickoff": true,
+      "rev4_later_milestone_rule": true,
+      "rev4_review_periods_in_addition": true,
+      "rev4_schedule_basis_weeks_from_kickoff": true,
+      "rev5_clause_3_delivery_weeks_from_kickoff": true
+    },
+    "4; 15": {
+      "rev4_clause_15_non_refundable": true,
+      "rev4_clause_4_non_cancellable": true,
+      "rev5_clause_15_non_refundable": true,
+      "rev5_clause_4_non_cancellable": true
+    },
+    "5": {
+      "clause_5_final_acceptance_mechanism_identical_excluding_B12": true
+    },
+    "5; Schedule 1, SOWB-13": {
+      "clause_5_review_procedure_identical_excluding_B12": true,
+      "sowb13_all_prior_stories_criterion_pre_existing": true
+    }
+  },
+  "revision_4_findings_classification": [
+    {
+      "category": "ambiguity",
+      "confidence": 1.0,
+      "description": "M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6.",
+      "finding_key": "5; Schedule 1, SOWB-13 :: M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6.",
+      "location": "5; Schedule 1, SOWB-13",
+      "matched_key": "5; Schedule 1, SOWB-13 :: M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6.",
+      "origin_evidence": "Revision 5 audit findings + deterministic resolution",
+      "rationale": "absent from the Revision 5 audit and the deterministic resolution check confirms the specific defect is removed",
+      "severity": "medium",
+      "status": "Resolved"
+    },
+    {
+      "category": "ambiguity",
+      "confidence": 1.0,
+      "description": "Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+      "finding_key": "4; payment_schedule.P1 :: Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+      "location": "4; payment_schedule.P1",
+      "matched_key": "4; payment_schedule.P1 :: Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+      "origin_evidence": "Revision 5 audit findings + deterministic resolution",
+      "rationale": "absent from the Revision 5 audit and the deterministic resolution check confirms the specific defect is removed",
+      "severity": "medium",
+      "status": "Resolved"
+    },
+    {
+      "category": "commercial_risk",
+      "confidence": 1.0,
+      "description": "The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+      "finding_key": "15 :: The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+      "location": "15",
+      "matched_key": "15 :: The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+      "origin_evidence": "Revision 5 audit findings + deterministic resolution",
+      "rationale": "absent from the Revision 5 audit and the deterministic resolution check confirms the specific defect is removed",
+      "severity": "medium",
+      "status": "Resolved"
+    }
+  ],
+  "revision_4_findings_resolved": {
+    "15": {
+      "b11_exact_deadline_and_refund": true,
+      "late_reconciliation_no_extension": true,
+      "resolved": true
+    },
+    "4; payment_schedule.P1": {
+      "b10_exact_statement_in_clause_4": true,
+      "b10_exact_statement_in_payment_schedule": true,
+      "offline_demonstration_condition_removed": true,
+      "resolved": true
+    },
+    "5; Schedule 1, SOWB-13": {
+      "m4_objective_no_longer_requires_hypercare_completion": true,
+      "no_dependency_cycle": true,
+      "resolved": true,
+      "sowb13_simulation_present": true
+    },
+    "all_resolved": true
+  },
+  "revision_5_findings_classification": [
+    {
+      "category": "commercial_risk",
+      "confidence": 0.0,
+      "description": "The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance.",
+      "finding_key": "5; Schedule 1, SOWB-13 :: The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance.",
+      "location": "5; Schedule 1, SOWB-13",
+      "matched_key": "",
+      "origin_evidence": "verified pre-existing parent text",
+      "rationale": "the audited wording already existed in the parent revision but was not reported in the previous audit",
+      "severity": "high",
+      "status": "Newly detected existing"
+    },
+    {
+      "category": "scope_drift",
+      "confidence": 0.0,
+      "description": "The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+      "finding_key": "2 :: The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+      "location": "2",
+      "matched_key": "",
+      "origin_evidence": "verified new candidate text",
+      "rationale": "the audited wording was absent from the parent revision; the candidate introduced it",
+      "severity": "medium",
+      "status": "Introduced regression"
+    },
+    {
+      "category": "ambiguity",
+      "confidence": 0.0,
+      "description": "The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+      "finding_key": "3; schedule_basis :: The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+      "location": "3; schedule_basis",
+      "matched_key": "",
+      "origin_evidence": "verified pre-existing parent text",
+      "rationale": "the audited wording already existed in the parent revision but was not reported in the previous audit",
+      "severity": "medium",
+      "status": "Newly detected existing"
+    },
+    {
+      "category": "ambiguity",
+      "confidence": 0.0,
+      "description": "The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+      "finding_key": "5 :: The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+      "location": "5",
+      "matched_key": "",
+      "origin_evidence": "verified pre-existing parent text",
+      "rationale": "the audited wording already existed in the parent revision but was not reported in the previous audit",
+      "severity": "medium",
+      "status": "Newly detected existing"
+    },
+    {
+      "category": "commercial_risk",
+      "confidence": 0.0,
+      "description": "Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+      "finding_key": "4; 15 :: Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+      "location": "4; 15",
+      "matched_key": "",
+      "origin_evidence": "verified pre-existing parent text",
+      "rationale": "the audited wording already existed in the parent revision but was not reported in the previous audit",
+      "severity": "low",
+      "status": "Newly detected existing"
+    }
+  ],
+  "status_taxonomy": [
+    "Resolved",
+    "Persisting",
+    "Newly detected existing",
+    "Introduced regression",
+    "Uncertain"
+  ],
+  "summary": {
+    "revision_4_resolved": 3,
+    "revision_5_introduced_regression": 1,
+    "revision_5_newly_detected_existing": 4,
+    "revision_5_persisting": 0,
+    "revision_5_total": 5,
+    "revision_5_uncertain": 0
+  }
+}

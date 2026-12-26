@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "demo"))
 from navigation import render_sidebar  # noqa: E402
 
 from sowsprint.cases import case_summary, recent_cases  # noqa: E402
+from sowsprint.workspace.config import get_workspace_config  # noqa: E402
 
 st.set_page_config(page_title="SOWSprint.ai — Contract Workspace", layout="wide")
 render_sidebar("Contract Workspace")
@@ -37,9 +38,13 @@ with right, st.container(border=True):
     st.write("Review a sample contract against the approved reference documents; inspect each finding's evidence.")
     st.page_link("pages/2_Audit_an_Existing_Contract.py", label="Audit a contract →", icon="🔎")
 
+workspace_config = get_workspace_config()
 st.subheader("Management summary")
-st.caption("Counts are derived from the application's run store on every render.")
-summary = case_summary(ROOT / "data" / "runs.db")
+st.caption(
+    "Counts are derived on every render from the configured Scenario B workspace run store "
+    f"(`{workspace_config.runs_db}`), not the Scenario A working store."
+)
+summary = case_summary(workspace_config.runs_db)
 cols = st.columns(4)
 cols[0].metric("Active cases", summary["active"])
 cols[1].metric("Cases awaiting review", summary["awaiting_review"])
@@ -48,5 +53,5 @@ cols[3].metric("Completed reviews", summary["completed"])
 
 st.subheader("Recent cases")
 st.caption("The most recent case records, newest first.")
-for case in recent_cases(ROOT / "data" / "runs.db", limit=5):
+for case in recent_cases(workspace_config.runs_db, limit=5):
     st.markdown(f"- **{case['title']}** — {case['status']} · `{case['run_id']}` · {case['created_at'][:10]}")

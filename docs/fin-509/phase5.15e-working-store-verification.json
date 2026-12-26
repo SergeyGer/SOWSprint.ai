@@ -1,0 +1,482 @@
+{
+  "phase": "5.15E",
+  "verified_at": "2026-12-26T13:02:09Z",
+  "working_store_hashes": {
+    "data/runs.db": {
+      "start": {
+        "path": "data/runs.db",
+        "bytes": 128036864,
+        "mtime_ns": 1798218956366288581,
+        "sha256": "6caa6ef97511c2b85ae97805c77d26530a14039b2e97936e23f1a1a4411ee6c6",
+        "sidecars": {
+          "-wal": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "-shm": {
+            "bytes": 32768,
+            "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+          }
+        }
+      },
+      "current": {
+        "path": "data/runs.db",
+        "bytes": 128036864,
+        "mtime_ns": 1798218956366288581,
+        "sha256": "6caa6ef97511c2b85ae97805c77d26530a14039b2e97936e23f1a1a4411ee6c6",
+        "sidecars": {
+          "-wal": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "-shm": {
+            "bytes": 32768,
+            "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+          }
+        }
+      },
+      "matches_backup": true,
+      "unchanged_since_start": true
+    },
+    "data/checkpoints.db": {
+      "start": {
+        "path": "data/checkpoints.db",
+        "bytes": 3715903488,
+        "mtime_ns": 1798219044501470312,
+        "sha256": "506178c1ce67032c0f228dffc5dfd3f3ca547dc549157eae9db8543197f435e6",
+        "sidecars": {}
+      },
+      "current": {
+        "path": "data/checkpoints.db",
+        "bytes": 3715903488,
+        "mtime_ns": 1798219044501470312,
+        "sha256": "506178c1ce67032c0f228dffc5dfd3f3ca547dc549157eae9db8543197f435e6",
+        "sidecars": {}
+      },
+      "matches_backup": true,
+      "unchanged_since_start": true
+    },
+    "data/clarifications.db": {
+      "start": {
+        "path": "data/clarifications.db",
+        "bytes": 122880,
+        "mtime_ns": 1798206634221408342,
+        "sha256": "991c5c7783bc90faa167e51579620dc28284fca0360ecc01bba779ab6a9b79e2",
+        "sidecars": {}
+      },
+      "current": {
+        "path": "data/clarifications.db",
+        "bytes": 122880,
+        "mtime_ns": 1798206634221408342,
+        "sha256": "991c5c7783bc90faa167e51579620dc28284fca0360ecc01bba779ab6a9b79e2",
+        "sidecars": {}
+      },
+      "matches_backup": true,
+      "unchanged_since_start": true
+    },
+    "data/review_workflow.db": {
+      "start": {
+        "path": "data/review_workflow.db",
+        "bytes": 20480,
+        "mtime_ns": 1797588947861868409,
+        "sha256": "a6064a34d3be8b887431aa54d1ced58f50010f67144ce627139439e51eaec43c",
+        "sidecars": {}
+      },
+      "current": {
+        "path": "data/review_workflow.db",
+        "bytes": 20480,
+        "mtime_ns": 1797588947861868409,
+        "sha256": "a6064a34d3be8b887431aa54d1ced58f50010f67144ce627139439e51eaec43c",
+        "sidecars": {}
+      },
+      "matches_backup": true,
+      "unchanged_since_start": true
+    },
+    "data/provisioning.db": {
+      "start": {
+        "path": "data/provisioning.db",
+        "bytes": 12288,
+        "mtime_ns": 1797588947864868617,
+        "sha256": "57c378c421eb3fc59afe1bf3cc8799bb328fd4a4e63aa8b427c97f4d8bea3b28",
+        "sidecars": {}
+      },
+      "current": {
+        "path": "data/provisioning.db",
+        "bytes": 12288,
+        "mtime_ns": 1797588947864868617,
+        "sha256": "57c378c421eb3fc59afe1bf3cc8799bb328fd4a4e63aa8b427c97f4d8bea3b28",
+        "sidecars": {}
+      },
+      "matches_backup": true,
+      "unchanged_since_start": true
+    },
+    "data/review_decisions.db": {
+      "start": {
+        "path": "data/review_decisions.db",
+        "bytes": 16384,
+        "mtime_ns": 1797447607460520521,
+        "sha256": "8f95635f958b8493f93b554ec1dbc1506ccf074e3fa2e113208f6dd4fba51754",
+        "sidecars": {}
+      },
+      "current": {
+        "path": "data/review_decisions.db",
+        "bytes": 16384,
+        "mtime_ns": 1797447607460520521,
+        "sha256": "8f95635f958b8493f93b554ec1dbc1506ccf074e3fa2e113208f6dd4fba51754",
+        "sidecars": {}
+      },
+      "matches_backup": true,
+      "unchanged_since_start": true
+    },
+    "data/scenario_b_live/runs.db": {
+      "start": {
+        "path": "data/scenario_b_live/runs.db",
+        "bytes": 380928,
+        "mtime_ns": 1798278466340034234,
+        "sha256": "0b00921aef385394dcd5f70e0f6d0da4abda6868eefa89dab72e88de5ce9d242",
+        "sidecars": {
+          "-wal": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "-shm": {
+            "bytes": 32768,
+            "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+          }
+        }
+      },
+      "current": {
+        "path": "data/scenario_b_live/runs.db",
+        "bytes": 487424,
+        "mtime_ns": 1798289937770183271,
+        "sha256": "4e0f8de77c3c2b129b8792c88cca1222123c119fb38d069115d7e487ac3b5293",
+        "sidecars": {
+          "-wal": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "-shm": {
+            "bytes": 32768,
+            "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+          }
+        }
+      },
+      "matches_backup": false,
+      "unchanged_since_start": false
+    },
+    "data/scenario_b_live/clarifications.db": {
+      "start": {
+        "path": "data/scenario_b_live/clarifications.db",
+        "bytes": 32768,
+        "mtime_ns": 1798278466337034025,
+        "sha256": "43a547d2c8028d110fc70fe9f0c8ff33990dcc214a2f552329d82ac307bdeeb9",
+        "sidecars": {}
+      },
+      "current": {
+        "path": "data/scenario_b_live/clarifications.db",
+        "bytes": 40960,
+        "mtime_ns": 1798289937103136782,
+        "sha256": "8a197c597d38d8de1d6ef0a52bb647b859a625de9e737b21d2dc42eff18d4af3",
+        "sidecars": {}
+      },
+      "matches_backup": false,
+      "unchanged_since_start": false
+    }
+  },
+  "main_store_unchanged": {
+    "data/runs.db": true,
+    "data/checkpoints.db": true,
+    "data/clarifications.db": true,
+    "data/review_workflow.db": true,
+    "data/provisioning.db": true,
+    "data/review_decisions.db": true
+  },
+  "scenario_b_store_unchanged": {
+    "data/scenario_b_live/runs.db": false,
+    "data/scenario_b_live/clarifications.db": false
+  },
+  "backup_verification": {
+    "backup_dir": "/root/projects/SOWSprint-backups/phase515",
+    "sha256sums_files": 76,
+    "sha256sums_verified": true,
+    "main_files_match_manifest": {
+      "data/runs.db": true,
+      "data/checkpoints.db": true,
+      "data/clarifications.db": true,
+      "data/review_workflow.db": true,
+      "data/provisioning.db": true,
+      "data/review_decisions.db": true,
+      "data/scenario_b_live/runs.db": true,
+      "data/scenario_b_live/clarifications.db": true
+    },
+    "integrity_checks_ok": true,
+    "foreign_key_checks_clean": true,
+    "logical_hashes_equal": true,
+    "source_matches_at_backup": {
+      "data/runs.db": true,
+      "data/checkpoints.db": true,
+      "data/clarifications.db": true,
+      "data/review_workflow.db": true,
+      "data/provisioning.db": true,
+      "data/review_decisions.db": true,
+      "data/scenario_b_live/runs.db": true,
+      "data/scenario_b_live/clarifications.db": true
+    }
+  },
+  "scenario_b_live": {
+    "runs": {
+      "run-scenario-b-live-001": {
+        "current_version": 5,
+        "status": "failed",
+        "stage": "critic"
+      }
+    },
+    "revisions": {
+      "1": "audited",
+      "2": "rejected",
+      "3": "rejected",
+      "4": "rejected",
+      "5": "rejected"
+    },
+    "clarifications": {
+      "rows": 9,
+      "status": {
+        "answered": 7,
+        "open": 2
+      },
+      "request_ids": [
+        "clar-0a9e8c33df3a3d3a",
+        "clar-11d9a3a2664814fe",
+        "clar-1d7b82796dc99df0",
+        "clar-27044a5c96ee520f",
+        "clar-3de6027021e7a282",
+        "clar-6f79f88e3d6cff7f",
+        "clar-72bf433070f21ce2",
+        "clar-82eaaedfe3a0552c",
+        "clar-973239f3b694b20c"
+      ],
+      "all_answered": false
+    },
+    "protected_ids_present": {
+      "run_ids": true,
+      "revision_numbers": true,
+      "clarification_request_ids": true
+    }
+  },
+  "audit_trail": {
+    "files_at_backup": 62,
+    "files_current": 87,
+    "matches_backup": false
+  },
+  "external_changes": [
+    {
+      "store": "data/scenario_b_live/runs.db",
+      "start_sha256": "0b00921aef385394dcd5f70e0f6d0da4abda6868eefa89dab72e88de5ce9d242",
+      "current_sha256": "4e0f8de77c3c2b129b8792c88cca1222123c119fb38d069115d7e487ac3b5293",
+      "current_mtime_utc": "2026-12-26T12:58:57Z",
+      "changed_by_5_15e": false,
+      "reason": "concurrent Scenario B/Workspace Revision progress",
+      "runs_current": {
+        "run-scenario-b-live-001": {
+          "current_version": 5,
+          "status": "failed",
+          "stage": "critic"
+        }
+      },
+      "revisions_current": {
+        "1": "audited",
+        "2": "rejected",
+        "3": "rejected",
+        "4": "rejected",
+        "5": "rejected"
+      }
+    },
+    {
+      "store": "data/scenario_b_live/clarifications.db",
+      "start_sha256": "43a547d2c8028d110fc70fe9f0c8ff33990dcc214a2f552329d82ac307bdeeb9",
+      "current_sha256": "8a197c597d38d8de1d6ef0a52bb647b859a625de9e737b21d2dc42eff18d4af3",
+      "current_mtime_utc": "2026-12-26T12:58:57Z",
+      "changed_by_5_15e": false,
+      "reason": "concurrent Scenario B/Workspace update: clarification rows 7 -> 9",
+      "rows_before": {
+        "total": 7,
+        "status": {
+          "answered": 5,
+          "open": 2
+        }
+      },
+      "rows_after": {
+        "total": 9,
+        "status": {
+          "answered": 7,
+          "open": 2
+        }
+      },
+      "request_ids_unchanged": false
+    }
+  ],
+  "new_sqlite_files_after_inventory": [
+    "data/workspace-5.15c/clarifications.db",
+    "data/workspace-5.15c/provisioning.db",
+    "data/workspace-5.15c/review_workflow.db",
+    "data/workspace-5.15c/runs.db"
+  ],
+  "final_sqlite_files": [
+    {
+      "path": "data/checkpoints.db",
+      "bytes": 3715903488,
+      "sha256": "506178c1ce67032c0f228dffc5dfd3f3ca547dc549157eae9db8543197f435e6",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/clarifications.db",
+      "bytes": 122880,
+      "sha256": "991c5c7783bc90faa167e51579620dc28284fca0360ecc01bba779ab6a9b79e2",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/provisioning.db",
+      "bytes": 12288,
+      "sha256": "57c378c421eb3fc59afe1bf3cc8799bb328fd4a4e63aa8b427c97f4d8bea3b28",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/review_decisions.db",
+      "bytes": 16384,
+      "sha256": "8f95635f958b8493f93b554ec1dbc1506ccf074e3fa2e113208f6dd4fba51754",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/review_workflow.db",
+      "bytes": 20480,
+      "sha256": "a6064a34d3be8b887431aa54d1ced58f50010f67144ce627139439e51eaec43c",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/runs.db",
+      "bytes": 128036864,
+      "sha256": "6caa6ef97511c2b85ae97805c77d26530a14039b2e97936e23f1a1a4411ee6c6",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/scenario_b_live/clarifications.db",
+      "bytes": 40960,
+      "sha256": "8a197c597d38d8de1d6ef0a52bb647b859a625de9e737b21d2dc42eff18d4af3",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/scenario_b_live/runs.db",
+      "bytes": 487424,
+      "sha256": "4e0f8de77c3c2b129b8792c88cca1222123c119fb38d069115d7e487ac3b5293",
+      "in_5_15e_inventory": true
+    },
+    {
+      "path": "data/workspace-5.15c/clarifications.db",
+      "bytes": 32768,
+      "sha256": "39e8eb379e92d6e30ecfcde49d7f1788b2470850feda0036632ba5bad16f9a35",
+      "in_5_15e_inventory": false
+    },
+    {
+      "path": "data/workspace-5.15c/provisioning.db",
+      "bytes": 12288,
+      "sha256": "b33cfb5b9e2a8d6913cd866677c735f73a1adc190d6ad658a1ca6c61c4a78bfd",
+      "in_5_15e_inventory": false
+    },
+    {
+      "path": "data/workspace-5.15c/review_workflow.db",
+      "bytes": 16384,
+      "sha256": "f0fba1a34c971e6b26dbb45b7b987549e731b2d174c80f01a256c112e45de69c",
+      "in_5_15e_inventory": false
+    },
+    {
+      "path": "data/workspace-5.15c/runs.db",
+      "bytes": 401408,
+      "sha256": "8f66aa34bb8d3d2cb4331d9e4d2bc230c0d8039cbb7834c7ff1907389dc4cf3b",
+      "in_5_15e_inventory": false
+    }
+  ],
+  "sqlite_magic_files": [
+    "data/checkpoints.db",
+    "data/clarifications.db",
+    "data/provisioning.db",
+    "data/review_decisions.db",
+    "data/review_workflow.db",
+    "data/runs.db",
+    "data/scenario_b_live/clarifications.db",
+    "data/scenario_b_live/runs.db",
+    "data/workspace-5.15c/clarifications.db",
+    "data/workspace-5.15c/provisioning.db",
+    "data/workspace-5.15c/review_workflow.db",
+    "data/workspace-5.15c/runs.db"
+  ],
+  "dry_run": {
+    "pass": true,
+    "proposed_rows": 764806,
+    "deleted_rows": 764806,
+    "remaining_orphans": {
+      "revisions": 2,
+      "operations": 15257,
+      "decisions": 0,
+      "events": 0,
+      "clarification_requests": 10,
+      "checkpoint_threads": 90,
+      "checkpoints": 791,
+      "writes": 7224,
+      "expected": {
+        "revisions": 2,
+        "operations": 15257,
+        "checkpoint_threads": 90,
+        "checkpoints": 791,
+        "writes": 7224,
+        "clarification_requests": 10
+      }
+    },
+    "external_changes": {
+      "backup_mismatches_before_dry_run": [
+        "data/scenario_b_live/clarifications.db"
+      ],
+      "changed_during_dry_run": [],
+      "main_store_unchanged": true,
+      "scenario_b_unchanged": true,
+      "note": "Scenario B is a live store used by other agents.  A mismatch with the 5.15E backup or a change during this dry run is reported as external, never written by this phase."
+    }
+  },
+  "phase_5_15e_evidence_ok": true,
+  "strict_all_working_stores_unchanged": false,
+  "conclusions": {
+    "main_working_stores_unchanged": true,
+    "main_working_stores_match_backup": true,
+    "scenario_b_runs_unchanged": false,
+    "scenario_b_clarifications_changed_externally": true,
+    "scenario_b_protected_ids_present_in_live_store": true,
+    "backup_sha256sums_verified": true,
+    "backup_main_files_match_manifest": true,
+    "backup_integrity_recorded_ok": true,
+    "backup_foreign_key_checks_clean": true,
+    "backup_tables_logically_equal": true,
+    "scenario_b_audit_trail_matches_backup": false,
+    "dry_run_passed": true,
+    "backup_source_matches_at_backup": true,
+    "new_sqlite_files_after_inventory": [
+      "data/workspace-5.15c/clarifications.db",
+      "data/workspace-5.15c/provisioning.db",
+      "data/workspace-5.15c/review_workflow.db",
+      "data/workspace-5.15c/runs.db"
+    ],
+    "sqlite_magic_files": [
+      "data/checkpoints.db",
+      "data/clarifications.db",
+      "data/provisioning.db",
+      "data/review_decisions.db",
+      "data/review_workflow.db",
+      "data/runs.db",
+      "data/scenario_b_live/clarifications.db",
+      "data/scenario_b_live/runs.db",
+      "data/workspace-5.15c/clarifications.db",
+      "data/workspace-5.15c/provisioning.db",
+      "data/workspace-5.15c/review_workflow.db",
+      "data/workspace-5.15c/runs.db"
+    ]
+  },
+  "note": "Main stores were unchanged throughout Phase 5.15E. Scenario B/Workspace stores are live and were updated by other agents after the 5.15E snapshot; those external changes are reported separately and were not caused by this phase. Data/workspace-5.15c/*.db appeared after the 5.15E inventory."
+}

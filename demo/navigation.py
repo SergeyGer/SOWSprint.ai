@@ -9,12 +9,17 @@ from __future__ import annotations
 
 import streamlit as st
 
+try:
+    from workspace_auth import render_identity_control
+except ModuleNotFoundError:  # imported as ``demo.navigation`` without demo/ on sys.path
+    from demo.workspace_auth import render_identity_control
+
 PAGES = (
     ("Contract Workspace", "pages/1_Contract_Workspace.py"),
     ("Cases", "pages/3_Cases.py"),
     ("Delivery plan", "pages/4_Delivery_Plan.py"),
     ("Review & approval", "pages/5_Review_Approval.py"),
-    ("Run approvals", "pages/6_Run_Approval.py"),
+    ("Workspace review & approval", "pages/6_Run_Approval.py"),
     ("Clarifications", "pages/7_Clarifications.py"),
     ("Draft a SOW", "streamlit_app.py"),
     ("Audit a contract", "pages/2_Audit_an_Existing_Contract.py"),
@@ -34,5 +39,5 @@ def render_sidebar(current: str) -> None:
             except Exception:  # standalone page: keep the shell label without a dead link
                 st.markdown(f"- {label}")
         st.divider()
-        st.caption("Maya Chen · Contract Manager")
         st.caption("Experimental preview")
+    render_identity_control()

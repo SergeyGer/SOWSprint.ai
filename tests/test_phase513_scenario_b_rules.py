@@ -33,8 +33,8 @@ def _clause(document: dict, number: str) -> str:
 
 
 def test_rule_version_is_the_new_structured_version() -> None:
-    assert sb.SCENARIO_B_RULES_VERSION == "5.14B-1"
-    assert rules.SCENARIO_B_RULES_VERSION == "5.14B-1"
+    assert sb.SCENARIO_B_RULES_VERSION == "5.15A-1"
+    assert rules.SCENARIO_B_RULES_VERSION == "5.15A-1"
 
 
 def test_revision_2_false_positives_are_cleared_with_the_saved_parameters() -> None:
@@ -47,7 +47,11 @@ def test_revision_2_false_positives_are_cleared_with_the_saved_parameters() -> N
 
 def test_revision_2_recompute_under_new_owner_decisions_finds_real_gaps() -> None:
     saved = upgrade.load_saved_revision_document()
-    commercial = sb.load_scenario_b()["commercial"]
+    # Revision 2 is a Phase 5.13 historical revision; validate it against the archived
+    # B7-B9 commercial record it was audited against, not the later B10-B12 record.
+    commercial = sb._read_json(
+        sb.scenario_b_dir() / "archive", "commercial-terms-v5.14B-1.json"
+    )
     findings = rules.consistency_findings(saved["document"], commercial)
     assert len(findings) >= 6
     text = _descriptions(findings)
@@ -91,7 +95,9 @@ def test_equivalent_single_start_point_and_non_circularity_are_accepted() -> Non
             "handover. Final Acceptance begins the 30-calendar-day hypercare and the "
             "90-calendar-day warranty and releases the final payment. No intermediate milestone "
             "acceptance starts hypercare or the warranty. Final Acceptance does not depend on "
-            "the start of the warranty or on payment."
+            "the start of the warranty or on payment. Each milestone acceptance review has a "
+            "ten business days deadline. "
+            + rules.B12_ACCEPTANCE_DEMONSTRATION_STATEMENT
         ),
     )
     commercial = sb.load_scenario_b()["commercial"]

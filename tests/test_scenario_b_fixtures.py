@@ -11,7 +11,8 @@ import pytest
 from sowsprint.review import scenario_b as sb
 from sowsprint.review.scenario_b_fixtures import blueprint_digest
 
-EXPECTED_BLUEPRINT_SHA256 = "a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd"
+EXPECTED_BLUEPRINT_SHA256 = "5c768162fb89df3e841c443ca5d56af24880bfbd40135e54c0fd674be29c6eaf"
+PREVIOUS_BLUEPRINT_SHA256 = "a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd"
 
 
 @pytest.fixture(scope="module")
@@ -27,13 +28,23 @@ def scenario() -> dict:
 def test_blueprint_has_a_stable_id_version_and_sha256(scenario: dict) -> None:
     fixture = scenario["blueprint"]
     assert fixture["id"] == "SOWB-BLUEPRINT-001"
-    assert fixture["version"] == "1.0.0"
+    assert fixture["version"] == "1.1.0"
     assert fixture["status"] == "FIXED_BASELINE"
     assert fixture["synthetic"] is True
     assert fixture["sha256"] == EXPECTED_BLUEPRINT_SHA256
     assert fixture["sha256"] == blueprint_digest(fixture)
     assert len(fixture["sha256"]) == 64
     assert sb.validate_blueprint(fixture) == []
+    archived = sb._read_json(
+        sb.scenario_b_dir() / "archive", "technical-blueprint-v1.0.0.json"
+    )
+    assert archived["version"] == "1.0.0"
+    assert archived["sha256"] == PREVIOUS_BLUEPRINT_SHA256
+    assert any(
+        item.get("version") == "1.0.0"
+        and item.get("sha256") == PREVIOUS_BLUEPRINT_SHA256
+        for item in fixture.get("change_history") or []
+    )
 
 
 def test_blueprint_fully_specifies_milestones_epics_stories_points_ac_nfr_and_dod(
@@ -380,7 +391,8 @@ def test_evidence_corpus_has_distinct_support_sources_for_every_required_topic(
 
 def test_liability_caps_are_b7_structured_without_a_fees_formula(scenario: dict) -> None:
     commercial = scenario["commercial"]
-    assert commercial["commercial_record_version"] == "5.14B-1"
+    assert commercial["commercial_record_version"] == "5.15A-1"
+    assert commercial["previous_commercial_record_version"] == "5.14B-1"
     liability = commercial["liability"]
     assert liability["general_cap_usd"] == 480000.0
     assert liability["increased_aggregate_cap_usd"] == 960000.0

@@ -23,9 +23,9 @@
     "effective_date_basis": "",
     "planned_project_start_date": null,
     "schedule_basis": "",
-    "blueprint_id": "",
-    "blueprint_version": "",
-    "blueprint_sha256": "",
+    "blueprint_id": "SOWB-BLUEPRINT-001",
+    "blueprint_version": "1.1.0",
+    "blueprint_sha256": "5c768162fb89df3e841c443ca5d56af24880bfbd40135e54c0fd674be29c6eaf",
     "jurisdiction": "EU",
     "governing_law": "Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods (CISG) and conflict-of-laws rules.",
     "executive_summary": "Synthetic positive Scenario B: a fixed four-milestone Blueprint, six agreed payments totalling USD 480,000, German law and Berlin jurisdiction, and clearly labelled synthetic test confirmations. Not a real contract, legal opinion, or approval.",
@@ -71,7 +71,7 @@
       {
         "number": "4",
         "heading": "Fees, Payment Schedule and Currency",
-        "body": "The total fixed fee is USD 480,000. The six milestone payments in Schedule 2 sum to 100% of that total and are invoiced net 30 days from a valid invoice. Payment triggers are objective and reference only M1 to M4, with the final payment released on Final Acceptance under clause 5.",
+        "body": "4.1 Fixed fee. The total fixed fee is USD 480,000, payable in USD. No other fee applies, except that documented non-cancellable third-party costs are reimbursed at cost on a termination for convenience under Clause 15.\n\n4.2 Payment schedule. The fixed fee is paid in six payments, totalling 100% (USD 480,000): (a) P1 — 10% (USD 48,000). Trigger: P1 of USD 48,000 is earned upon completion of both the project kick-off and the recording of the initial agreed Blueprint version. No separate offline demonstration is required. P1 is a standalone mobilisation fee and becomes fully earned and non-refundable solely due to early termination once both conditions are met. (b) P2 — 15% (USD 72,000). Trigger: the M1 acceptance certificate, or M1 deemed acceptance under Clause 5. (c) P3 — 20% (USD 96,000). Trigger: the M2 acceptance certificate, or M2 deemed acceptance under Clause 5. (d) P4 — 20% (USD 96,000). Trigger: the M3 acceptance certificate, or M3 deemed acceptance under Clause 5. (e) P5 — 20% (USD 96,000). Trigger: the M4 acceptance certificate, or M4 deemed acceptance under Clause 5. (f) P6 — 15% (USD 72,000). Trigger: the final acceptance certificate, or final deemed acceptance under Clause 5, following complete acceptance-pack handover.\n\n4.3 Invoicing and payment terms. Each payment is invoiced after its objective trigger is satisfied and is payable net 30 days from a valid invoice. Amounts are fixed and exclusive of any synthetic tax placeholder.\n\n4.4 Permitted triggers. Only the six triggers above release payment. P1 is earned only under Clause 4.2(a) and is not a milestone payment. P2, P3, P4 and P5 reference only M1, M2, M3 and M4 respectively, with deemed acceptance under Clause 5 available for each. P6 is released only on Final Acceptance and complete acceptance-pack handover under Clause 5. No other trigger releases payment, and M5 or any later milestone is not part of the approved Blueprint.\n\n4.5 Final payment. The final payment is released only after Final Acceptance and complete acceptance-pack handover. It does not require any separate warranty-start event. Hypercare service-level results are not a condition of it.\n\n4.6 Synthetic status. No real invoice or real payment is issued under this synthetic fixture.",
         "citations": [
           "SYN-COMMERCIAL-01-C1",
           "SYN-PAYMENTS-01-C1",
@@ -86,7 +86,7 @@
       {
         "number": "5",
         "heading": "Acceptance and Final Acceptance",
-        "body": "Each milestone requires a complete acceptance pack containing the deliverables, test results, open risks, synthetic confirmations, the TEST ONLY notice, and evidence that the applicable acceptance criteria and Definition of Done are met. The Customer has ten business days after a complete acceptance pack to issue a written acceptance certificate or a written reasoned rejection identifying the non-conforming items. If the Customer does not respond within that period, the milestone is deemed accepted. The Supplier may remediate a reasoned rejection and resubmit within ten business days; the resubmission receives a new ten-business-day review period, and deemed acceptance applies only after that period. Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, when the Customer issues the final acceptance certificate or final deemed acceptance. Final Acceptance starts the 30-calendar-day hypercare period and the 90-calendar-day warranty and releases the final payment under Schedule 2. Intermediate milestone acceptance does not start hypercare or the warranty. Final Acceptance is not conditional on the start of the warranty or on payment.",
+        "body": "Each milestone requires a complete acceptance pack containing the deliverables, test results, open risks, synthetic confirmations, the TEST ONLY notice, and evidence that the applicable acceptance criteria and Definition of Done are met. The Customer has ten business days after a complete acceptance pack to issue a written acceptance certificate or a written reasoned rejection identifying the non-conforming items. If the Customer does not respond within that period, the milestone is deemed accepted. The Supplier may remediate a reasoned rejection and resubmit within ten business days; the resubmission receives a new ten-business-day review period, and deemed acceptance applies only after that period. Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, when the Customer issues the final acceptance certificate or final deemed acceptance. Final Acceptance starts the 30-calendar-day hypercare period and the 90-calendar-day warranty and releases the final payment under Schedule 2. Intermediate milestone acceptance does not start hypercare or the warranty. Final Acceptance is not conditional on the start of the warranty or on payment. For the avoidance of doubt, a controlled synthetic simulation of a future Hypercare start within the M4 demonstration, in an isolated test context, may be used to confirm the SOWB-13 acceptance criteria before M4 acceptance. The simulation must not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole start point for Hypercare and Warranty.",
         "citations": [
           "SYN-ACCEPTANCE-01-C1",
           "SYN-ACCEPTANCE-01-C2",
@@ -120,7 +120,7 @@
       {
         "number": "7",
         "heading": "Change Control",
-        "body": "No change to scope, total value, payment schedule, acceptance procedure, hypercare, warranty, liability caps, retention, Severity 1 classification, order of precedence, or other protected terms is effective without a written change request and an explicit written variation. The fixed Blueprint and Schedule 2 may be changed only through that process. Synthetic owner commercial decisions B7 to B9 are recorded as a synthetic written variation under this Clause 7 in SYN-COMMERCIAL-VARIATION-01; that record is a test fixture and contains no real signature, no real approval and no real legal opinion.",
+        "body": "No change to scope, total value, payment schedule, acceptance procedure, hypercare, warranty, liability caps, retention, Severity 1 classification, order of precedence, or other protected terms is effective without a written change request and an explicit written variation. The fixed Blueprint and Schedule 2 may be changed only through that process. Synthetic owner commercial decisions B7 to B9 are recorded as a synthetic written variation under this Clause 7 in SYN-COMMERCIAL-VARIATION-01; Phase 5.15A owner decisions B10 to B12 are recorded in the Phase 5.15A owner-decision record and applied in this fixture. Those records are test fixtures and contain no real signature, no real approval and no real legal opinion.",
         "citations": [
           "SYN-COMMERCIAL-01-C2",
           "SYN-GOVERNANCE-01-C2",
@@ -237,7 +237,7 @@
       {
         "number": "15",
         "heading": "Termination and Pro-Rata",
-        "body": "15.1 Termination for material breach. Either Party may terminate this SOW for material breach by written notice after a 30-day cure period. 15.2 Termination for convenience. The Customer may terminate for convenience on 30 days' written notice. 15.3 Earned amounts on termination for convenience. The total earned amount is the sum, without double counting, of: (a) P1 of USD 48,000 if, before the termination takes effect, the project kick-off has been held and the initial version of the agreed Blueprint has been recorded. P1 is a standalone mobilisation fee and, once both conditions are met, is fully earned and non-refundable solely due to early termination; (b) the value of milestones fully accepted before termination; (c) the pro-rata value of the unfinished milestone under Clause 15.4; (d) P6 only if Final Acceptance has occurred and the acceptance-pack transfer conditions were satisfied before termination; and (e) documented non-refundable third-party costs at actual cost. The maximum aggregate earned amount is USD 480,000. The total of all invoices may not exceed USD 480,000. 15.4 Pro-rata calculation. The pro-rata share equals the in-flight milestone fee multiplied by its accepted story points, divided by that milestone's total story points: M1 is USD 72,000 with 13 points; M2 is USD 96,000 with 18 points; M3 is USD 96,000 with 21 points; and M4 is USD 96,000 with 21 points. 15.5 Final reconciliation. The Supplier prepares a final reconciliation statement that tracks earned, invoiced, credited, paid and refunded amounts separately. If earned exceeds invoiced less credits, the Supplier issues an additional invoice for the difference. If they are equal, no invoice is issued. If invoiced less credits exceeds earned, the Supplier issues a Credit Note for the difference; the Credit Note reduces unpaid debt. Any amount actually paid above the earned amount is returned to the Customer within 30 calendar days after final reconciliation. No credit or overpayment is carried forward to any future project. 15.6 Earned milestone values are not reopened, but the final reconciliation and Credit Note rule apply. Schedule 2 states the same structured commercial position.",
+        "body": "15.1 Termination for material breach. Either Party may terminate this SOW for material breach by written notice after a 30-day cure period. 15.2 Termination for convenience. The Customer may terminate for convenience on 30 days' written notice. 15.3 Earned amounts on termination for convenience. The total earned amount is the sum, without double counting, of: (a) P1 of USD 48,000 if, before the termination takes effect, the project kick-off has been held and the initial version of the agreed Blueprint has been recorded. P1 is a standalone mobilisation fee and, once both conditions are met, is fully earned and non-refundable solely due to early termination; no separate offline demonstration is required; (b) the value of milestones fully accepted before termination; (c) the pro-rata value of the unfinished milestone under Clause 15.4; (d) P6 only if Final Acceptance has occurred and the acceptance-pack transfer conditions were satisfied before termination; and (e) documented non-refundable third-party costs at actual cost. The maximum aggregate earned amount is USD 480,000. The total of all invoices may not exceed USD 480,000. 15.4 Pro-rata calculation. The pro-rata share equals the in-flight milestone fee multiplied by its accepted story points, divided by that milestone's total story points: M1 is USD 72,000 with 13 points; M2 is USD 96,000 with 18 points; M3 is USD 96,000 with 21 points; and M4 is USD 96,000 with 21 points. 15.5 Final reconciliation. The Supplier shall prepare and deliver the final reconciliation statement to the Customer within ten (10) Business Days following the effective date of termination for convenience. Any actual overpayment shall be refunded within thirty (30) calendar days following the earlier of the delivery of the final reconciliation statement or the expiry of that ten-Business-Day period. A late delivery of the final reconciliation statement does not extend this refund period. The final reconciliation statement tracks earned, invoiced, credited, paid and refunded amounts separately. If earned exceeds invoiced less credits, the Supplier issues an additional invoice for the difference. If they are equal, no invoice is issued. If invoiced less credits exceeds earned, the Supplier issues a Credit Note for the difference; the Credit Note reduces unpaid debt. No credit or overpayment is carried forward to any future project. 15.6 Earned milestone values are not reopened, but the final reconciliation and Credit Note rule apply. Schedule 2 states the same structured commercial position.",
         "citations": [
           "SYN-TERMINATION-01-C1",
           "SYN-TERMINATION-01-C2",
@@ -282,7 +282,7 @@
     "payment_schedule": [
       {
         "name": "P1 Synthetic kick-off and test baseline",
-        "trigger": "Synthetic project kick-off held AND the initial version of the agreed Blueprint SOWB-BLUEPRINT-001 recorded; P1 is a standalone mobilisation fee and becomes fully earned and non-refundable solely due to early termination once both conditions are met.",
+        "trigger": "P1 of USD 48,000 is earned upon completion of both the project kick-off and the recording of the initial agreed Blueprint version. No separate offline demonstration is required. P1 is a standalone mobilisation fee and becomes fully earned and non-refundable solely due to early termination once both conditions are met.",
         "percentage": 10.0,
         "amount_usd": 48000.0
       },
@@ -326,23 +326,26 @@
       "All confirmations, including DPO, Compliance Lead, works council, liability cap, and legal review, are synthetic test fixtures.",
       "The fixed general liability cap is USD 480,000; the combined increased aggregate cap for data-protection, IP and confidentiality breaches is USD 960,000; total limited liability across all categories does not exceed USD 960,000 and the caps do not add to USD 1,440,000.",
       "No monetary service credits apply during hypercare; no separate monthly run fee is defined.",
-      "Hypercare (30 calendar days) and warranty (90 calendar days) start only on Final Acceptance."
+      "Hypercare (30 calendar days) and warranty (90 calendar days) start only on Final Acceptance.",
+      "P1 requires only the project kick-off and the recording of the initial agreed Blueprint version; no separate offline demonstration is required. The Supplier delivers the final reconciliation within ten (10) Business Days following the effective date of termination for convenience, and any overpayment is refunded within thirty (30) calendar days following the earlier of delivery or expiry of that period. SOWB-13 is demonstrated by an isolated synthetic simulation that starts neither Hypercare nor Warranty."
     ],
     "assumptions_and_dependencies": [
       "All customer, supplier, evidence, and confirmation content is a SYNTHETIC TEST FIXTURE and is not real.",
-      "The fixed Blueprint SOWB-BLUEPRINT-001 v1.0.0 is the baseline for this scenario; no real client sign-off is claimed.",
+      "The fixed Blueprint SOWB-BLUEPRINT-001 v1.1.0 is the baseline for this scenario; no real client sign-off is claimed.",
       "Works Council consultation, DPO input, liability-cap confirmation, and legal review are synthetic fixtures only.",
       "Jira and Notion payloads target a TEST ONLY environment; no live credentials or external writes are authorised.",
-      "Synthetic owner commercial decisions B7 to B9 are recorded as a synthetic written variation under Clause 7 in SYN-COMMERCIAL-VARIATION-01; they contain no real signature, approval or legal opinion.",
+      "Synthetic owner commercial decisions B7 to B9 are recorded as a synthetic written variation under Clause 7 in SYN-COMMERCIAL-VARIATION-01; Phase 5.15A owner decisions B10 to B12 are recorded in the Phase 5.15A owner-decision record and applied in this fixture; they contain no real signature, approval or legal opinion.",
       "A real human approval for the exact Workspace revision remains required before any live provisioning.",
       "Hypercare (30 calendar days) and warranty (90 calendar days) start only on Final Acceptance; the pro-rata rule uses the same commercial terms as Schedule 2.",
-      "Payment amounts are in USD and inclusive of the fixed fee; any tax value is a synthetic placeholder."
+      "Payment amounts are in USD and inclusive of the fixed fee; any tax value is a synthetic placeholder.",
+      "The project calendar starts on the date the synthetic project kick-off is held; P1 is earned only upon completion of both the project kick-off and the recording of the initial agreed Blueprint version, with no separate offline demonstration.",
+      "The SOWB-13 hypercare and warranty visibility criterion is demonstrated before M4 acceptance by a controlled synthetic simulation in an isolated test context; the simulation does not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole start point."
     ],
-    "acceptance_process": "Acceptance follows clause 5. Each milestone requires a complete acceptance pack. The Customer has ten business days to accept or give a written reasoned rejection; the Supplier may remediate and resubmit, and deemed acceptance applies only after the review period. Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, and only then start the 30-calendar-day hypercare and the 90-calendar-day warranty and release the final payment. Intermediate milestone acceptance starts neither period.",
-    "change_control": "Changes require a written change request and an explicit written variation and may not alter the fixed Blueprint, total value, payment schedule, acceptance procedure, hypercare, warranty, liability caps, retention, Severity 1 classification, order of precedence, or pro-rata rule without explicit agreement. Synthetic owner decisions B7 to B9 are recorded as a synthetic written variation under Clause 7.",
-    "termination": "Terminate for material breach after a 30-day cure, or for convenience on 30 days' notice. Earned amounts include P1 of USD 48,000 only after kick-off and initial Blueprint recording, fully accepted milestones, the pro-rata share of the in-flight milestone, P6 only on Final Acceptance and acceptance-pack transfer, and documented non-refundable third-party costs at actual cost. A final reconciliation tracks earned, invoiced, credited, paid and refunded separately; positive balances are invoiced, negative balances produce a Credit Note, and overpayments are refunded within 30 calendar days after final reconciliation with no carry-forward. Maximum aggregate earned is USD 480,000.",
+    "acceptance_process": "Acceptance follows clause 5. Each milestone requires a complete acceptance pack. The Customer has ten business days to accept or give a written reasoned rejection; the Supplier may remediate and resubmit, and deemed acceptance applies only after the review period. Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, and only then start the 30-calendar-day hypercare and the 90-calendar-day warranty and release the final payment. Intermediate milestone acceptance starts neither period. For the M4 acceptance pack, SOWB-13 is demonstrated by a controlled synthetic simulation of a future Hypercare start in an isolated test context. The simulation must not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole start point for Hypercare and Warranty.",
+    "change_control": "Changes require a written change request and an explicit written variation and may not alter the fixed Blueprint, total value, payment schedule, acceptance procedure, hypercare, warranty, liability caps, retention, Severity 1 classification, order of precedence, or pro-rata rule without explicit agreement. Synthetic owner decisions B7 to B9 are recorded as a synthetic written variation under Clause 7; Phase 5.15A owner decisions B10 to B12 are recorded in the Phase 5.15A owner-decision record and applied in this fixture.",
+    "termination": "Terminate for material breach after a 30-day cure, or for convenience on 30 days' notice. Earned amounts include P1 of USD 48,000 only after kick-off and initial Blueprint recording (no separate offline demonstration), fully accepted milestones, the pro-rata share of the in-flight milestone, P6 only on Final Acceptance and acceptance-pack transfer, and documented non-refundable third-party costs at actual cost. The Supplier prepares and delivers the final reconciliation statement within ten (10) Business Days following the effective date of termination for convenience; it tracks earned, invoiced, credited, paid and refunded separately; positive balances are invoiced, negative balances produce a Credit Note, and any actual overpayment is refunded within thirty (30) calendar days following the earlier of delivery of the final reconciliation statement or expiry of that ten-Business-Day period; no carry-forward and no extension for late reconciliation. Maximum aggregate earned is USD 480,000.",
     "data_protection": "Synthetic records only; DPO consultation and DPIA before synthetic go-live; synthetic test data deleted 90 calendar days after Final Acceptance or 30 calendar days after early termination, whichever applicable period occurs earlier; transitional archiving does not replace deletion and deletions are logged. DPO input is the synthetic fixture CONF-B-DPO, not real legal advice.",
-    "intellectual_property": "Foreground IP in synthetic deliverables is assigned on milestone payment. The Supplier retains pre-existing tools. Accepted-milestone licences survive termination.",
+    "intellectual_property": "Foreground IP in synthetic deliverables is assigned on milestone payment. The Supplier retains pre-existing tools. Accepted-milestone licences survive termination.\n\nLiability for intellectual-property infringement is subject to the combined, non-additive aggregate liability cap of USD 960,000 applicable to data-protection breaches, intellectual-property infringement and confidentiality breaches, subject to the exceptions set out in Clause 9.4. The same damage shall not be recovered more than once.",
     "schedules": [
       {
         "schedule": "1",
@@ -478,7 +481,7 @@
           {
             "id": "M4",
             "name": "M4 Compliance, Hardening and Acceptance",
-            "objective": "Complete synthetic compliance fixtures, hardening, cutover, hypercare, and the acceptance pack.",
+            "objective": "Complete synthetic compliance fixtures, hardening, cutover, and the acceptance pack; demonstrate readiness for the start of hypercare and warranty without starting either period.",
             "duration_weeks": 4,
             "epics": [
               {
@@ -519,7 +522,7 @@
                     "acceptance_criteria": [
                       "As a synthetic delivery lead, I want an acceptance pack and cutover plan with a TEST ONLY notice, so that the final candidate can be reviewed deterministically.",
                       "GIVEN all prior synthetic stories are accepted WHEN the acceptance pack is assembled THEN it contains test results, open risks, synthetic confirmations, and a TEST ONLY notice.",
-                      "GIVEN cutover is complete WHEN hypercare begins THEN the 30-day hypercare and 90-day warranty terms are visible."
+                      "GIVEN the M4 acceptance pack is being prepared in an isolated test context WHEN a controlled synthetic simulation of a future Hypercare start is run THEN the availability of information on the 30-calendar-day Hypercare, the 90-calendar-day Warranty, SLA and incident handling and the start conditions is demonstrated without starting actual Hypercare or Warranty, creating Final Acceptance, triggering P5 or P6, altering production records or calling external integrations; Final Acceptance remains the sole start point."
                     ]
                   }
                 ]
@@ -559,7 +562,7 @@
         "total_value_usd": 480000.0,
         "payment_count": 6,
         "payment_percentage_total": 100.0,
-        "payment_terms": "Each milestone payment is invoiced after its objective trigger is satisfied and is payable net 30 days from a valid invoice. Amounts are fixed and exclusive of any synthetic tax placeholder.",
+        "payment_terms": "Each payment is invoiced after its objective trigger is satisfied and is payable net 30 days from a valid invoice. Amounts are fixed and exclusive of any synthetic tax placeholder.",
         "pro_rata_rule": "The Customer may terminate for convenience on 30 days' written notice. For the in-flight milestone, the Supplier invoices the milestone fee multiplied by accepted story points divided by the milestone's total story points. Documented non-refundable third-party costs are reimbursed at actual cost. The value of fully accepted milestones is earned and is included in the final reconciliation without double counting; earned milestone values are not reopened. The maximum aggregate earned amount and the total of all invoices under this fixture may not exceed USD 480,000.",
         "liability_cap_usd": 480000.0,
         "liability_cap_basis": "Fixed general cap of USD 480,000 and one combined increased aggregate cap of USD 960,000, recorded in synthetic confirmation CONF-B-LIABILITY-CAP and synthetic variation SYN-COMMERCIAL-VARIATION-01. The caps are not additive.",
@@ -584,6 +587,83 @@
           "project kick-off held",
           "initial version of the agreed Blueprint recorded"
         ],
+        "p1_earning_statement": "P1 of USD 48,000 is earned upon completion of both the project kick-off and the recording of the initial agreed Blueprint version. No separate offline demonstration is required.",
+        "payment_schedule": [
+          {
+            "id": "PAY-B-1",
+            "name": "P1 Synthetic kick-off and test baseline",
+            "percentage": 10.0,
+            "amount_usd": 48000.0,
+            "trigger": "P1 of USD 48,000 is earned upon completion of both the project kick-off and the recording of the initial agreed Blueprint version. No separate offline demonstration is required. P1 is a standalone mobilisation fee and becomes fully earned and non-refundable solely due to early termination once both conditions are met."
+          },
+          {
+            "id": "PAY-B-2",
+            "name": "P2 M1 Foundation acceptance",
+            "percentage": 15.0,
+            "amount_usd": 72000.0,
+            "trigger": "M1 acceptance certificate issued under clause 5, or M1 deemed acceptance under clause 5."
+          },
+          {
+            "id": "PAY-B-3",
+            "name": "P3 M2 Core case management acceptance",
+            "percentage": 20.0,
+            "amount_usd": 96000.0,
+            "trigger": "M2 acceptance certificate issued under clause 5, or M2 deemed acceptance under clause 5."
+          },
+          {
+            "id": "PAY-B-4",
+            "name": "P4 M3 Document automation and integrations acceptance",
+            "percentage": 20.0,
+            "amount_usd": 96000.0,
+            "trigger": "M3 acceptance certificate issued under clause 5, or M3 deemed acceptance under clause 5."
+          },
+          {
+            "id": "PAY-B-5",
+            "name": "P5 M4 Functional acceptance",
+            "percentage": 20.0,
+            "amount_usd": 96000.0,
+            "trigger": "M4 acceptance certificate issued under clause 5, or M4 deemed acceptance under clause 5."
+          },
+          {
+            "id": "PAY-B-6",
+            "name": "P6 Final acceptance and handover",
+            "percentage": 15.0,
+            "amount_usd": 72000.0,
+            "trigger": "Final acceptance certificate or final deemed acceptance under clause 5 following complete acceptance-pack handover; Final Acceptance starts the 30-calendar-day hypercare and the 90-calendar-day warranty and releases this payment."
+          }
+        ],
+        "payment_trigger_rule": "Only the six triggers above release payment. P1 is earned only under Clause 4.2(a) and is not a milestone payment. P2, P3, P4 and P5 reference only M1, M2, M3 and M4 respectively, with deemed acceptance under Clause 5 available for each. P6 is released only on Final Acceptance and complete acceptance-pack handover under Clause 5. No other trigger releases payment, and M5 or any later milestone is not part of the approved Blueprint.",
+        "final_reconciliation_deadline_business_days": 10,
+        "final_reconciliation_deadline_basis": "ten (10) Business Days following the effective date of termination for convenience",
+        "final_reconciliation_statement": "The Supplier shall prepare and deliver the final reconciliation statement to the Customer within ten (10) Business Days following the effective date of termination for convenience. Any actual overpayment shall be refunded within thirty (30) calendar days following the earlier of the delivery of the final reconciliation statement or the expiry of that ten-Business-Day period.",
+        "overpayment_refund_basis": "thirty (30) calendar days following the earlier of the delivery of the final reconciliation statement or the expiry of the ten-Business-Day period",
+        "late_reconciliation_does_not_extend_refund_deadline": true,
+        "hypercare_acceptance_demonstration": {
+          "story": "SOWB-13",
+          "milestone": "M4",
+          "mechanism": "controlled synthetic simulation of a future Hypercare start within the M4 demonstration",
+          "context": "isolated test context",
+          "statement": "A controlled synthetic simulation of a future Hypercare start within the M4 demonstration, in an isolated test context, may be used to confirm the SOWB-13 acceptance criteria before M4 acceptance. The simulation must not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole start point for Hypercare and Warranty.",
+          "prohibited_effects": [
+            "start actual Hypercare",
+            "start actual Warranty",
+            "create Final Acceptance",
+            "trigger P5",
+            "trigger P6",
+            "alter production records",
+            "call external integrations"
+          ],
+          "sole_start_point": "Final Acceptance"
+        },
+        "owner_decision_record_version": "5.15A-1",
+        "variation_decision_ids": [
+          "B7",
+          "B8",
+          "B9",
+          "B10",
+          "B11",
+          "B12"
+        ],
         "maximum_aggregate_earned_usd": 480000.0,
         "termination_reconciliation": {
           "track_separately": [
@@ -598,13 +678,17 @@
           "negative_balance": "Credit Note reducing unpaid debt",
           "overpayment_refund_trigger": "amount actually paid above earned",
           "overpayment_refund_days": 30,
-          "overpayment_refund_basis": "30 calendar days after final reconciliation",
+          "final_reconciliation_deadline_business_days": 10,
+          "final_reconciliation_deadline_basis": "ten (10) Business Days following the effective date of termination for convenience",
+          "final_reconciliation_statement": "The Supplier shall prepare and deliver the final reconciliation statement to the Customer within ten (10) Business Days following the effective date of termination for convenience. Any actual overpayment shall be refunded within thirty (30) calendar days following the earlier of the delivery of the final reconciliation statement or the expiry of that ten-Business-Day period.",
+          "overpayment_refund_basis": "thirty (30) calendar days following the earlier of the delivery of the final reconciliation statement or the expiry of the ten-Business-Day period",
+          "late_reconciliation_does_not_extend_refund_deadline": true,
           "no_carry_forward": true
         },
         "liability_cap_confirmation_status": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
         "liability_cap_confirmation": "CONF-B-LIABILITY-CAP — synthetic test fixture only",
-        "acceptance_process": "Each milestone requires a complete acceptance pack containing the deliverables, test results, open risks, synthetic confirmations, the TEST ONLY notice, and evidence that the applicable acceptance criteria and Definition of Done are met. The Customer has ten business days to issue a written acceptance certificate or a written reasoned rejection. A rejection identifies the non-conforming items; the Supplier may remediate and resubmit within ten business days, and the resubmission receives a new ten-business-day review. Deemed acceptance applies only after the review period. Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, and only then start hypercare and the warranty and release the final payment.",
-        "final_acceptance_definition": "Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, when the Customer issues the final acceptance certificate or final deemed acceptance. Final Acceptance starts hypercare and the warranty and releases the final payment. It is not conditional on warranty start or on payment.",
+        "acceptance_process": "Each milestone requires a complete acceptance pack containing the deliverables, test results, open risks, synthetic confirmations, the TEST ONLY notice, and evidence that the applicable acceptance criteria and Definition of Done are met. The Customer has ten business days to issue a written acceptance certificate or a written reasoned rejection. A rejection identifies the non-conforming items; the Supplier may remediate and resubmit within ten business days, and the resubmission receives a new ten-business-day review. Deemed acceptance applies only after the review period. Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, and only then start hypercare and the warranty and release the final payment. For the M4 acceptance pack, the SOWB-13 visibility criterion is demonstrated by a controlled synthetic simulation of a future Hypercare start in an isolated test context. The simulation must not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole start point for Hypercare and Warranty.",
+        "final_acceptance_definition": "Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, when the Customer issues the final acceptance certificate or final deemed acceptance. Final Acceptance starts hypercare and the warranty and releases the final payment. It is not conditional on warranty start or on payment. Final Acceptance remains the sole start point for Hypercare and Warranty; a controlled synthetic simulation under the acceptance procedure is not Final Acceptance.",
         "hypercare_days": 30,
         "hypercare_start": "Final Acceptance",
         "warranty_days": 90,

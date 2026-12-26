@@ -1,0 +1,98 @@
+{
+  "closed_request_ids": [
+    "clar-27044a5c96ee520f",
+    "clar-973239f3b694b20c"
+  ],
+  "commercial_record_version": "5.15A-1",
+  "customer_contacted": false,
+  "external_writes": 0,
+  "historical_rows": [
+    {
+      "request_id": "clar-0a9e8c33df3a3d3a",
+      "row_sha256": "f0441d36129d357714d7163e8d60785f3e5efe11ebb93f7265be54f03ca0517d",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-1d7b82796dc99df0",
+      "row_sha256": "7116b80c19dce015bb73c01d005461de6b74f045bd575a0431f720eea9014b4f",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-82eaaedfe3a0552c",
+      "row_sha256": "f383ea587fb1e953c013cc0e7fe1a25beceffecdbd9f26252a23c5bbd5264838",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-72bf433070f21ce2",
+      "row_sha256": "83f1552c3e3bd7231edc4a5bbaf0789de1f44cd7f959f5b6e84046489919cba8",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-6f79f88e3d6cff7f",
+      "row_sha256": "7176be9f52d32220bb60a33879dc55c2f95119577ff34cd18bdadcbb530ebbbe",
+      "status": "answered"
+    }
+  ],
+  "label": "SYNTHETIC TEST FIXTURE — CLARIFICATION CLOSURES FROM B10-B11 — NOT A REAL CUSTOMER CONTACT OR APPROVAL",
+  "mappings": [
+    {
+      "answer": "Resolved from synthetic owner decision B10 (source: docs/fin-509/phase5.15a-owner-decisions.json (B10); commercial record 5.15A-1 payments[0].trigger and termination_reconciliation.p1 in docs/fin-509/scenario-b/commercial-terms.json).\n\nApplied wording: Clause 4.2(a) and payment_schedule.P1 carry the exact B10 text: 'P1 of USD 48,000 is earned upon completion of both the project kick-off and the recording of the initial agreed Blueprint version. No separate offline demonstration is required.' Clause 4.4 now separates the standalone P1 trigger, the P2-P5 milestone triggers and the Final-Acceptance P6 trigger. Clause 15.3 records that no separate offline demonstration is required; schedule_basis and assumptions_and_dependencies make the project calendar start and both P1 earning conditions unambiguous. Schedule 2, the synthetic sources and the rendered PDF carry the same structured position.\n\nImplementation verification: sowsprint.review.scenario_b_upgrade.build_scenario_b_revision_5_candidate produced Revision 5 deterministically; sowsprint.review.scenario_b_rules.revision_4_finding_resolution reported 4; payment_schedule.P1 resolved; advanced deterministic checks reported 0 findings; live validation and PDF consistency passed. No separate offline-demonstration condition remains in the P1 trigger, and Clause 4.4 no longer limits every trigger to M1-M4.",
+      "answered_at": "2026-12-26T12:51:55.741553Z",
+      "answered_by": "SYNTHETIC B10-B11 OWNER DECISION RECORD 5.15A-1 — NOT A REAL PERSON OR APPROVAL",
+      "applied_wording": "Clause 4.2(a) and payment_schedule.P1 carry the exact B10 text: 'P1 of USD 48,000 is earned upon completion of both the project kick-off and the recording of the initial agreed Blueprint version. No separate offline demonstration is required.' Clause 4.4 now separates the standalone P1 trigger, the P2-P5 milestone triggers and the Final-Acceptance P6 trigger. Clause 15.3 records that no separate offline demonstration is required; schedule_basis and assumptions_and_dependencies make the project calendar start and both P1 earning conditions unambiguous. Schedule 2, the synthetic sources and the rendered PDF carry the same structured position.",
+      "finding_key": "4; payment_schedule.P1 :: Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+      "history_preserved": {
+        "answer_sha256": "5e84bc3748ee05bdc589faff51e9061c64475177eb9ca624c919bd33228a28fd",
+        "created_at_unchanged": true,
+        "question_unchanged": true
+      },
+      "implementation_verification": "sowsprint.review.scenario_b_upgrade.build_scenario_b_revision_5_candidate produced Revision 5 deterministically; sowsprint.review.scenario_b_rules.revision_4_finding_resolution reported 4; payment_schedule.P1 resolved; advanced deterministic checks reported 0 findings; live validation and PDF consistency passed. No separate offline-demonstration condition remains in the P1 trigger, and Clause 4.4 no longer limits every trigger to M1-M4.",
+      "location": "4; payment_schedule.P1",
+      "matching_owner_decision": "B10",
+      "origin": "B10 owner decision; applied deterministically in Scenario B Revision 5",
+      "question": "The contract cannot state the commercial or organisational terms at 4; payment_schedule.P1 without customer input. Please provide the missing data the audit asks for: Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+      "request_id": "clar-27044a5c96ee520f",
+      "source": "docs/fin-509/phase5.15a-owner-decisions.json (B10); commercial record 5.15A-1 payments[0].trigger and termination_reconciliation.p1 in docs/fin-509/scenario-b/commercial-terms.json",
+      "source_revision": 5,
+      "status_after": "answered",
+      "status_before": "open"
+    },
+    {
+      "answer": "Resolved from synthetic owner decision B11 (source: docs/fin-509/phase5.15a-owner-decisions.json (B11); commercial record 5.15A-1 termination_reconciliation.reconciliation in docs/fin-509/scenario-b/commercial-terms.json).\n\nApplied wording: Clause 15.5 carries the exact B11 text: 'The Supplier shall prepare and deliver the final reconciliation statement to the Customer within ten (10) Business Days following the effective date of termination for convenience. Any actual overpayment shall be refunded within thirty (30) calendar days following the earlier of the delivery of the final reconciliation statement or the expiry of that ten-Business-Day period.' It adds that a late delivery does not extend the refund period. Schedule 2 carries the ten-Business-Day deadline, the earlier-of refund basis and the precise final-reconciliation statement. The B8 Credit Note, pro-rata, P1, P6, no-double-counting, USD 480,000 maximum and positive/zero/negative balance rules are retained.\n\nImplementation verification: sowsprint.review.scenario_b_rules.revision_4_finding_resolution reported 15 resolved; the ten-Business-Day deadline, earlier-of refund trigger and non-extension sentence are present in Clause 15.5 and Schedule 2; advanced deterministic checks reported 0 findings; live validation and PDF consistency passed.",
+      "answered_at": "2026-12-26T12:51:55.748584Z",
+      "answered_by": "SYNTHETIC B10-B11 OWNER DECISION RECORD 5.15A-1 — NOT A REAL PERSON OR APPROVAL",
+      "applied_wording": "Clause 15.5 carries the exact B11 text: 'The Supplier shall prepare and deliver the final reconciliation statement to the Customer within ten (10) Business Days following the effective date of termination for convenience. Any actual overpayment shall be refunded within thirty (30) calendar days following the earlier of the delivery of the final reconciliation statement or the expiry of that ten-Business-Day period.' It adds that a late delivery does not extend the refund period. Schedule 2 carries the ten-Business-Day deadline, the earlier-of refund basis and the precise final-reconciliation statement. The B8 Credit Note, pro-rata, P1, P6, no-double-counting, USD 480,000 maximum and positive/zero/negative balance rules are retained.",
+      "finding_key": "15 :: The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+      "history_preserved": {
+        "answer_sha256": "3061c82a3b83aae380f5bb8a0a4c6a0d6ee9fb589dfa6e632d70ededcc2d2f28",
+        "created_at_unchanged": true,
+        "question_unchanged": true
+      },
+      "implementation_verification": "sowsprint.review.scenario_b_rules.revision_4_finding_resolution reported 15 resolved; the ten-Business-Day deadline, earlier-of refund trigger and non-extension sentence are present in Clause 15.5 and Schedule 2; advanced deterministic checks reported 0 findings; live validation and PDF consistency passed.",
+      "location": "15",
+      "matching_owner_decision": "B11",
+      "origin": "B11 owner decision; applied deterministically in Scenario B Revision 5",
+      "question": "The contract cannot state the commercial or organisational terms at 15 without customer input. Please provide the missing data the audit asks for: The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+      "request_id": "clar-973239f3b694b20c",
+      "source": "docs/fin-509/phase5.15a-owner-decisions.json (B11); commercial record 5.15A-1 termination_reconciliation.reconciliation in docs/fin-509/scenario-b/commercial-terms.json",
+      "source_revision": 5,
+      "status_after": "answered",
+      "status_before": "open"
+    }
+  ],
+  "open_after": 0,
+  "open_before": 2,
+  "owner_decision_links": {
+    "B10": "clar-27044a5c96ee520f",
+    "B11": "clar-973239f3b694b20c",
+    "B12": "no open clarification; Blueprint and SOWB-13 acceptance mechanism only"
+  },
+  "owner_decision_record": "docs/fin-509/phase5.15a-owner-decisions.json",
+  "phase": "5.15A",
+  "revision": 5,
+  "run_id": "run-scenario-b-live-001",
+  "store": "data/scenario_b_live/clarifications.db",
+  "store_sha256_after": "5601cccff5028344303c779aa56e00ce0dd835f167d0ee8283333d17302c36c1",
+  "store_sha256_before": "43a547d2c8028d110fc70fe9f0c8ff33990dcc214a2f552329d82ac307bdeeb9",
+  "synthetic": true
+}

@@ -1,0 +1,81 @@
+{
+  "approved_budget_usd": 24.0,
+  "calls": [
+    {
+      "cached_tokens": 0,
+      "completion_tokens": 3713,
+      "cost_usd": 0.051536,
+      "finish_reason_live": true,
+      "label": "critic",
+      "max_tokens_requested": 12000,
+      "model": "gpt-6.1-terra",
+      "prompt_tokens": 32971,
+      "provider": "openai"
+    }
+  ],
+  "continuation_cap_usd": 5.0,
+  "critic_calls": 1,
+  "critic_cost_usd": 0.051536,
+  "embedding_cost_usd": 0.0,
+  "external_writes": 0,
+  "generated_at_utc": "2026-12-26T12:58:58.843224+00:00",
+  "ledger": {
+    "budget_usd": 3.876975,
+    "by_model": {
+      "gpt-6.1-terra": {
+        "calls": 1.0,
+        "cost_usd": 0.051536,
+        "tokens": 36684.0
+      }
+    },
+    "by_node": {
+      "critic": {
+        "calls": 1.0,
+        "cost_usd": 0.051536,
+        "tokens": 36684.0
+      }
+    },
+    "by_provider": {
+      "openai": 1
+    },
+    "cache_savings_usd": 0.0,
+    "cached_tokens": 0,
+    "calls": 1,
+    "completion_tokens": 3713,
+    "cost_usd": 0.051536,
+    "last_call_at": "2026-12-26T12:58:57.066856",
+    "latency_ms_total": 49906.8508585915,
+    "models_by_node": {
+      "critic": {
+        "gpt-6.1-terra": 1
+      }
+    },
+    "prompt_tokens": 32971,
+    "providers_by_node": {
+      "critic": {
+        "openai": 1
+      }
+    },
+    "session_id": "phase515-live-001",
+    "started_at": "2026-12-26T12:58:07.140583",
+    "total_tokens": 36684
+  },
+  "ledger_attempt_label": "phase515-live-2026-12-26T12:58:05.086253+00:00",
+  "ledger_path": "docs/fin-509/phase5.12b-budget.json",
+  "legal_cost_usd": 0.0,
+  "note": "Phase 5.15D used the authorised USD 3.00 allocation from the existing remaining budget; the ledger cap of USD 5.00 was not changed and no new cap was created. Historical attempt rows 1-4 are preserved byte-equivalently.",
+  "phase": "5.15D",
+  "phase515_authorisation_cap_usd": 3.0,
+  "phase515_remaining_after_usd": 2.948464,
+  "phase515_spent_before_usd": 0.0,
+  "phase515_spent_this_call_usd": 0.051536,
+  "phase_remaining_after_usd": 3.825439,
+  "phase_remaining_before_usd": 3.876975,
+  "phase_spent_after_usd": 1.174561,
+  "phase_spent_before_usd": 1.123025,
+  "prior_total_spent_usd": 14.882422,
+  "spent_this_continuation_usd": 0.051536,
+  "targeted_repair_cost_usd": 0.0,
+  "total_approved_remaining_usd": 9.066042,
+  "total_approved_spent_usd": 14.933958
+}

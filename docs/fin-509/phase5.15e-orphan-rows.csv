@@ -1,0 +1,21 @@
+store,table,category,root_count,rows,classification,proposed,evidence
+data/runs.db,revisions,pytest,152,246,orphan,yes,pytest checkpoint/test-literal provenance
+data/runs.db,revisions,replay,2,2,protected,no,replay-opus/replay-sonnet
+data/runs.db,operations,pytest,1396,26524,orphan,yes,checkpoint/artifact pytest provenance
+data/runs.db,operations,baseline,467,14477,needs owner decision,no,baseline session provenance; deferred
+data/runs.db,operations,demo_benchmark,25,775,needs owner decision,no,capacity/demo/debug orphan sessions; deferred
+data/runs.db,operations,unproven,5,5,needs owner decision,no,no provenance; keep
+data/checkpoints.db,checkpoints,incident,13,107,incident-residual,yes,checkpoint thread has no runs row; session metadata used
+data/checkpoints.db,writes,incident,13,1114,incident-residual,yes,checkpoint thread has no runs row; session metadata used
+data/checkpoints.db,checkpoints,pytest,1206,8162,orphan,yes,checkpoint thread has no runs row; session metadata used
+data/checkpoints.db,writes,pytest,1206,84165,orphan,yes,checkpoint thread has no runs row; session metadata used
+data/checkpoints.db,checkpoints,baseline,87,764,needs owner decision,no,checkpoint thread has no runs row; session metadata used
+data/checkpoints.db,writes,baseline,87,6971,needs owner decision,no,checkpoint thread has no runs row; session metadata used
+data/checkpoints.db,checkpoints,demo_benchmark,3,27,needs owner decision,no,checkpoint thread has no runs row; session metadata used
+data/checkpoints.db,writes,demo_benchmark,3,253,needs owner decision,no,checkpoint thread has no runs row; session metadata used
+data/clarifications.db,clarification_requests,pytest,47,47,orphan,yes,artifact session_id pytest-clarification-demo
+data/clarifications.db,clarification_requests,replay,2,10,protected,no,replay-opus/replay-sonnet
+data/review_workflow.db,approvals,approval-provisioning,1,1,protected,no,orphan review id run-6098de66f0a9 is a real approval record
+data/provisioning.db,provisioning_confirmations,approval-provisioning,1,1,protected,no,orphan review id run-6098de66f0a9 has a provisioning record
+data/runs.db,decisions,none,0,0,none,no,no orphan decision rows
+data/runs.db,events,none,0,0,none,no,no orphan event rows

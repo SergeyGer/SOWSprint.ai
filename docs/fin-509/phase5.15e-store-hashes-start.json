@@ -1,0 +1,200 @@
+{
+  "phase": "5.15E",
+  "captured_at": "2026-12-26T12:42:55Z",
+  "stores": {
+    "data/runs.db": {
+      "file": {
+        "path": "data/runs.db",
+        "bytes": 128036864,
+        "mtime_ns": 1798218956366288581,
+        "sha256": "6caa6ef97511c2b85ae97805c77d26530a14039b2e97936e23f1a1a4411ee6c6",
+        "sidecars": {
+          "-wal": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "-shm": {
+            "bytes": 32768,
+            "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+          }
+        }
+      },
+      "schema_sha256": "2f928d910d2e2b272738c07b3992a8c569adab24d33cebfc76b984ebef06a0bf",
+      "user_version": 0,
+      "tables": {
+        "decisions": {
+          "rows": 1694
+        },
+        "events": {
+          "rows": 2879
+        },
+        "operations": {
+          "rows": 90886
+        },
+        "revisions": {
+          "rows": 9944
+        },
+        "runs": {
+          "rows": 7239
+        }
+      },
+      "internal_tables": {}
+    },
+    "data/checkpoints.db": {
+      "file": {
+        "path": "data/checkpoints.db",
+        "bytes": 3715903488,
+        "mtime_ns": 1798219044501470312,
+        "sha256": "506178c1ce67032c0f228dffc5dfd3f3ca547dc549157eae9db8543197f435e6",
+        "sidecars": {}
+      },
+      "schema_sha256": "3ddfd220155c4513481299ef789407cbef05950457b74dcdfa810394955cc5c8",
+      "user_version": 0,
+      "tables": {
+        "checkpoints": {
+          "rows": 64788
+        },
+        "writes": {
+          "rows": 639205
+        }
+      },
+      "internal_tables": {}
+    },
+    "data/clarifications.db": {
+      "file": {
+        "path": "data/clarifications.db",
+        "bytes": 122880,
+        "mtime_ns": 1798206634221408342,
+        "sha256": "991c5c7783bc90faa167e51579620dc28284fca0360ecc01bba779ab6a9b79e2",
+        "sidecars": {}
+      },
+      "schema_sha256": "4b88e95b3029aed9c1fc1518dfed820d7f734267ec86bcfba09ec367a0c7aa56",
+      "user_version": 0,
+      "tables": {
+        "clarification_requests": {
+          "rows": 129
+        }
+      },
+      "internal_tables": {}
+    },
+    "data/review_workflow.db": {
+      "file": {
+        "path": "data/review_workflow.db",
+        "bytes": 20480,
+        "mtime_ns": 1797588947861868409,
+        "sha256": "a6064a34d3be8b887431aa54d1ced58f50010f67144ce627139439e51eaec43c",
+        "sidecars": {}
+      },
+      "schema_sha256": "5ff4b44689d99a6341ca3669d8a735e9aca6e7760b5225418dd8e4210f9854b9",
+      "user_version": 0,
+      "tables": {
+        "approvals": {
+          "rows": 3
+        },
+        "correction_resolutions": {
+          "rows": 25
+        },
+        "review_decisions": {
+          "rows": 25
+        }
+      },
+      "internal_tables": {
+        "sqlite_sequence": 3
+      }
+    },
+    "data/provisioning.db": {
+      "file": {
+        "path": "data/provisioning.db",
+        "bytes": 12288,
+        "mtime_ns": 1797588947864868617,
+        "sha256": "57c378c421eb3fc59afe1bf3cc8799bb328fd4a4e63aa8b427c97f4d8bea3b28",
+        "sidecars": {}
+      },
+      "schema_sha256": "21fd754a1994a43b9c43a20d3e14246877011d0b76760da32560c9e52a6c335c",
+      "user_version": 0,
+      "tables": {
+        "provisioning_confirmations": {
+          "rows": 3
+        }
+      },
+      "internal_tables": {}
+    },
+    "data/review_decisions.db": {
+      "file": {
+        "path": "data/review_decisions.db",
+        "bytes": 16384,
+        "mtime_ns": 1797447607460520521,
+        "sha256": "8f95635f958b8493f93b554ec1dbc1506ccf074e3fa2e113208f6dd4fba51754",
+        "sidecars": {}
+      },
+      "schema_sha256": "53dad34b5284a067b1c88dd892d7497bef84617dfd9967a348787b7cf862ef87",
+      "user_version": 0,
+      "tables": {
+        "correction_resolutions": {
+          "rows": 0
+        },
+        "review_decisions": {
+          "rows": 0
+        }
+      },
+      "internal_tables": {
+        "sqlite_sequence": 0
+      }
+    },
+    "data/scenario_b_live/runs.db": {
+      "file": {
+        "path": "data/scenario_b_live/runs.db",
+        "bytes": 380928,
+        "mtime_ns": 1798278466340034234,
+        "sha256": "0b00921aef385394dcd5f70e0f6d0da4abda6868eefa89dab72e88de5ce9d242",
+        "sidecars": {
+          "-wal": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "-shm": {
+            "bytes": 32768,
+            "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+          }
+        }
+      },
+      "schema_sha256": "927c0f67bff1b80d558ada2813537467985b2265c31c49bb08820e20ca528b5f",
+      "user_version": 0,
+      "tables": {
+        "decisions": {
+          "rows": 0
+        },
+        "events": {
+          "rows": 0
+        },
+        "operations": {
+          "rows": 0
+        },
+        "revisions": {
+          "rows": 4
+        },
+        "runs": {
+          "rows": 1
+        }
+      },
+      "internal_tables": {}
+    },
+    "data/scenario_b_live/clarifications.db": {
+      "file": {
+        "path": "data/scenario_b_live/clarifications.db",
+        "bytes": 32768,
+        "mtime_ns": 1798278466337034025,
+        "sha256": "43a547d2c8028d110fc70fe9f0c8ff33990dcc214a2f552329d82ac307bdeeb9",
+        "sidecars": {}
+      },
+      "schema_sha256": "6b6a2019d859e9235f64b5e9bee058b273ae37853e24846b52edda1c6e60857e",
+      "user_version": 0,
+      "tables": {
+        "clarification_requests": {
+          "rows": 7
+        }
+      },
+      "internal_tables": {}
+    }
+  }
+}

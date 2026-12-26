@@ -1,0 +1,255 @@
+{
+  "approved_inputs": {
+    "commercial_terms": {
+      "path": "docs/fin-509/scenario-b/commercial-terms.json",
+      "sha256": "4800b173d14e3a8ab3e145afa2ea054156b31fc4c2ab42836fccdb16b3aa6bd6"
+    },
+    "controlled_live_config": {
+      "path": "docs/fin-509/scenario-b/controlled-live-config.json",
+      "sha256": "a12aa91c27b1798e58773f6a2218742ec571371fc3966f22f9cd859011fb22d0"
+    },
+    "jira_notion_test_plan": {
+      "path": "docs/fin-509/scenario-b/jira-notion-test-plan.json",
+      "sha256": "d92e81b97db0222420da82265a867eb4b288d218db4477ff760fca4765f87058"
+    },
+    "semantic_support_matrix": {
+      "path": "docs/fin-509/scenario-b/semantic-support-matrix.json",
+      "sha256": "8987ecaf342eed062f2622b3b5f4bb2137a0c19750499b5f773f3dca47814ecb"
+    },
+    "synthetic_evidence_sources": {
+      "path": "docs/fin-509/scenario-b/synthetic-evidence-sources.json",
+      "sha256": "7d69d24b62d0bb69557b05d75c5b2ce4cf11b773f3cfdfd9440b9dd6e3fc7d16"
+    },
+    "technical_blueprint": {
+      "path": "docs/fin-509/scenario-b/technical-blueprint.json",
+      "sha256": "f0174fc7eef79f6b95912a78257a3e7b1aa8f2879023e7343309505636c5cde0"
+    }
+  },
+  "authorisation": {
+    "critic_model": "gpt-6.1-terra",
+    "dry_run": true,
+    "external_writes": 0,
+    "fresh_full_audits_max": 1,
+    "full_regeneration_planned": false,
+    "human_approval": "not automatic; a real Workspace decision remains required",
+    "legal_calls_planned": 0,
+    "legal_model_if_genuinely_needed": "claude-opus-5-5",
+    "llm_repair_calls_planned": 0,
+    "no_full_regeneration": true,
+    "phase515_authorisation_cap_usd": 3.0,
+    "provisioning": "not allowed",
+    "publication": "not allowed",
+    "targeted_repairs_planned": 0,
+    "targeted_structured_repairs_max": 0
+  },
+  "baseline": {
+    "check": {
+      "audit_trail": {
+        "audit_entry_ids": [
+          "0001-audit-18f09d8a59c1638e",
+          "0002-audit-d08d8040e4a26621",
+          "0003-freeze-audit-5180ab6de428e31b",
+          "0004-audit-5180ab6de428e31b",
+          "0005-freeze-audit-462a27e9677a3d32",
+          "0006-audit-462a27e9677a3d32"
+        ],
+        "checked_files": 55,
+        "errors": [],
+        "ok": true,
+        "records": 6
+      },
+      "budget_attempts_preserved": true,
+      "errors": [],
+      "ok": true,
+      "protected_files_checked": 231
+    },
+    "path": {
+      "path": "docs/fin-509/phase5.15-protected-baseline.json",
+      "sha256": "e909dead39fa710ccc15a00d027d1e1d53337f5e9e3b2630795ca4fa25afc837"
+    }
+  },
+  "budget": {
+    "approved_budget_usd": 24.0,
+    "fits_phase515_authorisation": true,
+    "matches_expected_continuation_cap": true,
+    "phase515_authorisation_cap_usd": 3.0,
+    "phase515_authorisation_remaining_before_usd": 3.0,
+    "phase_cap_usd": 5.0,
+    "phase_remaining_before_usd": 3.876975,
+    "phase_spent_before_usd": 1.123025,
+    "total_approved_remaining_before_usd": 9.117578,
+    "total_approved_spent_before_usd": 14.882422,
+    "worst_case_fits": true
+  },
+  "candidate": {
+    "artifact": {
+      "path": "docs/fin-509/phase5.15b-revision-5-candidate.json",
+      "sha256": "836ffbd47ad3c0626bd48353fde2607694ae00a7e9e8854672fe3c6d604b19f7"
+    },
+    "artifact_document_sha256": "919867e7291abee16ddd4f988e305f4d23cea1bbf12d98ce9ef446085889b81f",
+    "document_sha256": "919867e7291abee16ddd4f988e305f4d23cea1bbf12d98ce9ef446085889b81f",
+    "matches_deterministic_rebuild": true,
+    "rebuilt_document_sha256": "919867e7291abee16ddd4f988e305f4d23cea1bbf12d98ce9ef446085889b81f"
+  },
+  "credentials": {
+    "anthropic_configured": true,
+    "openai_configured": true,
+    "values_not_recorded": true
+  },
+  "critic_prompt": {
+    "actual_price_worst_case_usd": 0.097124,
+    "estimated_prompt_sha256": "629ff1ec783b6947f69398e92a0e071ea531e07cde38bde54ff1b10baba002a6",
+    "fits_overall_budget": true,
+    "fits_phase_cap": true,
+    "input_chars": 147472,
+    "input_tokens_estimate": 37124,
+    "max_output_tokens": 12000,
+    "messages": 3,
+    "model": "gpt-6.1-terra",
+    "price_per_million": {
+      "cached_input_usd": 0.05,
+      "input_usd": 1.0,
+      "output_usd": 5.0
+    },
+    "prompt_sha256": "37934a313d470908a718e01986a4d527907bf077591107846d9ed73c13072a64",
+    "provider": "openai",
+    "shadow_price_worst_case_usd": 0.21281,
+    "worst_case_usd": 0.21281
+  },
+  "document_revision_field": 4,
+  "evidence": {
+    "chunks": 33,
+    "evidence_block_sha256": "3dbfcd40ffdd110ff1e31e9cbdea210a29537eabb8e452c7cc70e8fe15516538"
+  },
+  "external_writes": 0,
+  "generated_at_utc": "2026-12-26T12:58:05.068976+00:00",
+  "network_calls_made_by_preflight": 0,
+  "paid_calls_made_by_preflight": 0,
+  "parent": {
+    "audit_entry_id": "0006-audit-462a27e9677a3d32",
+    "audit_id": "audit-462a27e9677a3d32",
+    "document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+    "input_document_sha256": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+    "snapshot_digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+    "store_revision_4_audit_id": "audit-462a27e9677a3d32",
+    "store_revision_4_snapshot_digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12"
+  },
+  "parent_revision": 4,
+  "phase": "5.15D",
+  "prior_phase515_attempt_exists": false,
+  "prior_phase515_audit_exists": false,
+  "ready_for_live": true,
+  "revision": 5,
+  "rules": {
+    "commercial_record_version": "5.15A-1",
+    "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
+    "live_config_version": "1.2.0",
+    "quality_pass_threshold": 0.72,
+    "rules_version": "5.15A-1",
+    "semantic_verification_version": "scenario-b-semantic-support-5.15A-1",
+    "severity_rules_version": "5.8B-1"
+  },
+  "run_id": "run-scenario-b-live-001",
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "snapshot": {
+    "audit_id": "audit-11faa7aab9b44f38",
+    "destinations": [
+      "jira",
+      "notion"
+    ],
+    "digest": "83342afb87fea04ccda2396a9acec7d4a02256f04ebb61fc11b1506f62b3e624",
+    "plan_hash": "7efdee9eaa60",
+    "version": 5
+  },
+  "validation": {
+    "candidate": {
+      "blueprint_findings": [],
+      "consistency": [],
+      "errors": [],
+      "ok": true,
+      "schedule_findings": [],
+      "semantic": {
+        "citation_count": 47,
+        "claims": 38,
+        "claims_verified": 38,
+        "errors": [],
+        "grounding_formula": "compute_grounding (unchanged)",
+        "grounding_ratio": 1.0,
+        "known_evidence_chunks": 33,
+        "ok": true,
+        "semantic_verification_version": "scenario-b-semantic-support-5.15A-1"
+      }
+    },
+    "candidate_file_hash": "919867e7291abee16ddd4f988e305f4d23cea1bbf12d98ce9ef446085889b81f",
+    "candidate_matches_deterministic_rebuild": true,
+    "commercial_record_valid": true,
+    "live_config_validation": {
+      "errors": [],
+      "ok": true
+    },
+    "offline_validation": {
+      "errors": [],
+      "ok": true
+    },
+    "open_clarifications": [],
+    "parent_matches_saved_audit_input": true,
+    "parent_matches_store_revision_4": true,
+    "pdf_consistency": {
+      "checks": [
+        {
+          "detail": "all clause headings and bodies present",
+          "name": "clauses_present",
+          "ok": true
+        },
+        {
+          "detail": "all structured fields present",
+          "name": "structured_fields_present",
+          "ok": true
+        },
+        {
+          "detail": "all compliance notes and assumptions present",
+          "name": "notes_present",
+          "ok": true
+        },
+        {
+          "detail": "all payment names, triggers and percentages present",
+          "name": "payment_schedule_present",
+          "ok": true
+        },
+        {
+          "detail": "all 2 attached schedule(s) present with every leaf value",
+          "name": "attached_schedules_present",
+          "ok": true
+        }
+      ],
+      "error": "",
+      "ok": true
+    },
+    "revision_4_findings_resolved": {
+      "15": {
+        "b11_exact_deadline_and_refund": true,
+        "late_reconciliation_no_extension": true,
+        "resolved": true
+      },
+      "4; payment_schedule.P1": {
+        "b10_exact_statement_in_clause_4": true,
+        "b10_exact_statement_in_payment_schedule": true,
+        "offline_demonstration_condition_removed": true,
+        "resolved": true
+      },
+      "5; Schedule 1, SOWB-13": {
+        "m4_objective_no_longer_requires_hypercare_completion": true,
+        "no_dependency_cycle": true,
+        "resolved": true,
+        "sowb13_simulation_present": true
+      },
+      "all_resolved": true
+    },
+    "revision_numbering": {
+      "consistent": true,
+      "document_revision_index": 4,
+      "expected_user_facing_revision": 5,
+      "user_facing_revision": 5
+    }
+  }
+}

@@ -58,7 +58,7 @@
         "arguments": {
           "project_key": "SOWBTEST",
           "summary": "[M1] Platform Foundation",
-          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY epic. Objective: Secure, observable, reproducible foundation for the demo. Blueprint: SOWB-BLUEPRINT-001 v1.0.0.",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY epic. Objective: Secure, observable, reproducible foundation for the demo. Blueprint: SOWB-BLUEPRINT-001 v1.1.0.",
           "issue_type": "Epic",
           "priority": "High",
           "labels": [
@@ -142,7 +142,7 @@
         "arguments": {
           "project_key": "SOWBTEST",
           "summary": "[M2] Case Lifecycle",
-          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY epic. Objective: Deterministic lifecycle for synthetic customer operations. Blueprint: SOWB-BLUEPRINT-001 v1.0.0.",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY epic. Objective: Deterministic lifecycle for synthetic customer operations. Blueprint: SOWB-BLUEPRINT-001 v1.1.0.",
           "issue_type": "Epic",
           "priority": "High",
           "labels": [
@@ -226,7 +226,7 @@
         "arguments": {
           "project_key": "SOWBTEST",
           "summary": "[M3] Document Automation",
-          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY epic. Objective: Controlled synthetic documents and integration payloads. Blueprint: SOWB-BLUEPRINT-001 v1.0.0.",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY epic. Objective: Controlled synthetic documents and integration payloads. Blueprint: SOWB-BLUEPRINT-001 v1.1.0.",
           "issue_type": "Epic",
           "priority": "High",
           "labels": [
@@ -310,7 +310,7 @@
         "arguments": {
           "project_key": "SOWBTEST",
           "summary": "[M4] Production Readiness",
-          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY epic. Objective: Evidence-backed readiness under synthetic constraints. Blueprint: SOWB-BLUEPRINT-001 v1.0.0.",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY epic. Objective: Evidence-backed readiness under synthetic constraints. Blueprint: SOWB-BLUEPRINT-001 v1.1.0.",
           "issue_type": "Epic",
           "priority": "High",
           "labels": [
@@ -394,7 +394,7 @@
         "arguments": {
           "project_key": "SOWBTEST",
           "summary": "Cutover, hypercare and acceptance pack",
-          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-13.\n\nAs a synthetic delivery lead, I want an acceptance pack and cutover plan with a TEST ONLY notice, so that the final candidate can be reviewed deterministically.\n\nAcceptance Criteria:\n- GIVEN all prior synthetic stories are accepted WHEN the acceptance pack is assembled THEN it contains test results, open risks, synthetic confirmations, and a TEST ONLY notice.\n- GIVEN cutover is complete WHEN hypercare begins THEN the 30-day hypercare and 90-day warranty terms are visible.",
+          "description": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL. TEST ONLY story SOWB-13.\n\nAs a synthetic delivery lead, I want an acceptance pack and cutover plan with a TEST ONLY notice, so that the final candidate can be reviewed deterministically.\n\nAcceptance Criteria:\n- GIVEN all prior synthetic stories are accepted WHEN the acceptance pack is assembled THEN it contains test results, open risks, synthetic confirmations, and a TEST ONLY notice.\n- GIVEN the M4 acceptance pack is being prepared in an isolated test context WHEN a controlled synthetic simulation of a future Hypercare start is run THEN the availability of information on the 30-calendar-day Hypercare, the 90-calendar-day Warranty, SLA and incident handling and the start conditions is demonstrated without starting actual Hypercare or Warranty, creating Final Acceptance, triggering P5 or P6, altering production records or calling external integrations; Final Acceptance remains the sole start point.",
           "issue_type": "Story",
           "story_points": 5,
           "priority": "High",
@@ -415,7 +415,7 @@
         "tool": "create_notion_page",
         "arguments": {
           "title": "Scenario B Synthetic Engagement Summary - TEST ONLY",
-          "content_markdown": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL\n\n# Scenario B Synthetic Engagement Summary - TEST ONLY\n\nThis page is a dry-run payload fixture. No Notion API call has been made.\n\n## Fixed Blueprint\n\n- Id: SOWB-BLUEPRINT-001\n- Version: 1.0.0\n- SHA-256: a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd\n\n## Milestones\n\n- M1 Foundation and Discovery (3 weeks, 13 points)\n- M2 Core Case Management (4 weeks, 18 points)\n- M3 Document Automation and Integrations (5 weeks, 21 points)\n- M4 Compliance, Hardening and Acceptance (4 weeks, 21 points)\n\n## Commercial summary\n\n- Currency: USD\n- Total: USD 480,000\n- Payments: 6 (100%)\n- P1 Synthetic kick-off and test baseline: 10% / USD 48,000\n- P2 M1 Foundation acceptance: 15% / USD 72,000\n- P3 M2 Core case management acceptance: 20% / USD 96,000\n- P4 M3 Document automation and integrations acceptance: 20% / USD 96,000\n- P5 M4 Functional acceptance: 20% / USD 96,000\n- P6 Final acceptance and handover: 15% / USD 72,000\n\n## Compliance and confirmation status\n\n- All DPO, Compliance Lead, Works Council, liability-cap, and legal-review confirmations are SYNTHETIC TEST FIXTURES.\n- No real legal opinion, real approval, real customer, or real external write is represented.\n- A real human approval for the exact Workspace revision is still required before any controlled live run.\n\n## Test-environment guardrails\n\n- Environment: TEST ONLY\n- Dry-run: true\n- External writes: none",
+          "content_markdown": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL\n\n# Scenario B Synthetic Engagement Summary - TEST ONLY\n\nThis page is a dry-run payload fixture. No Notion API call has been made.\n\n## Fixed Blueprint\n\n- Id: SOWB-BLUEPRINT-001\n- Version: 1.1.0\n- SHA-256: 5c768162fb89df3e841c443ca5d56af24880bfbd40135e54c0fd674be29c6eaf\n\n## Milestones\n\n- M1 Foundation and Discovery (3 weeks, 13 points)\n- M2 Core Case Management (4 weeks, 18 points)\n- M3 Document Automation and Integrations (5 weeks, 21 points)\n- M4 Compliance, Hardening and Acceptance (4 weeks, 21 points)\n\n## Commercial summary\n\n- Currency: USD\n- Total: USD 480,000\n- Payments: 6 (100%)\n- P1 Synthetic kick-off and test baseline: 10% / USD 48,000\n- P2 M1 Foundation acceptance: 15% / USD 72,000\n- P3 M2 Core case management acceptance: 20% / USD 96,000\n- P4 M3 Document automation and integrations acceptance: 20% / USD 96,000\n- P5 M4 Functional acceptance: 20% / USD 96,000\n- P6 Final acceptance and handover: 15% / USD 72,000\n\n## Compliance and confirmation status\n\n- All DPO, Compliance Lead, Works Council, liability-cap, and legal-review confirmations are SYNTHETIC TEST FIXTURES.\n- No real legal opinion, real approval, real customer, or real external write is represented.\n- A real human approval for the exact Workspace revision is still required before any controlled live run.\n\n## Test-environment guardrails\n\n- Environment: TEST ONLY\n- Dry-run: true\n- External writes: none",
           "parent_page_id": "TEST-ONLY-NOTION-PARENT-PLACEHOLDER"
         },
         "rationale": "Create a TEST ONLY Notion page placeholder for the dry-run plan."

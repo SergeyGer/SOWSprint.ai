@@ -55,6 +55,13 @@ _PROTECTED_STORES = {
         "review_decisions.db",
         "scenario_b_live/runs.db",
         "scenario_b_live/clarifications.db",
+        "scenario_b_live/review_workflow.db",
+        "scenario_b_live/provisioning.db",
+        "workspace-5.15c/runs.db",
+        "workspace-5.15c/clarifications.db",
+        "workspace-5.15c/review_workflow.db",
+        "workspace-5.15c/provisioning.db",
+        "workspace-5.15c/checkpoints.db",
     )
 }
 _SESSION_STORE_ROOT: Path | None = None
@@ -74,6 +81,8 @@ def _store_environment(root: Path) -> dict[str, str]:
         "SOWSPRINT_CLARIFICATION_DB": str(root / "clarifications.db"),
         "SOWSPRINT_REVIEW_DB": str(root / "review_workflow.db"),
         "SOWSPRINT_PROVISIONING_DB": str(root / "provisioning.db"),
+        # Phase 5.15C: the Workspace resolves its Scenario B stores through this root.
+        "SOWSPRINT_WORKSPACE_STORE_ROOT": str(root / "scenario-b-workspace"),
     }
 
 
