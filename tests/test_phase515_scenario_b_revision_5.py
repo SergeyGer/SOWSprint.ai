@@ -451,6 +451,7 @@ def test_severity_downgrade_analysis_is_present_and_rules_unchanged() -> None:
     assert checks["severity_policy"]["changed"] is False
 
 
+@pytest.mark.skipif(not Path("data/runs.db").exists(), reason="protected local runtime stores are not tracked in CI")
 def test_historical_audit_store_clarification_and_budget_invariants() -> None:
     snapshot = _read(SNAPSHOT)
     records = {
