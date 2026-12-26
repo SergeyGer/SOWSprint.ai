@@ -22,7 +22,6 @@ from sowsprint.review.phase59 import (
     build_revision5_stage_a,
     prepare_revision5_candidate,
 )
-from sowsprint.storage.store import RunStore
 
 ROOT = Path(__file__).resolve().parent.parent
 SAVED = ROOT / "data" / "runs.db"
@@ -35,17 +34,29 @@ pytestmark = pytest.mark.skipif(
 
 
 @pytest.fixture(scope="module")
-def saved() -> dict:
-    store = RunStore.from_url(f"sqlite:///{SAVED}")
+def saved(read_only_run_store, read_only_clarification_store) -> dict:
+    store = read_only_run_store(SAVED)
+    clarification_store = read_only_clarification_store(CLARIFICATIONS)
     parent = store.get_revision("run-0627ffc6a2ac", 1)
     reference = store.get_revision("run-0627ffc6a2ac", 4)
     assert parent is not None and reference is not None
-    base_plan = build_change_plan_for_run(
-        "run-0627ffc6a2ac", working_revision=1, run_store=store, findings=[]
-    )
-    phase58_plan = build_phase58_change_plan_for_run(
-        "run-0627ffc6a2ac", working_revision=1, reference_revision=4, run_store=store
-    )
+    try:
+        base_plan = build_change_plan_for_run(
+            "run-0627ffc6a2ac",
+            working_revision=1,
+            clarification_store=clarification_store,
+            run_store=store,
+            findings=[],
+        )
+        phase58_plan = build_phase58_change_plan_for_run(
+            "run-0627ffc6a2ac",
+            working_revision=1,
+            reference_revision=4,
+            clarification_store=clarification_store,
+            run_store=store,
+        )
+    finally:
+        clarification_store.close()
     phase59_plan = build_phase59_change_plan(
         run_id="run-0627ffc6a2ac",
         working_revision=1,

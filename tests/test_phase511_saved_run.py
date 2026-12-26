@@ -11,7 +11,6 @@ import pytest
 
 from sowsprint.agents import ScopingSession
 from sowsprint.config import EmbeddingProvider, Settings, VectorBackend
-from sowsprint.storage.store import RunStore
 
 ROOT = Path(__file__).resolve().parent.parent
 SAVED = ROOT / "data" / "runs.db"
@@ -47,7 +46,7 @@ def _sha(value: object) -> str:
 
 
 def _rows(path: Path, query: str, params: tuple) -> list[dict]:
-    connection = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    connection = sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True)
     connection.row_factory = sqlite3.Row
     try:
         return [dict(row) for row in connection.execute(query, params).fetchall()]
@@ -63,8 +62,10 @@ def _result() -> dict:
     return json.loads(AUDIT2.read_text(encoding="utf-8"))
 
 
-def test_revision_6_is_persisted_rejected_with_parent_revision_1_and_audit_lineage() -> None:
-    store = RunStore.from_url(f"sqlite:///{SAVED}")
+def test_revision_6_is_persisted_rejected_with_parent_revision_1_and_audit_lineage(
+    read_only_run_store,
+) -> None:
+    store = read_only_run_store(SAVED)
     parent = store.get_revision(RUN_ID, 1)
     revision = store.get_revision(RUN_ID, 6)
     assert parent is not None and revision is not None
@@ -111,7 +112,9 @@ def test_historical_revisions_answers_and_phase510_artifacts_are_unchanged() -> 
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
 
 
-def test_checkpoint_still_points_at_working_revision_1_and_run_row_is_unchanged() -> None:
+def test_checkpoint_still_points_at_working_revision_1_and_run_row_is_unchanged(
+    read_only_checkpointer,
+) -> None:
     settings = Settings(
         dry_run_integrations=True,
         vector_backend=VectorBackend.MEMORY,
@@ -123,6 +126,7 @@ def test_checkpoint_still_points_at_working_revision_1_and_run_row_is_unchanged(
         settings=settings,
         session_id="phase511-test-checkpoint",
         pipeline=_DummyPipeline(),
+        checkpointer=read_only_checkpointer(ROOT / "data" / "checkpoints.db"),
     )
     state = dict(session.state)
     assert state["draft_sow"]["revision"] == 0

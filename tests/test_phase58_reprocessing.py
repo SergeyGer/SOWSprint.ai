@@ -28,12 +28,18 @@ def _sha(payload: object) -> str:
     not (SAVED.exists() and (ROOT / "data" / "clarifications.db").exists()),
     reason="saved run data is local and not tracked in CI",
 )
-def test_saved_revision_4_reprocesses_to_execution_pass_quality_fail_and_rejects_new_blockers() -> None:
-    from sowsprint.storage.store import RunStore
-
-    store = RunStore.from_url(f"sqlite:///{SAVED}")
+def test_saved_revision_4_reprocesses_to_execution_pass_quality_fail_and_rejects_new_blockers(
+    read_only_run_store, read_only_clarification_store
+) -> None:
+    store = read_only_run_store(SAVED)
     plan = build_phase58_change_plan_for_run(
-        "run-0627ffc6a2ac", working_revision=1, reference_revision=4, run_store=store
+        "run-0627ffc6a2ac",
+        working_revision=1,
+        reference_revision=4,
+        clarification_store=read_only_clarification_store(
+            ROOT / "data" / "clarifications.db"
+        ),
+        run_store=store,
     )
     parent = store.get_revision("run-0627ffc6a2ac", 1)
     candidate = store.get_revision("run-0627ffc6a2ac", 4)
