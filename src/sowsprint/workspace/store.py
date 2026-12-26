@@ -379,8 +379,20 @@ class WorkspaceReader:
         )
 
     # -- audit trail provenance (read only) ---------------------------------------------
-    def audit_trail_entry(self, audit_id: str, snapshot_digest: str) -> tuple[dict[str, Any] | None, str]:
-        """Find the audit-trail entry whose audit id and snapshot digest match this revision."""
+    def audit_trail_entry(
+        self,
+        audit_id: str,
+        snapshot_digest: str,
+        *,
+        audit_report: dict[str, Any] | None = None,
+    ) -> tuple[dict[str, Any] | None, str]:
+        """Resolve the explicit primary audit entry, never ``matches[-1]``.
+
+        Phase 5.17B P0.2: the audit id is shared by the primary and the two diagnostic
+        entries.  A binding with ``primary_audit_entry_id`` is authoritative.  For legacy
+        revisions the method accepts a unique entry whose provenance names the primary role;
+        several equally plausible matches are ambiguous and return no entry.
+        """
         if not audit_id or not snapshot_digest:
             return None, "the revision has no audit id or snapshot digest to verify"
         root = self.config.audit_trail
@@ -401,7 +413,58 @@ class WorkspaceReader:
         ]
         if not matches:
             return None, "no audit-trail entry matches this audit id and snapshot digest"
-        record = matches[-1]
+        binding = (
+            (audit_report or {}).get("audit_group")
+            if isinstance(audit_report, dict)
+            else None
+        )
+        explicit_id = ""
+        if isinstance(binding, dict):
+            explicit_id = str(binding.get("primary_audit_entry_id") or "")
+        if explicit_id:
+            explicit = [
+                record for record in matches if record.get("audit_entry_id") == explicit_id
+            ]
+            if len(explicit) != 1:
+                return None, (
+                    f"the explicit primary audit entry {explicit_id} could not be resolved "
+                    "unambiguously"
+                )
+            record = explicit[0]
+            return (
+                {
+                    "entry_id": record.get("audit_entry_id"),
+                    "sequence": record.get("sequence"),
+                },
+                f"audit trail entry {record.get('audit_entry_id')} is the explicitly bound "
+                "primary audit entry",
+            )
+        primary_matches = []
+        for record in matches:
+            identifiers = record.get("identifiers") or {}
+            role = str(
+                identifiers.get("audit_role")
+                or identifiers.get("primary_or_diagnostic")
+                or ""
+            ).strip().lower()
+            if role == "primary":
+                primary_matches.append(record)
+        if len(primary_matches) == 1:
+            record = primary_matches[0]
+            return (
+                {
+                    "entry_id": record.get("audit_entry_id"),
+                    "sequence": record.get("sequence"),
+                },
+                f"audit trail entry {record.get('audit_entry_id')} is the unique primary audit "
+                "entry matching this audit id and snapshot digest",
+            )
+        if len(matches) > 1:
+            return None, (
+                "the audit trail is ambiguous: several entries match this audit id and snapshot "
+                "digest and no explicit primary binding exists"
+            )
+        record = matches[0]
         return (
             {"entry_id": record.get("audit_entry_id"), "sequence": record.get("sequence")},
             f"audit trail entry {record.get('audit_entry_id')} matches this audit id and snapshot digest",

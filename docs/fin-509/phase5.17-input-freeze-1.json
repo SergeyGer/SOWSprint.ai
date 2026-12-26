@@ -1,0 +1,106 @@
+{
+  "audit_entry_id": "0015-freeze-audit-0f797511301e994b",
+  "audit_id": "audit-0f797511301e994b",
+  "audit_ordinal": 1,
+  "audit_role": "primary",
+  "blueprint_sha256": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+  "budget": {
+    "approved_budget_usd": 24.0,
+    "fits_phase517_authorisation": true,
+    "matches_expected_continuation_cap": true,
+    "phase517_authorisation_cap_usd": 3.0,
+    "phase517_authorisation_remaining_before_usd": 3.0,
+    "phase_cap_usd": 5.0,
+    "phase_remaining_before_usd": 3.741628,
+    "phase_spent_before_usd": 1.258372,
+    "total_approved_remaining_before_usd": 8.982231,
+    "total_approved_spent_before_usd": 15.017769,
+    "worst_case_fits": true
+  },
+  "clarification_closures_file_sha256": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e",
+  "commercial_terms_file_sha256": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5",
+  "critic_prompt_sha256": "4d6b9ad48083aa45239fad1125ff8b37676dcc2f990873c8c147126bf4b5f59c",
+  "critic_request_sha256": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+  "deterministic_checks_file_sha256": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902",
+  "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b",
+  "document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+  "evidence_block_sha256": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+  "files": {
+    "blueprint.json": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+    "business-brief.json": "fdf8e4f96bf5b3e7028bd96b5719fb5b39e2459455971eca4af72db898a10009",
+    "clarification-closures.json": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e",
+    "commercial-terms.json": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5",
+    "controlled-live-config.json": "feb714cc53e200f4720afccda7d00a0246698eddd1fb6e93d21adf5d022192bb",
+    "critic-request.json": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+    "deterministic-checks.json": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902",
+    "evidence-block.txt": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+    "input-document.json": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+    "input-pdf.pdf": "61952b310234447b17be2bf7aa77c54d815c117314d74a2fccd5b42761b6d559",
+    "jira-notion-test-plan.json": "0e6fa067762df06766e1fec35309027485a851efd3ac97801bcb1b307e188a08",
+    "owner-decisions.json": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957",
+    "revision-6-to-7-diff.json": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce",
+    "semantic-support-matrix.json": "3018cc992f5d3697834ee859753239224e7addb226be9ebf088b8497756e6c7c",
+    "synthetic-confirmations.json": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+    "synthetic-evidence-sources.json": "69ca6557732812e534bcb387c3ab438020fb5b7899be2d2a3c78b85ff8ef9899",
+    "technical-blueprint.json": "e010fcf9d3544aa835b313fc3f9d60d9473aab0afc59fa0a0ba4c82b48e9dff0",
+    "template-rules.json": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d"
+  },
+  "generated_at_utc": "2026-12-26T22:08:51.137765+00:00",
+  "immutable": true,
+  "input_document_file_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+  "input_pdf": {
+    "bytes": 88607,
+    "consistency": {
+      "checks": [
+        {
+          "detail": "all clause headings and bodies present",
+          "name": "clauses_present",
+          "ok": true
+        },
+        {
+          "detail": "all structured fields present",
+          "name": "structured_fields_present",
+          "ok": true
+        },
+        {
+          "detail": "all compliance notes and assumptions present",
+          "name": "notes_present",
+          "ok": true
+        },
+        {
+          "detail": "all payment names, triggers and percentages present",
+          "name": "payment_schedule_present",
+          "ok": true
+        },
+        {
+          "detail": "all 2 attached schedule(s) present with every leaf value",
+          "name": "attached_schedules_present",
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "pdf_characters": 100900,
+      "schedules_checked": 2
+    },
+    "contains_schedule_1": true,
+    "contains_schedule_2": true,
+    "pages": 29,
+    "path": "docs/fin-509/phase5.17-revision-7-input.pdf",
+    "sha256": "61952b310234447b17be2bf7aa77c54d815c117314d74a2fccd5b42761b6d559"
+  },
+  "input_pdf_file_sha256": "61952b310234447b17be2bf7aa77c54d815c117314d74a2fccd5b42761b6d559",
+  "input_tokens_estimate": 56809,
+  "max_output_tokens": 12000,
+  "model": "gpt-6.1-terra",
+  "owner_decisions_file_sha256": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957",
+  "paid_calls_made_before_freeze": 0,
+  "phase": "5.17D",
+  "provenance_path": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/provenance.json",
+  "provider": "openai",
+  "revision_6_to_7_diff_file_sha256": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce",
+  "semantic_matrix_file_sha256": "3018cc992f5d3697834ee859753239224e7addb226be9ebf088b8497756e6c7c",
+  "snapshot_digest": "873c1b5fcfd6432a95a6ef4344d8c94824518608c0d8b037ad7eda367eb3d94b",
+  "technical_blueprint_file_sha256": "e010fcf9d3544aa835b313fc3f9d60d9473aab0afc59fa0a0ba4c82b48e9dff0",
+  "template_rules_sha256": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+  "worst_case_usd": 0.262022
+}

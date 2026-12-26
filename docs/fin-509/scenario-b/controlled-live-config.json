@@ -1,7 +1,7 @@
 {
   "scenario_id": "scenario-b-positive-complete-v1",
   "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
-  "live_config_version": "1.3.0",
+  "live_config_version": "1.4.0",
   "synthetic": true,
   "label": "SYNTHETIC TEST FIXTURE — SCENARIO B CONTROLLED-LIVE CONFIGURATION — TEST ONLY, NO EXTERNAL WRITES",
   "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
@@ -71,14 +71,14 @@
     "clarification_db": "data/scenario_b_live/clarifications.db",
     "artifacts_dir": "data/scenario_b_live/audit-trail",
     "private_run_store": true,
-    "note": "A distinct Scenario B run/store is used; Scenario A run-0627ffc6a2ac history and the historical revisions 1-6 / clarifications database are never modified."
+    "note": "A distinct Scenario B run/store is used; Scenario A run-0627ffc6a2ac history and the historical revisions 1-7 / clarifications database are never modified."
   },
   "approved_inputs": {
     "business_brief": "business-brief.json",
     "blueprint": "technical-blueprint.json",
     "blueprint_id": "SOWB-BLUEPRINT-001",
-    "blueprint_version": "1.2.0",
-    "blueprint_sha256": "d24d1e6805feca68c1c41f3c6b9fde44bc8f332f1b42e5a33c5ad118a21b4553",
+    "blueprint_version": "1.3.0",
+    "blueprint_sha256": "eb1d8f063d2ec1d92d6a524b2c2a89bb29cb003ba28a165c24f7d3e064089a47",
     "commercial_terms": "commercial-terms.json",
     "evidence_manifest": "synthetic-evidence-sources.json",
     "confirmations": "synthetic-confirmations.json",
@@ -162,7 +162,7 @@
     "no_mock_conclusion_to_critic": true,
     "no_artificial_m5_defect": true,
     "live_business_brief_view": "derived deterministically from business-brief.json: offline-only execution constraints, mock-audit success criteria and the offline-demonstration-only assumption are replaced; substantive scope, requirements and commercial parameters are preserved",
-    "semantic_verification_version": "scenario-b-semantic-support-5.16A-1",
+    "semantic_verification_version": "scenario-b-semantic-support-5.17A-1",
     "clause_outline_exact": true,
     "grounding_formula": "unchanged",
     "commercial_parameters": {

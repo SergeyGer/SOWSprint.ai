@@ -180,8 +180,21 @@ def _copy_audit_trail_merge(source_root: Path, target_root: Path) -> list[str]:
 
 
 def _matching_audit_record(
-    root: Path, *, run_id: str, revision_number: int, snapshot_digest: str, audit_id: str
+    root: Path,
+    *,
+    run_id: str,
+    revision_number: int,
+    snapshot_digest: str,
+    audit_id: str,
+    audit_report: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
+    """Return the primary audit entry, never the last diagnostic entry with the same audit id.
+
+    Phase 5.17B P0.2: the three audits can share an audit id and snapshot digest.  Prefer the
+    explicit ``audit_group.primary_audit_entry_id``; for legacy rows without a group, accept a
+    stored primary-role entry.  Returning a diagnostic as the Workspace's primary was the bug
+    this helper avoids.
+    """
     try:
         records = list_audit_records(root)
     except Exception:
@@ -200,7 +213,35 @@ def _matching_audit_record(
             and str(record.get("calibration_sha256") or "").strip()
         ):
             matches.append(record)
-    return matches[-1] if matches else None
+    if not matches:
+        return None
+    group = (audit_report or {}).get("audit_group")
+    explicit_id = ""
+    if isinstance(group, dict):
+        explicit_id = str(group.get("primary_audit_entry_id") or "").strip()
+    if explicit_id:
+        for record in matches:
+            if record.get("audit_entry_id") == explicit_id:
+                return record
+        return None
+    primary_matches: list[dict[str, Any]] = []
+    for record in matches:
+        identifiers = record.get("identifiers") or {}
+        role = str(
+            identifiers.get("audit_role")
+            or identifiers.get("primary_or_diagnostic")
+            or ""
+        ).strip().lower()
+        ordinal = identifiers.get("audit_ordinal")
+        if role == "primary" or str(ordinal) == "1":
+            primary_matches.append(record)
+    if primary_matches:
+        return sorted(
+            primary_matches, key=lambda record: int(record.get("sequence") or 0)
+        )[0]
+    if len(matches) == 1:
+        return matches[0]
+    return None
 
 
 def _import_ledger_rows(
@@ -368,6 +409,7 @@ def _latest_real_summary(target: Path, real_run_ids: list[str]) -> dict[str, Any
         "latest_revision_status": latest.revision_status,
         "revision_count": sum(1 for rev in candidates if rev.run_id == latest.run_id),
         "title": latest.title,
+        "audit_report": latest.audit_report,
     }
 
 
@@ -432,6 +474,7 @@ def refresh_real_workspace(
             revision_number=int(latest_record["latest_revision"]),
             snapshot_digest=str(latest_record["latest_snapshot_digest"]),
             audit_id=str(latest_record["latest_audit_id"]),
+            audit_report=latest_record.get("audit_report"),
         )
         if matching_entry is not None:
             last_error = ""
@@ -456,6 +499,14 @@ def refresh_real_workspace(
     )
     if imported["workspace_decisions"] and after_decisions < before_decisions:
         raise WorkspaceRefreshError("decision history would have been lost during refresh")
+    latest_report = latest_record.get("audit_report")
+    audit_group = (
+        latest_report.get("audit_group") if isinstance(latest_report, dict) else None
+    )
+    audit_group = audit_group if isinstance(audit_group, dict) else {}
+    diagnostic_ids = audit_group.get("diagnostic_audit_entry_ids")
+    if not isinstance(diagnostic_ids, list):
+        diagnostic_ids = []
     meta = _read_meta(target_path / META_FILE)
     meta.update(
         {
@@ -472,6 +523,13 @@ def refresh_real_workspace(
             "latest_revision_status": latest_record["latest_revision_status"],
             "latest_title": latest_record["title"],
             "revision_count": latest_record["revision_count"],
+            "audit_group_id": str(audit_group.get("audit_group_id") or ""),
+            "primary_audit_entry_id": str(
+                audit_group.get("primary_audit_entry_id")
+                or (matching_entry or {}).get("audit_entry_id")
+                or ""
+            ),
+            "diagnostic_audit_entry_ids": [str(item) for item in diagnostic_ids],
             "run_ids": real_ids,
             "refreshed_at": _now(),
             "audit_trail_integrity": {
@@ -546,9 +604,22 @@ def refresh_synthetic_workspace(
         )
         _atomic_sqlite_copy(staging / "runs.db", target_path / "runs.db")
         _atomic_sqlite_copy(staging / "clarifications.db", target_path / "clarifications.db")
-        # Synthetic audits are not stored in the audit trail; keep any target audit-trail directory
-        # that exists, and create an empty one for a fresh target.
-        (target_path / "audit-trail").mkdir(parents=True, exist_ok=True)
+        # Phase 5.17B's synthetic fixture builder writes a complete explicit primary/diagnostic
+        # audit group.  Refresh copies those immutable synthetic audit entries into the target
+        # audit trail.  Entries are deterministic fixture data; non-colliding older entries are
+        # kept, so the synthetic contour never shares or erases the real contour's audit trail.
+        source_audits = staging / "audit-trail" / "audits"
+        target_audits = target_path / "audit-trail" / "audits"
+        target_audits.mkdir(parents=True, exist_ok=True)
+        for entry in sorted(source_audits.iterdir()) if source_audits.is_dir() else ():
+            if not entry.is_dir():
+                continue
+            destination = target_audits / entry.name
+            if destination.exists():
+                shutil.rmtree(destination)
+            shutil.copytree(
+                entry, destination, ignore=shutil.ignore_patterns(".audit-store.lock")
+            )
         shutil.copyfile(staging / SYNTHETIC_MARKER, target_path / SYNTHETIC_MARKER)
         for name in ("review_workflow.db", "provisioning.db", "checkpoints.db"):
             if not (target_path / name).exists():

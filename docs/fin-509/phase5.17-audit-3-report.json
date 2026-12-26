@@ -1,0 +1,1210 @@
+{
+  "audit_entry_id": "0020-audit-0f797511301e994b",
+  "audit_error": "",
+  "audit_execution_status": "PASS",
+  "audit_id": "audit-0f797511301e994b",
+  "audit_identifiers": {
+    "audit_id": "audit-0f797511301e994b",
+    "completion_tokens": 2106,
+    "configured_provider": "openai",
+    "cost_usd": 0.013014,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 49618,
+    "provider": "openai",
+    "revision": 7,
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase517-live-3",
+    "snapshot_hash": "873c1b5fcfd6432a95a6ef4344d8c94824518608c0d8b037ad7eda367eb3d94b",
+    "used_provider": "openai"
+  },
+  "audit_ordinal": 3,
+  "audit_role": "diagnostic",
+  "audit_status": "FAIL",
+  "audit_status_reason": "all mandatory checks completed; active findings remain",
+  "blocking_findings_count": 0,
+  "calibration": {
+    "blocking_after_calibration": 0,
+    "deterministic_checks_added": 0,
+    "dismissed": 0,
+    "final_blocking": 0,
+    "final_findings": 2,
+    "final_quality_score": 0.9,
+    "findings_after_calibration": 2,
+    "judge_blocking": 0,
+    "judge_findings": 2,
+    "judge_grounding_estimate": 1.0,
+    "judge_quality_score": 0.84,
+    "measured_grounding": 1.0,
+    "model_reported_degradation_interpretation": {
+      "changed": false
+    },
+    "scenario_b_commercial_consistency_ok": true,
+    "scenario_b_semantic_ok": true,
+    "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.17A-1",
+    "severity_decisions": [
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "ambiguity",
+        "location": "acceptance_process; Clause 5; Schedule 2",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+        "rule_id": "advisory_below_ceiling"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "scope_drift",
+        "location": "Clause 2; Schedule 1, SOWB-9",
+        "rationale": "the finding category is blocking; the model's severity is retained",
+        "rule_id": "blocking_category"
+      }
+    ],
+    "severity_rules_version": "5.16B-1",
+    "verdict_before_status_gate": false
+  },
+  "call": {
+    "cached_tokens": 49615,
+    "completion_tokens": 2106,
+    "cost_usd": 0.013014,
+    "error": null,
+    "finish_reason": "stop",
+    "max_tokens_requested": 12000,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 49618,
+    "provider": "openai",
+    "success": true
+  },
+  "call_ledger": {
+    "budget_usd": 2.930838,
+    "by_model": {
+      "gpt-6.1-terra": {
+        "calls": 1.0,
+        "cost_usd": 0.013014,
+        "tokens": 51724.0
+      }
+    },
+    "by_node": {
+      "critic": {
+        "calls": 1.0,
+        "cost_usd": 0.013014,
+        "tokens": 51724.0
+      }
+    },
+    "by_provider": {
+      "openai": 1
+    },
+    "cache_savings_usd": 0.047134,
+    "cached_tokens": 49615,
+    "calls": 1,
+    "completion_tokens": 2106,
+    "cost_usd": 0.013014,
+    "last_call_at": "2026-12-26T22:10:14.749879",
+    "latency_ms_total": 24994.659609161317,
+    "models_by_node": {
+      "critic": {
+        "gpt-6.1-terra": 1
+      }
+    },
+    "prompt_tokens": 49618,
+    "providers_by_node": {
+      "critic": {
+        "openai": 1
+      }
+    },
+    "session_id": "phase517-live-3",
+    "started_at": "2026-12-26T22:09:49.738542",
+    "total_tokens": 51724
+  },
+  "candidate_acceptance": {
+    "accepted": true,
+    "audit_passed": false,
+    "candidate_acceptance_status": "ACCEPTED",
+    "change_summary": {
+      "acceptance_process_identical": false,
+      "added_clauses": [],
+      "changed_clause_numbers": [
+        "1",
+        "10",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "changed_fields": [
+        "acceptance_pack_statement",
+        "acceptance_process",
+        "assumptions_and_dependencies",
+        "blueprint_sha256",
+        "blueprint_version",
+        "change_control",
+        "compliance_notes",
+        "data_protection",
+        "executive_summary",
+        "payment_schedule",
+        "revision_index",
+        "revision_label",
+        "revision_number",
+        "schedule_basis",
+        "schedules",
+        "termination"
+      ],
+      "clause_order_changed": false,
+      "expected_changed_clause_numbers": [
+        "1",
+        "10",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "expected_changed_fields": [
+        "acceptance_pack_statement",
+        "acceptance_process",
+        "assumptions_and_dependencies",
+        "blueprint_sha256",
+        "blueprint_version",
+        "change_control",
+        "compliance_notes",
+        "data_protection",
+        "executive_summary",
+        "payment_schedule",
+        "revision_index",
+        "revision_label",
+        "revision_number",
+        "schedule_basis",
+        "schedules",
+        "termination"
+      ],
+      "material_regression": false,
+      "payment_schedule_identical": false,
+      "removed_clauses": [],
+      "schedules_identical": false,
+      "total_value_identical": true,
+      "unexpected_changed_clause_numbers": [],
+      "unexpected_changed_fields": []
+    },
+    "commercial_terms_report": {
+      "acceptance_process_identical": false,
+      "intact": true,
+      "payment_schedule_identical_to_parent": false
+    },
+    "finding_classification": [
+      {
+        "confidence": 0.306,
+        "finding": {
+          "category": "ambiguity",
+          "description": "The top-level acceptance process limits every repeated rejection to previously stated non-conformities, while Clause 5.4 and Schedule 2 also permit specified newly introduced or previously undetectable defects. The Customer and Supplier could dispute whether those defects can be rejected on re-review.",
+          "evidence": "acceptance_process: 'Any repeated rejection is limited to the stated non-conformities.' Clause 5.4 permits, among other grounds, a new material defect or regression introduced by a fix.",
+          "location": "acceptance_process; Clause 5; Schedule 2",
+          "remediation": "Replace the restrictive sentence in the top-level acceptance process with the four repeated-rejection grounds and criterion-citation requirement in Clause 5.4 and Schedule 2; keep the review periods unchanged.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        "matched_key": "5A :: Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+        "origin_evidence": "possible re-description of an earlier defect; needs human review",
+        "rationale": "possible re-description; human review required",
+        "status": "Uncertain"
+      },
+      {
+        "confidence": 0.0,
+        "finding": {
+          "category": "scope_drift",
+          "description": "The dry-run acceptance criterion prohibits external writes but does not prohibit external calls. A validation that calls an external endpoint without writing could pass the stated criterion, contrary to the approved brief's zero-external-calls success metric.",
+          "evidence": "Approved business brief: 'The dry-run plan validates with zero external calls.' Schedule 1, SOWB-9 requires that 'zero external writes occur.'",
+          "location": "Clause 2; Schedule 1, SOWB-9",
+          "remediation": "Add an explicit acceptance requirement that dry-run plan validation makes zero external calls, including read-only calls, and demonstrate it with test evidence; retain the existing zero-write and test-only safeguards.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        "matched_key": "",
+        "origin_evidence": "no matching defect in the previous revision",
+        "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+        "status": "Uncertain"
+      },
+      {
+        "confidence": 1.0,
+        "finding": {
+          "category": "commercial_risk",
+          "description": "P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+          "evidence": "Clause 5.5 permits Final Acceptance by certificate; Clause 5.5A makes it the sole trigger for P6. P6's trigger says acceptance is 'after the ten-Business-Day Final Acceptance review period'.",
+          "location": "4, 5, Schedule 2 payment_schedule",
+          "remediation": "Harmonise P6 throughout the SOW and Schedule 2: expressly state whether a written certificate issued before the review deadline releases P6 immediately or only on expiry. Record any change to the protected payment terms through the prescribed synthetic written-variation process.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        "matched_key": "4, 5, Schedule 2 payment_schedule :: P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+        "origin_evidence": "absent from the current revision and no plausible re-description",
+        "rationale": "absent from the current revision and no plausible re-description",
+        "status": "Resolved"
+      },
+      {
+        "confidence": 1.0,
+        "finding": {
+          "category": "commercial_risk",
+          "description": "The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+          "evidence": "Clause 15.3 caps 'the total of all invoices' at USD 480,000; Clause 15.5 requires another invoice where earned exceeds invoiced less credits.",
+          "location": "15",
+          "remediation": "Specify a consistent reconciliation treatment for credited invoices and the invoice ceiling, including how a positive balance is documented without breaching the agreed cap. Use the synthetic written-variation process if the protected commercial rule must change.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        "matched_key": "15 :: The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+        "origin_evidence": "absent from the current revision and no plausible re-description",
+        "rationale": "absent from the current revision and no plausible re-description",
+        "status": "Resolved"
+      },
+      {
+        "confidence": 1.0,
+        "finding": {
+          "category": "ambiguity",
+          "description": "Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+          "evidence": "Clauses 5, 6 and 15 use Business-Day periods; no Business Day definition appears in the supplied SOW.",
+          "location": "5, 6, 15",
+          "remediation": "Define Business Day consistently throughout the SOW, including the applicable location, weekdays and public holidays, and specify the time zone used to calculate deadlines.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        "matched_key": "5, 6, 15 :: Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+        "origin_evidence": "absent from the current revision and no plausible re-description",
+        "rationale": "absent from the current revision and no plausible re-description",
+        "status": "Resolved"
+      },
+      {
+        "confidence": 1.0,
+        "finding": {
+          "category": "ambiguity",
+          "description": "The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.",
+          "evidence": "SYN-COMMERCIAL-VARIATION-01-C4 says B13–B18 are applied in Revision 6; the draft has revision 5.",
+          "location": "revision; 7",
+          "remediation": "Reconcile the draft revision identifier and synthetic owner-decision record with the authorised version history, retaining prior versions and not representing the correction as a real approval.",
+          "severity": "low",
+          "target_node": "legal"
+        },
+        "matched_key": "revision; 7 :: The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.",
+        "origin_evidence": "absent from the current revision and no plausible re-description",
+        "rationale": "absent from the current revision and no plausible re-description",
+        "status": "Resolved"
+      }
+    ],
+    "fresh_audit_complete": true,
+    "material_regression": false,
+    "new_blockers": [],
+    "new_findings": [
+      "Clause 2; Schedule 1, SOWB-9 :: The dry-run acceptance criterion prohibits external writes but does not prohibit external calls. A validation that calls an external endpoint without writing could pass the stated criterion, contrary to the approved brief's zero-external-calls success metric."
+    ],
+    "persisting": [
+      "acceptance_process; Clause 5; Schedule 2 :: The top-level acceptance process limits every repeated rejection to previously stated non-conformities, while Clause 5.4 and Schedule 2 also permit specified newly introduced or previously undetectable defects. The Customer and Supplier could dispute whether those defects can be rejected on re-review."
+    ],
+    "protected_terms_intact": true,
+    "reason": "removed 4 specific defect(s); no new blockers",
+    "removed": [
+      "15 :: The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+      "4, 5, Schedule 2 payment_schedule :: P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+      "5, 6, 15 :: Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+      "revision; 7 :: The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear."
+    ]
+  },
+  "candidate_acceptance_status": "ACCEPTED",
+  "deterministic_checks": [
+    {
+      "added": 0,
+      "error": "",
+      "findings": [],
+      "name": "blueprint_conformance",
+      "status": "completed"
+    },
+    {
+      "added": 0,
+      "error": "",
+      "findings": [],
+      "name": "schedule_completeness",
+      "status": "completed"
+    },
+    {
+      "added": 0,
+      "applicable": true,
+      "checks": {
+        "acceptance_dependency_circularity": {
+          "findings": [],
+          "ok": true
+        },
+        "blueprint_reference_consistency": {
+          "findings": [],
+          "ok": true
+        },
+        "calendar_arithmetic_consistency": {
+          "findings": [],
+          "ok": true
+        },
+        "commercial_terminology_consistency": {
+          "findings": [],
+          "ok": true
+        },
+        "future_event_demonstration": {
+          "findings": [],
+          "ok": true
+        },
+        "mandatory_prerequisite_procedures": {
+          "findings": [],
+          "ok": true
+        },
+        "revision_5_regression": {
+          "findings": [],
+          "ok": true
+        }
+      },
+      "error": "",
+      "findings": [],
+      "name": "scenario_b_phase516_checks",
+      "status": "completed"
+    },
+    {
+      "added": 0,
+      "applicable": true,
+      "checks": {
+        "acceptance_pack_statement": {
+          "findings": [],
+          "ok": true
+        },
+        "business_day_definition": {
+          "findings": [],
+          "ok": true
+        },
+        "gdpr_evidence": {
+          "findings": [],
+          "ok": true
+        },
+        "invoice_cap_credit_notes": {
+          "findings": [],
+          "ok": true
+        },
+        "p6_final_acceptance_timing": {
+          "findings": [],
+          "ok": true
+        },
+        "repeated_rejection_remediation": {
+          "findings": [],
+          "ok": true
+        },
+        "revision_traceability": {
+          "findings": [],
+          "ok": true
+        }
+      },
+      "error": "",
+      "findings": [],
+      "name": "scenario_b_phase517_checks",
+      "status": "completed"
+    },
+    {
+      "added": 0,
+      "claims": 54,
+      "claims_verified": 54,
+      "error": "",
+      "findings": [],
+      "grounding_formula": "compute_grounding (unchanged)",
+      "grounding_ratio": 1.0,
+      "name": "scenario_b_semantic_support",
+      "semantic_verification_version": "scenario-b-semantic-support-5.17A-1",
+      "status": "completed"
+    },
+    {
+      "added": 0,
+      "checks": [
+        "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+        "derived liability text synchronised from the same structured record: intellectual_property, executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
+        "structured B8 P1 earning conditions and final termination reconciliation",
+        "structured B9 retention periods, Severity 1 classification and precedence ranking",
+        "B10 P1 exact trigger without a separate offline demonstration and P1/P6 trigger clarity",
+        "B11 Supplier final-reconciliation deadline and dependent earlier-of refund deadline",
+        "B12 isolated synthetic SOWB-13 simulation without starting Hypercare or Warranty",
+        "no monetary service credits and no separate monthly run fee",
+        "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+        "intermediate milestone acceptance starts neither period",
+        "final payment bound to Final Acceptance without circularity",
+        "no circular dependency among milestone acceptance, Final Acceptance, Hypercare, Warranty and payment triggers",
+        "payment terms identical across Clause 4, structured fields, the SOW payment schedule and Schedule 2",
+        "deadlines defined for obligations on which payment or refund duties depend",
+        "no recurrence of previously resolved Revision 1-4 defects",
+        "Blueprint, SOW, Schedule 1-2, evidence and rendered PDF are consistent",
+        "rendered PDF contains the synchronised text and both schedules",
+        "every mandatory acceptance prerequisite has a described procedure: milestone pack review, B13 individual story acceptance for SOWB-10 to SOWB-12 and B17 Final Acceptance review",
+        "no circular dependency among stories, individual story acceptance, milestones, Final Acceptance, Hypercare, Warranty, retention-period demonstration and payments",
+        "all current Blueprint references, including free text, appendices, executive summary, PDF, Word and the Jira/Notion plan, come from one Blueprint version source",
+        "calendar arithmetic consistency for sequential work weeks 1-3, 4-7, 8-12 and 13-16 and automatically included contractual review periods",
+        "commercial terminology consistency for the exact B14 third-party-cost sentence with no double recovery and the USD 480,000 maximum",
+        "time events that must be demonstrated before they occur use the B12 and B18 isolated simulations without starting periods, deleting working data or creating Final Acceptance",
+        "no recurrence of previously fixed Scenario B audit findings"
+      ],
+      "error": "",
+      "findings": [],
+      "name": "scenario_b_commercial_consistency",
+      "status": "completed"
+    }
+  ],
+  "document_quality_status": "FAIL",
+  "final_audit": {
+    "attempt": 6,
+    "audit_error": "",
+    "audit_execution_status": "PASS",
+    "audit_identifiers": {
+      "audit_id": "audit-0f797511301e994b",
+      "completion_tokens": 2106,
+      "configured_provider": "openai",
+      "cost_usd": 0.013014,
+      "model": "gpt-6.1-terra",
+      "prompt_tokens": 49618,
+      "provider": "openai",
+      "revision": 7,
+      "run_id": "run-scenario-b-live-001",
+      "session_id": "phase517-live-3",
+      "snapshot_hash": "873c1b5fcfd6432a95a6ef4344d8c94824518608c0d8b037ad7eda367eb3d94b",
+      "used_provider": "openai"
+    },
+    "audit_status": "FAIL",
+    "audit_status_reason": "all mandatory checks completed; active findings remain",
+    "audit_trace": {
+      "audit_status": "FAIL",
+      "audit_status_reason": "all mandatory checks completed; active findings remain",
+      "calibration": {
+        "blocking_after_calibration": 0,
+        "deterministic_checks_added": 0,
+        "dismissed": 0,
+        "final_blocking": 0,
+        "final_findings": 2,
+        "final_quality_score": 0.9,
+        "findings_after_calibration": 2,
+        "judge_blocking": 0,
+        "judge_findings": 2,
+        "judge_grounding_estimate": 1.0,
+        "judge_quality_score": 0.84,
+        "measured_grounding": 1.0,
+        "model_reported_degradation_interpretation": {
+          "changed": false
+        },
+        "scenario_b_commercial_consistency_ok": true,
+        "scenario_b_semantic_ok": true,
+        "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.17A-1",
+        "severity_decisions": [
+          {
+            "action": "retained",
+            "after": "medium",
+            "before": "medium",
+            "category": "ambiguity",
+            "location": "acceptance_process; Clause 5; Schedule 2",
+            "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+            "rule_id": "advisory_below_ceiling"
+          },
+          {
+            "action": "retained",
+            "after": "medium",
+            "before": "medium",
+            "category": "scope_drift",
+            "location": "Clause 2; Schedule 1, SOWB-9",
+            "rationale": "the finding category is blocking; the model's severity is retained",
+            "rule_id": "blocking_category"
+          }
+        ],
+        "severity_rules_version": "5.16B-1",
+        "verdict_before_status_gate": false
+      },
+      "deterministic_checks": [
+        {
+          "added": 0,
+          "error": "",
+          "findings": [],
+          "name": "blueprint_conformance",
+          "status": "completed"
+        },
+        {
+          "added": 0,
+          "error": "",
+          "findings": [],
+          "name": "schedule_completeness",
+          "status": "completed"
+        },
+        {
+          "added": 0,
+          "applicable": true,
+          "checks": {
+            "acceptance_dependency_circularity": {
+              "findings": [],
+              "ok": true
+            },
+            "blueprint_reference_consistency": {
+              "findings": [],
+              "ok": true
+            },
+            "calendar_arithmetic_consistency": {
+              "findings": [],
+              "ok": true
+            },
+            "commercial_terminology_consistency": {
+              "findings": [],
+              "ok": true
+            },
+            "future_event_demonstration": {
+              "findings": [],
+              "ok": true
+            },
+            "mandatory_prerequisite_procedures": {
+              "findings": [],
+              "ok": true
+            },
+            "revision_5_regression": {
+              "findings": [],
+              "ok": true
+            }
+          },
+          "error": "",
+          "findings": [],
+          "name": "scenario_b_phase516_checks",
+          "status": "completed"
+        },
+        {
+          "added": 0,
+          "applicable": true,
+          "checks": {
+            "acceptance_pack_statement": {
+              "findings": [],
+              "ok": true
+            },
+            "business_day_definition": {
+              "findings": [],
+              "ok": true
+            },
+            "gdpr_evidence": {
+              "findings": [],
+              "ok": true
+            },
+            "invoice_cap_credit_notes": {
+              "findings": [],
+              "ok": true
+            },
+            "p6_final_acceptance_timing": {
+              "findings": [],
+              "ok": true
+            },
+            "repeated_rejection_remediation": {
+              "findings": [],
+              "ok": true
+            },
+            "revision_traceability": {
+              "findings": [],
+              "ok": true
+            }
+          },
+          "error": "",
+          "findings": [],
+          "name": "scenario_b_phase517_checks",
+          "status": "completed"
+        },
+        {
+          "added": 0,
+          "claims": 54,
+          "claims_verified": 54,
+          "error": "",
+          "findings": [],
+          "grounding_formula": "compute_grounding (unchanged)",
+          "grounding_ratio": 1.0,
+          "name": "scenario_b_semantic_support",
+          "semantic_verification_version": "scenario-b-semantic-support-5.17A-1",
+          "status": "completed"
+        },
+        {
+          "added": 0,
+          "checks": [
+            "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+            "derived liability text synchronised from the same structured record: intellectual_property, executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
+            "structured B8 P1 earning conditions and final termination reconciliation",
+            "structured B9 retention periods, Severity 1 classification and precedence ranking",
+            "B10 P1 exact trigger without a separate offline demonstration and P1/P6 trigger clarity",
+            "B11 Supplier final-reconciliation deadline and dependent earlier-of refund deadline",
+            "B12 isolated synthetic SOWB-13 simulation without starting Hypercare or Warranty",
+            "no monetary service credits and no separate monthly run fee",
+            "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+            "intermediate milestone acceptance starts neither period",
+            "final payment bound to Final Acceptance without circularity",
+            "no circular dependency among milestone acceptance, Final Acceptance, Hypercare, Warranty and payment triggers",
+            "payment terms identical across Clause 4, structured fields, the SOW payment schedule and Schedule 2",
+            "deadlines defined for obligations on which payment or refund duties depend",
+            "no recurrence of previously resolved Revision 1-4 defects",
+            "Blueprint, SOW, Schedule 1-2, evidence and rendered PDF are consistent",
+            "rendered PDF contains the synchronised text and both schedules",
+            "every mandatory acceptance prerequisite has a described procedure: milestone pack review, B13 individual story acceptance for SOWB-10 to SOWB-12 and B17 Final Acceptance review",
+            "no circular dependency among stories, individual story acceptance, milestones, Final Acceptance, Hypercare, Warranty, retention-period demonstration and payments",
+            "all current Blueprint references, including free text, appendices, executive summary, PDF, Word and the Jira/Notion plan, come from one Blueprint version source",
+            "calendar arithmetic consistency for sequential work weeks 1-3, 4-7, 8-12 and 13-16 and automatically included contractual review periods",
+            "commercial terminology consistency for the exact B14 third-party-cost sentence with no double recovery and the USD 480,000 maximum",
+            "time events that must be demonstrated before they occur use the B12 and B18 isolated simulations without starting periods, deleting working data or creating Final Acceptance",
+            "no recurrence of previously fixed Scenario B audit findings"
+          ],
+          "error": "",
+          "findings": [],
+          "name": "scenario_b_commercial_consistency",
+          "status": "completed"
+        }
+      ],
+      "errors": [],
+      "identifiers": {
+        "audit_id": "audit-0f797511301e994b",
+        "completion_tokens": 2106,
+        "configured_provider": "openai",
+        "cost_usd": 0.013014,
+        "model": "gpt-6.1-terra",
+        "prompt_tokens": 49618,
+        "provider": "openai",
+        "revision": 7,
+        "run_id": "run-scenario-b-live-001",
+        "session_id": "phase517-live-3",
+        "snapshot_hash": "873c1b5fcfd6432a95a6ef4344d8c94824518608c0d8b037ad7eda367eb3d94b",
+        "used_provider": "openai"
+      },
+      "mandatory_checks_complete": true,
+      "normalization": {
+        "changed": 2,
+        "error": "",
+        "moved_locations": [
+          {
+            "after": "acceptance_process; Clause 5; Schedule 2",
+            "before": "acceptance_process; Clause 5.4; Schedule 2"
+          },
+          {
+            "after": "Clause 2; Schedule 1, SOWB-9",
+            "before": "Clause 2.2(d); Schedule 1, SOWB-9"
+          }
+        ]
+      },
+      "raw_finish_reason": "stop",
+      "raw_response_text": "{\n  \"passed\": false,\n  \"quality_score\": 0.84,\n  \"hallucination_score\": 0.0,\n  \"grounding_ratio\": 1.0,\n  \"summary\": \"All 17 required headings are present and all clause citation IDs exist. Two inconsistencies remain in acceptance and dry-run requirements. Automated conformance and PDF checks are reserved for the separate runner.\",\n  \"findings\": [\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"medium\",\n      \"location\": \"acceptance_process; Clause 5.4; Schedule 2\",\n      \"description\": \"The top-level acceptance process limits every repeated rejection to previously stated non-conformities, while Clause 5.4 and Schedule 2 also permit specified newly introduced or previously undetectable defects. The Customer and Supplier could dispute whether those defects can be rejected on re-review.\",\n      \"evidence\": \"acceptance_process: 'Any repeated rejection is limited to the stated non-conformities.' Clause 5.4 permits, among other grounds, a new material defect or regression introduced by a fix.\",\n      \"remediation\": \"Replace the restrictive sentence in the top-level acceptance process with the four repeated-rejection grounds and criterion-citation requirement in Clause 5.4 and Schedule 2; keep the review periods unchanged.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"scope_drift\",\n      \"severity\": \"medium\",\n      \"location\": \"Clause 2.2(d); Schedule 1, SOWB-9\",\n      \"description\": \"The dry-run acceptance criterion prohibits external writes but does not prohibit external calls. A validation that calls an external endpoint without writing could pass the stated criterion, contrary to the approved brief's zero-external-calls success metric.\",\n      \"evidence\": \"Approved business brief: 'The dry-run plan validates with zero external calls.' Schedule 1, SOWB-9 requires that 'zero external writes occur.'\",\n      \"remediation\": \"Add an explicit acceptance requirement that dry-run plan validation makes zero external calls, including read-only calls, and demonstrate it with test evidence; retain the existing zero-write and test-only safeguards.\",\n      \"target_node\": \"legal\"\n    }\n  ],\n  \"degraded\": false,\n  \"checked_clauses\": 17,\n  \"unsupported_citations\": [],\n  \"repair_instructions\": [\n    \"Align the top-level repeated-rejection wording with Clause 5.4 and Schedule 2.\",\n    \"Add and verify the approved zero-external-calls requirement for dry-run validation.\"\n  ],\n  \"attempt\": 6\n}",
+      "raw_structured_response": {
+        "attempt": 6,
+        "audit_execution_status": "",
+        "calibration_record": {},
+        "candidate_acceptance_status": "",
+        "checked_clauses": 17,
+        "degradation_reason": "",
+        "degraded": false,
+        "dismissed": [],
+        "document_quality_status": "",
+        "final_audit_verdict": {},
+        "findings": [
+          {
+            "category": "ambiguity",
+            "description": "The top-level acceptance process limits every repeated rejection to previously stated non-conformities, while Clause 5.4 and Schedule 2 also permit specified newly introduced or previously undetectable defects. The Customer and Supplier could dispute whether those defects can be rejected on re-review.",
+            "evidence": "acceptance_process: 'Any repeated rejection is limited to the stated non-conformities.' Clause 5.4 permits, among other grounds, a new material defect or regression introduced by a fix.",
+            "location": "acceptance_process; Clause 5.4; Schedule 2",
+            "remediation": "Replace the restrictive sentence in the top-level acceptance process with the four repeated-rejection grounds and criterion-citation requirement in Clause 5.4 and Schedule 2; keep the review periods unchanged.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          {
+            "category": "scope_drift",
+            "description": "The dry-run acceptance criterion prohibits external writes but does not prohibit external calls. A validation that calls an external endpoint without writing could pass the stated criterion, contrary to the approved brief's zero-external-calls success metric.",
+            "evidence": "Approved business brief: 'The dry-run plan validates with zero external calls.' Schedule 1, SOWB-9 requires that 'zero external writes occur.'",
+            "location": "Clause 2.2(d); Schedule 1, SOWB-9",
+            "remediation": "Add an explicit acceptance requirement that dry-run plan validation makes zero external calls, including read-only calls, and demonstrate it with test evidence; retain the existing zero-write and test-only safeguards.",
+            "severity": "medium",
+            "target_node": "legal"
+          }
+        ],
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "human_approval_status": "",
+        "judge_grounding_estimate": null,
+        "measured_grounding": null,
+        "passed": false,
+        "publication_eligibility": "",
+        "quality_score": 0.84,
+        "raw_audit_verdict": {},
+        "raw_quality_score": null,
+        "repair_instructions": [
+          "Align the top-level repeated-rejection wording with Clause 5.4 and Schedule 2.",
+          "Add and verify the approved zero-external-calls requirement for dry-run validation."
+        ],
+        "summary": "All 17 required headings are present and all clause citation IDs exist. Two inconsistencies remain in acceptance and dry-run requirements. Automated conformance and PDF checks are reserved for the separate runner.",
+        "unsupported_citations": []
+      },
+      "scenario_b_consistency": {
+        "checks": [
+          "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+          "derived liability text synchronised from the same structured record: intellectual_property, executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
+          "structured B8 P1 earning conditions and final termination reconciliation",
+          "structured B9 retention periods, Severity 1 classification and precedence ranking",
+          "B10 P1 exact trigger without a separate offline demonstration and P1/P6 trigger clarity",
+          "B11 Supplier final-reconciliation deadline and dependent earlier-of refund deadline",
+          "B12 isolated synthetic SOWB-13 simulation without starting Hypercare or Warranty",
+          "no monetary service credits and no separate monthly run fee",
+          "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+          "intermediate milestone acceptance starts neither period",
+          "final payment bound to Final Acceptance without circularity",
+          "no circular dependency among milestone acceptance, Final Acceptance, Hypercare, Warranty and payment triggers",
+          "payment terms identical across Clause 4, structured fields, the SOW payment schedule and Schedule 2",
+          "deadlines defined for obligations on which payment or refund duties depend",
+          "no recurrence of previously resolved Revision 1-4 defects",
+          "Blueprint, SOW, Schedule 1-2, evidence and rendered PDF are consistent",
+          "rendered PDF contains the synchronised text and both schedules",
+          "every mandatory acceptance prerequisite has a described procedure: milestone pack review, B13 individual story acceptance for SOWB-10 to SOWB-12 and B17 Final Acceptance review",
+          "no circular dependency among stories, individual story acceptance, milestones, Final Acceptance, Hypercare, Warranty, retention-period demonstration and payments",
+          "all current Blueprint references, including free text, appendices, executive summary, PDF, Word and the Jira/Notion plan, come from one Blueprint version source",
+          "calendar arithmetic consistency for sequential work weeks 1-3, 4-7, 8-12 and 13-16 and automatically included contractual review periods",
+          "commercial terminology consistency for the exact B14 third-party-cost sentence with no double recovery and the USD 480,000 maximum",
+          "time events that must be demonstrated before they occur use the B12 and B18 isolated simulations without starting periods, deleting working data or creating Final Acceptance",
+          "no recurrence of previously fixed Scenario B audit findings"
+        ],
+        "findings": [],
+        "ok": true
+      },
+      "scenario_b_semantic_verification": {
+        "citation_count": 47,
+        "claims": 54,
+        "claims_verified": 54,
+        "errors": [],
+        "grounding_formula": "compute_grounding (unchanged)",
+        "grounding_ratio": 1.0,
+        "known_evidence_chunks": 33,
+        "ok": true,
+        "semantic_verification_version": "scenario-b-semantic-support-5.17A-1"
+      }
+    },
+    "calibration_record": {
+      "blocking_after_calibration": 0,
+      "deterministic_checks_added": 0,
+      "dismissed": 0,
+      "final_blocking": 0,
+      "final_findings": 2,
+      "final_quality_score": 0.9,
+      "findings_after_calibration": 2,
+      "judge_blocking": 0,
+      "judge_findings": 2,
+      "judge_grounding_estimate": 1.0,
+      "judge_quality_score": 0.84,
+      "measured_grounding": 1.0,
+      "model_reported_degradation_interpretation": {
+        "changed": false
+      },
+      "scenario_b_commercial_consistency_ok": true,
+      "scenario_b_semantic_ok": true,
+      "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.17A-1",
+      "severity_decisions": [
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "ambiguity",
+          "location": "acceptance_process; Clause 5; Schedule 2",
+          "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+          "rule_id": "advisory_below_ceiling"
+        },
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "scope_drift",
+          "location": "Clause 2; Schedule 1, SOWB-9",
+          "rationale": "the finding category is blocking; the model's severity is retained",
+          "rule_id": "blocking_category"
+        }
+      ],
+      "severity_rules_version": "5.16B-1",
+      "verdict_before_status_gate": false
+    },
+    "candidate_acceptance": {
+      "accepted": true,
+      "audit_passed": false,
+      "candidate_acceptance_status": "ACCEPTED",
+      "change_summary": {
+        "acceptance_process_identical": false,
+        "added_clauses": [],
+        "changed_clause_numbers": [
+          "1",
+          "10",
+          "15",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "changed_fields": [
+          "acceptance_pack_statement",
+          "acceptance_process",
+          "assumptions_and_dependencies",
+          "blueprint_sha256",
+          "blueprint_version",
+          "change_control",
+          "compliance_notes",
+          "data_protection",
+          "executive_summary",
+          "payment_schedule",
+          "revision_index",
+          "revision_label",
+          "revision_number",
+          "schedule_basis",
+          "schedules",
+          "termination"
+        ],
+        "clause_order_changed": false,
+        "expected_changed_clause_numbers": [
+          "1",
+          "10",
+          "15",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "expected_changed_fields": [
+          "acceptance_pack_statement",
+          "acceptance_process",
+          "assumptions_and_dependencies",
+          "blueprint_sha256",
+          "blueprint_version",
+          "change_control",
+          "compliance_notes",
+          "data_protection",
+          "executive_summary",
+          "payment_schedule",
+          "revision_index",
+          "revision_label",
+          "revision_number",
+          "schedule_basis",
+          "schedules",
+          "termination"
+        ],
+        "material_regression": false,
+        "payment_schedule_identical": false,
+        "removed_clauses": [],
+        "schedules_identical": false,
+        "total_value_identical": true,
+        "unexpected_changed_clause_numbers": [],
+        "unexpected_changed_fields": []
+      },
+      "commercial_terms_report": {
+        "acceptance_process_identical": false,
+        "intact": true,
+        "payment_schedule_identical_to_parent": false
+      },
+      "finding_classification": [
+        {
+          "confidence": 0.306,
+          "finding": {
+            "category": "ambiguity",
+            "description": "The top-level acceptance process limits every repeated rejection to previously stated non-conformities, while Clause 5.4 and Schedule 2 also permit specified newly introduced or previously undetectable defects. The Customer and Supplier could dispute whether those defects can be rejected on re-review.",
+            "evidence": "acceptance_process: 'Any repeated rejection is limited to the stated non-conformities.' Clause 5.4 permits, among other grounds, a new material defect or regression introduced by a fix.",
+            "location": "acceptance_process; Clause 5; Schedule 2",
+            "remediation": "Replace the restrictive sentence in the top-level acceptance process with the four repeated-rejection grounds and criterion-citation requirement in Clause 5.4 and Schedule 2; keep the review periods unchanged.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          "matched_key": "5A :: Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+          "origin_evidence": "possible re-description of an earlier defect; needs human review",
+          "rationale": "possible re-description; human review required",
+          "status": "Uncertain"
+        },
+        {
+          "confidence": 0.0,
+          "finding": {
+            "category": "scope_drift",
+            "description": "The dry-run acceptance criterion prohibits external writes but does not prohibit external calls. A validation that calls an external endpoint without writing could pass the stated criterion, contrary to the approved brief's zero-external-calls success metric.",
+            "evidence": "Approved business brief: 'The dry-run plan validates with zero external calls.' Schedule 1, SOWB-9 requires that 'zero external writes occur.'",
+            "location": "Clause 2; Schedule 1, SOWB-9",
+            "remediation": "Add an explicit acceptance requirement that dry-run plan validation makes zero external calls, including read-only calls, and demonstrate it with test evidence; retain the existing zero-write and test-only safeguards.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          "matched_key": "",
+          "origin_evidence": "no matching defect in the previous revision",
+          "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+          "status": "Uncertain"
+        },
+        {
+          "confidence": 1.0,
+          "finding": {
+            "category": "commercial_risk",
+            "description": "P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+            "evidence": "Clause 5.5 permits Final Acceptance by certificate; Clause 5.5A makes it the sole trigger for P6. P6's trigger says acceptance is 'after the ten-Business-Day Final Acceptance review period'.",
+            "location": "4, 5, Schedule 2 payment_schedule",
+            "remediation": "Harmonise P6 throughout the SOW and Schedule 2: expressly state whether a written certificate issued before the review deadline releases P6 immediately or only on expiry. Record any change to the protected payment terms through the prescribed synthetic written-variation process.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          "matched_key": "4, 5, Schedule 2 payment_schedule :: P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+          "origin_evidence": "absent from the current revision and no plausible re-description",
+          "rationale": "absent from the current revision and no plausible re-description",
+          "status": "Resolved"
+        },
+        {
+          "confidence": 1.0,
+          "finding": {
+            "category": "commercial_risk",
+            "description": "The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+            "evidence": "Clause 15.3 caps 'the total of all invoices' at USD 480,000; Clause 15.5 requires another invoice where earned exceeds invoiced less credits.",
+            "location": "15",
+            "remediation": "Specify a consistent reconciliation treatment for credited invoices and the invoice ceiling, including how a positive balance is documented without breaching the agreed cap. Use the synthetic written-variation process if the protected commercial rule must change.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          "matched_key": "15 :: The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+          "origin_evidence": "absent from the current revision and no plausible re-description",
+          "rationale": "absent from the current revision and no plausible re-description",
+          "status": "Resolved"
+        },
+        {
+          "confidence": 1.0,
+          "finding": {
+            "category": "ambiguity",
+            "description": "Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+            "evidence": "Clauses 5, 6 and 15 use Business-Day periods; no Business Day definition appears in the supplied SOW.",
+            "location": "5, 6, 15",
+            "remediation": "Define Business Day consistently throughout the SOW, including the applicable location, weekdays and public holidays, and specify the time zone used to calculate deadlines.",
+            "severity": "medium",
+            "target_node": "legal"
+          },
+          "matched_key": "5, 6, 15 :: Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+          "origin_evidence": "absent from the current revision and no plausible re-description",
+          "rationale": "absent from the current revision and no plausible re-description",
+          "status": "Resolved"
+        },
+        {
+          "confidence": 1.0,
+          "finding": {
+            "category": "ambiguity",
+            "description": "The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.",
+            "evidence": "SYN-COMMERCIAL-VARIATION-01-C4 says B13–B18 are applied in Revision 6; the draft has revision 5.",
+            "location": "revision; 7",
+            "remediation": "Reconcile the draft revision identifier and synthetic owner-decision record with the authorised version history, retaining prior versions and not representing the correction as a real approval.",
+            "severity": "low",
+            "target_node": "legal"
+          },
+          "matched_key": "revision; 7 :: The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.",
+          "origin_evidence": "absent from the current revision and no plausible re-description",
+          "rationale": "absent from the current revision and no plausible re-description",
+          "status": "Resolved"
+        }
+      ],
+      "fresh_audit_complete": true,
+      "material_regression": false,
+      "new_blockers": [],
+      "new_findings": [
+        "Clause 2; Schedule 1, SOWB-9 :: The dry-run acceptance criterion prohibits external writes but does not prohibit external calls. A validation that calls an external endpoint without writing could pass the stated criterion, contrary to the approved brief's zero-external-calls success metric."
+      ],
+      "persisting": [
+        "acceptance_process; Clause 5; Schedule 2 :: The top-level acceptance process limits every repeated rejection to previously stated non-conformities, while Clause 5.4 and Schedule 2 also permit specified newly introduced or previously undetectable defects. The Customer and Supplier could dispute whether those defects can be rejected on re-review."
+      ],
+      "protected_terms_intact": true,
+      "reason": "removed 4 specific defect(s); no new blockers",
+      "removed": [
+        "15 :: The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+        "4, 5, Schedule 2 payment_schedule :: P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+        "5, 6, 15 :: Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+        "revision; 7 :: The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear."
+      ]
+    },
+    "candidate_acceptance_status": "ACCEPTED",
+    "checked_clauses": 17,
+    "degradation_reason": "",
+    "degraded": false,
+    "dismissed": [],
+    "document_quality_status": "FAIL",
+    "final_audit_verdict": {
+      "audit_execution_status": "PASS",
+      "document_quality_status": "FAIL",
+      "findings_count": 2,
+      "passed": false,
+      "quality_score": 0.9
+    },
+    "findings": [
+      {
+        "category": "ambiguity",
+        "description": "The top-level acceptance process limits every repeated rejection to previously stated non-conformities, while Clause 5.4 and Schedule 2 also permit specified newly introduced or previously undetectable defects. The Customer and Supplier could dispute whether those defects can be rejected on re-review.",
+        "evidence": "acceptance_process: 'Any repeated rejection is limited to the stated non-conformities.' Clause 5.4 permits, among other grounds, a new material defect or regression introduced by a fix.",
+        "location": "acceptance_process; Clause 5; Schedule 2",
+        "remediation": "Replace the restrictive sentence in the top-level acceptance process with the four repeated-rejection grounds and criterion-citation requirement in Clause 5.4 and Schedule 2; keep the review periods unchanged.",
+        "severity": "medium",
+        "target_node": "legal"
+      },
+      {
+        "category": "scope_drift",
+        "description": "The dry-run acceptance criterion prohibits external writes but does not prohibit external calls. A validation that calls an external endpoint without writing could pass the stated criterion, contrary to the approved brief's zero-external-calls success metric.",
+        "evidence": "Approved business brief: 'The dry-run plan validates with zero external calls.' Schedule 1, SOWB-9 requires that 'zero external writes occur.'",
+        "location": "Clause 2; Schedule 1, SOWB-9",
+        "remediation": "Add an explicit acceptance requirement that dry-run plan validation makes zero external calls, including read-only calls, and demonstrate it with test evidence; retain the existing zero-write and test-only safeguards.",
+        "severity": "medium",
+        "target_node": "legal"
+      }
+    ],
+    "findings_complete": true,
+    "grounding_ratio": 1.0,
+    "hallucination_score": 0.0,
+    "human_approval_status": "NOT_REQUESTED",
+    "judge_grounding_estimate": 1.0,
+    "measured_grounding": 1.0,
+    "passed": false,
+    "publication_eligibility": "NOT_ELIGIBLE",
+    "quality_score": 0.9,
+    "raw_audit_verdict": {
+      "blocking_findings": 0,
+      "findings_count": 2,
+      "passed": false,
+      "quality_score": 0.84,
+      "source": "raw_structured_response"
+    },
+    "raw_quality_score": 0.84,
+    "repair_instructions": [
+      "Align the top-level repeated-rejection wording with Clause 5.4 and Schedule 2.",
+      "Add and verify the approved zero-external-calls requirement for dry-run validation."
+    ],
+    "summary": "All 17 required headings are present and all clause citation IDs exist. Two inconsistencies remain in acceptance and dry-run requirements. Automated conformance and PDF checks are reserved for the separate runner.",
+    "unsupported_citations": []
+  },
+  "findings": [
+    {
+      "category": "ambiguity",
+      "description": "The top-level acceptance process limits every repeated rejection to previously stated non-conformities, while Clause 5.4 and Schedule 2 also permit specified newly introduced or previously undetectable defects. The Customer and Supplier could dispute whether those defects can be rejected on re-review.",
+      "evidence": "acceptance_process: 'Any repeated rejection is limited to the stated non-conformities.' Clause 5.4 permits, among other grounds, a new material defect or regression introduced by a fix.",
+      "location": "acceptance_process; Clause 5; Schedule 2",
+      "remediation": "Replace the restrictive sentence in the top-level acceptance process with the four repeated-rejection grounds and criterion-citation requirement in Clause 5.4 and Schedule 2; keep the review periods unchanged.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "scope_drift",
+      "description": "The dry-run acceptance criterion prohibits external writes but does not prohibit external calls. A validation that calls an external endpoint without writing could pass the stated criterion, contrary to the approved brief's zero-external-calls success metric.",
+      "evidence": "Approved business brief: 'The dry-run plan validates with zero external calls.' Schedule 1, SOWB-9 requires that 'zero external writes occur.'",
+      "location": "Clause 2; Schedule 1, SOWB-9",
+      "remediation": "Add an explicit acceptance requirement that dry-run plan validation makes zero external calls, including read-only calls, and demonstrate it with test evidence; retain the existing zero-write and test-only safeguards.",
+      "severity": "medium",
+      "target_node": "legal"
+    }
+  ],
+  "freeze": {
+    "audit_entry_id": "0019-freeze-audit-0f797511301e994b",
+    "audit_id": "audit-0f797511301e994b",
+    "audit_ordinal": 3,
+    "audit_role": "diagnostic",
+    "blueprint_sha256": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+    "budget": {
+      "approved_budget_usd": 24.0,
+      "fits_phase517_authorisation": true,
+      "matches_expected_continuation_cap": true,
+      "phase517_authorisation_cap_usd": 3.0,
+      "phase517_authorisation_remaining_before_usd": 3.0,
+      "phase_cap_usd": 5.0,
+      "phase_remaining_before_usd": 3.741628,
+      "phase_spent_before_usd": 1.258372,
+      "total_approved_remaining_before_usd": 8.982231,
+      "total_approved_spent_before_usd": 15.017769,
+      "worst_case_fits": true
+    },
+    "clarification_closures_file_sha256": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e",
+    "commercial_terms_file_sha256": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5",
+    "critic_prompt_sha256": "4d6b9ad48083aa45239fad1125ff8b37676dcc2f990873c8c147126bf4b5f59c",
+    "critic_request_sha256": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+    "deterministic_checks_file_sha256": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902",
+    "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b",
+    "document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+    "evidence_block_sha256": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+    "files": {
+      "blueprint.json": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+      "business-brief.json": "fdf8e4f96bf5b3e7028bd96b5719fb5b39e2459455971eca4af72db898a10009",
+      "clarification-closures.json": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e",
+      "commercial-terms.json": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5",
+      "controlled-live-config.json": "feb714cc53e200f4720afccda7d00a0246698eddd1fb6e93d21adf5d022192bb",
+      "critic-request.json": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+      "deterministic-checks.json": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902",
+      "evidence-block.txt": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+      "input-document.json": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+      "input-pdf.pdf": "db6955066b6c15ef66c1d18b9ba8dc1e97cb3ae7f2c6f4e82b711ec9ac84e882",
+      "jira-notion-test-plan.json": "0e6fa067762df06766e1fec35309027485a851efd3ac97801bcb1b307e188a08",
+      "owner-decisions.json": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957",
+      "revision-6-to-7-diff.json": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce",
+      "semantic-support-matrix.json": "3018cc992f5d3697834ee859753239224e7addb226be9ebf088b8497756e6c7c",
+      "synthetic-confirmations.json": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+      "synthetic-evidence-sources.json": "69ca6557732812e534bcb387c3ab438020fb5b7899be2d2a3c78b85ff8ef9899",
+      "technical-blueprint.json": "e010fcf9d3544aa835b313fc3f9d60d9473aab0afc59fa0a0ba4c82b48e9dff0",
+      "template-rules.json": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d"
+    },
+    "generated_at_utc": "2026-12-26T22:09:48.930745+00:00",
+    "immutable": true,
+    "input_document_file_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+    "input_pdf": {
+      "bytes": 88607,
+      "consistency": {
+        "checks": [
+          {
+            "detail": "all clause headings and bodies present",
+            "name": "clauses_present",
+            "ok": true
+          },
+          {
+            "detail": "all structured fields present",
+            "name": "structured_fields_present",
+            "ok": true
+          },
+          {
+            "detail": "all compliance notes and assumptions present",
+            "name": "notes_present",
+            "ok": true
+          },
+          {
+            "detail": "all payment names, triggers and percentages present",
+            "name": "payment_schedule_present",
+            "ok": true
+          },
+          {
+            "detail": "all 2 attached schedule(s) present with every leaf value",
+            "name": "attached_schedules_present",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "pdf_characters": 100900,
+        "schedules_checked": 2
+      },
+      "contains_schedule_1": true,
+      "contains_schedule_2": true,
+      "pages": 29,
+      "path": "docs/fin-509/phase5.17-revision-7-input.pdf",
+      "sha256": "db6955066b6c15ef66c1d18b9ba8dc1e97cb3ae7f2c6f4e82b711ec9ac84e882"
+    },
+    "input_pdf_file_sha256": "db6955066b6c15ef66c1d18b9ba8dc1e97cb3ae7f2c6f4e82b711ec9ac84e882",
+    "input_tokens_estimate": 56809,
+    "max_output_tokens": 12000,
+    "model": "gpt-6.1-terra",
+    "owner_decisions_file_sha256": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957",
+    "paid_calls_made_before_freeze": 0,
+    "phase": "5.17D",
+    "provenance_path": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/provenance.json",
+    "provider": "openai",
+    "revision_6_to_7_diff_file_sha256": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce",
+    "semantic_matrix_file_sha256": "3018cc992f5d3697834ee859753239224e7addb226be9ebf088b8497756e6c7c",
+    "snapshot_digest": "873c1b5fcfd6432a95a6ef4344d8c94824518608c0d8b037ad7eda367eb3d94b",
+    "technical_blueprint_file_sha256": "e010fcf9d3544aa835b313fc3f9d60d9473aab0afc59fa0a0ba4c82b48e9dff0",
+    "template_rules_sha256": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+    "worst_case_usd": 0.262022
+  },
+  "freeze_entry_id": "0019-freeze-audit-0f797511301e994b",
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "NOT_REQUESTED",
+  "identifier": "4d6b9ad48083aa45239fad1125ff8b37676dcc2f990873c8c147126bf4b5f59c",
+  "phase517_remaining_after_usd": 2.917824,
+  "publication_eligibility": "NOT_ELIGIBLE",
+  "quality_score": 0.9,
+  "raw_quality_score": 0.84,
+  "raw_response_text": "{\n  \"passed\": false,\n  \"quality_score\": 0.84,\n  \"hallucination_score\": 0.0,\n  \"grounding_ratio\": 1.0,\n  \"summary\": \"All 17 required headings are present and all clause citation IDs exist. Two inconsistencies remain in acceptance and dry-run requirements. Automated conformance and PDF checks are reserved for the separate runner.\",\n  \"findings\": [\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"medium\",\n      \"location\": \"acceptance_process; Clause 5.4; Schedule 2\",\n      \"description\": \"The top-level acceptance process limits every repeated rejection to previously stated non-conformities, while Clause 5.4 and Schedule 2 also permit specified newly introduced or previously undetectable defects. The Customer and Supplier could dispute whether those defects can be rejected on re-review.\",\n      \"evidence\": \"acceptance_process: 'Any repeated rejection is limited to the stated non-conformities.' Clause 5.4 permits, among other grounds, a new material defect or regression introduced by a fix.\",\n      \"remediation\": \"Replace the restrictive sentence in the top-level acceptance process with the four repeated-rejection grounds and criterion-citation requirement in Clause 5.4 and Schedule 2; keep the review periods unchanged.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"scope_drift\",\n      \"severity\": \"medium\",\n      \"location\": \"Clause 2.2(d); Schedule 1, SOWB-9\",\n      \"description\": \"The dry-run acceptance criterion prohibits external writes but does not prohibit external calls. A validation that calls an external endpoint without writing could pass the stated criterion, contrary to the approved brief's zero-external-calls success metric.\",\n      \"evidence\": \"Approved business brief: 'The dry-run plan validates with zero external calls.' Schedule 1, SOWB-9 requires that 'zero external writes occur.'\",\n      \"remediation\": \"Add an explicit acceptance requirement that dry-run plan validation makes zero external calls, including read-only calls, and demonstrate it with test evidence; retain the existing zero-write and test-only safeguards.\",\n      \"target_node\": \"legal\"\n    }\n  ],\n  \"degraded\": false,\n  \"checked_clauses\": 17,\n  \"unsupported_citations\": [],\n  \"repair_instructions\": [\n    \"Align the top-level repeated-rejection wording with Clause 5.4 and Schedule 2.\",\n    \"Add and verify the approved zero-external-calls requirement for dry-run validation.\"\n  ],\n  \"attempt\": 6\n}",
+  "snapshot_digest": "873c1b5fcfd6432a95a6ef4344d8c94824518608c0d8b037ad7eda367eb3d94b",
+  "spent_usd": 0.013014
+}

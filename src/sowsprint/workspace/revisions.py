@@ -71,6 +71,44 @@ def validate_revision_mapping(document: dict[str, Any] | None, *, revision_row_n
             f"document internal index {actual} does not match {revision_label(revision_row_number)} "
             f"(expected 0-based index {expected})"
         )
+    # Phase 5.17A B22 explicit fields.  They are optional for historical documents; when
+    # present, every field must agree with the row and with the 0-based index.
+    explicit: list[str] = []
+    if isinstance(document, dict):
+        if document.get("revision_index") is not None:
+            try:
+                index_value = int(document["revision_index"])
+            except (TypeError, ValueError):
+                return False, (
+                    f"{revision_label(revision_row_number)} has an invalid revision_index"
+                )
+            explicit.append(f"revision_index={index_value}")
+            if index_value != expected:
+                return False, (
+                    f"document revision_index {index_value} does not match "
+                    f"{revision_label(revision_row_number)} (expected {expected})"
+                )
+        if document.get("revision_number") is not None:
+            try:
+                number_value = int(document["revision_number"])
+            except (TypeError, ValueError):
+                return False, (
+                    f"{revision_label(revision_row_number)} has an invalid revision_number"
+                )
+            explicit.append(f"revision_number={number_value}")
+            if number_value != int(revision_row_number):
+                return False, (
+                    f"document revision_number {number_value} does not match "
+                    f"{revision_label(revision_row_number)}"
+                )
+        if document.get("revision_label"):
+            explicit.append(f"revision_label={document['revision_label']!r}")
+            if str(document["revision_label"]) != revision_label(revision_row_number):
+                return False, (
+                    f"document revision_label {document['revision_label']!r} does not match "
+                    f"{revision_label(revision_row_number)}"
+                )
     return True, (
         f"{revision_label(revision_row_number)} matches internal document index {expected} (0-based)"
+        + (f"; explicit fields agree: {', '.join(explicit)}" if explicit else "")
     )

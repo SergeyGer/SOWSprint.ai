@@ -179,7 +179,7 @@
       "acceptance_criteria": [
         "The acceptance pack contains test results, open risks, and synthetic confirmation statuses.",
         "Final Acceptance is the sole start point for the 30-calendar-day hypercare and the 90-calendar-day warranty, and the warranty is documented.",
-        "The pack states that no real approval or external write has occurred."
+        "TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario."
       ],
       "mapped_stories": [
         "SOWB-13"
@@ -190,7 +190,7 @@
   "open_questions": [],
   "clarification_rounds": 0,
   "pre_fixed_blueprint_id": "SOWB-BLUEPRINT-001",
-  "pre_fixed_blueprint_version": "1.2.0",
+  "pre_fixed_blueprint_version": "1.3.0",
   "commercial_terms_file": "commercial-terms.json",
   "evidence_manifest_file": "synthetic-evidence-sources.json"
 }

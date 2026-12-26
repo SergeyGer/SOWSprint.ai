@@ -53,8 +53,16 @@ BUSINESS_STATUS_LABELS = (
     AWAITING_PROVISIONING_CONFIRMATION,
 )
 
-#: Revision-row states that cannot be approved even if an audit report was attached to them.
-_BLOCKED_REVISION_STATUSES = frozenset({"REJECTED", "FAILED", "SUPERSEDED", "ARCHIVED", "WITHDRAWN"})
+#: Phase 5.17B P0.1: approval uses an explicit allow-list, not a forbidden-status list.  A
+#: revision row must be explicitly ``accepted`` (the accepted-working-revision state) before
+#: any human approval is allowed.  PAUSED, REJECTED, FAILED, INCOMPLETE, SUPERSEDED, empty,
+#: unknown and every other state fail closed.
+_ALLOWED_REVISION_STATUSES = frozenset({"ACCEPTED"})
+
+#: Retained for human-readable diagnostics; approval never relies on this list.
+_BLOCKED_REVISION_STATUSES = frozenset(
+    {"REJECTED", "FAILED", "SUPERSEDED", "ARCHIVED", "WITHDRAWN", "PAUSED", "INCOMPLETE"}
+)
 
 
 def _upper(value: object) -> str:
@@ -79,6 +87,15 @@ class BackendState:
     latest: bool = True
     clarifications_error: str = ""
     audit_report_error: str = ""
+    #: P0.1/P0.2/P0.3: explicit audit binding, diagnostics and whole-store trail integrity.
+    #: The defaults are fail-closed so a caller that forgets to populate them cannot approve.
+    audit_binding_ok: bool = False
+    audit_binding_detail: str = ""
+    diagnostic_audits_complete: bool = False
+    diagnostic_findings_count: int | None = None
+    diagnostic_detail: str = ""
+    audit_trail_ok: bool = False
+    audit_trail_detail: str = ""
 
     @property
     def revision_status_upper(self) -> str:
@@ -163,9 +180,41 @@ def evaluate_gate(state: BackendState) -> GateResult:
         ),
         GateCheck(
             "revision_status",
-            "Revision row not rejected",
-            state.revision_status_upper not in _BLOCKED_REVISION_STATUSES,
-            f"Revision row status is {state.revision_status_upper or 'MISSING'}",
+            "Revision explicitly accepted",
+            state.revision_status_upper in _ALLOWED_REVISION_STATUSES,
+            f"Revision row status is {state.revision_status_upper or 'MISSING'}; approval "
+            "requires an explicitly accepted revision for review",
+        ),
+        GateCheck(
+            "audit_binding",
+            "Explicit primary/diagnostic audit binding",
+            state.audit_binding_ok,
+            state.audit_binding_detail
+            or "the audit report has no verified explicit primary/diagnostic binding",
+        ),
+        GateCheck(
+            "diagnostic_audits",
+            "Diagnostic audits complete",
+            state.diagnostic_audits_complete,
+            state.diagnostic_detail
+            or "both independent diagnostic audits must complete with PASS/PASS/ACCEPTED",
+        ),
+        GateCheck(
+            "diagnostic_findings",
+            "No unresolved diagnostic findings",
+            state.diagnostic_findings_count == 0,
+            (
+                "diagnostic findings could not be read"
+                if state.diagnostic_findings_count is None
+                else f"{state.diagnostic_findings_count} unresolved diagnostic finding(s)"
+            ),
+        ),
+        GateCheck(
+            "audit_trail_integrity",
+            "Audit trail integrity verified",
+            state.audit_trail_ok,
+            state.audit_trail_detail
+            or "the whole audit trail could not be verified before approval",
         ),
         GateCheck(
             "unresolved_findings",
@@ -258,8 +307,31 @@ def backend_status_reason(state: BackendState) -> str:
         parts.append(
             state.revision_numbering_detail or "the revision numbering does not agree with the document"
         )
-    if state.revision_status_upper in _BLOCKED_REVISION_STATUSES:
-        parts.append(f"the saved revision row is marked {state.revision_status_upper}")
+    if state.revision_status_upper not in _ALLOWED_REVISION_STATUSES:
+        parts.append(
+            f"the saved revision row is marked {state.revision_status_upper or 'MISSING'}; "
+            "approval requires an explicitly accepted revision"
+        )
+    if not state.audit_binding_ok:
+        parts.append(
+            state.audit_binding_detail
+            or "the audit report has no verified explicit primary/diagnostic binding"
+        )
+    if not state.audit_trail_ok:
+        parts.append(
+            state.audit_trail_detail or "the whole audit-trail integrity could not be verified"
+        )
+    if not state.diagnostic_audits_complete:
+        parts.append(
+            state.diagnostic_detail
+            or "both independent diagnostic audits must complete with PASS/PASS/ACCEPTED"
+        )
+    if state.diagnostic_findings_count is None:
+        parts.append("diagnostic findings could not be read")
+    elif state.diagnostic_findings_count > 0:
+        parts.append(
+            f"{state.diagnostic_findings_count} unresolved diagnostic finding(s)"
+        )
     if state.audit_execution_upper != "PASS":
         parts.append(f"audit execution is {state.audit_execution_upper}")
     if state.document_quality_upper != "PASS":

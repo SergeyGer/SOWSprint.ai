@@ -24,8 +24,20 @@ from .scenario_b_rules import (
     B12_ACCEPTANCE_DEMONSTRATION_STATEMENT,
     B14_THIRD_PARTY_COST_STATEMENT,
     B17_FINAL_ACCEPTANCE_REVIEW_STATEMENT,
+    B19_P6_FINAL_ACCEPTANCE_STATEMENT,
+    B20_ADDITIONAL_INVOICE_FORMULA,
+    B20_CREDIT_NOTE_RULE,
+    B20_MAXIMUM_NET_INVOICED_USD,
+    B20_NET_INVOICED_FORMULA,
+    B21_BUSINESS_DAY_DEFINITION,
+    B21_BUSINESS_DAY_RULE,
+    B22_OWNER_DECISION_HISTORY,
+    B23_REPEATED_REJECTION_RULE,
+    B24_ACCEPTANCE_PACK_STATEMENT,
+    B25_GDPR_EVIDENCE_STATEMENT,
     owner_decisions_5_15,
     owner_decisions_5_16,
+    owner_decisions_5_17,
 )
 
 _LIABILITY_LINE_RE = re.compile(r"^\s*-\s*Liability\s*:.*$", flags=re.IGNORECASE | re.MULTILINE)
@@ -260,6 +272,19 @@ def clause_4_body(commercial: dict[str, Any]) -> str:
             f"{float(payment.get('percentage') or 0.0):g}% "
             f"({_amount(payment.get('amount_usd'))}). Trigger: {payment.get('trigger')}"
         )
+    final_payment = (
+        "4.5 Final payment. "
+        + B19_P6_FINAL_ACCEPTANCE_STATEMENT
+        + " Final Acceptance also starts the 30-calendar-day hypercare and the 90-calendar-day "
+        "warranty. It does not require any separate warranty-start event. Hypercare "
+        "service-level results are not a condition of it."
+        if owner_decisions_5_17(commercial)
+        else (
+            "4.5 Final payment. The final payment is released only after Final Acceptance and "
+            "complete acceptance-pack handover. It does not require any separate warranty-start "
+            "event. Hypercare service-level results are not a condition of it."
+        )
+    )
     lines.extend(
         [
             "",
@@ -267,9 +292,7 @@ def clause_4_body(commercial: dict[str, Any]) -> str:
             "",
             f"4.4 Permitted triggers. {commercial.get('payment_trigger_rule')}",
             "",
-            "4.5 Final payment. The final payment is released only after Final Acceptance and "
-            "complete acceptance-pack handover. It does not require any separate warranty-start "
-            "event. Hypercare service-level results are not a condition of it.",
+            final_payment,
             "",
             "4.6 Synthetic status. No real invoice or real payment is issued under this synthetic "
             "fixture.",
@@ -311,7 +334,52 @@ def clause_15_body(commercial: dict[str, Any]) -> str:
             " Deemed acceptance for sequencing under Clause 5.1A is not written acceptance and "
             "does not count."
         )
+        if owner_decisions_5_17(commercial):
+            cap_sentence = (
+                f"The maximum aggregate earned amount is "
+                f"{_amount(termination.get('maximum_aggregate_earned_usd'))}. The invoice cap "
+                "applies to aggregate Net Invoiced after valid Credit Notes: "
+                f"{B20_NET_INVOICED_FORMULA}; Maximum Net Invoiced = "
+                f"{_amount(B20_MAXIMUM_NET_INVOICED_USD)}; {B20_ADDITIONAL_INVOICE_FORMULA}. "
+                "An additional invoice cannot cause the Net Invoiced cap to be breached. "
+                + B20_CREDIT_NOTE_RULE
+            )
+            reconciliation_terms = (
+                "If earned exceeds Net Invoiced, the Supplier issues an additional invoice for "
+                "the difference (Additional Invoice = max(0, Earned Amount − Net Invoiced)). If "
+                "they are equal, no invoice is issued. If Net Invoiced exceeds earned, the "
+                "Supplier issues a Credit Note for the difference; the Credit Note reduces unpaid "
+                "debt. No credit or overpayment is carried forward to any future project. "
+                "The reconciliation deadline is 17:00 Europe/Berlin on the last Business Day."
+            )
+        else:
+            cap_sentence = (
+                "The maximum aggregate earned amount is "
+                f"{_amount(termination.get('maximum_aggregate_earned_usd'))}. "
+                f"The total of all invoices may not exceed "
+                f"{_amount(termination.get('maximum_aggregate_earned_usd'))}."
+            )
+            reconciliation_terms = (
+                "If earned exceeds invoiced less credits, the Supplier issues an additional "
+                "invoice for the difference. If they are equal, no invoice is issued. If invoiced "
+                "less credits exceeds earned, the Supplier issues a Credit Note for the "
+                "difference; the Credit Note reduces unpaid debt. No credit or overpayment is "
+                "carried forward to any future project."
+            )
     else:
+        cap_sentence = (
+            "The maximum aggregate earned amount is "
+            f"{_amount(termination.get('maximum_aggregate_earned_usd'))}. "
+            f"The total of all invoices may not exceed "
+            f"{_amount(termination.get('maximum_aggregate_earned_usd'))}."
+        )
+        reconciliation_terms = (
+            "If earned exceeds invoiced less credits, the Supplier issues an additional invoice "
+            "for the difference. If they are equal, no invoice is issued. If invoiced less "
+            "credits exceeds earned, the Supplier issues a Credit Note for the difference; the "
+            "Credit Note reduces unpaid debt. No credit or overpayment is carried forward to any "
+            "future project."
+        )
         third_party = "documented non-refundable third-party costs at actual cost"
         third_party_tail = "."
         pro_rata_basis = "its accepted story points"
@@ -330,19 +398,13 @@ def clause_15_body(commercial: dict[str, Any]) -> str:
             "required; (b) the value of milestones fully accepted before termination; (c) the "
             "pro-rata value of the unfinished milestone under Clause 15.4; (d) P6 only if Final "
             "Acceptance has occurred and the acceptance-pack transfer conditions were satisfied "
-            f"before termination; and (e) {third_party}{third_party_tail} The maximum aggregate "
-            f"earned amount is {_amount(termination.get('maximum_aggregate_earned_usd'))}. "
-            f"The total of all invoices may not exceed {_amount(termination.get('maximum_aggregate_earned_usd'))}.",
+            f"before termination; and (e) {third_party}{third_party_tail} {cap_sentence}",
             f"15.4 Pro-rata calculation. The pro-rata share equals the in-flight milestone fee "
             f"multiplied by {pro_rata_basis}, divided by that milestone's total story "
             f"points: {pro_rata}.{pro_rata_note}",
             f"15.5 Final reconciliation. {final_statement} {late_sentence} The final "
             "reconciliation statement tracks earned, invoiced, credited, paid and refunded "
-            "amounts separately. If earned exceeds invoiced less credits, the Supplier issues an "
-            "additional invoice for the difference. If they are equal, no invoice is issued. If "
-            "invoiced less credits exceeds earned, the Supplier issues a Credit Note for the "
-            "difference; the Credit Note reduces unpaid debt. No credit or overpayment is carried "
-            "forward to any future project.",
+            f"amounts separately. {reconciliation_terms}",
             "15.6 Earned milestone values are not reopened, but the final reconciliation and "
             "Credit Note rule apply. Schedule 2 states the same structured commercial position.",
         ]
@@ -1024,6 +1086,279 @@ def _final_acceptance_definition_516() -> str:
     )
 
 
+def _sync_clause_1_517(body: str) -> str:
+    text = str(body or "")
+    paragraph = (
+        "1.5 Business Day. "
+        + B21_BUSINESS_DAY_DEFINITION
+        + " "
+        + B21_BUSINESS_DAY_RULE
+    )
+    if B21_BUSINESS_DAY_DEFINITION not in text:
+        text = text.rstrip() + "\n\n" + paragraph
+    return text
+
+
+def _sync_clause_5_517(body: str, commercial: dict[str, Any]) -> str:
+    text = str(body or "")
+    old_rejection = (
+        "Any repeated rejection is limited to the non-conformities stated in the earlier "
+        "rejection."
+    )
+    text = text.replace(old_rejection, B23_REPEATED_REJECTION_RULE, 1)
+    if B23_REPEATED_REJECTION_RULE not in text:
+        text = text.rstrip() + " " + B23_REPEATED_REJECTION_RULE
+    text = text.replace(
+        "The correction and re-review rules in Clause 5.4 apply to a reasoned rejection of the "
+        "Final Acceptance Pack.",
+        "The correction and re-review rules in Clause 5.4 apply to a reasoned rejection of the "
+        "Final Acceptance Pack. The repeated-rejection grounds in Clause 5.4 (B23) apply to "
+        "individual story acceptance under Clause 5.1A and to a reasoned rejection of the Final "
+        "Acceptance Pack.",
+        1,
+    )
+    if "B23" not in text:
+        text = text.rstrip() + (
+            " The repeated-rejection grounds in Clause 5.4 (B23) apply to individual story "
+            "acceptance under Clause 5.1A and to a reasoned rejection of the Final Acceptance "
+            "Pack."
+        )
+    b24_paragraph = (
+        "(g) the acceptance-pack statement: "
+        + B24_ACCEPTANCE_PACK_STATEMENT
+        + " The statement is generated from the actual current-run state; if that state changes, "
+        "the wording must reflect the state at generation time."
+    )
+    if B24_ACCEPTANCE_PACK_STATEMENT not in text:
+        marker = "A pack missing any of these items is not complete, and no review period starts for it."
+        if marker in text:
+            text = text.replace(
+                marker,
+                b24_paragraph
+                + "\n\n"
+                + marker
+                + " The M4 acceptance pack and the Final Acceptance Pack carry the same B24 "
+                "statement.",
+                1,
+            )
+        else:
+            text = text.rstrip() + "\n\n" + b24_paragraph
+    else:
+        text = text.replace(
+            "A pack missing any of these items is not complete, and no review period starts for it.",
+            "A pack missing any of these items is not complete, and no review period starts for "
+            "it. The M4 acceptance pack and the Final Acceptance Pack carry the same B24 "
+            "statement.",
+            1,
+        )
+    if B19_P6_FINAL_ACCEPTANCE_STATEMENT not in text:
+        marker = (
+            "Final Acceptance alone is the trigger for the start of hypercare, the start of the "
+            "warranty and the release of P6."
+        )
+        if marker in text:
+            text = text.replace(
+                marker,
+                marker + " " + B19_P6_FINAL_ACCEPTANCE_STATEMENT,
+                1,
+            )
+        else:
+            text = text.rstrip() + " " + B19_P6_FINAL_ACCEPTANCE_STATEMENT
+    deadline = (
+        "For the purposes of this Clause 5, each review, correction, re-review and escalation "
+        "deadline is 17:00 Europe/Berlin on the last Business Day, and the event day is "
+        "excluded from the Business-Day count."
+    )
+    if "17:00 Europe/Berlin" not in text:
+        text = text.rstrip() + " " + deadline
+    return text
+
+
+def _sync_clause_6_517(body: str) -> str:
+    text = str(body or "")
+    marker = "restoration of every Severity 1 incident within 1 Business Day measured from the incident's registration."
+    addition = (
+        " The 4-hour Severity 1 response remains continuous. The one-Business-Day restoration "
+        "deadline ends at the corresponding local time on the next Business Day (Europe/Berlin), "
+        "excluding the registration day."
+    )
+    if "corresponding local time on the next Business Day" not in text:
+        if marker in text:
+            text = text.replace(marker, marker + addition, 1)
+        else:
+            text = text.rstrip() + addition
+    return text
+
+
+def _sync_clause_7_517(body: str) -> str:
+    return (
+        "Changes require a written change request and an explicit written variation and may not "
+        "alter the fixed Blueprint, total value, payment schedule, acceptance procedure, "
+        "individual story acceptance, delivery schedule, final acceptance review, third-party "
+        "cost treatment, hypercare, warranty, liability caps, retention, Severity 1 "
+        "classification, order of precedence, or pro-rata rule without explicit agreement. "
+        "Synthetic owner decisions B7 to B9 are recorded as a synthetic written variation under "
+        "Clause 7 in SYN-COMMERCIAL-VARIATION-01; Phase 5.15A owner decisions B10 to B12 are "
+        "recorded in the Phase 5.15A owner-decision record and first applied in Revision 4; "
+        "Phase 5.16A owner decisions B13 to B18 are recorded in the Phase 5.16A owner-decision "
+        "record and first applied in Revision 6; Phase 5.17A owner decisions B19 to B25 are "
+        "recorded in the Phase 5.17A owner-decision record and first applied in Revision 7. "
+        + B22_OWNER_DECISION_HISTORY
+        + " Each decision persists in every subsequent revision. Historical decisions and audit "
+        "entries are not retroactively changed. Those records are test fixtures and contain no "
+        "real signature, approval or legal opinion."
+    )
+
+
+def _sync_clause_10_517(body: str) -> str:
+    text = str(body or "")
+    old_102 = (
+        "10.2 Data protection by design. Data protection by design and the GDPR principles are "
+        "implemented through data minimisation, a maintained synthetic processing record and a "
+        "test retention window."
+    )
+    new_102 = "10.2 Data protection by design. " + B25_GDPR_EVIDENCE_STATEMENT
+    if old_102 in text:
+        text = text.replace(old_102, new_102, 1)
+    elif B25_GDPR_EVIDENCE_STATEMENT not in text:
+        marker = "10.3 Retention and deletion."
+        if marker in text:
+            text = text.replace(marker, new_102 + " " + marker, 1)
+        else:
+            text = text.rstrip() + " " + new_102
+    return text
+
+
+def _sync_acceptance_process_517(text: str, commercial: dict[str, Any]) -> str:
+    result = str(text or "")
+    additions = (
+        B19_P6_FINAL_ACCEPTANCE_STATEMENT,
+        B23_REPEATED_REJECTION_RULE,
+        B24_ACCEPTANCE_PACK_STATEMENT,
+        (
+            "Each review, correction, re-review and escalation deadline is 17:00 Europe/Berlin on "
+            "the last Business Day, and the event day is excluded from the Business-Day count."
+        ),
+    )
+    for addition in additions:
+        if addition not in result:
+            result = result.rstrip() + " " + addition
+    return result
+
+
+def _sync_assumptions_517(assumptions: list[str]) -> list[str]:
+    additions = [
+        B21_BUSINESS_DAY_RULE,
+        (
+            "Phase 5.17A owner decisions B19 to B25 are recorded in the Phase 5.17A owner-decision "
+            "record and first applied in Revision 7; the B22 revision fields are revision_index 6, "
+            "revision_number 7 and revision_label 'Revision 7'."
+        ),
+        B22_OWNER_DECISION_HISTORY,
+        (
+            "P6 becomes eligible for invoicing immediately upon Final Acceptance, by express "
+            "Final Acceptance Certificate before the review deadline or by deemed acceptance on "
+            "expiry of the applicable review period; M4 acceptance and complete Final Acceptance "
+            "Pack delivery are mandatory prerequisites."
+        ),
+        (
+            "The USD 480,000 invoice cap applies to aggregate Net Invoiced after valid Credit "
+            "Notes: " + B20_NET_INVOICED_FORMULA + "; Maximum Net Invoiced = USD 480,000; "
+            + B20_ADDITIONAL_INVOICE_FORMULA + ". An additional invoice cannot cause the cap to "
+            "be breached."
+        ),
+        B23_REPEATED_REJECTION_RULE,
+        B24_ACCEPTANCE_PACK_STATEMENT,
+        B25_GDPR_EVIDENCE_STATEMENT,
+    ]
+    updated = list(assumptions)
+    for addition in additions:
+        if addition not in updated:
+            updated.append(addition)
+    return updated
+
+
+def _sync_compliance_notes_517(notes: list[str]) -> list[str]:
+    updated = list(notes)
+    note = (
+        "Revision 7 owner decisions B19 to B25: P6 becomes eligible immediately on Final "
+        "Acceptance; the USD 480,000 cap applies to aggregate Net Invoiced after valid Credit "
+        "Notes; Business Day is defined with the Berlin holiday calendar and Europe/Berlin "
+        "deadlines; revision traceability uses revision_index 6, revision_number 7 and "
+        "revision_label 'Revision 7'; repeated rejection is limited to the B23 grounds; the "
+        "acceptance pack carries the B24 statement; and Clause 10.2 states only selected "
+        "demonstrable data-protection controls, not GDPR compliance or certification."
+    )
+    if note not in updated:
+        updated.append(note)
+    return updated
+
+
+def _sync_executive_summary_517(summary: str) -> str:
+    text = str(summary or "")
+    paragraph = (
+        "\n\nRevision 7 owner decisions: P6 becomes eligible for invoicing immediately upon Final "
+        "Acceptance, whether by an express Final Acceptance Certificate before the review deadline "
+        "or by deemed acceptance on expiry of the review period, with M4 acceptance and complete "
+        "Final Acceptance Pack delivery mandatory; the USD 480,000 invoice cap applies to Net "
+        "Invoiced after valid Credit Notes; repeated rejection is limited to the B23 grounds; the "
+        "acceptance pack must carry the B24 TEST ONLY statement; and Clause 10.2 states only "
+        "selected demonstrable data-protection controls, not GDPR compliance or certification. "
+        "Business Day means any Monday to Friday excluding Berlin statutory public holidays, and "
+        "contractual dates use Europe/Berlin."
+    )
+    if "Revision 7 owner decisions:" not in text:
+        text = text.rstrip() + paragraph
+    return text
+
+
+def _sync_termination_field_517() -> str:
+    return (
+        "Terminate for material breach after a 30-day cure, or for convenience on 30 days' "
+        "notice. Earned amounts include P1 of USD 48,000 only after kick-off and initial "
+        "Blueprint recording (no separate offline demonstration), fully accepted milestones, the "
+        "pro-rata share of the in-flight milestone counting only story points accepted by the "
+        "Customer in writing, P6 only on Final Acceptance and acceptance-pack transfer, and "
+        "Documented non-refundable third-party costs at actual cost. Those costs are recovered "
+        "once, without double recovery, within the USD 480,000 maximum aggregate earned amount. "
+        "The Supplier prepares and delivers the final reconciliation statement within ten (10) "
+        "Business Days following the effective date of termination for convenience; it tracks "
+        "earned, invoiced, credited, paid and refunded separately; positive balances are "
+        "invoiced, negative balances produce a Credit Note, and any actual overpayment is "
+        "refunded within thirty (30) calendar days following the earlier of delivery of the final "
+        "reconciliation statement or expiry of that ten-Business-Day period; no carry-forward and "
+        "no extension for late reconciliation. " + B20_NET_INVOICED_FORMULA + "; Maximum Net "
+        "Invoiced = USD 480,000; " + B20_ADDITIONAL_INVOICE_FORMULA + ". " + B20_CREDIT_NOTE_RULE
+        + " The final reconciliation deadline is 17:00 Europe/Berlin on the last Business Day."
+    )
+
+
+def _sync_data_protection_517() -> str:
+    return (
+        "Synthetic records only; DPO consultation and DPIA before synthetic go-live; synthetic "
+        "test data is deleted 90 calendar days after Final Acceptance or 30 calendar days after "
+        "early termination, whichever applicable period occurs earlier; final deletion is "
+        "mandatory; transitional archiving does not replace deletion and deletions are logged. "
+        "Before M4 acceptance, an isolated time simulation in an isolated test context may "
+        "verify retention-period expiry, mandatory deletion, temporary archiving and "
+        "deletion-event logging without changing actual retention periods, deleting working "
+        "data or creating Final Acceptance. DPO input is the synthetic fixture CONF-B-DPO, not "
+        "real legal advice. " + B25_GDPR_EVIDENCE_STATEMENT
+    )
+
+
+def _sync_schedule_basis_517(text: str) -> str:
+    result = str(text or "")
+    addition = (
+        "All contractual dates and deadlines are calculated using the Europe/Berlin time zone with "
+        "the Berlin statutory public-holiday calendar; the event day is excluded from a "
+        "Business-Day period and counting starts on the next Business Day. " + B21_BUSINESS_DAY_DEFINITION
+    )
+    if "Europe/Berlin time zone with the Berlin" not in result:
+        result = result.rstrip() + " " + addition
+    return result
+
+
 def synchronise_scenario_b_commercial_text(
     document: dict[str, Any],
     commercial: dict[str, Any],
@@ -1243,6 +1578,76 @@ def synchronise_scenario_b_commercial_text(
             version = str(blueprint_fixture.get("version") or "")
             candidate = _replace_blueprint_versions_in_value(candidate, version)
 
+    if owner_decisions_5_17(commercial):
+        for clause in candidate.get("clauses") or []:
+            number = str(clause.get("number"))
+            before = clause.get("body", "")
+            if number == "1":
+                clause["body"] = _sync_clause_1_517(str(before or ""))
+            elif number == "4":
+                clause["body"] = clause_4_body(commercial)
+            elif number == "5":
+                clause["body"] = _sync_clause_5_517(str(before or ""), commercial)
+            elif number == "6":
+                clause["body"] = _sync_clause_6_517(str(before or ""))
+            elif number == "7":
+                clause["body"] = _sync_clause_7_517(str(before or ""))
+            elif number == "10":
+                clause["body"] = _sync_clause_10_517(str(before or ""))
+            elif number == "15":
+                clause["body"] = clause_15_body(commercial)
+            record(f"clause_{number}_517", before, clause.get("body", ""))
+
+        for field, renderer in (
+            (
+                "acceptance_process",
+                lambda old: _sync_acceptance_process_517(
+                    str(old or ""), commercial
+                ),
+            ),
+            (
+                "assumptions_and_dependencies",
+                lambda old: _sync_assumptions_517(list(old or [])),
+            ),
+            (
+                "compliance_notes",
+                lambda old: _sync_compliance_notes_517(list(old or [])),
+            ),
+            (
+                "executive_summary",
+                lambda old: _sync_executive_summary_517(str(old or "")),
+            ),
+            (
+                "termination",
+                lambda _old: _sync_termination_field_517(),
+            ),
+            (
+                "change_control",
+                lambda old: _sync_clause_7_517(str(old or "")),
+            ),
+            (
+                "data_protection",
+                lambda _old: _sync_data_protection_517(),
+            ),
+            (
+                "schedule_basis",
+                lambda old: _sync_schedule_basis_517(str(old or "")),
+            ),
+        ):
+            before = copy.deepcopy(candidate.get(field))
+            candidate[field] = renderer(before)
+            record(field, before, candidate[field])
+
+        for field, value in (
+            ("revision_index", 6),
+            ("revision_number", 7),
+            ("revision_label", "Revision 7"),
+            ("acceptance_pack_statement", B24_ACCEPTANCE_PACK_STATEMENT),
+        ):
+            before = candidate.get(field)
+            candidate[field] = value
+            record(field, before, value)
+
     report["commercial_record_version"] = commercial.get("commercial_record_version")
     report["approved_ip_liability_statement"] = APPROVED_IP_LIABILITY_STATEMENT
     derived_fields = [
@@ -1273,6 +1678,23 @@ def synchronise_scenario_b_commercial_text(
                 "blueprint_id",
                 "blueprint_version",
                 "blueprint_sha256",
+            ]
+        )
+    if owner_decisions_5_17(commercial):
+        derived_fields.extend(
+            [
+                "clause_1",
+                "clause_4",
+                "clause_5",
+                "clause_6",
+                "clause_7",
+                "clause_10",
+                "clause_15",
+                "data_protection",
+                "revision_index",
+                "revision_number",
+                "revision_label",
+                "acceptance_pack_statement",
             ]
         )
     report["derived_fields"] = derived_fields

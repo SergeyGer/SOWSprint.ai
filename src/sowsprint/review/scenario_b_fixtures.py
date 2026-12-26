@@ -23,14 +23,29 @@ from ..models import RequirementScope, SOWDocument, TechnicalBlueprint
 from ..policy import canonical_json
 from ..tools.planner import ToolCallPlan
 from .conformance import check_blueprint_conformance
-from .scenario_b_rules import compute_delivery_calendar_schedule
+from .scenario_b_rules import (
+    B19_P6_FINAL_ACCEPTANCE_STATEMENT,
+    B20_ADDITIONAL_INVOICE_FORMULA,
+    B20_CREDIT_NOTE_RULE,
+    B20_MAXIMUM_NET_INVOICED_USD,
+    B20_NET_INVOICED_FORMULA,
+    B21_BUSINESS_DAY_DEFINITION,
+    B21_BUSINESS_DAY_RULE,
+    B22_OWNER_DECISION_HISTORY,
+    B23_REPEATED_REJECTION_GROUNDS,
+    B23_REPEATED_REJECTION_RULE,
+    B24_ACCEPTANCE_PACK_STATEMENT,
+    B25_GDPR_EVIDENCE_STATEMENT,
+    BERLIN_PUBLIC_HOLIDAY_TABLE,
+    compute_delivery_calendar_schedule,
+)
 
 SCENARIO_ID = "scenario-b-positive-complete-v1"
 SCENARIO_LABEL = "SYNTHETIC TEST FIXTURE — SCENARIO B POSITIVE / COMPLETE SELF-CONTAINED WORKFLOW"
 SYNTHETIC_MARKER = "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL"
 BLUEPRINT_ID = "SOWB-BLUEPRINT-001"
-BLUEPRINT_VERSION = "1.2.0"
-PREVIOUS_BLUEPRINT_VERSION = "1.1.0"
+BLUEPRINT_VERSION = "1.3.0"
+PREVIOUS_BLUEPRINT_VERSION = "1.2.0"
 RUN_ID = "run-scenario-b-synthetic-001"
 REVIEW_ID = RUN_ID
 AUDIT_ID = "audit-scenario-b-rev2-mock-001"
@@ -63,9 +78,9 @@ EVIDENCE_SUPPORT_ROLES = (
     "commercial_variation",
 )
 
-SEMANTIC_VERIFICATION_VERSION = "scenario-b-semantic-support-5.16A-1"
+SEMANTIC_VERIFICATION_VERSION = "scenario-b-semantic-support-5.17A-1"
 LIVE_CONFIG_ID = "SCENARIO-B-CONTROLLED-LIVE-001"
-LIVE_CONFIG_VERSION = "1.3.0"
+LIVE_CONFIG_VERSION = "1.4.0"
 LIVE_RUN_ID = "run-scenario-b-live-001"
 LIVE_SESSION_ID = "phase512b-live-001"
 LIVE_STORE_PATH = "data/scenario_b_live/runs.db"
@@ -305,7 +320,7 @@ def _business_brief() -> dict[str, Any]:
                     "confirmation statuses.",
                     "Final Acceptance is the sole start point for the 30-calendar-day hypercare "
                     "and the 90-calendar-day warranty, and the warranty is documented.",
-                    "The pack states that no real approval or external write has occurred.",
+                    B24_ACCEPTANCE_PACK_STATEMENT,
                 ],
                 "mapped_stories": ["SOWB-13"],
                 "verification": "Story acceptance criteria and SOW structured fields.",
@@ -777,7 +792,9 @@ def _blueprint_fixture() -> dict[str, Any]:
                                             "stories are accepted through their milestone acceptance",
                                             "the SOWB-13 acceptance pack is assembled",
                                             "it contains test results, open risks, synthetic "
-                                            "confirmations, and a TEST ONLY notice; SOWB-13 is "
+                                            "confirmations, a TEST ONLY notice, and the statement: "
+                                            + B24_ACCEPTANCE_PACK_STATEMENT
+                                            + " SOWB-13 is "
                                             "accepted together with M4 and needs no separate "
                                             "preliminary acceptance to form the pack",
                                         ),
@@ -824,6 +841,12 @@ def _blueprint_fixture() -> dict[str, Any]:
                 "Milestone acceptance review, correction and re-review periods are automatically included in the calendar schedule; delivery weeks 1-3, 4-7, 8-12 and 13-16 are sequential work weeks and each dependent milestone starts only after completion of work and acceptance, including deemed acceptance, of the prior milestone.",
                 "Individual story acceptance for SOWB-10 to SOWB-12 uses the approved five-Business-Day review, ten-Business-Day correction, five-Business-Day re-review and two-Business-Day escalation procedure, and deemed acceptance for sequencing is not financial confirmation of story points.",
                 "The ten-Business-Day Final Acceptance review period starts on the later of M4 acceptance, including deemed acceptance, and delivery of the complete current Final Acceptance Pack.",
+                B21_BUSINESS_DAY_DEFINITION
+                + " Contractual deadlines use 17:00 Europe/Berlin on the last Business Day and the "
+                "Berlin statutory public-holiday calendar.",
+                "The final revision is traceable by revision_index 6, revision_number 7 and revision_label 'Revision 7', with owner-decision application history and no retroactive changes.",
+                "The acceptance pack carries the B24 TEST ONLY statement: "
+                + B24_ACCEPTANCE_PACK_STATEMENT,
                 "No external Jira or Notion write occurs without separate owner authorisation and test-environment credentials.",
                 "A real human approval for the exact final revision is recorded in the Workspace before any live provisioning.",
             ],
@@ -861,7 +884,9 @@ def _blueprint_fixture() -> dict[str, Any]:
                 ),
             },
             {
-                "version": BLUEPRINT_VERSION,
+                "version": "1.2.0",
+                "sha256": "d24d1e6805feca68c1c41f3c6b9fde44bc8f332f1b42e5a33c5ad118a21b4553",
+                "status": "superseded_baseline_preserved_in_archive",
                 "change": (
                     "Phase 5.16A B13-B18: record individual acceptance of SOWB-10, SOWB-11 and "
                     "SOWB-12 before the SOWB-13 acceptance pack, with the approved 5/10/5/2 "
@@ -874,6 +899,20 @@ def _blueprint_fixture() -> dict[str, Any]:
                     "the later-of Final Acceptance review start in the Definition of Done (B16/"
                     "B17). Scope, four milestones, 13 stories, 73 story points, the 16-week "
                     "delivery effort and cost are unchanged."
+                ),
+            },
+            {
+                "version": BLUEPRINT_VERSION,
+                "change": (
+                    "Phase 5.17A B19-B25: require the B24 TEST ONLY acceptance-pack statement in "
+                    "the SOWB-13 acceptance criteria; record the Berlin Business Day definition, "
+                    "the Europe/Berlin 17:00 deadline rule and the Severity 1 restoration rule in "
+                    "the Definition of Done (B21); and record explicit revision_index, "
+                    "revision_number and revision_label traceability with decision application "
+                    "history (B22). The B19 P6 timing, B20 net-invoiced cap, B23 repeated "
+                    "rejection and B25 GDPR evidence decisions are commercial/document terms and "
+                    "do not change the fixed Scope, four milestones, 13 stories, 73 story "
+                    "points, the 16-week timeline or cost."
                 ),
             },
         ],
@@ -898,7 +937,7 @@ def _blueprint_fixture() -> dict[str, Any]:
 # --------------------------------------------------------------------------------------
 
 
-def _commercial_terms() -> dict[str, Any]:
+def _commercial_terms_5_16() -> dict[str, Any]:
     total = 480000.0
     percentages = [10.0, 15.0, 20.0, 20.0, 20.0, 15.0]
     names = [
@@ -1449,6 +1488,247 @@ def _commercial_terms() -> dict[str, Any]:
     }
 
 
+def _commercial_terms() -> dict[str, Any]:
+    """Phase 5.17A record: preserve 5.16A-1 content and add B19-B25."""
+    commercial = _commercial_terms_5_16()
+    commercial["commercial_record_version"] = "5.17A-1"
+    commercial["previous_commercial_record_version"] = "5.16A-1"
+    commercial["previous_commercial_record_file"] = (
+        "archive/commercial-terms-v5.16A-1.json"
+    )
+    commercial["owner_decision_record"] = "docs/fin-509/phase5.17a-owner-decisions.json"
+    commercial["owner_decision_history"] = {
+        "phase_5.13a": "docs/fin-509/phase5.13a-owner-decisions.json",
+        "phase_5.15a": "docs/fin-509/phase5.15a-owner-decisions.json",
+        "phase_5.16a": "docs/fin-509/phase5.16a-owner-decisions.json",
+        "phase_5.17a": "docs/fin-509/phase5.17a-owner-decisions.json",
+        "prior_decisions_preserved": [
+            "B7", "B8", "B9", "B10", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18"
+        ],
+        "new_decisions": ["B19", "B20", "B21", "B22", "B23", "B24", "B25"],
+    }
+    commercial["payments"][-1]["trigger"] = B19_P6_FINAL_ACCEPTANCE_STATEMENT
+    commercial["payment_terms"] = (
+        "Each payment is invoiced after its objective trigger is satisfied. Payment remains due "
+        "within 30 calendar days following receipt of a valid invoice. Amounts are fixed and "
+        "exclusive of any synthetic tax placeholder."
+    )
+    commercial["payment_trigger_rule"] = (
+        "Only the six triggers above release payment. P1 is earned only under Clause 4.2(a) and "
+        "is not a milestone payment. P2, P3, P4 and P5 reference only M1, M2, M3 and M4 "
+        "respectively, with deemed acceptance under Clause 5 available for each. P6 is released "
+        "only on Final Acceptance and complete acceptance-pack handover under Clause 5: "
+        + B19_P6_FINAL_ACCEPTANCE_STATEMENT
+        + " No other trigger releases payment, and M5 or any later milestone is not part of the "
+        "approved Blueprint."
+    )
+    commercial["acceptance_process"] = (
+        commercial["acceptance_process"].rstrip()
+        + " "
+        + B19_P6_FINAL_ACCEPTANCE_STATEMENT
+        + " "
+        + B23_REPEATED_REJECTION_RULE
+        + " "
+        + B24_ACCEPTANCE_PACK_STATEMENT
+        + " Each review, correction, re-review and escalation deadline is 17:00 Europe/Berlin on "
+        "the last Business Day, and the event day is excluded from the Business-Day count."
+    )
+    commercial["final_acceptance_definition"] = (
+        commercial["final_acceptance_definition"].rstrip()
+        + " "
+        + B19_P6_FINAL_ACCEPTANCE_STATEMENT
+        + " "
+        + B23_REPEATED_REJECTION_RULE
+        + " "
+        + B24_ACCEPTANCE_PACK_STATEMENT
+        + " Final Acceptance remains the sole trigger for Hypercare, Warranty and P6."
+    )
+    commercial["owner_decisions"] = {
+        "record_version": "5.17A-1",
+        "record_file": "docs/fin-509/phase5.17a-owner-decisions.json",
+        "decision_ids": [
+            "B13", "B14", "B15", "B16", "B17", "B18",
+            "B19", "B20", "B21", "B22", "B23", "B24", "B25",
+        ],
+        "synthetic": True,
+        "is_real_approval": False,
+        "is_real_legal_opinion": False,
+        "clarification_links": {
+            "B13": "clar-3de6027021e7a282",
+            "B14": "clar-11d9a3a2664814fe",
+            "B19": "clar-c0c9f3c13af1f6dc",
+            "B20": "clar-92b960e9c5231cf6",
+            "B21": "clar-6a1572c91b7aaf34",
+            "B22": "clar-3d31703c9521380e",
+        },
+        "secondary_clarification_links": {
+            "B19": "clar-63f6172e067c6d6c",
+        },
+        "prior_clarification_links": {
+            "B10": "clar-27044a5c96ee520f",
+            "B11": "clar-973239f3b694b20c",
+        },
+        "prior_decision_ids_preserved": [
+            "B7", "B8", "B9", "B10", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18"
+        ],
+    }
+    commercial["final_acceptance_invoicing"] = {
+        "statement": B19_P6_FINAL_ACCEPTANCE_STATEMENT,
+        "eligible_immediately_on_final_acceptance": True,
+        "express_certificate_before_deadline": True,
+        "deemed_acceptance_on_expiry": True,
+        "prerequisites": ["M4 acceptance", "complete Final Acceptance Pack delivery"],
+        "payment_due_calendar_days_after_valid_invoice": 30,
+        "sole_event": "Final Acceptance",
+    }
+    commercial["invoice_cap"] = {
+        "basis": "aggregate net invoiced after valid Credit Notes",
+        "net_invoiced_formula": B20_NET_INVOICED_FORMULA,
+        "maximum_net_invoiced_usd": B20_MAXIMUM_NET_INVOICED_USD,
+        "additional_invoice_formula": B20_ADDITIONAL_INVOICE_FORMULA,
+        "earned_amount_max_usd": 480000.0,
+        "additional_invoice_cannot_breach_net_cap": True,
+        "valid_credit_note_documented": True,
+        "valid_credit_note_linked_to_corrected_accruals": True,
+        "no_double_counting_of_credits_or_refunds": True,
+        "credit_note_rule": B20_CREDIT_NOTE_RULE,
+    }
+    commercial["business_day"] = {
+        "definition": B21_BUSINESS_DAY_DEFINITION,
+        "timezone": "Europe/Berlin",
+        "holiday_calendar": "Berlin statutory public holidays",
+        "holiday_source": (
+            "Berlin statutory public-holiday calendar (Gesetz über die Sonn- und Feiertage, "
+            "Berlin), cross-checked for 2026 and 2027"
+        ),
+        "holidays_2026": list(BERLIN_PUBLIC_HOLIDAY_TABLE[2026]),
+        "holidays_2027": list(BERLIN_PUBLIC_HOLIDAY_TABLE[2027]),
+        "event_day_excluded": True,
+        "count_starts_next_business_day": True,
+        "document_deadline_local_time": "17:00",
+        "severity_1_restoration": "corresponding local time on the next Business Day",
+        "severity_1_response_continuous": True,
+        "severity_1_response_hours": 4,
+        "calendar_day_periods_unchanged": True,
+    }
+    commercial["revision_traceability"] = {
+        "user_facing_numbering": "1-based",
+        "internal_index": "0-based for backward compatibility",
+        "current_revision_index": 6,
+        "current_revision_number": 7,
+        "current_revision_label": "Revision 7",
+        "decision_application_history": [
+            {
+                "decision_group": "B7 to B9",
+                "first_applied_revision": "Revision 3",
+                "persists_through": "Revision 7 and every later revision",
+            },
+            {
+                "decision_group": "B10 to B12",
+                "first_applied_revision": "Revision 4",
+                "persists_through": "Revision 7 and every later revision",
+            },
+            {
+                "decision_group": "B13 to B18",
+                "first_applied_revision": "Revision 6",
+                "persists_through": "Revision 7 and every later revision",
+            },
+            {
+                "decision_group": "B19 to B25",
+                "first_applied_revision": "Revision 7",
+                "persists_through": "Revision 7 and every later revision",
+            },
+        ],
+        "no_retroactive_change_to_history": True,
+    }
+    commercial["repeated_rejection"] = {
+        "grounds": list(B23_REPEATED_REJECTION_GROUNDS),
+        "must_describe_violation": True,
+        "must_cite_applicable_criterion": True,
+        "no_new_requirements_outside_scope": True,
+        "applies_to": [
+            "individual stories",
+            "milestone acceptance",
+            "Final Acceptance",
+        ],
+        "periods_unchanged": True,
+    }
+    commercial["acceptance_pack_statement"] = {
+        "statement": B24_ACCEPTANCE_PACK_STATEMENT,
+        "confirmed_by_current_run_state": True,
+        "real_customer_approval": False,
+        "legal_approval": False,
+        "external_provisioning": False,
+        "jira_notion_write": False,
+        "dynamic_at_generation": True,
+    }
+    commercial["gdpr_evidence"] = {
+        "statement": B25_GDPR_EVIDENCE_STATEMENT,
+        "claims_compliance_or_certification": False,
+        "demonstrated_controls": [
+            "data minimisation",
+            "synthetic processing records",
+            "retention-period simulation",
+            "deletion-event logging",
+        ],
+        "dpo_fixture_preserved": True,
+        "dpia_fixture_preserved": True,
+        "synthetic_limits_preserved": True,
+    }
+    commercial["pro_rata"]["cap"] = (
+        "The maximum aggregate earned amount and Maximum Net Invoiced are USD 480,000. "
+        + B20_NET_INVOICED_FORMULA
+        + "; "
+        + B20_ADDITIONAL_INVOICE_FORMULA
+        + "."
+    )
+    commercial["service_levels"]["severity_1"].update(
+        {
+            "response_continuous": True,
+            "restoration_deadline": (
+                "corresponding local time on the next Business Day (Europe/Berlin)"
+            ),
+        }
+    )
+    commercial["termination_reconciliation"]["reconciliation"].update(
+        {
+            "net_invoiced_formula": B20_NET_INVOICED_FORMULA,
+            "maximum_net_invoiced_usd": B20_MAXIMUM_NET_INVOICED_USD,
+            "additional_invoice_formula": B20_ADDITIONAL_INVOICE_FORMULA,
+            "credit_note_rule": B20_CREDIT_NOTE_RULE,
+            "additional_invoice_cannot_breach_net_cap": True,
+        }
+    )
+    commercial["variation_record"]["decision_ids"] = [
+        "B7", "B8", "B9", "B10", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18",
+        "B19", "B20", "B21", "B22", "B23", "B24", "B25",
+    ]
+    commercial["variation_record"]["previous_decision_ids"] = [
+        "B7", "B8", "B9", "B10", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18"
+    ]
+    commercial["variation_record"]["additional_decision_record"] = (
+        "docs/fin-509/phase5.17a-owner-decisions.json"
+    )
+    commercial["variation_record"]["note"] = (
+        "Synthetic Clause 7 variation record for the offline demonstration; B10-B12 are recorded "
+        "in the Phase 5.15A owner-decision record, B13-B18 in the Phase 5.16A record and "
+        "B19-B25 in the Phase 5.17A record. No real signature, approval or legal opinion is "
+        "represented."
+    )
+    commercial["commercial_change_control"] = (
+        commercial["commercial_change_control"].replace(
+            "Phase 5.15A owner decisions B10 to B12 and Phase 5.16A owner decisions B13 to B18 "
+            "are recorded in their owner-decision records and applied in this fixture; they are "
+            "synthetic and contain no real approval.",
+            "Phase 5.15A owner decisions B10 to B12, Phase 5.16A owner decisions B13 to B18 and "
+            "Phase 5.17A owner decisions B19 to B25 are recorded in their owner-decision records "
+            "and first applied in the corresponding revisions; they are synthetic and contain no "
+            "real approval.",
+        )
+    )
+    return commercial
+
+
 # --------------------------------------------------------------------------------------
 # Synthetic evidence sources and confirmations
 # --------------------------------------------------------------------------------------
@@ -1487,7 +1767,8 @@ def _source_specs() -> list[dict[str, Any]]:
                     "M4 acceptance, an isolated time simulation in an isolated test context may "
                     "verify retention-period expiry, mandatory deletion, temporary archiving and "
                     "deletion-event logging in the audit trail. The simulation must not change "
-                    "actual retention periods, delete working data or create Final Acceptance."
+                    "actual retention periods, delete working data or create Final Acceptance. "
+                    + B25_GDPR_EVIDENCE_STATEMENT
                 ),
             },
         },
@@ -1508,7 +1789,7 @@ def _source_specs() -> list[dict[str, Any]]:
                     "acceptance position without claiming a real approval. Every substantive "
                     "clause must be supported only by synthetic evidence from the manifest. Every "
                     "confirmation is a synthetic test fixture, not a real legal opinion or "
-                    "approval."
+                    "approval. " + B24_ACCEPTANCE_PACK_STATEMENT
                 ),
             },
         },
@@ -1562,7 +1843,8 @@ def _source_specs() -> list[dict[str, Any]]:
             "chunks": {
                 "SYN-LEGAL-REVIEW-01-C1": (
                     "The synthetic review confirms that the fixture uses German law, Berlin "
-                    "jurisdiction, and a clearly marked synthetic-only status."
+                    "jurisdiction, and a clearly marked synthetic-only status. "
+                    + B21_BUSINESS_DAY_DEFINITION
                 ),
                 "SYN-LEGAL-REVIEW-01-C2": (
                     "The synthetic review checks commercial consistency, the pro-rata method, "
@@ -1634,7 +1916,10 @@ def _source_specs() -> list[dict[str, Any]]:
                     "Manager classifies initially; if disputed, the higher criticality applies "
                     "pending agreement. A controlled synthetic simulation used for the SOWB-13 "
                     "demonstration in an isolated test context does not start the actual "
-                    "Hypercare or Warranty period."
+                    "Hypercare or Warranty period. The 4-hour Severity 1 response remains "
+                    "continuous. The one-Business-Day restoration deadline ends at the "
+                    "corresponding local time on the next Business Day (Europe/Berlin), excluding "
+                    "the registration day. " + B21_BUSINESS_DAY_RULE
                 ),
                 "SYN-SLA-HYPERCARE-01-C2": (
                     "No monetary service credits apply during the synthetic hypercare period "
@@ -1674,7 +1959,12 @@ def _source_specs() -> list[dict[str, Any]]:
                     "needs no separate preliminary acceptance to form the pack; for SOWB-1 to "
                     "SOWB-9 the SOWB-13 prerequisite is confirmed by acceptance of the relevant "
                     "prior milestones. All decisions, rejections, deadlines and escalations are "
-                    "recorded in the audit trail with the story ID and a timestamp."
+                    "recorded in the audit trail with the story ID and a timestamp. "
+                    + B24_ACCEPTANCE_PACK_STATEMENT
+                    + " "
+                    + B23_REPEATED_REJECTION_RULE
+                    + " "
+                    + B21_BUSINESS_DAY_RULE
                 ),
                 "SYN-ACCEPTANCE-01-C2": (
                     "Final Acceptance occurs only after M4 acceptance, including deemed "
@@ -1694,7 +1984,8 @@ def _source_specs() -> list[dict[str, Any]]:
                     "simulation of a future Hypercare start in an isolated test context; the "
                     "simulation must not start actual Hypercare or Warranty, create Final "
                     "Acceptance, trigger P5 or P6, alter production records or call external "
-                    "integrations. Final Acceptance remains the sole actual start point."
+                    "integrations. Final Acceptance remains the sole actual start point. "
+                    + B19_P6_FINAL_ACCEPTANCE_STATEMENT
                 ),
                 "SYN-ACCEPTANCE-01-C3": (
                     "The Customer may reject a pack in writing within ten (10) Business Days, "
@@ -1702,10 +1993,10 @@ def _source_specs() -> list[dict[str, Any]]:
                     "remediate and resubmit within ten (10) Business Days; the resubmission "
                     "receives a new ten (10) Business-Day review period, and deemed acceptance "
                     "applies only after that period. The correction and re-review rules also "
-                    "apply to a reasoned rejection of the Final Acceptance Pack. Repeated "
-                    "rejection is limited to the stated non-conformities. The final payment is "
-                    "invoiced after Final Acceptance and is payable net 30 days from a valid "
-                    "invoice."
+                    "apply to a reasoned rejection of the Final Acceptance Pack. "
+                    + B23_REPEATED_REJECTION_RULE
+                    + " The final payment is invoiced after Final Acceptance and payment remains "
+                    "due within 30 calendar days following receipt of a valid invoice."
                 ),
             },
         },
@@ -1723,7 +2014,10 @@ def _source_specs() -> list[dict[str, Any]]:
                     "follows Final Acceptance. No other fee applies. Documented non-refundable "
                     "third-party costs at actual cost. They are reimbursable on a termination for "
                     "convenience, without double recovery and within the USD 480,000 maximum "
-                    "aggregate earned amount."
+                    "aggregate earned amount. The invoice cap applies to aggregate Net Invoiced "
+                    "after valid Credit Notes: " + B20_NET_INVOICED_FORMULA + "; Maximum Net "
+                    "Invoiced = USD 480,000; " + B20_ADDITIONAL_INVOICE_FORMULA + ". "
+                    + B20_CREDIT_NOTE_RULE
                 ),
                 "SYN-COMMERCIAL-01-C2": (
                     "No change to the total value, the six-payment schedule, the percentages, the "
@@ -1732,9 +2026,11 @@ def _source_specs() -> list[dict[str, Any]]:
                     "request and an explicit written variation. Synthetic owner decisions B7 to B9 "
                     "are recorded as a synthetic written variation under Clause 7 in "
                     "SYN-COMMERCIAL-VARIATION-01; Phase 5.15A owner decisions B10 to B12 are "
-                    "recorded in the Phase 5.15A owner-decision record and Phase 5.16A owner "
-                    "decisions B13 to B18 in the Phase 5.16A owner-decision record, and both are "
-                    "applied in this fixture. The order of precedence is the signature page, "
+                    "recorded in the Phase 5.15A owner-decision record, Phase 5.16A owner "
+                    "decisions B13 to B18 in the Phase 5.16A owner-decision record and Phase 5.17A "
+                    "owner decisions B19 to B25 in the Phase 5.17A owner-decision record, and all "
+                    "are applied in this fixture. " + B22_OWNER_DECISION_HISTORY + " The order of "
+                    "precedence is the signature page, "
                     "Schedule 2 "
                     "(Commercial Terms), the substantive SOW clauses, Schedule 1 (Delivery "
                     "Blueprint), then the fixed Blueprint SOWB-BLUEPRINT-001."
@@ -1752,15 +2048,15 @@ def _source_specs() -> list[dict[str, Any]]:
                     "summing to 100% of USD 480,000. P1 of USD 48,000 is earned upon completion of "
                     "both the project kick-off and the recording of the initial agreed Blueprint "
                     "version; no separate offline demonstration is required. P1 is a standalone "
-                    "mobilisation fee. P2 to P5 are payable on M1 to M4 acceptance; P6 is payable "
-                    "on Final Acceptance after the ten-Business-Day Final Acceptance review "
-                    "period that starts on the later of M4 acceptance and delivery of the "
-                    "complete Final Acceptance Pack."
+                    "mobilisation fee. P2 to P5 are payable on M1 to M4 acceptance. "
+                    + B19_P6_FINAL_ACCEPTANCE_STATEMENT
                 ),
                 "SYN-PAYMENTS-01-C2": (
-                    "Each payment is invoiced after its objective trigger is satisfied and is "
-                    "payable net 30 days from a valid invoice. The final payment is released "
-                    "only after Final Acceptance and complete acceptance-pack handover. Only the "
+                    "Each payment is invoiced after its objective trigger is satisfied. Payment "
+                    "remains due within 30 calendar days following receipt of a valid invoice. "
+                    "The final payment is released only after Final Acceptance and complete "
+                    "acceptance-pack handover. " + B20_NET_INVOICED_FORMULA + "; Maximum Net "
+                    "Invoiced = USD 480,000; " + B20_ADDITIONAL_INVOICE_FORMULA + ". Only the "
                     "six defined triggers release payment: P1 is not a milestone payment, P2 to "
                     "P5 reference M1 to M4, and P6 is released on Final Acceptance. There is no "
                     "M5 or later milestone."
@@ -1804,8 +2100,10 @@ def _source_specs() -> list[dict[str, Any]]:
                     "(deemed acceptance for sequencing does not count), P6 only after Final "
                     "Acceptance and acceptance-pack transfer, and Documented non-refundable "
                     "third-party costs at actual cost. There is no double recovery. The maximum "
-                    "aggregate earned and total invoices are USD 480,000. A final reconciliation "
-                    "tracks earned, invoiced, credited, paid and "
+                    "aggregate earned is USD 480,000. The invoice cap applies to aggregate Net "
+                    "Invoiced after valid Credit Notes: " + B20_NET_INVOICED_FORMULA + "; Maximum "
+                    "Net Invoiced = USD 480,000; " + B20_ADDITIONAL_INVOICE_FORMULA + ". A final "
+                    "reconciliation tracks earned, invoiced, credited, paid and "
                     "refunded separately; a positive balance is additionally invoiced, a zero "
                     "balance is not invoiced, and a negative balance produces a Credit Note. The "
                     "Supplier shall prepare and deliver the final reconciliation statement to the "
@@ -1814,7 +2112,8 @@ def _source_specs() -> list[dict[str, Any]]:
                     "thirty (30) calendar days following the earlier of the delivery of the final "
                     "reconciliation statement or the expiry of that ten-Business-Day period. A "
                     "late reconciliation does not extend the refund deadline. There is no "
-                    "carry-forward."
+                    "carry-forward. The final reconciliation deadline is 17:00 Europe/Berlin on "
+                    "the last Business Day. " + B20_CREDIT_NOTE_RULE
                 ),
             },
         },
@@ -1838,8 +2137,8 @@ def _source_specs() -> list[dict[str, Any]]:
         {
             "id": "SYN-COMMERCIAL-VARIATION-01",
             "role": "commercial_variation",
-            "role_label": "Commercial variation (synthetic owner decisions B7-B18)",
-            "title": "Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B18",
+            "role_label": "Commercial variation (synthetic owner decisions B7-B25)",
+            "title": "Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B25",
             "chunks": {
                 "SYN-COMMERCIAL-VARIATION-01-C1": (
                     "B7 liability caps: the fixed general aggregate cap is USD 480,000. The "
@@ -1899,9 +2198,17 @@ def _source_specs() -> list[dict[str, Any]]:
                     "the sequential work-week and calendar-schedule rules; B17 fixes the "
                     "later-of Final Acceptance review start; and B18 permits an isolated time "
                     "simulation for retention-period expiry without changing actual retention, "
-                    "deleting working data or creating Final Acceptance. The records are "
-                    "fabricated, are not real variations, and contain no real signature, no real "
-                    "approval and no real legal opinion."
+                    "deleting working data or creating Final Acceptance. Phase 5.17A owner "
+                    "decisions B19 to B25 are recorded in the Phase 5.17A owner-decision record "
+                    "and first applied in Revision 7: B19 makes P6 eligible immediately on Final "
+                    "Acceptance; B20 applies the USD 480,000 cap to Net Invoiced after valid "
+                    "Credit Notes; B21 defines Business Day with the Berlin holiday calendar and "
+                    "Europe/Berlin time zone; B22 records revision_index 6, revision_number 7 and "
+                    "revision_label 'Revision 7'; B23 limits repeated rejection to four grounds; "
+                    "B24 requires the acceptance-pack TEST ONLY statement; and B25 narrows the "
+                    "GDPR evidence statement to demonstrable controls. " + B22_OWNER_DECISION_HISTORY
+                    + " The records are fabricated, are not real variations, and contain no real "
+                    "signature, no real approval and no real legal opinion."
                 ),
             },
         },
@@ -2193,7 +2500,7 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
                 ),
             }
             if commercial.get("commercial_record_version")
-            in {"5.15A-1", "5.16A-1"}
+            in {"5.15A-1", "5.16A-1", "5.17A-1"}
             else {}
         ),
         **(
@@ -2212,7 +2519,29 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
                 ),
                 "retention": copy.deepcopy(commercial.get("retention") or {}),
             }
-            if commercial.get("commercial_record_version") == "5.16A-1"
+            if commercial.get("commercial_record_version")
+            in {"5.16A-1", "5.17A-1"}
+            else {}
+        ),
+        **(
+            {
+                "final_acceptance_invoicing": copy.deepcopy(
+                    commercial.get("final_acceptance_invoicing") or {}
+                ),
+                "invoice_cap": copy.deepcopy(commercial.get("invoice_cap") or {}),
+                "business_day": copy.deepcopy(commercial.get("business_day") or {}),
+                "revision_traceability": copy.deepcopy(
+                    commercial.get("revision_traceability") or {}
+                ),
+                "repeated_rejection": copy.deepcopy(
+                    commercial.get("repeated_rejection") or {}
+                ),
+                "acceptance_pack_statement": copy.deepcopy(
+                    commercial.get("acceptance_pack_statement") or {}
+                ),
+                "gdpr_evidence": copy.deepcopy(commercial.get("gdpr_evidence") or {}),
+            }
+            if commercial.get("commercial_record_version") == "5.17A-1"
             else {}
         ),
         "maximum_aggregate_earned_usd": commercial["termination_reconciliation"][
@@ -2838,7 +3167,15 @@ def _sow_document(
         "revision": revision,
         "generated_at": generated_at,
     }
-    return SOWDocument.model_validate(document).model_dump(mode="json")
+    result = SOWDocument.model_validate(document).model_dump(mode="json")
+    # Keep offline SOW fixtures byte-stable; B22/B24 fields only exist on Revision 7.
+    for key in ("revision_index", "revision_number"):
+        if document.get(key) is None:
+            result.pop(key, None)
+    for key in ("revision_label", "acceptance_pack_statement"):
+        if not document.get(key):
+            result.pop(key, None)
+    return result
 
 
 def _candidate_document(parent: dict[str, Any]) -> dict[str, Any]:
@@ -3459,6 +3796,69 @@ def _semantic_support_matrix() -> dict[str, Any]:
             ["SYN-COMPLIANCE-01-C1", "SYN-LEGAL-REVIEW-01-C1"],
             "synthetic scenario fixture metadata",
         ),
+        _semantic_claim(
+            "SB-C01-2",
+            "1",
+            "Business Day means any Monday to Friday excluding Berlin statutory public holidays, and contractual dates and deadlines use Europe/Berlin; review, correction, re-review, reconciliation and escalation deadlines end at 17:00 on the last Business Day; Severity 1 restoration uses the corresponding local time on the next Business Day while the 4-hour response remains continuous; calendar-day periods are unchanged.",
+            ["SYN-LEGAL-REVIEW-01-C1", "SYN-ACCEPTANCE-01-C1"],
+            "B21 synthetic owner decision",
+        ),
+        _semantic_claim(
+            "SB-C04-5",
+            "4",
+            "P6 becomes eligible for invoicing immediately upon Final Acceptance, whether by an express Final Acceptance Certificate issued before the review deadline or by deemed acceptance on expiry; M4 acceptance and complete Final Acceptance Pack delivery are mandatory prerequisites; payment remains due within 30 calendar days of a valid invoice.",
+            ["SYN-PAYMENTS-01-C1", "SYN-PAYMENTS-01-C2"],
+            "B19 synthetic owner decision",
+        ),
+        _semantic_claim(
+            "SB-C04-6",
+            "4",
+            "The USD 480,000 cap applies to aggregate Net Invoiced after valid Credit Notes: Net Invoiced = Total Invoices − Valid Credit Notes; Maximum Net Invoiced = USD 480,000; Additional Invoice = max(0, Earned Amount − Net Invoiced); a Credit Note is documented, linked to corrected accruals and not double-counted.",
+            ["SYN-COMMERCIAL-01-C1", "SYN-PAYMENTS-01-C2"],
+            "B20 synthetic owner decision",
+        ),
+        _semantic_claim(
+            "SB-C05-9",
+            "5",
+            "A repeated reasoned rejection is permitted only where a previously registered defect was not fully fixed, the fix introduced a new material defect or regression, a material defect objectively could not have been detected in the prior review, or the fix violated a related acceptance criterion or mandatory requirement; each rejection must describe the violation and cite the applicable criterion; re-review must not introduce requirements outside agreed scope; the periods remain unchanged.",
+            ["SYN-ACCEPTANCE-01-C1", "SYN-ACCEPTANCE-01-C3"],
+            "B23 synthetic owner decision",
+        ),
+        _semantic_claim(
+            "SB-C05-10",
+            "5",
+            "The acceptance pack carries the B24 TEST ONLY statement: TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario.",
+            ["SYN-ACCEPTANCE-01-C1"],
+            "B24 synthetic owner decision",
+        ),
+        _semantic_claim(
+            "SB-C05-11",
+            "5",
+            "Final Acceptance makes P6 eligible immediately whether by an express certificate before the review deadline or by deemed acceptance on expiry; M4 acceptance and complete Final Acceptance Pack delivery are mandatory; Payment remains due within 30 calendar days of a valid invoice.",
+            ["SYN-ACCEPTANCE-01-C2", "SYN-PAYMENTS-01-C2"],
+            "B19 synthetic owner decision",
+        ),
+        _semantic_claim(
+            "SB-C07-3",
+            "7",
+            "B7 to B9 were first applied in Revision 3 and persist; B10 to B12 were first applied in Revision 4 and persist; B13 to B18 were first applied in Revision 6 and persist; B19 to B25 are first applied in Revision 7 and persist; historical decisions and audit entries are not retroactively changed.",
+            ["SYN-COMMERCIAL-VARIATION-01-C4", "SYN-COMMERCIAL-01-C2"],
+            "B22 synthetic owner decision",
+        ),
+        _semantic_claim(
+            "SB-C10-5",
+            "10",
+            "The synthetic scenario demonstrates selected data-protection controls, including data minimisation, maintenance of synthetic processing records, retention-period simulation and deletion-event logging; these demonstrations do not establish or certify compliance with the GDPR.",
+            ["SYN-DPO-01-C2", "SYN-COMMERCIAL-VARIATION-01-C3"],
+            "B25 synthetic owner decision",
+        ),
+        _semantic_claim(
+            "SB-C15-5",
+            "15",
+            "The USD 480,000 invoice cap applies to aggregate Net Invoiced after valid Credit Notes; Net Invoiced = Total Invoices − Valid Credit Notes; Maximum Net Invoiced = USD 480,000; Additional Invoice = max(0, Earned Amount − Net Invoiced); an additional invoice cannot breach the cap, a Credit Note is documented and linked to corrected accruals, and credits and refunds are not double-counted.",
+            ["SYN-TERMINATION-01-C2", "SYN-COMMERCIAL-VARIATION-01-C2"],
+            "B20 synthetic owner decision",
+        ),
     ]
     return {
         "scenario_id": SCENARIO_ID,
@@ -3579,7 +3979,7 @@ def _live_config(
             "private_run_store": True,
             "note": (
                 "A distinct Scenario B run/store is used; Scenario A run-0627ffc6a2ac history "
-                "and the historical revisions 1-6 / clarifications database are never modified."
+                "and the historical revisions 1-7 / clarifications database are never modified."
             ),
         },
         "approved_inputs": {

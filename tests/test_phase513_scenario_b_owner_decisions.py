@@ -36,10 +36,10 @@ def _reconcile(**overrides):
 
 def test_commercial_record_is_versioned_and_keeps_the_prior_history() -> None:
     commercial = _commercial()
-    assert commercial["commercial_record_version"] == "5.16A-1"
-    assert commercial["previous_commercial_record_version"] == "5.15A-1"
+    assert commercial["commercial_record_version"] == "5.17A-1"
+    assert commercial["previous_commercial_record_version"] == "5.16A-1"
     assert commercial["previous_commercial_record_file"] == (
-        "archive/commercial-terms-v5.15A-1.json"
+        "archive/commercial-terms-v5.16A-1.json"
     )
     archived_path = sb.scenario_b_dir() / "archive" / "commercial-terms-v5.15A-1.json"
     assert archived_path.is_file()

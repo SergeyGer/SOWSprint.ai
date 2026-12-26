@@ -1,0 +1,21 @@
+SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL
+
+# Synthetic Acceptance Procedure Record
+
+This is a fabricated offline test fixture. It records no advice from a real professional, no real approval, and no real organisation. Do not use it as a legal opinion or as evidence of a real consultation.
+
+## SYN-ACCEPTANCE-01-C1
+
+The Supplier submits a complete acceptance pack for each milestone. The pack contains the deliverables, test results, open risks, synthetic confirmations, the TEST ONLY notice, and evidence that the applicable acceptance criteria and Definition of Done are met. The Customer has ten (10) Business Days after a complete acceptance pack to accept or reject in writing; no response in that period is deemed acceptance. Before the SOWB-13 acceptance pack, SOWB-10, SOWB-11 and SOWB-12 are individually accepted: the Supplier delivers the story results, Given/When/Then acceptance criteria, test evidence and confirmation of the applicable Definition of Done elements; the Customer has five (5) Business Days to confirm in writing or send a written reasoned rejection listing the failed acceptance criteria; after a reasoned rejection the Supplier may fix within ten (10) Business Days and resubmit, with a new five (5) Business-Day review; if there is no response the story is escalated to an authorised Customer representative for two (2) additional Business Days; and if no reasoned rejection is sent by the end of that period the story is deemed accepted solely for the SOWB-13 prerequisite and forming the M4 acceptance pack. Individual story acceptance is not M4 acceptance, Final Acceptance or authorisation of P5 or P6, and automatic acceptance for sequencing does not create financial confirmation of story points. The pro-rata calculation on early termination counts only story points accepted by the Customer in writing. SOWB-13 is accepted with M4 and needs no separate preliminary acceptance to form the pack; for SOWB-1 to SOWB-9 the SOWB-13 prerequisite is confirmed by acceptance of the relevant prior milestones. All decisions, rejections, deadlines and escalations are recorded in the audit trail with the story ID and a timestamp.
+
+## SYN-ACCEPTANCE-01-C2
+
+Final Acceptance occurs only after M4 acceptance, including deemed acceptance, and delivery of the complete Final Acceptance Pack, when the Customer issues the final acceptance certificate or final deemed acceptance occurs. The ten-Business-Day Final Acceptance review period shall commence on the later of the acceptance of Milestone M4, including deemed acceptance, and the delivery of the complete Final Acceptance Pack. A pack delivered before M4 acceptance remains valid if current and complete; the review period starts after M4 acceptance. Without a reasoned rejection or written acceptance in the period, Final deemed acceptance occurs on expiry of the review period. Final Acceptance starts the 30-calendar-day hypercare period and the 90-calendar-day warranty and releases the final payment. It is the sole trigger for those three consequences. Intermediate milestone acceptance does not start hypercare or the warranty. Before M4 acceptance, the SOWB-13 visibility criterion may be confirmed by a controlled synthetic simulation of a future Hypercare start in an isolated test context; the simulation must not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole actual start point.
+
+## SYN-ACCEPTANCE-01-C3
+
+The Customer may reject a pack in writing within ten (10) Business Days, identifying the non-conforming items and the reasons. The Supplier may remediate and resubmit within ten (10) Business Days; the resubmission receives a new ten (10) Business-Day review period, and deemed acceptance applies only after that period. The correction and re-review rules also apply to a reasoned rejection of the Final Acceptance Pack. Repeated rejection is limited to the stated non-conformities. The final payment is invoiced after Final Acceptance and is payable net 30 days from a valid invoice.
+
+## Fixture status
+
+SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL — offline demonstration only.

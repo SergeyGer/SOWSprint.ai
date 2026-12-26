@@ -1,9 +1,9 @@
 {
   "id": "SOWB-BLUEPRINT-001",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "status": "FIXED_BASELINE",
   "synthetic": true,
-  "previous_version": "1.1.0",
+  "previous_version": "1.2.0",
   "change_history": [
     {
       "version": "1.0.0",
@@ -18,7 +18,13 @@
     },
     {
       "version": "1.2.0",
+      "sha256": "d24d1e6805feca68c1c41f3c6b9fde44bc8f332f1b42e5a33c5ad118a21b4553",
+      "status": "superseded_baseline_preserved_in_archive",
       "change": "Phase 5.16A B13-B18: record individual acceptance of SOWB-10, SOWB-11 and SOWB-12 before the SOWB-13 acceptance pack, with the approved 5/10/5/2 Business-Day review, correction, re-review and escalation procedure and deemed acceptance limited to sequencing (B13); permit an isolated time simulation to verify retention-period expiry, mandatory deletion, temporary archiving and deletion-event logging without changing actual retention, deleting working data or creating Final Acceptance (B18); and record the sequential work-week schedule, automatically included review periods and the later-of Final Acceptance review start in the Definition of Done (B16/B17). Scope, four milestones, 13 stories, 73 story points, the 16-week delivery effort and cost are unchanged."
+    },
+    {
+      "version": "1.3.0",
+      "change": "Phase 5.17A B19-B25: require the B24 TEST ONLY acceptance-pack statement in the SOWB-13 acceptance criteria; record the Berlin Business Day definition, the Europe/Berlin 17:00 deadline rule and the Severity 1 restoration rule in the Definition of Done (B21); and record explicit revision_index, revision_number and revision_label traceability with decision application history (B22). The B19 P6 timing, B20 net-invoiced cap, B23 repeated rejection and B25 GDPR evidence decisions are commercial/document terms and do not change the fixed Scope, four milestones, 13 stories, 73 story points, the 16-week timeline or cost."
     }
   ],
   "label": "SYNTHETIC TEST FIXTURE — FIXED SCENARIO B TECHNICAL BLUEPRINT; NOT A REAL CLIENT APPROVAL",
@@ -489,7 +495,7 @@
                   {
                     "given": "SOWB-10, SOWB-11 and SOWB-12 are individually accepted under the SOW and all other prior synthetic stories are accepted through their milestone acceptance",
                     "when": "the SOWB-13 acceptance pack is assembled",
-                    "then": "it contains test results, open risks, synthetic confirmations, and a TEST ONLY notice; SOWB-13 is accepted together with M4 and needs no separate preliminary acceptance to form the pack"
+                    "then": "it contains test results, open risks, synthetic confirmations, a TEST ONLY notice, and the statement: TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario. SOWB-13 is accepted together with M4 and needs no separate preliminary acceptance to form the pack"
                   },
                   {
                     "given": "the M4 acceptance pack is being prepared in an isolated test context",
@@ -536,11 +542,14 @@
       "Milestone acceptance review, correction and re-review periods are automatically included in the calendar schedule; delivery weeks 1-3, 4-7, 8-12 and 13-16 are sequential work weeks and each dependent milestone starts only after completion of work and acceptance, including deemed acceptance, of the prior milestone.",
       "Individual story acceptance for SOWB-10 to SOWB-12 uses the approved five-Business-Day review, ten-Business-Day correction, five-Business-Day re-review and two-Business-Day escalation procedure, and deemed acceptance for sequencing is not financial confirmation of story points.",
       "The ten-Business-Day Final Acceptance review period starts on the later of M4 acceptance, including deemed acceptance, and delivery of the complete current Final Acceptance Pack.",
+      "Business Day means any day from Monday to Friday, excluding statutory public holidays applicable in Berlin, Germany. All contractual dates and deadlines shall be calculated using the Europe/Berlin time zone. Contractual deadlines use 17:00 Europe/Berlin on the last Business Day and the Berlin statutory public-holiday calendar.",
+      "The final revision is traceable by revision_index 6, revision_number 7 and revision_label 'Revision 7', with owner-decision application history and no retroactive changes.",
+      "The acceptance pack carries the B24 TEST ONLY statement: TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario.",
       "No external Jira or Notion write occurs without separate owner authorisation and test-environment credentials.",
       "A real human approval for the exact final revision is recorded in the Workspace before any live provisioning."
     ],
     "estimated_total_points": 73,
     "estimated_duration_weeks": 16
   },
-  "sha256": "d24d1e6805feca68c1c41f3c6b9fde44bc8f332f1b42e5a33c5ad118a21b4553"
+  "sha256": "eb1d8f063d2ec1d92d6a524b2c2a89bb29cb003ba28a165c24f7d3e064089a47"
 }

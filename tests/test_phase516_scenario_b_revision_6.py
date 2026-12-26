@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from sowsprint.models import (
+    LEGACY_SEVERITY_RULES_VERSION,
     PREPARED_SEVERITY_RULES_VERSION,
     SEVERITY_RULES_VERSION,
     CriticFinding,
@@ -29,7 +30,7 @@ ARCHIVE = DOCS / "scenario-b" / "archive"
 CLARIFICATION_DB = ROOT / "data" / "scenario_b_live" / "clarifications.db"
 CANDIDATE = DOCS / "phase5.16b-revision-6-candidate.json"
 CHECKS = DOCS / "phase5.16b-deterministic-checks.json"
-OWNER = DOCS / "phase5.16a-owner-decisions.json"
+OWNER = DOCS / "phase5.17a-owner-decisions.json"
 CLOSURES = DOCS / "phase5.16a-clarification-closures.json"
 REGRESSION = DOCS / "phase5.16b-historical-repro-checks.json"
 SEVERITY = DOCS / "phase5.16b-severity-rule-change.json"
@@ -40,7 +41,21 @@ def _read(path: Path) -> dict:
 
 
 def _inputs() -> dict:
-    return sbl.load_live_inputs()
+    """Revision 6 historical context: the archived 5.16A-1/v1.2.0 inputs."""
+    inputs = sbl.load_live_inputs()
+    if inputs["commercial"].get("commercial_record_version") == "5.16A-1":
+        return inputs
+    inputs["commercial"] = _read(ARCHIVE / "commercial-terms-v5.16A-1.json")
+    blueprint_fixture = _read(ARCHIVE / "technical-blueprint-v1.2.0.json")
+    inputs["blueprint_fixture"] = blueprint_fixture
+    inputs["blueprint"] = blueprint_fixture["blueprint"]
+    inputs["manifest"] = _read(ARCHIVE / "synthetic-evidence-sources-v5.16A-1.json")
+    inputs["semantic_matrix"] = _read(ARCHIVE / "semantic-support-matrix-v5.16A-1.json")
+    inputs["confirmations"] = _read(ARCHIVE / "synthetic-confirmations-v5.16A-1.json")
+    inputs["config"] = _read(ARCHIVE / "controlled-live-config-v1.3.0.json")
+    inputs["test_plan"] = _read(ARCHIVE / "jira-notion-test-plan-v5.16A-1.json")
+    inputs["business_brief"] = _read(ARCHIVE / "business-brief-v5.16A-1.json")
+    return inputs
 
 
 def _rev6() -> dict:
@@ -78,19 +93,22 @@ def test_b13_b18_owner_decisions_are_versioned_and_preserve_history() -> None:
     commercial = sb.load_scenario_b()["commercial"]
     blueprint = sb.load_scenario_b()["blueprint"]
     owner = _read(OWNER)
-    archived = _read(ARCHIVE / "commercial-terms-v5.15A-1.json")
-    old_blueprint = _read(ARCHIVE / "technical-blueprint-v1.1.0.json")
-    assert commercial["commercial_record_version"] == "5.16A-1"
-    assert commercial["previous_commercial_record_version"] == "5.15A-1"
-    assert archived["commercial_record_version"] == "5.15A-1"
-    assert blueprint["version"] == "1.2.0"
-    assert old_blueprint["version"] == "1.1.0"
-    assert owner["record_version"] == "5.16A-1"
-    assert owner["decision_ids"] == ["B13", "B14", "B15", "B16", "B17", "B18"]
+    archived = _read(ARCHIVE / "commercial-terms-v5.16A-1.json")
+    old_blueprint = _read(ARCHIVE / "technical-blueprint-v1.2.0.json")
+    assert commercial["commercial_record_version"] == "5.17A-1"
+    assert commercial["previous_commercial_record_version"] == "5.16A-1"
+    assert archived["commercial_record_version"] == "5.16A-1"
+    assert blueprint["version"] == "1.3.0"
+    assert old_blueprint["version"] == "1.2.0"
+    assert owner["record_version"] == "5.17A-1"
+    assert owner["decision_ids"] == ["B19", "B20", "B21", "B22", "B23", "B24", "B25"]
+    assert owner["prior_history"]["previous_decisions"] == [
+        "B7", "B8", "B9", "B10", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18"
+    ]
     assert owner["prior_history"]["all_previous_decisions_remain_valid"] is True
-    assert owner["prior_history"]["historical_revisions_1_to_5_preserved"] is True
+    assert owner["prior_history"]["historical_revisions_1_to_6_preserved"] is True
     assert any(
-        item.get("version") == "1.1.0"
+        item.get("version") == "1.2.0"
         and item.get("sha256") == old_blueprint["sha256"]
         for item in blueprint["change_history"]
     )
@@ -276,7 +294,7 @@ def test_b16_calendar_computation_covers_all_acceptance_outcomes() -> None:
     )
     assert timely["total_work_business_days"] == 80
     assert timely["total_review_business_days"] == 40
-    assert timely["elapsed_calendar_days"] == 165
+    assert timely["elapsed_calendar_days"] == 172
     assert no_response["milestones"][0]["acceptance_date"] == timely["milestones"][0][
         "acceptance_date"
     ]
@@ -335,8 +353,8 @@ def test_b18_retention_simulation_breaks_the_circularity() -> None:
     assert _checks(_rev6())["checks"]["acceptance_dependency_circularity"]["ok"] is True
 
 
-def test_prepared_high_to_medium_rule_is_not_active_for_audits() -> None:
-    assert SEVERITY_RULES_VERSION == "5.8B-1"
+def test_prepared_high_to_medium_rule_is_active_for_audits() -> None:
+    assert SEVERITY_RULES_VERSION == "5.16B-1"
     assert PREPARED_SEVERITY_RULES_VERSION == "5.16B-1"
     positive = CriticFinding(
         category=FindingCategory.AMBIGUITY,
@@ -348,7 +366,9 @@ def test_prepared_high_to_medium_rule_is_not_active_for_audits() -> None:
         ),
         remediation="add the procedure",
     )
-    default = calibrate_severity_decision(copy.deepcopy(positive))
+    default = calibrate_severity_decision(
+        copy.deepcopy(positive), rules_version=LEGACY_SEVERITY_RULES_VERSION
+    )
     prepared = calibrate_severity_decision(
         copy.deepcopy(positive), rules_version=PREPARED_SEVERITY_RULES_VERSION
     )
@@ -402,13 +422,19 @@ def test_three_audits_are_independent_archives_of_one_frozen_revision() -> None:
         record["audit_entry_id"]: record
         for record in trail.list_audit_records(AUDIT_ROOT_516)
     }
+    assert "0009-freeze-audit-14a898e3385500ea" in records
+    assert "0010-audit-14a898e3385500ea" in records
+    assert "0011-freeze-audit-14a898e3385500ea" in records
+    assert "0012-audit-14a898e3385500ea" in records
+    assert "0013-freeze-audit-14a898e3385500ea" in records
+    assert "0014-audit-14a898e3385500ea" in records
     assert sorted(records)[-6:] == [
-        "0009-freeze-audit-14a898e3385500ea",
-        "0010-audit-14a898e3385500ea",
-        "0011-freeze-audit-14a898e3385500ea",
-        "0012-audit-14a898e3385500ea",
-        "0013-freeze-audit-14a898e3385500ea",
-        "0014-audit-14a898e3385500ea",
+        "0015-freeze-audit-0f797511301e994b",
+        "0016-audit-0f797511301e994b",
+        "0017-freeze-audit-0f797511301e994b",
+        "0018-audit-0f797511301e994b",
+        "0019-freeze-audit-0f797511301e994b",
+        "0020-audit-0f797511301e994b",
     ]
     request_hashes = set()
     document_hashes = set()
@@ -473,7 +499,7 @@ def test_primary_failed_document_quality_and_revision_6_is_rejected(
     run = store.get_run(sb.LIVE_RUN_ID)
     assert run is not None
     assert run.status == "failed"
-    assert run.current_version == 6
+    assert run.current_version == 7
     assert "document quality FAIL" in run.halt_reason
 
 
@@ -482,7 +508,7 @@ def test_phase_5_16c_budget_three_calls_and_remaining_budget_are_recorded() -> N
     summary = _read(BUDGET_516)
     live = _read(LIVE_516)
     attempts = ledger["attempts"]
-    assert len(attempts) == 8
+    assert len(attempts) == 11
     phase516_attempts = [item for item in attempts if item.get("phase") == "5.16C"]
     assert len(phase516_attempts) == 3
     assert [item["audit_ordinal"] for item in phase516_attempts] == [1, 2, 3]
@@ -493,10 +519,10 @@ def test_phase_5_16c_budget_three_calls_and_remaining_budget_are_recorded() -> N
     ]
     costs = [item["spent_usd"] for item in phase516_attempts]
     assert costs == pytest.approx([0.054531, 0.015395, 0.013885])
-    assert ledger["spent_usd"] == pytest.approx(1.258372)
-    assert ledger["remaining_usd"] == pytest.approx(3.741628)
-    assert ledger["total_approved_spent_usd"] == pytest.approx(15.017769)
-    assert ledger["total_approved_remaining_usd"] == pytest.approx(8.982231)
+    assert ledger["spent_usd"] == pytest.approx(1.340548)
+    assert ledger["remaining_usd"] == pytest.approx(3.659452)
+    assert ledger["total_approved_spent_usd"] == pytest.approx(15.099945)
+    assert ledger["total_approved_remaining_usd"] == pytest.approx(8.900055)
     assert summary["critic_calls"] == 3
     assert summary["critic_cost_usd"] == pytest.approx(0.083811)
     assert summary["phase516_spent_this_phase_usd"] == pytest.approx(0.083811)

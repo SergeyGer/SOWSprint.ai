@@ -215,10 +215,13 @@ def _login(page, running: dict, username: str = "owner") -> None:
     page.get_by_label("Username").fill(credentials["username"])
     page.get_by_label("Password").first.fill(credentials["password"])
     page.get_by_role("button", name="Sign in").click()
-    page.wait_for_timeout(5000)
+    page.wait_for_timeout(4000)
+    _wait_text(page, "Signed in as")
+    page.wait_for_timeout(1200)
 
 
 def _open_run_options(page) -> None:
+    page.locator('[data-testid="stSelectbox"]').first.wait_for(state="visible", timeout=30000)
     for _attempt in range(3):
         selectbox = page.locator('[data-testid="stSelectbox"]').first
         selectbox.scroll_into_view_if_needed()
@@ -332,11 +335,13 @@ def test_revision_history_and_canonical_diff_are_visible(browser, real_running, 
         _wait_text(page, "Revision history")
         _wait_text(page, "Diff between revisions")
         body = page.inner_text("body")
+        meta = json.loads((real_running["target"] / "workspace-meta.json").read_text("utf-8"))
+        latest = int(meta["latest_revision"])
         assert "Compare from" in body and "Compare to" in body
         assert "→" in body
         assert "Edited clauses" in body or "Clause" in body
         # The diff's heading must use the canonical labels, never the 0-based document index.
-        assert "Revision 4 → Revision 5" in body or "Revision 5 → Revision 6" in body
+        assert f"Revision {latest - 1} → Revision {latest}" in body
         assert "internal document index" in body
         assert "No human decision is recorded for this run." in body
         _assert_no_horizontal_overflow(page, viewport["width"])
@@ -352,7 +357,7 @@ def test_findings_and_clarification_requests_are_visible(browser, real_running, 
         _login(page, real_running, "owner")
         _wait_text(page, "Findings for Revision")
         body = page.inner_text("body")
-        assert "Clarification requests" in body
+        assert "Clarification question/answer history" in body
         assert "Approval gate checks" in body
         assert "Publication eligibility — offline handoff gate" in body
         _assert_no_horizontal_overflow(page, viewport["width"])

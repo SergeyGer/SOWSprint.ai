@@ -33,8 +33,8 @@ def _clause(document: dict, number: str) -> str:
 
 
 def test_rule_version_is_the_new_structured_version() -> None:
-    assert sb.SCENARIO_B_RULES_VERSION == "5.16A-1"
-    assert rules.SCENARIO_B_RULES_VERSION == "5.16A-1"
+    assert sb.SCENARIO_B_RULES_VERSION == "5.17A-1"
+    assert rules.SCENARIO_B_RULES_VERSION == "5.17A-1"
 
 
 def test_revision_2_false_positives_are_cleared_with_the_saved_parameters() -> None:

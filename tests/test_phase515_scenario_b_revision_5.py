@@ -89,11 +89,11 @@ def test_b10_b11_b12_owner_decisions_are_versioned_and_preserve_prior_history() 
     archive = _read(ARCHIVE / "commercial-terms-v5.15A-1.json")
     old_blueprint = _read(ARCHIVE / "technical-blueprint-v1.0.0.json")
     previous_blueprint = _read(ARCHIVE / "technical-blueprint-v1.1.0.json")
-    assert commercial["commercial_record_version"] == "5.16A-1"
-    assert commercial["previous_commercial_record_version"] == "5.15A-1"
+    assert commercial["commercial_record_version"] == "5.17A-1"
+    assert commercial["previous_commercial_record_version"] == "5.16A-1"
     assert archive["commercial_record_version"] == "5.15A-1"
     assert archive["previous_commercial_record_version"] == "5.14B-1"
-    assert blueprint["version"] == "1.2.0"
+    assert blueprint["version"] == "1.3.0"
     assert old_blueprint["version"] == "1.0.0"
     assert previous_blueprint["version"] == "1.1.0"
     assert any(
@@ -450,7 +450,7 @@ def test_clarifications_b10_and_b11_are_closed_with_history_preserved(
 
 
 def test_severity_downgrade_analysis_is_present_and_rules_unchanged() -> None:
-    assert SEVERITY_RULES_VERSION == "5.8B-1"
+    assert SEVERITY_RULES_VERSION == "5.16B-1"
     analysis = SEVERITY_ANALYSIS.read_text(encoding="utf-8")
     assert "not justified" in analysis.lower()
     assert "rules were not changed" in analysis.lower()
@@ -550,7 +550,7 @@ def test_revision_5_audit_failed_and_is_persisted_rejected(
     run = store.get_run(sb.LIVE_RUN_ID)
     assert run is not None
     assert run.status == "failed"
-    assert run.current_version == 6
+    assert run.current_version == 7
     assert run.publication_mode == "dry_run"
 
 
@@ -576,7 +576,7 @@ def test_revision_5_audit_report_entry_0007_0008_and_prior_entries_are_preserved
     assert "0008-audit-11faa7aab9b44f38" in records
     verification = trail.verify_audit_store(AUDIT_ROOT)
     assert verification["ok"] is True
-    assert verification["records"] == 14
+    assert verification["records"] == 20
     assert verification["audit_entry_ids"][:6] == [
         "0001-audit-18f09d8a59c1638e",
         "0002-audit-d08d8040e4a26621",
@@ -614,8 +614,15 @@ def test_phase_5_15_budget_and_single_call_are_recorded() -> None:
     summary = _read(BUDGET_SUMMARY)
     result = _read(LIVE_RESULT)
     attempts = ledger["attempts"]
-    assert len(attempts) == 8
-    assert [item.get("phase") for item in attempts[5:]] == ["5.16C", "5.16C", "5.16C"]
+    assert len(attempts) == 11
+    assert [item.get("phase") for item in attempts[5:]] == [
+        "5.16C",
+        "5.16C",
+        "5.16C",
+        "5.17D",
+        "5.17D",
+        "5.17D",
+    ]
     attempt = attempts[4]
     assert attempt["phase"] == "5.15D"
     assert len(attempt["calls"]) == 1
@@ -631,10 +638,10 @@ def test_phase_5_15_budget_and_single_call_are_recorded() -> None:
     assert attempt["result_summary"]["targeted_repairs_used"] == 0
     assert attempt["phase515_authorisation_cap_usd"] == 3.0
     assert attempt["phase515_remaining_after_usd"] == pytest.approx(2.948464)
-    assert ledger["spent_usd"] == pytest.approx(1.258372)
-    assert ledger["remaining_usd"] == pytest.approx(3.741628)
-    assert ledger["total_approved_spent_usd"] == pytest.approx(15.017769)
-    assert ledger["total_approved_remaining_usd"] == pytest.approx(8.982231)
+    assert ledger["spent_usd"] == pytest.approx(1.340548)
+    assert ledger["remaining_usd"] == pytest.approx(3.659452)
+    assert ledger["total_approved_spent_usd"] == pytest.approx(15.099945)
+    assert ledger["total_approved_remaining_usd"] == pytest.approx(8.900055)
     assert [item.get("phase") for item in attempts[:4]] == [
         None,
         None,

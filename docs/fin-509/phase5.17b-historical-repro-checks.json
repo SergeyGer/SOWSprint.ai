@@ -1,0 +1,45 @@
+{
+  "all_reproduced": true,
+  "candidate_revision": 7,
+  "checks": {
+    "acceptance_pack_statement": {
+      "findings_on_revision_6": 4,
+      "findings_on_revision_7": 0,
+      "reproduces_defect": true
+    },
+    "business_day_definition": {
+      "findings_on_revision_6": 4,
+      "findings_on_revision_7": 0,
+      "reproduces_defect": true
+    },
+    "gdpr_evidence": {
+      "findings_on_revision_6": 3,
+      "findings_on_revision_7": 0,
+      "reproduces_defect": true
+    },
+    "invoice_cap_credit_notes": {
+      "findings_on_revision_6": 6,
+      "findings_on_revision_7": 0,
+      "reproduces_defect": true
+    },
+    "p6_final_acceptance_timing": {
+      "findings_on_revision_6": 6,
+      "findings_on_revision_7": 0,
+      "reproduces_defect": true
+    },
+    "repeated_rejection_remediation": {
+      "findings_on_revision_6": 9,
+      "findings_on_revision_7": 0,
+      "reproduces_defect": true
+    },
+    "revision_traceability": {
+      "findings_on_revision_6": 3,
+      "findings_on_revision_7": 0,
+      "reproduces_defect": true
+    }
+  },
+  "generated_at_utc": "2026-12-26T22:04:32.878098+00:00",
+  "historical_revision": 6,
+  "method": "The same Phase 5.17 deterministic checks were run on the saved Revision 6 document and on Revision 7 with the current approved inputs. A defect is reproduced when the check reports a finding on Revision 6 and no finding on Revision 7.",
+  "phase": "5.17B"
+}

@@ -1,0 +1,485 @@
+"""Unambiguous audit binding verification for the Workspace gate (Phase 5.17B P0.2/P0.3).
+
+A revision's audit report is the primary record, but the three-audit protocol also stores two
+independent diagnostic audit entries.  Earlier Workspace code matched only ``audit_id`` and
+``snapshot_digest`` and selected ``matches[-1]``, which pointed at the last diagnostic entry
+instead of the primary.  This module requires the explicit binding written with the audit:
+
+* ``audit_group_id``;
+* ``primary_audit_entry_id`` and ``diagnostic_audit_entry_ids``;
+* ``snapshot_digest`` and the audit id;
+* the rules version, severity-rules version and result of every audit.
+
+It resolves those exact entry ids (never a last-match guess), verifies that each entry's
+provenance identifies the same revision, snapshot, group, role and audit id, compares the
+recorded result summary with the stored final verdict / calibration / template rules, and
+verifies every artifact hash in the whole audit store.  A missing, ambiguous or corrupt trail
+is a failed verification; the caller must fail closed.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from ..review.scenario_b_audit_trail import (
+    AuditTrailError,
+    list_audit_records,
+    load_audit_record,
+    verify_audit_store,
+)
+
+
+@dataclass(frozen=True)
+class AuditResult:
+    """The immutable result summary for one primary or diagnostic audit."""
+
+    role: str
+    audit_entry_id: str
+    audit_id: str
+    snapshot_digest: str
+    rules_version: str
+    severity_rules_version: str
+    audit_execution_status: str
+    document_quality_status: str
+    candidate_acceptance_status: str
+    findings_count: int
+    blocking_findings_count: int
+    quality_score: float | None = None
+    grounding_ratio: float | None = None
+
+    @property
+    def complete(self) -> bool:
+        return (
+            self.audit_execution_status == "PASS"
+            and self.document_quality_status == "PASS"
+            and self.candidate_acceptance_status == "ACCEPTED"
+        )
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "role": self.role,
+            "audit_entry_id": self.audit_entry_id,
+            "audit_id": self.audit_id,
+            "snapshot_digest": self.snapshot_digest,
+            "rules_version": self.rules_version,
+            "severity_rules_version": self.severity_rules_version,
+            "audit_execution_status": self.audit_execution_status,
+            "document_quality_status": self.document_quality_status,
+            "candidate_acceptance_status": self.candidate_acceptance_status,
+            "findings_count": self.findings_count,
+            "blocking_findings_count": self.blocking_findings_count,
+            "quality_score": self.quality_score,
+            "grounding_ratio": self.grounding_ratio,
+        }
+
+
+@dataclass(frozen=True)
+class AuditBindingVerification:
+    """Result of parsing and verifying the explicit audit group and trail."""
+
+    ok: bool
+    binding_ok: bool
+    trail_ok: bool
+    detail: str
+    errors: tuple[str, ...] = ()
+    audit_group_id: str = ""
+    primary: AuditResult | None = None
+    diagnostics: tuple[AuditResult, ...] = ()
+    trail_checked_files: int = 0
+    trail_records: int = 0
+    primary_entry_id: str = ""
+    primary_sequence: int | None = None
+    diagnostic_entry_ids: tuple[str, ...] = ()
+
+    @property
+    def diagnostics_complete(self) -> bool:
+        return bool(self.diagnostics) and all(item.complete for item in self.diagnostics)
+
+    @property
+    def diagnostic_findings_count(self) -> int | None:
+        if not self.diagnostics:
+            return None
+        return sum(item.findings_count for item in self.diagnostics)
+
+    @property
+    def diagnostic_blocking_count(self) -> int:
+        return sum(item.blocking_findings_count for item in self.diagnostics)
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "ok": self.ok,
+            "binding_ok": self.binding_ok,
+            "trail_ok": self.trail_ok,
+            "detail": self.detail,
+            "errors": list(self.errors),
+            "audit_group_id": self.audit_group_id,
+            "primary": self.primary.as_dict() if self.primary else None,
+            "diagnostics": [item.as_dict() for item in self.diagnostics],
+            "trail_checked_files": self.trail_checked_files,
+            "trail_records": self.trail_records,
+            "primary_entry_id": self.primary_entry_id,
+            "primary_sequence": self.primary_sequence,
+            "diagnostic_entry_ids": list(self.diagnostic_entry_ids),
+        }
+
+
+def _upper(value: Any) -> str:
+    return str(value or "").strip().upper()
+
+
+def _result_from_dict(payload: Any, *, role: str) -> tuple[AuditResult | None, list[str]]:
+    errors: list[str] = []
+    if not isinstance(payload, dict):
+        return None, [f"{role} audit result is not an object"]
+    entry_id = str(payload.get("audit_entry_id") or "").strip()
+    audit_id = str(payload.get("audit_id") or "").strip()
+    snapshot = str(payload.get("snapshot_digest") or "").strip()
+    rules_version = str(payload.get("rules_version") or "").strip()
+    severity_version = str(payload.get("severity_rules_version") or "").strip()
+    results = payload.get("results")
+    if not entry_id:
+        errors.append(f"{role} audit has no explicit audit_entry_id")
+    if not audit_id:
+        errors.append(f"{role} audit has no audit_id")
+    if not snapshot:
+        errors.append(f"{role} audit has no snapshot_digest")
+    if not rules_version:
+        errors.append(f"{role} audit has no rules_version")
+    if not severity_version:
+        errors.append(f"{role} audit has no severity_rules_version")
+    if not isinstance(results, dict):
+        errors.append(f"{role} audit has no result summary")
+        return None, errors
+    execution = _upper(results.get("audit_execution_status"))
+    quality = _upper(results.get("document_quality_status"))
+    acceptance = _upper(results.get("candidate_acceptance_status"))
+    if execution not in {"PASS", "FAIL", "ERROR", "INCOMPLETE"}:
+        errors.append(f"{role} audit execution status is missing or unknown")
+    if quality not in {"PASS", "FAIL", "ERROR", "INCOMPLETE"}:
+        errors.append(f"{role} audit document-quality status is missing or unknown")
+    if acceptance not in {"ACCEPTED", "REJECTED", "NOT_EVALUATED", "ERROR"}:
+        errors.append(f"{role} audit Candidate Acceptance status is missing or unknown")
+    try:
+        findings_count = int(results.get("findings_count"))
+        blocking_count = int(results.get("blocking_findings_count"))
+    except (TypeError, ValueError):
+        errors.append(f"{role} audit findings counts are missing or not numeric")
+        findings_count = blocking_count = 0
+    if findings_count < 0 or blocking_count < 0:
+        errors.append(f"{role} audit findings counts cannot be negative")
+    return (
+        AuditResult(
+            role=role,
+            audit_entry_id=entry_id,
+            audit_id=audit_id,
+            snapshot_digest=snapshot,
+            rules_version=rules_version,
+            severity_rules_version=severity_version,
+            audit_execution_status=execution,
+            document_quality_status=quality,
+            candidate_acceptance_status=acceptance,
+            findings_count=findings_count,
+            blocking_findings_count=blocking_count,
+            quality_score=(
+                float(results["quality_score"])
+                if isinstance(results.get("quality_score"), (int, float))
+                else None
+            ),
+            grounding_ratio=(
+                float(results["grounding_ratio"])
+                if isinstance(results.get("grounding_ratio"), (int, float))
+                else None
+            ),
+        ),
+        errors,
+    )
+
+
+def _load_json(path: Path) -> dict[str, Any] | None:
+    try:
+        import json
+
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def _verify_entry(
+    audit_root: Path,
+    result: AuditResult,
+    *,
+    group_id: str,
+    expected_audit_id: str,
+    expected_snapshot: str,
+    expected_revision: int,
+) -> tuple[dict[str, Any] | None, list[str]]:
+    errors: list[str] = []
+    try:
+        record = load_audit_record(audit_root, result.audit_entry_id)
+    except AuditTrailError as exc:
+        return None, [str(exc)]
+    except Exception as exc:  # pragma: no cover - defensive
+        return None, [f"{result.role} audit entry could not be loaded ({type(exc).__name__})"]
+    identifiers = record.get("identifiers") or {}
+    role = str(identifiers.get("audit_role") or identifiers.get("primary_or_diagnostic") or "")
+    if _upper(role) not in {"PRIMARY", "DIAGNOSTIC"}:
+        errors.append(f"{result.role} entry has no unambiguous audit role")
+    elif _upper(role) != result.role.upper():
+        errors.append(
+            f"{result.role} binding points to an entry stored as {role}"
+        )
+    if str(record.get("audit_id") or "") != expected_audit_id:
+        errors.append(f"{result.role} entry audit_id does not match the revision audit id")
+    if str(record.get("snapshot_digest") or "") != expected_snapshot:
+        errors.append(f"{result.role} entry snapshot digest does not match the revision")
+    try:
+        if int(record.get("revision_number")) != int(expected_revision):
+            errors.append(f"{result.role} entry revision number does not match")
+    except (TypeError, ValueError):
+        errors.append(f"{result.role} entry has no usable revision number")
+    if str(identifiers.get("audit_group_id") or "") != group_id:
+        errors.append(f"{result.role} entry does not carry the explicit audit_group_id")
+    if str(identifiers.get("snapshot_hash") or "") not in {"", expected_snapshot}:
+        errors.append(f"{result.role} entry identifiers snapshot hash does not match")
+
+    directory = Path(str(record.get("directory") or ""))
+    final_verdict = _load_json(directory / "final-verdict.json")
+    if final_verdict is None:
+        errors.append(f"{result.role} entry has no readable final-verdict.json")
+    else:
+        if _upper(final_verdict.get("audit_execution_status")) != result.audit_execution_status:
+            errors.append(f"{result.role} entry execution result does not match its final verdict")
+        if _upper(final_verdict.get("document_quality_status")) != result.document_quality_status:
+            errors.append(f"{result.role} entry document-quality result does not match its final verdict")
+        if _upper(final_verdict.get("candidate_acceptance_status")) != result.candidate_acceptance_status:
+            errors.append(f"{result.role} entry Candidate Acceptance result does not match")
+        findings = final_verdict.get("findings")
+        if isinstance(findings, list) and len(findings) != result.findings_count:
+            errors.append(f"{result.role} entry findings count does not match its final verdict")
+        blocking = 0
+        if isinstance(findings, list):
+            blocking = sum(
+                1
+                for item in findings
+                if isinstance(item, dict)
+                and str(item.get("severity") or "").strip().lower() in {"high", "critical"}
+            )
+            if blocking != result.blocking_findings_count:
+                errors.append(
+                    f"{result.role} entry blocking-findings count does not match its final verdict"
+                )
+    calibration = _load_json(directory / "calibration.json")
+    if calibration is not None:
+        recorded = str(calibration.get("severity_rules_version") or "").strip()
+        if recorded and recorded != result.severity_rules_version:
+            errors.append(f"{result.role} entry severity-rules version does not match calibration")
+    rules = _load_json(directory / "template-rules.json")
+    if rules is not None:
+        recorded = str(rules.get("rules_version") or "").strip()
+        if recorded and recorded != result.rules_version:
+            errors.append(f"{result.role} entry rules version does not match template rules")
+    return record, errors
+
+
+def verify_audit_binding(
+    audit_report: dict[str, Any] | None,
+    *,
+    audit_root: str | Path,
+    expected_audit_id: str,
+    expected_snapshot_digest: str,
+    expected_revision_number: int,
+) -> AuditBindingVerification:
+    """Verify the explicit audit group and the whole audit trail; fail closed."""
+    root = Path(audit_root)
+    errors: list[str] = []
+    binding_ok = False
+    trail_ok = False
+    checked_files = 0
+    records_count = 0
+    group_id = ""
+    primary: AuditResult | None = None
+    diagnostics: tuple[AuditResult, ...] = ()
+    primary_entry_id = ""
+    primary_sequence: int | None = None
+    diagnostic_entry_ids: tuple[str, ...] = ()
+    if not isinstance(audit_report, dict):
+        return AuditBindingVerification(
+            ok=False,
+            binding_ok=False,
+            trail_ok=False,
+            detail="no audit report exists for this revision",
+            errors=("audit report is missing",),
+        )
+    group = audit_report.get("audit_group")
+    if not isinstance(group, dict):
+        return AuditBindingVerification(
+            ok=False,
+            binding_ok=False,
+            trail_ok=False,
+            detail="the audit report has no explicit audit_group binding",
+            errors=("explicit audit binding is missing",),
+        )
+    group_id = str(group.get("audit_group_id") or "").strip()
+    primary_entry_id = str(group.get("primary_audit_entry_id") or "").strip()
+    diagnostic_ids_raw = group.get("diagnostic_audit_entry_ids")
+    diagnostic_ids = (
+        tuple(str(item).strip() for item in diagnostic_ids_raw if str(item).strip())
+        if isinstance(diagnostic_ids_raw, list)
+        else ()
+    )
+    diagnostic_entry_ids = diagnostic_ids
+    if not group_id:
+        errors.append("audit_group_id is missing")
+    if not primary_entry_id:
+        errors.append("primary_audit_entry_id is missing")
+    if len(diagnostic_ids) != 2:
+        errors.append("exactly two diagnostic_audit_entry_ids are required")
+    if str(group.get("snapshot_digest") or "") != expected_snapshot_digest:
+        errors.append("binding snapshot_digest does not match the revision")
+    if str(group.get("audit_id") or "") not in {"", expected_audit_id}:
+        errors.append("binding audit_id does not match the revision")
+    audits = group.get("audits")
+    if not isinstance(audits, list) or len(audits) != 3:
+        errors.append("the audit binding must contain exactly three audit results")
+        audits = []
+    summaries: list[AuditResult] = []
+    for index, item in enumerate(audits):
+        role = str((item or {}).get("role") or f"audit-{index + 1}") if isinstance(item, dict) else "unknown"
+        summary, result_errors = _result_from_dict(item, role=role)
+        errors.extend(result_errors)
+        if summary is not None:
+            summaries.append(summary)
+    primary_summaries = [item for item in summaries if item.role == "primary"]
+    diagnostic_summaries = [item for item in summaries if item.role == "diagnostic"]
+    if len(primary_summaries) != 1:
+        errors.append("exactly one primary audit result is required")
+    if len(diagnostic_summaries) != 2:
+        errors.append("exactly two diagnostic audit results are required")
+    primary = primary_summaries[0] if primary_summaries else None
+    diagnostics = tuple(diagnostic_summaries)
+    if primary is not None:
+        if primary.audit_entry_id != primary_entry_id:
+            errors.append("primary_audit_entry_id does not match the primary audit result")
+        if primary.audit_id != expected_audit_id:
+            errors.append("primary audit id does not match the revision audit id")
+        if primary.snapshot_digest != expected_snapshot_digest:
+            errors.append("primary audit snapshot does not match the revision")
+    if sorted(item.audit_entry_id for item in diagnostics) != sorted(diagnostic_ids):
+        errors.append("diagnostic_audit_entry_ids do not match the diagnostic audit results")
+    all_audit_results: list[AuditResult] = list(diagnostics)
+    if primary is not None:
+        all_audit_results.insert(0, primary)
+    for item in all_audit_results:
+        if item.audit_id != expected_audit_id:
+            errors.append(f"{item.role} audit id does not match the revision audit id")
+        if item.snapshot_digest != expected_snapshot_digest:
+            errors.append(f"{item.role} audit snapshot does not match the revision")
+
+    if not root.exists():
+        errors.append("the audit trail is missing")
+        return AuditBindingVerification(
+            ok=False,
+            binding_ok=False,
+            trail_ok=False,
+            detail="the audit trail is missing",
+            errors=tuple(errors),
+            audit_group_id=group_id,
+            primary=primary,
+            diagnostics=diagnostics,
+            primary_entry_id=primary_entry_id,
+            primary_sequence=primary_sequence,
+            diagnostic_entry_ids=diagnostic_entry_ids,
+        )
+    try:
+        verification = verify_audit_store(root)
+        _records = list_audit_records(root)
+    except Exception as exc:
+        errors.append(f"audit trail could not be verified ({type(exc).__name__})")
+        verification = {"ok": False, "errors": [], "checked_files": 0, "records": 0}
+        _records = []
+    checked_files = int(verification.get("checked_files") or 0)
+    records_count = int(verification.get("records") or 0)
+    trail_errors = [str(item) for item in verification.get("errors") or []]
+    errors.extend(trail_errors)
+    trail_ok = bool(verification.get("ok")) and not trail_errors
+    if not trail_ok:
+        errors.append("whole-store audit-trail integrity verification failed")
+
+    # Resolve and cross-check each explicitly bound entry.
+    loaded: dict[str, dict[str, Any]] = {}
+    if primary is not None:
+        record, entry_errors = _verify_entry(
+            root,
+            primary,
+            group_id=group_id,
+            expected_audit_id=expected_audit_id,
+            expected_snapshot=expected_snapshot_digest,
+            expected_revision=expected_revision_number,
+        )
+        errors.extend(entry_errors)
+        if record is not None:
+            loaded[primary.audit_entry_id] = record
+            primary_sequence = record.get("sequence")
+    for item in diagnostics:
+        record, entry_errors = _verify_entry(
+            root,
+            item,
+            group_id=group_id,
+            expected_audit_id=expected_audit_id,
+            expected_snapshot=expected_snapshot_digest,
+            expected_revision=expected_revision_number,
+        )
+        errors.extend(entry_errors)
+        if record is not None:
+            loaded[item.audit_entry_id] = record
+    if primary is not None and primary.audit_entry_id and primary.audit_entry_id not in loaded:
+        errors.append("the primary audit entry could not be resolved")
+    for item in diagnostics:
+        if item.audit_entry_id and item.audit_entry_id not in loaded:
+            errors.append(f"diagnostic audit entry {item.audit_entry_id} could not be resolved")
+    if len(loaded) != 3:
+        errors.append("the three explicitly bound audit entries are not all resolvable")
+
+    binding_ok = not [error for error in errors if "audit trail" not in error and "artifact" not in error]
+    # The precise split is less important than the fail-closed result: structure/entry errors are
+    # binding errors, and hash/store errors are trail errors.
+    binding_errors = [
+        error
+        for error in errors
+        if "artifact" not in error
+        and "whole-store audit-trail" not in error
+        and "audit trail integrity" not in error
+    ]
+    binding_ok = not binding_errors
+    ok = binding_ok and trail_ok and len(loaded) == 3
+    detail = (
+        f"audit group {group_id}: primary entry {primary_entry_id} and 2 diagnostic entries "
+        f"verified; {checked_files} artifact hashes checked; {records_count} records"
+        if ok
+        else "audit binding/trail verification failed: " + "; ".join(dict.fromkeys(errors))
+    )
+    return AuditBindingVerification(
+        ok=ok,
+        binding_ok=binding_ok,
+        trail_ok=trail_ok,
+        detail=detail,
+        errors=tuple(dict.fromkeys(errors)),
+        audit_group_id=group_id,
+        primary=primary,
+        diagnostics=diagnostics,
+        trail_checked_files=checked_files,
+        trail_records=records_count,
+        primary_entry_id=primary_entry_id,
+        primary_sequence=primary_sequence,
+        diagnostic_entry_ids=diagnostic_entry_ids,
+    )
+
+
+__all__ = [
+    "AuditBindingVerification",
+    "AuditResult",
+    "verify_audit_binding",
+]
