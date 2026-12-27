@@ -673,19 +673,19 @@ def build() -> dict[str, Any]:
                 "## Why these changes",
                 "",
                 "- CF-01: the residual `previously stated non-conformities` limitation is removed; "
-                "the acceptance process is rebuilt from commercial record 5.18A-1 and every "
-                "representation carries the B23 four grounds with the description and applicable-"
-                "criterion rule.",
-                "- CF-02: SOWB-9 and every related surface prohibit every external call, including "
-                "any read-only external call, and every external write; they use local synthetic "
-                "data and simulation of integrations only.",
-                "- Blueprint v1.4.0 updates SOWB-9 and the Definition of Done; all current Blueprint "
-                "version references move from v1.3.0 to v1.4.0.",
-                "- Revision 8 metadata: revision_index 7, revision_number 8, revision_label "
-                "'Revision 8'; Clause 7 records CF-01/CF-02 first applied in Revision 8.",
-                "- Unchanged: B19-B25 rules, USD 480,000 price, six payments, four milestones, "
-                "13 stories, 73 story points, 16 delivery weeks, B7-B18, all audit rules, "
-                "quality thresholds and grounding formula.",
+                  + "the acceptance process is rebuilt from commercial record 5.18A-1 and every "
+                  + "representation carries the B23 four grounds with the description and applicable-"
+                  + "criterion rule.",
+                  + "- CF-02: SOWB-9 and every related surface prohibit every external call, including "
+                  + "any read-only external call, and every external write; they use local synthetic "
+                  + "data and simulation of integrations only.",
+                  + "- Blueprint v1.4.0 updates SOWB-9 and the Definition of Done; all current Blueprint "
+                  + "version references move from v1.3.0 to v1.4.0.",
+                  + "- Revision 8 metadata: revision_index 7, revision_number 8, revision_label "
+                  + "'Revision 8'; Clause 7 records CF-01/CF-02 first applied in Revision 8.",
+                  + "- Unchanged: B19-B25 rules, USD 480,000 price, six payments, four milestones, "
+                  + "13 stories, 73 story points, 16 delivery weeks, B7-B18, all audit rules, "
+                  + "quality thresholds and grounding formula.",
                 "",
                 "## Deterministic unified diff (document JSON)",
                 "",

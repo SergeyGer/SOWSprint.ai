@@ -143,9 +143,12 @@ def _business_brief() -> dict[str, Any]:
                 "A complete SOW dataset with agreed commercial terms, six payments, pro-rata "
                 "termination rules, a 90-day warranty, a liability cap, and German law.",
                 "A TEST ONLY Jira and Notion dry-run payload plan with validation output, "
+                  +
                 "using only local synthetic data and simulation of integrations, with zero "
+                  +
                 "external calls (including any read-only external call) and zero external writes.",
                 "A deterministic audit/acceptance trail and an approval-binding expectation for "
+                  +
                 "the exact final revision.",
             ],
             "out_of_scope": [

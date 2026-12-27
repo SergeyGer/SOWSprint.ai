@@ -370,13 +370,15 @@ def browser():
     from playwright.sync_api import sync_playwright
 
     playwright = sync_playwright().start()
+    instance = None
     try:
         try:
             instance = launch_chromium(playwright)
         except Exception as exc:  # pragma: no cover - host without a browser
             pytest.skip(f"NOT RUN: cannot launch Chromium ({exc})")
         yield instance
-        instance.close()
+        if instance is not None:
+            instance.close()
     finally:
         playwright.stop()
 

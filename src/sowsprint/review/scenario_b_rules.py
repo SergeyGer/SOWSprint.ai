@@ -5013,6 +5013,7 @@ def revision_4_finding_resolution(
     sowb13_ok = bool(criteria) and any(
         _b12_simulation_text_present(item) for item in criteria
     )
+    m4_ok = False
     m4_ok = not (
         "hypercare" in _lower(schedule1_m4.get("objective"))
         and not _any(
