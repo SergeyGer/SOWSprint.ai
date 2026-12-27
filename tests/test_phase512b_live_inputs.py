@@ -35,6 +35,8 @@ def _inputs() -> dict:
     inputs["config"] = _read(ARCHIVE / "controlled-live-config-v1.3.0.json")
     inputs["test_plan"] = _read(ARCHIVE / "jira-notion-test-plan-v5.16A-1.json")
     inputs["business_brief"] = _read(ARCHIVE / "business-brief-v5.16A-1.json")
+    inputs["live_business_brief"] = sbl._live_business_brief(inputs["business_brief"])
+    inputs["scope"] = inputs["live_business_brief"]["requirement_scope"]
     return inputs
 
 

@@ -33,6 +33,23 @@ class ExportRow:
     decision: str
     status: str
     location: str = ""
+    sources: str = ""
+    remediation: str = ""
+    occurrence_details: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class ExportAuditRow:
+    """One primary or diagnostic audit result, kept separate from the others."""
+
+    label: str
+    role: str
+    entry_id: str
+    execution_status: str
+    quality_status: str
+    acceptance_status: str
+    findings_count: int
+    result: str = ""
 
 
 @dataclass(frozen=True)
@@ -51,11 +68,21 @@ class ExportContent:
     extra: tuple[str, ...] = field(default_factory=tuple)
     #: Automated/system status and gate reason.  Deliberately separate from human decisions.
     system_status: str = ""
+    #: Consolidated unique findings (Phase 5.17F).  The primary audit rows stay in ``rows`` so the
+    #: primary audit remains separately readable; ``outstanding`` is the unique consolidated count.
+    consolidated_rows: tuple[ExportRow, ...] = ()
+    #: Separate audit execution/doc-quality results for the primary and each diagnostic audit.
+    audits: tuple[ExportAuditRow, ...] = ()
+    #: Revision-level approval status shown with the audit results (for example BLOCKED).
+    approval_label: str = ""
 
 
 def build_export(*, customer: str, document: str, revision: str, workflow: str, approved: bool,
                  rows: list[ExportRow], outstanding: int, limitations: list[str] | tuple[str, ...] = (),
-                 decisions: tuple[str, ...] = (), system_status: str = "") -> ExportContent:
+                 decisions: tuple[str, ...] = (), system_status: str = "",
+                 consolidated_rows: list[ExportRow] | tuple[ExportRow, ...] = (),
+                 audits: list[ExportAuditRow] | tuple[ExportAuditRow, ...] = (),
+                 approval_label: str = "") -> ExportContent:
     """Choose the wording for the workflow and whether an approval exists."""
     if workflow not in ("contract_audit", "sow_draft"):
         raise ValueError(f"unknown workflow: {workflow!r}")
@@ -83,7 +110,25 @@ def build_export(*, customer: str, document: str, revision: str, workflow: str, 
         title=title, document_role=role, customer=customer, document=document, revision=revision,
         status_line=status, draft=draft, rows=tuple(rows), outstanding=outstanding,
         limitations=tuple(limitations), extra=tuple(decisions), system_status=system_status,
+        consolidated_rows=tuple(consolidated_rows), audits=tuple(audits),
+        approval_label=approval_label,
     )
+
+
+def _row_lines(row: ExportRow) -> list[str]:
+    lines = [f"{row.finding_id} — {row.claim}"]
+    if row.sources:
+        lines.append(f"   Sources: {row.sources}")
+    if row.location:
+        lines.append(f"   Clause / location: {row.location}")
+    lines.append(f"   Automated assessment: {row.assessment}")
+    lines.append(f"   Reviewer decision: {row.decision}")
+    lines.append(f"   Workflow status: {row.status}")
+    if row.remediation:
+        lines.append(f"   Remediation recommendation: {row.remediation}")
+    for detail in row.occurrence_details:
+        lines.append(f"   Audit occurrence: {detail}")
+    return lines
 
 
 def _lines(content: ExportContent) -> list[str]:
@@ -92,19 +137,45 @@ def _lines(content: ExportContent) -> list[str]:
              f"Revision: {content.revision}", f"Status: {content.status_line}"]
     if content.draft:
         lines.append(DRAFT_MARK)
+    if content.audits:
+        lines.append("")
+        lines.append("Audit results — primary and diagnostic audits are separate")
+        if content.approval_label:
+            lines.append(f"Revision approval: {content.approval_label}")
+        for audit in content.audits:
+            lines.append(
+                f"{audit.label} — entry {audit.entry_id or 'not recorded'} "
+                f"({audit.role} audit)"
+            )
+            lines.append(
+                f"   Audit execution: {audit.execution_status} · Document quality: "
+                f"{audit.quality_status} · Candidate Acceptance: {audit.acceptance_status} · "
+                f"Findings: {audit.findings_count}"
+            )
+            if audit.result:
+                lines.append(f"   Result: {audit.result}")
     lines.append("")
-    lines.append("Findings")
+    lines.append("Findings — primary audit")
     if not content.rows:
         lines.append("No findings are recorded for this revision.")
     for row in content.rows:
-        lines.append(f"{row.finding_id} — {row.claim}")
-        if row.location:
-            lines.append(f"   Clause / location: {row.location}")
-        lines.append(f"   Automated assessment: {row.assessment}")
-        lines.append(f"   Reviewer decision: {row.decision}")
-        lines.append(f"   Workflow status: {row.status}")
+        lines.extend(_row_lines(row))
+    if content.consolidated_rows:
+        lines.append("")
+        lines.append("Consolidated findings — unique across the primary and diagnostic audits")
+        lines.append(
+            f"Unique consolidated findings: {len(content.consolidated_rows)} "
+            "(a finding reported by more than one audit is counted once)"
+        )
+        for row in content.consolidated_rows:
+            lines.extend(_row_lines(row))
     lines.append("")
-    lines.append(f"Outstanding findings: {content.outstanding}")
+    lines.append(
+        f"Outstanding findings: {content.outstanding} "
+        "(unique consolidated findings; not double-counted)"
+        if content.consolidated_rows
+        else f"Outstanding findings: {content.outstanding}"
+    )
     if content.extra:
         lines.append("Reviewer decisions recorded: " + "; ".join(content.extra))
     if content.system_status:

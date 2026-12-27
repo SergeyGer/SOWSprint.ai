@@ -6,19 +6,19 @@
   "review_id": "run-scenario-b-synthetic-001",
   "revision_number": 2,
   "document_revision_field": 1,
-  "document_sha256": "057ccd8dee3881f3d99ad5b5d71490d2137bc19b9ff8f6f205b456db7cbd9260",
+  "document_sha256": "166168c9250e29c6678df772dc06515a09991f0319b10a360e2bd0f2f0775ce0",
   "snapshot": {
-    "digest": "6ad482a5110139306829e2716eda3669274b167a61118d299c970fde64b5867c",
-    "short": "6ad482a51101",
+    "digest": "6decad322cd8418323fc5583dfe05f8a8bb75b23277af6113cd2225bb423b090",
+    "short": "6decad322cd8",
     "version": 2,
     "audit_id": "audit-scenario-b-rev2-mock-001",
-    "plan_hash": "9f3232be2449",
+    "plan_hash": "248a4e4c1f76",
     "destinations": [
       "jira",
       "notion"
     ]
   },
-  "approval_revision": "6ad482a5110139306829e2716eda3669274b167a61118d299c970fde64b5867c",
+  "approval_revision": "6decad322cd8418323fc5583dfe05f8a8bb75b23277af6113cd2225bb423b090",
   "audit_id": "audit-scenario-b-rev2-mock-001",
   "approval_status": "PENDING_REAL_HUMAN_APPROVAL",
   "approval_recorded": false,

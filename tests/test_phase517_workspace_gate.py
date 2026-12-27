@@ -62,7 +62,8 @@ def _passing_state(**overrides: object) -> BackendState:
         "revision_numbering_consistent": True,
         "latest": True,
         "audit_binding_ok": True,
-        "diagnostic_audits_complete": True,
+        "diagnostic_audits_executed": True,
+        "diagnostic_audits_positive": True,
         "diagnostic_findings_count": 0,
         "audit_trail_ok": True,
     }
@@ -86,12 +87,18 @@ def test_allow_list_blocks_paused_rejected_failed_incomplete_superseded_empty_un
         gate = evaluate_gate(state)
         assert not gate.allowed, status
         assert "revision_status" in [check.code for check in gate.failed]
-    # Phase 5.17 UAT P0-02: the explicit allow-list is exactly accepted + audited.  Neither
-    # status is sufficient on its own: every other mandatory gate must also pass.
-    for status in ("accepted", "AUDITED", "Audited"):
+    # Phase 5.17F P0: the explicit allow-list is ACCEPTED only.  The historic `audited` status is
+    # blocked at display, decision save and publication even when every other gate passes.
+    for status in ("accepted", "ACCEPTED", "Accepted"):
         allowed = _passing_state(revision_status=status)
         assert evaluate_gate(allowed).allowed, status
         assert business_status(allowed, human_decision=None) == READY_FOR_APPROVAL
+    for status in ("audited", "AUDITED", "Audited"):
+        blocked = _passing_state(revision_status=status)
+        gate = evaluate_gate(blocked)
+        assert not gate.allowed, status
+        assert "revision_status" in [check.code for check in gate.failed]
+        assert business_status(blocked, human_decision=None) != READY_FOR_APPROVAL
 
 
 @pytest.mark.parametrize(
@@ -106,13 +113,14 @@ def test_allow_list_blocks_paused_rejected_failed_incomplete_superseded_empty_un
         {"latest": False},
         {"revision_numbering_consistent": False},
         {"audit_binding_ok": False},
-        {"diagnostic_audits_complete": False},
+        {"diagnostic_audits_executed": False},
+        {"diagnostic_audits_positive": False},
         {"diagnostic_findings_count": 1},
         {"audit_trail_ok": False},
     ],
 )
-def test_audited_status_still_requires_every_mandatory_gate(override) -> None:
-    state = _passing_state(revision_status="audited", **override)
+def test_accepted_status_still_requires_every_mandatory_gate(override) -> None:
+    state = _passing_state(revision_status="accepted", **override)
     gate = evaluate_gate(state)
     assert not gate.allowed, override
     assert "revision_status" not in [check.code for check in gate.failed]
@@ -123,9 +131,16 @@ def test_primary_pass_with_unresolved_or_incomplete_diagnostics_blocks() -> None
     gate = evaluate_gate(unresolved)
     assert not gate.allowed
     assert "diagnostic_findings" in [check.code for check in gate.failed]
-    incomplete = _passing_state(diagnostic_audits_complete=False)
-    gate = evaluate_gate(incomplete)
+    not_positive = _passing_state(diagnostic_audits_positive=False)
+    gate = evaluate_gate(not_positive)
     assert not gate.allowed
+    assert "diagnostic_audits" in [check.code for check in gate.failed]
+    not_executed = _passing_state(
+        diagnostic_audits_executed=False, diagnostic_audits_positive=False
+    )
+    gate = evaluate_gate(not_executed)
+    assert not gate.allowed
+    assert "diagnostic_audit_execution" in [check.code for check in gate.failed]
     assert "diagnostic_audits" in [check.code for check in gate.failed]
     missing_binding = _passing_state(audit_binding_ok=False)
     gate = evaluate_gate(missing_binding)
@@ -217,7 +232,9 @@ def test_ambiguous_binding_without_explicit_group_is_rejected(tmp_path: Path) ->
 
 def test_rev7_like_diagnostic_result_failure_blocks_but_primary_alone_would_pass() -> None:
     # A diagnostic audit that did not complete blocks even though the primary audit is PASS.
-    summary = _passing_state(diagnostic_audits_complete=False, diagnostic_findings_count=None)
+    summary = _passing_state(
+        diagnostic_audits_positive=False, diagnostic_findings_count=None
+    )
     gate = evaluate_gate(summary)
     assert not gate.allowed
     assert "diagnostic_audits" in [check.code for check in gate.failed]

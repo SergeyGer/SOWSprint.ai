@@ -1,0 +1,328 @@
+{
+  "all_reproduced": true,
+  "candidate_document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+  "candidate_revision": 8,
+  "checks": {
+    "cf01_b23_four_grounds_consistency": {
+      "findings_on_revision_7": 6,
+      "findings_on_revision_8": 0,
+      "reproduces_defect": true,
+      "revision_7_findings": [
+        {
+          "description": "The repeated-rejection representation does not carry all four B23 grounds and the description/criterion requirements; missing: previously registered defect was not fully fixed; new material defect or regression; objectively could not have been detected; violated a related acceptance criterion or mandatory requirement; must describe the violation and cite the applicable criterion; must not introduce new requirements outside the agreed scope.",
+          "location": "executive_summary",
+          "remediation": "Replace every narrower limitation with the complete B23 four-ground rule."
+        },
+        {
+          "description": "The repeated-rejection representation does not carry all four B23 grounds and the description/criterion requirements; missing: previously registered defect was not fully fixed; new material defect or regression; objectively could not have been detected; violated a related acceptance criterion or mandatory requirement; must describe the violation and cite the applicable criterion; must not introduce new requirements outside the agreed scope.",
+          "location": "compliance_notes",
+          "remediation": "Replace every narrower limitation with the complete B23 four-ground rule."
+        },
+        {
+          "description": "The structured record does not mark the four grounds as exhaustive.",
+          "location": "commercial repeated_rejection",
+          "remediation": "Record that no narrower repeated-rejection limitation applies."
+        },
+        {
+          "description": "A residual repeated-rejection limitation remains: 'stated non-conformities'.",
+          "location": "document",
+          "remediation": "Remove the narrower repeated-rejection wording."
+        },
+        {
+          "description": "A residual repeated-rejection limitation remains: 'stated non-conformities'.",
+          "location": "PDF",
+          "remediation": "Remove the narrower repeated-rejection wording."
+        },
+        {
+          "description": "A residual repeated-rejection limitation remains: 'stated non-conformities'.",
+          "location": "Word",
+          "remediation": "Remove the narrower repeated-rejection wording."
+        }
+      ]
+    },
+    "cf02_zero_external_calls": {
+      "findings_on_revision_7": 52,
+      "findings_on_revision_8": 0,
+      "reproduces_defect": true,
+      "revision_7_findings": [
+        {
+          "description": "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "location": "Clause 2",
+          "remediation": "Apply the CF-02 SOWB-9 policy statement verbatim."
+        },
+        {
+          "description": "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "location": "Clause 5",
+          "remediation": "Apply the CF-02 SOWB-9 policy statement verbatim."
+        },
+        {
+          "description": "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "location": "acceptance_process",
+          "remediation": "Apply the CF-02 SOWB-9 policy statement verbatim."
+        },
+        {
+          "description": "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "location": "executive_summary",
+          "remediation": "Apply the CF-02 SOWB-9 policy statement verbatim."
+        },
+        {
+          "description": "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "location": "assumptions_and_dependencies",
+          "remediation": "Apply the CF-02 SOWB-9 policy statement verbatim."
+        },
+        {
+          "description": "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "location": "compliance_notes",
+          "remediation": "Apply the CF-02 SOWB-9 policy statement verbatim."
+        },
+        {
+          "description": "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "location": "Schedule 1 SOWB-9",
+          "remediation": "Apply the CF-02 SOWB-9 policy statement verbatim."
+        },
+        {
+          "description": "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "location": "Schedule 1 definition_of_done",
+          "remediation": "Apply the CF-02 SOWB-9 policy statement verbatim."
+        },
+        {
+          "description": "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "location": "Schedule 2 acceptance_process",
+          "remediation": "Apply the CF-02 SOWB-9 policy statement verbatim."
+        },
+        {
+          "description": "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "location": "Schedule 2 final_acceptance_definition",
+          "remediation": "Apply the CF-02 SOWB-9 policy statement verbatim."
+        },
+        {
+          "description": "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "location": "Schedule 2 external_calls_policy",
+          "remediation": "Apply the CF-02 SOWB-9 policy statement verbatim."
+        },
+        {
+          "description": "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "location": "commercial acceptance_process",
+          "remediation": "Apply the CF-02 SOWB-9 policy statement verbatim."
+        },
+        {
+          "description": "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "location": "commercial final_acceptance_definition",
+          "remediation": "Apply the CF-02 SOWB-9 policy statement verbatim."
+        },
+        {
+          "description": "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "location": "evidence",
+          "remediation": "Synchronise the CF-02 statement to this surface."
+        },
+        {
+          "description": "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "location": "PDF",
+          "remediation": "Synchronise the CF-02 statement to this surface."
+        },
+        {
+          "description": "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "location": "Word",
+          "remediation": "Synchronise the CF-02 statement to this surface."
+        },
+        {
+          "description": "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "location": "business brief",
+          "remediation": "Synchronise the CF-02 statement to this surface."
+        },
+        {
+          "description": "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "location": "Jira/Notion plan",
+          "remediation": "Synchronise the CF-02 statement to this surface."
+        },
+        {
+          "description": "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "location": "live config",
+          "remediation": "Synchronise the CF-02 statement to this surface."
+        },
+        {
+          "description": "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "location": "Blueprint SOWB-9",
+          "remediation": "Synchronise the CF-02 statement to this surface."
+        },
+        {
+          "description": "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "location": "Blueprint definition_of_done",
+          "remediation": "Synchronise the CF-02 statement to this surface."
+        },
+        {
+          "description": "The structured policy is missing the exact CF-02 statement.",
+          "location": "commercial external_calls_policy",
+          "remediation": "Store the approved CF-02 policy statement."
+        },
+        {
+          "description": "The structured CF-02 flag 'prohibits_external_calls' must be True.",
+          "location": "commercial external_calls_policy",
+          "remediation": "Record the approved zero-external-calls policy."
+        },
+        {
+          "description": "The structured CF-02 flag 'includes_read_only_calls' must be True.",
+          "location": "commercial external_calls_policy",
+          "remediation": "Record the approved zero-external-calls policy."
+        },
+        {
+          "description": "The structured CF-02 flag 'zero_external_calls' must be True.",
+          "location": "commercial external_calls_policy",
+          "remediation": "Record the approved zero-external-calls policy."
+        },
+        {
+          "description": "The structured CF-02 flag 'zero_external_writes' must be True.",
+          "location": "commercial external_calls_policy",
+          "remediation": "Record the approved zero-external-calls policy."
+        },
+        {
+          "description": "The structured CF-02 flag 'external_access_permitted' must be False.",
+          "location": "commercial external_calls_policy",
+          "remediation": "Record the approved zero-external-calls policy."
+        },
+        {
+          "description": "The structured CF-02 flag 'local_synthetic_data_only' must be True.",
+          "location": "commercial external_calls_policy",
+          "remediation": "Record the approved zero-external-calls policy."
+        },
+        {
+          "description": "The structured CF-02 flag 'integration_simulation_only' must be True.",
+          "location": "commercial external_calls_policy",
+          "remediation": "Record the approved zero-external-calls policy."
+        },
+        {
+          "description": "Schedule 2 does not mirror the structured CF-02 policy.",
+          "location": "Schedule 2 external_calls_policy",
+          "remediation": "Synchronise Schedule 2 from the commercial record."
+        },
+        {
+          "description": "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "location": "document",
+          "remediation": "Remove the permissive wording and carry the CF-02 policy."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: (d) A TEST ONLY Jira and Notion dry-run payload plan with validation output and zero external writes (SOWB-9).",
+          "location": "document",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: It uses no real personal data and makes no external writes.",
+          "location": "document",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: SOWB-1 SOWB-2 - Audit event backbone As a synthetic delivery lead, I want a reproducible offline test environment, so that the demo can be validated without ext",
+          "location": "document",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: SOWB-2 SOWB-7 SOWB-8 - Evidence-linked PDF generation As a synthetic delivery lead, I want a dry-run payload plan for TEST ONLY Jira and Notion placeholders, so",
+          "location": "document",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: GIVEN a dry-run payload plan WHEN it is validated in TEST ONLY mode THEN every call matches the tool schema and zero external writes occur.",
+          "location": "document",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "location": "PDF",
+          "remediation": "Remove the permissive wording and carry the CF-02 policy."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: It uses no real personal data and makes no external writes.",
+          "location": "PDF",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: (d) A TEST ONLY Jira and Notion dry-run payload plan with validation output and zero external writes (SOWB-9).",
+          "location": "PDF",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls:  SOWB-3 - Test environment and CI baseline (3 points) – As a synthetic delivery lead, I want a reproducible offline test environment, so that the demo can be v",
+          "location": "PDF",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: SOWSprint.ai — generated Statement of Work Page 19  SOWB-9 - Jira and Notion test-environment adapter (8 points) – As a synthetic delivery lead, I want a dry-r",
+          "location": "PDF",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: – GIVEN a dry-run payload plan WHEN it is validated in TEST ONLY mode THEN every call matches the tool schema and zero external writes occur.",
+          "location": "PDF",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "location": "Word",
+          "remediation": "Remove the permissive wording and carry the CF-02 policy."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: It uses no real personal data and makes no external writes.",
+          "location": "Word",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: (d) A TEST ONLY Jira and Notion dry-run payload plan with validation output and zero external writes (SOWB-9).",
+          "location": "Word",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario.\", ",
+          "location": "Word",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: TEST ONLY story SOWB-3.\\n\\nAs a synthetic delivery lead, I want a reproducible offline test environment, so that the demo can be validated without external writ",
+          "location": "Jira/Notion plan",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: TEST ONLY story SOWB-9.\\n\\nAs a synthetic delivery lead, I want a dry-run payload plan for TEST ONLY Jira and Notion placeholders, so that integration structure",
+          "location": "Jira/Notion plan",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: SLA, incident-response, restoration and defect-remediation obligations remain in force.\", \"total_value_usd\": 480000.0, \"warranty_days\": 90, \"warranty_start\": \"F",
+          "location": "live config",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        },
+        {
+          "description": "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "location": "Blueprint",
+          "remediation": "Remove the permissive wording and carry the CF-02 policy."
+        },
+        {
+          "description": "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "location": "Blueprint",
+          "remediation": "Remove the permissive wording and carry the CF-02 policy."
+        },
+        {
+          "description": "A sentence prohibits only external writes without prohibiting external calls: As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario.\", ",
+          "location": "Blueprint",
+          "remediation": "Prohibit all external calls, including read-only calls, and external writes."
+        }
+      ]
+    }
+  },
+  "generated_at_utc": "2026-12-27T19:26:12.486293+00:00",
+  "historical_document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+  "historical_inputs": {
+    "blueprint_version": "1.3.0",
+    "commercial_record_version": "5.17A-1"
+  },
+  "historical_revision": 7,
+  "historical_source": "tests/fixtures/phase518_rev7 frozen from git commit 8071198; not the live store",
+  "phase": "5.18",
+  "witnesses": {
+    "cf01_rev7_acceptance_process_has_residual": true,
+    "cf01_rev8_acceptance_process_has_residual": false,
+    "cf02_rev7_has_exact_policy": false,
+    "cf02_rev7_sowb9_states_zero_external_calls": false,
+    "cf02_rev8_has_exact_policy": true,
+    "cf02_rev8_sowb9_states_zero_external_calls": true
+  }
+}

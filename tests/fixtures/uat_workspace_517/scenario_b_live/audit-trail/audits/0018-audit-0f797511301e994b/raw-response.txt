@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "quality_score": 1.0,
+  "hallucination_score": 0.0,
+  "grounding_ratio": 1.0,
+  "summary": "No active findings in the supplied synthetic draft. Template headings, citations, blueprint alignment and Scenario B commercial constraints were reviewed. Runtime consistency checks are recorded separately by the runner.",
+  "findings": [],
+  "degraded": false,
+  "dismissed": [
+    "All cited evidence IDs exist in the evidence block.",
+    "The six payment percentages total 100%, and their triggers are defined.",
+    "The synthetic fixture is expressly identified as neither a real agreement nor an approval."
+  ],
+  "checked_clauses": 17,
+  "unsupported_citations": [],
+  "repair_instructions": [],
+  "attempt": 6
+}

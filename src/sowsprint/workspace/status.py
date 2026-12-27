@@ -53,15 +53,16 @@ BUSINESS_STATUS_LABELS = (
     AWAITING_PROVISIONING_CONFIRMATION,
 )
 
-#: Phase 5.17B P0.1 + Phase 5.17 UAT P0-02: approval uses an explicit allow-list, never a
-#: forbidden-status list.  The only row statuses that may accompany an approval are ``accepted``
-#: (the accepted-working-revision state) and ``audited`` (an audited revision awaiting review).
-#: Either status is necessary but never sufficient: every other mandatory gate (audit execution
-#: PASS, document quality PASS, Candidate Acceptance ACCEPTED, resolved findings, no open
-#: clarifications, explicit primary/diagnostic audit binding, verified audit-trail integrity and
-#: current numbering) must also pass.  PAUSED, REJECTED, FAILED, INCOMPLETE, SUPERSEDED, empty,
-#: unknown and every other state fail closed.
-ALLOWED_REVISION_STATUSES = frozenset({"ACCEPTED", "AUDITED"})
+#: Phase 5.17B P0.1 + Phase 5.17F P0: approval uses an explicit allow-list, never a forbidden-status
+#: list.  The ONLY row status that may accompany a human approval is ``accepted`` (the accepted
+#: working revision).  ``audited`` means the revision was audited but has not been explicitly
+#: accepted; it is insufficient even when every other gate passes, and it is blocked at display,
+#: decision save and publication eligibility.  The status is necessary but never sufficient: every
+#: other mandatory gate (audit execution PASS, document quality PASS, Candidate Acceptance ACCEPTED,
+#: zero active findings, no open clarifications, explicit primary/diagnostic audit binding, positive
+#: diagnostic audits, verified audit-trail integrity and current numbering) must also pass.
+#: PAUSED, REJECTED, FAILED, INCOMPLETE, SUPERSEDED, empty, unknown and every other state fail closed.
+ALLOWED_REVISION_STATUSES = frozenset({"ACCEPTED"})
 _ALLOWED_REVISION_STATUSES = ALLOWED_REVISION_STATUSES
 
 #: Retained for human-readable diagnostics; approval never relies on this list.
@@ -96,7 +97,9 @@ class BackendState:
     #: The defaults are fail-closed so a caller that forgets to populate them cannot approve.
     audit_binding_ok: bool = False
     audit_binding_detail: str = ""
-    diagnostic_audits_complete: bool = False
+    diagnostic_audits_executed: bool = False
+    diagnostic_audits_positive: bool = False
+    diagnostic_execution_detail: str = ""
     diagnostic_findings_count: int | None = None
     diagnostic_detail: str = ""
     audit_trail_ok: bool = False
@@ -185,12 +188,12 @@ def evaluate_gate(state: BackendState) -> GateResult:
         ),
         GateCheck(
             "revision_status",
-            "Revision accepted or audited for review",
+            "Revision accepted",
             state.revision_status_upper in _ALLOWED_REVISION_STATUSES,
-            f"Revision row status is {state.revision_status_upper or 'MISSING'}; approval "
-            "requires an accepted or audited revision (allowed statuses: "
+            f"Revision row status is {state.revision_status_upper or 'MISSING'}; human approval "
+            "requires the revision to be explicitly accepted (allowed statuses: "
             + ", ".join(sorted(_ALLOWED_REVISION_STATUSES))
-            + ") and every other gate must still pass",
+            + "; audited is not sufficient) and every other gate must still pass",
         ),
         GateCheck(
             "audit_binding",
@@ -200,9 +203,16 @@ def evaluate_gate(state: BackendState) -> GateResult:
             or "the audit report has no verified explicit primary/diagnostic binding",
         ),
         GateCheck(
+            "diagnostic_audit_execution",
+            "Diagnostic audits executed",
+            state.diagnostic_audits_executed,
+            state.diagnostic_execution_detail
+            or "the two diagnostic audits must execute successfully",
+        ),
+        GateCheck(
             "diagnostic_audits",
-            "Diagnostic audits complete",
-            state.diagnostic_audits_complete,
+            "Diagnostic audits document quality PASS",
+            state.diagnostic_audits_positive,
             state.diagnostic_detail
             or "both independent diagnostic audits must complete with PASS/PASS/ACCEPTED",
         ),
@@ -261,11 +271,27 @@ def evaluate_gate(state: BackendState) -> GateResult:
     return GateResult(checks=tuple(checks))
 
 
+def _join_details(parts: list[str] | tuple[str, ...]) -> str:
+    """Join details as complete sentences, preserving each specific reason verbatim.
+
+    Each failed check already contains a full explanation; some end with a full stop and some do
+    not.  Normalising each to a sentence keeps the exact per-check text (including
+    "Audit completed. Document quality FAIL. 2 findings.") readable in the combined reason.
+    """
+    sentences: list[str] = []
+    for part in parts:
+        text = part.strip()
+        if not text:
+            continue
+        sentences.append(text if text.endswith(".") else text + ".")
+    return " ".join(sentences)
+
+
 def gate_reason(gate: GateResult) -> str:
     """The complete, deterministic explanation of every failed gate check."""
     if gate.allowed:
         return "All checks passed."
-    return "Approval unavailable — " + "; ".join(check.detail for check in gate.failed) + "."
+    return "Approval unavailable — " + _join_details([check.detail for check in gate.failed])
 
 
 def business_status(state: BackendState, *, human_decision: str | None) -> str:
@@ -317,9 +343,9 @@ def backend_status_reason(state: BackendState) -> str:
     if state.revision_status_upper not in _ALLOWED_REVISION_STATUSES:
         parts.append(
             f"the saved revision row is marked {state.revision_status_upper or 'MISSING'}; "
-            "approval requires an accepted or audited revision (allowed statuses: "
+            "human approval requires an explicitly accepted revision (allowed statuses: "
             + ", ".join(sorted(_ALLOWED_REVISION_STATUSES))
-            + ")"
+            + "); audited is not sufficient"
         )
     if not state.audit_binding_ok:
         parts.append(
@@ -330,7 +356,12 @@ def backend_status_reason(state: BackendState) -> str:
         parts.append(
             state.audit_trail_detail or "the whole audit-trail integrity could not be verified"
         )
-    if not state.diagnostic_audits_complete:
+    if not state.diagnostic_audits_executed:
+        parts.append(
+            state.diagnostic_execution_detail
+            or "the two diagnostic audits did not execute successfully"
+        )
+    if not state.diagnostic_audits_positive:
         parts.append(
             state.diagnostic_detail
             or "both independent diagnostic audits must complete with PASS/PASS/ACCEPTED"
@@ -362,7 +393,7 @@ def backend_status_reason(state: BackendState) -> str:
             "All checks passed: audit execution PASS, document quality PASS, Candidate Acceptance "
             "ACCEPTED, no unresolved findings, no open clarifications. Awaiting human approval."
         )
-    return "Approval blocked: " + "; ".join(parts) + "."
+    return "Approval blocked: " + _join_details(parts)
 
 
 def final_status_reason(

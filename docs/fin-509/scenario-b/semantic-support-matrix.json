@@ -3,7 +3,7 @@
   "synthetic": true,
   "label": "SYNTHETIC TEST FIXTURE — SEMANTIC SUPPORT MATRIX — CITATION RELEVANCE, NOT REAL ADVICE",
   "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
-  "semantic_verification_version": "scenario-b-semantic-support-5.17A-1",
+  "semantic_verification_version": "scenario-b-semantic-support-5.18A-1",
   "grounding_formula": "compute_grounding (unchanged; existence of cited evidence only)",
   "method": "For every material claim, at least one citation in the clause must belong to the claim's supporting chunks, and every citation in the clause must be allowed support for that clause. An existing but substantively irrelevant citation id is rejected.",
   "clauses": [
@@ -52,12 +52,12 @@
         {
           "claim_id": "SB-C02-2",
           "clause_number": "2",
-          "claim": "Real customer data, production integrations, live credential use and external writes are out of scope.",
+          "claim": "Real customer data, production integrations, live credential use, any external call (including any read-only external call) and any external write are out of scope; SOWB-9 integration checks use only local synthetic data and simulation of integrations with zero external calls and zero external writes.",
           "material": true,
           "supporting_chunk_ids": [
             "SYN-COMPLIANCE-01-C1"
           ],
-          "supporting_requirement": "approved business brief"
+          "supporting_requirement": "approved business brief and CF-02 synthetic owner decision"
         },
         {
           "claim_id": "SB-C02-3",
@@ -261,13 +261,13 @@
         {
           "claim_id": "SB-C05-9",
           "clause_number": "5",
-          "claim": "A repeated reasoned rejection is permitted only where a previously registered defect was not fully fixed, the fix introduced a new material defect or regression, a material defect objectively could not have been detected in the prior review, or the fix violated a related acceptance criterion or mandatory requirement; each rejection must describe the violation and cite the applicable criterion; re-review must not introduce requirements outside agreed scope; the periods remain unchanged.",
+          "claim": "A repeated reasoned rejection is permitted only where a previously registered defect was not fully fixed, the fix introduced a new material defect or regression, a material defect objectively could not have been detected in the prior review, or the fix violated a related acceptance criterion or mandatory requirement; each rejection must describe the violation and cite the applicable criterion; re-review must not introduce requirements outside agreed scope; the periods remain unchanged; the rule applies to milestone acceptance, individual story acceptance and Final Acceptance and no narrower limitation applies.",
           "material": true,
           "supporting_chunk_ids": [
             "SYN-ACCEPTANCE-01-C1",
             "SYN-ACCEPTANCE-01-C3"
           ],
-          "supporting_requirement": "B23 synthetic owner decision"
+          "supporting_requirement": "B23 and CF-01 synthetic owner decisions"
         },
         {
           "claim_id": "SB-C05-10",
@@ -360,13 +360,13 @@
         {
           "claim_id": "SB-C07-3",
           "clause_number": "7",
-          "claim": "B7 to B9 were first applied in Revision 3 and persist; B10 to B12 were first applied in Revision 4 and persist; B13 to B18 were first applied in Revision 6 and persist; B19 to B25 are first applied in Revision 7 and persist; historical decisions and audit entries are not retroactively changed.",
+          "claim": "B7 to B9 were first applied in Revision 3 and persist; B10 to B12 were first applied in Revision 4 and persist; B13 to B18 were first applied in Revision 6 and persist; B19 to B25 were first applied in Revision 7 and persist; CF-01 and CF-02 were first applied in Revision 8 and persist; historical decisions and audit entries are not retroactively changed.",
           "material": true,
           "supporting_chunk_ids": [
             "SYN-COMMERCIAL-VARIATION-01-C4",
             "SYN-COMMERCIAL-01-C2"
           ],
-          "supporting_requirement": "B22 synthetic owner decision"
+          "supporting_requirement": "B22, CF-01 and CF-02 synthetic owner decisions"
         }
       ]
     },
@@ -714,12 +714,12 @@
     {
       "claim_id": "SB-C02-2",
       "clause_number": "2",
-      "claim": "Real customer data, production integrations, live credential use and external writes are out of scope.",
+      "claim": "Real customer data, production integrations, live credential use, any external call (including any read-only external call) and any external write are out of scope; SOWB-9 integration checks use only local synthetic data and simulation of integrations with zero external calls and zero external writes.",
       "material": true,
       "supporting_chunk_ids": [
         "SYN-COMPLIANCE-01-C1"
       ],
-      "supporting_requirement": "approved business brief"
+      "supporting_requirement": "approved business brief and CF-02 synthetic owner decision"
     },
     {
       "claim_id": "SB-C02-3",
@@ -1207,13 +1207,13 @@
     {
       "claim_id": "SB-C05-9",
       "clause_number": "5",
-      "claim": "A repeated reasoned rejection is permitted only where a previously registered defect was not fully fixed, the fix introduced a new material defect or regression, a material defect objectively could not have been detected in the prior review, or the fix violated a related acceptance criterion or mandatory requirement; each rejection must describe the violation and cite the applicable criterion; re-review must not introduce requirements outside agreed scope; the periods remain unchanged.",
+      "claim": "A repeated reasoned rejection is permitted only where a previously registered defect was not fully fixed, the fix introduced a new material defect or regression, a material defect objectively could not have been detected in the prior review, or the fix violated a related acceptance criterion or mandatory requirement; each rejection must describe the violation and cite the applicable criterion; re-review must not introduce requirements outside agreed scope; the periods remain unchanged; the rule applies to milestone acceptance, individual story acceptance and Final Acceptance and no narrower limitation applies.",
       "material": true,
       "supporting_chunk_ids": [
         "SYN-ACCEPTANCE-01-C1",
         "SYN-ACCEPTANCE-01-C3"
       ],
-      "supporting_requirement": "B23 synthetic owner decision"
+      "supporting_requirement": "B23 and CF-01 synthetic owner decisions"
     },
     {
       "claim_id": "SB-C05-10",
@@ -1239,13 +1239,13 @@
     {
       "claim_id": "SB-C07-3",
       "clause_number": "7",
-      "claim": "B7 to B9 were first applied in Revision 3 and persist; B10 to B12 were first applied in Revision 4 and persist; B13 to B18 were first applied in Revision 6 and persist; B19 to B25 are first applied in Revision 7 and persist; historical decisions and audit entries are not retroactively changed.",
+      "claim": "B7 to B9 were first applied in Revision 3 and persist; B10 to B12 were first applied in Revision 4 and persist; B13 to B18 were first applied in Revision 6 and persist; B19 to B25 were first applied in Revision 7 and persist; CF-01 and CF-02 were first applied in Revision 8 and persist; historical decisions and audit entries are not retroactively changed.",
       "material": true,
       "supporting_chunk_ids": [
         "SYN-COMMERCIAL-VARIATION-01-C4",
         "SYN-COMMERCIAL-01-C2"
       ],
-      "supporting_requirement": "B22 synthetic owner decision"
+      "supporting_requirement": "B22, CF-01 and CF-02 synthetic owner decisions"
     },
     {
       "claim_id": "SB-C10-5",

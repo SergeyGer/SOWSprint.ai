@@ -95,10 +95,10 @@ def test_b13_b18_owner_decisions_are_versioned_and_preserve_history() -> None:
     owner = _read(OWNER)
     archived = _read(ARCHIVE / "commercial-terms-v5.16A-1.json")
     old_blueprint = _read(ARCHIVE / "technical-blueprint-v1.2.0.json")
-    assert commercial["commercial_record_version"] == "5.17A-1"
-    assert commercial["previous_commercial_record_version"] == "5.16A-1"
+    assert commercial["commercial_record_version"] == "5.18A-1"
+    assert commercial["previous_commercial_record_version"] == "5.17A-1"
     assert archived["commercial_record_version"] == "5.16A-1"
-    assert blueprint["version"] == "1.3.0"
+    assert blueprint["version"] == "1.4.0"
     assert old_blueprint["version"] == "1.2.0"
     assert owner["record_version"] == "5.17A-1"
     assert owner["decision_ids"] == ["B19", "B20", "B21", "B22", "B23", "B24", "B25"]

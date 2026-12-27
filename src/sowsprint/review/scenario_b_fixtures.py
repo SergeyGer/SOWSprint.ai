@@ -37,6 +37,10 @@ from .scenario_b_rules import (
     B24_ACCEPTANCE_PACK_STATEMENT,
     B25_GDPR_EVIDENCE_STATEMENT,
     BERLIN_PUBLIC_HOLIDAY_TABLE,
+    CF01_OWNER_DECISION_RULE,
+    CF02_EXTERNAL_CALL_POLICY_STATEMENT,
+    CF_OWNER_DECISION_HISTORY,
+    CF_OWNER_DECISION_IDS,
     compute_delivery_calendar_schedule,
 )
 
@@ -44,8 +48,8 @@ SCENARIO_ID = "scenario-b-positive-complete-v1"
 SCENARIO_LABEL = "SYNTHETIC TEST FIXTURE — SCENARIO B POSITIVE / COMPLETE SELF-CONTAINED WORKFLOW"
 SYNTHETIC_MARKER = "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL"
 BLUEPRINT_ID = "SOWB-BLUEPRINT-001"
-BLUEPRINT_VERSION = "1.3.0"
-PREVIOUS_BLUEPRINT_VERSION = "1.2.0"
+BLUEPRINT_VERSION = "1.4.0"
+PREVIOUS_BLUEPRINT_VERSION = "1.3.0"
 RUN_ID = "run-scenario-b-synthetic-001"
 REVIEW_ID = RUN_ID
 AUDIT_ID = "audit-scenario-b-rev2-mock-001"
@@ -78,9 +82,9 @@ EVIDENCE_SUPPORT_ROLES = (
     "commercial_variation",
 )
 
-SEMANTIC_VERIFICATION_VERSION = "scenario-b-semantic-support-5.17A-1"
+SEMANTIC_VERIFICATION_VERSION = "scenario-b-semantic-support-5.18A-1"
 LIVE_CONFIG_ID = "SCENARIO-B-CONTROLLED-LIVE-001"
-LIVE_CONFIG_VERSION = "1.4.0"
+LIVE_CONFIG_VERSION = "1.5.0"
 LIVE_RUN_ID = "run-scenario-b-live-001"
 LIVE_SESSION_ID = "phase512b-live-001"
 LIVE_STORE_PATH = "data/scenario_b_live/runs.db"
@@ -128,7 +132,8 @@ def _business_brief() -> dict[str, Any]:
             "problem_statement": (
                 "The synthetic customer needs a deterministic, auditable positive scenario that "
                 "exercises intake, assignment, SLA tracking, controlled document generation, and "
-                "a test-only integration plan without real customer data or external writes."
+                "a test-only integration plan without real customer data or any external call "
+                "(including any read-only external call) or external write."
             ),
             "deliverables": [
                 "A fixed four-milestone delivery Blueprint with epics, stories, acceptance "
@@ -137,20 +142,27 @@ def _business_brief() -> dict[str, Any]:
                 "tracking, template versioning, and evidence-linked PDF generation.",
                 "A complete SOW dataset with agreed commercial terms, six payments, pro-rata "
                 "termination rules, a 90-day warranty, a liability cap, and German law.",
-                "A TEST ONLY Jira and Notion dry-run payload plan with validation output and "
-                "no external writes.",
+                "A TEST ONLY Jira and Notion dry-run payload plan with validation output, "
+                  +
+                "using only local synthetic data and simulation of integrations, with zero "
+                  +
+                "external calls (including any read-only external call) and zero external writes.",
                 "A deterministic audit/acceptance trail and an approval-binding expectation for "
+                  +
                 "the exact final revision.",
             ],
             "out_of_scope": [
                 "Any real customer, supplier, data subject, or personal data.",
                 "Production Jira, Notion, or identity-provider configuration.",
-                "Live LLM generation, paid provider calls, or real API writes.",
+                "Live LLM generation, paid provider calls, external calls (including any "
+                "read-only external call) or real API writes.",
                 "Real legal advice, real approvals, real signatures, or real payments.",
                 "Production availability targets beyond the synthetic test window.",
             ],
             "constraints": [
-                "Offline-only validation; no network calls.",
+                "Offline-only validation; no network calls or external calls (including no "
+                "read-only external calls); local synthetic data and simulation of integrations "
+                "only.",
                 "All confirmations must be marked as synthetic test fixtures.",
                 "The Blueprint is fixed before the workflow starts and must not drift.",
                 "Commercial totals, payment percentages, warranty, liability cap, and pro-rata "
@@ -176,7 +188,7 @@ def _business_brief() -> dict[str, Any]:
                 "The final candidate is accepted by the existing Candidate Acceptance function "
                 "after removing one specific defect.",
                 "No high or critical finding remains in the final audit.",
-                "The dry-run plan validates with zero external calls.",
+                CF02_EXTERNAL_CALL_POLICY_STATEMENT,
                 "No approval is recorded automatically; the exact-revision approval remains "
                 "pending a real human decision.",
             ],
@@ -185,8 +197,8 @@ def _business_brief() -> dict[str, Any]:
                 "The fixed Blueprint and commercial terms are synthetic baselines.",
                 "The synthetic evidence and confirmations are sufficient for the offline "
                 "demonstration only.",
-                "A later owner decision is required before any live generation or real Jira/Notion "
-                "test-environment creation.",
+                "No external call or write is authorised by this fixture; any later live use is "
+                "outside this SOW and requires separate owner authorisation.",
             ],
             "risks": [
                 "A reader could mistake a synthetic confirmation for a real approval; every "
@@ -265,15 +277,20 @@ def _business_brief() -> dict[str, Any]:
                 "priority": "Must",
                 "statement": (
                     "Provide template versioning, evidence-linked PDF generation, and a TEST ONLY "
-                    "Jira/Notion payload adapter that validates before any external write."
+                    "Jira/Notion payload adapter that uses local synthetic data and simulation "
+                    "of integrations only, with zero external calls (including read-only calls) "
+                    "and zero external writes."
                 ),
                 "acceptance_criteria": [
                     "Template versions are immutable after publication.",
                     "The generated PDF contains every supplied synthetic clause and citation.",
-                    "The integration plan validates in dry-run mode with zero external writes.",
+                    CF02_EXTERNAL_CALL_POLICY_STATEMENT,
                 ],
                 "mapped_stories": ["SOWB-7", "SOWB-8", "SOWB-9"],
-                "verification": "Story acceptance criteria, PDF consistency check, and plan preview.",
+                "verification": (
+                    "Story acceptance criteria, PDF consistency check, and plan preview with "
+                    "zero external calls (including read-only calls) and zero external writes."
+                ),
             },
             {
                 "id": "REQ-B-04",
@@ -372,7 +389,8 @@ def _blueprint_fixture() -> dict[str, Any]:
                 "A synthetic modular case-management platform for an offline positive workflow. "
                 "It demonstrates intake, assignment, SLA clocks, template versioning, "
                 "evidence-linked PDF generation, and a TEST ONLY integration plan; it uses no "
-                "real customer data and performs no live writes."
+                "real customer data and makes no external call (including any read-only external "
+                "call) or external write."
             ),
             "architecture_style": (
                 "Modular service-oriented application with event-driven workers, deployed to a "
@@ -481,7 +499,7 @@ def _blueprint_fixture() -> dict[str, Any]:
                                     "Test environment and CI baseline",
                                     "synthetic delivery lead",
                                     "a reproducible offline test environment",
-                                    "the demo can be validated without external writes",
+                                    "the demo can be validated without external calls or writes",
                                     3,
                                     "High",
                                     ["foundation", "ci"],
@@ -649,8 +667,8 @@ def _blueprint_fixture() -> dict[str, Any]:
                                     "SOWB-9",
                                     "Jira and Notion test-environment adapter",
                                     "synthetic delivery lead",
-                                    "a dry-run payload plan for TEST ONLY Jira and Notion placeholders",
-                                    "integration structure is validated without external writes",
+                                    "a dry-run payload plan for TEST ONLY Jira and Notion placeholders, using local synthetic data and simulation of integrations",
+                                    "integration structure is validated without any external call or write",
                                     8,
                                     "High",
                                     ["integration", "test-only"],
@@ -659,7 +677,8 @@ def _blueprint_fixture() -> dict[str, Any]:
                                         _criterion(
                                             "a dry-run payload plan",
                                             "it is validated in TEST ONLY mode",
-                                            "every call matches the tool schema and zero external writes occur",
+                                            "every simulated call matches the tool schema, only local synthetic data is used, and zero external calls (including any read-only external call) and zero external writes occur. "
+                                            + CF02_EXTERNAL_CALL_POLICY_STATEMENT,
                                         ),
                                         _criterion(
                                             "the adapter is asked to run live",
@@ -844,10 +863,13 @@ def _blueprint_fixture() -> dict[str, Any]:
                 B21_BUSINESS_DAY_DEFINITION
                 + " Contractual deadlines use 17:00 Europe/Berlin on the last Business Day and the "
                 "Berlin statutory public-holiday calendar.",
-                "The final revision is traceable by revision_index 6, revision_number 7 and revision_label 'Revision 7', with owner-decision application history and no retroactive changes.",
+                "The final revision is traceable by revision_index 7, revision_number 8 and revision_label 'Revision 8', with owner-decision application history and no retroactive changes.",
                 "The acceptance pack carries the B24 TEST ONLY statement: "
                 + B24_ACCEPTANCE_PACK_STATEMENT,
-                "No external Jira or Notion write occurs without separate owner authorisation and test-environment credentials.",
+                B23_REPEATED_REJECTION_RULE
+                + " This rule applies to milestone acceptance, individual story acceptance and "
+                "Final Acceptance; no narrower limitation applies.",
+                CF02_EXTERNAL_CALL_POLICY_STATEMENT,
                 "A real human approval for the exact final revision is recorded in the Workspace before any live provisioning.",
             ],
             "estimated_total_points": 0,
@@ -902,7 +924,9 @@ def _blueprint_fixture() -> dict[str, Any]:
                 ),
             },
             {
-                "version": BLUEPRINT_VERSION,
+                "version": "1.3.0",
+                "sha256": "eb1d8f063d2ec1d92d6a524b2c2a89bb29cb003ba28a165c24f7d3e064089a47",
+                "status": "superseded_baseline_preserved_in_archive",
                 "change": (
                     "Phase 5.17A B19-B25: require the B24 TEST ONLY acceptance-pack statement in "
                     "the SOWB-13 acceptance criteria; record the Berlin Business Day definition, "
@@ -913,6 +937,17 @@ def _blueprint_fixture() -> dict[str, Any]:
                     "rejection and B25 GDPR evidence decisions are commercial/document terms and "
                     "do not change the fixed Scope, four milestones, 13 stories, 73 story "
                     "points, the 16-week timeline or cost."
+                ),
+            },
+            {
+                "version": BLUEPRINT_VERSION,
+                "change": (
+                    "Phase 5.18 CF-01/CF-02: SOWB-9 now prohibits every external call, including "
+                    "any read-only external call, and every external write; it uses only local "
+                    "synthetic data and simulation of integrations. The Definition of Done "
+                    "records the zero-external-calls policy and the B23 four-ground repeated-"
+                    "rejection rule with no narrower limitation. Scope, four milestones, 13 "
+                    "stories, 73 story points, the 16-week timeline and cost are unchanged."
                 ),
             },
         ],
@@ -1488,7 +1523,7 @@ def _commercial_terms_5_16() -> dict[str, Any]:
     }
 
 
-def _commercial_terms() -> dict[str, Any]:
+def _commercial_terms_5_17() -> dict[str, Any]:
     """Phase 5.17A record: preserve 5.16A-1 content and add B19-B25."""
     commercial = _commercial_terms_5_16()
     commercial["commercial_record_version"] = "5.17A-1"
@@ -1729,6 +1764,102 @@ def _commercial_terms() -> dict[str, Any]:
     return commercial
 
 
+def _commercial_terms() -> dict[str, Any]:
+    """Phase 5.18 record: preserve 5.17A-1 content and add CF-01/CF-02."""
+    commercial = _commercial_terms_5_17()
+    commercial["commercial_record_version"] = "5.18A-1"
+    commercial["previous_commercial_record_version"] = "5.17A-1"
+    commercial["previous_commercial_record_file"] = (
+        "archive/commercial-terms-v5.17A-1.json"
+    )
+    commercial["owner_decision_record"] = "docs/fin-509/phase5.18-owner-decisions.json"
+    history = commercial.get("owner_decision_history") or {}
+    history["phase_5.18"] = "docs/fin-509/phase5.18-owner-decisions.json"
+    history["prior_decisions_preserved"] = [
+        "B7", "B8", "B9", "B10", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18",
+        "B19", "B20", "B21", "B22", "B23", "B24", "B25",
+    ]
+    history["new_decisions"] = list(CF_OWNER_DECISION_IDS)
+    commercial["owner_decision_history"] = history
+    owner = commercial["owner_decisions"]
+    owner["record_version"] = "5.18A-1"
+    owner["record_file"] = "docs/fin-509/phase5.18-owner-decisions.json"
+    owner["decision_ids"] = list(owner.get("decision_ids") or []) + list(CF_OWNER_DECISION_IDS)
+    owner["prior_decision_ids_preserved"] = [
+        "B7", "B8", "B9", "B10", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18",
+        "B19", "B20", "B21", "B22", "B23", "B24", "B25",
+    ]
+    owner["cf_decision_ids"] = list(CF_OWNER_DECISION_IDS)
+    commercial["acceptance_process"] = (
+        commercial["acceptance_process"].rstrip()
+        + " "
+        + CF02_EXTERNAL_CALL_POLICY_STATEMENT
+    )
+    commercial["final_acceptance_definition"] = (
+        commercial["final_acceptance_definition"].rstrip()
+        + " "
+        + CF02_EXTERNAL_CALL_POLICY_STATEMENT
+    )
+    traceability = commercial["revision_traceability"]
+    traceability["current_revision_index"] = 7
+    traceability["current_revision_number"] = 8
+    traceability["current_revision_label"] = "Revision 8"
+    for item in traceability.get("decision_application_history") or []:
+        item["persists_through"] = "Revision 8 and every later revision"
+    traceability["decision_application_history"].append(
+        {
+            "decision_group": "CF-01 and CF-02",
+            "first_applied_revision": "Revision 8",
+            "persists_through": "Revision 8 and every later revision",
+        }
+    )
+    commercial["repeated_rejection"]["four_grounds_only"] = True
+    commercial["external_calls_policy"] = {
+        "statement": CF02_EXTERNAL_CALL_POLICY_STATEMENT,
+        "prohibits_external_calls": True,
+        "includes_read_only_calls": True,
+        "zero_external_calls": True,
+        "zero_external_writes": True,
+        "external_access_permitted": False,
+        "local_synthetic_data_only": True,
+        "integration_simulation_only": True,
+        "applies_to": [
+            "SOWB-9",
+            "integration validation",
+            "acceptance-pack validation",
+            "dry-run plan",
+        ],
+    }
+    variation = commercial["variation_record"]
+    variation["decision_ids"] = list(variation.get("decision_ids") or []) + list(
+        CF_OWNER_DECISION_IDS
+    )
+    variation["previous_decision_ids"] = [
+        "B7", "B8", "B9", "B10", "B11", "B12", "B13", "B14", "B15", "B16", "B17", "B18",
+        "B19", "B20", "B21", "B22", "B23", "B24", "B25",
+    ]
+    variation["additional_decision_record"] = (
+        "docs/fin-509/phase5.18-owner-decisions.json"
+    )
+    variation["note"] = (
+        "Synthetic Clause 7 variation record for the offline demonstration; B10-B12 are recorded "
+        "in the Phase 5.15A owner-decision record, B13-B18 in the Phase 5.16A record, B19-B25 in "
+        "the Phase 5.17A record, and CF-01/CF-02 in the Phase 5.18 record. No real signature, "
+        "approval or legal opinion is represented."
+    )
+    commercial["commercial_change_control"] = commercial["commercial_change_control"].replace(
+        "Phase 5.15A owner decisions B10 to B12, Phase 5.16A owner decisions B13 to B18 and "
+        "Phase 5.17A owner decisions B19 to B25 are recorded in their owner-decision records "
+        "and first applied in the corresponding revisions; they are synthetic and contain no "
+        "real approval.",
+        "Phase 5.15A owner decisions B10 to B12, Phase 5.16A owner decisions B13 to B18, "
+        "Phase 5.17A owner decisions B19 to B25 and Phase 5.18 owner decisions CF-01 and "
+        "CF-02 are recorded in their owner-decision records and first applied in the "
+        "corresponding revisions; they are synthetic and contain no real approval.",
+    )
+    return commercial
+
+
 # --------------------------------------------------------------------------------------
 # Synthetic evidence sources and confirmations
 # --------------------------------------------------------------------------------------
@@ -1781,7 +1912,8 @@ def _source_specs() -> list[dict[str, Any]]:
             "chunks": {
                 "SYN-COMPLIANCE-01-C1": (
                     "The synthetic Compliance Lead checks that every output is labelled TEST ONLY, "
-                    "that audit events exist, and that no production data is used."
+                    "that audit events exist, and that no production data is used. "
+                    + CF02_EXTERNAL_CALL_POLICY_STATEMENT
                 ),
                 "SYN-COMPLIANCE-01-C2": (
                     "The synthetic compliance review uses the evidence manifest, reviews the "
@@ -1965,6 +2097,8 @@ def _source_specs() -> list[dict[str, Any]]:
                     + B23_REPEATED_REJECTION_RULE
                     + " "
                     + B21_BUSINESS_DAY_RULE
+                    + " "
+                    + CF02_EXTERNAL_CALL_POLICY_STATEMENT
                 ),
                 "SYN-ACCEPTANCE-01-C2": (
                     "Final Acceptance occurs only after M4 acceptance, including deemed "
@@ -2206,7 +2340,11 @@ def _source_specs() -> list[dict[str, Any]]:
                     "Europe/Berlin time zone; B22 records revision_index 6, revision_number 7 and "
                     "revision_label 'Revision 7'; B23 limits repeated rejection to four grounds; "
                     "B24 requires the acceptance-pack TEST ONLY statement; and B25 narrows the "
-                    "GDPR evidence statement to demonstrable controls. " + B22_OWNER_DECISION_HISTORY
+                    "GDPR evidence statement to demonstrable controls. Phase 5.18 owner decisions "
+                    "CF-01 and CF-02 are recorded in the Phase 5.18 owner-decision record and "
+                    "first applied in Revision 8: " + CF01_OWNER_DECISION_RULE + " "
+                    + CF02_EXTERNAL_CALL_POLICY_STATEMENT + " "
+                    + B22_OWNER_DECISION_HISTORY + " " + CF_OWNER_DECISION_HISTORY
                     + " The records are fabricated, are not real variations, and contain no real "
                     "signature, no real approval and no real legal opinion."
                 ),
@@ -2500,7 +2638,7 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
                 ),
             }
             if commercial.get("commercial_record_version")
-            in {"5.15A-1", "5.16A-1", "5.17A-1"}
+            in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1"}
             else {}
         ),
         **(
@@ -2520,7 +2658,7 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
                 "retention": copy.deepcopy(commercial.get("retention") or {}),
             }
             if commercial.get("commercial_record_version")
-            in {"5.16A-1", "5.17A-1"}
+            in {"5.16A-1", "5.17A-1", "5.18A-1"}
             else {}
         ),
         **(
@@ -2541,7 +2679,16 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
                 ),
                 "gdpr_evidence": copy.deepcopy(commercial.get("gdpr_evidence") or {}),
             }
-            if commercial.get("commercial_record_version") == "5.17A-1"
+            if commercial.get("commercial_record_version") in {"5.17A-1", "5.18A-1"}
+            else {}
+        ),
+        **(
+            {
+                "external_calls_policy": copy.deepcopy(
+                    commercial.get("external_calls_policy") or {}
+                ),
+            }
+            if commercial.get("commercial_record_version") == "5.18A-1"
             else {}
         ),
         "maximum_aggregate_earned_usd": commercial["termination_reconciliation"][
@@ -2595,7 +2742,8 @@ def _sow_clauses() -> list[dict[str, Any]]:
                 "tracking, template-versioned document automation, evidence-linked PDF output, "
                 "and TEST ONLY Jira and Notion payload planning. The delivery backlog in "
                 "Schedule 1 is the fixed baseline. Real customer data, production integrations, "
-                "live credential use, and any external write are out of scope."
+                "live credential use, any external call (including any read-only external call) "
+                "and any external write are out of scope. " + CF02_EXTERNAL_CALL_POLICY_STATEMENT
             ),
             "citations": ["SYN-GOVERNANCE-01-C1", "SYN-COMPLIANCE-01-C1"],
             "jurisdiction_tags": ["EU"],
@@ -3077,7 +3225,10 @@ def _sow_document(
                 "GDPR and German Works Council items are simulated for the offline demo and are "
                 "not legal advice or real approvals."
             ),
-            ("No real customer data, production credential, or external write is used."),
+            (
+                "No real customer data, production credential, external call (including any "
+                "read-only call) or external write is used."
+            ),
             (
                 "All confirmations, including DPO, Compliance Lead, works council, liability cap, "
                 "and legal review, are synthetic test fixtures."
@@ -3118,8 +3269,9 @@ def _sow_document(
                 "review are synthetic fixtures only."
             ),
             (
-                "Jira and Notion payloads target a TEST ONLY environment; no live credentials "
-                "or external writes are authorised."
+                "Jira and Notion payloads target a TEST ONLY environment; no live credentials, "
+                "no external call (including any read-only external call) and no external write "
+                "are authorised. " + CF02_EXTERNAL_CALL_POLICY_STATEMENT
             ),
             (
                 "Synthetic owner commercial decisions B7 to B9 are recorded as a synthetic written "
@@ -3261,14 +3413,17 @@ def _notion_markdown(
             "## Compliance and confirmation status",
             "",
             "- All DPO, Compliance Lead, Works Council, liability-cap, and legal-review confirmations are SYNTHETIC TEST FIXTURES.",
-            "- No real legal opinion, real approval, real customer, or real external write is represented.",
+            "- No real legal opinion, real approval, real customer, or real external call or write is represented.",
             "- A real human approval for the exact Workspace revision is still required before any controlled live run.",
+            "- " + CF02_EXTERNAL_CALL_POLICY_STATEMENT,
             "",
             "## Test-environment guardrails",
             "",
             "- Environment: TEST ONLY",
             "- Dry-run: true",
+            "- External calls (including read-only calls): none",
             "- External writes: none",
+            "- Integration mode: local synthetic data and simulation of integrations only",
         ]
     )
 
@@ -3375,7 +3530,9 @@ def _test_plan(
     plan_payload = {
         "summary": (
             "TEST ONLY dry-run plan for Scenario B: 1 Jira project, 4 epics, 13 stories, "
-            "1 Notion page. No external calls."
+            "1 Notion page. Zero external calls (including any read-only external call) and "
+            "zero external writes; local synthetic data and simulation of integrations only. "
+            + CF02_EXTERNAL_CALL_POLICY_STATEMENT
         ),
         "calls": calls,
     }
@@ -3384,13 +3541,18 @@ def _test_plan(
         "scenario_id": SCENARIO_ID,
         "synthetic": True,
         "label": (
-            "SYNTHETIC TEST FIXTURE — JIRA/NOTION TEST-ENVIRONMENT DRY-RUN PLAN — NO REAL WRITES"
+            "SYNTHETIC TEST FIXTURE — JIRA/NOTION TEST-ENVIRONMENT DRY-RUN PLAN — "
+            "NO EXTERNAL CALLS OR WRITES"
         ),
         "synthetic_marker": SYNTHETIC_MARKER,
         "environment": "TEST_ONLY",
         "dry_run": True,
         "live_execution_allowed": False,
         "external_calls_executed": 0,
+        "external_read_calls_executed": 0,
+        "external_writes_executed": 0,
+        "integration_mode": "local_synthetic_data_and_simulation",
+        "external_calls_policy": CF02_EXTERNAL_CALL_POLICY_STATEMENT,
         "owner_authorisation_required": True,
         "destinations": ["jira", "notion"],
         "target": {
@@ -3406,7 +3568,10 @@ def _test_plan(
                 "note": "Placeholder only; no real Notion page exists for this fixture.",
             },
             "credentials_used": False,
-            "note": "No network call, credential, or external write is part of this fixture.",
+            "note": (
+                "No network call, external call (including read-only), credential, or external "
+                "write is part of this fixture. " + CF02_EXTERNAL_CALL_POLICY_STATEMENT
+            ),
         },
         "project_start_date": PROJECT_START.isoformat(),
         "schedule_basis": (
@@ -3424,8 +3589,9 @@ def _test_plan(
         "dry_run_guardrails": {
             "schema": "ToolCallPlan (sowsprint.tools.planner)",
             "execution": "preview only; ToolExecutor.execute is not called",
-            "network": "forbidden; TEST_ONLY .invalid placeholders only",
-            "live_switch": "requires a later owner decision, test credentials, and a separate dry-run-to-live review",
+            "network": "forbidden; no external call of any kind, including any read-only external call; TEST_ONLY .invalid placeholders only",
+            "external_calls_policy": CF02_EXTERNAL_CALL_POLICY_STATEMENT,
+            "live_switch": "not available in this fixture; any future live use is outside this SOW and requires separate owner authorisation, test credentials and a separate review",
         },
         "plan": plan_payload,
     }
@@ -3481,9 +3647,9 @@ def _semantic_support_matrix() -> dict[str, Any]:
         _semantic_claim(
             "SB-C02-2",
             "2",
-            "Real customer data, production integrations, live credential use and external writes are out of scope.",
+            "Real customer data, production integrations, live credential use, any external call (including any read-only external call) and any external write are out of scope; SOWB-9 integration checks use only local synthetic data and simulation of integrations with zero external calls and zero external writes.",
             ["SYN-COMPLIANCE-01-C1"],
-            "approved business brief",
+            "approved business brief and CF-02 synthetic owner decision",
         ),
         _semantic_claim(
             "SB-C02-3",
@@ -3820,9 +3986,9 @@ def _semantic_support_matrix() -> dict[str, Any]:
         _semantic_claim(
             "SB-C05-9",
             "5",
-            "A repeated reasoned rejection is permitted only where a previously registered defect was not fully fixed, the fix introduced a new material defect or regression, a material defect objectively could not have been detected in the prior review, or the fix violated a related acceptance criterion or mandatory requirement; each rejection must describe the violation and cite the applicable criterion; re-review must not introduce requirements outside agreed scope; the periods remain unchanged.",
+            "A repeated reasoned rejection is permitted only where a previously registered defect was not fully fixed, the fix introduced a new material defect or regression, a material defect objectively could not have been detected in the prior review, or the fix violated a related acceptance criterion or mandatory requirement; each rejection must describe the violation and cite the applicable criterion; re-review must not introduce requirements outside agreed scope; the periods remain unchanged; the rule applies to milestone acceptance, individual story acceptance and Final Acceptance and no narrower limitation applies.",
             ["SYN-ACCEPTANCE-01-C1", "SYN-ACCEPTANCE-01-C3"],
-            "B23 synthetic owner decision",
+            "B23 and CF-01 synthetic owner decisions",
         ),
         _semantic_claim(
             "SB-C05-10",
@@ -3841,9 +4007,9 @@ def _semantic_support_matrix() -> dict[str, Any]:
         _semantic_claim(
             "SB-C07-3",
             "7",
-            "B7 to B9 were first applied in Revision 3 and persist; B10 to B12 were first applied in Revision 4 and persist; B13 to B18 were first applied in Revision 6 and persist; B19 to B25 are first applied in Revision 7 and persist; historical decisions and audit entries are not retroactively changed.",
+            "B7 to B9 were first applied in Revision 3 and persist; B10 to B12 were first applied in Revision 4 and persist; B13 to B18 were first applied in Revision 6 and persist; B19 to B25 were first applied in Revision 7 and persist; CF-01 and CF-02 were first applied in Revision 8 and persist; historical decisions and audit entries are not retroactively changed.",
             ["SYN-COMMERCIAL-VARIATION-01-C4", "SYN-COMMERCIAL-01-C2"],
-            "B22 synthetic owner decision",
+            "B22, CF-01 and CF-02 synthetic owner decisions",
         ),
         _semantic_claim(
             "SB-C10-5",
@@ -3893,18 +4059,20 @@ def _live_config(
 ) -> dict[str, Any]:
     """Separate controlled-live configuration; offline fixtures remain offline-only.
 
-    The live configuration permits real model generation and a real Critic audit, keeps the
-    synthetic data and TEST ONLY guards, and forbids external Jira/Notion writes. The offline
-    mock audit is explicitly not accepted as live evidence.
+    The live configuration permits real model generation and a real Critic audit for the
+    separately authorised run, keeps the synthetic data and TEST ONLY guards, and forbids every
+    external call (including read-only calls) and every external write. The offline mock audit
+    is explicitly not accepted as live evidence.
     """
     return {
         "scenario_id": SCENARIO_ID,
         "live_config_id": LIVE_CONFIG_ID,
         "live_config_version": LIVE_CONFIG_VERSION,
+        "previous_live_config_version": "1.4.0",
         "synthetic": True,
         "label": (
             "SYNTHETIC TEST FIXTURE — SCENARIO B CONTROLLED-LIVE CONFIGURATION — TEST ONLY, "
-            "NO EXTERNAL WRITES"
+            "ZERO EXTERNAL CALLS (INCLUDING READ-ONLY) OR WRITES"
         ),
         "synthetic_marker": SYNTHETIC_MARKER,
         "execution_mode": "controlled_live",
@@ -3914,6 +4082,8 @@ def _live_config(
             "allows_live_generation": False,
             "allows_real_critic_audit": False,
             "allows_network": False,
+            "allows_external_calls": False,
+            "allows_read_only_external_calls": False,
             "mock_audit_is_valid_live_evidence": False,
             "note": (
                 "The offline SOW parent/candidate, expected trail, mock audit and approval "
@@ -3928,6 +4098,8 @@ def _live_config(
             "prior_total_spent_usd": PRIOR_TOTAL_SPENT_USD,
             "overall_remaining_usd": OVERALL_REMAINING_USD,
             "dry_run_integrations": True,
+            "external_calls": 0,
+            "external_read_calls": 0,
             "external_writes": 0,
             "publication": "not_allowed",
             "provisioning": "not_allowed",
@@ -3961,7 +4133,11 @@ def _live_config(
                 "model": "claude-sonnet-5-5",
                 "provider": "anthropic",
                 "execution": "deterministic_fixed_test_plan",
-                "note": "The TEST ONLY Jira/Notion plan is fixed and dry-run only; no external write.",
+                "note": (
+                    "The TEST ONLY Jira/Notion plan is fixed and dry-run only; no external call "
+                    "(including any read-only call) and no external write. "
+                    + CF02_EXTERNAL_CALL_POLICY_STATEMENT
+                ),
             },
             "critic": {
                 "model": "gpt-6.1-terra",
@@ -3998,6 +4174,7 @@ def _live_config(
                 for clause in _sow_clauses()
             ],
         },
+        "external_calls_policy": commercial.get("external_calls_policy") or {},
         "generation_rules": {
             "independent_of_reference_sow": True,
             "reference_sow_is_not_required_answer": True,
@@ -4057,6 +4234,8 @@ def _live_config(
             "targeted_repairs_only": True,
         },
         "guards": {
+            "external_calls": 0,
+            "external_read_calls": 0,
             "external_jira_notion_writes": 0,
             "credentials_in_fixtures": False,
             "mock_audit_not_accepted": True,
@@ -4076,6 +4255,9 @@ def _live_config(
             "environment": "TEST_ONLY",
             "dry_run": True,
             "live_execution_allowed": False,
+            "integration_mode": "local_synthetic_data_and_simulation",
+            "external_calls_executed": 0,
+            "external_writes_executed": 0,
             "planned_calls": 19,
             "planned_counts": {
                 "jira_projects": 1,

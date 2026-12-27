@@ -6,7 +6,7 @@ This is a fabricated offline test fixture. It records no advice from a real prof
 
 ## SYN-COMPLIANCE-01-C1
 
-The synthetic Compliance Lead checks that every output is labelled TEST ONLY, that audit events exist, and that no production data is used.
+The synthetic Compliance Lead checks that every output is labelled TEST ONLY, that audit events exist, and that no production data is used. Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.
 
 ## SYN-COMPLIANCE-01-C2
 

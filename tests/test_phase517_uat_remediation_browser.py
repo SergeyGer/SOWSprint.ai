@@ -26,7 +26,9 @@ VIEWPORTS = [
     pytest.param({"width": 1440, "height": 1000}, id="desktop"),
     pytest.param({"width": 390, "height": 844}, id="mobile"),
 ]
-HEADLINE = "Revision 6. Approval blocked. 5 open questions and 5 findings."
+# Phase 5.17F: the first-screen counter is the unique consolidated finding count (7 across the
+# primary and two diagnostics of the frozen Revision 6 fixture), not the primary-only 5.
+HEADLINE = "Revision 6. Awaiting clarification. Approval blocked. 5 open questions and 7 unique findings."
 
 
 def _helpers():

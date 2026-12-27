@@ -1,0 +1,1227 @@
+{
+  "budget_file_hashes": {
+    "docs/fin-509/phase5.10-budget.json": "28a2a0aa6a8d43e1a50fd106a025e2984c61173bc39e669f5f95ba6e971242f0",
+    "docs/fin-509/phase5.11-budget.json": "29a446401d6c73d834399a90f7448275f6c8276fb5779c9879e52e0158a78da0",
+    "docs/fin-509/phase5.12b-budget.json": "c53f6ce487fd5e884fe78fee374ea9d36245fe6e484921e4a629452e20d4a179",
+    "docs/fin-509/phase5.13c-budget.json": "fe52ae5326c70447d7a663feb2d474591dbaf9fca0f7c4538289f740189f5678",
+    "docs/fin-509/phase5.14-budget.json": "612c7f6eb798bc066c168dbf81f5c95a84f2eb90eae6ab4d2c807285a7beb6cd",
+    "docs/fin-509/phase5.15-budget.json": "0b2f19f0e1949a5dc099fc9cd75bb8badaa967f40025be764f49eb5a0f9c7a25",
+    "docs/fin-509/phase5.16-budget.json": "cb174d90ce557814309043456cf2715972908b4b5baac920548c45a1d9653074",
+    "docs/fin-509/phase5.17-budget.json": "8430aaad8369a72fba621d2d528e5470e0732a0337b7c6a25f408624c529879c"
+  },
+  "checks": {
+    "historical_revisions_1_to_7_note": "Live runs.db revisions 1-7 and audit entries 0001-0020 are to remain unchanged.",
+    "latest_scenario_b_audit_entry": "0020-audit-0f797511301e994b",
+    "scenario_b_audit_entry_count": 20
+  },
+  "generated_at_utc": "2026-12-27T19:02:40.932002+00:00",
+  "git_head": "80711985f2dcb671bc97d06492542ffd61ba9006",
+  "phase": "5.18",
+  "prior_docs_tree": [
+    {
+      "path": "docs/fin-509/attempt-1-revision-1.json",
+      "sha256_or_tree": "f68d252a98f8ea3a7da1b24df1de0ebb8f6fbbe60b7c5512b5f51dfa90d40b35"
+    },
+    {
+      "path": "docs/fin-509/attempt-2-revision-1.json",
+      "sha256_or_tree": "03439e5de30b7d9488b71f889d7deea6718a1b069ed7be14a6cd82f70579e028"
+    },
+    {
+      "path": "docs/fin-509/attempt-2-revision-2.json",
+      "sha256_or_tree": "49a4d2a4453bf4c2f07c4f3f5b1575f9a4bcd64bae8dfad1744246db78d2cba8"
+    },
+    {
+      "path": "docs/fin-509/cost-ledger-finding.md",
+      "sha256_or_tree": "5da59f98554408a323e96c3f130844cd0b8d9275989f688d4c25aa020781b47d"
+    },
+    {
+      "path": "docs/fin-509/live-audit-diagnosis.md",
+      "sha256_or_tree": "94657f2a776e0a4ce288b32a6aff60d8a69bc1841e27af119362bb3ad7a04d35"
+    },
+    {
+      "path": "docs/fin-509/phase3-comparison-report.md",
+      "sha256_or_tree": "ded61328ba431cb0a7ad6851bc264247d5fa48b6d5d24cad25df0e67f3e9410f"
+    },
+    {
+      "path": "docs/fin-509/phase3-run-a.json",
+      "sha256_or_tree": "2b5cb1f8fc4edbd5c3611aa83d75bd128ab61d0f76d2af55a7c100d6fbf42506"
+    },
+    {
+      "path": "docs/fin-509/phase3-run-b.json",
+      "sha256_or_tree": "669984fd5db7fe0d8b8809de00749a86a73390d119ab1fba6f6fd48e7b8d85c6"
+    },
+    {
+      "path": "docs/fin-509/phase4-comparison-report.md",
+      "sha256_or_tree": "ab250b0c8dc4468e95f3e967c439e01826891417830c096fd2e60c15fc964fd1"
+    },
+    {
+      "path": "docs/fin-509/phase4-readiness.md",
+      "sha256_or_tree": "e8ddd7a1404b8afdfdaafac3d200211cb67235fa5e38fce38782376a61d94f37"
+    },
+    {
+      "path": "docs/fin-509/phase4-run-b-diagnosis.md",
+      "sha256_or_tree": "c77c2aeac8e1d1e1276bbc31ff61c47ca579fda19a4f14fc6ae5edae03d12643"
+    },
+    {
+      "path": "docs/fin-509/phase4-run-c.json",
+      "sha256_or_tree": "87528e89804648b390d598d3b6f6801c926e3fb5b094648e89fe35b0047d8e9c"
+    },
+    {
+      "path": "docs/fin-509/phase4-run-d.json",
+      "sha256_or_tree": "d2a8bfa53f955fa9f69adba51d54269b5f8b4760620ee31c579561834c1ff0d6"
+    },
+    {
+      "path": "docs/fin-509/phase5-readiness-report.md",
+      "sha256_or_tree": "beb08abc087fd866b0d5b3bd209d99f05d6a13f66885803282447fc693e6e7a4"
+    },
+    {
+      "path": "docs/fin-509/phase5-replay-readiness.md",
+      "sha256_or_tree": "760a0334977cd9371c025c7a0f67e70bc5daaa79e1fc5bcbf48c0d68de4ec022"
+    },
+    {
+      "path": "docs/fin-509/phase5-run-cd-findings-analysis.md",
+      "sha256_or_tree": "f117d6cf670aaeb6007d796fff26f8f934129168110b569c900061593bf72646"
+    },
+    {
+      "path": "docs/fin-509/phase5.1-clarification-demo.md",
+      "sha256_or_tree": "d2a42f9396e23dd97a27cd9d762d437e11456be3bdfe8b1c5db8dee70c029f06"
+    },
+    {
+      "path": "docs/fin-509/phase5.1-owner-action-checklist.md",
+      "sha256_or_tree": "bc671c3159c4cd7c8d2e4d76de410087d915be9f9252e09dbd1920aef85d6251"
+    },
+    {
+      "path": "docs/fin-509/phase5.1-readiness-report.md",
+      "sha256_or_tree": "519205dfc12c9dc3452f658e934b8193c43382c42220059a31143f24915fdf8b"
+    },
+    {
+      "path": "docs/fin-509/phase5.1-run-cd-recount.md",
+      "sha256_or_tree": "500e69e1ce2ab49b49666a3b896b7f0f9bd21f8adf34f789f370afe33e66af86"
+    },
+    {
+      "path": "docs/fin-509/phase5.10-audit-input-files.json",
+      "sha256_or_tree": "594abc87f6189f86aa8746cc782feb647b382ed9c11ae15f4e8cc0fe63eca247"
+    },
+    {
+      "path": "docs/fin-509/phase5.10-audit-report.md",
+      "sha256_or_tree": "62a956a2513ae3034f7bad5ecd42aa31d8c065d14bcd62bcf3e13ff5f58b7792"
+    },
+    {
+      "path": "docs/fin-509/phase5.10-audit-result.json",
+      "sha256_or_tree": "6eaabca3c9e263b03eb18c2500bc645707cd870a9cdba6d52ba29d8d7d1778bc"
+    },
+    {
+      "path": "docs/fin-509/phase5.10-budget.json",
+      "sha256_or_tree": "28a2a0aa6a8d43e1a50fd106a025e2984c61173bc39e669f5f95ba6e971242f0"
+    },
+    {
+      "path": "docs/fin-509/phase5.10-evidence-block.txt",
+      "sha256_or_tree": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91"
+    },
+    {
+      "path": "docs/fin-509/phase5.10-evidence-provenance.json",
+      "sha256_or_tree": "06182cab33428b7d3b6707c669f15e5fa39092b6efba3b2b8e6b959c7fda97f9"
+    },
+    {
+      "path": "docs/fin-509/phase5.10-final-state.json",
+      "sha256_or_tree": "d444b654c0388e9ee983860eaec06b10d7d4cae7073d6e8303e9fa1e26df711c"
+    },
+    {
+      "path": "docs/fin-509/phase5.10-pre-audit-estimate.json",
+      "sha256_or_tree": "dce86ee77ec4706ea633a5077c1fe4a84695f34e46f75c7f4f3f3c30930a5668"
+    },
+    {
+      "path": "docs/fin-509/phase5.10-revision-5-audited-input.json",
+      "sha256_or_tree": "70d8dfa5bbb7aa48cf7890ca30f0e9d22fe81b73a9fe7455cb4c034d3eb182c2"
+    },
+    {
+      "path": "docs/fin-509/phase5.10-revision-5-audited-input.pdf",
+      "sha256_or_tree": "8388d1e661828cf29e1c858bc1d9b9eb8f499ba57ed2034c3db21182515fa656"
+    },
+    {
+      "path": "docs/fin-509/phase5.10-revision-5-evidence-diff.md",
+      "sha256_or_tree": "9d29f6972b0a27902bd33defec8442d061614af286f1cdf3e20c9ea55c575484"
+    },
+    {
+      "path": "docs/fin-509/phase5.10-revision-5-final.pdf",
+      "sha256_or_tree": "b069b8f31fd33a12aa2f31ce703ff48092d0c4bad72e56088e2a6392769188b2"
+    },
+    {
+      "path": "docs/fin-509/phase5.10-source-verification.json",
+      "sha256_or_tree": "cf39d355cc6015934851c4574ca9fbc7eb51218c3595a79fd2d190c6abcd0ce6"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-audit-input-files.json",
+      "sha256_or_tree": "66d5b0ea91d9d44dcf831106407066ce92c4c5cae3e850b9964f33461eb277cb"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-audit-lineage.json",
+      "sha256_or_tree": "ee981950c296f5d9526ca96335e6377ab85264a86dd20f29a49e61fc772288ac"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-audit-result-2.json",
+      "sha256_or_tree": "dc782d9ef57a330f3f820ecf163f5edec997ec9a3db75db5dfc3a492f4568612"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-audit-result.json",
+      "sha256_or_tree": "35688de1fd6396e69bc9cd20241503a32044bddb8ab665a448dc6b38f05e7156"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-audit2-input-files.json",
+      "sha256_or_tree": "66d5b0ea91d9d44dcf831106407066ce92c4c5cae3e850b9964f33461eb277cb"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-blueprint.json",
+      "sha256_or_tree": "eaaaa5e8d3a231589090e10e854c03b0a3f8ee5aba7aac69066d680210ab02b9"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-budget.json",
+      "sha256_or_tree": "29a446401d6c73d834399a90f7448275f6c8276fb5779c9879e52e0158a78da0"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-evidence-block.txt",
+      "sha256_or_tree": "0d11ef1c340c3e065c0e780a644d4e045b932390112c0debb9f00442ada57c91"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-final-state.json",
+      "sha256_or_tree": "2aeacfbfbf1fdbd75b1476ef8dd039042500709f70233d85d46ab89fcdddaffc"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-owner-decisions.json",
+      "sha256_or_tree": "0271a9a822d01517a7a6431fe6760dd9cf0d8ad7bc3d3652f6dcb20c18e10c27"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-owner-decisions.md",
+      "sha256_or_tree": "d41b19842afd85f7b7b03b19c19ca4647fcaddb0826cce92a01114feb0b1620a"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-pre-audit-estimate.json",
+      "sha256_or_tree": "66174592ce020c1621173271f5d66452698ec52471624277f48031d622424445"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-report.md",
+      "sha256_or_tree": "b8bb90d1278629d25b6468acc267528c541898dae6b5751ee3204b4997da5564"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-revision-6-audit2-input.json",
+      "sha256_or_tree": "55ec15e277b0b9bf933a2641b8e92f5895b919ed0bbfdedbf1db2ace2b33635b"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-revision-6-audit2-input.pdf",
+      "sha256_or_tree": "8957ba19d9a94984ccf011e4b4160334d4e7ef0348f27bf4c486e13d145181c6"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-revision-6-audited-input.json",
+      "sha256_or_tree": "55ec15e277b0b9bf933a2641b8e92f5895b919ed0bbfdedbf1db2ace2b33635b"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-revision-6-audited-input.pdf",
+      "sha256_or_tree": "8957ba19d9a94984ccf011e4b4160334d4e7ef0348f27bf4c486e13d145181c6"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-revision-6-diff.md",
+      "sha256_or_tree": "adf32628d589a4e70a8c67e79d4f320c877a77d614e644894e04008785e40062"
+    },
+    {
+      "path": "docs/fin-509/phase5.11-revision-6-final.pdf",
+      "sha256_or_tree": "3bdf96fd70efe2cd78d2ef4e01a6d9b39e97fa6037c6e4fad2ebcc0c7975dc98"
+    },
+    {
+      "path": "docs/fin-509/phase5.12a-artifact-hashes.json",
+      "sha256_or_tree": "e28f7bfc771deb65df4f0fa703e09817ecf6f0e3195a160cd8fe927dffadc96b"
+    },
+    {
+      "path": "docs/fin-509/phase5.12a-blueprint-v1.2.json",
+      "sha256_or_tree": "291d609faca8921af9c0937d76745a10394e50d1a019196c306f0e5c7434daed"
+    },
+    {
+      "path": "docs/fin-509/phase5.12a-commercial-integrity.json",
+      "sha256_or_tree": "3c46ab5db64a628da5adfb5b03ca0917a4d846cfdb7cbf8bf642a8acaf881479"
+    },
+    {
+      "path": "docs/fin-509/phase5.12a-final-state.json",
+      "sha256_or_tree": "9bbd10a6f219e21a2c8c1fe90e8b56667af3d3dea428ff17720c91649bf3f847"
+    },
+    {
+      "path": "docs/fin-509/phase5.12a-findings-matrix.md",
+      "sha256_or_tree": "35a202b4ffc30fa66c340dc876640a45c364d4dea548ed572e3ea0c1bfc230c7"
+    },
+    {
+      "path": "docs/fin-509/phase5.12a-owner-decisions.json",
+      "sha256_or_tree": "5cc0c40416854eb527c1cde04ff7064c2c7b89aabe27c1543c53bacf0f2ae452"
+    },
+    {
+      "path": "docs/fin-509/phase5.12a-owner-decisions.md",
+      "sha256_or_tree": "844c95c618c22e8503d6ed06e2d55a45c64db78802d25204d927b93241ef41fc"
+    },
+    {
+      "path": "docs/fin-509/phase5.12a-regression-results.json",
+      "sha256_or_tree": "082238391be518c2f3786dca950a7084845c3d379450b65d461d3374a1b02d3e"
+    },
+    {
+      "path": "docs/fin-509/phase5.12a-report.md",
+      "sha256_or_tree": "a027bb8ea17e62f89429a7c9fab91fb1095148857535ae38c6cb690c15914d71"
+    },
+    {
+      "path": "docs/fin-509/phase5.12a-revision-7-candidate.json",
+      "sha256_or_tree": "32274c9fdefe174953cb6bf44f3620515f1d39a6369c27146f83711e42756e92"
+    },
+    {
+      "path": "docs/fin-509/phase5.12a-revision-7-candidate.pdf",
+      "sha256_or_tree": "d172a58a3a03c9ac8ef363a5f3f5354afacce74c95353a7569e32a5fbc4a1acd"
+    },
+    {
+      "path": "docs/fin-509/phase5.12a-revision-7-diff.md",
+      "sha256_or_tree": "22a0c3268bc4d97c37abc43cb1731421282a69905ffb62f7ea77334fda20097c"
+    },
+    {
+      "path": "docs/fin-509/phase5.12b-audit-correction-001.json",
+      "sha256_or_tree": "1ed788cbf98a426ab52757a71d932a3f79b14f359fe1e8a05f47b50ab2b5e5e7"
+    },
+    {
+      "path": "docs/fin-509/phase5.12b-budget.json",
+      "sha256_or_tree": "c53f6ce487fd5e884fe78fee374ea9d36245fe6e484921e4a629452e20d4a179"
+    },
+    {
+      "path": "docs/fin-509/phase5.12b-clarification-answers.json",
+      "sha256_or_tree": "403eccb42e11781ac80651a44b4493013d6a300b4bcdeb00952a22076b2a994b"
+    },
+    {
+      "path": "docs/fin-509/phase5.12b-continuation-1-preflight.json",
+      "sha256_or_tree": "86e67ed79e2c1a469e50a2e6a0af25296ee99703be9fed2081f989c125934c71"
+    },
+    {
+      "path": "docs/fin-509/phase5.12b-live-result.json",
+      "sha256_or_tree": "3847d3188e65e1dd3d2ab541fe0e7242cf2333999392488545170a6ff22db787"
+    },
+    {
+      "path": "docs/fin-509/phase5.12b-preflight.json",
+      "sha256_or_tree": "973fea58700e7b4087345663adaeab2fcfd3404cd5a7a65108a452da0ab2bcef"
+    },
+    {
+      "path": "docs/fin-509/phase5.12b-rejected-candidate.pdf",
+      "sha256_or_tree": "98dd5d462dc300b822c238f7cd30a09e402f84472f837898b6845a01b4b18d02"
+    },
+    {
+      "path": "docs/fin-509/phase5.12b-report.md",
+      "sha256_or_tree": "1a2b5025898d6d4b4ae7a280eb1de1e97b34b1b047293abf2f5ff934b92aba2b"
+    },
+    {
+      "path": "docs/fin-509/phase5.13-report.md",
+      "sha256_or_tree": "5b70c97a205f7c51304e051735779ea4e26223d4c36fc9f4af2e66ffead34409"
+    },
+    {
+      "path": "docs/fin-509/phase5.13a-owner-decisions.json",
+      "sha256_or_tree": "afb4fc26ac04bb8bbbe3c4b8f4c8aa60776c38f9633ff571b3c23a7e88066469"
+    },
+    {
+      "path": "docs/fin-509/phase5.13a-owner-decisions.md",
+      "sha256_or_tree": "55d0f8f745e83825bc3eee54263c9285955fcd0c73cec707e056ace68e9c12d3"
+    },
+    {
+      "path": "docs/fin-509/phase5.13a-revision-3-candidate.json",
+      "sha256_or_tree": "6ed02ae1d0357ae7cbf5e56f65374d7592610dcc3d1f5591c7992e307cbb4940"
+    },
+    {
+      "path": "docs/fin-509/phase5.13ab-report.md",
+      "sha256_or_tree": "eec40610e615fb1cba60bb97b63e18ffc62281fbadb5cc8514f6c54aca1f9a4c"
+    },
+    {
+      "path": "docs/fin-509/phase5.13b-rules-recompute.json",
+      "sha256_or_tree": "ae1afb2469d51bfa27d1f9d4b0cf353ed52fa6ee34883d79063d82bc2fc3e427"
+    },
+    {
+      "path": "docs/fin-509/phase5.13c-audit-call.json",
+      "sha256_or_tree": "6c79f4ee521c450b99b7802e87da0c5468417577a6915daa1360ffc6824db1b5"
+    },
+    {
+      "path": "docs/fin-509/phase5.13c-budget.json",
+      "sha256_or_tree": "fe52ae5326c70447d7a663feb2d474591dbaf9fca0f7c4538289f740189f5678"
+    },
+    {
+      "path": "docs/fin-509/phase5.13c-final-verification.json",
+      "sha256_or_tree": "23188eee1fc336133934519120a2ecd395ebe35b7bc0253bcf1081413ff07981"
+    },
+    {
+      "path": "docs/fin-509/phase5.13c-input-freeze.json",
+      "sha256_or_tree": "4344985f80294fa6661c8682fedec24de71cda0cf670aee63d000a037ea2dd45"
+    },
+    {
+      "path": "docs/fin-509/phase5.13c-live-result.json",
+      "sha256_or_tree": "3c4de904e8d18cbd8e08de08d3a847fe4c867be176139d503f58a66f61659a74"
+    },
+    {
+      "path": "docs/fin-509/phase5.13c-preflight.json",
+      "sha256_or_tree": "04c4ef7069a340ef955c1751afdb5f561a5c60dc71169a8fbd3b4a4825559806"
+    },
+    {
+      "path": "docs/fin-509/phase5.13c-protected-baseline.json",
+      "sha256_or_tree": "9ecb46c5523acac88e7ecfa549ff722da4366018466c7f8a4498928b2df869f3"
+    },
+    {
+      "path": "docs/fin-509/phase5.13c-rejected-candidate.pdf",
+      "sha256_or_tree": "8b4c55b6e9e26fb6c0cdd66612a59a83f67fad90ce22e82eb3f41bf8ccfaa925"
+    },
+    {
+      "path": "docs/fin-509/phase5.13c-revision-3-input.pdf",
+      "sha256_or_tree": "1d2493c13fa332bf98b5adc95714bad96df8b390f0bee09dcb9a3020708d2d06"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-audit-call.json",
+      "sha256_or_tree": "c954850b4c6e5ad55a4dbb8bfa338963edf26d153ddea60a21058f2756ed5b93"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-audit-report.json",
+      "sha256_or_tree": "63dfd076e7eb8c1cf8006f605565c738c29f8b1cdf0ed748636bd958fccf77fb"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-budget.json",
+      "sha256_or_tree": "612c7f6eb798bc066c168dbf81f5c95a84f2eb90eae6ab4d2c807285a7beb6cd"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-full-suite-proof.json",
+      "sha256_or_tree": "e966b0284ae798142a28c4b876ebc67e0f2acd68f0e012e51d417894a0a250b1"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-full-suite.log",
+      "sha256_or_tree": "e1777631f5c6490f8fec95b51b5c40f604413136c284b4810feae908ef34a508"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-full-suite.txt",
+      "sha256_or_tree": "e1777631f5c6490f8fec95b51b5c40f604413136c284b4810feae908ef34a508"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-input-freeze.json",
+      "sha256_or_tree": "1c91666760eb0695fc97c5df6ad81afcc6b71bdd807d3988d7f1c0465e2b6b2c"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-jira-notion-plan-status.json",
+      "sha256_or_tree": "f0ac862bc126e86d12ccceb50561c57591a429834817fbc16c48a7a7b979a967"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-live-result.json",
+      "sha256_or_tree": "ccf57b43a9cc8f7544b8c909785063fd5abd2afbea71f2cfe2b734064e7e4b91"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-preflight.json",
+      "sha256_or_tree": "b7be99c57f24fe3b08eae9cff1310aa239af64d29463bc8388cc99a9e2534cf4"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-protected-baseline.json",
+      "sha256_or_tree": "3c9371b75a8854970aaf7fb64fc908d04be9b4f78d2d9ea4a9911d1ea25f1ff6"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-rejected-candidate.pdf",
+      "sha256_or_tree": "fae3d3d56c43098f88b76065cb35ad21804e4535d2ad0a4d5530b7e74126235c"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-report.md",
+      "sha256_or_tree": "6d850f5d42b0116b40e449148586251f84739fec2478745d4ce5c2fabdc71931"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-revision-4-input.pdf",
+      "sha256_or_tree": "383e09a84093dc07cffb91c71816fee2334f4fe72e3c166fddeaf281d20ea7df"
+    },
+    {
+      "path": "docs/fin-509/phase5.14-revision-comparison.json",
+      "sha256_or_tree": "b42f3e43b55114c060b3d3315d79051ca21e32eda2c23ffae9dc52a5dc6aa137"
+    },
+    {
+      "path": "docs/fin-509/phase5.14a-sqlite-incident-report.md",
+      "sha256_or_tree": "6f3b0ec96637f91fa0bfba0b734c3076d12d793099a059b6f8c17c95172c07bf"
+    },
+    {
+      "path": "docs/fin-509/phase5.14b-commercial-sync-report.json",
+      "sha256_or_tree": "e8673ffd7f998e49e85c29cd2a70ee2a83f2bee931f31914486906eb947bae87"
+    },
+    {
+      "path": "docs/fin-509/phase5.14b-owner-approved-ip-text.json",
+      "sha256_or_tree": "aeb7f7eed1bf3681e1e14ec33f9fa92fcc2d5fc330bca0c2556ce7b695fd6716"
+    },
+    {
+      "path": "docs/fin-509/phase5.14b-revision-3-to-4-diff.json",
+      "sha256_or_tree": "cfea49f196f7b405a911ec1eb5646ef145bde4d208cdaad7ea2c8641355686aa"
+    },
+    {
+      "path": "docs/fin-509/phase5.14b-revision-3-to-4-diff.md",
+      "sha256_or_tree": "52c7b4ac5948dd61c6ec7571b05ba045ffabb83dbc788f1ccacfb6e39475585f"
+    },
+    {
+      "path": "docs/fin-509/phase5.14b-revision-4-candidate.json",
+      "sha256_or_tree": "9cf87d53b305700d87f7afe29d49ad02afe12641e1324ad2c75d5216b41f140a"
+    },
+    {
+      "path": "docs/fin-509/phase5.14c-clarification-closures.json",
+      "sha256_or_tree": "6a236ecbc9149b173fdef3050b6e6d3ddce2247952b95b71e16a5d8ed0a93b5f"
+    },
+    {
+      "path": "docs/fin-509/phase5.15-audit-call.json",
+      "sha256_or_tree": "91ed22efafbafd46ad7b3b63a63714f6f1b7aae7556708696b133f8e6463b570"
+    },
+    {
+      "path": "docs/fin-509/phase5.15-audit-report.json",
+      "sha256_or_tree": "909eec72f5cdc07626f7debef3a324708edcde6e73628224c9c6a1acc5ea0526"
+    },
+    {
+      "path": "docs/fin-509/phase5.15-budget.json",
+      "sha256_or_tree": "0b2f19f0e1949a5dc099fc9cd75bb8badaa967f40025be764f49eb5a0f9c7a25"
+    },
+    {
+      "path": "docs/fin-509/phase5.15-input-freeze.json",
+      "sha256_or_tree": "8fcf5506b16ce5843145e89ab30e5cda2352d73b7c95c801becdfa600a5408cb"
+    },
+    {
+      "path": "docs/fin-509/phase5.15-integrity-verification.json",
+      "sha256_or_tree": "cf37fe6bf5195d07b7b994a1fb8606989844762f29c71df9096b1111eb5aac89"
+    },
+    {
+      "path": "docs/fin-509/phase5.15-live-result.json",
+      "sha256_or_tree": "0c6788079e5d3e6dcbcdc674880354e27f95e24555d124a096a822550f8636c0"
+    },
+    {
+      "path": "docs/fin-509/phase5.15-preflight.json",
+      "sha256_or_tree": "b4e8b92e6eae3a8773f02d1620993ad5905b7d57a56561c9b5897d64e919779c"
+    },
+    {
+      "path": "docs/fin-509/phase5.15-protected-baseline.json",
+      "sha256_or_tree": "e909dead39fa710ccc15a00d027d1e1d53337f5e9e3b2630795ca4fa25afc837"
+    },
+    {
+      "path": "docs/fin-509/phase5.15-rejected-candidate.pdf",
+      "sha256_or_tree": "9b33c5b013ad36006839999c4a4756f94f5df529e044f9b1e764705ed704603b"
+    },
+    {
+      "path": "docs/fin-509/phase5.15-report.md",
+      "sha256_or_tree": "29ec5e3aab535a653c65421ade7df391c79245a5e50f4a67eb59f164a6a6fb70"
+    },
+    {
+      "path": "docs/fin-509/phase5.15-revision-5-input.pdf",
+      "sha256_or_tree": "aa081294a45a7d4ab0fb153cef6e154726b2cff038582b1d5281789674bd6728"
+    },
+    {
+      "path": "docs/fin-509/phase5.15-revision-comparison.json",
+      "sha256_or_tree": "f57c7851611ff1eaca64e24f53e85060e8e8c1607eb37d2df642281ad2ee6592"
+    },
+    {
+      "path": "docs/fin-509/phase5.15a-clarification-closures.json",
+      "sha256_or_tree": "99767829c4b9543d8768bb996aea0304f7e9f953b98e301e734f4899f7f405e2"
+    },
+    {
+      "path": "docs/fin-509/phase5.15a-owner-decisions.json",
+      "sha256_or_tree": "c7faa8235bdd76f3a1bbb1e99fc262aec6162b7b69fcd863a612c0ccc9db7504"
+    },
+    {
+      "path": "docs/fin-509/phase5.15a-owner-decisions.md",
+      "sha256_or_tree": "95377e47c7226ce58fd58ec651a76ff302fa1c549705da51e7436dedd2ea3ce7"
+    },
+    {
+      "path": "docs/fin-509/phase5.15a-pre-change-snapshot.json",
+      "sha256_or_tree": "404f25ccadfca65450d1684d01cf8dfb45246d71ddf77cf01ed855d147716234"
+    },
+    {
+      "path": "docs/fin-509/phase5.15b-deterministic-checks.json",
+      "sha256_or_tree": "9be097f0b55cb93d9e0a1fa8e4ec38fc06b44609ea2f21de2013e3c0c93bde42"
+    },
+    {
+      "path": "docs/fin-509/phase5.15b-rev4-finding-classification.json",
+      "sha256_or_tree": "851e3765a48a406c4d1b65be731f2f49d8c5df30e75ed64a4938a1574b8c6fcb"
+    },
+    {
+      "path": "docs/fin-509/phase5.15b-rev4-finding-classification.md",
+      "sha256_or_tree": "c8c04e02a9f23c88f1764d8f0c1d6f679014c234457aa0f1ca0b39aa86c7acb4"
+    },
+    {
+      "path": "docs/fin-509/phase5.15b-revision-4-to-5-diff.json",
+      "sha256_or_tree": "558f58b3e3b5e4afbf9d89da58d4ee554b030f154e467dbc83a77730b6cd0080"
+    },
+    {
+      "path": "docs/fin-509/phase5.15b-revision-4-to-5-diff.md",
+      "sha256_or_tree": "bacee66fc78943b96e5c05eaae457f6bc0d9fc417f99f003d59752647966f743"
+    },
+    {
+      "path": "docs/fin-509/phase5.15b-revision-5-candidate.json",
+      "sha256_or_tree": "836ffbd47ad3c0626bd48353fde2607694ae00a7e9e8854672fe3c6d604b19f7"
+    },
+    {
+      "path": "docs/fin-509/phase5.15b-severity-downgrade-analysis.md",
+      "sha256_or_tree": "5e87c0e172bb428c1ac728cc95f83d82188bb234a066531dd75c9ff55168f3e5"
+    },
+    {
+      "path": "docs/fin-509/phase5.15c-workspace-report.md",
+      "sha256_or_tree": "69facd1a485ec5cab6d78baeaaf7dd9c1541d443a8c88cee9d46695df9353975"
+    },
+    {
+      "path": "docs/fin-509/phase5.15d-failure-analysis.md",
+      "sha256_or_tree": "abb6698ec21826fabd3d051272fc26a4b90bf5f369ff0d6445edbcf712c38a9e"
+    },
+    {
+      "path": "docs/fin-509/phase5.15d-finding-classification.json",
+      "sha256_or_tree": "49b8d0a5a90288cb45735c1072b3a437cd8ccaa8bcc0a35aef8e26596092527a"
+    },
+    {
+      "path": "docs/fin-509/phase5.15d-finding-classification.md",
+      "sha256_or_tree": "36d2415a203deaf2b3e24d70a1d379b58e53c26d2843f41b8ef5a5ac810e78cd"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-backup-SHA256SUMS.txt",
+      "sha256_or_tree": "05c291a5bd553010cd6e2f76b132da32c538fb5aa0793177c0e87ce8f961b159"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-backup-manifest.json",
+      "sha256_or_tree": "317fbb1ee831d6215f52a3ec611ca948557a2ed1bcb236f1401b1a691593570b"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-classification.csv",
+      "sha256_or_tree": "b2feae5c8cd382c250c6231d0bb9ee533624c9f9d6d1b46d47c41b2c81af3fdb"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-cleanup-report.md",
+      "sha256_or_tree": "6d16747c42d4f0c68e09808b35c4a7ef8b98e987e0dfdae6345bc98dafb93549"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-dryrun-counts.csv",
+      "sha256_or_tree": "8d1738c66692015f5e9d325d3f40c138038f95a44dde5b5d8d2e1f723d681ffe"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-dryrun-integrity.json",
+      "sha256_or_tree": "67f64aa4d1bea725ea2f779f871d6eb157ca719169d98e71e1eb3b688e062cbf"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-dryrun-result.json",
+      "sha256_or_tree": "0e5a8fdc1663c555a648543625ba4c95551cbbca8a86565f1e510eccd32cf5ae"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-external-changes.json",
+      "sha256_or_tree": "a534cc8f801f4c5fb0f5d5375dee480323fe7860825dc5509fcba301595bd9c0"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-inventory.json",
+      "sha256_or_tree": "4226c10a225f16ecd8fef01079ae0ec12f07a30d2b3f7979ef9d3ad02deca78b"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-orphan-rows.csv",
+      "sha256_or_tree": "dce2517b4f15122fd945e2846aef09bac8be2e5d3188a7ef624c704901774b6b"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-owner-decisions.json",
+      "sha256_or_tree": "997e68e5f11ad7d0ea67c1c7d54d21146381866529e92ccc449bcf72f3404a72"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-proposed-deletion-counts.csv",
+      "sha256_or_tree": "594d28efc1981850344bee7e1657b8e96f217dc6af0726f3e3a7e46f9b589762"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-proposed-deletion-roots.csv",
+      "sha256_or_tree": "d0434e14c7f7408f9ebeab1fa27f5e9ce251699549a06ceb650135ebb50ac7d4"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-proposed-deletions.json",
+      "sha256_or_tree": "fe6471a098d1b3c1a8a42b5a50e652dca915ce3bce204b32fb43f4fdfc6e5c80"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-protected-ids.json",
+      "sha256_or_tree": "a96ed28b06e56c18b5aa97e696d7ddaa9a28572ea78acceb4d3389b301f5e026"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-protected-verification.json",
+      "sha256_or_tree": "190cd6c18dfca99fb8614527bcf48dc19b5e31aeeb23122c1b56c175d64a8ed7"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-scenario-b-audit-manifest.json",
+      "sha256_or_tree": "8d6d45d683de9fc234b5af815396c3c1af1156754591c7f3971f156fbf739048"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-store-hashes-start.json",
+      "sha256_or_tree": "8472a9bf81359f9cf71d5e27f0e7fdd17d84cf62a3f9b894b009eb139541fbee"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-store-inventory.csv",
+      "sha256_or_tree": "d88335cbd0a7b61f94ae3c36e1ca283297462c9bd6a74bb8cf4edf2342bba74a"
+    },
+    {
+      "path": "docs/fin-509/phase5.15e-working-store-verification.json",
+      "sha256_or_tree": "6a4386bd04dc4c985c2394033652edd298ebee4aca6456dcccba120595fb9550"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-audit-1-report.json",
+      "sha256_or_tree": "07aff372d94314e722d624a8538c9fca60a85c91858e9608e8de1bc7d06ba9ad"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-audit-2-report.json",
+      "sha256_or_tree": "164566f0bde437e641520f2e0b39a572434bf608c41627c83878afb89efedf17"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-audit-3-report.json",
+      "sha256_or_tree": "3bf9580d67f362c9b3fe5fcd5b5f56733f02be8a09c97fae142728e1693f1486"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-audit-call-1.json",
+      "sha256_or_tree": "57fd1a250586259b95c522ed2b442041db67f8bb96d91f7dd2d5388dfc220c53"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-audit-call-2.json",
+      "sha256_or_tree": "4e2878bb5cef69c1ae5c8819f7389345865580bc44dbde4327578ee16c270915"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-audit-call-3.json",
+      "sha256_or_tree": "10099830368439fb22355d8cb5c86f6be8a581dcb903aa59103035719ef91a71"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-audit-report.json",
+      "sha256_or_tree": "5fe6b74ad2cbd5d310ffd9a72412e7610410a6929a84964f28684bc24afafc2e"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-budget.json",
+      "sha256_or_tree": "cb174d90ce557814309043456cf2715972908b4b5baac920548c45a1d9653074"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-input-freeze-1.json",
+      "sha256_or_tree": "2d51ea08a1b1744f1ff6332b8f49a116cb0593b8227acc1ce20507926603921c"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-input-freeze-2.json",
+      "sha256_or_tree": "4408b4f0c244242545cddb00342f51d1e62ec8f3a24848ade20e34f9dc17963e"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-input-freeze-3.json",
+      "sha256_or_tree": "ab719799fcac8f2e03a3e4941572a308316ff958c344af89156668ba485ef111"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-integrity-verification.json",
+      "sha256_or_tree": "2452e492a61bdb0cd703432930c4b565ddc033ad5e87c25c8d29b5e25d8a040a"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-live-result.json",
+      "sha256_or_tree": "cf484e4fd9f55d4972d8fb75eb14da0f7534a7a6a09257a5aad42fcff09f175d"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-preflight.json",
+      "sha256_or_tree": "4c93a8ab69bbacf8aa9220bcd34cb6fa210aedfdf3685e8f09df6b16cec4df4e"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-protected-baseline.json",
+      "sha256_or_tree": "57039f51d169332147f5e998b48611ae1c33115f34fcfbeb1ad3a689dfa67ac2"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-rejected-candidate.pdf",
+      "sha256_or_tree": "93a03fc41eb0c1b362c02be9e4adc5812a74fbe733b396b92fcfcf10cbf1bb81"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-report.md",
+      "sha256_or_tree": "912cae25ebaf681d3d3bf999d2d54e00fd2afbec17b006660adf87330b5f3b4a"
+    },
+    {
+      "path": "docs/fin-509/phase5.16-revision-6-input.pdf",
+      "sha256_or_tree": "d84c54aa88065bbafae090d2e3cff36e2a88294b7bc60ddbf0039372245ccfae"
+    },
+    {
+      "path": "docs/fin-509/phase5.16a-clarification-closures.json",
+      "sha256_or_tree": "253b48cd198606a19d9e9323b525051e83238c45a9d0c6c11449804cf6c2235d"
+    },
+    {
+      "path": "docs/fin-509/phase5.16a-owner-decisions.json",
+      "sha256_or_tree": "9448f4fafcb3145e0bb59e62f7bff008533223cb614130c1307254fe4a5faa3b"
+    },
+    {
+      "path": "docs/fin-509/phase5.16a-owner-decisions.md",
+      "sha256_or_tree": "f8604c61ab9e4cb2d406e6c5bb8e56f7915fa7d0b8d1ae198b63193bea2bcd23"
+    },
+    {
+      "path": "docs/fin-509/phase5.16b-blueprint-surfaces.json",
+      "sha256_or_tree": "1ac872d1e22139fd277e4790ce05ba106a2af62a818a941c70e1bc140947e40d"
+    },
+    {
+      "path": "docs/fin-509/phase5.16b-deterministic-checks.json",
+      "sha256_or_tree": "3a9f0a0953f402a85955ce96ede44b84a023031cf315bae861f5e114a2b9ea64"
+    },
+    {
+      "path": "docs/fin-509/phase5.16b-historical-repro-checks.json",
+      "sha256_or_tree": "3be784c064b6aba87f0303d8b41edd924d734736154e8edbd0ce894c10652171"
+    },
+    {
+      "path": "docs/fin-509/phase5.16b-revision-5-to-6-diff.json",
+      "sha256_or_tree": "3080413261f4610796904a64fe25a50fdbfcf8274e9179bfd6eeaaea6299d6f8"
+    },
+    {
+      "path": "docs/fin-509/phase5.16b-revision-5-to-6-diff.md",
+      "sha256_or_tree": "207477e647ee115a760516a0bbc5f19a8088ebd0079bbc45f287126fa5693fdd"
+    },
+    {
+      "path": "docs/fin-509/phase5.16b-revision-6-candidate.json",
+      "sha256_or_tree": "237504520fb5a13c0834643eedda922f9c05935d01faae1231d7df0fa9ac2b13"
+    },
+    {
+      "path": "docs/fin-509/phase5.16b-revision-6-candidate.pdf",
+      "sha256_or_tree": "cc512f7226753ffed6bcd12dbf17024b545460a9e6450989dadb3211ae370dd1"
+    },
+    {
+      "path": "docs/fin-509/phase5.16b-revision-6-word.docx",
+      "sha256_or_tree": "b2ca37ab3dc07de7501fcd7644adfc91c0ea950932f198d030e99d3068a84c69"
+    },
+    {
+      "path": "docs/fin-509/phase5.16b-severity-rule-change.json",
+      "sha256_or_tree": "55b3fd4983bd64b6b19f072e4e20adc95f56c5d99d1751a89cb709c1177fc7a3"
+    },
+    {
+      "path": "docs/fin-509/phase5.16b-severity-rule-change.md",
+      "sha256_or_tree": "bfb752f739b5239d64a0b02c57e8c1d4d072599334062186589fc134a9df3bbf"
+    },
+    {
+      "path": "docs/fin-509/phase5.16c-audit-comparison.json",
+      "sha256_or_tree": "507101dc8a94ed6e8b319d2e970ec18c0b57b1111322089e45690cf7ca3d3378"
+    },
+    {
+      "path": "docs/fin-509/phase5.16c-reason-correction.json",
+      "sha256_or_tree": "beaaeaea253f9cb46e611be51227a3b80bc04af3e1a6f4ef4c43da731d20c082"
+    },
+    {
+      "path": "docs/fin-509/phase5.16d-workspace-report.md",
+      "sha256_or_tree": "833669eda6b769046d8b3664a449a05748917c75b2bdeb10cb7dba6e7b7d3359"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-approved-set-comparison.json",
+      "sha256_or_tree": "1e8adf49b43e18a12d3fdbf981372d69befd0583c37d877021ce7a09d5727898"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-approved-set-diff.csv",
+      "sha256_or_tree": "7da1ddd138c90a18b5d5a47f24456535eb031e58741ce750f9f1a60de9c1d3dc"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-backup-SHA256SUMS.txt",
+      "sha256_or_tree": "472ce3c811ca9724a8e481c658abf73481d27b1a0f01aaf7808832cdc21435f3"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-backup-manifest.json",
+      "sha256_or_tree": "5a2be8148dfdd6b971bf621dcee5336500f2b13f15b39b53bd9f17b78b7e1f31"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-cleanup-attempt1-failed.json",
+      "sha256_or_tree": "dc5a8e4655f2db89afc9fac4084a24ab2b46024d7b4ab9451df8f230bbd6ef19"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-cleanup-attempt1.log",
+      "sha256_or_tree": "f7bc7f75a41caa8d93a84d872992bce54206acfc7afaf833c98fd0f6ae193261"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-cleanup-counts.csv",
+      "sha256_or_tree": "02d7ba09d3c58e94cb6d1d5b5ba480186c408960c66b0a8d7bb23b51db221410"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-cleanup-report.md",
+      "sha256_or_tree": "a10108127318354d23db909e784c87d8125bea032c6b281f9ad6c774374c2691"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-cleanup-result.json",
+      "sha256_or_tree": "3dce753c86488f06656ebfa08d96f16d981acb7fee4fb05a94b18a9e3f927d42"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-dryrun-counts.csv",
+      "sha256_or_tree": "7d79a46289a34b1ff26328adc069a9df51afdc782c39ea1aeebf590591567368"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-dryrun-integrity.json",
+      "sha256_or_tree": "16bee3720350e0e73e45c4631981adaa52d26a4881ca7305b995c3883c2e64c6"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-dryrun-result.json",
+      "sha256_or_tree": "548d7c4fee83c1ff269d0235859ea4f2014c790b213eb0a47ca45d5d752e44ee"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-inventory.json",
+      "sha256_or_tree": "be63c24f9dc485ca1e3e5b1e3133bb168732c39cfca6e88ec9808210ef3ef534"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-post-cleanup-sidecars.json",
+      "sha256_or_tree": "de9ed4b6f7a98c3f3ef1eb53226e57dd49b1db26ce521e6039a466dd71f1d8a5"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-post-cleanup-verification.json",
+      "sha256_or_tree": "b7753a0d0866a1aa5049b1edd617651d9a9971d20e9338541c3b806f87b97598"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-protected-verification.json",
+      "sha256_or_tree": "4da873efd571ca07090bbf8b2965ec57b486b555f08e9150f3c3cb1ea954bbb7"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-snapshots-after.json",
+      "sha256_or_tree": "add2337238e1171ac1fd9c83ed9fd2cbec337f4dbdac3f0575963a721f483f4a"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-snapshots-before.json",
+      "sha256_or_tree": "d60f66abb3a4f1d4994ffe2a6226e1df8782467341465175c899782098912a6b"
+    },
+    {
+      "path": "docs/fin-509/phase5.16e-store-inventory.csv",
+      "sha256_or_tree": "24672eecbceb5d02e4f06ae036766a38d981529e39d7b46212666205c18fb7d4"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-audit-1-report.json",
+      "sha256_or_tree": "b958be0f1d3037c0c5a82f0062895cb255dd10a64c960770790ca89cb063f786"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-audit-2-report.json",
+      "sha256_or_tree": "8242daf44453494319b8953667d8b5822363a5004737f85d046315049ab389fa"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-audit-3-report.json",
+      "sha256_or_tree": "7548bc880581227eaa14f15c60da46e16aa7b9cc2fd88f1c294fe8b61cd79c49"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-audit-call-1.json",
+      "sha256_or_tree": "5efd12310cd7cc7cb9db0f403bdf29a4c5f1abaa69e85676ac747bf37a8564db"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-audit-call-2.json",
+      "sha256_or_tree": "68ad7ec9bc80774f09398cd985866b998dbc6cccf7cda957e1198e21f424f402"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-audit-call-3.json",
+      "sha256_or_tree": "0c8c2c11a1b304aa1e9cf6a5e9cb35627c0aadd93f7bf91eb3aa4809a00210c4"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-audit-report.json",
+      "sha256_or_tree": "fe6f772623dc8cd821b9e84f3cb566d977d2d07cabe26eeb3782da09c96863b6"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-budget.json",
+      "sha256_or_tree": "8430aaad8369a72fba621d2d528e5470e0732a0337b7c6a25f408624c529879c"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-input-freeze-1.json",
+      "sha256_or_tree": "90e0b40d14d47b68bec35dfebb10d79a49aaaf5ba1269a9854b517086a442cde"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-input-freeze-2.json",
+      "sha256_or_tree": "05fee23ffa6714be3d2e0bdf30a696c0da0afc80470e8f290c67593a40609964"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-input-freeze-3.json",
+      "sha256_or_tree": "97fb64f6d4c163c2f526a6c4adacd327889192f9b0354452cc5d30c0501bacf8"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-integrity-verification.json",
+      "sha256_or_tree": "3b50baddff4313ce0953e3075ad02922db1d68a8677b3810813a8c8ec4e326bc"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-live-result.json",
+      "sha256_or_tree": "9f52b253546dae0e71c4a0ebc896af3510b7794b0c71a14ee6506ee77d09da69"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-preflight.json",
+      "sha256_or_tree": "e37bc74ffb16005d17b82eaed0dddf04292f80b68c968537a26b6e87feb7147e"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-protected-baseline.json",
+      "sha256_or_tree": "b4f3c2a25dc04b428ade8ae3215be89c3401b8d1e9a799146cf167714fa639b4"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-rejected-candidate.pdf",
+      "sha256_or_tree": "89fc70f204783d58fd00da1456dd6e1276841a5c872aa92dc76fc552df422d56"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-report.md",
+      "sha256_or_tree": "39f7cece620d219f1d940ff7a097950a4dffcd49e14a406d96881cff6e5b5297"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-revision-7-input.pdf",
+      "sha256_or_tree": "db6955066b6c15ef66c1d18b9ba8dc1e97cb3ae7f2c6f4e82b711ec9ac84e882"
+    },
+    {
+      "path": "docs/fin-509/phase5.17-uat-remediation.md",
+      "sha256_or_tree": "728d4036c747c065e0f0b05292da0d27646ec0913d7d84663261925aedf43af0"
+    },
+    {
+      "path": "docs/fin-509/phase5.17a-clarification-closures.json",
+      "sha256_or_tree": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e"
+    },
+    {
+      "path": "docs/fin-509/phase5.17a-owner-decisions.json",
+      "sha256_or_tree": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957"
+    },
+    {
+      "path": "docs/fin-509/phase5.17a-owner-decisions.md",
+      "sha256_or_tree": "614c60456682f654a840a39ac8e497c5c05c9ed81f67fd7959582c54fe14acd3"
+    },
+    {
+      "path": "docs/fin-509/phase5.17b-blueprint-surfaces.json",
+      "sha256_or_tree": "c186a0d49cd6fd6e88de861989843723de2993601cf7924fe96e1dea580302f8"
+    },
+    {
+      "path": "docs/fin-509/phase5.17b-deterministic-checks.json",
+      "sha256_or_tree": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902"
+    },
+    {
+      "path": "docs/fin-509/phase5.17b-historical-repro-checks.json",
+      "sha256_or_tree": "80a11bc9e91b474ee086d59b84d549f0162e721a219462cc59849997747955e2"
+    },
+    {
+      "path": "docs/fin-509/phase5.17b-revision-6-to-7-diff.json",
+      "sha256_or_tree": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce"
+    },
+    {
+      "path": "docs/fin-509/phase5.17b-revision-6-to-7-diff.md",
+      "sha256_or_tree": "f9e4e28c185161a65a15596aea9b969c8451d10a07dd075f91ba74bb1481f544"
+    },
+    {
+      "path": "docs/fin-509/phase5.17b-revision-7-candidate.json",
+      "sha256_or_tree": "66497a5fdf86b2e6ba55c976c2d5c88c69539b8be8ef1830168f62bf884d292f"
+    },
+    {
+      "path": "docs/fin-509/phase5.17b-revision-7-candidate.pdf",
+      "sha256_or_tree": "ce3249846e4da23a937f5cf53ab47b7db49bc63f0d99b12d16b3ca569731f247"
+    },
+    {
+      "path": "docs/fin-509/phase5.17b-revision-7-word.docx",
+      "sha256_or_tree": "b4306ee0e8a3f2e900cc239cd094bebb3da472d70377524c3bf2d73e379a658d"
+    },
+    {
+      "path": "docs/fin-509/phase5.17b-severity-recalc.json",
+      "sha256_or_tree": "17ac705caa8ff8c98f52f8faecdc7dd8be8c77a8081235e9ea66f1c2bc80a626"
+    },
+    {
+      "path": "docs/fin-509/phase5.17b-severity-recalc.md",
+      "sha256_or_tree": "5d287c3b3050ce857fcb8b277b8efdba32d1c3361f3ae6c7e7ec15d28f5de664"
+    },
+    {
+      "path": "docs/fin-509/phase5.17c-reason-correction.json",
+      "sha256_or_tree": "e1940d4d5a4a78b6f06e7f68c60067d281d5564a3e13b8f616021170ee76ef4b"
+    },
+    {
+      "path": "docs/fin-509/phase5.17d-audit-comparison.json",
+      "sha256_or_tree": "072d95449aa4f99d01d82c1b256b07aa1e18f46a26db1bc08f5b00fb9c3c5587"
+    },
+    {
+      "path": "docs/fin-509/phase5.17d-audit-comparison.md",
+      "sha256_or_tree": "a4ad4878fa32f8cefb1b1f456c8fb4967a47ca2e1cfefe6ecf1f1d3696059083"
+    },
+    {
+      "path": "docs/fin-509/phase5.17e-workspace-report.md",
+      "sha256_or_tree": "c44994c7762b378ce1b2e0d22305ca1743a64921a92ae666f6594aef83f3d49f"
+    },
+    {
+      "path": "docs/fin-509/phase5.2-replay-comparison-report.md",
+      "sha256_or_tree": "b8f1f4d2b02c03991b395fa163e3fb2c324944e4bb2ae016e6e2075f8e3d0ca7"
+    },
+    {
+      "path": "docs/fin-509/phase5.2-replay-results.json",
+      "sha256_or_tree": "c38f5def2d5c16384d4ffd152d04363b95e336855bddaf79780da6aa97f25f8e"
+    },
+    {
+      "path": "docs/fin-509/phase5.3-clarification-demo.md",
+      "sha256_or_tree": "de91df2474cdcb6c857089094c082e4f9d5dacd72953179bc51f45b3fe0bf5f2"
+    },
+    {
+      "path": "docs/fin-509/phase5.3-readiness-report.md",
+      "sha256_or_tree": "edc6eb5c02eb815ef53ef49b9d4c0b9065e4dfc58ea15c6c11acd1fc8f630b6f"
+    },
+    {
+      "path": "docs/fin-509/phase5.4-run-report.md",
+      "sha256_or_tree": "6de6b9bbf494a30448fc6ea414860cfc9233dd7cbfba15c7334c01bf82320dd6"
+    },
+    {
+      "path": "docs/fin-509/phase5.4-run.json",
+      "sha256_or_tree": "f9e376fbb826fd76b00ceee1915bea849917d24336c7e2514c3c52faab1a7d8c"
+    },
+    {
+      "path": "docs/fin-509/phase5.5-continuation-brief.md",
+      "sha256_or_tree": "ae2f382e7d3569d002d5f16f052f174dea43d17759b1d0a8ccde90ef1d176dd3"
+    },
+    {
+      "path": "docs/fin-509/phase5.5-continuation.json",
+      "sha256_or_tree": "15c718ce62e1830caa7b5e32f24eeb8dda0621abef46e8d0e85a33259c0cefc3"
+    },
+    {
+      "path": "docs/fin-509/phase5.5-customer-answers.json",
+      "sha256_or_tree": "30cdab8b75426f499d33882a3d791bb0fa80e65431c861fd2f71b24cba5aa887"
+    },
+    {
+      "path": "docs/fin-509/phase5.5-rev1-baseline.json",
+      "sha256_or_tree": "77b7093c7e7b459a9f5c58c5d21832f73671480ed29dfd770c7284a9ec28303d"
+    },
+    {
+      "path": "docs/fin-509/phase5.5-working-revision-1.pdf",
+      "sha256_or_tree": "6dfd0b3636b710b039a5407b82920c11e393a48f9e2a794736007f09ae5ababc"
+    },
+    {
+      "path": "docs/fin-509/phase5.5c-report.md",
+      "sha256_or_tree": "d65f0a00555545cdffb5af782334f4a901fb4b8fbb649e36aece5d1fecdeb266"
+    },
+    {
+      "path": "docs/fin-509/phase5.6-continuation.json",
+      "sha256_or_tree": "b6eeeb21f113fdcd731fe14bd41022244e776c3ed703256a63c7393db34a676f"
+    },
+    {
+      "path": "docs/fin-509/phase5.6-customer-answers.json",
+      "sha256_or_tree": "2ae382f9bacd32584d73a54ef27f03374b010e3cec6472838ec89491a6d5e0b0"
+    },
+    {
+      "path": "docs/fin-509/phase5.6b-result.md",
+      "sha256_or_tree": "97635d79b3a32e092a43e0442aff373d431fa14a8636e97f1ab41ae21d26bb1c"
+    },
+    {
+      "path": "docs/fin-509/phase5.7-baseline.json",
+      "sha256_or_tree": "d00358204b01c08ed14c9f42f4d165f74da9d545cd422ce1eca9fb1bb6a2a7de"
+    },
+    {
+      "path": "docs/fin-509/phase5.7-continuation.json",
+      "sha256_or_tree": "3f557e0262799e8c0ecc1e571c8bcf52939690959eb9b47c9801f0204663447b"
+    },
+    {
+      "path": "docs/fin-509/phase5.7-customer-answers.json",
+      "sha256_or_tree": "0ada27de072efa66c350cf3eae1a82d5b875cbc2a58d1f777a77cada044ad4dd"
+    },
+    {
+      "path": "docs/fin-509/phase5.7c-report.md",
+      "sha256_or_tree": "bb7400c95e27c1d245ec319b827f9452607154c3a2b555578c0caca931c3a73b"
+    },
+    {
+      "path": "docs/fin-509/phase5.7c-revision-4-rejected-candidate.pdf",
+      "sha256_or_tree": "b0397dfc2993223d334db64544f2f727737eaaccc5eba3dc097f8774a79e5335"
+    },
+    {
+      "path": "docs/fin-509/phase5.7c-working-revision-1.pdf",
+      "sha256_or_tree": "86f715926250571a51b873b98f3dbd2832affa4de75b340d63347518fcb3da4b"
+    },
+    {
+      "path": "docs/fin-509/phase5.8-architecture-proposal.md",
+      "sha256_or_tree": "7b11576ecdc9d8ad771ea921d80741e0c6f304d44dab500597a1777e0222a769"
+    },
+    {
+      "path": "docs/fin-509/phase5.8-customer-answers.json",
+      "sha256_or_tree": "b4219186b5af797c97f2ba82fe94fdabd7930b2d59e8db36b62df0d7e2fac81a"
+    },
+    {
+      "path": "docs/fin-509/phase5.8d-reprocessed-rev4.json",
+      "sha256_or_tree": "767089e9d7c5d5b02a01771cf8c188d8cd4194094a402ae2d00cec05f958a44f"
+    },
+    {
+      "path": "docs/fin-509/phase5.9-owner-decisions.md",
+      "sha256_or_tree": "7bc7bea682c88c450f23509e8b0c01129c3ffc3f735a79e975c54c32770f8bec"
+    },
+    {
+      "path": "docs/fin-509/phase5.9-readiness-report.md",
+      "sha256_or_tree": "14814c7176e3428d27a60490f420f36f150aadf1bd95953e0839a10e9605881d"
+    },
+    {
+      "path": "docs/fin-509/phase5.9-revision-5-candidate.json",
+      "sha256_or_tree": "da30d3c5d72b33eef1919873ff6fa7ac6a557d36329b1582b8abaf1dfc20fa05"
+    },
+    {
+      "path": "docs/fin-509/phase5.9-revision-5-candidate.pdf",
+      "sha256_or_tree": "81a85c440b8efd3985c2dd1d4424273f406efed5c4c272d3ee3ee378e89df5c4"
+    },
+    {
+      "path": "docs/fin-509/phase5.9-revision-5-diff.md",
+      "sha256_or_tree": "73e5d76e1177cac7f32a1e83166ceb3f23c6e3c1a2a77365f7dcf7d0c45e25b8"
+    },
+    {
+      "path": "docs/fin-509/repair-01-examples.md",
+      "sha256_or_tree": "41e0b2e4272364f9911aad58a14745dc2f93cdcef5150fa282fee13d87ae317b"
+    },
+    {
+      "path": "docs/fin-509/repair-01-fallback-report.md",
+      "sha256_or_tree": "93c0f7c978317573266277599841cf0d698d7bf5115f53ed837bce046596294c"
+    },
+    {
+      "path": "docs/fin-509/repair-01-phase2-fallback.md",
+      "sha256_or_tree": "fae490aa5a6e1af7365a7683fe274c853a20b32c3297a7773b70f9a28cc9821c"
+    },
+    {
+      "path": "docs/fin-509/repair-01-readiness.md",
+      "sha256_or_tree": "5b524d249827e28d2d07b201b94b2794cb68ae8312bee52aad68bed134e64eb6"
+    },
+    {
+      "path": "docs/fin-509/replay-run-b-inputs.json",
+      "sha256_or_tree": "f2489616e2ab426ba85554fe9fc5ee322d7f0a038749fb08d6aa1b9b5ef6d2d8"
+    },
+    {
+      "path": "docs/fin-509/revision-1-operation-analytics.md",
+      "sha256_or_tree": "28a13f9d0beb14011f087f29c53d9ec0a6993de12280e8e5008135babbc681fc"
+    },
+    {
+      "path": "docs/fin-509/revision-2-operation-analytics.md",
+      "sha256_or_tree": "eae1c6ec9433a2322875ef5db56b8687f558dd35a30f844d8b5f51d05bff6276"
+    },
+    {
+      "path": "docs/fin-509/revision-3-operation-analytics.md",
+      "sha256_or_tree": "07d0f03d7d4485ec96adba2dafbe1e8d583e575f7a1da274fbe2bb034e5f0e9c"
+    },
+    {
+      "path": "docs/fin-509/scenario-b-readiness-report.md",
+      "sha256_or_tree": "be02538fe7eb1a99987c93225fc618f169e52c873ea99bcdff55755b5e6cee91"
+    },
+    {
+      "path": "docs/fin-509/workspace-5.15",
+      "sha256_or_tree": "0a755fcd5d371192ed39a5dd6d37a48da68c376acbed843ae87a0a2a3ffa45b5 [10 files]"
+    },
+    {
+      "path": "docs/fin-509/workspace-5.16",
+      "sha256_or_tree": "153d9e7a178adda813276d08e1a38fd044d53c358d22d5bb7ec15004aff723df [19 files]"
+    },
+    {
+      "path": "docs/fin-509/workspace-5.17",
+      "sha256_or_tree": "43e4fc0816cbfee3ffea6c6f56688df6e3919a61581f42063642cd2d5a5643d7 [33 files]"
+    },
+    {
+      "path": "docs/fin-509/workspace-5.17-uat",
+      "sha256_or_tree": "4071d2a0a6eeacbefb9f5362e94bfd56975a54c7c3b4abfbe7c66db707595504 [47 files]"
+    }
+  ],
+  "purpose": "Pre-change protected baseline for Phase 5.18 offline preparation. No secret values are printed.",
+  "scenario_b_audit_entries": [
+    "0001-audit-18f09d8a59c1638e",
+    "0002-audit-d08d8040e4a26621",
+    "0003-freeze-audit-5180ab6de428e31b",
+    "0004-audit-5180ab6de428e31b",
+    "0005-freeze-audit-462a27e9677a3d32",
+    "0006-audit-462a27e9677a3d32",
+    "0007-freeze-audit-11faa7aab9b44f38",
+    "0008-audit-11faa7aab9b44f38",
+    "0009-freeze-audit-14a898e3385500ea",
+    "0010-audit-14a898e3385500ea",
+    "0011-freeze-audit-14a898e3385500ea",
+    "0012-audit-14a898e3385500ea",
+    "0013-freeze-audit-14a898e3385500ea",
+    "0014-audit-14a898e3385500ea",
+    "0015-freeze-audit-0f797511301e994b",
+    "0016-audit-0f797511301e994b",
+    "0017-freeze-audit-0f797511301e994b",
+    "0018-audit-0f797511301e994b",
+    "0019-freeze-audit-0f797511301e994b",
+    "0020-audit-0f797511301e994b"
+  ],
+  "targets": {
+    "data/clarifications.db": {
+      "bytes": 122880,
+      "sha256": "7339759d5df5a7d60b6ff585d2b8f87aeb672d282c725cd2431098b0e2306223"
+    },
+    "data/runs.db": {
+      "bytes": 128036864,
+      "sha256": "6b1d57d4d1a9299f89ca2416bba4b97577b40ccdc4910d1a93486dc636f9ba61"
+    },
+    "data/scenario_b_live/audit-trail/audits": {
+      "files": 266,
+      "tree_sha256": "aaa6d9a8e0e1ab09ce9f4d2909691e80218f3575cf7d96bbfe09ad82fdd51488"
+    },
+    "data/scenario_b_live/clarifications.db": {
+      "bytes": 65536,
+      "sha256": "19becd468871484ebbc3977e94ec638584fe8e5c31f5a39c480b4c8ccad31868"
+    },
+    "data/scenario_b_live/runs.db": {
+      "bytes": 892928,
+      "sha256": "af6a8d4e791d86535466c9ac3b5ff1f0d5445421756b4c6a5538b35d40b834d9"
+    },
+    "data/workspace-5.15c": {
+      "files": 73,
+      "tree_sha256": "652c73c752992cb7ffb2f76879a880dbd96f2dcbf268826909b16074f21bc53a"
+    },
+    "data/workspace-5.16d": {
+      "files": 553,
+      "tree_sha256": "c16eaae2225507a6baeaae4a5c502a6bb7408f316d5899bdb54b3b69e68e0395"
+    },
+    "docs/fin-509/scenario-b/archive": {
+      "files": 117,
+      "tree_sha256": "a75f78af21ef4b894b41a12b2a5272af6a779939c87ed61a37d99d9dda178589"
+    }
+  }
+}

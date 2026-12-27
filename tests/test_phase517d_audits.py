@@ -6,13 +6,18 @@ import json
 import sqlite3
 from pathlib import Path
 
-from sowsprint.workspace.audit_binding import verify_audit_binding
+from sowsprint.workspace.audit_binding import (
+    diagnostic_quality_detail,
+    verify_audit_binding,
+)
 from sowsprint.workspace.config import WorkspaceConfig
 from sowsprint.workspace.service import WorkspaceService
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs" / "fin-509"
-LIVE = ROOT / "data" / "scenario_b_live"
+# Frozen Revision 7 fixture from 8071198: the workspace UAT must stay on Rev7 even while the
+# parallel Phase 5.18 work advances the live Scenario B store.
+LIVE = ROOT / "tests" / "fixtures" / "uat_workspace_517" / "scenario_b_live"
 AUDIT_REPORT = DOCS / "phase5.17-audit-report.json"
 LIVE_RESULT = DOCS / "phase5.17-live-result.json"
 BUDGET = DOCS / "phase5.17-budget.json"
@@ -135,8 +140,15 @@ def test_revision_7_is_rejected_with_explicit_binding_and_no_approval() -> None:
         expected_revision_number=7,
     )
     assert verification.ok is True
-    assert verification.diagnostics_complete is False  # diagnostic 3 did not pass quality
+    # Phase 5.17F P1: completion (execution) and quality are separate.  Both diagnostics executed
+    # (complete), but diagnostic 3 did not pass quality, so the positive result is False.
+    assert verification.diagnostics_complete is True
+    assert verification.diagnostics_executed is True
+    assert verification.diagnostics_positive is False
     assert verification.diagnostic_findings_count == 2
+    assert "Audit completed. Document quality FAIL. 2 findings." in diagnostic_quality_detail(
+        verification
+    )
     assert "Revision 7 rejected" in (run[2] or "")
     assert "removed 4 specific defect(s); no new blockers" not in (run[2] or "")
 
@@ -168,6 +180,11 @@ def test_workspace_gate_blocks_revision_7_and_shows_diagnostics_separately(tmp_p
     ):
         assert code in failed
     assert "audit_trail_integrity" not in failed
+    assert "diagnostic_audit_execution" not in failed  # both executed; quality is the block
+    assert "diagnostic audit incomplete" not in case.status_reason.lower()
+    assert "Audit completed. Document quality FAIL. 2 findings." in case.status_reason
+    assert case.state.diagnostic_audits_executed is True
+    assert case.state.diagnostic_audits_positive is False
     assert case.audit_binding is not None and case.audit_binding.binding_ok
     assert case.audit_trail_entry["entry_id"] == "0016-audit-0f797511301e994b"
     assert case.primary_audit_result["role"] == "primary"

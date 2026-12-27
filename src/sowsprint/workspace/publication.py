@@ -38,6 +38,7 @@ from ..policy import Decision as PolicyDecision
 from ..policy import PublicationMode, Snapshot, evaluate_publication
 from ..review.scenario_b_audit_trail import load_audit_record
 from .audit_binding import verify_audit_binding
+from .auth_context import ServerAuthContext
 from .config import WorkspaceConfig
 from .decisions import WorkspaceDecision
 from .roles import WorkspaceRole, parse_workspace_roles
@@ -65,6 +66,8 @@ class PublicationCode(str, Enum):
     POLICY_BLOCKED = "publication_policy_blocked"
     PROVISIONING_NOT_CONFIRMED = "provisioning_not_confirmed"
     STORE_UNREADABLE = "workspace_store_unreadable"
+    TRUSTED_IDENTITY_REQUIRED = "trusted_identity_required"
+    TRUSTED_ROLE_CLAIM_MISMATCH = "trusted_role_claim_mismatch"
 
 
 @dataclass(frozen=True)
@@ -286,12 +289,18 @@ def evaluate_workspace_publication(
     revision_number: int | None = None,
     snapshot_digest: str | None = None,
     require_provisioning: bool = True,
+    auth_context: ServerAuthContext | None = None,
 ) -> WorkspacePublicationDecision:
     """Evaluate publication eligibility from the Workspace decision ledger (offline).
 
     ``allowed`` answers "may this exact revision be handed to a real publication operation?".
     Provisioning is a separate axis: when ``require_provisioning`` is true a confirmed
     provisioning record for the same digest is also required.  No external system is called.
+
+    Phase 5.17F: for a real (non-synthetic) contour the active approval identity is re-bound to
+    the trusted server-side account store.  An approval row alone is not sufficient evidence of an
+    authenticated Approver.  Pass an explicit ``auth_context`` only from server wiring/tests; the
+    default resolves ``SOWSPRINT_AUTH_USERS`` through the process settings.
     """
     reasons: list[str] = []
     code = PublicationCode.ALLOWED.value
@@ -432,6 +441,42 @@ def evaluate_workspace_publication(
         reasons.append(
             "the approval was not recorded by an account holding the Approver role"
         )
+
+    # 4b. Re-bind a real approval to the trusted server-side identity context.  This rejects a
+    # ledger row forged with an approver claim for an identity that is unknown or not an Approver.
+    if approval_ok and not synthetic:
+        trusted_context = auth_context or ServerAuthContext.from_settings()
+        trusted_roles_text = (
+            trusted_context.roles_for(decision.actor_id) if decision is not None else None
+        )
+        if trusted_roles_text is None:
+            approval_ok = False
+            if code == PublicationCode.ALLOWED.value:
+                code = PublicationCode.TRUSTED_IDENTITY_REQUIRED.value
+            reasons.append(
+                "the approval actor is not present in the trusted server-side authentication "
+                "context, or that context is unavailable; a recorded role string alone cannot "
+                "authorise publication"
+                + (f" ({trusted_context.error})" if trusted_context.error else "")
+            )
+        else:
+            trusted_roles = parse_workspace_roles(trusted_roles_text)
+            claimed_roles = parse_workspace_roles(decision.actor_role if decision else "")
+            if claimed_roles - trusted_roles:
+                approval_ok = False
+                if code == PublicationCode.ALLOWED.value:
+                    code = PublicationCode.TRUSTED_ROLE_CLAIM_MISMATCH.value
+                reasons.append(
+                    "the approval's recorded role claim exceeds the roles held by the trusted "
+                    "server-side account"
+                )
+            elif WorkspaceRole.APPROVER not in trusted_roles:
+                approval_ok = False
+                if code == PublicationCode.ALLOWED.value:
+                    code = PublicationCode.APPROVER_ROLE_MISSING.value
+                reasons.append(
+                    "the approval actor's trusted server-side account does not hold the Approver role"
+                )
 
     # 5. Real publication cannot use synthetic state, even if every other field says approved.
     if synthetic:

@@ -129,6 +129,27 @@ REVISION_7_CHANGED_FIELDS = frozenset(
 REVISION_7_DOCUMENT_REVISION = 6
 REVISION_7_RECORD_REVISION = 7
 REVISION_7_GENERATED_AT = "2026-12-26T22:00:00Z"
+#: Phase 5.18 Revision 8.  The expected sets are bound by the builder and Candidate
+#: Acceptance; any other change is a material regression.
+REVISION_8_CHANGED_CLAUSES = frozenset({"2", "3", "5", "7"})
+REVISION_8_CHANGED_FIELDS = frozenset(
+    {
+        "acceptance_process",
+        "assumptions_and_dependencies",
+        "blueprint_sha256",
+        "blueprint_version",
+        "change_control",
+        "compliance_notes",
+        "executive_summary",
+        "revision_index",
+        "revision_label",
+        "revision_number",
+        "schedules",
+    }
+)
+REVISION_8_DOCUMENT_REVISION = 7
+REVISION_8_RECORD_REVISION = 8
+REVISION_8_GENERATED_AT = "2026-12-28T09:00:00Z"
 HISTORICAL_ARCHIVE_FILES = {
     "5.16A-1": "commercial-terms-v5.16A-1.json",
     "5.15A-1": "commercial-terms-v5.15A-1.json",
@@ -786,6 +807,137 @@ def build_scenario_b_revision_7_candidate(
         "sync_report": synchronised["report"],
         "validation": validation,
         "document_sha256": canonical_digest(candidate),
+    }
+
+
+def build_scenario_b_revision_8_candidate(
+    parent_document: dict[str, Any],
+    *,
+    live_inputs: dict[str, Any] | None = None,
+    generated_at: str | None = None,
+) -> dict[str, Any]:
+    """Deterministically build Revision 8 from the saved Revision 7.
+
+    The Phase 5.18 owner decisions CF-01 (B23 four-ground consistency) and CF-02 (zero
+    external calls, including read-only calls), Blueprint v1.4.0 and the Revision 8 fields are
+    applied without any model or network call.
+    """
+    from .scenario_b_rules import (
+        B19_P6_FINAL_ACCEPTANCE_STATEMENT,
+        B21_BUSINESS_DAY_DEFINITION,
+        B22_OWNER_DECISION_HISTORY,
+        B23_REPEATED_REJECTION_RULE,
+        B24_ACCEPTANCE_PACK_STATEMENT,
+        B25_GDPR_EVIDENCE_STATEMENT,
+        CF02_EXTERNAL_CALL_POLICY_STATEMENT,
+        CF_OWNER_DECISION_HISTORY,
+        owner_decisions_5_18,
+    )
+
+    inputs = live_inputs or load_live_inputs()
+    commercial = inputs["commercial"]
+    if not owner_decisions_5_18(commercial):
+        raise ValueError(
+            "Revision 8 requires the Phase 5.18 commercial record with owner decisions "
+            f"CF-01/CF-02; got {commercial.get('commercial_record_version')!r}"
+        )
+    blueprint_fixture = inputs.get("blueprint_fixture") or {}
+    if blueprint_fixture.get("version") != "1.4.0":
+        raise ValueError(
+            "Revision 8 requires Blueprint SOWB-BLUEPRINT-001 v1.4.0; got "
+            f"{blueprint_fixture.get('version')!r}"
+        )
+    synchronised = synchronise_scenario_b_commercial_text(
+        parent_document, commercial, blueprint_fixture=blueprint_fixture
+    )
+    candidate = synchronised["document"]
+    revision = int(parent_document.get("revision") or 0) + 1
+    timestamp = generated_at if generated_at is not None else REVISION_8_GENERATED_AT
+    candidate = normalize_generated_document(
+        candidate,
+        inputs,
+        revision=revision,
+        generated_at=timestamp,
+    )
+    change_summary = sow_change_summary(
+        parent_document,
+        candidate,
+        expected_changed_clauses=set(REVISION_8_CHANGED_CLAUSES),
+        expected_changed_fields=set(REVISION_8_CHANGED_FIELDS),
+    )
+    if change_summary["unexpected_changed_clause_numbers"]:
+        raise ValueError(
+            "unexpected Revision 8 clause changes: "
+            + ", ".join(change_summary["unexpected_changed_clause_numbers"])
+        )
+    if change_summary["unexpected_changed_fields"]:
+        raise ValueError(
+            "unexpected Revision 8 field changes: "
+            + ", ".join(change_summary["unexpected_changed_fields"])
+        )
+    clauses = {
+        str(clause.get("number")): str(clause.get("body") or "")
+        for clause in candidate.get("clauses") or []
+    }
+    if CF02_EXTERNAL_CALL_POLICY_STATEMENT not in clauses.get("2", ""):
+        raise ValueError("Revision 8 does not carry the CF-02 policy in Clause 2")
+    if B21_BUSINESS_DAY_DEFINITION not in clauses.get("1", ""):
+        raise ValueError("Revision 8 does not carry the approved B21 Business Day definition")
+    if B19_P6_FINAL_ACCEPTANCE_STATEMENT not in clauses.get("4", ""):
+        raise ValueError("Revision 8 does not carry the approved B19 wording in Clause 4")
+    for statement in (
+        B19_P6_FINAL_ACCEPTANCE_STATEMENT,
+        B23_REPEATED_REJECTION_RULE,
+        B24_ACCEPTANCE_PACK_STATEMENT,
+        CF02_EXTERNAL_CALL_POLICY_STATEMENT,
+    ):
+        if statement not in clauses.get("5", ""):
+            raise ValueError(
+                "Revision 8 Clause 5 is missing an approved statement: "
+                + statement[:80]
+            )
+    if B22_OWNER_DECISION_HISTORY not in clauses.get("7", ""):
+        raise ValueError("Revision 8 does not carry the B22 decision history")
+    if CF_OWNER_DECISION_HISTORY not in clauses.get("7", ""):
+        raise ValueError("Revision 8 Clause 7 does not carry the CF-01/CF-02 history")
+    if B25_GDPR_EVIDENCE_STATEMENT not in clauses.get("10", ""):
+        raise ValueError("Revision 8 does not carry the B25 GDPR statement")
+    if "stated non-conformities" in str(candidate.get("acceptance_process") or ""):
+        raise ValueError("Revision 8 still contains the residual repeated-rejection limitation")
+    if (
+        candidate.get("revision_index") != 7
+        or candidate.get("revision_number") != 8
+        or candidate.get("revision_label") != "Revision 8"
+        or candidate.get("acceptance_pack_statement") != B24_ACCEPTANCE_PACK_STATEMENT
+        or candidate.get("blueprint_version") != "1.4.0"
+    ):
+        raise ValueError("Revision 8 does not carry the Revision 8/Blueprint v1.4.0 fields")
+    validation = validate_live_document(candidate, inputs)
+    if not validation["ok"]:
+        raise ValueError(
+            "deterministic Revision 8 candidate failed live validation: "
+            + "; ".join(validation["errors"])
+        )
+    return {
+        "document": candidate,
+        "document_revision_field": revision,
+        "record_revision": REVISION_8_RECORD_REVISION,
+        "expected_changed_clauses": sorted(REVISION_8_CHANGED_CLAUSES),
+        "expected_changed_fields": sorted(REVISION_8_CHANGED_FIELDS),
+        "change_summary": change_summary,
+        "sync_report": synchronised["report"],
+        "validation": validation,
+        "document_sha256": canonical_digest(candidate),
+    }
+
+
+def revision_8_acceptance_expectations() -> dict[str, Any]:
+    """Expose the exact change sets a later live audit must pass to Candidate Acceptance."""
+    return {
+        "expected_changed_clauses": set(REVISION_8_CHANGED_CLAUSES),
+        "expected_changed_fields": set(REVISION_8_CHANGED_FIELDS),
+        "document_revision_field": REVISION_8_DOCUMENT_REVISION,
+        "record_revision": REVISION_8_RECORD_REVISION,
     }
 
 

@@ -12,7 +12,17 @@ from dataclasses import dataclass
 
 from ..provisioning import ProvisioningConfirmation, ProvisioningLedger
 from ..review.clarification_workflow import ClarificationRequest, ClarificationStore
-from .audit_binding import AuditBindingVerification, verify_audit_binding
+from .audit_binding import (
+    AuditBindingVerification,
+    diagnostic_execution_detail,
+    diagnostic_quality_detail,
+    verify_audit_binding,
+)
+from .auth_context import (
+    ServerAuthContext,
+    TrustedAuthContextError,
+    TrustedRoleClaimError,
+)
 from .config import WorkspaceConfig, get_workspace_config
 from .decisions import (
     ApprovalBlockedError,
@@ -24,7 +34,7 @@ from .decisions import (
     WorkspaceDecisionLedger,
     read_provisioning_confirmation,
 )
-from .roles import WorkspacePermission, ensure_permission
+from .roles import WorkspacePermission, ensure_permission, parse_workspace_roles
 from .status import (
     APPROVED,
     AWAITING_PROVISIONING_CONFIRMATION,
@@ -60,6 +70,9 @@ class WorkspaceCase:
     provisioning_confirmation: ProvisioningConfirmation | None
     synthetic: bool
     audit_binding: AuditBindingVerification | None = None
+    #: Store locations for read-only context helpers (for example consolidated export loading).
+    #: Never used to authorise a write; roles are resolved separately from the trusted auth store.
+    store_config: WorkspaceConfig | None = None
 
     @property
     def run_id(self) -> str:
@@ -120,10 +133,74 @@ class WorkspaceCase:
 class WorkspaceService:
     """Server-side review/approval rules over the configured isolated Scenario B stores."""
 
-    def __init__(self, config: WorkspaceConfig | None = None) -> None:
+    def __init__(
+        self,
+        config: WorkspaceConfig | None = None,
+        *,
+        auth_context: ServerAuthContext | None = None,
+    ) -> None:
         self.config = config or get_workspace_config()
         self.reader = WorkspaceReader(self.config)
         self.decisions = WorkspaceDecisionLedger(self.config.review_db)
+        self._provided_auth_context = auth_context
+
+    # -- trusted identity -----------------------------------------------------------------
+    def auth_context(self) -> ServerAuthContext:
+        """The trusted server-side identity context used for every write action."""
+        if self._provided_auth_context is not None:
+            return self._provided_auth_context
+        return ServerAuthContext.from_settings()
+
+    def _synthetic_contour(self) -> bool:
+        return bool(self.config.synthetic or self.config.marker)
+
+    def _authorize_write(
+        self,
+        actor_id: str,
+        actor_role: str,
+        permission: WorkspacePermission,
+        *,
+        action: str,
+    ) -> str:
+        """Authorize a write from the trusted account store, failing closed.
+
+        Returns the authoritative role string that must be recorded with the action.  A trusted
+        account store is authoritative whenever configured; a non-synthetic contour without one is
+        refused.  Only an unconfigured synthetic fixture keeps the historical explicit test-role
+        fallback (see :mod:`sowsprint.workspace.auth_context`).
+        """
+        actor = self._require_actor(actor_id)
+        context = self.auth_context()
+        if context.configured:
+            trusted_roles = context.roles_for(actor)
+            if trusted_roles is None:
+                raise UnauthenticatedDecisionError(
+                    f"Signed-in identity {actor!r} is not present in the trusted server-side account "
+                    "store"
+                    + (f" ({context.error})" if context.error else "")
+                    + ". No decision was recorded."
+                )
+            claimed = parse_workspace_roles(actor_role)
+            trusted = parse_workspace_roles(trusted_roles)
+            forged = claimed - trusted
+            if forged:
+                raise TrustedRoleClaimError(
+                    f"The role claim for {actor!r} includes "
+                    + ", ".join(sorted(role.value for role in forged))
+                    + " which the server-side account does not hold. The trusted roles are: "
+                    + (", ".join(sorted(role.value for role in trusted)) or "none")
+                    + ". No decision was recorded."
+                )
+            ensure_permission(trusted_roles, permission, action=action)
+            return trusted_roles
+        if self._synthetic_contour():
+            ensure_permission(actor_role, permission, action=action)
+            return (actor_role or "").strip()
+        raise TrustedAuthContextError(
+            f"A trusted server-side authentication context is required to {action} in a real "
+            "Workspace contour, but the configured account store is unavailable. No decision was "
+            "recorded."
+        )
 
     # -- read ---------------------------------------------------------------------------
     def runs(self) -> tuple[RunSummary, ...]:
@@ -144,7 +221,8 @@ class WorkspaceService:
     ) -> ClarificationRequest:
         """Answer one clarification request after enforcing the ``answer_clarifications`` permission."""
         actor = self._require_actor(actor_id)
-        ensure_permission(
+        self._authorize_write(
+            actor_id,
             actor_role,
             WorkspacePermission.ANSWER_CLARIFICATIONS,
             action="answer a clarification",
@@ -226,21 +304,18 @@ class WorkspaceService:
         )
         if not binding.binding_ok:
             diagnostic_detail = "diagnostic audit results are unavailable without a verified binding"
-        elif binding.diagnostics_complete:
-            diagnostic_detail = (
-                "both independent diagnostic audits completed with PASS/PASS/ACCEPTED and "
-                f"{diagnostic_findings or 0} active finding(s)"
-            )
+            diagnostic_execution_detail_text = diagnostic_detail
         else:
-            failed = [
-                item.role
-                for item in binding.diagnostics
-                if not item.complete
-            ]
-            diagnostic_detail = (
-                "diagnostic audit incomplete: "
-                + ", ".join(failed or ["missing diagnostic audit"])
-            )
+            # Phase 5.17F P1: execution completion and quality are separate axes.  A completed
+            # diagnostic audit with document quality FAIL is reported as exactly that, never as
+            # "incomplete".
+            diagnostic_execution_detail_text = diagnostic_execution_detail(binding)
+            diagnostic_detail = diagnostic_quality_detail(binding)
+            if binding.diagnostics_positive:
+                diagnostic_detail = (
+                    "both independent diagnostic audits completed with PASS/PASS/ACCEPTED and "
+                    f"{diagnostic_findings or 0} finding(s)"
+                )
         state = BackendState(
             revision_number=revision.number,
             snapshot_digest=revision.snapshot_digest,
@@ -263,9 +338,13 @@ class WorkspaceService:
                 else "the audit report has no verified explicit primary/diagnostic binding: "
                 + "; ".join(binding.errors[:3])
             ),
-            diagnostic_audits_complete=binding.diagnostics_complete
+            diagnostic_audits_executed=binding.diagnostics_executed
             if binding.binding_ok
             else False,
+            diagnostic_audits_positive=binding.diagnostics_positive
+            if binding.binding_ok
+            else False,
+            diagnostic_execution_detail=diagnostic_execution_detail_text,
             diagnostic_findings_count=diagnostic_findings,
             diagnostic_detail=diagnostic_detail,
             audit_trail_ok=binding.trail_ok,
@@ -344,6 +423,7 @@ class WorkspaceService:
             provisioning_confirmation=confirmation,
             synthetic=self.config.synthetic or revision.synthetic,
             audit_binding=binding,
+            store_config=self.config,
         )
 
     # -- write --------------------------------------------------------------------------
@@ -384,7 +464,9 @@ class WorkspaceService:
         actor_role: str = "",
     ) -> WorkspaceCase:
         actor = self._require_actor(actor_id)
-        ensure_permission(actor_role, WorkspacePermission.APPROVE, action="approve a revision")
+        trusted_role = self._authorize_write(
+            actor_id, actor_role, WorkspacePermission.APPROVE, action="approve a revision"
+        )
         case = self._require_current(
             self.case(run_id),
             run_id=run_id,
@@ -434,7 +516,7 @@ class WorkspaceService:
             snapshot_digest=case.snapshot_digest,
             decision="approve",
             actor_id=actor,
-            actor_role=actor_role,
+            actor_role=trusted_role,
             status_label=APPROVED,
             status_reason=reason,
             synthetic=case.synthetic,
@@ -455,7 +537,9 @@ class WorkspaceService:
         actor_role: str = "",
     ) -> WorkspaceCase:
         actor = self._require_actor(actor_id)
-        ensure_permission(actor_role, WorkspacePermission.REJECT, action="request changes")
+        trusted_role = self._authorize_write(
+            actor_id, actor_role, WorkspacePermission.REJECT, action="request changes"
+        )
         human_reason = (reason or "").strip()
         if not human_reason:
             raise WorkspaceDecisionError("A rejection requires a reason.")
@@ -484,7 +568,7 @@ class WorkspaceService:
             snapshot_digest=case.snapshot_digest,
             decision="reject",
             actor_id=actor,
-            actor_role=actor_role,
+            actor_role=trusted_role,
             status_label=CHANGES_REQUESTED,
             status_reason=status_reason,
             human_reason=human_reason,
@@ -508,7 +592,8 @@ class WorkspaceService:
     ) -> WorkspaceCase:
         """Record the separate, explicit provisioning confirmation.  No external system is called."""
         actor = self._require_actor(actor_id)
-        ensure_permission(
+        self._authorize_write(
+            actor_id,
             actor_role,
             WorkspacePermission.PROVISION,
             action="confirm provisioning",

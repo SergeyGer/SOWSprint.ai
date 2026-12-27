@@ -15,19 +15,21 @@ opinion or approval.
 from __future__ import annotations
 
 import itertools
+import json
 import re
 from collections.abc import Iterable
 from typing import Any
 
-SCENARIO_B_RULES_VERSION = "5.17A-1"
-COMMERCIAL_RECORD_VERSION = "5.17A-1"
-PREVIOUS_COMMERCIAL_RECORD_VERSION = "5.16A-1"
+SCENARIO_B_RULES_VERSION = "5.18A-1"
+COMMERCIAL_RECORD_VERSION = "5.18A-1"
+PREVIOUS_COMMERCIAL_RECORD_VERSION = "5.17A-1"
 SUPPORTED_COMMERCIAL_RECORD_VERSIONS = (
     "5.13A-2",
     "5.14B-1",
     "5.15A-1",
     "5.16A-1",
     "5.17A-1",
+    "5.18A-1",
 )
 
 # Owner-decision values (synthetic demo only).  They are intentionally fixed here so that a
@@ -228,6 +230,42 @@ B25_GDPR_EVIDENCE_STATEMENT = (
     "compliance with the GDPR."
 )
 
+# --------------------------------------------------------------------------------------
+# Phase 5.18 owner decisions CF-01 (repeated-rejection consistency) and CF-02 (zero
+# external calls, including read-only calls).
+# --------------------------------------------------------------------------------------
+
+#: CF-02: SOWB-9 must prohibit every external call, including read-only calls, and use only
+#: local synthetic data and simulation of integrations.  The statement is carried verbatim
+#: by the SOW, commercial record, Blueprint, brief, evidence, plan and rendered surfaces.
+CF02_EXTERNAL_CALL_POLICY_STATEMENT = (
+    "Every SOWB-9 integration check uses only local synthetic data and simulation of "
+    "integrations. No external call of any kind, including any read-only external call, and "
+    "no external write, is permitted. Zero external calls and zero external writes apply to "
+    "all validation, acceptance-pack and dry-run activities."
+)
+
+#: CF-01: no residual single-ground or previously-stated limitation may remain.
+CF01_FORBIDDEN_RESIDUAL_PHRASES = (
+    "stated non-conformities",
+    "previously stated non-conformities",
+    "non-conformities stated in the earlier rejection",
+    "previously stated",
+    "limited to the non-conformities stated",
+)
+
+CF01_OWNER_DECISION_RULE = (
+    "A repeated reasoned rejection is permitted only on the B23 four grounds; every "
+    "representation in the SOW, its Schedules, the acceptance process and the evidence must "
+    "carry all four grounds with the description and applicable-criterion requirements, and "
+    "no narrower limitation applies."
+)
+
+CF_OWNER_DECISION_IDS = ("CF-01", "CF-02")
+CF_OWNER_DECISION_HISTORY = (
+    "CF-01 and CF-02 were first applied in Revision 8 and persist in every later revision."
+)
+
 FORBIDDEN_LIABILITY_FORMULAS = (
     "100% of the fees",
     "fees paid or payable in the twelve months",
@@ -330,8 +368,9 @@ def owner_decisions_5_15(commercial: dict[str, Any]) -> bool:
     owner = commercial.get("owner_decisions") or {}
     return bool(
         str(commercial.get("commercial_record_version") or "")
-        in {"5.15A-1", "5.16A-1", "5.17A-1"}
-        or str(owner.get("record_version") or "") in {"5.15A-1", "5.16A-1", "5.17A-1"}
+        in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1"}
+        or str(owner.get("record_version") or "")
+        in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1"}
         or commercial.get("hypercare_acceptance_demonstration")
     )
 
@@ -345,22 +384,39 @@ def owner_decisions_5_16(commercial: dict[str, Any]) -> bool:
     owner = commercial.get("owner_decisions") or {}
     decisions = list(owner.get("decision_ids") or [])
     return bool(
-        str(commercial.get("commercial_record_version") or "") in {"5.16A-1", "5.17A-1"}
-        and str(owner.get("record_version") or "") in {"5.16A-1", "5.17A-1"}
+        str(commercial.get("commercial_record_version") or "")
+        in {"5.16A-1", "5.17A-1", "5.18A-1"}
+        and str(owner.get("record_version") or "")
+        in {"5.16A-1", "5.17A-1", "5.18A-1"}
         and decisions
         and set(decisions[:6]) == {"B13", "B14", "B15", "B16", "B17", "B18"}
     )
 
 
 def owner_decisions_5_17(commercial: dict[str, Any]) -> bool:
-    """True when the record carries the Phase 5.17A owner decisions B19-B25."""
+    """True when the record carries the Phase 5.17A owner decisions B19-B25.
+
+    Later records (5.18A-1 and later) keep B19-B25, so the predicate is cumulative.  The
+    decisions may be followed by CF-01/CF-02 instead of being the final seven entries.
+    """
     owner = commercial.get("owner_decisions") or {}
     decisions = list(owner.get("decision_ids") or [])
     return bool(
-        str(commercial.get("commercial_record_version") or "") == "5.17A-1"
-        and str(owner.get("record_version") or "") == "5.17A-1"
+        str(commercial.get("commercial_record_version") or "") in {"5.17A-1", "5.18A-1"}
+        and str(owner.get("record_version") or "") in {"5.17A-1", "5.18A-1"}
         and decisions
-        and set(decisions[-7:]) == {"B19", "B20", "B21", "B22", "B23", "B24", "B25"}
+        and {"B19", "B20", "B21", "B22", "B23", "B24", "B25"}.issubset(set(decisions))
+    )
+
+
+def owner_decisions_5_18(commercial: dict[str, Any]) -> bool:
+    """True when the record carries the Phase 5.18 owner decisions CF-01 and CF-02."""
+    owner = commercial.get("owner_decisions") or {}
+    decisions = list(owner.get("decision_ids") or [])
+    return bool(
+        str(commercial.get("commercial_record_version") or "") == "5.18A-1"
+        and str(owner.get("record_version") or "") == "5.18A-1"
+        and {"CF-01", "CF-02"}.issubset(set(decisions))
     )
 
 
@@ -383,21 +439,23 @@ def _validate_b10_b12_commercial_record(commercial: dict[str, Any]) -> list[str]
     errors: list[str] = []
     owner = commercial.get("owner_decisions") or {}
     owner_version = str(owner.get("record_version") or "")
-    if owner_version not in {"5.15A-1", "5.16A-1", "5.17A-1"}:
+    if owner_version not in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1"}:
         errors.append(
-            "owner decision record version must be 5.15A-1, 5.16A-1 or 5.17A-1"
+            "owner decision record version must be 5.15A-1, 5.16A-1, 5.17A-1 or 5.18A-1"
         )
     if owner_version == "5.15A-1":
         if list(owner.get("decision_ids") or []) != ["B10", "B11", "B12"]:
             errors.append("owner decision record must list B10, B11 and B12")
-    elif owner_version in {"5.16A-1", "5.17A-1"}:
+    elif owner_version in {"5.16A-1", "5.17A-1", "5.18A-1"}:
         decisions = list(owner.get("decision_ids") or [])
         if decisions[:6] != ["B13", "B14", "B15", "B16", "B17", "B18"]:
             errors.append("owner decision record must list B13 to B18")
-        if owner_version == "5.17A-1" and decisions[6:] != [
+        if owner_version in {"5.17A-1", "5.18A-1"} and decisions[6:13] != [
             "B19", "B20", "B21", "B22", "B23", "B24", "B25"
         ]:
             errors.append("owner decision record must list B19 to B25 after B13 to B18")
+        if owner_version == "5.18A-1" and decisions[13:] != ["CF-01", "CF-02"]:
+            errors.append("owner decision record must list CF-01 and CF-02 after B19 to B25")
         preserved = list(owner.get("prior_decision_ids_preserved") or [])
         if not {"B10", "B11", "B12"} <= set(preserved):
             errors.append("owner decision record must preserve B10, B11 and B12")
@@ -703,12 +761,20 @@ def _validate_b19_b25_commercial_record(commercial: dict[str, Any]) -> list[str]
         errors.append("B21 must use the corresponding local time on the next Business Day for restoration")
 
     traceability = commercial.get("revision_traceability") or {}
-    if int(traceability.get("current_revision_index") or -1) != 6:
-        errors.append("B22 current revision index must be 6 (0-based)")
-    if int(traceability.get("current_revision_number") or 0) != 7:
-        errors.append("B22 current revision number must be 7 (1-based)")
-    if str(traceability.get("current_revision_label") or "") != "Revision 7":
-        errors.append("B22 current revision label must be 'Revision 7'")
+    if owner_decisions_5_18(commercial):
+        expected_index, expected_number, expected_label = 7, 8, "Revision 8"
+    else:
+        expected_index, expected_number, expected_label = 6, 7, "Revision 7"
+    if int(traceability.get("current_revision_index") or -1) != expected_index:
+        errors.append(
+            f"B22 current revision index must be {expected_index} (0-based)"
+        )
+    if int(traceability.get("current_revision_number") or 0) != expected_number:
+        errors.append(
+            f"B22 current revision number must be {expected_number} (1-based)"
+        )
+    if str(traceability.get("current_revision_label") or "") != expected_label:
+        errors.append(f"B22 current revision label must be {expected_label!r}")
     history = " ".join(
         str(item.get("decision_group") or "") + " " + str(item.get("first_applied_revision") or "")
         for item in traceability.get("decision_application_history") or []
@@ -716,6 +782,10 @@ def _validate_b19_b25_commercial_record(commercial: dict[str, Any]) -> list[str]
     for required in ("B7", "B9", "B10", "B12", "B13", "B18", "B19", "B25"):
         if required not in history:
             errors.append(f"B22 decision history missing {required}")
+    if owner_decisions_5_18(commercial):
+        for required in ("CF-01", "CF-02"):
+            if required not in history:
+                errors.append(f"B22 decision history missing {required}")
     if traceability.get("no_retroactive_change_to_history") is not True:
         errors.append("B22 must not retroactively change historical decisions or audit entries")
 
@@ -741,6 +811,8 @@ def _validate_b19_b25_commercial_record(commercial: dict[str, Any]) -> list[str]
             errors.append(f"B23 must apply to {required}")
     if repeated.get("periods_unchanged") is not True:
         errors.append("B23 must keep the review, fix and escalation periods")
+    if owner_decisions_5_18(commercial) and repeated.get("four_grounds_only") is not True:
+        errors.append("B23/CF-01 must record that the four grounds are exhaustive")
 
     statement = commercial.get("acceptance_pack_statement") or {}
     if str(statement.get("statement") or "").strip() != B24_ACCEPTANCE_PACK_STATEMENT:
@@ -775,6 +847,54 @@ def _validate_b19_b25_commercial_record(commercial: dict[str, Any]) -> list[str]
     for flag in ("dpo_fixture_preserved", "dpia_fixture_preserved", "synthetic_limits_preserved"):
         if gdpr.get(flag) is not True:
             errors.append(f"B25 must preserve {flag}")
+    return errors
+
+
+def _validate_cf01_cf02_commercial_record(commercial: dict[str, Any]) -> list[str]:
+    """Validate the structured Phase 5.18 owner decisions CF-01 and CF-02."""
+    errors: list[str] = []
+    owner = commercial.get("owner_decisions") or {}
+    decisions = list(owner.get("decision_ids") or [])
+    for required in CF_OWNER_DECISION_IDS:
+        if required not in decisions:
+            errors.append(f"CF owner decisions missing {required}")
+
+    repeated = commercial.get("repeated_rejection") or {}
+    if list(repeated.get("grounds") or []) != list(B23_REPEATED_REJECTION_GROUNDS):
+        errors.append("CF-01 must keep exactly the four B23 repeated-rejection grounds")
+
+    policy = commercial.get("external_calls_policy") or {}
+    if str(policy.get("statement") or "").strip() != CF02_EXTERNAL_CALL_POLICY_STATEMENT:
+        errors.append("CF-02 must use the approved exact zero-external-calls statement")
+    if policy.get("prohibits_external_calls") is not True:
+        errors.append("CF-02 must prohibit external calls")
+    if policy.get("includes_read_only_calls") is not True:
+        errors.append("CF-02 must include read-only external calls in the prohibition")
+    if policy.get("zero_external_calls") is not True:
+        errors.append("CF-02 must require zero external calls")
+    if policy.get("zero_external_writes") is not True:
+        errors.append("CF-02 must require zero external writes")
+    if policy.get("external_access_permitted") is not False:
+        errors.append("CF-02 must forbid external access")
+    if policy.get("local_synthetic_data_only") is not True:
+        errors.append("CF-02 must require local synthetic data only")
+    if policy.get("integration_simulation_only") is not True:
+        errors.append("CF-02 must require simulation of integrations only")
+    for field in ("acceptance_process", "final_acceptance_definition"):
+        if CF02_EXTERNAL_CALL_POLICY_STATEMENT not in str(
+            commercial.get(field) or ""
+        ):
+            errors.append(f"CF-02 commercial {field} must carry the exact policy statement")
+    history = " ".join(
+        str(item.get("decision_group") or "") + " " + str(item.get("first_applied_revision") or "")
+        for item in (commercial.get("revision_traceability") or {}).get(
+            "decision_application_history"
+        )
+        or []
+    )
+    for required in CF_OWNER_DECISION_IDS:
+        if required not in history:
+            errors.append(f"CF revision traceability missing {required}")
     return errors
 
 
@@ -909,6 +1029,8 @@ def validate_commercial_record(
         errors.extend(_validate_b13_b18_commercial_record(commercial))
     if owner_decisions_5_17(commercial):
         errors.extend(_validate_b19_b25_commercial_record(commercial))
+    if owner_decisions_5_18(commercial):
+        errors.extend(_validate_cf01_cf02_commercial_record(commercial))
 
     retention = commercial.get("retention") or {}
     if int(retention.get("final_acceptance_days") or 0) != B9_RETENTION_FA_DAYS:
@@ -4025,12 +4147,17 @@ def _b22_revision_traceability_findings(
     number = document.get("revision_number")
     label = str(document.get("revision_label") or "")
     internal = document.get("revision")
-    if index != 6 or number != 7 or label != "Revision 7":
+    if owner_decisions_5_18(commercial):
+        expected_index, expected_number, expected_label = 7, 8, "Revision 8"
+    else:
+        expected_index, expected_number, expected_label = 6, 7, "Revision 7"
+    if index != expected_index or number != expected_number or label != expected_label:
         findings.append(
             _check_finding(
                 "revision metadata",
-                "The document does not carry the B22 Revision 7 fields "
-                "(revision_index 6, revision_number 7, revision_label 'Revision 7').",
+                f"The document does not carry the current revision fields "
+                f"(revision_index {expected_index}, revision_number {expected_number}, "
+                f"revision_label {expected_label!r}).",
                 "Add the B22 structured revision fields.",
             )
         )
@@ -4052,16 +4179,34 @@ def _b22_revision_traceability_findings(
                 "Add the B22 decision-application history.",
             )
         )
-    if evidence_text is not None and (
-        "Revision 7" not in evidence_text or "persist" not in evidence_text
-    ):
+    if owner_decisions_5_18(commercial) and CF_OWNER_DECISION_HISTORY not in clause7:
         findings.append(
             _check_finding(
-                "evidence",
-                "The evidence record does not show the Revision 7 decision history.",
-                "Synchronise the owner-decision evidence record.",
+                "7",
+                "Clause 7 does not record that CF-01 and CF-02 were first applied in Revision 8.",
+                "Append the CF-01/CF-02 decision-application history.",
             )
         )
+    if evidence_text is not None:
+        required_label = "Revision 8" if owner_decisions_5_18(commercial) else "Revision 7"
+        if required_label not in evidence_text or "persist" not in evidence_text:
+            findings.append(
+                _check_finding(
+                    "evidence",
+                    f"The evidence record does not show the {required_label} decision history.",
+                    "Synchronise the owner-decision evidence record.",
+                )
+            )
+        if owner_decisions_5_18(commercial) and (
+            "CF-01" not in evidence_text or "CF-02" not in evidence_text
+        ):
+            findings.append(
+                _check_finding(
+                    "evidence",
+                    "The evidence record does not show the CF-01/CF-02 Revision 8 decisions.",
+                    "Synchronise the owner-decision evidence record.",
+                )
+            )
     return findings
 
 
@@ -4246,6 +4391,544 @@ def advanced_deterministic_checks_517(
     }
 
 
+def _cf01_required_phrases() -> tuple[str, ...]:
+    return (
+        "previously registered defect was not fully fixed",
+        "new material defect or regression",
+        "objectively could not have been detected",
+        "violated a related acceptance criterion or mandatory requirement",
+        "must describe the violation and cite the applicable criterion",
+        "must not introduce new requirements outside the agreed scope",
+    )
+
+
+def _story_texts_for_keys(document: dict[str, Any], keys: tuple[str, ...]) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for milestone in _schedule_1_milestones(document).values():
+        for epic in milestone.get("epics") or []:
+            for story in epic.get("stories") or []:
+                title = str(story.get("title") or "")
+                key = title.split(" ", 1)[0]
+                if key in keys:
+                    result[key] = " ".join(
+                        [title]
+                        + [str(item) for item in story.get("acceptance_criteria") or []]
+                        + [str(story.get(field) or "") for field in ("as_a", "i_want", "so_that")]
+                    )
+    return result
+
+
+def _cf01_b23_consistency_findings(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    *,
+    blueprint_fixture: dict[str, Any] | None = None,
+    brief: dict[str, Any] | None = None,
+    plan: dict[str, Any] | None = None,
+    evidence_text: str | None = None,
+    pdf_text: str | None = None,
+    word_text: str | None = None,
+) -> list[dict[str, str]]:
+    """CF-01: every repeated-rejection representation carries the B23 four grounds."""
+    findings: list[dict[str, str]] = []
+    required = _cf01_required_phrases()
+    clauses = _clause_texts(document)
+    schedule2 = _schedule(document, "2") or {}
+
+    strict_surfaces: list[tuple[str, str]] = [
+        ("Clause 5", clauses.get("5", "")),
+        ("acceptance_process", str(document.get("acceptance_process") or "")),
+        (
+            "Schedule 2 acceptance_process",
+            str(schedule2.get("acceptance_process") or ""),
+        ),
+        (
+            "Schedule 2 final_acceptance_definition",
+            str(schedule2.get("final_acceptance_definition") or ""),
+        ),
+    ]
+
+    def require_full_rule(location: str, text: str) -> None:
+        lower = _lower(text)
+        missing = [phrase for phrase in required if phrase not in lower]
+        if missing:
+            findings.append(
+                _check_finding(
+                    location,
+                    "The repeated-rejection representation does not carry all four B23 grounds "
+                    "and the description/criterion requirements; missing: "
+                    + "; ".join(missing)
+                    + ".",
+                    "Replace every narrower limitation with the complete B23 four-ground rule.",
+                )
+            )
+
+    for location, text in strict_surfaces:
+        require_full_rule(location, text)
+
+    for location, text in (
+        ("executive_summary", str(document.get("executive_summary") or "")),
+        (
+            "assumptions_and_dependencies",
+            " ".join(str(item) for item in document.get("assumptions_and_dependencies") or []),
+        ),
+        (
+            "compliance_notes",
+            " ".join(str(item) for item in document.get("compliance_notes") or []),
+        ),
+    ):
+        lower = _lower(text)
+        if (
+            ("repeated" in lower and ("reject" in lower or "re-review" in lower))
+            or "b23" in lower
+            or "repeated rejection" in lower
+        ):
+            require_full_rule(location, text)
+
+    for location, text in (
+        ("evidence", evidence_text),
+        ("PDF", pdf_text),
+        ("Word", word_text),
+        ("Jira/Notion plan", json.dumps(plan, ensure_ascii=False, sort_keys=True) if plan else None),
+        (
+            "Blueprint",
+            json.dumps(
+                (blueprint_fixture or {}).get("blueprint") or {},
+                ensure_ascii=False,
+                sort_keys=True,
+            )
+            if blueprint_fixture
+            else None,
+        ),
+    ):
+        if text is None:
+            continue
+        lower = _lower(text)
+        if "repeated" in lower and ("reject" in lower or "re-review" in lower):
+            require_full_rule(location, text)
+
+    # Story-level and SOWB-10-13 surfaces must not state a narrower rule.
+    for key, text in _story_texts_for_keys(
+        document, ("SOWB-9", "SOWB-10", "SOWB-11", "SOWB-12", "SOWB-13")
+    ).items():
+        lower = _lower(text)
+        if "repeated" in lower and ("reject" in lower or "re-review" in lower):
+            require_full_rule(f"Schedule 1 {key}", text)
+
+    # The B23 rule must expressly reach individual story acceptance and Final Acceptance.
+    clause5_lower = _lower(clauses.get("5", ""))
+    for phrase in (
+        "repeated-rejection grounds in clause 5.4 (b23) apply to individual story acceptance",
+        "final acceptance pack",
+    ):
+        if phrase not in clause5_lower:
+            findings.append(
+                _check_finding(
+                    "Clause 5.5A",
+                    "Clause 5 does not expressly apply the B23 repeated-rejection grounds to "
+                    "individual story acceptance and Final Acceptance.",
+                    "Cross-reference the B23 grounds in Clauses 5.1A and 5.5A.",
+                )
+            )
+
+    structured = commercial.get("repeated_rejection") or {}
+    if list(structured.get("grounds") or []) != list(B23_REPEATED_REJECTION_GROUNDS):
+        findings.append(
+            _check_finding(
+                "commercial repeated_rejection",
+                "The structured repeated-rejection grounds are not exactly the four B23 grounds.",
+                "Store exactly the four B23 grounds in the commercial record.",
+            )
+        )
+    if structured.get("four_grounds_only") is not True:
+        findings.append(
+            _check_finding(
+                "commercial repeated_rejection",
+                "The structured record does not mark the four grounds as exhaustive.",
+                "Record that no narrower repeated-rejection limitation applies.",
+            )
+        )
+    schedule2_repeated = schedule2.get("repeated_rejection") or {}
+    if list(schedule2_repeated.get("grounds") or []) != list(
+        B23_REPEATED_REJECTION_GROUNDS
+    ):
+        findings.append(
+            _check_finding(
+                "Schedule 2 repeated_rejection",
+                "Schedule 2 does not carry exactly the four B23 grounds.",
+                "Synchronise Schedule 2 from the commercial record.",
+            )
+        )
+
+    # Structured acceptance/evidence fields must also carry the full rule.
+    for location, text in (
+        ("commercial acceptance_process", str(commercial.get("acceptance_process") or "")),
+        (
+            "commercial final_acceptance_definition",
+            str(commercial.get("final_acceptance_definition") or ""),
+        ),
+    ):
+        if B23_REPEATED_REJECTION_RULE not in _flat(text):
+            findings.append(
+                _check_finding(
+                    location,
+                    "The commercial record does not carry the complete B23 rule.",
+                    "Synchronise the acceptance narrative from the B23 four-ground rule.",
+                )
+            )
+
+    # No residual single-ground wording may remain in any representation.
+    residual_texts: list[tuple[str, str]] = [
+        ("document", " ".join(_all_text(document))),
+        ("commercial record", " ".join(_all_text(commercial))),
+        ("evidence", evidence_text or ""),
+        ("PDF", pdf_text or ""),
+        ("Word", word_text or ""),
+        (
+            "Jira/Notion plan",
+            json.dumps(plan, ensure_ascii=False, sort_keys=True) if plan else "",
+        ),
+        (
+            "business brief",
+            json.dumps(brief, ensure_ascii=False, sort_keys=True) if brief else "",
+        ),
+        (
+            "Blueprint",
+            json.dumps(
+                (blueprint_fixture or {}).get("blueprint") or {},
+                ensure_ascii=False,
+                sort_keys=True,
+            )
+            if blueprint_fixture
+            else "",
+        ),
+    ]
+    for location, text in residual_texts:
+        lower = _lower(text)
+        for phrase in CF01_FORBIDDEN_RESIDUAL_PHRASES:
+            if phrase in lower:
+                findings.append(
+                    _check_finding(
+                        location,
+                        f"A residual repeated-rejection limitation remains: {phrase!r}.",
+                        "Remove the narrower repeated-rejection wording.",
+                    )
+                )
+    return findings
+
+
+def _cf02_external_call_findings(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    *,
+    blueprint_fixture: dict[str, Any] | None = None,
+    brief: dict[str, Any] | None = None,
+    plan: dict[str, Any] | None = None,
+    config: dict[str, Any] | None = None,
+    evidence_text: str | None = None,
+    pdf_text: str | None = None,
+    word_text: str | None = None,
+) -> list[dict[str, str]]:
+    """CF-02: every representation forbids all external calls and read-only access."""
+    findings: list[dict[str, str]] = []
+    statement = CF02_EXTERNAL_CALL_POLICY_STATEMENT
+    clauses = _clause_texts(document)
+    schedule1 = _schedule(document, "1") or {}
+    schedule2 = _schedule(document, "2") or {}
+    story_texts = _story_texts_for_keys(document, ("SOWB-9",))
+
+    required_surfaces: list[tuple[str, str]] = [
+        ("Clause 2", clauses.get("2", "")),
+        ("Clause 5", clauses.get("5", "")),
+        ("acceptance_process", str(document.get("acceptance_process") or "")),
+        ("executive_summary", str(document.get("executive_summary") or "")),
+        (
+            "assumptions_and_dependencies",
+            " ".join(str(item) for item in document.get("assumptions_and_dependencies") or []),
+        ),
+        (
+            "compliance_notes",
+            " ".join(str(item) for item in document.get("compliance_notes") or []),
+        ),
+        (
+            "Schedule 1 SOWB-9",
+            story_texts.get("SOWB-9", ""),
+        ),
+        (
+            "Schedule 1 definition_of_done",
+            " ".join(str(item) for item in schedule1.get("definition_of_done") or []),
+        ),
+        (
+            "Schedule 2 acceptance_process",
+            str(schedule2.get("acceptance_process") or ""),
+        ),
+        (
+            "Schedule 2 final_acceptance_definition",
+            str(schedule2.get("final_acceptance_definition") or ""),
+        ),
+        (
+            "Schedule 2 external_calls_policy",
+            json.dumps(schedule2.get("external_calls_policy") or {}, ensure_ascii=False),
+        ),
+        ("commercial acceptance_process", str(commercial.get("acceptance_process") or "")),
+        (
+            "commercial final_acceptance_definition",
+            str(commercial.get("final_acceptance_definition") or ""),
+        ),
+    ]
+    for location, text in required_surfaces:
+        if statement not in _flat(text):
+            findings.append(
+                _check_finding(
+                    location,
+                    "The surface does not carry the exact CF-02 prohibition of every external "
+                    "call, including read-only calls, with local synthetic data and simulated "
+                    "integrations only.",
+                    "Apply the CF-02 SOWB-9 policy statement verbatim.",
+                )
+            )
+
+    for location, text in (
+        ("evidence", evidence_text),
+        ("PDF", pdf_text),
+        ("Word", word_text),
+        (
+            "business brief",
+            json.dumps(brief, ensure_ascii=False, sort_keys=True) if brief is not None else None,
+        ),
+        (
+            "Jira/Notion plan",
+            json.dumps(plan, ensure_ascii=False, sort_keys=True) if plan is not None else None,
+        ),
+        (
+            "live config",
+            json.dumps(config, ensure_ascii=False, sort_keys=True) if config is not None else None,
+        ),
+        (
+            "Blueprint SOWB-9",
+            _blueprint_story_text(blueprint_fixture, "SOWB-9")
+            if blueprint_fixture is not None
+            else None,
+        ),
+        (
+            "Blueprint definition_of_done",
+            " ".join(
+                str(item)
+                for item in ((blueprint_fixture or {}).get("blueprint") or {}).get(
+                    "definition_of_done"
+                )
+                or []
+            )
+            if blueprint_fixture is not None
+            else None,
+        ),
+    ):
+        if text is None:
+            continue
+        if statement not in _flat(text):
+            missing = [
+                location,
+                "does not carry the exact CF-02 zero-external-calls statement",
+            ]
+            findings.append(
+                _check_finding(
+                    missing[0],
+                    missing[1] + " including read-only calls and local synthetic simulation.",
+                    "Synchronise the CF-02 statement to this surface.",
+                )
+            )
+
+    policy = commercial.get("external_calls_policy") or {}
+    if statement not in str(policy.get("statement") or ""):
+        findings.append(
+            _check_finding(
+                "commercial external_calls_policy",
+                "The structured policy is missing the exact CF-02 statement.",
+                "Store the approved CF-02 policy statement.",
+            )
+        )
+    for flag, expected in (
+        ("prohibits_external_calls", True),
+        ("includes_read_only_calls", True),
+        ("zero_external_calls", True),
+        ("zero_external_writes", True),
+        ("external_access_permitted", False),
+        ("local_synthetic_data_only", True),
+        ("integration_simulation_only", True),
+    ):
+        if policy.get(flag) is not expected:
+            findings.append(
+                _check_finding(
+                    "commercial external_calls_policy",
+                    f"The structured CF-02 flag {flag!r} must be {expected!r}.",
+                    "Record the approved zero-external-calls policy.",
+                )
+            )
+    schedule_policy = schedule2.get("external_calls_policy") or {}
+    if schedule_policy.get("statement") != statement or any(
+        schedule_policy.get(flag) is not expected
+        for flag, expected in (
+            ("prohibits_external_calls", True),
+            ("includes_read_only_calls", True),
+            ("zero_external_calls", True),
+            ("zero_external_writes", True),
+            ("external_access_permitted", False),
+            ("local_synthetic_data_only", True),
+            ("integration_simulation_only", True),
+        )
+    ):
+        findings.append(
+            _check_finding(
+                "Schedule 2 external_calls_policy",
+                "Schedule 2 does not mirror the structured CF-02 policy.",
+                "Synchronise Schedule 2 from the commercial record.",
+            )
+        )
+
+    # Scan every relevant representation for wording that would permit read-only or external
+    # access.  Remove the canonical statement first so its own words are not misread.
+    permissive_patterns = (
+        r"(?i)no\s+live\s+writes?",
+        r"(?i)external\s+writes?\s+are\s+out\s+of\s+scope",
+        r"(?i)no\s+external\s+jira\s+or\s+notion\s+write[^.]{0,80}without",
+        r"(?i)read[- ]only\s+(?:access|call|calls|reads?)\s+(?:is|are)\s+(?:allowed|permitted|authori[sz]ed)",
+        r"(?i)(?:allowed|permitted|authori[sz]ed|may|can)\s+(?:make\s+)?(?:an?\s+)?read[- ]only\s+(?:access|call|calls|reads?)",
+        r"(?i)(?:allowed|permitted|authori[sz]ed|may|can)\s+(?:make\s+)?(?:an?\s+)?external\s+(?:call|access)",
+        r"(?i)external\s+calls?\s+(?:are|is)\s+(?:allowed|permitted)",
+    )
+    all_surfaces: list[tuple[str, str]] = [
+        ("document", " ".join(_all_text(document))),
+        ("commercial record", " ".join(_all_text(commercial))),
+        ("evidence", evidence_text or ""),
+        ("PDF", pdf_text or ""),
+        ("Word", word_text or ""),
+        (
+            "Jira/Notion plan",
+            json.dumps(plan, ensure_ascii=False, sort_keys=True) if plan else "",
+        ),
+        (
+            "business brief",
+            json.dumps(brief, ensure_ascii=False, sort_keys=True) if brief else "",
+        ),
+        (
+            "live config",
+            json.dumps(config, ensure_ascii=False, sort_keys=True) if config else "",
+        ),
+        (
+            "Blueprint",
+            json.dumps(blueprint_fixture, ensure_ascii=False, sort_keys=True)
+            if blueprint_fixture
+            else "",
+        ),
+    ]
+    for location, text in all_surfaces:
+        normalized = _flat(text).replace(_flat(statement), " ")
+        for pattern in permissive_patterns:
+            if re.search(pattern, normalized):
+                findings.append(
+                    _check_finding(
+                        location,
+                        "The representation still contains wording that limits the prohibition "
+                        "to writes or permits read-only/external access.",
+                        "Remove the permissive wording and carry the CF-02 policy.",
+                    )
+                )
+        for sentence in re.split(r"(?<=[.!?])\s+", normalized):
+            if re.search(
+                r"(?i)(?:no|zero|without)\s+external\s+writes?\b", sentence
+            ) and "external call" not in sentence.lower():
+                findings.append(
+                    _check_finding(
+                        location,
+                        "A sentence prohibits only external writes without prohibiting external "
+                        "calls: " + sentence[:160],
+                        "Prohibit all external calls, including read-only calls, and external writes.",
+                    )
+                )
+    return findings
+
+
+def advanced_deterministic_checks_518(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    *,
+    blueprint_fixture: dict[str, Any] | None = None,
+    brief: dict[str, Any] | None = None,
+    plan: dict[str, Any] | None = None,
+    config: dict[str, Any] | None = None,
+    evidence_text: str | None = None,
+    pdf_text: str | None = None,
+    word_text: str | None = None,
+) -> dict[str, Any]:
+    """Run the two Phase 5.18 CF-01/CF-02 deterministic checks."""
+    checks = {
+        "cf01_b23_four_grounds_consistency": _cf01_b23_consistency_findings(
+            document,
+            commercial,
+            blueprint_fixture=blueprint_fixture,
+            brief=brief,
+            plan=plan,
+            evidence_text=evidence_text,
+            pdf_text=pdf_text,
+            word_text=word_text,
+        ),
+        "cf02_zero_external_calls": _cf02_external_call_findings(
+            document,
+            commercial,
+            blueprint_fixture=blueprint_fixture,
+            brief=brief,
+            plan=plan,
+            config=config,
+            evidence_text=evidence_text,
+            pdf_text=pdf_text,
+            word_text=word_text,
+        ),
+    }
+    return {
+        "ok": all(not findings for findings in checks.values()),
+        "checks": {
+            name: {"ok": not findings, "findings": findings}
+            for name, findings in checks.items()
+        },
+    }
+
+
+def revision_7_finding_resolution(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    blueprint_fixture: dict[str, Any] | None = None,
+    *,
+    brief: dict[str, Any] | None = None,
+    plan: dict[str, Any] | None = None,
+    config: dict[str, Any] | None = None,
+    evidence_text: str | None = None,
+    pdf_text: str | None = None,
+    word_text: str | None = None,
+) -> dict[str, Any]:
+    """Deterministically verify the two consolidated Revision 7 findings are fixed."""
+    checks = advanced_deterministic_checks_518(
+        document,
+        commercial,
+        blueprint_fixture=blueprint_fixture,
+        brief=brief,
+        plan=plan,
+        config=config,
+        evidence_text=evidence_text,
+        pdf_text=pdf_text,
+        word_text=word_text,
+    )["checks"]
+    return {
+        "checks": {
+            name: {"resolved": item["ok"], "findings": item["findings"]}
+            for name, item in checks.items()
+        },
+        "all_resolved": all(item["ok"] for item in checks.values()),
+        "findings": [
+            finding for item in checks.values() for finding in item["findings"]
+        ],
+    }
+
+
 def revision_6_finding_resolution(
     document: dict[str, Any],
     commercial: dict[str, Any],
@@ -4330,6 +5013,7 @@ def revision_4_finding_resolution(
     sowb13_ok = bool(criteria) and any(
         _b12_simulation_text_present(item) for item in criteria
     )
+    m4_ok = False
     m4_ok = not (
         "hypercare" in _lower(schedule1_m4.get("objective"))
         and not _any(

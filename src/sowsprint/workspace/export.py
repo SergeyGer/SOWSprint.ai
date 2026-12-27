@@ -16,7 +16,8 @@ from typing import Any
 from ..export.sow_markdown import render_sow_diff, render_sow_markdown
 from ..export.sow_pdf import schedule_identifier
 from ..models import SOWDocument, diff_sow
-from ..review.report import ExportContent, ExportRow, build_export
+from ..review.report import ExportAuditRow, ExportContent, ExportRow, build_export
+from .audit_binding import describe_audit_result
 from .service import WorkspaceCase
 
 _DIFF_SKIP_TOP_LEVEL = {"clauses", "schedules", "payment_schedule"}
@@ -314,13 +315,116 @@ def contract_docx_bytes(
     return buffer.getvalue()
 
 
-def review_export_content(case: WorkspaceCase) -> ExportContent:
-    """Full, untruncated review export for one Workspace case (P1-05).
+def _audit_rows(bundle: Any) -> tuple[ExportAuditRow, ...]:
+    rows: list[ExportAuditRow] = []
+    if bundle is None:
+        return ()
+    for view in bundle.audits:
+        result = (
+            describe_audit_result(
+                role=view.role,
+                entry_id=view.entry_id,
+                execution_status=view.audit_execution_status,
+                quality_status=view.document_quality_status,
+                acceptance_status=view.candidate_acceptance_status,
+                findings_count=view.final_findings_count,
+            )
+            if view.found
+            else f"Audit result not available: {view.error or 'missing'}"
+        )
+        rows.append(
+            ExportAuditRow(
+                label=view.label,
+                role=view.role,
+                entry_id=view.entry_id,
+                execution_status=view.audit_execution_status,
+                quality_status=view.document_quality_status,
+                acceptance_status=view.candidate_acceptance_status,
+                findings_count=view.final_findings_count,
+                result=result,
+            )
+        )
+    return tuple(rows)
 
-    Every finding description is exported verbatim with its clause/location and number.  The
-    automated gate reason is kept in its own ``system_status`` field (`System status (automated
-    gate — not a human reviewer decision)`), never under the human "Reviewer decisions recorded"
-    heading.  Only actual recorded human decisions populate that heading.
+
+def _consolidated_rows(case: WorkspaceCase, bundle: Any, findings: Any) -> tuple[ExportRow, ...]:
+    if bundle is None or not findings:
+        return ()
+    entry_by_ordinal = {view.ordinal: view.entry_id for view in bundle.audits}
+    sources_order = {1: "Primary", 2: "Diagnostic 1", 3: "Diagnostic 2"}
+    rows: list[ExportRow] = []
+    for finding in findings:
+        sources = "; ".join(
+            f"{sources_order.get(ordinal, f'Audit {ordinal}')} "
+            f"({entry_by_ordinal.get(ordinal) or 'entry not recorded'}) x{count}"
+            for ordinal, count in finding.per_audit
+            if count
+        )
+        locations = tuple(
+            dict.fromkeys(
+                member.finding.location or "location not recorded"
+                for member in finding.members
+            )
+        )
+        remediations: list[str] = []
+        occurrences: list[str] = []
+        for member in finding.members:
+            entry = entry_by_ordinal.get(member.audit_ordinal) or "entry not recorded"
+            detail = (
+                f"{member.audit_label} ({entry}) — role {member.audit_role}; "
+                f"clause/location: {member.finding.location or 'location not recorded'}; "
+                f"full description: {member.finding.description}"
+            )
+            if member.finding.remediation:
+                detail += f"; remediation recommendation: {member.finding.remediation}"
+                remediations.append(
+                    f"{member.audit_label} ({entry}): {member.finding.remediation}"
+                )
+            occurrences.append(detail)
+        assessment = (
+            f"severity {finding.severity}; {finding.classification}; categories: "
+            f"{', '.join(finding.categories) or 'not recorded'}; candidate acceptance: "
+            f"{', '.join(finding.acceptance_classes) or 'not recorded'}"
+        )
+        decision_text = (
+            "not recorded"
+            if case.decision is None
+            else f"{case.decision.decision} by {case.decision.actor_id} "
+            f"({case.decision.actor_role or 'role not recorded'})"
+        )
+        rows.append(
+            ExportRow(
+                finding_id=finding.finding_id,
+                claim=finding.title,
+                assessment=assessment,
+                decision=decision_text,
+                status="not resolved",
+                location="; ".join(locations) or "location not recorded",
+                sources=sources,
+                remediation=" | ".join(dict.fromkeys(remediations)),
+                occurrence_details=tuple(occurrences),
+            )
+        )
+    return tuple(rows)
+
+
+def review_export_content(
+    case: WorkspaceCase,
+    *,
+    audit_bundle: Any = None,
+    consolidated_findings: Any = None,
+) -> ExportContent:
+    """Full, untruncated review export for one Workspace case (Phase 5.15C/5.17F).
+
+    The primary audit's findings remain separately readable in ``rows``.  The consolidated unique
+    findings (primary + diagnostics, deduplicated) are exported with every source audit entry,
+    full description, clause/location and remediation recommendation, and the unique count is the
+    only "Outstanding findings" number so a repeated finding is never double-counted.
+
+    Every finding description is exported verbatim.  The automated gate reason is kept in its own
+    ``system_status`` field (`System status (automated gate — not a human reviewer decision)`),
+    never under the human "Reviewer decisions recorded" heading.  Only actual recorded human
+    decisions populate that heading.
     """
     rows: list[ExportRow] = []
     for index, finding in enumerate(case.revision.findings or [], start=1):
@@ -336,8 +440,34 @@ def review_export_content(case: WorkspaceCase) -> ExportContent:
                 f"({case.decision.actor_role or 'role not recorded'})",
                 "not resolved" if finding else "resolved",
                 location=str(finding.get("location") or "location not recorded"),
+                remediation=str(finding.get("remediation") or ""),
             )
         )
+    bundle = audit_bundle
+    if bundle is None and case.store_config is not None:
+        try:
+            # Imported here so workspace.insights can keep importing export helpers without a
+            # module-level cycle through the export module.
+            from .insights import consolidate_findings, load_audit_bundle
+
+            bundle = load_audit_bundle(case.store_config, case)
+            if consolidated_findings is None:
+                consolidated_findings = consolidate_findings(bundle)
+        except Exception:
+            bundle = None
+    if bundle is not None and consolidated_findings is None:
+        from .insights import consolidate_findings
+
+        consolidated_findings = consolidate_findings(bundle)
+    consolidated = _consolidated_rows(case, bundle, consolidated_findings or ())
+    audits = _audit_rows(bundle)
+    outstanding = len(consolidated) if consolidated else len(case.revision.findings or [])
+    if case.decision is not None:
+        approval_label = "APPROVED" if case.is_approved else "CHANGES REQUESTED"
+    elif case.gate.allowed:
+        approval_label = "READY FOR HUMAN APPROVAL"
+    else:
+        approval_label = "BLOCKED"
     human_decisions: tuple[str, ...] = ()
     if case.decision is not None:
         human_decisions = (
@@ -351,10 +481,13 @@ def review_export_content(case: WorkspaceCase) -> ExportContent:
         workflow="sow_draft",
         approved=case.is_approved,
         rows=rows,
-        outstanding=len(case.revision.findings or []),
+        outstanding=outstanding,
         limitations=[],
         decisions=human_decisions,
         system_status=case.status_reason,
+        consolidated_rows=consolidated,
+        audits=audits,
+        approval_label=approval_label,
     )
     return replace(
         content,

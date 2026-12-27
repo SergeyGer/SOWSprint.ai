@@ -77,6 +77,7 @@ from ..review.scenario_b_rules import (
     owner_decisions_5_15,
     owner_decisions_5_16,
     owner_decisions_5_17,
+    owner_decisions_5_18,
 )
 from ..telemetry.pricing import SHADOW_PRICE, lookup
 from ..telemetry.tracker import estimate_tokens
@@ -111,19 +112,21 @@ def _live_business_brief(brief: dict[str, Any]) -> dict[str, Any]:
     scope["constraints"] = [
         constraint
         for constraint in scope.get("constraints") or []
-        if constraint != "Offline-only validation; no network calls."
+        if not str(constraint).startswith("Offline-only validation")
     ]
     scope["constraints"].append(
         "The controlled-live run uses real model providers for drafting and audit; the "
-        "deliverable environment remains TEST ONLY with zero external writes."
+        "deliverable environment remains TEST ONLY with zero external calls (including any "
+        "read-only external call) and zero external writes."
     )
     scope["out_of_scope"] = [
         item
         for item in scope.get("out_of_scope") or []
-        if item != "Live LLM generation, paid provider calls, or real API writes."
+        if not str(item).startswith("Live LLM generation, paid provider calls")
     ]
     scope["out_of_scope"].append(
-        "Real Jira/Notion object creation and any external API write."
+        "Real Jira/Notion object creation, any external call (including any read-only external "
+        "call) and any external write against the deliverable environment."
     )
     live_metrics: list[str] = []
     for metric in scope.get("success_metrics") or []:
@@ -1133,6 +1136,44 @@ def phase517_checks(
     return result
 
 
+def phase518_checks(
+    document: dict[str, Any],
+    live_inputs: dict[str, Any],
+    *,
+    evidence_text: str | None = None,
+    pdf_text: str | None = None,
+    word_text: str | None = None,
+    plan_text: str | None = None,
+) -> dict[str, Any]:
+    """Run the Phase 5.18 CF-01/CF-02 deterministic checks against the approved inputs."""
+    from .scenario_b_rules import advanced_deterministic_checks_518
+
+    commercial = live_inputs.get("commercial") or {}
+    if not owner_decisions_5_18(commercial):
+        return {"ok": True, "checks": {}, "applicable": False}
+    if evidence_text is None:
+        evidence_text = build_evidence(live_inputs)[0]
+    if plan_text is None:
+        plan_text = json.dumps(
+            live_inputs.get("test_plan") or {}, sort_keys=True, ensure_ascii=False, default=str
+        )
+    if word_text is None:
+        word_text = word_surface_text(document)
+    result = advanced_deterministic_checks_518(
+        document,
+        commercial,
+        blueprint_fixture=live_inputs.get("blueprint_fixture"),
+        brief=live_inputs.get("business_brief"),
+        plan=live_inputs.get("test_plan"),
+        config=live_inputs.get("config"),
+        evidence_text=evidence_text,
+        pdf_text=pdf_text,
+        word_text=word_text,
+    )
+    result["applicable"] = True
+    return result
+
+
 def validate_live_document(
     document: dict[str, Any], live_inputs: dict[str, Any]
 ) -> dict[str, Any]:
@@ -1236,6 +1277,12 @@ def validate_live_document(
             )
     phase517 = phase517_checks(data, live_inputs)
     for check_name, check in (phase517.get("checks") or {}).items():
+        for finding in check.get("findings") or []:
+            errors.append(
+                f"SOW {check_name}: {finding.get('description')}"
+            )
+    phase518 = phase518_checks(data, live_inputs, pdf_text=pdf_text)
+    for check_name, check in (phase518.get("checks") or {}).items():
         for finding in check.get("findings") or []:
             errors.append(
                 f"SOW {check_name}: {finding.get('description')}"

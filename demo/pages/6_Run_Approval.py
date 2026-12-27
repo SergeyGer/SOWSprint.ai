@@ -33,6 +33,7 @@ from sowsprint.export.sow_markdown import render_sow_markdown  # noqa: E402
 from sowsprint.export.sow_pdf import render_sow_pdf  # noqa: E402
 from sowsprint.models import SOWDocument  # noqa: E402
 from sowsprint.review.report import docx_bytes, pdf_bytes  # noqa: E402
+from sowsprint.workspace.audit_binding import describe_audit_result  # noqa: E402
 from sowsprint.workspace.clarification_context import (  # noqa: E402
     location_context,
     payment_topics,
@@ -127,8 +128,19 @@ def _plural(count: int, singular: str, plural: str | None = None) -> str:
     return f"{count} {singular if count == 1 else (plural or singular + 's')}"
 
 
-def _case_headline(case: WorkspaceCase) -> str:
-    """Concise business headline: revision, decision state and the two counts that block it."""
+def _approval_label(case: WorkspaceCase) -> str:
+    """Revision-level approval state shown next to each separate audit result."""
+    if case.decision is not None:
+        return "APPROVED" if case.decision.is_approval else "CHANGES REQUESTED"
+    return "READY" if case.approvable else "BLOCKED"
+
+
+def _case_headline(case: WorkspaceCase, unique_findings: int) -> str:
+    """Concise business headline: document status, unique findings and decision state.
+
+    Phase 5.17F: the first-screen finding counter is the unique consolidated count (primary +
+    diagnostic audits deduplicated), never the primary-audit count alone.
+    """
     if case.decision is not None:
         state = "Approved." if case.decision.is_approval else "Changes requested."
     elif case.approvable:
@@ -138,11 +150,10 @@ def _case_headline(case: WorkspaceCase) -> str:
     details: list[str] = []
     if not case.clarifications_error and case.open_clarifications:
         details.append(_plural(len(case.open_clarifications), "open question"))
-    findings = case.revision.findings
-    if findings:
-        details.append(_plural(len(findings), "finding"))
+    if unique_findings:
+        details.append(f"{_plural(unique_findings, 'unique finding')}")
     suffix = (" " + " and ".join(details) + ".") if details else ""
-    return f"{case.revision_label}. {state}{suffix}"
+    return f"{case.revision_label}. {case.business_status}. {state}{suffix}"
 
 
 def _status_card(case: WorkspaceCase) -> None:
@@ -167,8 +178,8 @@ def _status_card(case: WorkspaceCase) -> None:
             )
 
 
-def _next_step_panel(case: WorkspaceCase) -> None:
-    """The first screen's clear next step: this case's questions (P0 UX)."""
+def _next_step_panel(case: WorkspaceCase, unique_findings: int) -> None:
+    """The first screen's clear next available action (Phase 5.15C/5.17F UX)."""
     open_count = 0 if case.clarifications_error else len(case.open_clarifications)
     st.markdown("### Next step")
     if open_count:
@@ -186,20 +197,106 @@ def _next_step_panel(case: WorkspaceCase) -> None:
             "Opens the Clarifications page filtered to this case only, with the clause each "
             "question relates to."
         )
-    else:
+        return
+    if case.decision is not None:
+        decision_label = "approved" if case.decision.is_approval else "changes requested"
         st.write(
-            f"No open clarification questions for {case.revision_label}. "
-            + (
-                "Review the findings and record a decision below."
-                if case.revision.findings
-                else "Review the evidence and record a decision below."
-            )
+            f"{case.revision_label} is already {decision_label} by {case.decision.actor_id}. "
+            "No further decision is available for this exact revision."
         )
         if st.button("Open clarification history", key="workspace_open_clarifications"):
             st.switch_page("pages/7_Clarifications.py", query_params={"run": case.run_id})
+        return
+    if case.approvable:
+        st.write(
+            f"{case.revision_label} is ready for a human decision. Use Approve this revision or "
+            "Request changes in the Human decision section below."
+        )
+        st.caption(
+            "This is the next available action. Approval never provisions Jira, Notion or any "
+            "other external system."
+        )
+        if st.button("Open clarification history", key="workspace_open_clarifications"):
+            st.switch_page("pages/7_Clarifications.py", query_params={"run": case.run_id})
+        return
+    # Blocked: state the next available action rather than only "review below".
+    if unique_findings:
+        next_action = (
+            f"Review the {unique_findings} unique consolidated finding(s) and the gate reasons; "
+            "approval becomes available only for a new explicitly accepted revision with no "
+            "remaining blockers."
+        )
+    else:
+        next_action = (
+            "Review the approval gate reasons; approval becomes available only when every gate "
+            "passes for an explicitly accepted revision."
+        )
+    st.write(next_action)
+    if unique_findings:
+        _jump_to_findings_button(unique_findings, key_suffix="next-step")
+    st.caption(f"Blocked now: {case.gate.reason}")
+    if st.button("Open clarification history", key="workspace_open_clarifications"):
+        st.switch_page("pages/7_Clarifications.py", query_params={"run": case.run_id})
 
 
-def _backend_columns(case: WorkspaceCase) -> None:
+def _jump_to_findings_button(
+    unique_findings: int | None = None, *, key_suffix: str = "default"
+) -> None:
+    """Direct control that jumps to the consolidated findings on the first screen."""
+    label = (
+        f"Open consolidated findings — {unique_findings} unique"
+        if unique_findings
+        else "Open consolidated findings"
+    )
+    if st.button(
+        label, key=f"workspace_open_consolidated_findings_{key_suffix}"
+    ):
+        st.session_state["workspace_show_consolidated"] = True
+        st.rerun()
+    if st.button(
+        "Jump to consolidated findings",
+        key=f"workspace_jump_consolidated_findings_{key_suffix}",
+    ):
+        st.session_state["workspace_show_consolidated"] = True
+        st.rerun()
+
+
+def _finding_sources_with_entries(finding, bundle: AuditBundle) -> str:
+    entry_by_ordinal = {view.ordinal: view.entry_id for view in bundle.audits}
+    labels = {1: "Primary", 2: "Diagnostic 1", 3: "Diagnostic 2"}
+    return "; ".join(
+        f"{labels.get(ordinal, f'Audit {ordinal}')} "
+        f"({entry_by_ordinal.get(ordinal) or 'entry not recorded'})"
+        for ordinal, count in finding.per_audit
+        if count
+    )
+
+
+def _at_a_glance_panel(
+    case: WorkspaceCase, unique_findings: int, findings, bundle: AuditBundle
+) -> None:
+    """The first thing the user sees: document status, findings and next action."""
+    with st.container(border=True):
+        st.markdown("### At a glance")
+        columns = st.columns(3)
+        columns[0].metric("Document status", case.business_status)
+        columns[1].metric("Unique findings", str(unique_findings))
+        columns[2].metric("Approval", _approval_label(case))
+        if findings:
+            st.markdown(
+                "**Unique findings (consolidated across all audits):** "
+                + " · ".join(
+                    f"{finding.finding_id} ({_finding_sources_with_entries(finding, bundle)})"
+                    for finding in findings
+                )
+            )
+            _jump_to_findings_button(unique_findings, key_suffix="glance")
+        else:
+            st.caption("No unique consolidated findings are recorded across the audits.")
+
+
+
+def _backend_columns(case: WorkspaceCase, unique_findings: int) -> None:
     revision = case.revision
     human = case.decision.decision.upper() if case.decision else "NOT_REQUESTED"
     open_text = "UNVERIFIED" if case.clarifications_error else str(len(case.open_clarifications))
@@ -213,6 +310,7 @@ def _backend_columns(case: WorkspaceCase) -> None:
             "Primary active findings",
             "UNVERIFIED" if case.revision.findings is None else str(len(case.revision.findings)),
         ),
+        ("Unique consolidated findings", str(unique_findings)),
     ]
     for index in range(0, len(metrics), 2):
         cols = st.columns(2)
@@ -414,16 +512,19 @@ def _full_sow_panel(case: WorkspaceCase) -> None:
     st.markdown(render_sow_markdown(sow))
 
 
-def _findings_panel(case: WorkspaceCase) -> None:
+def _findings_panel(case: WorkspaceCase, unique_findings: int) -> None:
     findings = case.revision.findings
     if findings is None:
         st.warning("The audit report does not contain a readable findings list; approval is blocked.")
         return
     st.subheader(f"Findings for {case.revision_label} ({len(findings)}) — primary audit")
     st.caption(
-        "These are the primary audit's findings. Diagnostic audit findings are shown separately in "
-        "the Three audits tab and deduplicated in Consolidated findings."
+        "These are the primary audit's findings and remain separately readable. Diagnostic audit "
+        f"findings are shown separately in the Three audits tab; the consolidated unique count "
+        f"across all audits is {unique_findings} (open Consolidated findings)."
     )
+    if unique_findings:
+        _jump_to_findings_button(unique_findings, key_suffix="primary-panel")
     if not findings:
         st.success("No active findings remain in this revision's primary audit report.")
         return
@@ -436,7 +537,6 @@ def _findings_panel(case: WorkspaceCase) -> None:
             st.write(str(finding.get("description") or finding.get("claim") or "No description."))
             if finding.get("remediation"):
                 st.caption(f"Suggested remediation: {finding['remediation']}")
-
 
 def _clarification_mapping_label(request: dict) -> str:
     mapping = clarification_decision_mapping(request)
@@ -806,15 +906,18 @@ def _audit_separation_banner(case: WorkspaceCase, bundle: AuditBundle) -> None:
     with st.container(border=True):
         st.markdown("### Audit separation — primary vs diagnostics")
         columns = st.columns(2)
+        approval_label = _approval_label(case)
         with columns[0]:
             st.markdown("**Primary audit (audit 1)**")
             if primary.found:
                 st.write(
-                    f"Execution **{primary.audit_execution_status}** · document quality "
-                    f"**{primary.document_quality_status}** · Candidate Acceptance "
-                    f"**{primary.candidate_acceptance_status}** · "
-                    f"**{primary.final_findings_count}** finding(s) · "
+                    f"Candidate Acceptance **{primary.candidate_acceptance_status}** · "
                     f"audit `{primary.audit_id or 'n/a'}` · entry `{primary.audit_entry_label}`"
+                )
+                st.markdown(
+                    f"**Audit execution — {primary.audit_execution_status} · Document quality — "
+                    f"{primary.document_quality_status} · Findings — "
+                    f"{primary.final_findings_count} primary · Approval — {approval_label}**"
                 )
             else:
                 st.error(primary.error)
@@ -823,11 +926,13 @@ def _audit_separation_banner(case: WorkspaceCase, bundle: AuditBundle) -> None:
             for diagnostic in bundle.diagnostics:
                 if diagnostic.found:
                     st.write(
-                        f"**{diagnostic.label}**: execution **"
-                        f"{diagnostic.audit_execution_status}** · document quality "
-                        f"**{diagnostic.document_quality_status}** · "
-                        f"**{diagnostic.final_findings_count}** finding(s) · entry "
-                        f"`{diagnostic.audit_entry_label}`"
+                        f"**{diagnostic.label}** · entry `{diagnostic.audit_entry_label}` · "
+                        f"Candidate Acceptance **{diagnostic.candidate_acceptance_status}**"
+                    )
+                    st.markdown(
+                        f"**Audit execution — {diagnostic.audit_execution_status} · Document "
+                        f"quality — {diagnostic.document_quality_status} · Findings — "
+                        f"{diagnostic.final_findings_count} · Approval — {approval_label}**"
                     )
                 else:
                     st.warning(f"**{diagnostic.label}**: not present — {diagnostic.error}")
@@ -874,10 +979,15 @@ def _audit_separation_banner(case: WorkspaceCase, bundle: AuditBundle) -> None:
             )
 
 
-def _audit_card(view: AuditView) -> None:
+def _audit_card(view: AuditView, case: WorkspaceCase) -> None:
+    count_label = (
+        f"{view.final_findings_count} primary finding(s)"
+        if view.role == "primary"
+        else f"{view.final_findings_count} finding(s)"
+    )
     header = (
         f"{view.label} · execution {view.audit_execution_status} · document quality "
-        f"{view.document_quality_status} · {view.final_findings_count} finding(s)"
+        f"{view.document_quality_status} · {count_label} · approval {_approval_label(case)}"
     )
     with st.expander(header, expanded=view.is_primary):
         if not view.found:
@@ -908,12 +1018,26 @@ def _audit_card(view: AuditView) -> None:
         )
         score_columns[4].metric("Findings", str(view.final_findings_count))
         st.markdown(
-            f"**Audit execution** {view.audit_execution_status} · **Document quality** "
-            f"{view.document_quality_status} · **Candidate Acceptance** "
-            f"{view.candidate_acceptance_status} · **Human approval** "
-            f"{view.human_approval_status} · **Publication** {view.publication_eligibility} · "
-            f"**Blocking findings** {view.final_blocking_count} · **Dismissed** "
-            f"{view.dismissed_count}"
+            f"**Audit execution — {view.audit_execution_status} · Document quality — "
+            f"{view.document_quality_status} · Findings — {view.final_findings_count} · "
+            f"Approval — {_approval_label(case)}**"
+        )
+        st.caption(
+            "Audit result: "
+            + describe_audit_result(
+                role=view.role,
+                entry_id=view.entry_id,
+                execution_status=view.audit_execution_status,
+                quality_status=view.document_quality_status,
+                acceptance_status=view.candidate_acceptance_status,
+                findings_count=view.final_findings_count,
+            )
+        )
+        st.markdown(
+            f"**Candidate Acceptance** {view.candidate_acceptance_status} · **Human approval "
+            f"(automatic)** {view.human_approval_status} · **Publication eligibility "
+            f"(automatic)** {view.publication_eligibility} · **Blocking findings** "
+            f"{view.final_blocking_count} · **Dismissed** {view.dismissed_count}"
         )
         st.caption(
             f"Cost: **{view.cost_label}** · prompt tokens {view.prompt_tokens:,} · completion "
@@ -974,7 +1098,7 @@ def _audit_card(view: AuditView) -> None:
                 st.caption(f"Remediation: {finding.remediation}")
 
 
-def _audits_panel(bundle: AuditBundle) -> None:
+def _audits_panel(bundle: AuditBundle, case: WorkspaceCase) -> None:
     st.subheader("Three audits — primary and diagnostics displayed separately")
     st.caption(
         "Each result is read from its own immutable audit-trail entry (primary = audit 1; "
@@ -1026,7 +1150,7 @@ def _audits_panel(bundle: AuditBundle) -> None:
         f"snapshot digest `{bundle.audits[0].identifiers.get('snapshot_hash') or ''}`"
     )
     for view in bundle.audits:
-        _audit_card(view)
+        _audit_card(view, case)
 
 
 def _consolidated_findings_panel(bundle: AuditBundle, findings) -> None:
@@ -1051,6 +1175,7 @@ def _consolidated_findings_panel(bundle: AuditBundle, findings) -> None:
         else:
             st.info("No findings are available from the audits that are present.")
         return
+    entry_by_ordinal = {view.ordinal: view.entry_id for view in bundle.audits}
     rows = []
     for finding in findings:
         per_audit = dict(finding.per_audit)
@@ -1061,7 +1186,11 @@ def _consolidated_findings_panel(bundle: AuditBundle, findings) -> None:
                 "Classification": finding.classification,
                 "Severity": finding.severity,
                 "Acceptance classification": ", ".join(finding.acceptance_classes),
-                "Sources": finding.sources_label,
+                "Sources": "; ".join(
+                    f"{label} ({entry_by_ordinal.get(ordinal) or 'entry not recorded'})"
+                    for ordinal, label in ((1, "Primary"), (2, "Diagnostic 1"), (3, "Diagnostic 2"))
+                    if per_audit.get(ordinal)
+                ),
                 "Primary": f"×{per_audit.get(1, 0)}" if per_audit.get(1) else "—",
                 "Diagnostic 1": f"×{per_audit.get(2, 0)}" if per_audit.get(2) else "—",
                 "Diagnostic 2": f"×{per_audit.get(3, 0)}" if per_audit.get(3) else "—",
@@ -1074,6 +1203,10 @@ def _consolidated_findings_panel(bundle: AuditBundle, findings) -> None:
             f"{finding.occurrence_label}"
         ):
             st.markdown(f"**{finding.title}**")
+            st.markdown(
+                "**Sources:** "
+                + _finding_sources_with_entries(finding, bundle)
+            )
             st.caption(
                 f"Category: {', '.join(finding.categories) or 'not recorded'} · Candidate-acceptance "
                 f"classification: {', '.join(finding.acceptance_classes) or 'not recorded'}"
@@ -1222,21 +1355,17 @@ config = get_workspace_config()
 identity = current_identity()
 
 st.title(PAGE_TITLE)
-st.caption(
-    "Scenario B isolated stores only: revisions, clarifications and audit trail are read-only; "
-    "review decisions and provisioning confirmations are separate local ledgers."
-)
+# Compact, always-visible mode marker (Phase 5.17F UX).  Long storage, roles and technical
+# limitation prose lives in the collapsed "About this Workspace" expander further below.
 if config.synthetic:
     st.warning(
-        "**SYNTHETIC TEST STATE** — this Workspace is an isolated demonstration with synthetic test "
-        "states. Nothing shown or recorded here is a real human approval, publication, provisioning "
-        "or legal opinion for the Scenario B document."
+        "**SYNTHETIC TEST STATE** (mode: SYNTHETIC_TEST_STATE) — test fixture only; not a real "
+        "approval, publication or legal opinion."
     )
 else:
     st.info(
-        "**REAL SCENARIO B REVIEW CONTOUR** — an isolated read-only copy of the current real "
-        "Scenario B runs, clarifications and audit trail. No synthetic fixtures live in this store. "
-        "No real human approval, publication or provisioning is recorded here."
+        "**REAL SCENARIO B REVIEW CONTOUR** (mode: real) — isolated read-only copy; no real human "
+        "approval, publication or provisioning is recorded here."
     )
 
 if identity is None:
@@ -1253,12 +1382,6 @@ if identity is None:
 roles = parse_workspace_roles(identity.role)
 role_summary = describe_account_roles(identity.role)
 st.caption(f"Signed in as **{identity.label}** (account: {identity.username}).")
-st.caption(
-    "Workspace roles: "
-    + (", ".join(role_summary.roles) if role_summary.roles else "none")
-    + " · permissions: "
-    + (", ".join(role_summary.permissions) if role_summary.permissions else "none")
-)
 if not roles:
     st.error(
         "Your signed-in account has no Workspace role (Viewer, Reviewer, Approver or Provisioning "
@@ -1295,12 +1418,10 @@ if case is None:
     st.info("This run has no saved revision to review.")
     st.stop()
 
-st.subheader(_case_headline(case))
-_next_step_panel(case)
-
 audit_bundle = load_audit_bundle(config, case)
 plan_binding = load_plan_binding(config, case, audit_bundle)
 consolidated_findings = consolidate_findings(audit_bundle)
+unique_findings = len(consolidated_findings)
 document_consistency = None
 if isinstance(case.revision.document, dict):
     try:
@@ -1314,6 +1435,54 @@ if isinstance(case.revision.document, dict):
 mandatory_checks = build_checks_dashboard(
     case, audit_bundle, document_consistency=document_consistency
 )
+
+# First-screen reading order (Phase 5.17F UX): document status, findings and the next available
+# action come before the technical details, before the long storage/roles prose and before the
+# full SOW (which remains the last tab).
+st.subheader(_case_headline(case, unique_findings))
+_next_step_panel(case, unique_findings)
+_at_a_glance_panel(case, unique_findings, consolidated_findings, audit_bundle)
+
+focus = str(st.query_params.get("focus") or "").strip().lower()
+if st.session_state.get("workspace_show_consolidated") or focus in {
+    "findings",
+    "consolidated-findings",
+}:
+    st.markdown('<a id="consolidated-findings"></a>', unsafe_allow_html=True)
+    with st.container(border=True):
+        _consolidated_findings_panel(audit_bundle, consolidated_findings)
+
+with st.expander(
+    "About this Workspace — storage, roles and technical limitations", expanded=False
+):
+    st.caption(
+        "Scenario B isolated stores only: revisions, clarifications and audit trail are read-only; "
+        "review decisions and provisioning confirmations are separate local ledgers."
+    )
+    st.caption(
+        "Workspace roles: "
+        + (", ".join(role_summary.roles) if role_summary.roles else "none")
+        + " · permissions: "
+        + (", ".join(role_summary.permissions) if role_summary.permissions else "none")
+    )
+    if config.synthetic:
+        st.caption(
+            "**SYNTHETIC TEST STATE** — this Workspace is an isolated demonstration with synthetic "
+            "test states. Nothing shown or recorded here is a real human approval, publication, "
+            "provisioning or legal opinion for the Scenario B document."
+        )
+    else:
+        st.caption(
+            "**REAL SCENARIO B REVIEW CONTOUR** — an isolated read-only copy of the current real "
+            "Scenario B runs, clarifications and audit trail. No synthetic fixtures live in this "
+            "store. No real human approval, publication or provisioning is recorded here."
+        )
+    st.caption(
+        "Technical limitations: automated findings assist human review; conflict detection is "
+        "experimental and may miss incompatible requirements. Audit execution and document "
+        "quality are separate results. This Workspace calls no Jira, Notion, Film, verifier or "
+        "external system; approval and provisioning are separate local records."
+    )
 
 review_tab, audits_tab, findings_tab, checks_tab, history_tab, sow_tab = st.tabs(
     [
@@ -1331,16 +1500,16 @@ with review_tab:
     # Mobile reading order (390 px): open questions, findings and the human decision come
     # before the long gate/download sections and before the Full SOW tab (now last).
     _clarifications_panel(service, case)
-    _findings_panel(case)
+    _findings_panel(case, unique_findings)
     _decision_panel(service, case, identity.username, identity.role)
     _gate_panel(case)
-    _backend_columns(case)
+    _backend_columns(case, unique_findings)
     _audit_separation_banner(case, audit_bundle)
     _publication_panel(config, run_id, case)
     _downloads_panel(case)
     _provisioning_panel(service, case, identity.username, identity.role)
 with audits_tab:
-    _audits_panel(audit_bundle)
+    _audits_panel(audit_bundle, case)
 with findings_tab:
     _consolidated_findings_panel(audit_bundle, consolidated_findings)
 with checks_tab:

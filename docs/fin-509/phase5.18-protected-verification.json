@@ -1,0 +1,166 @@
+{
+  "archive_policy": "Prior archived files at the baseline commit are byte-identical; Phase 5.18 adds new immutable archive files for 5.17A-1 and Blueprint v1.3.0.",
+  "budget_files": {
+    "docs/fin-509/phase5.10-budget.json": {
+      "ok": true,
+      "sha256": "28a2a0aa6a8d43e1a50fd106a025e2984c61173bc39e669f5f95ba6e971242f0"
+    },
+    "docs/fin-509/phase5.11-budget.json": {
+      "ok": true,
+      "sha256": "29a446401d6c73d834399a90f7448275f6c8276fb5779c9879e52e0158a78da0"
+    },
+    "docs/fin-509/phase5.12b-budget.json": {
+      "ok": true,
+      "sha256": "c53f6ce487fd5e884fe78fee374ea9d36245fe6e484921e4a629452e20d4a179"
+    },
+    "docs/fin-509/phase5.13c-budget.json": {
+      "ok": true,
+      "sha256": "fe52ae5326c70447d7a663feb2d474591dbaf9fca0f7c4538289f740189f5678"
+    },
+    "docs/fin-509/phase5.14-budget.json": {
+      "ok": true,
+      "sha256": "612c7f6eb798bc066c168dbf81f5c95a84f2eb90eae6ab4d2c807285a7beb6cd"
+    },
+    "docs/fin-509/phase5.15-budget.json": {
+      "ok": true,
+      "sha256": "0b2f19f0e1949a5dc099fc9cd75bb8badaa967f40025be764f49eb5a0f9c7a25"
+    },
+    "docs/fin-509/phase5.16-budget.json": {
+      "ok": true,
+      "sha256": "cb174d90ce557814309043456cf2715972908b4b5baac920548c45a1d9653074"
+    },
+    "docs/fin-509/phase5.17-budget.json": {
+      "ok": true,
+      "sha256": "8430aaad8369a72fba621d2d528e5470e0732a0337b7c6a25f408624c529879c"
+    }
+  },
+  "errors": [],
+  "externally_owned_workspace_docs_excluded": [
+    "docs/fin-509/workspace-5.15",
+    "docs/fin-509/workspace-5.16",
+    "docs/fin-509/workspace-5.17",
+    "docs/fin-509/workspace-5.17-uat"
+  ],
+  "ok": true,
+  "prior_docs_changed": [],
+  "prior_docs_checked": 283,
+  "scenario_b_audit_entries": [
+    "0001-audit-18f09d8a59c1638e",
+    "0002-audit-d08d8040e4a26621",
+    "0003-freeze-audit-5180ab6de428e31b",
+    "0004-audit-5180ab6de428e31b",
+    "0005-freeze-audit-462a27e9677a3d32",
+    "0006-audit-462a27e9677a3d32",
+    "0007-freeze-audit-11faa7aab9b44f38",
+    "0008-audit-11faa7aab9b44f38",
+    "0009-freeze-audit-14a898e3385500ea",
+    "0010-audit-14a898e3385500ea",
+    "0011-freeze-audit-14a898e3385500ea",
+    "0012-audit-14a898e3385500ea",
+    "0013-freeze-audit-14a898e3385500ea",
+    "0014-audit-14a898e3385500ea",
+    "0015-freeze-audit-0f797511301e994b",
+    "0016-audit-0f797511301e994b",
+    "0017-freeze-audit-0f797511301e994b",
+    "0018-audit-0f797511301e994b",
+    "0019-freeze-audit-0f797511301e994b",
+    "0020-audit-0f797511301e994b"
+  ],
+  "scenario_b_audit_entry_count": 20,
+  "targets": {
+    "data/clarifications.db": {
+      "bytes": 122880,
+      "current_sha256": "7339759d5df5a7d60b6ff585d2b8f87aeb672d282c725cd2431098b0e2306223",
+      "expected_sha256": "7339759d5df5a7d60b6ff585d2b8f87aeb672d282c725cd2431098b0e2306223"
+    },
+    "data/runs.db": {
+      "bytes": 128036864,
+      "current_sha256": "6b1d57d4d1a9299f89ca2416bba4b97577b40ccdc4910d1a93486dc636f9ba61",
+      "expected_sha256": "6b1d57d4d1a9299f89ca2416bba4b97577b40ccdc4910d1a93486dc636f9ba61"
+    },
+    "data/scenario_b_live/audit-trail/audits": {
+      "current": {
+        "files": 266,
+        "tree_sha256": "aaa6d9a8e0e1ab09ce9f4d2909691e80218f3575cf7d96bbfe09ad82fdd51488"
+      },
+      "expected": {
+        "files": 266,
+        "tree_sha256": "aaa6d9a8e0e1ab09ce9f4d2909691e80218f3575cf7d96bbfe09ad82fdd51488"
+      }
+    },
+    "data/scenario_b_live/clarifications.db": {
+      "bytes": 65536,
+      "current_sha256": "19becd468871484ebbc3977e94ec638584fe8e5c31f5a39c480b4c8ccad31868",
+      "expected_sha256": "19becd468871484ebbc3977e94ec638584fe8e5c31f5a39c480b4c8ccad31868"
+    },
+    "data/scenario_b_live/runs.db": {
+      "bytes": 892928,
+      "current_sha256": "af6a8d4e791d86535466c9ac3b5ff1f0d5445421756b4c6a5538b35d40b834d9",
+      "expected_sha256": "af6a8d4e791d86535466c9ac3b5ff1f0d5445421756b4c6a5538b35d40b834d9"
+    },
+    "data/workspace-5.15c": {
+      "current": {
+        "files": 73,
+        "tree_sha256": "652c73c752992cb7ffb2f76879a880dbd96f2dcbf268826909b16074f21bc53a"
+      },
+      "expected": {
+        "files": 73,
+        "tree_sha256": "652c73c752992cb7ffb2f76879a880dbd96f2dcbf268826909b16074f21bc53a"
+      }
+    },
+    "data/workspace-5.16d": {
+      "current": {
+        "files": 553,
+        "tree_sha256": "c16eaae2225507a6baeaae4a5c502a6bb7408f316d5899bdb54b3b69e68e0395"
+      },
+      "expected": {
+        "files": 553,
+        "tree_sha256": "c16eaae2225507a6baeaae4a5c502a6bb7408f316d5899bdb54b3b69e68e0395"
+      }
+    },
+    "docs/fin-509/scenario-b/archive": {
+      "baseline_archive_unchanged": true,
+      "baseline_files_checked": 117,
+      "new_archive_files": [
+        "docs/fin-509/scenario-b/archive/business-brief-v5.17A-1.json",
+        "docs/fin-509/scenario-b/archive/commercial-terms-v5.17A-1.json",
+        "docs/fin-509/scenario-b/archive/controlled-live-config-v1.4.0.json",
+        "docs/fin-509/scenario-b/archive/jira-notion-test-plan-v5.17A-1.json",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/SHA256SUMS.txt",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/approval-binding-fixture.json",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/business-brief.json",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/commercial-terms.json",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/controlled-live-config.json",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/expected-audit-acceptance-trail.json",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/jira-notion-test-plan.json",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/semantic-support-matrix.json",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/sow-revision-1-parent.json",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/sow-revision-2-candidate.json",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-confirmations.json",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-evidence-sources.json",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-ACCEPTANCE-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-COMMERCIAL-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-COMMERCIAL-VARIATION-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-COMPLIANCE-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-CONFIDENTIALITY-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-DPO-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-GOVERNANCE-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-IP-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-LEGAL-REVIEW-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-LIABILITY-CAP-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-PAYMENTS-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-SLA-HYPERCARE-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-TERMINATION-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-WARRANTY-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/synthetic-sources/SYN-WORKS-COUNCIL-01.md",
+        "docs/fin-509/scenario-b/archive/phase5.17A-1/technical-blueprint.json",
+        "docs/fin-509/scenario-b/archive/semantic-support-matrix-v5.17A-1.json",
+        "docs/fin-509/scenario-b/archive/sow-revision-1-parent-v5.17A-1.json",
+        "docs/fin-509/scenario-b/archive/sow-revision-2-candidate-v5.17A-1.json",
+        "docs/fin-509/scenario-b/archive/synthetic-confirmations-v5.17A-1.json",
+        "docs/fin-509/scenario-b/archive/synthetic-evidence-sources-v5.17A-1.json",
+        "docs/fin-509/scenario-b/archive/technical-blueprint-v1.3.0.json"
+      ]
+    }
+  }
+}

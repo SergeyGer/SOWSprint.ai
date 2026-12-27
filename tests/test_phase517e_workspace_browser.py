@@ -52,7 +52,8 @@ from sowsprint.workspace.synthetic import (  # noqa: E402
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-LIVE = ROOT / "data" / "scenario_b_live"
+# Frozen Revision 7 fixture from 8071198 (kept on Rev7 while Phase 5.18 advances the live store).
+LIVE = ROOT / "tests" / "fixtures" / "uat_workspace_517" / "scenario_b_live"
 ACCOUNTS = [
     {"username": "owner", "display_name": "Owner Account", "role": OWNER_DEMO_ROLES},
 ]
@@ -369,13 +370,15 @@ def browser():
     from playwright.sync_api import sync_playwright
 
     playwright = sync_playwright().start()
+    instance = None
     try:
         try:
             instance = launch_chromium(playwright)
         except Exception as exc:  # pragma: no cover - host without a browser
             pytest.skip(f"NOT RUN: cannot launch Chromium ({exc})")
         yield instance
-        instance.close()
+        if instance is not None:
+            instance.close()
     finally:
         playwright.stop()
 
