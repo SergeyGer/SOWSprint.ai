@@ -33,6 +33,11 @@ from sowsprint.export.sow_markdown import render_sow_markdown  # noqa: E402
 from sowsprint.export.sow_pdf import render_sow_pdf  # noqa: E402
 from sowsprint.models import SOWDocument  # noqa: E402
 from sowsprint.review.report import docx_bytes, pdf_bytes  # noqa: E402
+from sowsprint.workspace.clarification_context import (  # noqa: E402
+    location_context,
+    payment_topics,
+    related_questions,
+)
 from sowsprint.workspace.config import get_workspace_config  # noqa: E402
 from sowsprint.workspace.decisions import (  # noqa: E402
     ApprovalBlockedError,
@@ -75,7 +80,7 @@ from sowsprint.workspace.service import (  # noqa: E402
 )
 from sowsprint.workspace.store import WorkspaceStoreError  # noqa: E402
 
-PAGE_TITLE = "Workspace review & approval"
+PAGE_TITLE = "Scenario B — review & approval"
 SIGNED_IN_NOTE = (
     "Review decisions are recorded under the signed-in identity. A deployment without authentication "
     "has no reviewer and cannot approve or reject."
@@ -118,14 +123,38 @@ def _decision_error(exc: Exception) -> None:
         st.error(f"The action failed ({type(exc).__name__}). No decision was recorded.")
 
 
+def _plural(count: int, singular: str, plural: str | None = None) -> str:
+    return f"{count} {singular if count == 1 else (plural or singular + 's')}"
+
+
+def _case_headline(case: WorkspaceCase) -> str:
+    """Concise business headline: revision, decision state and the two counts that block it."""
+    if case.decision is not None:
+        state = "Approved." if case.decision.is_approval else "Changes requested."
+    elif case.approvable:
+        state = "Ready for approval."
+    else:
+        state = "Approval blocked."
+    details: list[str] = []
+    if not case.clarifications_error and case.open_clarifications:
+        details.append(_plural(len(case.open_clarifications), "open question"))
+    findings = case.revision.findings
+    if findings:
+        details.append(_plural(len(findings), "finding"))
+    suffix = (" " + " and ".join(details) + ".") if details else ""
+    return f"{case.revision_label}. {state}{suffix}"
+
+
 def _status_card(case: WorkspaceCase) -> None:
     with st.container(border=True):
         st.markdown(f"## {case.business_status}")
-        st.caption(
-            f"{case.revision_label} · snapshot digest `{case.snapshot_digest}` · run `{case.run_id}`"
-        )
         st.markdown(f"**Status reason:** {case.status_reason}")
         st.markdown(f"**Provisioning:** {case.provisioning_status}")
+        with st.expander("Technical details — revision index, digest and run id", expanded=False):
+            st.caption(
+                f"{case.revision_label} · snapshot digest `{case.snapshot_digest}` · "
+                f"run `{case.run_id}`"
+            )
         if case.synthetic:
             st.caption(
                 "SYNTHETIC TEST STATE — this revision is a test fixture, not a real approval, "
@@ -136,6 +165,38 @@ def _status_card(case: WorkspaceCase) -> None:
                 "Real Scenario B review contour — isolated read-only copy. No real human approval, "
                 "publication or provisioning is recorded for the Scenario B document."
             )
+
+
+def _next_step_panel(case: WorkspaceCase) -> None:
+    """The first screen's clear next step: this case's questions (P0 UX)."""
+    open_count = 0 if case.clarifications_error else len(case.open_clarifications)
+    st.markdown("### Next step")
+    if open_count:
+        st.write(
+            f"{_plural(open_count, 'open question')} for {case.revision_label} need an answer "
+            "before this revision can be approved."
+        )
+        if st.button(
+            f"Answer {open_count} question{'s' if open_count != 1 else ''}",
+            type="primary",
+            key="workspace_answer_questions",
+        ):
+            st.switch_page("pages/7_Clarifications.py", query_params={"run": case.run_id})
+        st.caption(
+            "Opens the Clarifications page filtered to this case only, with the clause each "
+            "question relates to."
+        )
+    else:
+        st.write(
+            f"No open clarification questions for {case.revision_label}. "
+            + (
+                "Review the findings and record a decision below."
+                if case.revision.findings
+                else "Review the evidence and record a decision below."
+            )
+        )
+        if st.button("Open clarification history", key="workspace_open_clarifications"):
+            st.switch_page("pages/7_Clarifications.py", query_params={"run": case.run_id})
 
 
 def _backend_columns(case: WorkspaceCase) -> None:
@@ -176,7 +237,7 @@ def _gate_panel(case: WorkspaceCase) -> None:
             st.error(case.gate.reason)
 
 
-def _publication_panel(config, run_id: str) -> None:
+def _publication_panel(config, run_id: str, case: WorkspaceCase) -> None:
     with st.expander("Publication eligibility — offline handoff gate", expanded=False):
         st.caption(
             "The Workspace decision ledger is the single source of active decisions. External "
@@ -204,6 +265,19 @@ def _publication_panel(config, run_id: str) -> None:
             if trail.errors:
                 for error in trail.errors:
                     st.caption(f"Audit-trail error: {error}")
+        primary = case.primary_audit_result
+        if primary:
+            diagnostics = case.diagnostic_audit_results
+            st.caption(
+                "Publication basis — primary audit entry "
+                f"`{primary.get('audit_entry_id') or 'none'}`; diagnostic entries "
+                + (
+                    ", ".join(f"`{item.get('audit_entry_id')}`" for item in diagnostics)
+                    if diagnostics
+                    else "not resolved"
+                )
+                + ". Diagnostics are shown separately in the Three audits tab."
+            )
         st.caption(
             f"Revision {decision.revision_number or 'n/a'} · approval decision "
             f"{decision.approval_decision_id or 'none'} · approval actor "
@@ -374,6 +448,19 @@ def _clarification_mapping_label(request: dict) -> str:
     return "Decision mapping: none recorded in this row (see origin and answer)"
 
 
+def _technical_request_details(request: dict) -> None:
+    with st.expander("Technical details — request id, status, provenance", expanded=False):
+        st.caption(
+            f"Internal request id `{request.get('request_id') or 'n/a'}` · status "
+            f"`{request.get('status') or 'unknown'}` · source revision "
+            f"{request.get('source_revision')} · applied revision "
+            f"{request.get('applied_revision')} · origin "
+            f"{request.get('origin') or 'not recorded'}"
+        )
+        if request.get("finding_key"):
+            st.caption(f"Finding key: {request.get('finding_key')}")
+
+
 def _clarifications_panel(service: WorkspaceService, case: WorkspaceCase) -> None:
     requests, error = service.clarifications(case.run_id)
     if error:
@@ -385,50 +472,50 @@ def _clarifications_panel(service: WorkspaceService, case: WorkspaceCase) -> Non
         if str(request.get("status") or "").strip().lower() in {"open", "partially_answered"}
     ]
     closed = [request for request in requests if request not in open_requests]
+    document = case.revision.document if isinstance(case.revision.document, dict) else {}
     st.subheader(f"Clarification question/answer history ({len(requests)})")
     st.caption(
-        f"Open: {len(open_requests)} · Answered/closed: {len(closed)}. Decision mappings are read "
-        "from the recorded origin/answer text; an empty mapping is shown explicitly."
+        f"Open: {len(open_requests)} · Answered/closed: {len(closed)}. Each question/answer "
+        "shows the clause and appendix it relates to, and questions on the same payment milestone "
+        "are linked. Decision mappings are read from the recorded origin/answer text; an empty "
+        "mapping is shown explicitly."
     )
     if not requests:
         st.caption("No clarification requests are recorded for this run.")
         return
     if open_requests:
-        st.markdown("**Open requests**")
-        for request in open_requests:
+        st.markdown("**Open requests — answer these to unblock approval**")
+        for index, request in enumerate(open_requests):
+            context = location_context(document, str(request.get("location") or ""))
+            topics = payment_topics(request)
             with st.container(border=True):
-                st.markdown(
-                    f"**{request.get('location') or 'Document'} — "
-                    f"{request.get('category') or 'uncategorised'}**"
-                )
+                st.markdown(f"**Question {index + 1} — {context['summary']}**")
                 st.markdown(f"**Question:** {request.get('question') or ''}")
                 if request.get("why"):
                     st.caption(f"Why it matters: {request.get('why')}")
-                st.caption(
-                    f"Status: `{request.get('status')}` · request `{request.get('request_id')}` · "
-                    f"source revision {request.get('source_revision')} · origin "
-                    f"{request.get('origin') or 'not recorded'}"
-                )
+                if topics:
+                    st.caption("Payment / acceptance topic: " + ", ".join(topics))
+                for other_index, shared in related_questions(open_requests, index):
+                    st.markdown(
+                        f"**Related — Question {other_index + 1}** asks about the same "
+                        f"payment milestone ({', '.join(shared)})."
+                    )
                 st.caption(_clarification_mapping_label(request))
+                _technical_request_details(request)
     if closed:
         with st.expander(f"Answered / closed requests ({len(closed)})", expanded=False):
-            for request in closed:
+            for index, request in enumerate(closed, start=1):
+                context = location_context(document, str(request.get("location") or ""))
                 with st.container(border=True):
-                    st.markdown(
-                        f"**{request.get('location') or 'Document'} — "
-                        f"{request.get('category') or 'uncategorised'}**"
-                    )
+                    st.markdown(f"**{index}. {context['summary']}**")
                     st.markdown(f"**Question:** {request.get('question') or ''}")
                     st.markdown(f"**Answer:** {request.get('answer') or '_No answer text recorded._'}")
                     st.caption(
-                        f"Status: `{request.get('status')}` · request `{request.get('request_id')}` · "
-                        f"source revision {request.get('source_revision')} · answered by "
-                        f"{request.get('answered_by') or 'not recorded'} · answered at "
-                        f"{request.get('answered_at') or 'not recorded'}"
+                        f"Answered by {request.get('answered_by') or 'not recorded'} · "
+                        f"answered at {request.get('answered_at') or 'not recorded'}"
                     )
-                    if request.get("origin"):
-                        st.caption(f"Origin: {request.get('origin')}")
                     st.caption(_clarification_mapping_label(request))
+                    _technical_request_details(request)
 
 
 def _stale_decisions(case: WorkspaceCase) -> None:
@@ -1197,6 +1284,9 @@ if not runs:
 run_labels = {
     run.run_id: _run_option_label(run, contour_synthetic=config.synthetic) for run in runs
 }
+requested_run = str(st.query_params.get("run") or "").strip()
+if requested_run in run_labels:
+    st.session_state["workspace_run"] = requested_run
 run_id = st.selectbox(
     "Run", list(run_labels), format_func=lambda value: run_labels[value], key="workspace_run"
 )
@@ -1204,6 +1294,9 @@ case = service.case(run_id)
 if case is None:
     st.info("This run has no saved revision to review.")
     st.stop()
+
+st.subheader(_case_headline(case))
+_next_step_panel(case)
 
 audit_bundle = load_audit_bundle(config, case)
 plan_binding = load_plan_binding(config, case, audit_bundle)
@@ -1222,27 +1315,29 @@ mandatory_checks = build_checks_dashboard(
     case, audit_bundle, document_consistency=document_consistency
 )
 
-review_tab, audits_tab, findings_tab, checks_tab, sow_tab, history_tab = st.tabs(
+review_tab, audits_tab, findings_tab, checks_tab, history_tab, sow_tab = st.tabs(
     [
         "Review & decision",
         "Three audits",
         "Consolidated findings",
         "Checks & dry-run plan",
-        "Full SOW",
         "Revision history & diffs",
+        "Full SOW",
     ]
 )
 with review_tab:
     _stale_decisions(case)
     _status_card(case)
-    _backend_columns(case)
-    _audit_separation_banner(case, audit_bundle)
-    _gate_panel(case)
-    _publication_panel(config, run_id)
-    _downloads_panel(case)
+    # Mobile reading order (390 px): open questions, findings and the human decision come
+    # before the long gate/download sections and before the Full SOW tab (now last).
     _clarifications_panel(service, case)
     _findings_panel(case)
     _decision_panel(service, case, identity.username, identity.role)
+    _gate_panel(case)
+    _backend_columns(case)
+    _audit_separation_banner(case, audit_bundle)
+    _publication_panel(config, run_id, case)
+    _downloads_panel(case)
     _provisioning_panel(service, case, identity.username, identity.role)
 with audits_tab:
     _audits_panel(audit_bundle)
@@ -1252,7 +1347,7 @@ with checks_tab:
     _checks_panel(case, audit_bundle, mandatory_checks)
     st.divider()
     _plan_panel(case, plan_binding)
-with sow_tab:
-    _full_sow_panel(case)
 with history_tab:
     _history_panel(service, case)
+with sow_tab:
+    _full_sow_panel(case)

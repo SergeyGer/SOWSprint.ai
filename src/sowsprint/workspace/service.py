@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from ..provisioning import ProvisioningConfirmation, ProvisioningLedger
+from ..review.clarification_workflow import ClarificationRequest, ClarificationStore
 from .audit_binding import AuditBindingVerification, verify_audit_binding
 from .config import WorkspaceConfig, get_workspace_config
 from .decisions import (
@@ -128,6 +129,61 @@ class WorkspaceService:
     def runs(self) -> tuple[RunSummary, ...]:
         return self.reader.runs()
 
+    #: The single Workspace write path for clarification answers is
+    #: :meth:`WorkspaceService.answer_clarification`.  The Streamlit screen never calls
+    #: :class:`ClarificationStore.answer` directly; the permission check, read-only check, actor
+    #: identity and applied revision are all enforced here on the server side.
+    def answer_clarification(
+        self,
+        request_id: str,
+        answer: str,
+        *,
+        actor_id: str,
+        actor_role: str,
+        complete: bool = True,
+    ) -> ClarificationRequest:
+        """Answer one clarification request after enforcing the ``answer_clarifications`` permission."""
+        actor = self._require_actor(actor_id)
+        ensure_permission(
+            actor_role,
+            WorkspacePermission.ANSWER_CLARIFICATIONS,
+            action="answer a clarification",
+        )
+        if self.config.read_only:
+            raise WorkspaceDecisionError(
+                "This Workspace copy is read-only; clarification answers cannot be saved here. "
+                "Use the working Workspace form for this run."
+            )
+        store = ClarificationStore(self.config.clarifications_db)
+        try:
+            request = store.get_request(request_id)
+            if request is None:
+                raise KeyError(f"clarification request {request_id} does not exist")
+            latest = self.reader.latest_revision(request.run_id)
+            applied_revision = latest.number if latest is not None else 0
+            return store.answer(
+                request_id,
+                answer,
+                answered_by=actor,
+                complete=complete,
+                applied_revision=applied_revision,
+                # Explicitly carry the original provenance; the store also preserves it by default.
+                source_revision=request.source_revision or None,
+                origin=request.origin or None,
+            )
+        finally:
+            store.close()
+
+    def clarification_write_status(self) -> tuple[bool, str]:
+        """Whether clarification answers may be saved in this contour, with a readable reason."""
+        if self.config.read_only:
+            return (
+                False,
+                "This Workspace copy is read-only. Answer clarifications in the working Workspace "
+                "deployment, not in this snapshot.",
+            )
+        return True, ""
+
     def case(self, run_id: str, revision_number: int | None = None) -> WorkspaceCase | None:
         if revision_number is None:
             revision = self.reader.latest_revision(run_id)
@@ -144,6 +200,10 @@ class WorkspaceService:
     def clarifications(self, run_id: str) -> tuple[tuple[dict, ...], str]:
         """All clarification requests for the run (open and closed)."""
         return self.reader.clarification_requests(run_id)
+
+    def clarification_history(self) -> tuple[tuple[dict, ...], str]:
+        """All clarification requests across runs, read only (no store migration)."""
+        return self.reader.all_clarifications()
 
     def decision_history(self, run_id: str) -> tuple[WorkspaceDecision, ...]:
         return self.decisions.history(run_id)
@@ -243,7 +303,7 @@ class WorkspaceService:
         confirmation = read_provisioning_confirmation(
             self.config.provisioning_db, revision.run_id, revision.snapshot_digest
         )
-        if binding.primary_entry_id:
+        if binding.primary_entry_id and binding.binding_ok:
             trail_entry = {
                 "entry_id": binding.primary_entry_id,
                 "sequence": binding.primary_sequence,
@@ -251,6 +311,16 @@ class WorkspaceService:
             trail_detail = (
                 f"audit trail entry {binding.primary_entry_id} is the explicitly bound primary "
                 f"audit for audit group {binding.audit_group_id}"
+            )
+        elif binding.primary_entry_id:
+            trail_entry = {
+                "entry_id": binding.primary_entry_id,
+                "sequence": binding.primary_sequence,
+            }
+            trail_detail = (
+                f"audit trail entry {binding.primary_entry_id} is the legacy primary audit "
+                "resolved by stored role for display only; the explicit audit-group binding is "
+                "missing, so approval remains blocked"
             )
         else:
             trail_entry, trail_detail = self.reader.audit_trail_entry(
@@ -282,7 +352,7 @@ class WorkspaceService:
         actor = (actor_id or "").strip()
         if not actor:
             raise UnauthenticatedDecisionError(
-                "Sign in with an authenticated account before approving or rejecting a revision. "
+                "Sign in with an authenticated account before recording a review action. "
                 "No reviewer is assumed and no fallback identity is used."
             )
         return actor
@@ -343,6 +413,14 @@ class WorkspaceService:
             raise ApprovalBlockedError(
                 "Approval blocked immediately before recording: the audit trail or explicit "
                 "audit binding failed verification. " + live_binding.detail
+            )
+        # P0-02: re-read the revision row immediately before recording so a status change between
+        # showing the form and clicking Approve (for example to PAUSED or REJECTED) fails closed.
+        latest_case = self.case(run_id)
+        if latest_case is None or not latest_case.gate.allowed:
+            raise ApprovalBlockedError(
+                "Approval blocked immediately before recording: "
+                + (latest_case.gate.reason if latest_case is not None else "the revision disappeared")
             )
         reason = final_status_reason(
             case.state,

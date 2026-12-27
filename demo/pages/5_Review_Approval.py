@@ -36,13 +36,55 @@ DECISION_LABELS = {
     "mark_reviewed_with_reason": "Reviewed with justification",
 }
 from sowsprint.workspace.config import get_workspace_config  # noqa: E402
+from sowsprint.workspace.service import WorkspaceService  # noqa: E402
 
 DECISIONS_DB = get_workspace_config().review_db
 
 
 st.set_page_config(page_title="SOWSprint.ai — Review & approval", layout="wide")
-render_sidebar("Review & approval")
+render_sidebar("Review & approval (demo fixtures)")
 
+st.title("Review & approval — demo fixtures")
+st.caption(
+    "Fictional Northwind Logistics demonstration fixtures. The current Scenario B case is shown "
+    "first and has its own review screen; this page never presents a demo case as the current case."
+)
+
+with st.container(border=True):
+    st.markdown("### Current Scenario B case — not a demo fixture")
+    st.caption(
+        "The current Scenario B contract is reviewed on its own screen. The Northwind case below "
+        "is a fictional demonstration fixture and is unrelated to it."
+    )
+    try:
+        workspace_service = WorkspaceService(get_workspace_config())
+        workspace_runs = workspace_service.runs()
+        current_case = (
+            workspace_service.case(workspace_runs[0].run_id) if workspace_runs else None
+        )
+    except Exception as exc:
+        current_case = None
+        st.caption(f"The Scenario B workspace store is unavailable ({type(exc).__name__}).")
+    if current_case is not None:
+        st.markdown(f"**{current_case.revision.title}** — {current_case.revision_label}")
+        st.caption(
+            f"{current_case.business_status} · {len(current_case.open_clarifications)} open "
+            f"question(s) · {len(current_case.revision.findings or [])} finding(s)"
+        )
+        st.page_link(
+            "pages/6_Run_Approval.py",
+            label="Open Scenario B — review & approval",
+            query_params={"run": current_case.run_id},
+        )
+    else:
+        st.caption("No Scenario B revision is available in the configured Workspace store.")
+
+st.markdown("### Demo fixture selection — fictional Northwind Logistics case")
+st.caption(f"{WORKSPACE} · demo fixture")
+st.caption(
+    "Demonstration dataset (fictional cases). Review decisions and approvals are recorded under the "
+    "signed-in identity in the configured Workspace review ledger — never a hard-coded reviewer."
+)
 sow_cases = [c for c in CASES if c["workflow"] == "Draft a Statement of Work"]
 labels = {c["id"]: f"{c['title']} — {c['revision']}" for c in sow_cases}
 choice = st.selectbox("Statement of Work case", list(labels), format_func=lambda cid: labels[cid])
@@ -68,12 +110,7 @@ if prior:
 current_approved = any(rev == case["digest"] for rev, _, _ in recorded_approvals)
 stale_approvals = [label or rev for rev, _, label in recorded_approvals if rev != case["digest"]]
 
-st.title("Review & approval")
-st.caption(f"{WORKSPACE} · {case['title']} · {case['revision']}")
-st.caption(
-    "Demonstration dataset (fictional cases). Review decisions and approvals are recorded under the "
-    "signed-in identity in the configured Workspace review ledger — never a hard-coded reviewer."
-)
+
 
 identity = current_identity()
 if identity is None:

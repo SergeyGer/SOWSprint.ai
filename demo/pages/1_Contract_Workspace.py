@@ -19,6 +19,7 @@ from navigation import render_sidebar  # noqa: E402
 
 from sowsprint.cases import case_summary, recent_cases  # noqa: E402
 from sowsprint.workspace.config import get_workspace_config  # noqa: E402
+from sowsprint.workspace.service import WorkspaceService  # noqa: E402
 
 st.set_page_config(page_title="SOWSprint.ai — Contract Workspace", layout="wide")
 render_sidebar("Contract Workspace")
@@ -28,6 +29,43 @@ st.caption(
     "verification acceptance criteria for this release have not been satisfied."
 )
 
+workspace_config = get_workspace_config()
+with st.container(border=True):
+    st.subheader("Current Scenario B case")
+    st.caption(
+        "The current Scenario B review contour has its own review & approval screen and filtered "
+        "clarification questions. The Northwind demo fixtures are clearly separate."
+    )
+    try:
+        workspace_service = WorkspaceService(workspace_config)
+        workspace_runs = workspace_service.runs()
+        current_case = workspace_service.case(workspace_runs[0].run_id) if workspace_runs else None
+    except Exception as exc:
+        current_case = None
+        st.caption(f"The Scenario B workspace store is unavailable ({type(exc).__name__}).")
+    if current_case is not None:
+        st.markdown(f"**{current_case.revision.title}** — {current_case.revision_label}")
+        st.caption(
+            f"{current_case.business_status} · {len(current_case.open_clarifications)} open "
+            f"question(s) · {len(current_case.revision.findings or [])} finding(s)"
+        )
+        home_links = st.columns(2)
+        with home_links[0]:
+            st.page_link(
+                "pages/6_Run_Approval.py",
+                label="Open Scenario B — review & approval",
+                query_params={"run": current_case.run_id},
+            )
+        with home_links[1]:
+            st.page_link(
+                "pages/7_Clarifications.py",
+                label="Answer this case's questions",
+                query_params={"run": current_case.run_id},
+            )
+    else:
+        st.caption("No Scenario B revision is available in the configured Workspace store.")
+
+st.markdown("### Demo fixtures — fictional Northwind cases")
 left, right = st.columns(2)
 with left, st.container(border=True):
     st.subheader("Draft a Statement of Work")
@@ -38,7 +76,6 @@ with right, st.container(border=True):
     st.write("Review a sample contract against the approved reference documents; inspect each finding's evidence.")
     st.page_link("pages/2_Audit_an_Existing_Contract.py", label="Audit a contract →", icon="🔎")
 
-workspace_config = get_workspace_config()
 st.subheader("Management summary")
 st.caption(
     "Counts are derived on every render from the configured Scenario B workspace run store "

@@ -36,6 +36,11 @@ from pathlib import Path
 DEFAULT_SCENARIO_B_ROOT = Path("data") / "scenario_b_live"
 #: Marker file written by the synthetic-fixture builder.
 SYNTHETIC_MARKER = "SYNTHETIC_TEST_STATE"
+#: Marker file an operator can place in a snapshot root to declare it read-only.  Clarification
+#: answers are then refused server-side and the UI points at the working form instead.
+READ_ONLY_COPY_MARKER = "READ_ONLY_COPY"
+#: Optional loopback URL of the working Workspace deployment, shown on a read-only copy.
+WORKING_FORM_URL_ENV = "SOWSPRINT_WORKSPACE_WORKING_URL"
 #: Default label for a store carrying the marker.
 SYNTHETIC_LABEL = "SYNTHETIC TEST STATE"
 
@@ -71,6 +76,18 @@ class WorkspaceConfig:
     def marker(self) -> bool:
         """True when the store root carries the synthetic-fixture marker."""
         return any((path / SYNTHETIC_MARKER).exists() for path in self._marker_roots())
+
+    @property
+    def read_only(self) -> bool:
+        """True when the operator declared this Workspace copy read-only for clarification answers."""
+        flag = (os.environ.get("SOWSPRINT_WORKSPACE_READ_ONLY") or "").strip().lower()
+        if flag in {"1", "true", "yes", "on"}:
+            return True
+        return any((path / READ_ONLY_COPY_MARKER).exists() for path in self._marker_roots())
+
+    def working_form_url(self) -> str:
+        """Optional operator-supplied URL of the working form (never used for an external call)."""
+        return (os.environ.get(WORKING_FORM_URL_ENV) or "").strip()
 
     def _marker_roots(self) -> tuple[Path, ...]:
         roots: list[Path] = []
@@ -152,4 +169,5 @@ def describe_config(config: WorkspaceConfig) -> dict[str, str | bool | None]:
         "label": config.label,
         "synthetic": config.synthetic,
         "isolated_copy": config.is_isolated_copy,
+        "read_only": config.read_only,
     }

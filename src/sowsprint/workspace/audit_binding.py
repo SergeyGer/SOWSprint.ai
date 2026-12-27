@@ -284,6 +284,105 @@ def _verify_entry(
     return record, errors
 
 
+
+def _legacy_result(root: Path, record: dict[str, Any], *, role: str) -> AuditResult:
+    """Build a display result from a legacy (pre-audit-group) audit record.  Never authoritative."""
+    directory = Path(str(record.get("directory") or ""))
+    verdict = _load_json(directory / "final-verdict.json") or {}
+    calibration = _load_json(directory / "calibration.json") or {}
+    rules = _load_json(directory / "template-rules.json") or {}
+    findings = verdict.get("findings")
+    findings_list = findings if isinstance(findings, list) else []
+    blocking = sum(
+        1
+        for item in findings_list
+        if isinstance(item, dict)
+        and str(item.get("severity") or "").strip().lower() in {"high", "critical"}
+    )
+    score = verdict.get("quality_score")
+    grounding = verdict.get("grounding_ratio")
+    return AuditResult(
+        role=role,
+        audit_entry_id=str(record.get("audit_entry_id") or ""),
+        audit_id=str(record.get("audit_id") or ""),
+        snapshot_digest=str(record.get("snapshot_digest") or ""),
+        rules_version=str(rules.get("rules_version") or ""),
+        severity_rules_version=str(calibration.get("severity_rules_version") or ""),
+        audit_execution_status=_upper(verdict.get("audit_execution_status")),
+        document_quality_status=_upper(verdict.get("document_quality_status")),
+        candidate_acceptance_status=_upper(verdict.get("candidate_acceptance_status")),
+        findings_count=len(findings_list),
+        blocking_findings_count=blocking,
+        quality_score=float(score) if isinstance(score, (int, float)) else None,
+        grounding_ratio=float(grounding) if isinstance(grounding, (int, float)) else None,
+    )
+
+
+def _legacy_binding(
+    root: Path,
+    *,
+    expected_audit_id: str,
+    expected_snapshot_digest: str,
+    expected_revision_number: int,
+) -> tuple[AuditResult | None, tuple[AuditResult, ...], tuple[str, ...]]:
+    """Resolve a pre-5.17 audit by stored role/ordinal, for display only (P1-04 legacy snapshot).
+
+    Freeze-audit snapshots are excluded by requiring ``final_verdict_sha256``; they are not audit
+    results.  A unique primary-role entry is returned; ambiguous legacy data returns no primary.
+    The caller keeps the approval gate fail-closed because no explicit audit group exists.
+    """
+    if not root.exists():
+        return None, (), ()
+    try:
+        records = list_audit_records(root)
+    except Exception:
+        return None, (), ()
+    matches: list[dict[str, Any]] = []
+    for record in records:
+        if record.get("record_type", "audit") == "input_freeze":
+            continue
+        if not str(record.get("final_verdict_sha256") or "").strip():
+            continue
+        try:
+            number = int(record.get("revision_number"))
+        except (TypeError, ValueError):
+            continue
+        if (
+            record.get("audit_id") == expected_audit_id
+            and record.get("snapshot_digest") == expected_snapshot_digest
+            and number == int(expected_revision_number)
+        ):
+            matches.append(record)
+
+    def role_of(record: dict[str, Any]) -> str:
+        identifiers = record.get("identifiers") or {}
+        return str(
+            identifiers.get("audit_role")
+            or identifiers.get("primary_or_diagnostic")
+            or ""
+        ).strip().lower()
+
+    primaries = [record for record in matches if role_of(record) == "primary"]
+    diagnostics = [record for record in matches if role_of(record) == "diagnostic"]
+    notes: list[str] = []
+    if len(primaries) > 1:
+        notes.append("several legacy primary-role audit entries match; the primary is ambiguous")
+        primary_record = None
+    elif primaries:
+        primary_record = sorted(
+            primaries, key=lambda record: int(record.get("sequence") or 0)
+        )[0]
+    else:
+        primary_record = None
+    if primary_record is None:
+        return None, (), tuple(notes)
+    primary = _legacy_result(root, primary_record, role="primary")
+    diagnostic_results = tuple(
+        _legacy_result(root, record, role="diagnostic")
+        for record in sorted(diagnostics, key=lambda record: int(record.get("sequence") or 0))
+    )
+    return primary, diagnostic_results, tuple(notes)
+
 def verify_audit_binding(
     audit_report: dict[str, Any] | None,
     *,
@@ -315,12 +414,56 @@ def verify_audit_binding(
         )
     group = audit_report.get("audit_group")
     if not isinstance(group, dict):
+        # Backward-compatible display resolution for the frozen a4edd08 / Revision 6 snapshot:
+        # no explicit audit group exists there, but the audit trail itself can still identify the
+        # primary (0010) and the two diagnostics (0012, 0014) by stored role.  Approval stays
+        # blocked because binding_ok remains False.
+        legacy_primary, legacy_diagnostics, legacy_notes = _legacy_binding(
+            root,
+            expected_audit_id=expected_audit_id,
+            expected_snapshot_digest=expected_snapshot_digest,
+            expected_revision_number=expected_revision_number,
+        )
+        legacy_trail_ok = False
+        legacy_files = 0
+        legacy_records = 0
+        legacy_errors: list[str] = ["explicit audit binding is missing"]
+        if root.exists():
+            try:
+                legacy_verification = verify_audit_store(root)
+                legacy_trail_ok = bool(legacy_verification.get("ok"))
+                legacy_files = int(legacy_verification.get("checked_files") or 0)
+                legacy_records = int(legacy_verification.get("records") or 0)
+                if not legacy_trail_ok:
+                    legacy_errors.extend(
+                        str(item) for item in (legacy_verification.get("errors") or [])[:3]
+                    )
+            except Exception as exc:  # pragma: no cover - defensive
+                legacy_errors.append(f"audit trail could not be verified ({type(exc).__name__})")
+        legacy_errors.extend(legacy_notes)
+        legacy_detail = "the audit report has no explicit audit_group binding; approval is blocked"
+        if legacy_primary is not None:
+            legacy_detail += (
+                f" (legacy primary entry {legacy_primary.audit_entry_id} resolved for display only)"
+            )
         return AuditBindingVerification(
             ok=False,
             binding_ok=False,
-            trail_ok=False,
-            detail="the audit report has no explicit audit_group binding",
-            errors=("explicit audit binding is missing",),
+            trail_ok=legacy_trail_ok,
+            detail=legacy_detail,
+            errors=tuple(dict.fromkeys(legacy_errors)),
+            audit_group_id="",
+            primary=legacy_primary,
+            diagnostics=legacy_diagnostics,
+            trail_checked_files=legacy_files,
+            trail_records=legacy_records,
+            primary_entry_id=legacy_primary.audit_entry_id if legacy_primary else "",
+            primary_sequence=(
+                int(legacy_primary.audit_entry_id.split("-", 1)[0])
+                if legacy_primary and legacy_primary.audit_entry_id.split("-", 1)[0].isdigit()
+                else None
+            ),
+            diagnostic_entry_ids=tuple(item.audit_entry_id for item in legacy_diagnostics),
         )
     group_id = str(group.get("audit_group_id") or "").strip()
     primary_entry_id = str(group.get("primary_audit_entry_id") or "").strip()

@@ -1,0 +1,96 @@
+{
+  "blueprint_sha256": "5c768162fb89df3e841c443ca5d56af24880bfbd40135e54c0fd674be29c6eaf",
+  "blueprint_version": "1.1.0",
+  "candidate_document_sha256": "919867e7291abee16ddd4f988e305f4d23cea1bbf12d98ce9ef446085889b81f",
+  "commercial_record_version": "5.15A-1",
+  "consistency_findings": [],
+  "deterministic_findings_count": 0,
+  "five_deterministic_checks": {
+    "checks": {
+      "cross_surface_consistency": {
+        "findings": [],
+        "ok": true
+      },
+      "dependency_circularity": {
+        "findings": [],
+        "ok": true
+      },
+      "financial_deadlines": {
+        "findings": [],
+        "ok": true
+      },
+      "payment_terms_consistency": {
+        "findings": [],
+        "ok": true
+      },
+      "resolved_defect_recurrence": {
+        "findings": [],
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "generated_at_utc": "2026-12-26T12:57:05.277565+00:00",
+  "live_validation_errors": [],
+  "live_validation_ok": true,
+  "pdf_consistency": {
+    "checks": [
+      {
+        "detail": "all clause headings and bodies present",
+        "name": "clauses_present",
+        "ok": true
+      },
+      {
+        "detail": "all structured fields present",
+        "name": "structured_fields_present",
+        "ok": true
+      },
+      {
+        "detail": "all compliance notes and assumptions present",
+        "name": "notes_present",
+        "ok": true
+      },
+      {
+        "detail": "all payment names, triggers and percentages present",
+        "name": "payment_schedule_present",
+        "ok": true
+      },
+      {
+        "detail": "all 2 attached schedule(s) present with every leaf value",
+        "name": "attached_schedules_present",
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "phase": "5.15B",
+  "pre_critic_ready": true,
+  "revision_4_findings_resolved": {
+    "15": {
+      "b11_exact_deadline_and_refund": true,
+      "late_reconciliation_no_extension": true,
+      "resolved": true
+    },
+    "4; payment_schedule.P1": {
+      "b10_exact_statement_in_clause_4": true,
+      "b10_exact_statement_in_payment_schedule": true,
+      "offline_demonstration_condition_removed": true,
+      "resolved": true
+    },
+    "5; Schedule 1, SOWB-13": {
+      "m4_objective_no_longer_requires_hypercare_completion": true,
+      "no_dependency_cycle": true,
+      "resolved": true,
+      "sowb13_simulation_present": true
+    },
+    "all_resolved": true
+  },
+  "semantic_claims": 38,
+  "semantic_claims_verified": 38,
+  "severity_policy": {
+    "analysis": "docs/fin-509/phase5.15b-severity-downgrade-analysis.md",
+    "changed": false,
+    "separate_approval_required_for_any_change": true,
+    "severity_rules_version": "5.8B-1"
+  }
+}

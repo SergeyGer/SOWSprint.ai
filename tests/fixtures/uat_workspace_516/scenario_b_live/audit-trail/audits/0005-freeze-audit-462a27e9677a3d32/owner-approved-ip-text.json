@@ -1,0 +1,19 @@
+{
+  "applies_to": [
+    "intellectual_property liability paragraph",
+    "Clause 9 (already states the same combined cap)",
+    "Clause 14.5 (already allocates under Clause 9.2)",
+    "Schedule 2 (already states the same structured caps)",
+    "rendered PDF"
+  ],
+  "approved_exact_text": "Liability for intellectual-property infringement is subject to the combined, non-additive aggregate liability cap of USD 960,000 applicable to data-protection breaches, intellectual-property infringement and confidentiality breaches, subject to the exceptions set out in Clause 9.4. The same damage shall not be recovered more than once.",
+  "clarification_id": "clar-6f79f88e3d6cff7f",
+  "implementation": "sowsprint.review.scenario_b_commercial_sync.synchronise_scenario_b_commercial_text renders every derived liability text field from the structured commercial record; Revision 4 carries this exact paragraph in intellectual_property.",
+  "label": "SYNTHETIC TEST FIXTURE — OWNER-APPROVED EXACT IP LIABILITY TEXT — NOT A REAL LEGAL OPINION OR REAL APPROVAL",
+  "matching_owner_decision": "B7",
+  "no_new_commercial_terms": true,
+  "phase": "5.14B",
+  "source_field": "liability.intellectual_property_liability_statement",
+  "source_record": "docs/fin-509/scenario-b/commercial-terms.json (5.14B-1)",
+  "synthetic": true
+}

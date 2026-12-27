@@ -1,0 +1,162 @@
+{
+  "artifacts": {
+    "clarification_closures": "docs/fin-509/phase5.15a-clarification-closures.json",
+    "commercial_terms": "docs/fin-509/scenario-b/commercial-terms.json",
+    "owner_decisions_md": "docs/fin-509/phase5.15a-owner-decisions.md",
+    "revision_5_candidate": "docs/fin-509/phase5.15b-revision-5-candidate.json",
+    "technical_blueprint": "docs/fin-509/scenario-b/technical-blueprint.json"
+  },
+  "blueprint_change": {
+    "change_history": [
+      {
+        "sha256": "a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd",
+        "status": "superseded_baseline_preserved_in_archive",
+        "version": "1.0.0"
+      },
+      {
+        "change": "Phase 5.15A B12: clarified the M4 objective and the SOWB-13 acceptance criterion so a controlled synthetic simulation of a future Hypercare start in an isolated test context demonstrates the visibility of the 30-calendar-day Hypercare, 90-calendar-day Warranty, SLA and incident handling and start conditions before M4 acceptance. The simulation does not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole start point. Scope, four milestones, 13 stories, 73 story points, the 16-week timeline and cost are unchanged.",
+        "version": "1.1.0"
+      }
+    ],
+    "cost_unchanged": true,
+    "id": "SOWB-BLUEPRINT-001",
+    "milestones": 4,
+    "new_sha256": "5c768162fb89df3e841c443ca5d56af24880bfbd40135e54c0fd674be29c6eaf",
+    "new_version": "1.1.0",
+    "previous_archive_file": "docs/fin-509/scenario-b/archive/technical-blueprint-v1.0.0.json",
+    "previous_sha256": "a0b754b9478eb8bd19269fa3052325cd04a75be02a65ce9ecc19787331a457dd",
+    "previous_version": "1.0.0",
+    "scope_change": false,
+    "stories": 13,
+    "story_points": 73,
+    "timeline_weeks": 16
+  },
+  "boundaries": {
+    "approval_recorded": false,
+    "commits_created": 0,
+    "database_writes": 0,
+    "external_writes": 0,
+    "historical_revision_1_4_audits_modified": 0,
+    "jira_notion_film_verifier_customer_contact": false,
+    "network_calls": 0,
+    "paid_or_live_llm_calls": 0,
+    "provisioning": false,
+    "publication": false,
+    "scenario_a_files_modified": 0
+  },
+  "commercial_requirements_record": {
+    "blueprint_sha256": "5c768162fb89df3e841c443ca5d56af24880bfbd40135e54c0fd674be29c6eaf",
+    "blueprint_version": "1.1.0",
+    "evidence_manifest_sha256": "7d69d24b62d0bb69557b05d75c5b2ce4cf11b773f3cfdfd9440b9dd6e3fc7d16",
+    "file": "docs/fin-509/scenario-b/commercial-terms.json",
+    "previous_file": "archive/commercial-terms-v5.14B-1.json",
+    "previous_sha256": "005c2800b41c5e9690c13f375a1e8cc12b775631e8bc50b2dd37daad858fdd86",
+    "previous_version": "5.14B-1",
+    "rules_version": "5.15A-1",
+    "semantic_verification_version": "scenario-b-semantic-support-5.15A-1",
+    "sha256": "4800b173d14e3a8ab3e145afa2ea054156b31fc4c2ab42836fccdb16b3aa6bd6",
+    "version": "5.15A-1"
+  },
+  "decision_count": 3,
+  "decision_ids": [
+    "B10",
+    "B11",
+    "B12"
+  ],
+  "decision_procedure": {
+    "clause": "7",
+    "method": "synthetic written owner-decision record for the offline demonstration",
+    "note": "B10-B12 are recorded as synthetic owner decisions. They are not real signatures, approvals or legal opinions; human approval remains NOT_REQUESTED.",
+    "real_legal_opinion": false,
+    "real_signatures": false,
+    "synthetic_decision": true,
+    "variation_record_id": "SYN-COMMERCIAL-VARIATION-01"
+  },
+  "decisions": [
+    {
+      "confirms": "B8",
+      "decision": "P1 of USD 48,000 is earned upon completion of both the project kick-off and the recording of the initial agreed Blueprint version. No separate offline demonstration is required.",
+      "id": "B10",
+      "implementation": "Commercial payments[0].trigger, termination_reconciliation.p1.earning_statement, Clause 4.2(a), Clause 4.4, Clause 15, payment_schedule.P1, schedule_basis, assumptions_and_dependencies, Schedule 2, the synthetic sources and the PDF are synchronised from commercial record 5.15A-1. Clause 4.4 now separates the standalone P1 trigger, the P2-P5 milestone triggers and the Final-Acceptance P6 trigger.",
+      "linked_clarification": "clar-27044a5c96ee520f",
+      "status": "applied_deterministically_in_revision_5",
+      "title": "P1 earning trigger and permitted payment triggers",
+      "verification": [
+        "exact B10 text in Clause 4.2(a) and payment_schedule.P1",
+        "no separate offline-demonstration condition anywhere in the P1 trigger",
+        "Clause 4.4 clarifies P1 and P6; only P2-P5 reference M1-M4",
+        "the project calendar start is the kick-off; P1 earning requires both conditions",
+        "Schedule 2, evidence wording and the rendered PDF carry the same position"
+      ]
+    },
+    {
+      "decision": "The Supplier shall prepare and deliver the final reconciliation statement to the Customer within ten (10) Business Days following the effective date of termination for convenience. Any actual overpayment shall be refunded within thirty (30) calendar days following the earlier of the delivery of the final reconciliation statement or the expiry of that ten-Business-Day period.",
+      "id": "B11",
+      "implementation": "Commercial termination_reconciliation.reconciliation adds the ten (10) Business-Day Supplier deadline and the thirty (30) calendar-day earlier-of refund trigger. Clause 15.5, Schedule 2, the synthetic sources and the PDF use the exact B11 text; a late reconciliation does not extend the refund deadline. The B8 Credit Note, pro-rata, P1, P6, no-double-counting and USD 480,000 maximum are unchanged.",
+      "linked_clarification": "clar-973239f3b694b20c",
+      "retains": "B8",
+      "status": "applied_deterministically_in_revision_5",
+      "title": "Supplier final-reconciliation deadline and dependent refund deadline",
+      "verification": [
+        "exact B11 text in Clause 15.5",
+        "overpayment refund runs from the earlier of delivery or expiry of the ten-Business-Day period",
+        "late reconciliation does not extend the refund deadline",
+        "Schedule 2 carries the same deadline and basis",
+        "Credit Note, positive/zero/negative balances, no carry-forward and USD 480,000 cap retained"
+      ]
+    },
+    {
+      "decision": "A controlled synthetic simulation of a future Hypercare start within the M4 demonstration, in an isolated test context, may be used to confirm the SOWB-13 acceptance criteria before M4 acceptance. The simulation must not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole start point for Hypercare and Warranty.",
+      "id": "B12",
+      "implementation": "The fixed Blueprint v1.1.0 changes the M4 objective and the SOWB-13 criterion. Clause 5.1, Clause 6.1, Clause 8.2, Clause 7, the structured acceptance process, Schedule 1, Schedule 2, the synthetic sources and the PDF record the isolated controlled synthetic simulation. The simulation does not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole start point.",
+      "linked_clarification": null,
+      "status": "applied_deterministically_in_revision_5",
+      "title": "SOWB-13 hypercare-visibility demonstration and M4 objective",
+      "verification": [
+        "Blueprint v1.0.0 archived byte-for-byte; v1.1.0 carries SHA-256 and change history",
+        "M4 objective no longer requires completion of Hypercare",
+        "SOWB-13 criterion uses a controlled synthetic simulation in an isolated test context",
+        "Clause 5/6/8 and Schedule 1/2 state the prohibited effects and sole start point",
+        "scope, four milestones, 13 stories, 73 story points, 16-week timeline and cost unchanged"
+      ]
+    }
+  ],
+  "generated_at_utc": "2026-12-26T12:50:26.027172+00:00",
+  "is_real_approval": false,
+  "is_real_legal_opinion": false,
+  "is_real_signature": false,
+  "not_legal_advice": true,
+  "phase": "5.15A",
+  "prior_history": {
+    "all_previous_decisions_remain_valid": true,
+    "blueprint_archive_file": "docs/fin-509/scenario-b/archive/technical-blueprint-v1.0.0.json",
+    "blueprint_archive_sha256": "88f02de840a0307a146872fca8ef73afd286650ecd4d5c28efe7407767ec789d",
+    "blueprint_version": "1.0.0",
+    "commercial_archive_file": "docs/fin-509/scenario-b/archive/commercial-terms-v5.14B-1.json",
+    "commercial_archive_sha256": "005c2800b41c5e9690c13f375a1e8cc12b775631e8bc50b2dd37daad858fdd86",
+    "commercial_record_version": "5.14B-1",
+    "evidence_archive_file": "docs/fin-509/scenario-b/archive/synthetic-evidence-sources-v5.14B-1.json",
+    "evidence_archive_sha256": "2f67cc89fde6f503935818ddffa9f6be415968b48cfcf84eb11bc3be59350345",
+    "historical_revisions_1_to_4_preserved": true,
+    "previous_audits": [
+      "audit-18f09d8a59c1638e (Revision 1)",
+      "audit-d08d8040e4a26621 (Revision 2)",
+      "audit-5180ab6de428e31b (Revision 3)",
+      "audit-462a27e9677a3d32 (Revision 4, rejected)"
+    ],
+    "previous_decisions": [
+      "B7",
+      "B8",
+      "B9"
+    ],
+    "semantic_matrix_archive_file": "docs/fin-509/scenario-b/archive/semantic-support-matrix-v5.13B-1.json",
+    "semantic_matrix_archive_sha256": "f02ad27305e75e6f91500cda484b091bf24abe15089be2318049d12a72c06f38",
+    "snapshot_directory": "docs/fin-509/scenario-b/archive/phase5.14B-1"
+  },
+  "record": "phase5.15a-owner-decisions.json",
+  "record_version": "5.15A-1",
+  "scenario": "B",
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "synthetic": true,
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL"
+}

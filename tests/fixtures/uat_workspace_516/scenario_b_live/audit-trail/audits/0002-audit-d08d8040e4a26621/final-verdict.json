@@ -1,0 +1,579 @@
+{
+  "attempt": 1,
+  "audit_error": "",
+  "audit_execution_status": "PASS",
+  "audit_identifiers": {
+    "audit_id": "audit-d08d8040e4a26621",
+    "completion_tokens": 2216,
+    "configured_provider": "openai",
+    "cost_usd": 0.036398,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 27207,
+    "provider": "openai",
+    "revision": 2,
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase512b-live-001-cont1",
+    "snapshot_hash": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+    "used_provider": "openai"
+  },
+  "audit_status": "FAIL",
+  "audit_status_reason": "all mandatory checks completed; active findings remain",
+  "audit_trace": {
+    "audit_status": "FAIL",
+    "audit_status_reason": "all mandatory checks completed; active findings remain",
+    "calibration": {
+      "blocking_after_calibration": 2,
+      "deterministic_checks_added": 3,
+      "dismissed": 0,
+      "final_blocking": 5,
+      "final_findings": 8,
+      "final_quality_score": 0.0,
+      "findings_after_calibration": 5,
+      "judge_blocking": 2,
+      "judge_findings": 5,
+      "judge_grounding_estimate": 1.0,
+      "judge_quality_score": 0.52,
+      "measured_grounding": 1.0,
+      "model_reported_degradation_interpretation": {
+        "changed": false
+      },
+      "scenario_b_commercial_consistency_ok": false,
+      "scenario_b_semantic_ok": true,
+      "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.12B-1",
+      "severity_decisions": [
+        {
+          "action": "retained",
+          "after": "high",
+          "before": "high",
+          "category": "commercial_risk",
+          "location": "9",
+          "rationale": "A liability cap that the customer has not confirmed must not be presented as an agreed operative term. Until written confirmation and qualified-counsel review, the caps remain proposals marked 'TO BE CONFIRMED BY CLIENT'.",
+          "rule_id": "unconfirmed_liability_limits"
+        },
+        {
+          "action": "retained",
+          "after": "high",
+          "before": "high",
+          "category": "commercial_risk",
+          "location": "15",
+          "rationale": "the finding category is blocking; the model's severity is retained",
+          "rule_id": "blocking_category"
+        },
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "ambiguity",
+          "location": "17",
+          "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+          "rule_id": "advisory_below_ceiling"
+        },
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "ambiguity",
+          "location": "6",
+          "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+          "rule_id": "advisory_below_ceiling"
+        },
+        {
+          "action": "retained",
+          "after": "medium",
+          "before": "medium",
+          "category": "ambiguity",
+          "location": "10",
+          "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+          "rule_id": "advisory_below_ceiling"
+        }
+      ],
+      "severity_rules_version": "5.8B-1",
+      "verdict_before_status_gate": false
+    },
+    "deterministic_checks": [
+      {
+        "added": 0,
+        "error": "",
+        "findings": [],
+        "name": "blueprint_conformance",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "error": "",
+        "findings": [],
+        "name": "schedule_completeness",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "claims": 32,
+        "claims_verified": 32,
+        "error": "",
+        "findings": [],
+        "grounding_formula": "compute_grounding (unchanged)",
+        "grounding_ratio": 1.0,
+        "name": "scenario_b_semantic_support",
+        "semantic_verification_version": "scenario-b-semantic-support-5.12B-1",
+        "status": "completed"
+      },
+      {
+        "added": 3,
+        "checks": [
+          "fixed USD 480,000 liability cap (no fees-based formula)",
+          "no monetary service credits and no separate monthly run fee",
+          "hypercare 30 calendar days from Final Acceptance",
+          "warranty 90 calendar days from Final Acceptance",
+          "intermediate milestone acceptance starts neither period",
+          "final payment bound to Final Acceptance without circularity"
+        ],
+        "error": "",
+        "findings": [
+          {
+            "category": "commercial_risk",
+            "description": "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+            "location": "9",
+            "remediation": "State the fixed general cap as USD 480,000 without any formula.",
+            "severity": "high"
+          },
+          {
+            "category": "commercial_risk",
+            "description": "Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+            "location": "5",
+            "remediation": "State the single Final Acceptance start point for both periods.",
+            "severity": "high"
+          },
+          {
+            "category": "commercial_risk",
+            "description": "Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+            "location": "5",
+            "remediation": "State that Final Acceptance is not conditional on warranty start or payment.",
+            "severity": "high"
+          }
+        ],
+        "name": "scenario_b_commercial_consistency",
+        "status": "completed"
+      }
+    ],
+    "errors": [],
+    "identifiers": {
+      "audit_id": "audit-d08d8040e4a26621",
+      "completion_tokens": 2216,
+      "configured_provider": "openai",
+      "cost_usd": 0.036398,
+      "model": "gpt-6.1-terra",
+      "prompt_tokens": 27207,
+      "provider": "openai",
+      "revision": 2,
+      "run_id": "run-scenario-b-live-001",
+      "session_id": "phase512b-live-001-cont1",
+      "snapshot_hash": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+      "used_provider": "openai"
+    },
+    "mandatory_checks_complete": true,
+    "normalization": {
+      "changed": 5,
+      "error": "",
+      "moved_locations": [
+        {
+          "after": "9",
+          "before": "9.2"
+        },
+        {
+          "after": "15",
+          "before": "15.3–15.5"
+        },
+        {
+          "after": "17",
+          "before": "17.1"
+        },
+        {
+          "after": "6",
+          "before": "6.2"
+        },
+        {
+          "after": "10",
+          "before": "10.2–10.3"
+        }
+      ]
+    },
+    "raw_finish_reason": "stop",
+    "raw_response_text": "{\n  \"passed\": false,\n  \"quality_score\": 0.52,\n  \"hallucination_score\": 0.0,\n  \"grounding_ratio\": 1.0,\n  \"summary\": \"All 17 required headings are present and all cited evidence IDs exist. The fixed general cap, absence of service credits, and Final Acceptance start points match the approved terms. Material risks remain in the uncapped liability exclusions and termination reconciliation; other provisions need clarification. The confirmations are expressly synthetic.\",\n  \"findings\": [\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"high\",\n      \"location\": \"9.2\",\n      \"description\": \"Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit.\",\n      \"evidence\": \"Clause 9.2 states that these heads sit outside the fixed general cap and that no separate ceiling is agreed.\",\n      \"remediation\": \"Escalate the uncapped exposure for an explicit commercial decision. Preserve the fixed USD 480,000 general cap and agreed exclusions unless the parties approve a written variation; if permitted limits are agreed, state them expressly and assess applicable mandatory-law exceptions.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"high\",\n      \"location\": \"15.3–15.5\",\n      \"description\": \"Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.\",\n      \"evidence\": \"Clause 15.5 requires deduction of every amount already invoiced from earned amounts while also saying P1 is retained without credit.\",\n      \"remediation\": \"Define P1's treatment in earned amounts and specify the calculation and treatment of zero or negative balances. Obtain any necessary written variation while preserving the protected pro-rata rule and invoice cap.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"medium\",\n      \"location\": \"17.1\",\n      \"description\": \"The precedence clause ranks the signature page, schedules and fixed Blueprint but does not rank the SOW's substantive clauses. A conflict between a clause and a schedule therefore has no specified resolution.\",\n      \"evidence\": \"Clause 17.1 lists four document ranks and omits the SOW clauses.\",\n      \"remediation\": \"Add an express rank for the SOW's substantive clauses while preserving the approved relative order of the signature page, Schedule 2, Schedule 1 and the fixed Blueprint.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"medium\",\n      \"location\": \"6.2\",\n      \"description\": \"The hypercare response and restoration commitments apply to severity 1 incidents, but the draft defines no severity classification. The parties could dispute whether a particular incident triggers those commitments.\",\n      \"evidence\": \"Clause 6.2 specifies a four-hour response and one-business-day restoration for severity 1; the compliance notes acknowledge that no severity classification scheme is defined.\",\n      \"remediation\": \"Obtain and document an objective severity 1 definition and incident classification procedure, retaining the agreed response and restoration periods and using written variation if required.\",\n      \"target_node\": \"legal\"\n    },\n    {\n      \"category\": \"ambiguity\",\n      \"severity\": \"medium\",\n      \"location\": \"10.2–10.3\",\n      \"description\": \"Deletion is required at the end of the test retention window, but neither its duration nor its start is defined. The parties cannot determine when deletion is due.\",\n      \"evidence\": \"Clause 10.2 refers to a test retention window; the compliance notes state that its length is not supplied.\",\n      \"remediation\": \"Obtain an approved synthetic retention duration and start event, then state them in the SOW and align the deletion and audit-event requirements with that window.\",\n      \"target_node\": \"legal\"\n    }\n  ],\n  \"degraded\": false,\n  \"checked_clauses\": 17,\n  \"unsupported_citations\": [],\n  \"repair_instructions\": [\n    \"Escalate the uncapped excluded-head exposure without changing protected liability terms absent an approved variation.\",\n    \"Resolve P1 and negative-balance treatment on termination while preserving the protected pro-rata rule and invoice cap.\",\n    \"Rank the SOW clauses in the order of precedence.\",\n    \"Define severity 1 and its classification procedure.\",\n    \"Obtain and state the synthetic retention-window duration and start event.\"\n  ],\n  \"attempt\": 1\n}",
+    "raw_structured_response": {
+      "attempt": 1,
+      "audit_execution_status": "",
+      "calibration_record": {},
+      "candidate_acceptance_status": "",
+      "checked_clauses": 17,
+      "degradation_reason": "",
+      "degraded": false,
+      "dismissed": [],
+      "document_quality_status": "",
+      "final_audit_verdict": {},
+      "findings": [
+        {
+          "category": "commercial_risk",
+          "description": "Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit.",
+          "evidence": "Clause 9.2 states that these heads sit outside the fixed general cap and that no separate ceiling is agreed.",
+          "location": "9.2",
+          "remediation": "Escalate the uncapped exposure for an explicit commercial decision. Preserve the fixed USD 480,000 general cap and agreed exclusions unless the parties approve a written variation; if permitted limits are agreed, state them expressly and assess applicable mandatory-law exceptions.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+          "evidence": "Clause 15.5 requires deduction of every amount already invoiced from earned amounts while also saying P1 is retained without credit.",
+          "location": "15.3–15.5",
+          "remediation": "Define P1's treatment in earned amounts and specify the calculation and treatment of zero or negative balances. Obtain any necessary written variation while preserving the protected pro-rata rule and invoice cap.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The precedence clause ranks the signature page, schedules and fixed Blueprint but does not rank the SOW's substantive clauses. A conflict between a clause and a schedule therefore has no specified resolution.",
+          "evidence": "Clause 17.1 lists four document ranks and omits the SOW clauses.",
+          "location": "17.1",
+          "remediation": "Add an express rank for the SOW's substantive clauses while preserving the approved relative order of the signature page, Schedule 2, Schedule 1 and the fixed Blueprint.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The hypercare response and restoration commitments apply to severity 1 incidents, but the draft defines no severity classification. The parties could dispute whether a particular incident triggers those commitments.",
+          "evidence": "Clause 6.2 specifies a four-hour response and one-business-day restoration for severity 1; the compliance notes acknowledge that no severity classification scheme is defined.",
+          "location": "6.2",
+          "remediation": "Obtain and document an objective severity 1 definition and incident classification procedure, retaining the agreed response and restoration periods and using written variation if required.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "Deletion is required at the end of the test retention window, but neither its duration nor its start is defined. The parties cannot determine when deletion is due.",
+          "evidence": "Clause 10.2 refers to a test retention window; the compliance notes state that its length is not supplied.",
+          "location": "10.2–10.3",
+          "remediation": "Obtain an approved synthetic retention duration and start event, then state them in the SOW and align the deletion and audit-event requirements with that window.",
+          "severity": "medium",
+          "target_node": "legal"
+        }
+      ],
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "human_approval_status": "",
+      "judge_grounding_estimate": null,
+      "measured_grounding": null,
+      "passed": false,
+      "publication_eligibility": "",
+      "quality_score": 0.52,
+      "raw_audit_verdict": {},
+      "raw_quality_score": null,
+      "repair_instructions": [
+        "Escalate the uncapped excluded-head exposure without changing protected liability terms absent an approved variation.",
+        "Resolve P1 and negative-balance treatment on termination while preserving the protected pro-rata rule and invoice cap.",
+        "Rank the SOW clauses in the order of precedence.",
+        "Define severity 1 and its classification procedure.",
+        "Obtain and state the synthetic retention-window duration and start event."
+      ],
+      "summary": "All 17 required headings are present and all cited evidence IDs exist. The fixed general cap, absence of service credits, and Final Acceptance start points match the approved terms. Material risks remain in the uncapped liability exclusions and termination reconciliation; other provisions need clarification. The confirmations are expressly synthetic.",
+      "unsupported_citations": []
+    },
+    "scenario_b_consistency": {
+      "checks": [
+        "fixed USD 480,000 liability cap (no fees-based formula)",
+        "no monetary service credits and no separate monthly run fee",
+        "hypercare 30 calendar days from Final Acceptance",
+        "warranty 90 calendar days from Final Acceptance",
+        "intermediate milestone acceptance starts neither period",
+        "final payment bound to Final Acceptance without circularity"
+      ],
+      "findings": [
+        {
+          "category": "commercial_risk",
+          "description": "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+          "location": "9",
+          "remediation": "State the fixed general cap as USD 480,000 without any formula.",
+          "severity": "high"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+          "location": "5",
+          "remediation": "State the single Final Acceptance start point for both periods.",
+          "severity": "high"
+        },
+        {
+          "category": "commercial_risk",
+          "description": "Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+          "location": "5",
+          "remediation": "State that Final Acceptance is not conditional on warranty start or payment.",
+          "severity": "high"
+        }
+      ],
+      "ok": false
+    },
+    "scenario_b_semantic_verification": {
+      "citation_count": 41,
+      "claims": 32,
+      "claims_verified": 32,
+      "errors": [],
+      "grounding_formula": "compute_grounding (unchanged)",
+      "grounding_ratio": 1.0,
+      "known_evidence_chunks": 29,
+      "ok": true,
+      "semantic_verification_version": "scenario-b-semantic-support-5.12B-1"
+    }
+  },
+  "calibration_record": {
+    "blocking_after_calibration": 2,
+    "deterministic_checks_added": 3,
+    "dismissed": 0,
+    "final_blocking": 5,
+    "final_findings": 8,
+    "final_quality_score": 0.0,
+    "findings_after_calibration": 5,
+    "judge_blocking": 2,
+    "judge_findings": 5,
+    "judge_grounding_estimate": 1.0,
+    "judge_quality_score": 0.52,
+    "measured_grounding": 1.0,
+    "model_reported_degradation_interpretation": {
+      "changed": false
+    },
+    "scenario_b_commercial_consistency_ok": false,
+    "scenario_b_semantic_ok": true,
+    "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.12B-1",
+    "severity_decisions": [
+      {
+        "action": "retained",
+        "after": "high",
+        "before": "high",
+        "category": "commercial_risk",
+        "location": "9",
+        "rationale": "A liability cap that the customer has not confirmed must not be presented as an agreed operative term. Until written confirmation and qualified-counsel review, the caps remain proposals marked 'TO BE CONFIRMED BY CLIENT'.",
+        "rule_id": "unconfirmed_liability_limits"
+      },
+      {
+        "action": "retained",
+        "after": "high",
+        "before": "high",
+        "category": "commercial_risk",
+        "location": "15",
+        "rationale": "the finding category is blocking; the model's severity is retained",
+        "rule_id": "blocking_category"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "ambiguity",
+        "location": "17",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+        "rule_id": "advisory_below_ceiling"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "ambiguity",
+        "location": "6",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+        "rule_id": "advisory_below_ceiling"
+      },
+      {
+        "action": "retained",
+        "after": "medium",
+        "before": "medium",
+        "category": "ambiguity",
+        "location": "10",
+        "rationale": "the finding category is advisory and the model's severity is already at or below the ceiling",
+        "rule_id": "advisory_below_ceiling"
+      }
+    ],
+    "severity_rules_version": "5.8B-1",
+    "verdict_before_status_gate": false
+  },
+  "candidate_acceptance": {
+    "accepted": false,
+    "audit_passed": false,
+    "candidate_acceptance_status": "REJECTED",
+    "change_summary": {
+      "acceptance_process_identical": true,
+      "added_clauses": [],
+      "changed_clause_numbers": [
+        "1",
+        "10",
+        "15",
+        "3",
+        "5",
+        "9"
+      ],
+      "changed_fields": [
+        "schedules"
+      ],
+      "clause_order_changed": false,
+      "expected_changed_clause_numbers": [
+        "1",
+        "10",
+        "15",
+        "3",
+        "5",
+        "9"
+      ],
+      "expected_changed_fields": [
+        "schedules"
+      ],
+      "material_regression": false,
+      "payment_schedule_identical": true,
+      "removed_clauses": [],
+      "schedules_identical": false,
+      "total_value_identical": true,
+      "unexpected_changed_clause_numbers": [],
+      "unexpected_changed_fields": []
+    },
+    "commercial_terms_report": {
+      "intact": true
+    },
+    "fresh_audit_complete": true,
+    "material_regression": false,
+    "new_blockers": [
+      "15 :: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing."
+    ],
+    "new_findings": [
+      "10 :: Deletion is required at the end of the test retention window, but neither its duration nor its start is defined. The parties cannot determine when deletion is due.",
+      "15 :: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+      "17 :: The precedence clause ranks the signature page, schedules and fixed Blueprint but does not rank the SOW's substantive clauses. A conflict between a clause and a schedule therefore has no specified resolution.",
+      "6 :: The hypercare response and restoration commitments apply to severity 1 incidents, but the draft defines no severity classification. The parties could dispute whether a particular incident triggers those commitments."
+    ],
+    "persisting": [
+      "10 :: Clause 10.2 requires deletion at the end of the test retention window, while Clause 10.3 permits archiving instead. A party could argue that retained archived data satisfies the latter despite the deletion requirement.",
+      "5 :: Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+      "5 :: Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+      "9 :: Clause 9 does not state the fixed general liability cap of USD 480,000.",
+      "9 :: Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit."
+    ],
+    "protected_terms_intact": false,
+    "reason": "a protected term was not preserved",
+    "removed": [
+      "1 :: clause 1 cites existing but substantively irrelevant evidence ['SYN-COMPLIANCE-01-C2']; allowed support=['SYN-COMPLIANCE-01-C1', 'SYN-LEGAL-REVIEW-01-C1']",
+      "15 :: The termination clause directs the Supplier to invoice fees for accepted milestones even when their acceptance-triggered payments have already been invoiced. It does not reconcile prior invoices or the kick-off payment, allowing a dispute over duplicate charges and the remaining balance.",
+      "15 :: clause 15 cites existing but substantively irrelevant evidence ['SYN-COMMERCIAL-01-C1']; allowed support=['SYN-TERMINATION-01-C1', 'SYN-TERMINATION-01-C2']",
+      "3 :: clause 3 cites existing but substantively irrelevant evidence ['SYN-GOVERNANCE-01-C2']; allowed support=['SYN-GOVERNANCE-01-C1']",
+      "3 and Schedule 1 :: Clause 3.1 directs the reader to dependencies in Schedule 1, and the deliverable promises story dependencies, but Schedule 1 omits the Blueprint's story-level dependency lists. A reader using the schedule cannot verify the promised sequencing.",
+      "3, 5 and Schedule 1 Definition of Done :: The milestone acceptance pack must evidence the applicable Definition of Done, but the only listed Definition of Done includes demonstrating all 13 stories. Read literally, this can prevent M1 acceptance until M4 is demonstrated, while SOWB-13 requires prior stories to be accepted before its pack is assembled.",
+      "schedule_basis and 3 :: Milestones are assigned consecutive elapsed weeks 1–16, but acceptance reviews are also said to run in addition to delivery weeks. The draft does not explain how the stated week ranges move when those additional review periods occur, creating a dispute over milestone deadlines."
+    ]
+  },
+  "candidate_acceptance_status": "REJECTED",
+  "checked_clauses": 17,
+  "degradation_reason": "",
+  "degraded": false,
+  "dismissed": [],
+  "document_quality_status": "FAIL",
+  "final_audit_verdict": {
+    "audit_execution_status": "PASS",
+    "document_quality_status": "FAIL",
+    "findings_count": 8,
+    "passed": false,
+    "quality_score": 0.0
+  },
+  "findings": [
+    {
+      "category": "commercial_risk",
+      "description": "Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit.",
+      "evidence": "Clause 9.2 states that these heads sit outside the fixed general cap and that no separate ceiling is agreed.",
+      "location": "9",
+      "remediation": "Escalate the uncapped exposure for an explicit commercial decision. Preserve the fixed USD 480,000 general cap and agreed exclusions unless the parties approve a written variation; if permitted limits are agreed, state them expressly and assess applicable mandatory-law exceptions.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+      "evidence": "Clause 15.5 requires deduction of every amount already invoiced from earned amounts while also saying P1 is retained without credit.",
+      "location": "15",
+      "remediation": "Define P1's treatment in earned amounts and specify the calculation and treatment of zero or negative balances. Obtain any necessary written variation while preserving the protected pro-rata rule and invoice cap.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "The precedence clause ranks the signature page, schedules and fixed Blueprint but does not rank the SOW's substantive clauses. A conflict between a clause and a schedule therefore has no specified resolution.",
+      "evidence": "Clause 17.1 lists four document ranks and omits the SOW clauses.",
+      "location": "17",
+      "remediation": "Add an express rank for the SOW's substantive clauses while preserving the approved relative order of the signature page, Schedule 2, Schedule 1 and the fixed Blueprint.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "The hypercare response and restoration commitments apply to severity 1 incidents, but the draft defines no severity classification. The parties could dispute whether a particular incident triggers those commitments.",
+      "evidence": "Clause 6.2 specifies a four-hour response and one-business-day restoration for severity 1; the compliance notes acknowledge that no severity classification scheme is defined.",
+      "location": "6",
+      "remediation": "Obtain and document an objective severity 1 definition and incident classification procedure, retaining the agreed response and restoration periods and using written variation if required.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "Deletion is required at the end of the test retention window, but neither its duration nor its start is defined. The parties cannot determine when deletion is due.",
+      "evidence": "Clause 10.2 refers to a test retention window; the compliance notes state that its length is not supplied.",
+      "location": "10",
+      "remediation": "Obtain an approved synthetic retention duration and start event, then state them in the SOW and align the deletion and audit-event requirements with that window.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+      "evidence": "Deterministic Scenario B commercial consistency check.",
+      "location": "9",
+      "remediation": "State the fixed general cap as USD 480,000 without any formula.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+      "evidence": "Deterministic Scenario B commercial consistency check.",
+      "location": "5",
+      "remediation": "State the single Final Acceptance start point for both periods.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+      "evidence": "Deterministic Scenario B commercial consistency check.",
+      "location": "5",
+      "remediation": "State that Final Acceptance is not conditional on warranty start or payment.",
+      "severity": "high",
+      "target_node": "legal"
+    }
+  ],
+  "findings_complete": true,
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "NOT_REQUESTED",
+  "judge_grounding_estimate": 1.0,
+  "measured_grounding": 1.0,
+  "passed": false,
+  "publication_eligibility": "NOT_ELIGIBLE",
+  "quality_score": 0.0,
+  "raw_audit_verdict": {
+    "blocking_findings": 2,
+    "findings_count": 5,
+    "passed": false,
+    "quality_score": 0.52,
+    "source": "raw_structured_response"
+  },
+  "raw_quality_score": 0.52,
+  "repair_instructions": [
+    "Escalate the uncapped excluded-head exposure without changing protected liability terms absent an approved variation.",
+    "Resolve P1 and negative-balance treatment on termination while preserving the protected pro-rata rule and invoice cap.",
+    "Rank the SOW clauses in the order of precedence.",
+    "Define severity 1 and its classification procedure.",
+    "Obtain and state the synthetic retention-window duration and start event."
+  ],
+  "summary": "All 17 required headings are present and all cited evidence IDs exist. The fixed general cap, absence of service credits, and Final Acceptance start points match the approved terms. Material risks remain in the uncapped liability exclusions and termination reconciliation; other provisions need clarification. The confirmations are expressly synthetic.",
+  "unsupported_citations": []
+}

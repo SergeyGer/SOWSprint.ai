@@ -97,6 +97,163 @@ def _atomic_sqlite_copy(source: Path, destination: Path) -> None:
         raise
 
 
+
+#: Clarification fields that make up a local answer and must survive a refresh (P0-03/P1-06).
+_ANSWER_FIELDS = (
+    "status",
+    "answer",
+    "answered_by",
+    "answered_at",
+    "source_revision",
+    "origin",
+    "applied_revision",
+)
+_ANSWER_IDENTITY_FIELDS = ("status", "answer", "answered_by", "source_revision", "origin")
+
+
+def _clarification_rows(path: Path) -> dict[str, dict[str, Any]]:
+    """Read clarification rows read-only (never create or migrate the file)."""
+    if not path.exists():
+        return {}
+    try:
+        with _connect_read_only(path) as connection:
+            tables = {
+                str(row[0])
+                for row in connection.execute(
+                    "SELECT name FROM sqlite_master WHERE type = 'table'"
+                ).fetchall()
+            }
+            if "clarification_requests" not in tables:
+                return {}
+            rows = connection.execute("SELECT * FROM clarification_requests").fetchall()
+    except sqlite3.Error as exc:
+        raise WorkspaceRefreshError(f"could not read clarifications from {path}: {exc}") from exc
+    return {str(row["request_id"]): dict(row) for row in rows}
+
+
+def _is_answered(row: dict[str, Any]) -> bool:
+    return str(row.get("status") or "").strip().lower() in {"answered", "partially_answered"}
+
+
+def _answer_signature(row: dict[str, Any]) -> tuple[str, ...]:
+    def clean(value: Any) -> str:
+        return " ".join(str(value or "").split())
+
+    return tuple(clean(row.get(field, "")) for field in _ANSWER_IDENTITY_FIELDS)
+
+
+def _clarification_merge_plan(
+    target_clarifications: Path, live_clarifications: Path
+) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """Decide which local answers survive, and refuse divergent local/source answers.
+
+    The local Workspace copy may hold answers recorded through the Workspace form.  A refresh must
+    never silently overwrite them with the live source's open rows.  Matching local answers are
+    carried over (every answer field, including provenance and ``applied_revision``); local
+    answered rows that no longer exist in the source are kept so no answer is lost; a new source
+    question still appears.  If both sides hold an answer for the same request id and their
+    content differs, refresh stops before writing anything and the local copy stays intact.
+    """
+    live_rows = _clarification_rows(live_clarifications)
+    target_rows = _clarification_rows(target_clarifications)
+    updates: dict[str, dict[str, Any]] = {}
+    conflicts: list[str] = []
+    for request_id, live_row in live_rows.items():
+        local_row = target_rows.get(request_id)
+        if local_row is None or not _is_answered(local_row):
+            continue
+        if _is_answered(live_row) and _answer_signature(local_row) != _answer_signature(live_row):
+            conflicts.append(request_id)
+            continue
+        updates[request_id] = {
+            field: local_row.get(field) for field in _ANSWER_FIELDS if field in local_row
+        }
+    extras = [
+        row
+        for request_id, row in target_rows.items()
+        if request_id not in live_rows and _is_answered(row)
+    ]
+    if conflicts:
+        shown = ", ".join(sorted(conflicts)[:5])
+        more = f" (+{len(conflicts) - 5} more)" if len(conflicts) > 5 else ""
+        raise WorkspaceRefreshError(
+            "clarification answer conflict: the local Workspace copy and the live source both "
+            f"hold different answers for {shown}{more}. Refresh stopped; the local copy is intact. "
+            "Resolve the conflict explicitly (export the local answer, or clear it in the source) "
+            "and run the refresh again."
+        )
+    stats = {
+        "answers_preserved": len(updates),
+        "orphan_answers_preserved": len(extras),
+        "preserved_request_ids": sorted(updates),
+    }
+    return updates, extras, stats
+
+
+def _clarifications_with_preserved_answers(
+    source: Path,
+    destination: Path,
+    updates: dict[str, dict[str, Any]],
+    extras: list[dict[str, Any]],
+) -> None:
+    """Copy the source clarification DB, then restore local answers in the same atomic replace."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    handle, temp_name = tempfile.mkstemp(
+        prefix=f".{destination.name}.", suffix=".tmp", dir=str(destination.parent)
+    )
+    os.close(handle)
+    temp = Path(temp_name)
+    try:
+        with _connect_read_only(source) as reader, sqlite3.connect(temp) as writer:
+            reader.backup(writer)
+        writer = sqlite3.connect(temp)
+        try:
+            writer.row_factory = sqlite3.Row
+            columns = {
+                str(row[1])
+                for row in writer.execute("PRAGMA table_info(clarification_requests)").fetchall()
+            }
+            for name, definition in (
+                ("source_revision", "INTEGER NOT NULL DEFAULT 0"),
+                ("origin", "TEXT NOT NULL DEFAULT ''"),
+                ("applied_revision", "INTEGER NOT NULL DEFAULT 0"),
+            ):
+                if name not in columns:
+                    writer.execute(
+                        f"ALTER TABLE clarification_requests ADD COLUMN {name} {definition}"
+                    )
+                    columns.add(name)
+            for request_id, values in updates.items():
+                usable = {key: value for key, value in values.items() if key in columns}
+                if not usable:
+                    continue
+                assignments = ", ".join(f"{key} = ?" for key in usable)
+                writer.execute(
+                    f"UPDATE clarification_requests SET {assignments} WHERE request_id = ?",
+                    (*usable.values(), request_id),
+                )
+            for row in extras:
+                usable = {
+                    key: value
+                    for key, value in row.items()
+                    if key in columns and key != "request_id"
+                }
+                names = ["request_id", *usable]
+                placeholders = ", ".join("?" for _ in names)
+                writer.execute(
+                    f"INSERT OR REPLACE INTO clarification_requests ({', '.join(names)}) "
+                    f"VALUES ({placeholders})",
+                    (row["request_id"], *usable.values()),
+                )
+            writer.commit()
+        finally:
+            writer.close()
+        os.replace(temp, destination)
+    except Exception:
+        with contextlib.suppress(OSError):
+            temp.unlink()
+        raise
+
 def _table_columns(path: Path, table: str) -> set[str]:
     if not path.exists():
         return set()
@@ -432,6 +589,11 @@ def refresh_real_workspace(
     live_clarifications = live_path / "clarifications.db"
     if not live_runs.exists():
         raise WorkspaceRefreshError(f"live Scenario B runs store not found at {live_runs}")
+    # P0-03: decide answer preservation and refuse divergent answers BEFORE any write, so a
+    # conflict leaves the local Workspace copy fully intact.
+    clarification_updates, clarification_extras, clarification_stats = _clarification_merge_plan(
+        target_path / "clarifications.db", live_clarifications
+    )
     target_path.mkdir(parents=True, exist_ok=True)
     (target_path / REAL_CONTOUR_MARKER).write_text(
         "Real Scenario B review contour — isolated read-only copy of the live runs, clarifications "
@@ -460,7 +622,12 @@ def refresh_real_workspace(
             continue
         _atomic_sqlite_copy(live_runs, target_runs)
         if live_clarifications.exists():
-            _atomic_sqlite_copy(live_clarifications, target_clarifications)
+            _clarifications_with_preserved_answers(
+                live_clarifications,
+                target_clarifications,
+                clarification_updates,
+                clarification_extras,
+            )
         else:
             target_clarifications.touch(exist_ok=True)
         real_ids = _run_ids(target_runs, synthetic=False)
@@ -544,6 +711,7 @@ def refresh_real_workspace(
                 else "",
             },
             "new_audit_entries": copied_audit,
+            "clarifications": clarification_stats,
             "decisions": {
                 "before": before_decisions,
                 "after": after_decisions,
@@ -576,6 +744,7 @@ def refresh_real_workspace(
         "audit_entry": meta["audit_trail_integrity"]["matching_entry_id"],
         "decisions_preserved": meta["decisions"]["preserved"],
         "provisioning_preserved": meta["provisioning_confirmations"]["preserved"],
+        "clarification_answers_preserved": meta["clarifications"]["answers_preserved"],
     }
     _record_history(target_path, meta, entry)
     return {**meta, "target": str(target_path), "history_entry": entry}

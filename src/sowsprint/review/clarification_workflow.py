@@ -9,6 +9,7 @@ affected findings while a question is open.
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import os
 import sqlite3
@@ -68,7 +69,8 @@ class ClarificationStore:
                     category TEXT NOT NULL, location TEXT NOT NULL, question TEXT NOT NULL, why TEXT NOT NULL,
                     status TEXT NOT NULL, answer TEXT NOT NULL DEFAULT '', answered_by TEXT NOT NULL DEFAULT '',
                     created_at TEXT NOT NULL, answered_at TEXT NOT NULL DEFAULT '',
-                    source_revision INTEGER NOT NULL DEFAULT 0, origin TEXT NOT NULL DEFAULT ''
+                    source_revision INTEGER NOT NULL DEFAULT 0, origin TEXT NOT NULL DEFAULT '',
+                    applied_revision INTEGER NOT NULL DEFAULT 0
                 )"""
             )
             columns = {row["name"] for row in self._db.execute("PRAGMA table_info(clarification_requests)")}
@@ -78,6 +80,10 @@ class ClarificationStore:
                 )
             if "origin" not in columns:
                 self._db.execute("ALTER TABLE clarification_requests ADD COLUMN origin TEXT NOT NULL DEFAULT ''")
+            if "applied_revision" not in columns:
+                self._db.execute(
+                    "ALTER TABLE clarification_requests ADD COLUMN applied_revision INTEGER NOT NULL DEFAULT 0"
+                )
             self._db.commit()
 
     def close(self) -> None:
@@ -85,7 +91,13 @@ class ClarificationStore:
 
     @staticmethod
     def _row(row: sqlite3.Row) -> ClarificationRequest:
-        return ClarificationRequest(**dict(row))
+        # Later schema additions (applied_revision) are deliberately not dataclass fields: the
+        # historical Scenario B row hashes include the dataclass fields, and answering must not
+        # change what a saved question looks like.  Use ``applied_revision_of`` to read it.
+        allowed = {field.name for field in dataclasses.fields(ClarificationRequest)}
+        return ClarificationRequest(
+            **{key: value for key, value in dict(row).items() if key in allowed}
+        )
 
     def request_from_finding(self, run_id: str, finding: dict, finding_key: str) -> ClarificationRequest:
         """Create (or return the existing) question for a finding that needs a customer answer."""
@@ -152,6 +164,14 @@ class ClarificationStore:
             ).fetchall()
         return [row["run_id"] for row in rows]
 
+    def get_request(self, request_id: str) -> ClarificationRequest | None:
+        """Read one request by its stable request id."""
+        with self._lock:
+            row = self._db.execute(
+                "SELECT * FROM clarification_requests WHERE request_id = ?", (request_id,)
+            ).fetchone()
+        return None if row is None else self._row(row)
+
     def answer(
         self,
         request_id: str,
@@ -160,11 +180,19 @@ class ClarificationStore:
         answered_by: str = "",
         complete: bool = True,
         revision: int = 0,
-        origin: str = "",
+        origin: str | None = None,
+        source_revision: int | None = None,
+        applied_revision: int | None = None,
     ) -> ClarificationRequest:
         """Store the customer's answer verbatim; an empty answer is refused, never invented.
 
         ``complete=False`` stores a partially answered question: it remains open for approval and automatic repair.
+
+        Phase 5.17 UAT P1-06: answering never severs the question's link to the revision that
+        asked it.  The existing ``source_revision`` and ``origin`` are preserved unless an explicit
+        non-empty value is supplied.  The revision in which the answer is recorded is stored
+        separately in ``applied_revision`` (``applied_revision`` wins over the legacy ``revision``
+        keyword, which older callers used for the same purpose).
         """
         text = str(answer or "").strip()
         if not text:
@@ -175,16 +203,49 @@ class ClarificationStore:
             ).fetchone()
             if row is None:
                 raise KeyError(f"clarification request {request_id} does not exist")
+            kept_source = int(row["source_revision"] or 0)
+            kept_origin = str(row["origin"] or "")
+            new_source = kept_source
+            if source_revision is not None and int(source_revision) > 0:
+                new_source = int(source_revision)
+            new_origin = kept_origin
+            if origin is not None and str(origin).strip():
+                new_origin = str(origin).strip()
+            applied = int(
+                applied_revision
+                if applied_revision is not None
+                else (revision if revision else int(row["applied_revision"] or 0))
+            )
             self._db.execute(
                 "UPDATE clarification_requests SET status = ?, answer = ?, answered_by = ?, answered_at = ?, "
-                "source_revision = ?, origin = ? WHERE request_id = ?",
-                (ANSWERED if complete else PARTIAL, text, answered_by, _now(), int(revision), origin, request_id),
+                "source_revision = ?, origin = ?, applied_revision = ? WHERE request_id = ?",
+                (
+                    ANSWERED if complete else PARTIAL,
+                    text,
+                    answered_by,
+                    _now(),
+                    new_source,
+                    new_origin,
+                    applied,
+                    request_id,
+                ),
             )
             self._db.commit()
             updated = self._db.execute(
                 "SELECT * FROM clarification_requests WHERE request_id = ?", (request_id,)
             ).fetchone()
             return self._row(updated)
+
+    def applied_revision_of(self, request_id: str) -> int:
+        """The revision in which the answer was recorded in the Workspace (0 when unknown)."""
+        with self._lock:
+            row = self._db.execute(
+                "SELECT applied_revision FROM clarification_requests WHERE request_id = ?",
+                (request_id,),
+            ).fetchone()
+        if row is None:
+            raise KeyError(f"clarification request {request_id} does not exist")
+        return int(row["applied_revision"] or 0)
 
     def auto_repair_allowed(self, run_id: str, finding_key: str) -> bool:
         """Automatic repair of a question's affected findings stops while its answer is open."""

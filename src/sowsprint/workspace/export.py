@@ -8,14 +8,97 @@ revision number than the screen.
 from __future__ import annotations
 
 import io
+import json
 import re
 from dataclasses import replace
 from typing import Any
 
 from ..export.sow_markdown import render_sow_diff, render_sow_markdown
+from ..export.sow_pdf import schedule_identifier
 from ..models import SOWDocument, diff_sow
 from ..review.report import ExportContent, ExportRow, build_export
 from .service import WorkspaceCase
+
+_DIFF_SKIP_TOP_LEVEL = {"clauses", "schedules", "payment_schedule"}
+_PAYMENT_ACCEPTANCE_WORDS = (
+    "payment",
+    "accept",
+    "final",
+    "deemed",
+    "review",
+    "p5",
+    "p6",
+    "sowb-13",
+    "hypercare",
+    "warranty",
+    "variation_decision",
+    "pro_rata",
+    "retention",
+    "third_party_cost",
+    "liabilit",
+    "cap",
+    "termination",
+    "reconcil",
+    "invoice",
+    "credit",
+    "refund",
+)
+
+
+def _diff_value(value: Any) -> str:
+    if isinstance(value, (dict, list)):
+        return json.dumps(value, ensure_ascii=False, sort_keys=True)
+    if value is None:
+        return "—"
+    return str(value)
+
+
+def _flatten_diff(before: Any, after: Any, prefix: str = "") -> list[tuple[str, Any, Any]]:
+    """Leaf-level differences with stable paths; added/removed branches are kept whole."""
+    if type(before) is not type(after):
+        return [(prefix or "value", before, after)]
+    if isinstance(before, dict):
+        diffs: list[tuple[str, Any, Any]] = []
+        for key in sorted(set(before) | set(after)):
+            path = f"{prefix}.{key}" if prefix else str(key)
+            if key not in before:
+                diffs.append((path, None, after[key]))
+            elif key not in after:
+                diffs.append((path, before[key], None))
+            else:
+                diffs.extend(_flatten_diff(before[key], after[key], path))
+        return diffs
+    if isinstance(before, list):
+        diffs = []
+        for index in range(max(len(before), len(after))):
+            path = f"{prefix}[{index}]"
+            if index >= len(before):
+                diffs.append((path, None, after[index]))
+            elif index >= len(after):
+                diffs.append((path, before[index], None))
+            else:
+                diffs.extend(_flatten_diff(before[index], after[index], path))
+        return diffs
+    return [] if before == after else [(prefix or "value", before, after)]
+
+
+def _append_diff_lines(lines: list[str], diffs: list[tuple[str, Any, Any]], prefix: str = "") -> None:
+    for path, before, after in diffs:
+        label = f"{prefix}.{path}" if prefix else path
+        lines.append(f"- **{label}**")
+        if before is not None:
+            lines.append(f"  - Before: {_diff_value(before)}")
+        else:
+            lines.append("  - Before: <not present>")
+        if after is not None:
+            lines.append(f"  - After: {_diff_value(after)}")
+        else:
+            lines.append("  - After: <removed>")
+
+
+def _is_payment_acceptance(path: str) -> bool:
+    lowered = path.lower()
+    return any(word in lowered for word in _PAYMENT_ACCEPTANCE_WORDS)
 
 
 def revision_diff_markdown(
@@ -25,17 +108,107 @@ def revision_diff_markdown(
     previous_label: str,
     current_label: str,
 ) -> str:
-    """Clause-level diff labelled with the canonical, user-facing revision numbers.
+    """Revision diff covering clauses, appendices (schedules) and structured fields (P1-07).
 
     ``render_sow_diff`` uses the internal 0-based document index in its heading.  The Workspace
     replaces that heading with the same canonical labels the screen and the approval ledger use, so
-    a diff can never show a different revision number than the decision it supports.
+    a diff can never show a different revision number than the decision it supports.  Clause bodies
+    are followed by leaf-level appendix and structured-field comparisons; payment/acceptance and
+    final-acceptance changes are highlighted together in their own section.
     """
     diff = diff_sow(previous, current)
     rendered = render_sow_diff(diff)
     internal_heading = f"# Revision {diff.from_revision} → {diff.to_revision}"
     canonical_heading = f"# {previous_label} → {current_label}"
-    return rendered.replace(internal_heading, canonical_heading, 1)
+    rendered = rendered.replace(internal_heading, canonical_heading, 1)
+
+    previous_data = previous.model_dump(mode="json")
+    current_data = current.model_dump(mode="json")
+    structured_before = {
+        key: value for key, value in previous_data.items() if key not in _DIFF_SKIP_TOP_LEVEL
+    }
+    structured_after = {
+        key: value for key, value in current_data.items() if key not in _DIFF_SKIP_TOP_LEVEL
+    }
+    structured_diffs = _flatten_diff(structured_before, structured_after)
+    payment_diffs = _flatten_diff(
+        previous_data.get("payment_schedule") or [],
+        current_data.get("payment_schedule") or [],
+        "payment_schedule",
+    )
+    previous_schedules = {
+        schedule_identifier(item): item for item in (previous.schedules or [])
+    }
+    current_schedules = {
+        schedule_identifier(item): item for item in (current.schedules or [])
+    }
+    appendix_sections: list[tuple[str, list[tuple[str, Any, Any]]]] = []
+    for identifier in sorted(set(previous_schedules) | set(current_schedules)):
+        before = previous_schedules.get(identifier)
+        after = current_schedules.get(identifier)
+        if before is None:
+            appendix_sections.append(
+                (identifier, [("schedule", None, after)])
+            )
+        elif after is None:
+            appendix_sections.append(
+                (identifier, [("schedule", before, None)])
+            )
+        else:
+            diffs = _flatten_diff(before, after)
+            if diffs:
+                appendix_sections.append((identifier, diffs))
+
+    lines = [rendered, "", "## Structured fields changed"]
+    if structured_diffs:
+        _append_diff_lines(lines, structured_diffs)
+    else:
+        lines.append("- No structured-field changes.")
+    lines += ["", "## Appendices and schedules changed"]
+    if appendix_sections:
+        for identifier, diffs in appendix_sections:
+            title = ""
+            for schedule in (previous_schedules.get(identifier), current_schedules.get(identifier)):
+                if isinstance(schedule, dict) and schedule.get("title"):
+                    title = str(schedule["title"])
+                    break
+            lines += ["", f"### {identifier}" + (f" — {title}" if title else "")]
+            _append_diff_lines(lines, diffs)
+    else:
+        lines.append("- No appendix (schedule) changes.")
+    lines += ["", "## Payment and acceptance changes (highlighted separately)"]
+    highlighted: list[tuple[str, Any, Any]] = []
+    highlighted.extend(
+        (f"structured.{path}", before, after)
+        for path, before, after in structured_diffs
+        if _is_payment_acceptance(path)
+    )
+    highlighted.extend(
+        (path, before, after)
+        for path, before, after in payment_diffs
+        if _is_payment_acceptance(path)
+    )
+    for identifier, diffs in appendix_sections:
+        highlighted.extend(
+            (f"{identifier}.{path}", before, after)
+            for path, before, after in diffs
+            if _is_payment_acceptance(f"{identifier}.{path}")
+        )
+    if highlighted:
+        _append_diff_lines(lines, highlighted)
+    else:
+        lines.append("- No payment or acceptance changes were detected in the structured data.")
+    lines += [
+        "",
+        "### Comparison boundaries",
+        "",
+        "- Clause bodies are compared by clause number (heading fallback) as shown above.",
+        "- Appendices are matched by schedule identifier and compared leaf by leaf; an added or "
+        "removed schedule is listed whole.",
+        "- Structured fields are compared exactly; formatting-only differences still appear.",
+        "- This diff does not re-run audits and does not decide legal effect or approval.",
+    ]
+    return "\n".join(lines)
 
 
 def _plain_markdown(text: str) -> str:
@@ -142,18 +315,34 @@ def contract_docx_bytes(
 
 
 def review_export_content(case: WorkspaceCase) -> ExportContent:
+    """Full, untruncated review export for one Workspace case (P1-05).
+
+    Every finding description is exported verbatim with its clause/location and number.  The
+    automated gate reason is kept in its own ``system_status`` field (`System status (automated
+    gate — not a human reviewer decision)`), never under the human "Reviewer decisions recorded"
+    heading.  Only actual recorded human decisions populate that heading.
+    """
     rows: list[ExportRow] = []
     for index, finding in enumerate(case.revision.findings or [], start=1):
+        description = str(finding.get("description") or finding.get("claim") or "")
         rows.append(
             ExportRow(
                 f"F-{index}",
-                str(finding.get("description") or finding.get("claim") or "")[:200],
+                description,
                 str(finding.get("severity") or "unknown"),
-                "human decision: "
-                + (case.decision.decision if case.decision else "not recorded")
-                + (f" ({case.decision.actor_id})" if case.decision else ""),
+                "not recorded"
+                if case.decision is None
+                else f"{case.decision.decision} by {case.decision.actor_id} "
+                f"({case.decision.actor_role or 'role not recorded'})",
                 "not resolved" if finding else "resolved",
+                location=str(finding.get("location") or "location not recorded"),
             )
+        )
+    human_decisions: tuple[str, ...] = ()
+    if case.decision is not None:
+        human_decisions = (
+            f"{case.decision.decision} by {case.decision.actor_id} for "
+            f"{case.revision_label} at {case.decision.created_at}",
         )
     content = build_export(
         customer="SYNTHETIC TEST STATE" if case.synthetic else "Scenario B",
@@ -164,12 +353,12 @@ def review_export_content(case: WorkspaceCase) -> ExportContent:
         rows=rows,
         outstanding=len(case.revision.findings or []),
         limitations=[],
-        decisions=(case.status_reason,),
+        decisions=human_decisions,
+        system_status=case.status_reason,
     )
     return replace(
         content,
         title=f"Workspace review — {case.business_status}",
         status_line=f"{case.business_status}: {case.status_reason}",
         draft=not case.gate.allowed,
-        extra=(case.status_reason,),
     )

@@ -1,0 +1,33 @@
+{
+  "blocking_after_calibration": 1,
+  "deterministic_checks_added": 0,
+  "dismissed": 0,
+  "final_blocking": 1,
+  "final_findings": 1,
+  "final_quality_score": 0.7,
+  "findings_after_calibration": 1,
+  "judge_blocking": 1,
+  "judge_findings": 1,
+  "judge_grounding_estimate": 1.0,
+  "judge_quality_score": 0.7,
+  "measured_grounding": 1.0,
+  "model_reported_degradation_interpretation": {
+    "changed": false
+  },
+  "scenario_b_commercial_consistency_ok": true,
+  "scenario_b_semantic_ok": true,
+  "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+  "severity_decisions": [
+    {
+      "action": "retained",
+      "after": "high",
+      "before": "high",
+      "category": "commercial_risk",
+      "location": "intellectual_property; clauses 9 and 14",
+      "rationale": "A liability cap that the customer has not confirmed must not be presented as an agreed operative term. Until written confirmation and qualified-counsel review, the caps remain proposals marked 'TO BE CONFIRMED BY CLIENT'.",
+      "rule_id": "unconfirmed_liability_limits"
+    }
+  ],
+  "severity_rules_version": "5.8B-1",
+  "verdict_before_status_gate": false
+}

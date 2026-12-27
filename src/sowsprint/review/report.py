@@ -32,6 +32,7 @@ class ExportRow:
     assessment: str
     decision: str
     status: str
+    location: str = ""
 
 
 @dataclass(frozen=True)
@@ -46,12 +47,15 @@ class ExportContent:
     rows: tuple[ExportRow, ...] = ()
     outstanding: int = 0
     limitations: tuple[str, ...] = ()
+    #: Human reviewer decisions (e.g. "Correction requested (Maya Chen)").
     extra: tuple[str, ...] = field(default_factory=tuple)
+    #: Automated/system status and gate reason.  Deliberately separate from human decisions.
+    system_status: str = ""
 
 
 def build_export(*, customer: str, document: str, revision: str, workflow: str, approved: bool,
                  rows: list[ExportRow], outstanding: int, limitations: list[str] | tuple[str, ...] = (),
-                 decisions: tuple[str, ...] = ()) -> ExportContent:
+                 decisions: tuple[str, ...] = (), system_status: str = "") -> ExportContent:
     """Choose the wording for the workflow and whether an approval exists."""
     if workflow not in ("contract_audit", "sow_draft"):
         raise ValueError(f"unknown workflow: {workflow!r}")
@@ -78,7 +82,7 @@ def build_export(*, customer: str, document: str, revision: str, workflow: str, 
     return ExportContent(
         title=title, document_role=role, customer=customer, document=document, revision=revision,
         status_line=status, draft=draft, rows=tuple(rows), outstanding=outstanding,
-        limitations=tuple(limitations), extra=tuple(decisions),
+        limitations=tuple(limitations), extra=tuple(decisions), system_status=system_status,
     )
 
 
@@ -94,6 +98,8 @@ def _lines(content: ExportContent) -> list[str]:
         lines.append("No findings are recorded for this revision.")
     for row in content.rows:
         lines.append(f"{row.finding_id} — {row.claim}")
+        if row.location:
+            lines.append(f"   Clause / location: {row.location}")
         lines.append(f"   Automated assessment: {row.assessment}")
         lines.append(f"   Reviewer decision: {row.decision}")
         lines.append(f"   Workflow status: {row.status}")
@@ -101,6 +107,11 @@ def _lines(content: ExportContent) -> list[str]:
     lines.append(f"Outstanding findings: {content.outstanding}")
     if content.extra:
         lines.append("Reviewer decisions recorded: " + "; ".join(content.extra))
+    if content.system_status:
+        lines.append(
+            "System status (automated gate — not a human reviewer decision): "
+            + content.system_status
+        )
     if content.limitations:
         lines.append("")
         lines.append("Limitations")

@@ -18,3 +18,9 @@ headless = true
 
 [browser]
 gatherUsageStats = false
+
+# The Workspace uses one explicit, grouped sidebar (current Scenario B route + labelled demo
+# fixtures). Streamlit's automatic `pages/` directory listing is disabled so no duplicate or
+# confusing adjacent menu path appears (Phase 5.17 UAT UX).
+[client]
+showSidebarNavigation = false

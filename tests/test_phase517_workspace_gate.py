@@ -81,15 +81,41 @@ def test_allow_list_blocks_paused_rejected_failed_incomplete_superseded_empty_un
         "ARCHIVED",
         "",
         "SOMETHING_UNKNOWN",
-        "audited",
     ):
         state = _passing_state(revision_status=status)
         gate = evaluate_gate(state)
         assert not gate.allowed, status
         assert "revision_status" in [check.code for check in gate.failed]
-    accepted = _passing_state()
-    assert evaluate_gate(accepted).allowed
-    assert business_status(accepted, human_decision=None) == READY_FOR_APPROVAL
+    # Phase 5.17 UAT P0-02: the explicit allow-list is exactly accepted + audited.  Neither
+    # status is sufficient on its own: every other mandatory gate must also pass.
+    for status in ("accepted", "AUDITED", "Audited"):
+        allowed = _passing_state(revision_status=status)
+        assert evaluate_gate(allowed).allowed, status
+        assert business_status(allowed, human_decision=None) == READY_FOR_APPROVAL
+
+
+@pytest.mark.parametrize(
+    "override",
+    [
+        {"audit_execution_status": "FAIL"},
+        {"document_quality_status": "FAIL"},
+        {"candidate_acceptance_status": "REJECTED"},
+        {"findings_count": 1},
+        {"open_clarifications": 1},
+        {"open_clarifications": None},
+        {"latest": False},
+        {"revision_numbering_consistent": False},
+        {"audit_binding_ok": False},
+        {"diagnostic_audits_complete": False},
+        {"diagnostic_findings_count": 1},
+        {"audit_trail_ok": False},
+    ],
+)
+def test_audited_status_still_requires_every_mandatory_gate(override) -> None:
+    state = _passing_state(revision_status="audited", **override)
+    gate = evaluate_gate(state)
+    assert not gate.allowed, override
+    assert "revision_status" not in [check.code for check in gate.failed]
 
 
 def test_primary_pass_with_unresolved_or_incomplete_diagnostics_blocks() -> None:

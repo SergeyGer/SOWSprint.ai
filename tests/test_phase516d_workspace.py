@@ -146,8 +146,14 @@ def _hash_tree(path: Path) -> dict[str, str]:
 def test_the_role_matrix_is_explicit_and_owner_holds_all_demo_roles() -> None:
     matrix = {row["role"]: set(row["permissions"]) for row in role_matrix()}
     assert matrix["viewer"] == {"view"}
-    assert matrix["reviewer"] == {"view", "review", "reject"}
-    assert matrix["approver"] == {"view", "review", "approve", "reject"}
+    assert matrix["reviewer"] == {"view", "review", "reject", "answer_clarifications"}
+    assert matrix["approver"] == {
+        "view",
+        "review",
+        "approve",
+        "reject",
+        "answer_clarifications",
+    }
     assert matrix["provisioning_authorizer"] == {"view", "provision"}
     owner_roles = parse_workspace_roles(OWNER_DEMO_ROLES)
     assert owner_roles == frozenset(ALL_WORKSPACE_ROLES)

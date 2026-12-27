@@ -1,0 +1,130 @@
+{
+  "phase": "5.17 UAT remediation",
+  "note": "Real captures of the running Workspace current Revision 7, plus a temporary isolated copy of the frozen PR #445 / a4edd08 Revision 6 UAT fixture, labelled as such. Synthetic/frozen screenshots are test states, not real approval, publication or legal advice. No password, token or private infrastructure address is included. No real approval, answer, publication or provisioning was recorded by this script.",
+  "real_url": "http://127.0.0.1:8517",
+  "screenshots": [
+    {
+      "file": "docs/fin-509/workspace-5.17-uat/14-real-uat-first-screen-next-step-desktop.png",
+      "name": "14-real-uat-first-screen-next-step-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "REAL Scenario B current state (Revision 7): concise headline, clear next step, grouped current/demo navigation; no approval or answer was recorded"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17-uat/15-real-clarifications-filtered-desktop.png",
+      "name": "15-real-clarifications-filtered-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "REAL Scenario B clarification page filtered to the current case through the next-step button; clause context shown"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17-uat/16-real-cases-current-vs-demo-desktop.png",
+      "name": "16-real-cases-current-vs-demo-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "REAL Scenario B current case listed first; fictional Northwind demo fixtures clearly separated"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17-uat/17-real-review-demo-labelled-desktop.png",
+      "name": "17-real-review-demo-labelled-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "Demo fixture Review & approval page; current Scenario B case shown separately and the Northwind demonstration case marked as a demo fixture"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17-uat/14-real-uat-first-screen-next-step-mobile.png",
+      "name": "14-real-uat-first-screen-next-step-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "REAL Scenario B current state (Revision 7): concise headline, clear next step, grouped current/demo navigation; no approval or answer was recorded"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17-uat/15-real-clarifications-filtered-mobile.png",
+      "name": "15-real-clarifications-filtered-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "REAL Scenario B clarification page filtered to the current case through the next-step button; clause context shown"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17-uat/16-real-cases-current-vs-demo-mobile.png",
+      "name": "16-real-cases-current-vs-demo-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "REAL Scenario B current case listed first; fictional Northwind demo fixtures clearly separated"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17-uat/17-real-review-demo-labelled-mobile.png",
+      "name": "17-real-review-demo-labelled-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "Demo fixture Review & approval page; current Scenario B case shown separately and the Northwind demonstration case marked as a demo fixture"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17-uat/18-frozen-rev6-uat-first-screen-desktop.png",
+      "name": "18-frozen-rev6-uat-first-screen-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": true,
+      "frozen_fixture": true,
+      "state": "FROZEN Revision 6 UAT FIXTURE (a4edd08) — temporary isolated copy, not the current live store; exact UAT headline and next step"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17-uat/19-frozen-rev6-questions-filtered-desktop.png",
+      "name": "19-frozen-rev6-questions-filtered-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": true,
+      "frozen_fixture": true,
+      "state": "FROZEN Revision 6 UAT FIXTURE — questions filtered to the current case, with clause context and linked P6 questions"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17-uat/18-frozen-rev6-uat-first-screen-mobile.png",
+      "name": "18-frozen-rev6-uat-first-screen-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": true,
+      "frozen_fixture": true,
+      "state": "FROZEN Revision 6 UAT FIXTURE (a4edd08) — temporary isolated copy, not the current live store; exact UAT headline and next step"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17-uat/19-frozen-rev6-questions-filtered-mobile.png",
+      "name": "19-frozen-rev6-questions-filtered-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": true,
+      "frozen_fixture": true,
+      "state": "FROZEN Revision 6 UAT FIXTURE — questions filtered to the current case, with clause context and linked P6 questions"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17-uat/20-frozen-rev6-viewer-readonly-clarifications-desktop.png",
+      "name": "20-frozen-rev6-viewer-readonly-clarifications-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": true,
+      "frozen_fixture": true,
+      "user_role": "viewer",
+      "state": "FROZEN Revision 6 UAT FIXTURE — signed in as Viewer; read-only clarifications, no save form"
+    }
+  ]
+}
