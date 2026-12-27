@@ -16,8 +16,8 @@
     "planned_project_start_date": null,
     "schedule_basis": "",
     "blueprint_id": "SOWB-BLUEPRINT-001",
-    "blueprint_version": "1.3.0",
-    "blueprint_sha256": "eb1d8f063d2ec1d92d6a524b2c2a89bb29cb003ba28a165c24f7d3e064089a47",
+    "blueprint_version": "1.4.0",
+    "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
     "jurisdiction": "EU",
     "governing_law": "Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods (CISG) and conflict-of-laws rules.",
     "executive_summary": "Synthetic positive Scenario B: a fixed four-milestone Blueprint, six agreed payments totalling USD 480,000, German law and Berlin jurisdiction, and clearly labelled synthetic test confirmations. Not a real contract, legal opinion, or approval.",
@@ -38,7 +38,7 @@
       {
         "number": "2",
         "heading": "Scope and Deliverables",
-        "body": "The Supplier delivers the synthetic customer-operations platform described in the fixed Blueprint SOWB-BLUEPRINT-001, including case intake, assignment, SLA tracking, template-versioned document automation, evidence-linked PDF output, and TEST ONLY Jira and Notion payload planning. The delivery backlog in Schedule 1 is the fixed baseline. Real customer data, production integrations, live credential use, and any external write are out of scope.",
+        "body": "The Supplier delivers the synthetic customer-operations platform described in the fixed Blueprint SOWB-BLUEPRINT-001, including case intake, assignment, SLA tracking, template-versioned document automation, evidence-linked PDF output, and TEST ONLY Jira and Notion payload planning. The delivery backlog in Schedule 1 is the fixed baseline. Real customer data, production integrations, live credential use, any external call (including any read-only external call) and any external write are out of scope. Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
         "citations": [
           "SYN-GOVERNANCE-01-C1",
           "SYN-COMPLIANCE-01-C1"
@@ -314,7 +314,7 @@
       "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
       "All evidence citations refer only to synthetic sources listed in synthetic-evidence-sources.json.",
       "GDPR and German Works Council items are simulated for the offline demo and are not legal advice or real approvals.",
-      "No real customer data, production credential, or external write is used.",
+      "No real customer data, production credential, external call (including any read-only call) or external write is used.",
       "All confirmations, including DPO, Compliance Lead, works council, liability cap, and legal review, are synthetic test fixtures.",
       "The fixed general liability cap is USD 480,000; the combined increased aggregate cap for data-protection, IP and confidentiality breaches is USD 960,000; total limited liability across all categories does not exceed USD 960,000 and the caps do not add to USD 1,440,000.",
       "No monetary service credits apply during hypercare; no separate monthly run fee is defined.",
@@ -323,9 +323,9 @@
     ],
     "assumptions_and_dependencies": [
       "All customer, supplier, evidence, and confirmation content is a SYNTHETIC TEST FIXTURE and is not real.",
-      "The fixed Blueprint SOWB-BLUEPRINT-001 v1.3.0 is the baseline for this scenario; no real client sign-off is claimed.",
+      "The fixed Blueprint SOWB-BLUEPRINT-001 v1.4.0 is the baseline for this scenario; no real client sign-off is claimed.",
       "Works Council consultation, DPO input, liability-cap confirmation, and legal review are synthetic fixtures only.",
-      "Jira and Notion payloads target a TEST ONLY environment; no live credentials or external writes are authorised.",
+      "Jira and Notion payloads target a TEST ONLY environment; no live credentials, no external call (including any read-only external call) and no external write are authorised. Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
       "Synthetic owner commercial decisions B7 to B9 are recorded as a synthetic written variation under Clause 7 in SYN-COMMERCIAL-VARIATION-01; Phase 5.15A owner decisions B10 to B12 are recorded in the Phase 5.15A owner-decision record and applied in this fixture; they contain no real signature, approval or legal opinion.",
       "A real human approval for the exact Workspace revision remains required before any live provisioning.",
       "Hypercare (30 calendar days) and warranty (90 calendar days) start only on Final Acceptance; the pro-rata rule uses the same commercial terms as Schedule 2.",
@@ -377,7 +377,7 @@
                     "title": "SOWB-3 - Test environment and CI baseline",
                     "points": 3,
                     "acceptance_criteria": [
-                      "As a synthetic delivery lead, I want a reproducible offline test environment, so that the demo can be validated without external writes.",
+                      "As a synthetic delivery lead, I want a reproducible offline test environment, so that the demo can be validated without external calls or writes.",
                       "GIVEN the repository WHEN CI runs THEN lint, unit tests, and synthetic smoke checks execute without live credentials.",
                       "GIVEN the test environment WHEN it is provisioned THEN it is labelled TEST ONLY and contains no production data."
                     ]
@@ -461,8 +461,8 @@
                     "title": "SOWB-9 - Jira and Notion test-environment adapter",
                     "points": 8,
                     "acceptance_criteria": [
-                      "As a synthetic delivery lead, I want a dry-run payload plan for TEST ONLY Jira and Notion placeholders, so that integration structure is validated without external writes.",
-                      "GIVEN a dry-run payload plan WHEN it is validated in TEST ONLY mode THEN every call matches the tool schema and zero external writes occur.",
+                      "As a synthetic delivery lead, I want a dry-run payload plan for TEST ONLY Jira and Notion placeholders, using local synthetic data and simulation of integrations, so that integration structure is validated without any external call or write.",
+                      "GIVEN a dry-run payload plan WHEN it is validated in TEST ONLY mode THEN every simulated call matches the tool schema, only local synthetic data is used, and zero external calls (including any read-only external call) and zero external writes occur. Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities..",
                       "GIVEN the adapter is asked to run live WHEN the test-only guard is absent THEN the operation is refused."
                     ]
                   }
@@ -546,9 +546,10 @@
           "Individual story acceptance for SOWB-10 to SOWB-12 uses the approved five-Business-Day review, ten-Business-Day correction, five-Business-Day re-review and two-Business-Day escalation procedure, and deemed acceptance for sequencing is not financial confirmation of story points.",
           "The ten-Business-Day Final Acceptance review period starts on the later of M4 acceptance, including deemed acceptance, and delivery of the complete current Final Acceptance Pack.",
           "Business Day means any day from Monday to Friday, excluding statutory public holidays applicable in Berlin, Germany. All contractual dates and deadlines shall be calculated using the Europe/Berlin time zone. Contractual deadlines use 17:00 Europe/Berlin on the last Business Day and the Berlin statutory public-holiday calendar.",
-          "The final revision is traceable by revision_index 6, revision_number 7 and revision_label 'Revision 7', with owner-decision application history and no retroactive changes.",
+          "The final revision is traceable by revision_index 7, revision_number 8 and revision_label 'Revision 8', with owner-decision application history and no retroactive changes.",
           "The acceptance pack carries the B24 TEST ONLY statement: TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario.",
-          "No external Jira or Notion write occurs without separate owner authorisation and test-environment credentials.",
+          "A repeated reasoned rejection is permitted only on one or more of the following grounds: (1) a previously registered defect was not fully fixed; (2) the fix introduced a new material defect or regression; (3) a material defect objectively could not have been detected in the prior review; or (4) the fix violated a related acceptance criterion or mandatory requirement. Each repeated rejection must describe the violation and cite the applicable criterion. Re-review must not introduce new requirements outside the agreed scope. The review, correction, re-review and escalation periods remain unchanged. This rule applies to milestone acceptance, individual story acceptance and Final Acceptance; no narrower limitation applies.",
+          "Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
           "A real human approval for the exact final revision is recorded in the Workspace before any live provisioning."
         ],
         "estimated_total_points": 73,
@@ -654,7 +655,7 @@
           ],
           "sole_start_point": "Final Acceptance"
         },
-        "owner_decision_record_version": "5.17A-1",
+        "owner_decision_record_version": "5.18A-1",
         "variation_decision_ids": [
           "B7",
           "B8",
@@ -674,7 +675,9 @@
           "B22",
           "B23",
           "B24",
-          "B25"
+          "B25",
+          "CF-01",
+          "CF-02"
         ],
         "individual_story_acceptance": {
           "applies_before": "SOWB-13 acceptance pack",
@@ -857,29 +860,34 @@
         "revision_traceability": {
           "user_facing_numbering": "1-based",
           "internal_index": "0-based for backward compatibility",
-          "current_revision_index": 6,
-          "current_revision_number": 7,
-          "current_revision_label": "Revision 7",
+          "current_revision_index": 7,
+          "current_revision_number": 8,
+          "current_revision_label": "Revision 8",
           "decision_application_history": [
             {
               "decision_group": "B7 to B9",
               "first_applied_revision": "Revision 3",
-              "persists_through": "Revision 7 and every later revision"
+              "persists_through": "Revision 8 and every later revision"
             },
             {
               "decision_group": "B10 to B12",
               "first_applied_revision": "Revision 4",
-              "persists_through": "Revision 7 and every later revision"
+              "persists_through": "Revision 8 and every later revision"
             },
             {
               "decision_group": "B13 to B18",
               "first_applied_revision": "Revision 6",
-              "persists_through": "Revision 7 and every later revision"
+              "persists_through": "Revision 8 and every later revision"
             },
             {
               "decision_group": "B19 to B25",
               "first_applied_revision": "Revision 7",
-              "persists_through": "Revision 7 and every later revision"
+              "persists_through": "Revision 8 and every later revision"
+            },
+            {
+              "decision_group": "CF-01 and CF-02",
+              "first_applied_revision": "Revision 8",
+              "persists_through": "Revision 8 and every later revision"
             }
           ],
           "no_retroactive_change_to_history": true
@@ -899,7 +907,8 @@
             "milestone acceptance",
             "Final Acceptance"
           ],
-          "periods_unchanged": true
+          "periods_unchanged": true,
+          "four_grounds_only": true
         },
         "acceptance_pack_statement": {
           "statement": "TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario.",
@@ -922,6 +931,22 @@
           "dpo_fixture_preserved": true,
           "dpia_fixture_preserved": true,
           "synthetic_limits_preserved": true
+        },
+        "external_calls_policy": {
+          "statement": "Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
+          "prohibits_external_calls": true,
+          "includes_read_only_calls": true,
+          "zero_external_calls": true,
+          "zero_external_writes": true,
+          "external_access_permitted": false,
+          "local_synthetic_data_only": true,
+          "integration_simulation_only": true,
+          "applies_to": [
+            "SOWB-9",
+            "integration validation",
+            "acceptance-pack validation",
+            "dry-run plan"
+          ]
         },
         "maximum_aggregate_earned_usd": 480000.0,
         "termination_reconciliation": {
@@ -951,8 +976,8 @@
         },
         "liability_cap_confirmation_status": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
         "liability_cap_confirmation": "CONF-B-LIABILITY-CAP — synthetic test fixture only",
-        "acceptance_process": "Each milestone requires a complete acceptance pack containing the deliverables, test results, open risks, synthetic confirmations, the TEST ONLY notice, and evidence that the applicable acceptance criteria and Definition of Done are met. The Customer has ten (10) Business Days to issue a written acceptance certificate or a written reasoned rejection. A rejection identifies the non-conforming items; the Supplier may remediate and resubmit within ten (10) Business Days, and the resubmission receives a new ten (10) Business-Day review. Deemed acceptance applies only after the review period. Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, and only then start hypercare and the warranty and release the final payment. For the M4 acceptance pack, the SOWB-13 visibility criterion is demonstrated by a controlled synthetic simulation of a future Hypercare start in an isolated test context. The simulation must not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole start point for Hypercare and Warranty. Before the SOWB-13 acceptance pack, SOWB-10, SOWB-11 and SOWB-12 are individually accepted: the Supplier delivers the story results, Given/When/Then acceptance criteria, test evidence and confirmation of the applicable Definition of Done elements; the Customer has five (5) Business Days to confirm acceptance in writing or send a written reasoned rejection listing the failed acceptance criteria; after a reasoned rejection the Supplier may fix the identified failures within ten (10) Business Days and resubmit, and the resubmission receives a new five (5) Business-Day review period; if the Customer does not respond, the story is escalated to an authorised Customer representative who has two (2) additional Business Days to respond; and if no reasoned rejection is sent by the end of the escalation period, the story is deemed accepted solely for the SOWB-13 prerequisite and forming the M4 acceptance pack. Individual story acceptance, including deemed acceptance, is not M4 acceptance, Final Acceptance or authorisation of P5 or P6, and automatic acceptance for sequencing does not create financial confirmation of story points; the pro-rata calculation on early termination counts only story points accepted by the Customer in writing. SOWB-13 is accepted together with M4 and needs no separate preliminary acceptance to form the M4 acceptance pack; for SOWB-1 to SOWB-9 the SOWB-13 prerequisite is confirmed by acceptance of the relevant prior milestones. The ten-Business-Day Final Acceptance review period shall commence on the later of the acceptance of Milestone M4, including deemed acceptance, and the delivery of the complete Final Acceptance Pack; a pack delivered before M4 acceptance remains valid if current and complete, and without a reasoned rejection or written acceptance in the period Final deemed acceptance occurs. The existing correction and re-review rules remain. An isolated time simulation in an isolated test context may verify retention-period expiry, mandatory deletion, temporary archiving and deletion-event logging in the audit trail; it must not change actual retention periods, delete working data or create Final Acceptance. P6 becomes eligible for invoicing immediately upon Final Acceptance, whether by an express Final Acceptance Certificate issued before the review deadline or by deemed acceptance upon expiry of the applicable review period. In all cases, M4 acceptance and complete Final Acceptance Pack delivery are mandatory prerequisites. Payment remains due within 30 calendar days following receipt of a valid invoice. A repeated reasoned rejection is permitted only on one or more of the following grounds: (1) a previously registered defect was not fully fixed; (2) the fix introduced a new material defect or regression; (3) a material defect objectively could not have been detected in the prior review; or (4) the fix violated a related acceptance criterion or mandatory requirement. Each repeated rejection must describe the violation and cite the applicable criterion. Re-review must not introduce new requirements outside the agreed scope. The review, correction, re-review and escalation periods remain unchanged. TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario. Each review, correction, re-review and escalation deadline is 17:00 Europe/Berlin on the last Business Day, and the event day is excluded from the Business-Day count.",
-        "final_acceptance_definition": "Final Acceptance occurs only after M4 acceptance, including deemed acceptance, and delivery of the complete Final Acceptance Pack, when the Customer issues the final acceptance certificate or final deemed acceptance occurs. The ten-Business-Day Final Acceptance review period shall commence on the later of the acceptance of Milestone M4, including deemed acceptance, and the delivery of the complete Final Acceptance Pack. A Final Acceptance Pack delivered before M4 acceptance remains valid if current and complete; the review period starts after M4 acceptance. Without a reasoned rejection or written acceptance in the period, Final deemed acceptance occurs on expiry of the review period. The existing correction and re-review rules remain. Final Acceptance starts hypercare and the warranty and releases the final payment. It is not conditional on warranty start or on payment. Final Acceptance remains the sole start point for Hypercare and Warranty; a controlled synthetic simulation under the acceptance procedure is not Final Acceptance. P6 becomes eligible for invoicing immediately upon Final Acceptance, whether by an express Final Acceptance Certificate issued before the review deadline or by deemed acceptance upon expiry of the applicable review period. In all cases, M4 acceptance and complete Final Acceptance Pack delivery are mandatory prerequisites. Payment remains due within 30 calendar days following receipt of a valid invoice. A repeated reasoned rejection is permitted only on one or more of the following grounds: (1) a previously registered defect was not fully fixed; (2) the fix introduced a new material defect or regression; (3) a material defect objectively could not have been detected in the prior review; or (4) the fix violated a related acceptance criterion or mandatory requirement. Each repeated rejection must describe the violation and cite the applicable criterion. Re-review must not introduce new requirements outside the agreed scope. The review, correction, re-review and escalation periods remain unchanged. TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario. Final Acceptance remains the sole trigger for Hypercare, Warranty and P6.",
+        "acceptance_process": "Each milestone requires a complete acceptance pack containing the deliverables, test results, open risks, synthetic confirmations, the TEST ONLY notice, and evidence that the applicable acceptance criteria and Definition of Done are met. The Customer has ten (10) Business Days to issue a written acceptance certificate or a written reasoned rejection. A rejection identifies the non-conforming items; the Supplier may remediate and resubmit within ten (10) Business Days, and the resubmission receives a new ten (10) Business-Day review. Deemed acceptance applies only after the review period. Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, and only then start hypercare and the warranty and release the final payment. For the M4 acceptance pack, the SOWB-13 visibility criterion is demonstrated by a controlled synthetic simulation of a future Hypercare start in an isolated test context. The simulation must not start actual Hypercare or Warranty, create Final Acceptance, trigger P5 or P6, alter production records or call external integrations. Final Acceptance remains the sole start point for Hypercare and Warranty. Before the SOWB-13 acceptance pack, SOWB-10, SOWB-11 and SOWB-12 are individually accepted: the Supplier delivers the story results, Given/When/Then acceptance criteria, test evidence and confirmation of the applicable Definition of Done elements; the Customer has five (5) Business Days to confirm acceptance in writing or send a written reasoned rejection listing the failed acceptance criteria; after a reasoned rejection the Supplier may fix the identified failures within ten (10) Business Days and resubmit, and the resubmission receives a new five (5) Business-Day review period; if the Customer does not respond, the story is escalated to an authorised Customer representative who has two (2) additional Business Days to respond; and if no reasoned rejection is sent by the end of the escalation period, the story is deemed accepted solely for the SOWB-13 prerequisite and forming the M4 acceptance pack. Individual story acceptance, including deemed acceptance, is not M4 acceptance, Final Acceptance or authorisation of P5 or P6, and automatic acceptance for sequencing does not create financial confirmation of story points; the pro-rata calculation on early termination counts only story points accepted by the Customer in writing. SOWB-13 is accepted together with M4 and needs no separate preliminary acceptance to form the M4 acceptance pack; for SOWB-1 to SOWB-9 the SOWB-13 prerequisite is confirmed by acceptance of the relevant prior milestones. The ten-Business-Day Final Acceptance review period shall commence on the later of the acceptance of Milestone M4, including deemed acceptance, and the delivery of the complete Final Acceptance Pack; a pack delivered before M4 acceptance remains valid if current and complete, and without a reasoned rejection or written acceptance in the period Final deemed acceptance occurs. The existing correction and re-review rules remain. An isolated time simulation in an isolated test context may verify retention-period expiry, mandatory deletion, temporary archiving and deletion-event logging in the audit trail; it must not change actual retention periods, delete working data or create Final Acceptance. P6 becomes eligible for invoicing immediately upon Final Acceptance, whether by an express Final Acceptance Certificate issued before the review deadline or by deemed acceptance upon expiry of the applicable review period. In all cases, M4 acceptance and complete Final Acceptance Pack delivery are mandatory prerequisites. Payment remains due within 30 calendar days following receipt of a valid invoice. A repeated reasoned rejection is permitted only on one or more of the following grounds: (1) a previously registered defect was not fully fixed; (2) the fix introduced a new material defect or regression; (3) a material defect objectively could not have been detected in the prior review; or (4) the fix violated a related acceptance criterion or mandatory requirement. Each repeated rejection must describe the violation and cite the applicable criterion. Re-review must not introduce new requirements outside the agreed scope. The review, correction, re-review and escalation periods remain unchanged. TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario. Each review, correction, re-review and escalation deadline is 17:00 Europe/Berlin on the last Business Day, and the event day is excluded from the Business-Day count. Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
+        "final_acceptance_definition": "Final Acceptance occurs only after M4 acceptance, including deemed acceptance, and delivery of the complete Final Acceptance Pack, when the Customer issues the final acceptance certificate or final deemed acceptance occurs. The ten-Business-Day Final Acceptance review period shall commence on the later of the acceptance of Milestone M4, including deemed acceptance, and the delivery of the complete Final Acceptance Pack. A Final Acceptance Pack delivered before M4 acceptance remains valid if current and complete; the review period starts after M4 acceptance. Without a reasoned rejection or written acceptance in the period, Final deemed acceptance occurs on expiry of the review period. The existing correction and re-review rules remain. Final Acceptance starts hypercare and the warranty and releases the final payment. It is not conditional on warranty start or on payment. Final Acceptance remains the sole start point for Hypercare and Warranty; a controlled synthetic simulation under the acceptance procedure is not Final Acceptance. P6 becomes eligible for invoicing immediately upon Final Acceptance, whether by an express Final Acceptance Certificate issued before the review deadline or by deemed acceptance upon expiry of the applicable review period. In all cases, M4 acceptance and complete Final Acceptance Pack delivery are mandatory prerequisites. Payment remains due within 30 calendar days following receipt of a valid invoice. A repeated reasoned rejection is permitted only on one or more of the following grounds: (1) a previously registered defect was not fully fixed; (2) the fix introduced a new material defect or regression; (3) a material defect objectively could not have been detected in the prior review; or (4) the fix violated a related acceptance criterion or mandatory requirement. Each repeated rejection must describe the violation and cite the applicable criterion. Re-review must not introduce new requirements outside the agreed scope. The review, correction, re-review and escalation periods remain unchanged. TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario. Final Acceptance remains the sole trigger for Hypercare, Warranty and P6. Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
         "hypercare_days": 30,
         "hypercare_start": "Final Acceptance",
         "warranty_days": 90,

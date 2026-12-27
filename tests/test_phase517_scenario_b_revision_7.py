@@ -44,6 +44,31 @@ def _rev7() -> dict:
     return _read(CANDIDATE)["document"]
 
 
+def _rev7_inputs() -> dict:
+    """Historical Revision 7 context: the archived 5.17A-1/v1.3.0 inputs."""
+    inputs = sbl.load_live_inputs()
+    if (
+        inputs["commercial"].get("commercial_record_version") == "5.17A-1"
+        and inputs["blueprint_fixture"].get("version") == "1.3.0"
+    ):
+        return inputs
+    base = ARCHIVE / "phase5.17A-1"
+    blueprint_fixture = _read(ARCHIVE / "technical-blueprint-v1.3.0.json")
+    inputs["root"] = base
+    inputs["commercial"] = _read(ARCHIVE / "commercial-terms-v5.17A-1.json")
+    inputs["blueprint_fixture"] = blueprint_fixture
+    inputs["blueprint"] = blueprint_fixture["blueprint"]
+    inputs["manifest"] = _read(ARCHIVE / "synthetic-evidence-sources-v5.17A-1.json")
+    inputs["semantic_matrix"] = _read(ARCHIVE / "semantic-support-matrix-v5.17A-1.json")
+    inputs["confirmations"] = _read(ARCHIVE / "synthetic-confirmations-v5.17A-1.json")
+    inputs["config"] = _read(ARCHIVE / "controlled-live-config-v1.4.0.json")
+    inputs["test_plan"] = _read(ARCHIVE / "jira-notion-test-plan-v5.17A-1.json")
+    inputs["business_brief"] = _read(ARCHIVE / "business-brief-v5.17A-1.json")
+    inputs["live_business_brief"] = sbl._live_business_brief(inputs["business_brief"])
+    inputs["scope"] = inputs["live_business_brief"]["requirement_scope"]
+    return inputs
+
+
 def _clause(document: dict, number: str) -> str:
     return next(
         str(item.get("body") or "")
@@ -56,18 +81,18 @@ def test_b19_b25_commercial_record_and_blueprint_are_versioned_with_history() ->
     commercial = sb.load_scenario_b()["commercial"]
     blueprint = sb.load_scenario_b()["blueprint"]
     owner = _read(OWNER)
-    assert commercial["commercial_record_version"] == "5.17A-1"
-    assert commercial["previous_commercial_record_version"] == "5.16A-1"
+    assert commercial["commercial_record_version"] == "5.18A-1"
+    assert commercial["previous_commercial_record_version"] == "5.17A-1"
     assert commercial["previous_commercial_record_file"] == (
-        "archive/commercial-terms-v5.16A-1.json"
+        "archive/commercial-terms-v5.17A-1.json"
     )
-    assert blueprint["version"] == "1.3.0"
-    assert blueprint["previous_version"] == "1.2.0"
-    archived_blueprint = _read(ARCHIVE / "technical-blueprint-v1.2.0.json")
-    assert archived_blueprint["version"] == "1.2.0"
-    assert archived_blueprint["sha256"] == "d24d1e6805feca68c1c41f3c6b9fde44bc8f332f1b42e5a33c5ad118a21b4553"
+    assert blueprint["version"] == "1.4.0"
+    assert blueprint["previous_version"] == "1.3.0"
+    archived_blueprint = _read(ARCHIVE / "technical-blueprint-v1.3.0.json")
+    assert archived_blueprint["version"] == "1.3.0"
+    assert archived_blueprint["sha256"] == "eb1d8f063d2ec1d92d6a524b2c2a89bb29cb003ba28a165c24f7d3e064089a47"
     assert any(
-        item.get("version") == "1.2.0" and item.get("sha256") == archived_blueprint["sha256"]
+        item.get("version") == "1.3.0" and item.get("sha256") == archived_blueprint["sha256"]
         for item in blueprint["change_history"]
     )
     assert owner["record_version"] == "5.17A-1"
@@ -83,9 +108,9 @@ def test_b19_b25_commercial_record_and_blueprint_are_versioned_with_history() ->
 
 
 def test_revision_7_builds_deterministically_and_passes_all_check_layers() -> None:
-    inputs = sbl.load_live_inputs()
+    inputs = _rev7_inputs()
     parent = upgrade.load_saved_revision_document(revision_number=6)
-    bundle = upgrade.build_scenario_b_revision_7_candidate(parent["document"])
+    bundle = upgrade.build_scenario_b_revision_7_candidate(parent["document"], live_inputs=inputs)
     artifact = _read(CANDIDATE)
     assert bundle["document_sha256"] == artifact["document_sha256"]
     assert bundle["record_revision"] == 7
@@ -184,13 +209,13 @@ def test_b22_revision_traceability_fields_clause_and_surfaces() -> None:
     assert "persist" in clause7
     assert "Revision 7" in sbl.word_surface_text(document)
     assert "Revision 7" in sbl._live_pdf_text(document)
-    assert "Revision 7" in sbl.build_evidence(sbl.load_live_inputs())[0]
+    assert "Revision 7" in sbl.build_evidence(_rev7_inputs())[0]
     assert _read(CANDIDATE)["revision_label"] == "Revision 7"
 
 
 def test_b23_repeated_rejection_and_b24_acceptance_pack_and_b25_gdpr() -> None:
     document = _rev7()
-    inputs = sbl.load_live_inputs()
+    inputs = _rev7_inputs()
     clause5 = _clause(document, "5")
     for ground in (
         "previously registered defect was not fully fixed",

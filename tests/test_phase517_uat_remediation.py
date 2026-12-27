@@ -20,6 +20,7 @@ import pytest
 from sowsprint.models import SOWDocument
 from sowsprint.review.clarification_workflow import ClarificationStore
 from sowsprint.review.report import docx_bytes, pdf_bytes
+from sowsprint.workspace.auth_context import ServerAuthContext
 from sowsprint.workspace.config import READ_ONLY_COPY_MARKER, WorkspaceConfig
 from sowsprint.workspace.decisions import ApprovalBlockedError, WorkspaceDecisionError
 from sowsprint.workspace.export import review_export_content, revision_diff_markdown
@@ -56,7 +57,16 @@ def frozen_scenario(tmp_path: Path) -> tuple[Path, Path, WorkspaceService]:
         shutil.copy2(FIXTURE / name, source / name)
     shutil.copytree(FIXTURE / "audit-trail", source / "audit-trail")
     refresh_real_workspace(target, live_root=source)
-    return source, target, WorkspaceService(settings(target))
+    # Phase 5.17F: a real contour resolves write permissions from a trusted server-side account
+    # context.  This fixture injects the same role set the browser owner account holds.
+    auth = ServerAuthContext.from_accounts(
+        [
+            ("reviewer", "reviewer"),
+            ("approver", "approver"),
+            ("owner", "viewer,reviewer,approver,provisioning_authorizer"),
+        ]
+    )
+    return source, target, WorkspaceService(settings(target), auth_context=auth)
 
 
 def synthetic_ready(tmp_path: Path) -> tuple[Path, WorkspaceService]:
@@ -158,25 +168,52 @@ def test_read_only_copy_refuses_answers_server_side(tmp_path: Path) -> None:
 
 
 # --- P0-02: status allow-list and re-checks ------------------------------------------------
-def test_audited_ready_revision_is_approvable_with_all_other_gates(tmp_path: Path) -> None:
+def test_audited_ready_revision_is_not_approvable_after_requirement_change(
+    tmp_path: Path,
+) -> None:
+    """Phase 5.17F P0: only ACCEPTED is approvable; AUDITED is insufficient.
+
+    This supersedes the Phase 5.17 expectation (PR #447) that an audited revision was ready for
+    approval when every other gate passed.  All other gates still pass here; only the status
+    differs from the accepted positive control below.
+    """
     target, service = synthetic_ready(tmp_path)
     with sqlite3.connect(target / "runs.db") as db:
         db.execute(
             "UPDATE revisions SET status = 'audited' WHERE run_id = ?", (READY_A,)
         )
     case = service.case(READY_A)
-    assert case is not None and case.approvable
+    assert case is not None and not case.approvable
+    assert "revision_status" in [check.code for check in case.gate.failed]
+    with pytest.raises(ApprovalBlockedError):
+        service.approve(
+            run_id=READY_A,
+            revision_number=case.revision_number,
+            snapshot_digest=case.snapshot_digest,
+            actor_id="approver",
+            actor_role="approver",
+        )
+    assert service.decision_history(READY_A) == ()
+    # Positive control: the same fixture with ACCEPTED remains approvable.
+    with sqlite3.connect(target / "runs.db") as db:
+        db.execute(
+            "UPDATE revisions SET status = 'accepted' WHERE run_id = ?", (READY_A,)
+        )
+    accepted = service.case(READY_A)
+    assert accepted is not None and accepted.approvable
     approved = service.approve(
         run_id=READY_A,
-        revision_number=case.revision_number,
-        snapshot_digest=case.snapshot_digest,
+        revision_number=accepted.revision_number,
+        snapshot_digest=accepted.snapshot_digest,
         actor_id="approver",
         actor_role="approver",
     )
     assert approved.is_approved
 
 
-@pytest.mark.parametrize("status", ["paused", "rejected", "unrecognised_state", ""])
+@pytest.mark.parametrize(
+    "status", ["paused", "rejected", "audited", "unrecognised_state", ""]
+)
 def test_status_change_between_show_and_click_blocks_approval(
     tmp_path: Path, status: str
 ) -> None:

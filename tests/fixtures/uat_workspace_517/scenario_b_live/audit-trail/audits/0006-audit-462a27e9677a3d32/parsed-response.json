@@ -1,0 +1,58 @@
+{
+  "attempt": 3,
+  "audit_execution_status": "",
+  "calibration_record": {},
+  "candidate_acceptance_status": "",
+  "checked_clauses": 17,
+  "degradation_reason": "",
+  "degraded": false,
+  "dismissed": [],
+  "document_quality_status": "",
+  "final_audit_verdict": {},
+  "findings": [
+    {
+      "category": "ambiguity",
+      "description": "M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6.",
+      "evidence": "Clause 5.1 requires M4 story criteria and all 13 stories to be demonstrated; SOWB-13 states 'GIVEN cutover is complete WHEN hypercare begins'; clauses 5.5–5.7 start hypercare only on Final Acceptance after M4 acceptance.",
+      "location": "5.1–5.7; Schedule 1, SOWB-13",
+      "remediation": "Specify that SOWB-13's term-visibility criterion is demonstrated before M4 acceptance using a controlled synthetic future-event simulation that does not start contractual hypercare or warranty; retain Final Acceptance as their sole start point and do not condition acceptance on post-acceptance SLA results.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+      "evidence": "Clause 4.2(a): 'the fixed Blueprint baseline recorded in the offline demonstration'; approved P1 terms require kick-off and recording of the initial agreed Blueprint, and the brief separately authorises controlled-live generation and audit.",
+      "location": "4.2(a); payment_schedule.P1",
+      "remediation": "Align clause 4.2(a) with the structured P1 trigger: require synthetic kick-off and recording of the initial agreed Blueprint, without imposing a separate offline-demonstration condition; preserve the TEST ONLY and zero-external-write restrictions.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+      "evidence": "Clause 15.5 requires repayment 'within 30 calendar days after final reconciliation' but sets no date by which the reconciliation must be prepared.",
+      "location": "15.5",
+      "remediation": "Require the Supplier to issue the final reconciliation within a specified period after termination, such as 10 business days, while retaining the approved positive, zero and negative balance rules and the 30-calendar-day post-reconciliation refund period.",
+      "severity": "medium",
+      "target_node": "legal"
+    }
+  ],
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "",
+  "judge_grounding_estimate": null,
+  "measured_grounding": null,
+  "passed": false,
+  "publication_eligibility": "",
+  "quality_score": 0.58,
+  "raw_audit_verdict": {},
+  "raw_quality_score": null,
+  "repair_instructions": [
+    "Clarify the pre-acceptance synthetic demonstration of SOWB-13 without starting hypercare or warranty early.",
+    "Align the clause 4 P1 trigger with the approved kick-off and initial-Blueprint-recording conditions.",
+    "Add a deadline for issuing the termination reconciliation while preserving the approved B8 balance and refund rules."
+  ],
+  "summary": "The synthetic fixture preserves the approved liability caps, service-credit position, retention, severity classification and precedence. However, an M4 acceptance criterion can be read as requiring hypercare to begin before Final Acceptance, creating a material acceptance and payment deadlock. Two commercial timing ambiguities also remain. All cited evidence IDs exist; the evidence itself is synthetic.",
+  "unsupported_citations": []
+}

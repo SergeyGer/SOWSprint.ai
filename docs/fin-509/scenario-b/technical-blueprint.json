@@ -1,9 +1,9 @@
 {
   "id": "SOWB-BLUEPRINT-001",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "status": "FIXED_BASELINE",
   "synthetic": true,
-  "previous_version": "1.2.0",
+  "previous_version": "1.3.0",
   "change_history": [
     {
       "version": "1.0.0",
@@ -24,14 +24,20 @@
     },
     {
       "version": "1.3.0",
+      "sha256": "eb1d8f063d2ec1d92d6a524b2c2a89bb29cb003ba28a165c24f7d3e064089a47",
+      "status": "superseded_baseline_preserved_in_archive",
       "change": "Phase 5.17A B19-B25: require the B24 TEST ONLY acceptance-pack statement in the SOWB-13 acceptance criteria; record the Berlin Business Day definition, the Europe/Berlin 17:00 deadline rule and the Severity 1 restoration rule in the Definition of Done (B21); and record explicit revision_index, revision_number and revision_label traceability with decision application history (B22). The B19 P6 timing, B20 net-invoiced cap, B23 repeated rejection and B25 GDPR evidence decisions are commercial/document terms and do not change the fixed Scope, four milestones, 13 stories, 73 story points, the 16-week timeline or cost."
+    },
+    {
+      "version": "1.4.0",
+      "change": "Phase 5.18 CF-01/CF-02: SOWB-9 now prohibits every external call, including any read-only external call, and every external write; it uses only local synthetic data and simulation of integrations. The Definition of Done records the zero-external-calls policy and the B23 four-ground repeated-rejection rule with no narrower limitation. Scope, four milestones, 13 stories, 73 story points, the 16-week timeline and cost are unchanged."
     }
   ],
   "label": "SYNTHETIC TEST FIXTURE — FIXED SCENARIO B TECHNICAL BLUEPRINT; NOT A REAL CLIENT APPROVAL",
   "approval_note": "This fixed baseline is a synthetic scenario input, not a real client sign-off.",
   "hash_algorithm": "SHA-256 over canonical JSON of this fixture excluding the sha256 field",
   "blueprint": {
-    "solution_overview": "A synthetic modular case-management platform for an offline positive workflow. It demonstrates intake, assignment, SLA clocks, template versioning, evidence-linked PDF generation, and a TEST ONLY integration plan; it uses no real customer data and performs no live writes.",
+    "solution_overview": "A synthetic modular case-management platform for an offline positive workflow. It demonstrates intake, assignment, SLA clocks, template versioning, evidence-linked PDF generation, and a TEST ONLY integration plan; it uses no real customer data and makes no external call (including any read-only external call) or external write.",
     "architecture_style": "Modular service-oriented application with event-driven workers, deployed to a synthetic test environment.",
     "tech_stack": [
       {
@@ -158,7 +164,7 @@
                 "title": "Test environment and CI baseline",
                 "as_a": "synthetic delivery lead",
                 "i_want": "a reproducible offline test environment",
-                "so_that": "the demo can be validated without external writes",
+                "so_that": "the demo can be validated without external calls or writes",
                 "acceptance_criteria": [
                   {
                     "given": "the repository",
@@ -355,13 +361,13 @@
                 "key": "SOWB-9",
                 "title": "Jira and Notion test-environment adapter",
                 "as_a": "synthetic delivery lead",
-                "i_want": "a dry-run payload plan for TEST ONLY Jira and Notion placeholders",
-                "so_that": "integration structure is validated without external writes",
+                "i_want": "a dry-run payload plan for TEST ONLY Jira and Notion placeholders, using local synthetic data and simulation of integrations",
+                "so_that": "integration structure is validated without any external call or write",
                 "acceptance_criteria": [
                   {
                     "given": "a dry-run payload plan",
                     "when": "it is validated in TEST ONLY mode",
-                    "then": "every call matches the tool schema and zero external writes occur"
+                    "then": "every simulated call matches the tool schema, only local synthetic data is used, and zero external calls (including any read-only external call) and zero external writes occur. Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities."
                   },
                   {
                     "given": "the adapter is asked to run live",
@@ -543,13 +549,14 @@
       "Individual story acceptance for SOWB-10 to SOWB-12 uses the approved five-Business-Day review, ten-Business-Day correction, five-Business-Day re-review and two-Business-Day escalation procedure, and deemed acceptance for sequencing is not financial confirmation of story points.",
       "The ten-Business-Day Final Acceptance review period starts on the later of M4 acceptance, including deemed acceptance, and delivery of the complete current Final Acceptance Pack.",
       "Business Day means any day from Monday to Friday, excluding statutory public holidays applicable in Berlin, Germany. All contractual dates and deadlines shall be calculated using the Europe/Berlin time zone. Contractual deadlines use 17:00 Europe/Berlin on the last Business Day and the Berlin statutory public-holiday calendar.",
-      "The final revision is traceable by revision_index 6, revision_number 7 and revision_label 'Revision 7', with owner-decision application history and no retroactive changes.",
+      "The final revision is traceable by revision_index 7, revision_number 8 and revision_label 'Revision 8', with owner-decision application history and no retroactive changes.",
       "The acceptance pack carries the B24 TEST ONLY statement: TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario.",
-      "No external Jira or Notion write occurs without separate owner authorisation and test-environment credentials.",
+      "A repeated reasoned rejection is permitted only on one or more of the following grounds: (1) a previously registered defect was not fully fixed; (2) the fix introduced a new material defect or regression; (3) a material defect objectively could not have been detected in the prior review; or (4) the fix violated a related acceptance criterion or mandatory requirement. Each repeated rejection must describe the violation and cite the applicable criterion. Re-review must not introduce new requirements outside the agreed scope. The review, correction, re-review and escalation periods remain unchanged. This rule applies to milestone acceptance, individual story acceptance and Final Acceptance; no narrower limitation applies.",
+      "Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
       "A real human approval for the exact final revision is recorded in the Workspace before any live provisioning."
     ],
     "estimated_total_points": 73,
     "estimated_duration_weeks": 16
   },
-  "sha256": "eb1d8f063d2ec1d92d6a524b2c2a89bb29cb003ba28a165c24f7d3e064089a47"
+  "sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478"
 }

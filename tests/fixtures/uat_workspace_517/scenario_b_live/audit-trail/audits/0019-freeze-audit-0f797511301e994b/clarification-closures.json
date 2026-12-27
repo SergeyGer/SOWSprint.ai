@@ -1,0 +1,200 @@
+{
+  "closed_request_ids": [
+    "clar-c0c9f3c13af1f6dc",
+    "clar-63f6172e067c6d6c",
+    "clar-92b960e9c5231cf6",
+    "clar-6a1572c91b7aaf34",
+    "clar-3d31703c9521380e"
+  ],
+  "commercial_record_version": "5.17A-1",
+  "customer_contacted": false,
+  "external_writes": 0,
+  "historical_rows": [
+    {
+      "request_id": "clar-0a9e8c33df3a3d3a",
+      "row_sha256": "f0441d36129d357714d7163e8d60785f3e5efe11ebb93f7265be54f03ca0517d",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-1d7b82796dc99df0",
+      "row_sha256": "7116b80c19dce015bb73c01d005461de6b74f045bd575a0431f720eea9014b4f",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-82eaaedfe3a0552c",
+      "row_sha256": "f383ea587fb1e953c013cc0e7fe1a25beceffecdbd9f26252a23c5bbd5264838",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-72bf433070f21ce2",
+      "row_sha256": "83f1552c3e3bd7231edc4a5bbaf0789de1f44cd7f959f5b6e84046489919cba8",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-6f79f88e3d6cff7f",
+      "row_sha256": "7176be9f52d32220bb60a33879dc55c2f95119577ff34cd18bdadcbb530ebbbe",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-27044a5c96ee520f",
+      "row_sha256": "f8036af27f68788df13b6af9108157f87f40fd6f4779aa21ba3800e8353ecfcb",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-973239f3b694b20c",
+      "row_sha256": "a7454570bf6edd1fabef36a95dfd5817c421da8d159b9e108373ddaaee3f938e",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-3de6027021e7a282",
+      "row_sha256": "5361de7f93cd6cb97b285d9deee8c15bba5dab9f8065c7b52035f387a499d42a",
+      "status": "answered"
+    },
+    {
+      "request_id": "clar-11d9a3a2664814fe",
+      "row_sha256": "541e5e94b571461052c33cf147a211a4d207e7c94f2c6f69c6e655622470737b",
+      "status": "answered"
+    }
+  ],
+  "label": "SYNTHETIC TEST FIXTURE — CLARIFICATION CLOSURES FROM B19-B22 — NOT A REAL CUSTOMER CONTACT OR APPROVAL",
+  "mappings": [
+    {
+      "answer": "Resolved from synthetic owner decision B19 (source: docs/fin-509/phase5.17a-owner-decisions.json (B19); commercial record 5.17A-1 final_acceptance_invoicing object and payments[5].trigger).\n\nApplied wording: P6 becomes eligible for invoicing immediately upon Final Acceptance, whether by an express Final Acceptance Certificate issued before the review deadline or by deemed acceptance upon expiry of the applicable review period. In all cases, M4 acceptance and complete Final Acceptance Pack delivery are mandatory prerequisites. Payment remains due within 30 calendar days following receipt of a valid invoice.\n\nImplementation verification: Phase 5.17 p6_final_acceptance_timing check reported 0 findings on Revision 7; the exact B19 wording is in Clause 4.2(f), 4.4, 4.5, 5.6, Schedule 2 and the payment schedule; M4 acceptance and complete Final Acceptance Pack delivery remain mandatory prerequisites; the B17 later-of rule and Hypercare/Warranty periods are unchanged.",
+      "answered_at": "2026-12-26T22:05:05.340065Z",
+      "answered_by": "SYNTHETIC B19-B22 OWNER DECISION RECORD 5.17A-1 — NOT A REAL PERSON OR APPROVAL",
+      "applied_wording": "P6 becomes eligible for invoicing immediately upon Final Acceptance, whether by an express Final Acceptance Certificate issued before the review deadline or by deemed acceptance upon expiry of the applicable review period. In all cases, M4 acceptance and complete Final Acceptance Pack delivery are mandatory prerequisites. Payment remains due within 30 calendar days following receipt of a valid invoice.",
+      "finding_key": "4, 5, Schedule 2 payment_schedule :: P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+      "history_preserved": {
+        "answer_sha256": "c68b63443786eada5fe6567bca9b2bae5ad0ca72627c1f8fd9bf3f69ea183ee8",
+        "created_at_unchanged": true,
+        "question_unchanged": true
+      },
+      "implementation_verification": "Phase 5.17 p6_final_acceptance_timing check reported 0 findings on Revision 7; the exact B19 wording is in Clause 4.2(f), 4.4, 4.5, 5.6, Schedule 2 and the payment schedule; M4 acceptance and complete Final Acceptance Pack delivery remain mandatory prerequisites; the B17 later-of rule and Hypercare/Warranty periods are unchanged.",
+      "location": "4, 5, Schedule 2 payment_schedule",
+      "matching_owner_decision": "B19",
+      "origin": "B19 owner decision; applied deterministically in Scenario B Revision 7",
+      "question": "The contract cannot state the commercial or organisational terms at 4, 5, Schedule 2 payment_schedule without customer input. Please provide the missing data the audit asks for: P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+      "request_id": "clar-c0c9f3c13af1f6dc",
+      "source": "docs/fin-509/phase5.17a-owner-decisions.json (B19); commercial record 5.17A-1 final_acceptance_invoicing object and payments[5].trigger",
+      "source_revision": 7,
+      "status_after": "answered",
+      "status_before": "open"
+    },
+    {
+      "answer": "Resolved from synthetic owner decision B19 (source: docs/fin-509/phase5.17a-owner-decisions.json (B19); commercial record 5.17A-1 final_acceptance_invoicing object).\n\nApplied wording: P6 becomes eligible for invoicing immediately upon Final Acceptance, whether by an express Final Acceptance Certificate issued before the review deadline or by deemed acceptance upon expiry of the applicable review period. In all cases, M4 acceptance and complete Final Acceptance Pack delivery are mandatory prerequisites. Payment remains due within 30 calendar days following receipt of a valid invoice.\n\nImplementation verification: Phase 5.17 p6_final_acceptance_timing check reported 0 findings; an express Final Acceptance Certificate before the deadline and deemed acceptance on expiry both make P6 eligible immediately on Final Acceptance; no residual post-review-period wording remains.",
+      "answered_at": "2026-12-26T22:05:05.344852Z",
+      "answered_by": "SYNTHETIC B19-B22 OWNER DECISION RECORD 5.17A-1 — NOT A REAL PERSON OR APPROVAL",
+      "applied_wording": "P6 becomes eligible for invoicing immediately upon Final Acceptance, whether by an express Final Acceptance Certificate issued before the review deadline or by deemed acceptance upon expiry of the applicable review period. In all cases, M4 acceptance and complete Final Acceptance Pack delivery are mandatory prerequisites. Payment remains due within 30 calendar days following receipt of a valid invoice.",
+      "finding_key": "4, 5A and Schedule 2 :: P6 is described as following a final acceptance certificate or deemed acceptance after the ten-Business-Day review period, while Final Acceptance can occur upon a certificate issued during that period and is stated to release P6. The parties could dispute whether an early certificate releases payment immediately or only after the period expires.",
+      "history_preserved": {
+        "answer_sha256": "41072924197c4f1e225ab3183b092d84145ad1ef4ca046d75fb6ff521da87a95",
+        "created_at_unchanged": true,
+        "question_unchanged": true
+      },
+      "implementation_verification": "Phase 5.17 p6_final_acceptance_timing check reported 0 findings; an express Final Acceptance Certificate before the deadline and deemed acceptance on expiry both make P6 eligible immediately on Final Acceptance; no residual post-review-period wording remains.",
+      "location": "4, 5A and Schedule 2",
+      "matching_owner_decision": "B19",
+      "origin": "B19 owner decision; applied deterministically in Scenario B Revision 7",
+      "question": "The contract cannot state the commercial or organisational terms at 4, 5A and Schedule 2 without customer input. Please provide the missing data the audit asks for: P6 is described as following a final acceptance certificate or deemed acceptance after the ten-Business-Day review period, while Final Acceptance can occur upon a certificate issued during that period and is stated to release P6. The parties could dispute whether an early certificate releases payment immediately or only after the period expires.",
+      "request_id": "clar-63f6172e067c6d6c",
+      "source": "docs/fin-509/phase5.17a-owner-decisions.json (B19); commercial record 5.17A-1 final_acceptance_invoicing object",
+      "source_revision": 7,
+      "status_after": "answered",
+      "status_before": "open"
+    },
+    {
+      "answer": "Resolved from synthetic owner decision B20 (source: docs/fin-509/phase5.17a-owner-decisions.json (B20); commercial record 5.17A-1 invoice_cap object and Clause 15).\n\nApplied wording: Net Invoiced = Total Invoices − Valid Credit Notes; Maximum Net Invoiced = USD 480,000; Additional Invoice = max(0, Earned Amount − Net Invoiced). A Credit Note must be documented, linked to the corrected accruals and applied only once; credits and refunds are not double-counted.\n\nImplementation verification: Phase 5.17 invoice_cap_credit_notes check reported 0 findings on Revision 7; the four worked examples pass (480k/0/480k -> additional 0; 480k/30k/470k -> additional 20k; 480k/30k/480k -> additional 30k; 480k/0/450k -> Credit Note 30k); an additional invoice cannot breach the Net Invoiced cap.",
+      "answered_at": "2026-12-26T22:05:05.348491Z",
+      "answered_by": "SYNTHETIC B19-B22 OWNER DECISION RECORD 5.17A-1 — NOT A REAL PERSON OR APPROVAL",
+      "applied_wording": "Net Invoiced = Total Invoices − Valid Credit Notes; Maximum Net Invoiced = USD 480,000; Additional Invoice = max(0, Earned Amount − Net Invoiced). A Credit Note must be documented, linked to the corrected accruals and applied only once; credits and refunds are not double-counted.",
+      "finding_key": "15 :: The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+      "history_preserved": {
+        "answer_sha256": "1d3ff093da38761718e116ec3eacd20363d57bd3a39e7afcee420503530a63b1",
+        "created_at_unchanged": true,
+        "question_unchanged": true
+      },
+      "implementation_verification": "Phase 5.17 invoice_cap_credit_notes check reported 0 findings on Revision 7; the four worked examples pass (480k/0/480k -> additional 0; 480k/30k/470k -> additional 20k; 480k/30k/480k -> additional 30k; 480k/0/450k -> Credit Note 30k); an additional invoice cannot breach the Net Invoiced cap.",
+      "location": "15",
+      "matching_owner_decision": "B20",
+      "origin": "B20 owner decision; applied deterministically in Scenario B Revision 7",
+      "question": "The contract cannot state the commercial or organisational terms at 15 without customer input. Please provide the missing data the audit asks for: The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+      "request_id": "clar-92b960e9c5231cf6",
+      "source": "docs/fin-509/phase5.17a-owner-decisions.json (B20); commercial record 5.17A-1 invoice_cap object and Clause 15",
+      "source_revision": 7,
+      "status_after": "answered",
+      "status_before": "open"
+    },
+    {
+      "answer": "Resolved from synthetic owner decision B21 (source: docs/fin-509/phase5.17a-owner-decisions.json (B21); commercial record 5.17A-1 business_day object and Clause 1.5).\n\nApplied wording: Business Day means any day from Monday to Friday, excluding statutory public holidays applicable in Berlin, Germany. All contractual dates and deadlines shall be calculated using the Europe/Berlin time zone. The event day is excluded from every Business-Day period and counting starts on the next Business Day. For document review, correction, re-review, reconciliation and escalation deadlines the deadline is 17:00 Europe/Berlin on the last Business Day. The Severity 1 one-Business-Day restoration deadline ends at the corresponding local time on the next Business Day; the 4-hour Severity 1 response remains continuous. Calendar-day periods are unchanged.\n\nImplementation verification: Phase 5.17 business_day_definition check reported 0 findings on Revision 7; weekends and Berlin statutory holidays are excluded (next Business Day after 24 December 2026 is 28 December), the holiday table covers 2026/2027, Europe/Berlin deadlines and DST are handled, and the Severity 1 rule keeps the 4-hour response continuous.",
+      "answered_at": "2026-12-26T22:05:05.354459Z",
+      "answered_by": "SYNTHETIC B19-B22 OWNER DECISION RECORD 5.17A-1 — NOT A REAL PERSON OR APPROVAL",
+      "applied_wording": "Business Day means any day from Monday to Friday, excluding statutory public holidays applicable in Berlin, Germany. All contractual dates and deadlines shall be calculated using the Europe/Berlin time zone. The event day is excluded from every Business-Day period and counting starts on the next Business Day. For document review, correction, re-review, reconciliation and escalation deadlines the deadline is 17:00 Europe/Berlin on the last Business Day. The Severity 1 one-Business-Day restoration deadline ends at the corresponding local time on the next Business Day; the 4-hour Severity 1 response remains continuous. Calendar-day periods are unchanged.",
+      "finding_key": "5, 6, 15 :: Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+      "history_preserved": {
+        "answer_sha256": "e8f87f55b182c5b0c545c13f6f1f6aee2280fb3d412349abf13426bcd7f0695b",
+        "created_at_unchanged": true,
+        "question_unchanged": true
+      },
+      "implementation_verification": "Phase 5.17 business_day_definition check reported 0 findings on Revision 7; weekends and Berlin statutory holidays are excluded (next Business Day after 24 December 2026 is 28 December), the holiday table covers 2026/2027, Europe/Berlin deadlines and DST are handled, and the Severity 1 rule keeps the 4-hour response continuous.",
+      "location": "5, 6, 15",
+      "matching_owner_decision": "B21",
+      "origin": "B21 owner decision; applied deterministically in Scenario B Revision 7",
+      "question": "The contract cannot state the commercial or organisational terms at 5, 6, 15 without customer input. Please provide the missing data the audit asks for: Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+      "request_id": "clar-6a1572c91b7aaf34",
+      "source": "docs/fin-509/phase5.17a-owner-decisions.json (B21); commercial record 5.17A-1 business_day object and Clause 1.5",
+      "source_revision": 7,
+      "status_after": "answered",
+      "status_before": "open"
+    },
+    {
+      "answer": "Resolved from synthetic owner decision B22 (source: docs/fin-509/phase5.17a-owner-decisions.json (B22); commercial record 5.17A-1 revision_traceability object, SOWDocument fields and Clause 7).\n\nApplied wording: The document and Critic input use revision_index 6, revision_number 7 and revision_label 'Revision 7'; Clause 7 and the evidence show B7-B9 first applied in Revision 3, B10-B12 in Revision 4, B13-B18 in Revision 6 and B19-B25 in Revision 7, each persisting in later revisions; historical decisions and audit entries are not retroactively changed.\n\nImplementation verification: Phase 5.17 revision_traceability check reported 0 findings on Revision 7; the structured fields, Clause 7 history, Critic context, Word surface and approval/publication binding identifiers agree; historical revisions 1-6 were not modified.",
+      "answered_at": "2026-12-26T22:05:05.358890Z",
+      "answered_by": "SYNTHETIC B19-B22 OWNER DECISION RECORD 5.17A-1 — NOT A REAL PERSON OR APPROVAL",
+      "applied_wording": "The document and Critic input use revision_index 6, revision_number 7 and revision_label 'Revision 7'; Clause 7 and the evidence show B7-B9 first applied in Revision 3, B10-B12 in Revision 4, B13-B18 in Revision 6 and B19-B25 in Revision 7, each persisting in later revisions; historical decisions and audit entries are not retroactively changed.",
+      "finding_key": "revision, Clause 7 and SYN-COMMERCIAL-VARIATION-01-C4 :: The draft identifies itself as Revision 5 and says decisions B13–B18 are applied in this Revision, while the cited variation record associates their application with Revision 6. This weakens traceability for approval of the exact final revision.",
+      "history_preserved": {
+        "answer_sha256": "5792f87345a055e485c388ca645851d94c93d3cb420ed391f1065334f3f4c96e",
+        "created_at_unchanged": true,
+        "question_unchanged": true
+      },
+      "implementation_verification": "Phase 5.17 revision_traceability check reported 0 findings on Revision 7; the structured fields, Clause 7 history, Critic context, Word surface and approval/publication binding identifiers agree; historical revisions 1-6 were not modified.",
+      "location": "revision, Clause 7 and SYN-COMMERCIAL-VARIATION-01-C4",
+      "matching_owner_decision": "B22",
+      "origin": "B22 owner decision; applied deterministically in Scenario B Revision 7",
+      "question": "The contract cannot state the commercial or organisational terms at revision, Clause 7 and SYN-COMMERCIAL-VARIATION-01-C4 without customer input. Please provide the missing data the audit asks for: The draft identifies itself as Revision 5 and says decisions B13–B18 are applied in this Revision, while the cited variation record associates their application with Revision 6. This weakens traceability for approval of the exact final revision.",
+      "request_id": "clar-3d31703c9521380e",
+      "source": "docs/fin-509/phase5.17a-owner-decisions.json (B22); commercial record 5.17A-1 revision_traceability object, SOWDocument fields and Clause 7",
+      "source_revision": 7,
+      "status_after": "answered",
+      "status_before": "open"
+    }
+  ],
+  "open_after": 0,
+  "open_before": 5,
+  "owner_decision_links": {
+    "B19": [
+      "clar-c0c9f3c13af1f6dc",
+      "clar-63f6172e067c6d6c"
+    ],
+    "B20": [
+      "clar-92b960e9c5231cf6"
+    ],
+    "B21": [
+      "clar-6a1572c91b7aaf34"
+    ],
+    "B22": [
+      "clar-3d31703c9521380e"
+    ],
+    "B23": "no open clarification; repeated rejection",
+    "B24": "no open clarification; acceptance-pack statement",
+    "B25": "no open clarification; GDPR evidence"
+  },
+  "owner_decision_record": "docs/fin-509/phase5.17a-owner-decisions.json",
+  "phase": "5.17A",
+  "revision": 7,
+  "run_id": "run-scenario-b-live-001",
+  "store": "data/scenario_b_live/clarifications.db",
+  "store_sha256_after": "19becd468871484ebbc3977e94ec638584fe8e5c31f5a39c480b4c8ccad31868",
+  "store_sha256_before": "cd69cf3381423b19dc7e7c870aaff4020a8d8cae01831667ee9243e5c6c529bd",
+  "synthetic": true
+}

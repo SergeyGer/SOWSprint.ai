@@ -31,7 +31,7 @@ from sowsprint.review.workflow import (
     summarise_workflow,
 )
 
-EXPECTED_APPROVAL_REVISION = "6ad482a5110139306829e2716eda3669274b167a61118d299c970fde64b5867c"
+EXPECTED_APPROVAL_REVISION = "6decad322cd8418323fc5583dfe05f8a8bb75b23277af6113cd2225bb423b090"
 
 
 @pytest.fixture(scope="module")

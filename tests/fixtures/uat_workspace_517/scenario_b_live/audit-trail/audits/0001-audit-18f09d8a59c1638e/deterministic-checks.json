@@ -1,0 +1,87 @@
+[
+  {
+    "added": 0,
+    "error": "",
+    "findings": [],
+    "name": "blueprint_conformance",
+    "status": "completed"
+  },
+  {
+    "added": 0,
+    "error": "",
+    "findings": [],
+    "name": "schedule_completeness",
+    "status": "completed"
+  },
+  {
+    "added": 3,
+    "claims": 32,
+    "claims_verified": 32,
+    "error": "",
+    "findings": [
+      {
+        "category": "unsupported_claim",
+        "description": "clause 1 cites existing but substantively irrelevant evidence ['SYN-COMPLIANCE-01-C2']; allowed support=['SYN-COMPLIANCE-01-C1', 'SYN-LEGAL-REVIEW-01-C1']",
+        "location": "1",
+        "remediation": "Cite only evidence chunks that substantively support the material claim, as listed in the semantic support matrix; remove irrelevant existing citations.",
+        "severity": "high"
+      },
+      {
+        "category": "unsupported_claim",
+        "description": "clause 3 cites existing but substantively irrelevant evidence ['SYN-GOVERNANCE-01-C2']; allowed support=['SYN-GOVERNANCE-01-C1']",
+        "location": "3",
+        "remediation": "Cite only evidence chunks that substantively support the material claim, as listed in the semantic support matrix; remove irrelevant existing citations.",
+        "severity": "high"
+      },
+      {
+        "category": "unsupported_claim",
+        "description": "clause 15 cites existing but substantively irrelevant evidence ['SYN-COMMERCIAL-01-C1']; allowed support=['SYN-TERMINATION-01-C1', 'SYN-TERMINATION-01-C2']",
+        "location": "15",
+        "remediation": "Cite only evidence chunks that substantively support the material claim, as listed in the semantic support matrix; remove irrelevant existing citations.",
+        "severity": "high"
+      }
+    ],
+    "grounding_formula": "compute_grounding (unchanged)",
+    "grounding_ratio": 1.0,
+    "name": "scenario_b_semantic_support",
+    "semantic_verification_version": "scenario-b-semantic-support-5.12B-1",
+    "status": "completed"
+  },
+  {
+    "added": 3,
+    "checks": [
+      "fixed USD 480,000 liability cap (no fees-based formula)",
+      "no monetary service credits and no separate monthly run fee",
+      "hypercare 30 calendar days from Final Acceptance",
+      "warranty 90 calendar days from Final Acceptance",
+      "intermediate milestone acceptance starts neither period",
+      "final payment bound to Final Acceptance without circularity"
+    ],
+    "error": "",
+    "findings": [
+      {
+        "category": "commercial_risk",
+        "description": "Clause 9 does not state the fixed general liability cap of USD 480,000.",
+        "location": "9",
+        "remediation": "State the fixed general cap as USD 480,000 without any formula.",
+        "severity": "high"
+      },
+      {
+        "category": "commercial_risk",
+        "description": "Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+        "location": "5",
+        "remediation": "State the single Final Acceptance start point for both periods.",
+        "severity": "high"
+      },
+      {
+        "category": "commercial_risk",
+        "description": "Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+        "location": "5",
+        "remediation": "State that Final Acceptance is not conditional on warranty start or payment.",
+        "severity": "high"
+      }
+    ],
+    "name": "scenario_b_commercial_consistency",
+    "status": "completed"
+  }
+]

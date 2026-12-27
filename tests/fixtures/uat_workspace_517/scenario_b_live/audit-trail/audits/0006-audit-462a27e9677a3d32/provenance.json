@@ -1,0 +1,125 @@
+{
+  "attempt": 3,
+  "audit_entry_id": "0006-audit-462a27e9677a3d32",
+  "audit_id": "audit-462a27e9677a3d32",
+  "blueprint_sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+  "calibration_sha256": "a07d8ccd9c6405f1e506a096e8e37bda6909cba5aa8624593effa65a88e13c29",
+  "cost": {
+    "cached_tokens": 0,
+    "completion_tokens": 2522,
+    "cost_usd": 0.04182,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 29210,
+    "provider": "openai"
+  },
+  "created_at_utc": "2026-12-26T09:31:05.615989+00:00",
+  "critic_request_sha256": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+  "deterministic_checks_sha256": "ba66de28c05d8dad8ddb78e66728c98d96249236ea3153be933290fcf767a755",
+  "evidence_block_sha256": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+  "files": {
+    "blueprint.json": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+    "calibration.json": "a07d8ccd9c6405f1e506a096e8e37bda6909cba5aa8624593effa65a88e13c29",
+    "critic-request.json": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+    "deterministic-checks.json": "ba66de28c05d8dad8ddb78e66728c98d96249236ea3153be933290fcf767a755",
+    "evidence-block.txt": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+    "final-verdict.json": "f1f46ab2344c5d57245542e81896cab17dd46e967488ff986994b9100bedca43",
+    "input-document.json": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+    "parsed-response.json": "6dc7cd46e6de5ef364dc1fc416d2df775060916eb6c360de739960493173b366",
+    "raw-response.txt": "8fd69ac598d4ffef6df077c19d1c92cc11ae465181bef37c5e95526030a7907c",
+    "template-rules.json": "b85fcf53790035278a73ef784b5f9993ee8ab6bf2169fd87f45ba7341433fea5"
+  },
+  "final_verdict_sha256": "f1f46ab2344c5d57245542e81896cab17dd46e967488ff986994b9100bedca43",
+  "identifiers": {
+    "audit_id": "audit-462a27e9677a3d32",
+    "completion_tokens": 2522,
+    "configured_provider": "openai",
+    "cost_usd": 0.04182,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 29210,
+    "provider": "openai",
+    "revision": 4,
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase514-live-001",
+    "snapshot_hash": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+    "used_provider": "openai"
+  },
+  "immutable": true,
+  "input_document_sha256": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+  "parsed_response_sha256": "6dc7cd46e6de5ef364dc1fc416d2df775060916eb6c360de739960493173b366",
+  "provenance": {
+    "additional_full_audits_after_this": 0,
+    "blueprint_sha256": "88f02de840a0307a146872fca8ef73afd286650ecd4d5c28efe7407767ec789d",
+    "commercial_record_version": "5.14B-1",
+    "critic_request_matches_freeze": true,
+    "critic_request_sha256": "f29efd2a46ccf85134469bbf8653abfa554d300635cbc47b40f7988d689237d0",
+    "external_writes": 0,
+    "freeze": {
+      "audit_entry_id": "0005-freeze-audit-462a27e9677a3d32",
+      "clarification_closures_sha256": "6a236ecbc9149b173fdef3050b6e6d3ddce2247952b95b71e16a5d8ed0a93b5f",
+      "critic_prompt_sha256": "f29efd2a46ccf85134469bbf8653abfa554d300635cbc47b40f7988d689237d0",
+      "critic_request_sha256": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+      "freeze_provenance_sha256": "777c4635bca98febffaac85755b8e638e92904e95b99ffc0b9791fd1297c0ee0",
+      "input_pdf_sha256": "383e09a84093dc07cffb91c71816fee2334f4fe72e3c166fddeaf281d20ea7df",
+      "input_pdf_trail_file_sha256": "383e09a84093dc07cffb91c71816fee2334f4fe72e3c166fddeaf281d20ea7df",
+      "owner_approved_ip_text_sha256": "aeb7f7eed1bf3681e1e14ec33f9fa92fcc2d5fc330bca0c2556ce7b695fd6716",
+      "revision_3_to_4_diff_sha256": "cfea49f196f7b405a911ec1eb5646ef145bde4d208cdaad7ea2c8641355686aa"
+    },
+    "generator": {
+      "approved_ip_liability_statement": "Liability for intellectual-property infringement is subject to the combined, non-additive aggregate liability cap of USD 960,000 applicable to data-protection breaches, intellectual-property infringement and confidentiality breaches, subject to the exceptions set out in Clause 9.4. The same damage shall not be recovered more than once.",
+      "commercial_sync_report": {
+        "approved_ip_liability_statement": "Liability for intellectual-property infringement is subject to the combined, non-additive aggregate liability cap of USD 960,000 applicable to data-protection breaches, intellectual-property infringement and confidentiality breaches, subject to the exceptions set out in Clause 9.4. The same damage shall not be recovered more than once.",
+        "changed": [
+          "intellectual_property"
+        ],
+        "commercial_record_version": "5.14B-1",
+        "derived_fields": [
+          "intellectual_property",
+          "executive_summary",
+          "compliance_notes",
+          "clause_9",
+          "clause_14_5",
+          "schedule_2"
+        ],
+        "unchanged": [
+          "executive_summary",
+          "compliance_notes",
+          "clause_9",
+          "clause_14_5",
+          "schedule_2"
+        ]
+      },
+      "document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+      "full_regeneration": false,
+      "function": "sowsprint.review.scenario_b_upgrade.build_scenario_b_revision_4_candidate",
+      "llm_calls": 0,
+      "network_calls": 0,
+      "parent_revision": 3,
+      "type": "deterministic_revision_4_ip_summary_correction"
+    },
+    "input_document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+    "legal_calls": 0,
+    "live_config_version": "1.1.0",
+    "live_path": "deterministic Revision 4 approved-IP-summary correction + fresh real Critic audit + mandatory deterministic Scenario B checks",
+    "no_expected_verdict": true,
+    "no_mock_audit": true,
+    "no_reference_sow": true,
+    "open_clarifications": 0,
+    "parent": {
+      "audit_entry_id": "0004-audit-5180ab6de428e31b",
+      "audit_id": "audit-5180ab6de428e31b",
+      "revision": 3,
+      "snapshot_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756"
+    },
+    "phase": "5.14D",
+    "phase514_authorisation_cap_usd": 3.0,
+    "raw_response_sha256": "8fd69ac598d4ffef6df077c19d1c92cc11ae465181bef37c5e95526030a7907c",
+    "rules_version": "5.14B-1",
+    "semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+    "targeted_repair_calls": 0
+  },
+  "raw_response_sha256": "8fd69ac598d4ffef6df077c19d1c92cc11ae465181bef37c5e95526030a7907c",
+  "revision_number": 4,
+  "run_id": "run-scenario-b-live-001",
+  "sequence": 6,
+  "snapshot_digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12"
+}

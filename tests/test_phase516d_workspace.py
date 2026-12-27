@@ -8,12 +8,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import sqlite3
 from pathlib import Path
 
 import pytest
 
+from sowsprint.config import reset_settings_cache
 from sowsprint.review.scenario_b_audit_trail import verify_audit_store, write_audit_record
 from sowsprint.workspace.config import SYNTHETIC_MARKER, WorkspaceConfig
 from sowsprint.workspace.decisions import UnauthenticatedDecisionError, WorkspaceDecisionError
@@ -126,6 +128,23 @@ def _ready_real_workspace(tmp_path: Path) -> tuple[Path, WorkspaceService, str]:
     if marker.exists():
         marker.unlink()
     _write_audit_record_for(target, READY_A)
+    # Phase 5.17F: a real contour needs a trusted server-side account context for approvals,
+    # provisioning confirmations and real publication eligibility.  The test supplies that
+    # server-side store through the same SOWSPRINT_AUTH_USERS setting the app uses; the autouse
+    # hermetic fixture restores the environment after each test.
+    os.environ["SOWSPRINT_AUTH_ENABLED"] = "true"
+    os.environ["SOWSPRINT_AUTH_USERS"] = json.dumps(
+        [
+            {"username": "approver", "display_name": "Approver", "role": "approver"},
+            {
+                "username": "provisioner",
+                "display_name": "Provisioner",
+                "role": "provisioning_authorizer",
+            },
+            {"username": "owner-account", "display_name": "Owner", "role": OWNER_ROLES},
+        ]
+    )
+    reset_settings_cache()
     config = _config(target, synthetic=False)
     service = WorkspaceService(config)
     case = service.case(READY_A)

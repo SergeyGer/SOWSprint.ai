@@ -33,7 +33,6 @@ from ..export.sow_pdf import render_sow_pdf, schedule_identifier
 from ..models import SOWDocument
 from ..review.scenario_b_audit_trail import list_audit_records, verify_audit_store
 from .config import WorkspaceConfig
-from .export import contract_docx_bytes
 from .service import WorkspaceCase
 
 #: The audit group is fixed by the Phase 5.16/5.17 authorisation: one primary and two diagnostics.
@@ -1165,6 +1164,9 @@ def build_document_consistency(
     """
     from docx import Document
     from pypdf import PdfReader
+
+    # Local import: export.py imports this module for consolidated findings and audit views.
+    from .export import contract_docx_bytes
 
     try:
         sow = SOWDocument.model_validate(document)

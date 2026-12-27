@@ -52,7 +52,8 @@ from sowsprint.workspace.synthetic import (  # noqa: E402
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-LIVE = ROOT / "data" / "scenario_b_live"
+# Frozen Revision 7 fixture from 8071198 (kept on Rev7 while Phase 5.18 advances the live store).
+LIVE = ROOT / "tests" / "fixtures" / "uat_workspace_517" / "scenario_b_live"
 ACCOUNTS = [
     {"username": "owner", "display_name": "Owner Account", "role": OWNER_DEMO_ROLES},
 ]

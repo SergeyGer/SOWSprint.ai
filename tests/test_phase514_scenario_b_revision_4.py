@@ -68,7 +68,7 @@ def _findings_for(document: dict) -> list[dict]:
 def test_commercial_record_5_14b_1_carries_the_approved_exact_ip_text_and_preserves_history() -> None:
     # Later phases advanced the active record; the 5.14B-1 record is preserved
     # byte-for-byte in the archive and this historical assertion still applies to it.
-    assert sb.load_scenario_b()["commercial"]["commercial_record_version"] == "5.17A-1"
+    assert sb.load_scenario_b()["commercial"]["commercial_record_version"] == "5.18A-1"
     commercial = sb._read_json(
         sb.scenario_b_dir() / "archive", "commercial-terms-v5.14B-1.json"
     )

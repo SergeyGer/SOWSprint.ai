@@ -1,0 +1,98 @@
+[1] SYN-DPO-01 — Synthetic DPO Consultation Record (jurisdiction=EU) id=SYN-DPO-01-C1
+The synthetic fact pattern requires the DPO to be consulted before the synthetic go-live and a DPIA to be completed for the synthetic processing. The DPO input is recorded only as synthetic confirmation CONF-B-DPO and is not real legal advice.
+
+[2] SYN-DPO-01 — Synthetic DPO Consultation Record (jurisdiction=EU) id=SYN-DPO-01-C2
+The synthetic processing uses only synthetic records, applies data minimisation, maintains processing records, and enforces a test retention window. Synthetic test data is deleted 90 calendar days after Final Acceptance or 30 calendar days after early termination, whichever applicable period occurs earlier. Archiving is permitted only as an intermediate operation before the mandatory deletion; archiving does not replace deletion and each deletion is logged in the audit trail.
+
+[3] SYN-COMPLIANCE-01 — Synthetic Compliance Lead Review Record (jurisdiction=EU) id=SYN-COMPLIANCE-01-C1
+The synthetic Compliance Lead checks that every output is labelled TEST ONLY, that audit events exist, and that no production data is used.
+
+[4] SYN-COMPLIANCE-01 — Synthetic Compliance Lead Review Record (jurisdiction=EU) id=SYN-COMPLIANCE-01-C2
+The synthetic compliance review uses the evidence manifest, reviews the synthetic evidence before final acceptance, and records the test-only acceptance position without claiming a real approval. Every substantive clause must be supported only by synthetic evidence from the manifest. Every confirmation is a synthetic test fixture, not a real legal opinion or approval.
+
+[5] SYN-WORKS-COUNCIL-01 — Synthetic Works Council Consultation Record (jurisdiction=EU) id=SYN-WORKS-COUNCIL-01-C1
+The synthetic fact pattern assumes consultation under the German Works Council Constitution Act (BetrVG), section 87(1)(6), before the synthetic go-live.
+
+[6] SYN-WORKS-COUNCIL-01 — Synthetic Works Council Consultation Record (jurisdiction=EU) id=SYN-WORKS-COUNCIL-01-C2
+The record is fabricated for the offline demonstration. It is not a real works council opinion, agreement, or approval.
+
+[7] SYN-LIABILITY-CAP-01 — Synthetic Liability-cap Confirmation (jurisdiction=EU) id=SYN-LIABILITY-CAP-01-C1
+The synthetic general aggregate liability cap is fixed at USD 480,000. The aggregate liability cap for data-protection breaches, intellectual-property infringement and confidentiality breaches is USD 960,000 as one combined aggregate. The caps are not additive: each party's total limited liability across all categories does not exceed USD 960,000. The same damage is counted once, and the fixed caps are independent of payments made.
+
+[8] SYN-LIABILITY-CAP-01 — Synthetic Liability-cap Confirmation (jurisdiction=EU) id=SYN-LIABILITY-CAP-01-C2
+The synthetic exceptions to the liability caps are gross negligence, wilful misconduct, death or personal injury, and liability where limitation is prohibited by applicable law. Neither party is liable for indirect or consequential loss except where mandatory German law prevents that exclusion.
+
+[9] SYN-LEGAL-REVIEW-01 — Synthetic Legal Review Record (jurisdiction=EU) id=SYN-LEGAL-REVIEW-01-C1
+The synthetic review confirms that the fixture uses German law, Berlin jurisdiction, and a clearly marked synthetic-only status.
+
+[10] SYN-LEGAL-REVIEW-01 — Synthetic Legal Review Record (jurisdiction=EU) id=SYN-LEGAL-REVIEW-01-C2
+The synthetic review checks commercial consistency, the pro-rata method, the change-control wording, and the fixed liability cap without giving real legal advice.
+
+[11] SYN-GOVERNANCE-01 — Synthetic Delivery Governance Record (jurisdiction=EU) id=SYN-GOVERNANCE-01-C1
+The engagement is organised into exactly four milestones, M1 through M4, exactly as defined in the fixed Blueprint SOWB-BLUEPRINT-001 version 1.0.0. There is no M5 or later milestone. Milestones follow the sequencing and dependencies in Schedule 1.
+
+[12] SYN-GOVERNANCE-01 — Synthetic Delivery Governance Record (jurisdiction=EU) id=SYN-GOVERNANCE-01-C2
+The Blueprint is the fixed delivery baseline. Any change to the Blueprint requires a written change request and an explicit written variation under the change-control clause.
+
+[13] SYN-WARRANTY-01 — Synthetic Warranty Record (jurisdiction=EU) id=SYN-WARRANTY-01-C1
+The Supplier warrants for 90 calendar days from Final Acceptance that the delivered synthetic platform conforms to the fixed Blueprint and the Statement of Work. The warranty period starts only on Final Acceptance; intermediate milestone acceptance does not start the warranty.
+
+[14] SYN-WARRANTY-01 — Synthetic Warranty Record (jurisdiction=EU) id=SYN-WARRANTY-01-C2
+The Supplier repairs or re-performs a notified non-conformity at no additional charge. The warranty is separate from the limitation of liability.
+
+[15] SYN-SLA-HYPERCARE-01 — Synthetic SLA and Hypercare Record (jurisdiction=EU) id=SYN-SLA-HYPERCARE-01-C1
+Hypercare starts on Final Acceptance and lasts 30 calendar days. During hypercare the test environment targets 99.0% availability, a 4-hour response to every Severity 1 incident and restoration within 1 Business Day, each measured from the incident's registration. A Severity 1 incident is total system unavailability, critical data loss or corruption, or unavailability of a critical function with no acceptable workaround. The responsible Service Manager classifies initially; if disputed, the higher criticality applies pending agreement.
+
+[16] SYN-SLA-HYPERCARE-01 — Synthetic SLA and Hypercare Record (jurisdiction=EU) id=SYN-SLA-HYPERCARE-01-C2
+No monetary service credits apply during the synthetic hypercare period because no separate monthly run fee is defined. The SLA, incident-response, restoration and defect-remediation obligations remain in force.
+
+[17] SYN-ACCEPTANCE-01 — Synthetic Acceptance Procedure Record (jurisdiction=EU) id=SYN-ACCEPTANCE-01-C1
+The Supplier submits a complete acceptance pack for each milestone. The pack contains the deliverables, test results, open risks, synthetic confirmations, the TEST ONLY notice, and evidence that the applicable acceptance criteria and Definition of Done are met. The Customer has ten business days after a complete acceptance pack to accept or reject in writing; no response in that period is deemed acceptance.
+
+[18] SYN-ACCEPTANCE-01 — Synthetic Acceptance Procedure Record (jurisdiction=EU) id=SYN-ACCEPTANCE-01-C2
+Final Acceptance occurs only after M4 acceptance and complete final acceptance-pack handover, when the Customer issues the final acceptance certificate or final deemed acceptance. Final Acceptance starts the 30-calendar-day hypercare period and the 90-calendar-day warranty and releases the final payment. Intermediate milestone acceptance does not start hypercare or the warranty.
+
+[19] SYN-ACCEPTANCE-01 — Synthetic Acceptance Procedure Record (jurisdiction=EU) id=SYN-ACCEPTANCE-01-C3
+The Customer may reject a pack in writing within ten business days, identifying the non-conforming items and the reasons. The Supplier may remediate and resubmit within ten business days; the resubmission receives a new ten-business-day review period, and deemed acceptance applies only after that period. Repeated rejection is limited to the stated non-conformities. The final payment is invoiced after Final Acceptance and is payable net 30 days from a valid invoice.
+
+[20] SYN-COMMERCIAL-01 — Synthetic Commercial Terms Record (jurisdiction=EU) id=SYN-COMMERCIAL-01-C1
+The total fixed fee is USD 480,000 in USD. P1 is a standalone mobilisation fee of USD 48,000, fully earned once the project kick-off has been held and the initial version of the agreed Blueprint has been recorded. P2 to P5 follow M1 to M4 acceptance and P6 follows Final Acceptance. No other fee applies, except that documented non-refundable third-party costs are reimbursed at actual cost on a termination for convenience.
+
+[21] SYN-COMMERCIAL-01 — Synthetic Commercial Terms Record (jurisdiction=EU) id=SYN-COMMERCIAL-01-C2
+No change to the total value, the six-payment schedule, the percentages, the pro-rata rule, the warranty, the liability caps, retention, Severity 1 classification or order of precedence is effective without a written change request and an explicit written variation. Synthetic owner decisions B7 to B9 are recorded as a synthetic written variation under Clause 7 in SYN-COMMERCIAL-VARIATION-01. The order of precedence is the signature page, Schedule 2 (Commercial Terms), the substantive SOW clauses, Schedule 1 (Delivery Blueprint), then the fixed Blueprint SOWB-BLUEPRINT-001.
+
+[22] SYN-PAYMENTS-01 — Synthetic Payment Schedule Record (jurisdiction=EU) id=SYN-PAYMENTS-01-C1
+The fixed fee is paid in six payments: 10%, 15%, 20%, 20%, 20% and 15%, summing to 100% of USD 480,000. P1 is a standalone mobilisation fee of USD 48,000 that becomes fully earned only once both the project kick-off has been held and the initial version of the agreed Blueprint has been recorded. P2 to P5 are payable on M1 to M4 acceptance; P6 is payable on Final Acceptance.
+
+[23] SYN-PAYMENTS-01 — Synthetic Payment Schedule Record (jurisdiction=EU) id=SYN-PAYMENTS-01-C2
+Each payment is invoiced after its objective trigger is satisfied and is payable net 30 days from a valid invoice. The final payment is released only after Final Acceptance and complete acceptance-pack handover. Payment triggers reference only M1 to M4; there is no M5.
+
+[24] SYN-IP-01 — Synthetic Intellectual Property Record (jurisdiction=EU) id=SYN-IP-01-C1
+The Customer receives a perpetual licence to the synthetic deliverables for evaluation. Foreground intellectual property in the synthetic deliverables is assigned to the Customer on payment of the fees for the relevant milestone. The Supplier retains its pre-existing tools and test fixtures.
+
+[25] SYN-IP-01 — Synthetic Intellectual Property Record (jurisdiction=EU) id=SYN-IP-01-C2
+On termination for convenience, licences for accepted milestones survive. The intellectual-property terms do not change the pro-rata fee rule in the termination clause.
+
+[26] SYN-TERMINATION-01 — Synthetic Termination Record (jurisdiction=EU) id=SYN-TERMINATION-01-C1
+Either party may terminate for material breach after a 30-day cure period. The Customer may terminate for convenience on 30 days' written notice.
+
+[27] SYN-TERMINATION-01 — Synthetic Termination Record (jurisdiction=EU) id=SYN-TERMINATION-01-C2
+On termination for convenience, the earned total includes P1 of USD 48,000 only after kick-off and initial Blueprint recording, the value of fully accepted milestones, the pro-rata value of the unfinished milestone using accepted story points over total story points, P6 only after Final Acceptance and acceptance-pack transfer, and documented non-refundable third-party costs at actual cost. The maximum aggregate earned and total invoices are USD 480,000. A final reconciliation tracks earned, invoiced, credited, paid and refunded separately; a positive balance is additionally invoiced, a zero balance is not invoiced, and a negative balance produces a Credit Note. Overpayments actually received above earned are returned within 30 calendar days after final reconciliation, with no carry-forward.
+
+[28] SYN-CONFIDENTIALITY-01 — Synthetic Confidentiality Record (jurisdiction=EU) id=SYN-CONFIDENTIALITY-01-C1
+Each party treats the other's non-public information as confidential for five years after termination.
+
+[29] SYN-CONFIDENTIALITY-01 — Synthetic Confidentiality Record (jurisdiction=EU) id=SYN-CONFIDENTIALITY-01-C2
+The confidentiality obligation does not apply to synthetic test fixtures, public information, or information required to be disclosed by law or a competent authority.
+
+[30] SYN-COMMERCIAL-VARIATION-01 — Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B9 (jurisdiction=EU) id=SYN-COMMERCIAL-VARIATION-01-C1
+B7 liability caps: the fixed general aggregate cap is USD 480,000. The increased aggregate cap for data-protection breaches, intellectual-property infringement and confidentiality breaches is USD 960,000 as one combined aggregate for those three categories. Each party's total limited liability across all categories does not exceed USD 960,000; the caps do not add to USD 1,440,000, the same damage is counted once, and the fixed amounts are independent of payments made. The exceptions are gross negligence, wilful misconduct, death or personal injury, and liability where limitation is prohibited by applicable law. The total price and six-payment schedule are unchanged.
+
+[31] SYN-COMMERCIAL-VARIATION-01 — Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B9 (jurisdiction=EU) id=SYN-COMMERCIAL-VARIATION-01-C2
+B8 termination reconciliation and P1: P1 is a standalone mobilisation fee of USD 48,000, fully earned once both the project kick-off has been held and the initial version of the agreed Blueprint has been recorded. After both conditions, P1 is non-refundable solely due to early termination. The earned total includes P1 if earned, fully accepted milestones, the pro-rata value of the unfinished milestone, P6 only on Final Acceptance and acceptance-pack transfer, and documented non-refundable third-party costs at actual cost. Maximum aggregate earned is USD 480,000 with no double counting. A final reconciliation tracks earned, invoiced, credited, paid and refunded separately: positive balance means an additional invoice for the difference, zero means no invoice, negative means a Credit Note reducing unpaid debt, and overpayments actually received above earned are returned within 30 calendar days after final reconciliation; there is no carry-forward.
+
+[32] SYN-COMMERCIAL-VARIATION-01 — Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B9 (jurisdiction=EU) id=SYN-COMMERCIAL-VARIATION-01-C3
+B9 remaining points: synthetic test data is deleted 90 calendar days after Final Acceptance or 30 calendar days after early termination, whichever applicable period occurs earlier; archiving is allowed only as an intermediate operation before mandatory deletion and deletion is logged in the audit trail. Severity 1 is total system unavailability, critical data loss or corruption, or unavailability of a critical function with no acceptable workaround; the responsible Service Manager classifies initially, and in dispute the higher criticality applies pending agreement. The Severity 1 SLA remains a 4-hour response and 1 Business Day restoration from incident registration. The order of precedence is Signature Page, Schedule 2, substantive SOW clauses, Schedule 1, then the fixed Blueprint. Availability remains 99.0%, hypercare 30 days, warranty 90 days, no monetary service credits, and one Final Acceptance start point.
+
+[33] SYN-COMMERCIAL-VARIATION-01 — Synthetic Clause 7 Commercial Variation Record — Owner Decisions B7-B9 (jurisdiction=EU) id=SYN-COMMERCIAL-VARIATION-01-C4
+The B7 to B9 commercial decisions are recorded under the Clause 7 procedure as a synthetic written variation for the offline demonstration. The record is fabricated, is not a real variation, and contains no real signature, no real approval and no real legal opinion.

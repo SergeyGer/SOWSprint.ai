@@ -35,9 +35,12 @@ from .scenario_b_rules import (
     B23_REPEATED_REJECTION_RULE,
     B24_ACCEPTANCE_PACK_STATEMENT,
     B25_GDPR_EVIDENCE_STATEMENT,
+    CF02_EXTERNAL_CALL_POLICY_STATEMENT,
+    CF_OWNER_DECISION_HISTORY,
     owner_decisions_5_15,
     owner_decisions_5_16,
     owner_decisions_5_17,
+    owner_decisions_5_18,
 )
 
 _LIABILITY_LINE_RE = re.compile(r"^\s*-\s*Liability\s*:.*$", flags=re.IGNORECASE | re.MULTILINE)
@@ -1312,6 +1315,153 @@ def _sync_executive_summary_517(summary: str) -> str:
     return text
 
 
+def _sync_clause_2_518(text: str) -> str:
+    result = str(text or "")
+    replacements = [
+        (
+            "A TEST ONLY Jira and Notion dry-run payload plan with validation output and zero "
+            "external writes (SOWB-9).",
+            "A TEST ONLY Jira and Notion dry-run payload plan with validation output, using only "
+            "local synthetic data and simulation of integrations, with zero external calls "
+            "(including any read-only external call) and zero external writes (SOWB-9).",
+        ),
+        (
+            "(f) any external API write or use of live credentials.",
+            "(f) any external call (including any read-only external call), any external write, "
+            "or any use of live credentials.",
+        ),
+        (
+            "2.5 No live run without authorisation. The SOWB-9 adapter refuses any live run when "
+            "the test-only guard is absent. No external Jira or Notion write occurs without both:\n"
+            "(a) a separate owner authorisation; and\n"
+            "(b) test-environment credentials,\n"
+            "each introduced by a written variation under Clause 7.",
+            "2.5 No external calls or writes. "
+            + CF02_EXTERNAL_CALL_POLICY_STATEMENT
+            + " The SOWB-9 adapter refuses any live run when the test-only guard is absent. Any "
+            "real Jira/Notion provisioning is outside this SOW and is not authorised by it; it "
+            "requires a separate written variation under Clause 7 and separate owner "
+            "authorisation and test-environment credentials.",
+        ),
+    ]
+    for old, new in replacements:
+        if new in result:
+            continue
+        if old not in result:
+            raise ValueError("Revision 8 Clause 2 sync did not find an expected fragment")
+        result = result.replace(old, new, 1)
+    return result
+
+
+def _sync_clause_5_518(text: str) -> str:
+    result = str(text or "")
+    result = result.replace(
+        "Any repeated rejection is limited to the stated non-conformities.", ""
+    )
+    if CF02_EXTERNAL_CALL_POLICY_STATEMENT not in result:
+        marker = "The M4 acceptance pack and the Final Acceptance Pack carry the same B24 statement."
+        if marker in result:
+            result = result.replace(
+                marker,
+                marker + " " + CF02_EXTERNAL_CALL_POLICY_STATEMENT,
+                1,
+            )
+        else:
+            result = result.rstrip() + " " + CF02_EXTERNAL_CALL_POLICY_STATEMENT
+    return result
+
+
+def _sync_clause_7_518(text: str) -> str:
+    result = str(text or "")
+    if CF_OWNER_DECISION_HISTORY not in result:
+        result = result.rstrip() + (
+            " Phase 5.18 owner decisions CF-01 and CF-02 are recorded in the Phase 5.18 "
+            "owner-decision record and first applied in Revision 8. " + CF_OWNER_DECISION_HISTORY
+        )
+    return result
+
+
+def _sync_acceptance_process_518(text: str, commercial: dict[str, Any]) -> str:
+    result = str(text or "")
+    result = result.replace(
+        "Any repeated rejection is limited to the stated non-conformities.", ""
+    )
+    commercial_text = str(commercial.get("acceptance_process") or "").strip()
+    if commercial_text:
+        result = commercial_text
+    if B23_REPEATED_REJECTION_RULE not in result:
+        result = result.rstrip() + " " + B23_REPEATED_REJECTION_RULE
+    if CF02_EXTERNAL_CALL_POLICY_STATEMENT not in result:
+        result = result.rstrip() + " " + CF02_EXTERNAL_CALL_POLICY_STATEMENT
+    return result
+
+
+def _sync_assumptions_518(assumptions: list[str]) -> list[str]:
+    updated = []
+    old_permissive = (
+        "No external Jira or Notion write occurs without a separate owner authorisation and "
+        "test-environment credentials."
+    )
+    replacement = (
+        "No external call (including any read-only external call), no external write and no "
+        "live credential are authorised for this SOW; any later live use is outside this SOW "
+        "and requires separate owner authorisation and test-environment credentials. "
+        + CF02_EXTERNAL_CALL_POLICY_STATEMENT
+    )
+    for item in assumptions:
+        if str(item) == old_permissive:
+            updated.append(replacement)
+        else:
+            updated.append(item)
+    additions = [
+        (
+            "Phase 5.18 owner decisions CF-01 and CF-02 are recorded in the Phase 5.18 "
+            "owner-decision record and first applied in Revision 8; the B22 revision fields are "
+            "revision_index 7, revision_number 8 and revision_label 'Revision 8'."
+        ),
+        CF_OWNER_DECISION_HISTORY,
+        CF02_EXTERNAL_CALL_POLICY_STATEMENT,
+    ]
+    for addition in additions:
+        if addition not in updated:
+            updated.append(addition)
+    return updated
+
+
+def _sync_compliance_notes_518(notes: list[str]) -> list[str]:
+    updated = list(notes)
+    note = (
+        "Revision 8 owner decisions CF-01 and CF-02: CF-01 removes every residual limitation "
+        "on repeated rejection and confirms the B23 four-ground rule across the document, "
+        "Schedules and evidence; " + B23_REPEATED_REJECTION_RULE + " CF-02 prohibits every "
+        "external call, including any read-only external call, and every external write for "
+        "SOWB-9 and all validation, acceptance-pack and dry-run activities: "
+        + CF02_EXTERNAL_CALL_POLICY_STATEMENT
+    )
+    if note not in updated:
+        updated.append(note)
+    return updated
+
+
+def _sync_executive_summary_518(summary: str) -> str:
+    text = str(summary or "")
+    text = text.replace(
+        "It uses no real personal data and makes no external writes.",
+        "It uses no real personal data and makes no external call (including any read-only "
+        "external call) or external write.",
+    )
+    paragraph = (
+        "\n\nRevision 8 owner decisions: CF-01 removes every residual limitation on repeated "
+        "rejection and confirms that all document representations carry the B23 four-ground "
+        "rule: " + B23_REPEATED_REJECTION_RULE + " CF-02 requires SOWB-9 and every related "
+        "surface to prohibit every external call, including any read-only external call, and "
+        "every external write; " + CF02_EXTERNAL_CALL_POLICY_STATEMENT
+    )
+    if "Revision 8 owner decisions:" not in text:
+        text = text.rstrip() + paragraph
+    return text
+
+
 def _sync_termination_field_517() -> str:
     return (
         "Terminate for material breach after a 30-day cure, or for convenience on 30 days' "
@@ -1648,6 +1798,54 @@ def synchronise_scenario_b_commercial_text(
             candidate[field] = value
             record(field, before, value)
 
+    if owner_decisions_5_18(commercial):
+        for clause in candidate.get("clauses") or []:
+            number = str(clause.get("number"))
+            before = clause.get("body", "")
+            if number == "2":
+                clause["body"] = _sync_clause_2_518(str(before or ""))
+            elif number == "5":
+                clause["body"] = _sync_clause_5_518(str(before or ""))
+            elif number == "7":
+                clause["body"] = _sync_clause_7_518(str(before or ""))
+            record(f"clause_{number}_518", before, clause.get("body", ""))
+
+        for field, renderer in (
+            (
+                "acceptance_process",
+                lambda old: _sync_acceptance_process_518(str(old or ""), commercial),
+            ),
+            (
+                "assumptions_and_dependencies",
+                lambda old: _sync_assumptions_518(list(old or [])),
+            ),
+            (
+                "compliance_notes",
+                lambda old: _sync_compliance_notes_518(list(old or [])),
+            ),
+            (
+                "executive_summary",
+                lambda old: _sync_executive_summary_518(str(old or "")),
+            ),
+            (
+                "change_control",
+                lambda old: _sync_clause_7_518(str(old or "")),
+            ),
+        ):
+            before = copy.deepcopy(candidate.get(field))
+            candidate[field] = renderer(before)
+            record(field, before, candidate[field])
+
+        for field, value in (
+            ("revision_index", 7),
+            ("revision_number", 8),
+            ("revision_label", "Revision 8"),
+            ("acceptance_pack_statement", B24_ACCEPTANCE_PACK_STATEMENT),
+        ):
+            before = candidate.get(field)
+            candidate[field] = value
+            record(field, before, value)
+
     report["commercial_record_version"] = commercial.get("commercial_record_version")
     report["approved_ip_liability_statement"] = APPROVED_IP_LIABILITY_STATEMENT
     derived_fields = [
@@ -1695,6 +1893,22 @@ def synchronise_scenario_b_commercial_text(
                 "revision_number",
                 "revision_label",
                 "acceptance_pack_statement",
+            ]
+        )
+    if owner_decisions_5_18(commercial):
+        derived_fields.extend(
+            [
+                "clause_2",
+                "clause_5",
+                "clause_7",
+                "acceptance_process",
+                "assumptions_and_dependencies",
+                "compliance_notes",
+                "executive_summary",
+                "change_control",
+                "revision_index",
+                "revision_number",
+                "revision_label",
             ]
         )
     report["derived_fields"] = derived_fields

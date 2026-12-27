@@ -1,0 +1,25 @@
+{
+  "all_previous_deterministic_checks_green": true,
+  "candidate_document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+  "external_writes": 0,
+  "generated_at_utc": "2026-12-27T19:26:14.254199+00:00",
+  "historical_repro_all_reproduced": true,
+  "jira_notion_plan_checked": true,
+  "paid_calls": 0,
+  "pdf_consistency_ok": true,
+  "phase": "5.18",
+  "prior_revision_findings": {
+    "revision_4": true,
+    "revision_5": true,
+    "revision_6": true
+  },
+  "protected_baseline_ok": true,
+  "revision_7_findings_resolved": true,
+  "semantic": {
+    "claims": 54,
+    "claims_verified": 54,
+    "grounding_ratio": 1.0,
+    "ok": true
+  },
+  "word_checked": true
+}

@@ -1,0 +1,83 @@
+{
+  "attempt": 4,
+  "audit_execution_status": "",
+  "calibration_record": {},
+  "candidate_acceptance_status": "",
+  "checked_clauses": 17,
+  "degradation_reason": "",
+  "degraded": false,
+  "dismissed": [
+    "The six payment percentages total 100%, and the milestone triggers cross-reference the acceptance procedure.",
+    "The synthetic liability caps, exceptions and non-additive ceiling match the supplied commercial parameters.",
+    "No monetary service credits or monthly run fee are introduced.",
+    "Synthetic confirmations are identified as fixtures rather than real approvals or legal opinions."
+  ],
+  "document_quality_status": "",
+  "final_audit_verdict": {},
+  "findings": [
+    {
+      "category": "commercial_risk",
+      "description": "The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance.",
+      "evidence": "Clause 5.1 requires evidence that applicable story criteria are met; SOWB-13 states: 'GIVEN all prior synthetic stories are accepted'.",
+      "location": "5.1; Schedule 1, SOWB-13",
+      "remediation": "Add a timed written review and reasoned-rejection process for individual M4 stories before the M4 pack is assembled, including an escalation route if review is withheld. Preserve the approved story criteria and the written story-acceptance basis for pro-rata calculation.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "scope_drift",
+      "description": "The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+      "evidence": "Clause 2.1: 'version 1.0.0'; blueprint_version, clause 3.1 and SYN-GOVERNANCE-01-C1 specify version 1.1.0.",
+      "location": "2.1",
+      "remediation": "Replace version 1.0.0 in clause 2.1 with version 1.1.0 and verify that all Blueprint references use the approved identifier and version.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+      "evidence": "Clause 3.1 assigns M2 to weeks 4–7 but adds acceptance periods before later dependent delivery weeks; schedule_basis says every milestone date is expressed in weeks from kick-off.",
+      "location": "3.1; schedule_basis",
+      "remediation": "Distinguish cumulative delivery-effort weeks from elapsed calendar weeks throughout clause 3.1 and schedule_basis. State how each actual milestone start and end is calculated after review or remediation periods, while retaining the fixed milestone durations and dependencies.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+      "evidence": "Clause 5.5 requires both M4 acceptance and final-pack handover, and refers to deemed acceptance under clauses 5.2–5.4.",
+      "location": "5.2–5.5",
+      "remediation": "Specify when the final-pack review period begins if the pack is submitted before M4 acceptance, and when final deemed acceptance occurs in that case. Keep M4 acceptance and complete final-pack handover as prerequisites and preserve Final Acceptance as the sole start point.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+      "evidence": "Clause 4.1: 'non-cancellable third-party costs'; clause 15.3: 'non-refundable third-party costs'.",
+      "location": "4.1; 15.3",
+      "remediation": "Use the approved 'documented non-refundable third-party costs at actual cost' formulation consistently in clause 4.1 and the termination provisions.",
+      "severity": "low",
+      "target_node": "legal"
+    }
+  ],
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "",
+  "judge_grounding_estimate": null,
+  "measured_grounding": null,
+  "passed": false,
+  "publication_eligibility": "",
+  "quality_score": 0.58,
+  "raw_audit_verdict": {},
+  "raw_quality_score": null,
+  "repair_instructions": [
+    "Add an individual M4-story review process that resolves the SOWB-13 dependency without changing its approved criteria.",
+    "Correct the Blueprint version in clause 2.1.",
+    "Reconcile delivery-effort weeks with elapsed milestone dates.",
+    "Clarify the timing of final deemed acceptance when the final pack precedes M4 acceptance.",
+    "Align the third-party-cost wording with Schedule 2."
+  ],
+  "summary": "All required headings are present and all cited IDs exist. The synthetic draft has an M4 acceptance dependency that can block milestone review, plus conflicting baseline and schedule references and an unclear final deemed-acceptance sequence. The liability caps, service-credit position, start points, P1 conditions, reconciliation rules, retention, Severity 1 classification and precedence match the supplied synthetic parameters.",
+  "unsupported_citations": []
+}

@@ -50,12 +50,34 @@ class AuditResult:
     grounding_ratio: float | None = None
 
     @property
+    def executed(self) -> bool:
+        """True when the audit ran to successful execution completion.
+
+        Phase 5.17F P1: this is deliberately separate from the document-quality result.  An audit
+        that executed successfully but found quality failures (statuses PASS/FAIL) is **completed**;
+        it is simply not a positive result.  Callers must use :attr:`positive` (or :attr:`passed`)
+        for approval eligibility.
+        """
+        return self.audit_execution_status == "PASS"
+
+    @property
     def complete(self) -> bool:
+        """Audit completion: execution finished successfully.  Quality is :attr:`positive`."""
+        return self.executed
+
+    @property
+    def positive(self) -> bool:
+        """True only for a completed audit with PASS quality and ACCEPTED Candidate Acceptance."""
         return (
-            self.audit_execution_status == "PASS"
+            self.executed
             and self.document_quality_status == "PASS"
             and self.candidate_acceptance_status == "ACCEPTED"
         )
+
+    @property
+    def passed(self) -> bool:
+        """Alias for :attr:`positive` (quality/acceptance result, never just completion)."""
+        return self.positive
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -94,8 +116,19 @@ class AuditBindingVerification:
     diagnostic_entry_ids: tuple[str, ...] = ()
 
     @property
+    def diagnostics_executed(self) -> bool:
+        """Both diagnostic audits executed successfully (regardless of quality result)."""
+        return bool(self.diagnostics) and all(item.executed for item in self.diagnostics)
+
+    @property
+    def diagnostics_positive(self) -> bool:
+        """Both diagnostic audits are completed with PASS quality and ACCEPTED acceptance."""
+        return bool(self.diagnostics) and all(item.positive for item in self.diagnostics)
+
+    @property
     def diagnostics_complete(self) -> bool:
-        return bool(self.diagnostics) and all(item.complete for item in self.diagnostics)
+        """Completion only (execution finished).  Positive quality is :attr:`diagnostics_positive`."""
+        return self.diagnostics_executed
 
     @property
     def diagnostic_findings_count(self) -> int | None:
@@ -283,6 +316,89 @@ def _verify_entry(
             errors.append(f"{result.role} entry rules version does not match template rules")
     return record, errors
 
+
+
+def _finding_word(count: int) -> str:
+    return f"{count} finding" if count == 1 else f"{count} findings"
+
+
+def describe_audit_result(
+    *,
+    role: str,
+    entry_id: str,
+    execution_status: str,
+    quality_status: str,
+    acceptance_status: str,
+    findings_count: int,
+) -> str:
+    """Human-readable execution/quality result for one audit (Phase 5.17F P1).
+
+    Execution completion is reported separately from the quality result, so a completed audit with
+    a negative quality result is never described as "incomplete".
+    """
+    entry = entry_id or "entry not recorded"
+    label = (role or "audit").capitalize()
+    execution = (execution_status or "INCOMPLETE").strip().upper()
+    if execution != "PASS":
+        return (
+            f"{label} audit entry {entry}: Audit execution {execution} — the audit did not complete "
+            "successfully."
+        )
+    quality = (quality_status or "INCOMPLETE").strip().upper()
+    detail = f"Audit completed. Document quality {quality}."
+    if quality != "PASS":
+        return detail + f" {_finding_word(findings_count)}."
+    acceptance = (acceptance_status or "NOT_EVALUATED").strip().upper()
+    if acceptance != "ACCEPTED":
+        return (
+            detail
+            + f" Candidate Acceptance {acceptance}."
+            + f" {_finding_word(findings_count)}."
+        )
+    return detail + f" {_finding_word(findings_count)}."
+
+
+def audit_result_detail(result: AuditResult) -> str:
+    """The same result detail for an :class:`AuditResult` object."""
+    return describe_audit_result(
+        role=result.role,
+        entry_id=result.audit_entry_id,
+        execution_status=result.audit_execution_status,
+        quality_status=result.document_quality_status,
+        acceptance_status=result.candidate_acceptance_status,
+        findings_count=result.findings_count,
+    )
+
+
+def diagnostic_execution_detail(binding: AuditBindingVerification) -> str:
+    """Execution axis for the two diagnostic audits (never conflated with quality)."""
+    if not binding.diagnostics:
+        return "no diagnostic audit results are available"
+    if binding.diagnostics_executed:
+        entries = ", ".join(item.audit_entry_id or "entry not recorded" for item in binding.diagnostics)
+        return f"both diagnostic audits executed successfully ({entries})"
+    return "; ".join(
+        audit_result_detail(item) for item in binding.diagnostics if not item.executed
+    )
+
+
+def diagnostic_quality_detail(binding: AuditBindingVerification) -> str:
+    """Quality/acceptance axis with one specific reason per non-positive diagnostic audit."""
+    if not binding.diagnostics:
+        return "no diagnostic audit results are available"
+    if binding.diagnostics_positive:
+        return (
+            "both independent diagnostic audits completed with PASS/PASS/ACCEPTED and "
+            f"{binding.diagnostic_findings_count or 0} finding(s)"
+        )
+    return "; ".join(
+        (
+            f"Diagnostic audit {index} ({item.audit_entry_id or 'entry not recorded'}): "
+            + audit_result_detail(item)
+        )
+        for index, item in enumerate(binding.diagnostics, start=1)
+        if not item.positive
+    )
 
 
 def _legacy_result(root: Path, record: dict[str, Any], *, role: str) -> AuditResult:
@@ -624,5 +740,9 @@ def verify_audit_binding(
 __all__ = [
     "AuditBindingVerification",
     "AuditResult",
+    "audit_result_detail",
+    "describe_audit_result",
+    "diagnostic_execution_detail",
+    "diagnostic_quality_detail",
     "verify_audit_binding",
 ]

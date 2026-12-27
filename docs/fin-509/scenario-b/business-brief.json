@@ -11,23 +11,23 @@
     "client_name": "SYNTHETIC TEST CUSTOMER GmbH — NOT A REAL CUSTOMER",
     "vendor_name": "SYNTHETIC TEST VENDOR — SOWSprint Demo",
     "business_goal": "Stand up a synthetic customer-operations case-management platform with evidence-linked documents and a TEST ONLY Jira/Notion delivery-workspace plan.",
-    "problem_statement": "The synthetic customer needs a deterministic, auditable positive scenario that exercises intake, assignment, SLA tracking, controlled document generation, and a test-only integration plan without real customer data or external writes.",
+    "problem_statement": "The synthetic customer needs a deterministic, auditable positive scenario that exercises intake, assignment, SLA tracking, controlled document generation, and a test-only integration plan without real customer data or any external call (including any read-only external call) or external write.",
     "deliverables": [
       "A fixed four-milestone delivery Blueprint with epics, stories, acceptance criteria, dependencies, story points, NFRs, and Definition of Done.",
       "A synthetic case-management application covering intake, assignment, SLA tracking, template versioning, and evidence-linked PDF generation.",
       "A complete SOW dataset with agreed commercial terms, six payments, pro-rata termination rules, a 90-day warranty, a liability cap, and German law.",
-      "A TEST ONLY Jira and Notion dry-run payload plan with validation output and no external writes.",
+      "A TEST ONLY Jira and Notion dry-run payload plan with validation output, using only local synthetic data and simulation of integrations, with zero external calls (including any read-only external call) and zero external writes.",
       "A deterministic audit/acceptance trail and an approval-binding expectation for the exact final revision."
     ],
     "out_of_scope": [
       "Any real customer, supplier, data subject, or personal data.",
       "Production Jira, Notion, or identity-provider configuration.",
-      "Live LLM generation, paid provider calls, or real API writes.",
+      "Live LLM generation, paid provider calls, external calls (including any read-only external call) or real API writes.",
       "Real legal advice, real approvals, real signatures, or real payments.",
       "Production availability targets beyond the synthetic test window."
     ],
     "constraints": [
-      "Offline-only validation; no network calls.",
+      "Offline-only validation; no network calls or external calls (including no read-only external calls); local synthetic data and simulation of integrations only.",
       "All confirmations must be marked as synthetic test fixtures.",
       "The Blueprint is fixed before the workflow starts and must not drift.",
       "Commercial totals, payment percentages, warranty, liability cap, and pro-rata rules are fixed protected terms."
@@ -50,14 +50,14 @@
       "The final candidate passes blueprint conformance, schedule completeness, commercial consistency, PDF consistency, and the deterministic mock audit.",
       "The final candidate is accepted by the existing Candidate Acceptance function after removing one specific defect.",
       "No high or critical finding remains in the final audit.",
-      "The dry-run plan validates with zero external calls.",
+      "Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
       "No approval is recorded automatically; the exact-revision approval remains pending a real human decision."
     ],
     "assumptions": [
       "The scenario is a test fixture, not a real procurement.",
       "The fixed Blueprint and commercial terms are synthetic baselines.",
       "The synthetic evidence and confirmations are sufficient for the offline demonstration only.",
-      "A later owner decision is required before any live generation or real Jira/Notion test-environment creation."
+      "No external call or write is authorised by this fixture; any later live use is outside this SOW and requires separate owner authorisation."
     ],
     "risks": [
       "A reader could mistake a synthetic confirmation for a real approval; every artifact therefore carries the synthetic marker and explicit non-real flags.",
@@ -125,18 +125,18 @@
       "id": "REQ-B-03",
       "type": "functional",
       "priority": "Must",
-      "statement": "Provide template versioning, evidence-linked PDF generation, and a TEST ONLY Jira/Notion payload adapter that validates before any external write.",
+      "statement": "Provide template versioning, evidence-linked PDF generation, and a TEST ONLY Jira/Notion payload adapter that uses local synthetic data and simulation of integrations only, with zero external calls (including read-only calls) and zero external writes.",
       "acceptance_criteria": [
         "Template versions are immutable after publication.",
         "The generated PDF contains every supplied synthetic clause and citation.",
-        "The integration plan validates in dry-run mode with zero external writes."
+        "Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities."
       ],
       "mapped_stories": [
         "SOWB-7",
         "SOWB-8",
         "SOWB-9"
       ],
-      "verification": "Story acceptance criteria, PDF consistency check, and plan preview."
+      "verification": "Story acceptance criteria, PDF consistency check, and plan preview with zero external calls (including read-only calls) and zero external writes."
     },
     {
       "id": "REQ-B-04",
@@ -190,7 +190,7 @@
   "open_questions": [],
   "clarification_rounds": 0,
   "pre_fixed_blueprint_id": "SOWB-BLUEPRINT-001",
-  "pre_fixed_blueprint_version": "1.3.0",
+  "pre_fixed_blueprint_version": "1.4.0",
   "commercial_terms_file": "commercial-terms.json",
   "evidence_manifest_file": "synthetic-evidence-sources.json"
 }

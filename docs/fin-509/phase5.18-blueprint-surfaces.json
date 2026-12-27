@@ -1,0 +1,79 @@
+{
+  "blueprint_id": "SOWB-BLUEPRINT-001",
+  "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
+  "blueprint_version": "1.4.0",
+  "commercial_record_version": "5.18A-1",
+  "current_version_references_only": true,
+  "historical_documents_overwritten": false,
+  "phase": "5.18",
+  "semantic_verification_version": "scenario-b-semantic-support-5.18A-1",
+  "structured_fields": {
+    "acceptance_pack_statement": "TEST ONLY — This acceptance pack contains synthetic test evidence. As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario.",
+    "commercial_external_calls_policy": {
+      "applies_to": [
+        "SOWB-9",
+        "integration validation",
+        "acceptance-pack validation",
+        "dry-run plan"
+      ],
+      "external_access_permitted": false,
+      "includes_read_only_calls": true,
+      "integration_simulation_only": true,
+      "local_synthetic_data_only": true,
+      "prohibits_external_calls": true,
+      "statement": "Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
+      "zero_external_calls": true,
+      "zero_external_writes": true
+    },
+    "commercial_repeated_rejection": {
+      "applies_to": [
+        "individual stories",
+        "milestone acceptance",
+        "Final Acceptance"
+      ],
+      "four_grounds_only": true,
+      "grounds": [
+        "a previously registered defect was not fully fixed",
+        "the fix introduced a new material defect or regression",
+        "a material defect objectively could not have been detected in the prior review",
+        "the fix violated a related acceptance criterion or mandatory requirement"
+      ],
+      "must_cite_applicable_criterion": true,
+      "must_describe_violation": true,
+      "no_new_requirements_outside_scope": true,
+      "periods_unchanged": true
+    },
+    "revision_index": 7,
+    "revision_label": "Revision 8",
+    "revision_number": 8,
+    "schedule2_external_calls_policy": {
+      "applies_to": [
+        "SOWB-9",
+        "integration validation",
+        "acceptance-pack validation",
+        "dry-run plan"
+      ],
+      "external_access_permitted": false,
+      "includes_read_only_calls": true,
+      "integration_simulation_only": true,
+      "local_synthetic_data_only": true,
+      "prohibits_external_calls": true,
+      "statement": "Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
+      "zero_external_calls": true,
+      "zero_external_writes": true
+    }
+  },
+  "surfaces": {
+    "blueprint": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
+    "business_brief": "a8e42b28e782c304a2dc1088db7e070aa44b8402f2408c56a4333960140c9353",
+    "commercial_record": "166ea4bf54b08618bfc1156426d9d48383ff9fc0bb7d354aa4dc9874a5f39d6d",
+    "controlled_live_config": "3d4824a69679741e67a44b372f9a532ae982d3805679b00c1accfd91094b484f",
+    "document": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+    "evidence": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+    "jira_notion_plan": "429e414f547ef8d6a712f447d50df102c032e8d3da29b22f56cde1ac0426de85",
+    "owner_decisions": "6f73f8d558c81f70ed65acc86307f5924c2a899a3aa76e2cb13fefd99b9f8a32",
+    "pdf": "07f168a247d753a439af5593c7cce88aaed5e3ca4b62981f9bdea352634e22f4",
+    "semantic_matrix": "e59766ea9693206fec0ed5491c871d9c2ff8dbed185316935444f6795cf79927",
+    "word": "80b7a6930c87e7d0acd67410844007bccf08a822558b8edde68c86a2160483cf"
+  }
+}

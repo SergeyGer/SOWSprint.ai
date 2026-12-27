@@ -1,0 +1,131 @@
+{
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "synthetic": true,
+  "label": "SYNTHETIC TEST FIXTURE — CONFIRMATIONS — NOT REAL LEGAL OPINIONS OR APPROVALS",
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+  "synthetic_disclaimer": "These confirmations are test fixtures only. They must never be presented as real legal opinions, real DPO input, real compliance approvals, a real Works Council position, a real liability-cap confirmation, or a real legal review.",
+  "required_roles": [
+    "dpo",
+    "compliance_lead",
+    "works_council",
+    "liability_cap_confirmation",
+    "legal_review"
+  ],
+  "confirmations": [
+    {
+      "id": "CONF-B-DPO",
+      "role": "dpo",
+      "role_label": "DPO",
+      "confirming_party": "SYNTHETIC TEST FIXTURE — DPO TEST PERSONA (NOT A REAL DPO)",
+      "status": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+      "statement": "Synthetic DPO input for the synthetic processing only; not real advice.",
+      "scope": "Synthetic Scenario B offline fixture only; no real processing, contract, works council matter, liability review, or legal engagement.",
+      "confirmation_date": "2027-01-04",
+      "source_evidence_ids": [
+        "SYN-DPO-01"
+      ],
+      "evidence_chunk_ids": [
+        "SYN-DPO-01-C1",
+        "SYN-DPO-01-C2"
+      ],
+      "label": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+      "synthetic": true,
+      "fixture_only": true,
+      "is_real_legal_opinion": false,
+      "is_real_approval": false,
+      "usable_as_real_confirmation": false
+    },
+    {
+      "id": "CONF-B-COMPLIANCE",
+      "role": "compliance_lead",
+      "role_label": "Compliance Lead",
+      "confirming_party": "SYNTHETIC TEST FIXTURE — COMPLIANCE LEAD TEST PERSONA (NOT A REAL PERSON)",
+      "status": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+      "statement": "Synthetic Compliance Lead confirmation for the offline demo only.",
+      "scope": "Synthetic Scenario B offline fixture only; no real processing, contract, works council matter, liability review, or legal engagement.",
+      "confirmation_date": "2027-01-04",
+      "source_evidence_ids": [
+        "SYN-COMPLIANCE-01"
+      ],
+      "evidence_chunk_ids": [
+        "SYN-COMPLIANCE-01-C1",
+        "SYN-COMPLIANCE-01-C2"
+      ],
+      "label": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+      "synthetic": true,
+      "fixture_only": true,
+      "is_real_legal_opinion": false,
+      "is_real_approval": false,
+      "usable_as_real_confirmation": false
+    },
+    {
+      "id": "CONF-B-WORKS-COUNCIL",
+      "role": "works_council",
+      "role_label": "Works Council",
+      "confirming_party": "SYNTHETIC TEST FIXTURE — WORKS COUNCIL TEST PERSONA (NOT A REAL BODY)",
+      "status": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+      "statement": "Synthetic Works Council consultation fixture; not a real consultation or approval.",
+      "scope": "Synthetic Scenario B offline fixture only; no real processing, contract, works council matter, liability review, or legal engagement.",
+      "confirmation_date": "2027-01-04",
+      "source_evidence_ids": [
+        "SYN-WORKS-COUNCIL-01"
+      ],
+      "evidence_chunk_ids": [
+        "SYN-WORKS-COUNCIL-01-C1",
+        "SYN-WORKS-COUNCIL-01-C2"
+      ],
+      "label": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+      "synthetic": true,
+      "fixture_only": true,
+      "is_real_legal_opinion": false,
+      "is_real_approval": false,
+      "usable_as_real_confirmation": false
+    },
+    {
+      "id": "CONF-B-LIABILITY-CAP",
+      "role": "liability_cap_confirmation",
+      "role_label": "Liability-cap confirmation",
+      "confirming_party": "SYNTHETIC TEST FIXTURE — LIABILITY-CAP TEST PERSONA (NOT A REAL REVIEWER)",
+      "status": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+      "statement": "Synthetic liability-cap confirmation; not a real legal opinion or approval.",
+      "scope": "Synthetic Scenario B offline fixture only; no real processing, contract, works council matter, liability review, or legal engagement.",
+      "confirmation_date": "2027-01-04",
+      "source_evidence_ids": [
+        "SYN-LIABILITY-CAP-01"
+      ],
+      "evidence_chunk_ids": [
+        "SYN-LIABILITY-CAP-01-C1",
+        "SYN-LIABILITY-CAP-01-C2"
+      ],
+      "label": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+      "synthetic": true,
+      "fixture_only": true,
+      "is_real_legal_opinion": false,
+      "is_real_approval": false,
+      "usable_as_real_confirmation": false
+    },
+    {
+      "id": "CONF-B-LEGAL-REVIEW",
+      "role": "legal_review",
+      "role_label": "Legal review",
+      "confirming_party": "SYNTHETIC TEST FIXTURE — LEGAL-REVIEW TEST PERSONA (NOT A REAL LAWYER)",
+      "status": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+      "statement": "Synthetic legal-review confirmation; not a real legal opinion or approval.",
+      "scope": "Synthetic Scenario B offline fixture only; no real processing, contract, works council matter, liability review, or legal engagement.",
+      "confirmation_date": "2027-01-04",
+      "source_evidence_ids": [
+        "SYN-LEGAL-REVIEW-01"
+      ],
+      "evidence_chunk_ids": [
+        "SYN-LEGAL-REVIEW-01-C1",
+        "SYN-LEGAL-REVIEW-01-C2"
+      ],
+      "label": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
+      "synthetic": true,
+      "fixture_only": true,
+      "is_real_legal_opinion": false,
+      "is_real_approval": false,
+      "usable_as_real_confirmation": false
+    }
+  ]
+}

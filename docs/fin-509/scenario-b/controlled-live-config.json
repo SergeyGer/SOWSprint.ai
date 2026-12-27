@@ -1,9 +1,10 @@
 {
   "scenario_id": "scenario-b-positive-complete-v1",
   "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
-  "live_config_version": "1.4.0",
+  "live_config_version": "1.5.0",
+  "previous_live_config_version": "1.4.0",
   "synthetic": true,
-  "label": "SYNTHETIC TEST FIXTURE — SCENARIO B CONTROLLED-LIVE CONFIGURATION — TEST ONLY, NO EXTERNAL WRITES",
+  "label": "SYNTHETIC TEST FIXTURE — SCENARIO B CONTROLLED-LIVE CONFIGURATION — TEST ONLY, ZERO EXTERNAL CALLS (INCLUDING READ-ONLY) OR WRITES",
   "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
   "execution_mode": "controlled_live",
   "offline_fixture_boundary": {
@@ -12,6 +13,8 @@
     "allows_live_generation": false,
     "allows_real_critic_audit": false,
     "allows_network": false,
+    "allows_external_calls": false,
+    "allows_read_only_external_calls": false,
     "mock_audit_is_valid_live_evidence": false,
     "note": "The offline SOW parent/candidate, expected trail, mock audit and approval binding remain offline demonstration artifacts. This separate live configuration is required before any real model call."
   },
@@ -22,6 +25,8 @@
     "prior_total_spent_usd": 13.759397,
     "overall_remaining_usd": 10.240603,
     "dry_run_integrations": true,
+    "external_calls": 0,
+    "external_read_calls": 0,
     "external_writes": 0,
     "publication": "not_allowed",
     "provisioning": "not_allowed",
@@ -55,7 +60,7 @@
       "model": "claude-sonnet-5-5",
       "provider": "anthropic",
       "execution": "deterministic_fixed_test_plan",
-      "note": "The TEST ONLY Jira/Notion plan is fixed and dry-run only; no external write."
+      "note": "The TEST ONLY Jira/Notion plan is fixed and dry-run only; no external call (including any read-only call) and no external write. Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities."
     },
     "critic": {
       "model": "gpt-6.1-terra",
@@ -77,8 +82,8 @@
     "business_brief": "business-brief.json",
     "blueprint": "technical-blueprint.json",
     "blueprint_id": "SOWB-BLUEPRINT-001",
-    "blueprint_version": "1.3.0",
-    "blueprint_sha256": "eb1d8f063d2ec1d92d6a524b2c2a89bb29cb003ba28a165c24f7d3e064089a47",
+    "blueprint_version": "1.4.0",
+    "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
     "commercial_terms": "commercial-terms.json",
     "evidence_manifest": "synthetic-evidence-sources.json",
     "confirmations": "synthetic-confirmations.json",
@@ -155,6 +160,22 @@
       }
     ]
   },
+  "external_calls_policy": {
+    "statement": "Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
+    "prohibits_external_calls": true,
+    "includes_read_only_calls": true,
+    "zero_external_calls": true,
+    "zero_external_writes": true,
+    "external_access_permitted": false,
+    "local_synthetic_data_only": true,
+    "integration_simulation_only": true,
+    "applies_to": [
+      "SOWB-9",
+      "integration validation",
+      "acceptance-pack validation",
+      "dry-run plan"
+    ]
+  },
   "generation_rules": {
     "independent_of_reference_sow": true,
     "reference_sow_is_not_required_answer": true,
@@ -162,7 +183,7 @@
     "no_mock_conclusion_to_critic": true,
     "no_artificial_m5_defect": true,
     "live_business_brief_view": "derived deterministically from business-brief.json: offline-only execution constraints, mock-audit success criteria and the offline-demonstration-only assumption are replaced; substantive scope, requirements and commercial parameters are preserved",
-    "semantic_verification_version": "scenario-b-semantic-support-5.17A-1",
+    "semantic_verification_version": "scenario-b-semantic-support-5.18A-1",
     "clause_outline_exact": true,
     "grounding_formula": "unchanged",
     "commercial_parameters": {
@@ -234,6 +255,8 @@
     "targeted_repairs_only": true
   },
   "guards": {
+    "external_calls": 0,
+    "external_read_calls": 0,
     "external_jira_notion_writes": 0,
     "credentials_in_fixtures": false,
     "mock_audit_not_accepted": true,
@@ -253,6 +276,9 @@
     "environment": "TEST_ONLY",
     "dry_run": true,
     "live_execution_allowed": false,
+    "integration_mode": "local_synthetic_data_and_simulation",
+    "external_calls_executed": 0,
+    "external_writes_executed": 0,
     "planned_calls": 19,
     "planned_counts": {
       "jira_projects": 1,

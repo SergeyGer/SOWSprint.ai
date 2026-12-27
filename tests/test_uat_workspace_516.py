@@ -69,7 +69,10 @@ def test_rejected_revision_6_is_blocked(scenario):
 
 
 @pytest.mark.parametrize("status,expected", [
-    ("audited", True), ("rejected", False), ("paused", False),
+    # Phase 5.17F P0 requirement change: `audited` is no longer approvable; only `accepted` is.
+    # The prior Phase 5.16 result (audited expected True, 12/12 at PR #445/#447) is preserved in
+    # docs/fin-509/phase5.17f-requirement-change.md; this check now pins the new product rule.
+    ("audited", False), ("rejected", False), ("paused", False),
     ("unrecognised_state", False), ("", False),
 ])
 def test_revision_status_must_permit_approval(tmp_path, status, expected):

@@ -1,0 +1,157 @@
+{
+  "phase": "5.17F Workspace UAT remediation",
+  "note": "Real captures of the running Revision 7 Workspace (data/workspace-5.16d/real) and temporary isolated synthetic copies on loopback ports for the accepted and audited-but-not-accepted states. No password, token or external address is included. No real approval, rejection, answer, publication or provisioning was recorded; no decision form was submitted.",
+  "real_url": "http://127.0.0.1:8517",
+  "screenshots": [
+    {
+      "file": "docs/fin-509/workspace-5.17f/01-real-rev7-first-screen-status-unique-findings-desktop.png",
+      "name": "01-real-rev7-first-screen-status-unique-findings-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "REAL Revision 7 first screen: compact mode marker, document status, 2 unique consolidated findings, next available action and direct jump"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/02-real-rev7-first-screen-consolidated-jump-desktop.png",
+      "name": "02-real-rev7-first-screen-consolidated-jump-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "REAL Revision 7 after the direct jump: CF-01 (sources 0016 and 0020) and CF-02 (source 0020), unique count 2"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/03-real-rev7-mobile-expander-open-desktop.png",
+      "name": "03-real-rev7-mobile-expander-open-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "REAL Revision 7: long storage/roles/technical-limitations text inside the collapsed expander (shown open here); visible mode marker retained"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/04-real-rev7-three-audits-diagnostic-0020-desktop.png",
+      "name": "04-real-rev7-three-audits-diagnostic-0020-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "REAL Revision 7 Three audits: diagnostic 0020 shows Audit execution PASS, Document quality FAIL, Findings 2 and revision Approval BLOCKED (not 'diagnostic audit incomplete')"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/05-real-rev7-consolidated-cf01-sources-desktop.png",
+      "name": "05-real-rev7-consolidated-cf01-sources-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": false,
+      "state": "REAL Revision 7 consolidated findings: CF-01 sources Primary 0016 and Diagnostic 2 0020, full description, clause/location and remediation"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/01-real-rev7-first-screen-status-unique-findings-mobile.png",
+      "name": "01-real-rev7-first-screen-status-unique-findings-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "REAL Revision 7 first screen: compact mode marker, document status, 2 unique consolidated findings, next available action and direct jump"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/02-real-rev7-first-screen-consolidated-jump-mobile.png",
+      "name": "02-real-rev7-first-screen-consolidated-jump-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "REAL Revision 7 after the direct jump: CF-01 (sources 0016 and 0020) and CF-02 (source 0020), unique count 2"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/03-real-rev7-mobile-expander-open-mobile.png",
+      "name": "03-real-rev7-mobile-expander-open-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "REAL Revision 7: long storage/roles/technical-limitations text inside the collapsed expander (shown open here); visible mode marker retained"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/04-real-rev7-three-audits-diagnostic-0020-mobile.png",
+      "name": "04-real-rev7-three-audits-diagnostic-0020-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "REAL Revision 7 Three audits: diagnostic 0020 shows Audit execution PASS, Document quality FAIL, Findings 2 and revision Approval BLOCKED (not 'diagnostic audit incomplete')"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/05-real-rev7-consolidated-cf01-sources-mobile.png",
+      "name": "05-real-rev7-consolidated-cf01-sources-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": false,
+      "state": "REAL Revision 7 consolidated findings: CF-01 sources Primary 0016 and Diagnostic 2 0020, full description, clause/location and remediation"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/06-synthetic-accepted-ready-desktop.png",
+      "name": "06-synthetic-accepted-ready-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": true,
+      "fixture_state": "temporary synthetic copy, READY_C revision_status=accepted",
+      "state": "SYNTHETIC TEST STATE accepted revision C: ready for approval; nothing was approved, rejected or provisioned"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/06-synthetic-accepted-ready-mobile.png",
+      "name": "06-synthetic-accepted-ready-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": true,
+      "fixture_state": "temporary synthetic copy, READY_C revision_status=accepted",
+      "state": "SYNTHETIC TEST STATE accepted revision C: ready for approval; nothing was approved, rejected or provisioned"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/07-synthetic-audited-blocked-desktop.png",
+      "name": "07-synthetic-audited-blocked-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": true,
+      "fixture_state": "temporary synthetic copy, READY_C revision_status=audited",
+      "state": "SYNTHETIC TEST STATE audited revision with all other synthetic gates passing: approval blocked; Approve disabled; decision not recorded"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/08-synthetic-audited-gate-reason-desktop.png",
+      "name": "08-synthetic-audited-gate-reason-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "synthetic": true,
+      "fixture_state": "temporary synthetic copy, READY_C revision_status=audited",
+      "state": "SYNTHETIC TEST STATE audited revision: the approval gate lists the revision_status failure requiring an explicitly accepted revision"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/07-synthetic-audited-blocked-mobile.png",
+      "name": "07-synthetic-audited-blocked-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": true,
+      "fixture_state": "temporary synthetic copy, READY_C revision_status=audited",
+      "state": "SYNTHETIC TEST STATE audited revision with all other synthetic gates passing: approval blocked; Approve disabled; decision not recorded"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.17f/08-synthetic-audited-gate-reason-mobile.png",
+      "name": "08-synthetic-audited-gate-reason-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "synthetic": true,
+      "fixture_state": "temporary synthetic copy, READY_C revision_status=audited",
+      "state": "SYNTHETIC TEST STATE audited revision: the approval gate lists the revision_status failure requiring an explicitly accepted revision"
+    }
+  ]
+}
