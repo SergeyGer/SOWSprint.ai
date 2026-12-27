@@ -1,0 +1,348 @@
+{
+  "attempt": 2,
+  "audit_error": "",
+  "audit_execution_status": "PASS",
+  "audit_identifiers": {
+    "audit_id": "audit-5180ab6de428e31b",
+    "completion_tokens": 1947,
+    "configured_provider": "openai",
+    "cost_usd": 0.038839,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 29104,
+    "provider": "openai",
+    "revision": 3,
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase513c-live-001",
+    "snapshot_hash": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+    "used_provider": "openai"
+  },
+  "audit_status": "FAIL",
+  "audit_status_reason": "all mandatory checks completed; active findings remain",
+  "audit_trace": {
+    "audit_status": "FAIL",
+    "audit_status_reason": "all mandatory checks completed; active findings remain",
+    "calibration": {
+      "blocking_after_calibration": 1,
+      "deterministic_checks_added": 0,
+      "dismissed": 0,
+      "final_blocking": 1,
+      "final_findings": 1,
+      "final_quality_score": 0.7,
+      "findings_after_calibration": 1,
+      "judge_blocking": 1,
+      "judge_findings": 1,
+      "judge_grounding_estimate": 1.0,
+      "judge_quality_score": 0.7,
+      "measured_grounding": 1.0,
+      "model_reported_degradation_interpretation": {
+        "changed": false
+      },
+      "scenario_b_commercial_consistency_ok": true,
+      "scenario_b_semantic_ok": true,
+      "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+      "severity_decisions": [
+        {
+          "action": "retained",
+          "after": "high",
+          "before": "high",
+          "category": "commercial_risk",
+          "location": "intellectual_property; clauses 9 and 14",
+          "rationale": "A liability cap that the customer has not confirmed must not be presented as an agreed operative term. Until written confirmation and qualified-counsel review, the caps remain proposals marked 'TO BE CONFIRMED BY CLIENT'.",
+          "rule_id": "unconfirmed_liability_limits"
+        }
+      ],
+      "severity_rules_version": "5.8B-1",
+      "verdict_before_status_gate": false
+    },
+    "deterministic_checks": [
+      {
+        "added": 0,
+        "error": "",
+        "findings": [],
+        "name": "blueprint_conformance",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "error": "",
+        "findings": [],
+        "name": "schedule_completeness",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "claims": 37,
+        "claims_verified": 37,
+        "error": "",
+        "findings": [],
+        "grounding_formula": "compute_grounding (unchanged)",
+        "grounding_ratio": 1.0,
+        "name": "scenario_b_semantic_support",
+        "semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "checks": [
+          "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+          "structured B8 P1 earning conditions and final termination reconciliation",
+          "structured B9 retention periods, Severity 1 classification and precedence ranking",
+          "no monetary service credits and no separate monthly run fee",
+          "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+          "intermediate milestone acceptance starts neither period",
+          "final payment bound to Final Acceptance without circularity"
+        ],
+        "error": "",
+        "findings": [],
+        "name": "scenario_b_commercial_consistency",
+        "status": "completed"
+      }
+    ],
+    "errors": [],
+    "identifiers": {
+      "audit_id": "audit-5180ab6de428e31b",
+      "completion_tokens": 1947,
+      "configured_provider": "openai",
+      "cost_usd": 0.038839,
+      "model": "gpt-6.1-terra",
+      "prompt_tokens": 29104,
+      "provider": "openai",
+      "revision": 3,
+      "run_id": "run-scenario-b-live-001",
+      "session_id": "phase513c-live-001",
+      "snapshot_hash": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+      "used_provider": "openai"
+    },
+    "mandatory_checks_complete": true,
+    "normalization": {
+      "changed": 0,
+      "error": "",
+      "moved_locations": []
+    },
+    "raw_finish_reason": "stop",
+    "raw_response_text": "{\n  \"passed\": false,\n  \"quality_score\": 0.7,\n  \"hallucination_score\": 0.0,\n  \"grounding_ratio\": 1.0,\n  \"summary\": \"The structured IP summary contradicts the agreed liability cap. All cited evidence IDs exist; the required template headings are present.\",\n  \"findings\": [\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"high\",\n      \"location\": \"intellectual_property; clauses 9 and 14\",\n      \"description\": \"The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability.\",\n      \"evidence\": \"The intellectual_property field states: 'Liability for intellectual-property infringement sits outside the USD 480,000 cap as an excluded head, with no separate cap agreed.' SYN-LIABILITY-CAP-01-C1 and SYN-COMMERCIAL-VARIATION-01-C1 set a combined USD 960,000 cap.\",\n      \"remediation\": \"Replace the liability sentence in intellectual_property with the Clause 9 position: IP infringement is subject to the combined, non-additive USD 960,000 aggregate cap for IP, data-protection and confidentiality breaches, subject to the stated exceptions. Check that the rendered PDF and all summaries match Schedule 2.\",\n      \"target_node\": \"legal\"\n    }\n  ],\n  \"degraded\": false,\n  \"checked_clauses\": 17,\n  \"unsupported_citations\": [],\n  \"repair_instructions\": [\n    \"Correct the structured intellectual_property liability sentence and verify consistency with Clauses 9 and 14, Schedule 2 and the rendered PDF.\"\n  ],\n  \"attempt\": 2\n}",
+    "raw_structured_response": {
+      "attempt": 2,
+      "audit_execution_status": "",
+      "calibration_record": {},
+      "candidate_acceptance_status": "",
+      "checked_clauses": 17,
+      "degradation_reason": "",
+      "degraded": false,
+      "dismissed": [],
+      "document_quality_status": "",
+      "final_audit_verdict": {},
+      "findings": [
+        {
+          "category": "commercial_risk",
+          "description": "The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability.",
+          "evidence": "The intellectual_property field states: 'Liability for intellectual-property infringement sits outside the USD 480,000 cap as an excluded head, with no separate cap agreed.' SYN-LIABILITY-CAP-01-C1 and SYN-COMMERCIAL-VARIATION-01-C1 set a combined USD 960,000 cap.",
+          "location": "intellectual_property; clauses 9 and 14",
+          "remediation": "Replace the liability sentence in intellectual_property with the Clause 9 position: IP infringement is subject to the combined, non-additive USD 960,000 aggregate cap for IP, data-protection and confidentiality breaches, subject to the stated exceptions. Check that the rendered PDF and all summaries match Schedule 2.",
+          "severity": "high",
+          "target_node": "legal"
+        }
+      ],
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "human_approval_status": "",
+      "judge_grounding_estimate": null,
+      "measured_grounding": null,
+      "passed": false,
+      "publication_eligibility": "",
+      "quality_score": 0.7,
+      "raw_audit_verdict": {},
+      "raw_quality_score": null,
+      "repair_instructions": [
+        "Correct the structured intellectual_property liability sentence and verify consistency with Clauses 9 and 14, Schedule 2 and the rendered PDF."
+      ],
+      "summary": "The structured IP summary contradicts the agreed liability cap. All cited evidence IDs exist; the required template headings are present.",
+      "unsupported_citations": []
+    },
+    "scenario_b_consistency": {
+      "checks": [
+        "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+        "structured B8 P1 earning conditions and final termination reconciliation",
+        "structured B9 retention periods, Severity 1 classification and precedence ranking",
+        "no monetary service credits and no separate monthly run fee",
+        "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+        "intermediate milestone acceptance starts neither period",
+        "final payment bound to Final Acceptance without circularity"
+      ],
+      "findings": [],
+      "ok": true
+    },
+    "scenario_b_semantic_verification": {
+      "citation_count": 47,
+      "claims": 37,
+      "claims_verified": 37,
+      "errors": [],
+      "grounding_formula": "compute_grounding (unchanged)",
+      "grounding_ratio": 1.0,
+      "known_evidence_chunks": 33,
+      "ok": true,
+      "semantic_verification_version": "scenario-b-semantic-support-5.13B-1"
+    }
+  },
+  "calibration_record": {
+    "blocking_after_calibration": 1,
+    "deterministic_checks_added": 0,
+    "dismissed": 0,
+    "final_blocking": 1,
+    "final_findings": 1,
+    "final_quality_score": 0.7,
+    "findings_after_calibration": 1,
+    "judge_blocking": 1,
+    "judge_findings": 1,
+    "judge_grounding_estimate": 1.0,
+    "judge_quality_score": 0.7,
+    "measured_grounding": 1.0,
+    "model_reported_degradation_interpretation": {
+      "changed": false
+    },
+    "scenario_b_commercial_consistency_ok": true,
+    "scenario_b_semantic_ok": true,
+    "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.13B-1",
+    "severity_decisions": [
+      {
+        "action": "retained",
+        "after": "high",
+        "before": "high",
+        "category": "commercial_risk",
+        "location": "intellectual_property; clauses 9 and 14",
+        "rationale": "A liability cap that the customer has not confirmed must not be presented as an agreed operative term. Until written confirmation and qualified-counsel review, the caps remain proposals marked 'TO BE CONFIRMED BY CLIENT'.",
+        "rule_id": "unconfirmed_liability_limits"
+      }
+    ],
+    "severity_rules_version": "5.8B-1",
+    "verdict_before_status_gate": false
+  },
+  "candidate_acceptance": {
+    "accepted": false,
+    "audit_passed": false,
+    "candidate_acceptance_status": "REJECTED",
+    "change_summary": {
+      "acceptance_process_identical": true,
+      "added_clauses": [],
+      "changed_clause_numbers": [
+        "10",
+        "15",
+        "17",
+        "6",
+        "7",
+        "9"
+      ],
+      "changed_fields": [
+        "assumptions_and_dependencies",
+        "change_control",
+        "compliance_notes",
+        "data_protection",
+        "executive_summary",
+        "payment_schedule",
+        "retrieved_evidence_ids",
+        "schedules",
+        "termination"
+      ],
+      "clause_order_changed": false,
+      "expected_changed_clause_numbers": [
+        "10",
+        "15",
+        "17",
+        "6",
+        "7",
+        "9"
+      ],
+      "expected_changed_fields": [
+        "assumptions_and_dependencies",
+        "change_control",
+        "compliance_notes",
+        "data_protection",
+        "executive_summary",
+        "payment_schedule",
+        "retrieved_evidence_ids",
+        "schedules",
+        "termination"
+      ],
+      "material_regression": false,
+      "payment_schedule_identical": false,
+      "removed_clauses": [],
+      "schedules_identical": false,
+      "total_value_identical": true,
+      "unexpected_changed_clause_numbers": [],
+      "unexpected_changed_fields": []
+    },
+    "commercial_terms_report": {
+      "acceptance_process_identical": true,
+      "intact": true,
+      "payment_schedule_identical_to_parent": false
+    },
+    "fresh_audit_complete": true,
+    "material_regression": false,
+    "new_blockers": [
+      "intellectual_property; clauses 9 and 14 :: The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability."
+    ],
+    "new_findings": [
+      "intellectual_property; clauses 9 and 14 :: The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability."
+    ],
+    "persisting": [
+      "9 :: Clause 9 does not state the fixed general liability cap of USD 480,000."
+    ],
+    "protected_terms_intact": true,
+    "reason": "the candidate introduces new blocking findings",
+    "removed": [
+      "10 :: Deletion is required at the end of the test retention window, but neither its duration nor its start is defined. The parties cannot determine when deletion is due.",
+      "15 :: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+      "17 :: The precedence clause ranks the signature page, schedules and fixed Blueprint but does not rank the SOW's substantive clauses. A conflict between a clause and a schedule therefore has no specified resolution.",
+      "5 :: Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+      "5 :: Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+      "6 :: The hypercare response and restoration commitments apply to severity 1 incidents, but the draft defines no severity classification. The parties could dispute whether a particular incident triggers those commitments.",
+      "9 :: Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit."
+    ]
+  },
+  "candidate_acceptance_status": "REJECTED",
+  "checked_clauses": 17,
+  "degradation_reason": "",
+  "degraded": false,
+  "dismissed": [],
+  "document_quality_status": "FAIL",
+  "final_audit_verdict": {
+    "audit_execution_status": "PASS",
+    "document_quality_status": "FAIL",
+    "findings_count": 1,
+    "passed": false,
+    "quality_score": 0.7
+  },
+  "findings": [
+    {
+      "category": "commercial_risk",
+      "description": "The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability.",
+      "evidence": "The intellectual_property field states: 'Liability for intellectual-property infringement sits outside the USD 480,000 cap as an excluded head, with no separate cap agreed.' SYN-LIABILITY-CAP-01-C1 and SYN-COMMERCIAL-VARIATION-01-C1 set a combined USD 960,000 cap.",
+      "location": "intellectual_property; clauses 9 and 14",
+      "remediation": "Replace the liability sentence in intellectual_property with the Clause 9 position: IP infringement is subject to the combined, non-additive USD 960,000 aggregate cap for IP, data-protection and confidentiality breaches, subject to the stated exceptions. Check that the rendered PDF and all summaries match Schedule 2.",
+      "severity": "high",
+      "target_node": "legal"
+    }
+  ],
+  "findings_complete": true,
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "NOT_REQUESTED",
+  "judge_grounding_estimate": 1.0,
+  "measured_grounding": 1.0,
+  "passed": false,
+  "publication_eligibility": "NOT_ELIGIBLE",
+  "quality_score": 0.7,
+  "raw_audit_verdict": {
+    "blocking_findings": 1,
+    "findings_count": 1,
+    "passed": false,
+    "quality_score": 0.7,
+    "source": "raw_structured_response"
+  },
+  "raw_quality_score": 0.7,
+  "repair_instructions": [
+    "Correct the structured intellectual_property liability sentence and verify consistency with Clauses 9 and 14, Schedule 2 and the rendered PDF."
+  ],
+  "summary": "The structured IP summary contradicts the agreed liability cap. All cited evidence IDs exist; the required template headings are present.",
+  "unsupported_citations": []
+}

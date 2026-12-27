@@ -337,6 +337,32 @@ class WorkspaceReader:
         )
 
     # -- clarifications -----------------------------------------------------------------
+    def _clarification_select(self, connection: sqlite3.Connection) -> str:
+        """Read-only column list; ``applied_revision`` is optional on older stores (P1-06)."""
+        columns = {
+            str(row[1])
+            for row in connection.execute("PRAGMA table_info(clarification_requests)").fetchall()
+        }
+        names = [
+            "request_id",
+            "run_id",
+            "finding_key",
+            "category",
+            "location",
+            "question",
+            "why",
+            "status",
+            "answer",
+            "answered_by",
+            "answered_at",
+            "source_revision",
+            "created_at",
+            "origin",
+        ]
+        if "applied_revision" in columns:
+            names.append("applied_revision")
+        return ", ".join(names)
+
     def clarification_requests(self, run_id: str) -> tuple[tuple[dict[str, Any], ...], str]:
         """Every clarification request for a run (open, answered or closed), plus an error string."""
         path = self.config.clarifications_db
@@ -353,11 +379,33 @@ class WorkspaceReader:
                 if "clarification_requests" not in tables:
                     return (), "the clarification store has no clarification_requests table"
                 rows = connection.execute(
-                    "SELECT request_id, run_id, finding_key, category, location, question, why, status, "
-                    "answer, answered_by, answered_at, source_revision, created_at, origin "
+                    f"SELECT {self._clarification_select(connection)} "
                     "FROM clarification_requests WHERE run_id = ? "
                     "ORDER BY created_at, request_id",
                     (run_id,),
+                ).fetchall()
+            return tuple(dict(row) for row in rows), ""
+        except sqlite3.Error as exc:
+            return (), f"clarification store unavailable ({type(exc).__name__})"
+
+    def all_clarifications(self) -> tuple[tuple[dict[str, Any], ...], str]:
+        """Every clarification request across runs, read only (Workspace Clarifications page)."""
+        path = self.config.clarifications_db
+        if not path.exists():
+            return (), f"clarification store not found at {path}"
+        try:
+            with _connect_read_only(path) as connection:
+                tables = {
+                    str(row[0])
+                    for row in connection.execute(
+                        "SELECT name FROM sqlite_master WHERE type = 'table'"
+                    ).fetchall()
+                }
+                if "clarification_requests" not in tables:
+                    return (), "the clarification store has no clarification_requests table"
+                rows = connection.execute(
+                    f"SELECT {self._clarification_select(connection)} "
+                    "FROM clarification_requests ORDER BY created_at, request_id"
                 ).fetchall()
             return tuple(dict(row) for row in rows), ""
         except sqlite3.Error as exc:

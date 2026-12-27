@@ -1,0 +1,78 @@
+{
+  "attempt": 1,
+  "audit_execution_status": "",
+  "calibration_record": {},
+  "candidate_acceptance_status": "",
+  "checked_clauses": 17,
+  "degradation_reason": "",
+  "degraded": false,
+  "dismissed": [],
+  "document_quality_status": "",
+  "final_audit_verdict": {},
+  "findings": [
+    {
+      "category": "commercial_risk",
+      "description": "Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit.",
+      "evidence": "Clause 9.2 states that these heads sit outside the fixed general cap and that no separate ceiling is agreed.",
+      "location": "9.2",
+      "remediation": "Escalate the uncapped exposure for an explicit commercial decision. Preserve the fixed USD 480,000 general cap and agreed exclusions unless the parties approve a written variation; if permitted limits are agreed, state them expressly and assess applicable mandatory-law exceptions.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "commercial_risk",
+      "description": "Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+      "evidence": "Clause 15.5 requires deduction of every amount already invoiced from earned amounts while also saying P1 is retained without credit.",
+      "location": "15.3–15.5",
+      "remediation": "Define P1's treatment in earned amounts and specify the calculation and treatment of zero or negative balances. Obtain any necessary written variation while preserving the protected pro-rata rule and invoice cap.",
+      "severity": "high",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "The precedence clause ranks the signature page, schedules and fixed Blueprint but does not rank the SOW's substantive clauses. A conflict between a clause and a schedule therefore has no specified resolution.",
+      "evidence": "Clause 17.1 lists four document ranks and omits the SOW clauses.",
+      "location": "17.1",
+      "remediation": "Add an express rank for the SOW's substantive clauses while preserving the approved relative order of the signature page, Schedule 2, Schedule 1 and the fixed Blueprint.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "The hypercare response and restoration commitments apply to severity 1 incidents, but the draft defines no severity classification. The parties could dispute whether a particular incident triggers those commitments.",
+      "evidence": "Clause 6.2 specifies a four-hour response and one-business-day restoration for severity 1; the compliance notes acknowledge that no severity classification scheme is defined.",
+      "location": "6.2",
+      "remediation": "Obtain and document an objective severity 1 definition and incident classification procedure, retaining the agreed response and restoration periods and using written variation if required.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "Deletion is required at the end of the test retention window, but neither its duration nor its start is defined. The parties cannot determine when deletion is due.",
+      "evidence": "Clause 10.2 refers to a test retention window; the compliance notes state that its length is not supplied.",
+      "location": "10.2–10.3",
+      "remediation": "Obtain an approved synthetic retention duration and start event, then state them in the SOW and align the deletion and audit-event requirements with that window.",
+      "severity": "medium",
+      "target_node": "legal"
+    }
+  ],
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "",
+  "judge_grounding_estimate": null,
+  "measured_grounding": null,
+  "passed": false,
+  "publication_eligibility": "",
+  "quality_score": 0.52,
+  "raw_audit_verdict": {},
+  "raw_quality_score": null,
+  "repair_instructions": [
+    "Escalate the uncapped excluded-head exposure without changing protected liability terms absent an approved variation.",
+    "Resolve P1 and negative-balance treatment on termination while preserving the protected pro-rata rule and invoice cap.",
+    "Rank the SOW clauses in the order of precedence.",
+    "Define severity 1 and its classification procedure.",
+    "Obtain and state the synthetic retention-window duration and start event."
+  ],
+  "summary": "All 17 required headings are present and all cited evidence IDs exist. The fixed general cap, absence of service credits, and Final Acceptance start points match the approved terms. Material risks remain in the uncapped liability exclusions and termination reconciliation; other provisions need clarification. The confirmations are expressly synthetic.",
+  "unsupported_citations": []
+}

@@ -477,6 +477,10 @@ def test_real_three_audits_and_consolidated_findings(
         body = page.inner_text("body")
         assert case.revision_label in body
         assert case.business_status in body
+        # The internal hash is hidden from the primary view and remains available in the
+        # collapsed technical details (Phase 5.17 UAT UX).
+        _open_summary(page, "Technical details — revision index, digest and run id")
+        body = page.inner_text("body")
         assert case.snapshot_digest in body
         assert "Primary audit (audit 1)" in body
         assert "Diagnostic audits (audits 2 and 3)" in body

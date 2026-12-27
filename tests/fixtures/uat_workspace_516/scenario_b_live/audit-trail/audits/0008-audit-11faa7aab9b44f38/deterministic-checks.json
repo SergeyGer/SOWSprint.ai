@@ -1,0 +1,54 @@
+[
+  {
+    "added": 0,
+    "error": "",
+    "findings": [],
+    "name": "blueprint_conformance",
+    "status": "completed"
+  },
+  {
+    "added": 0,
+    "error": "",
+    "findings": [],
+    "name": "schedule_completeness",
+    "status": "completed"
+  },
+  {
+    "added": 0,
+    "claims": 38,
+    "claims_verified": 38,
+    "error": "",
+    "findings": [],
+    "grounding_formula": "compute_grounding (unchanged)",
+    "grounding_ratio": 1.0,
+    "name": "scenario_b_semantic_support",
+    "semantic_verification_version": "scenario-b-semantic-support-5.15A-1",
+    "status": "completed"
+  },
+  {
+    "added": 0,
+    "checks": [
+      "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+      "derived liability text synchronised from the same structured record: intellectual_property, executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
+      "structured B8 P1 earning conditions and final termination reconciliation",
+      "structured B9 retention periods, Severity 1 classification and precedence ranking",
+      "B10 P1 exact trigger without a separate offline demonstration and P1/P6 trigger clarity",
+      "B11 Supplier final-reconciliation deadline and dependent earlier-of refund deadline",
+      "B12 isolated synthetic SOWB-13 simulation without starting Hypercare or Warranty",
+      "no monetary service credits and no separate monthly run fee",
+      "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+      "intermediate milestone acceptance starts neither period",
+      "final payment bound to Final Acceptance without circularity",
+      "no circular dependency among milestone acceptance, Final Acceptance, Hypercare, Warranty and payment triggers",
+      "payment terms identical across Clause 4, structured fields, the SOW payment schedule and Schedule 2",
+      "deadlines defined for obligations on which payment or refund duties depend",
+      "no recurrence of previously resolved Revision 1-4 defects",
+      "Blueprint, SOW, Schedule 1-2, evidence and rendered PDF are consistent",
+      "rendered PDF contains the synchronised text and both schedules"
+    ],
+    "error": "",
+    "findings": [],
+    "name": "scenario_b_commercial_consistency",
+    "status": "completed"
+  }
+]

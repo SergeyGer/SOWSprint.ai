@@ -7,8 +7,8 @@ publication gate, not merely by disabling controls in the browser:
 Role                   What it may do
 =====================  =============================================================
 ``viewer``             View the SOW, revisions, findings, clarifications and reports.
-``reviewer``           Review findings and register the "changes requested" decision.
-``approver``           Final human Approve / Reject for the exact revision and digest.
+``reviewer``           Review findings, answer clarifications and register "changes requested".
+``approver``           Final human Approve / Reject and answer clarifications.
 ``provisioning_authorizer``  The separate explicit provisioning confirmation.
 =====================  =============================================================
 
@@ -22,6 +22,8 @@ environment and an unknown role grants nothing beyond the least-privileged Viewe
 The matrix is deliberately narrow:
 
 * a Reviewer cannot approve, even though a Reviewer can request changes;
+* only Reviewer and Approver may answer clarifications (``answer_clarifications``); a Viewer
+  remains read-only even when the clarification UI is reachable;
 * an Approver cannot confirm provisioning without also being Provisioning Authorizer;
 * a Provisioning Authorizer can confirm only after somebody has approved the exact revision;
 * recording an approval is never a side effect of viewing or reviewing.
@@ -47,12 +49,18 @@ class WorkspacePermission(str, Enum):
     APPROVE = "approve"
     REJECT = "reject"
     PROVISION = "provision"
+    ANSWER_CLARIFICATIONS = "answer_clarifications"
 
 
 ROLE_PERMISSIONS: dict[WorkspaceRole, frozenset[WorkspacePermission]] = {
     WorkspaceRole.VIEWER: frozenset({WorkspacePermission.VIEW}),
     WorkspaceRole.REVIEWER: frozenset(
-        {WorkspacePermission.VIEW, WorkspacePermission.REVIEW, WorkspacePermission.REJECT}
+        {
+            WorkspacePermission.VIEW,
+            WorkspacePermission.REVIEW,
+            WorkspacePermission.REJECT,
+            WorkspacePermission.ANSWER_CLARIFICATIONS,
+        }
     ),
     WorkspaceRole.APPROVER: frozenset(
         {
@@ -60,6 +68,7 @@ ROLE_PERMISSIONS: dict[WorkspaceRole, frozenset[WorkspacePermission]] = {
             WorkspacePermission.REVIEW,
             WorkspacePermission.APPROVE,
             WorkspacePermission.REJECT,
+            WorkspacePermission.ANSWER_CLARIFICATIONS,
         }
     ),
     WorkspaceRole.PROVISIONING_AUTHORIZER: frozenset(
@@ -168,6 +177,7 @@ def ensure_permission(role_string: str | None, permission: WorkspacePermission |
         WorkspacePermission.APPROVE: "approver",
         WorkspacePermission.REJECT: "reviewer or approver",
         WorkspacePermission.PROVISION: "provisioning_authorizer",
+        WorkspacePermission.ANSWER_CLARIFICATIONS: "reviewer or approver",
     }[needed]
     raise WorkspacePermissionError(
         f"Your signed-in account cannot {action}: the Workspace permission "

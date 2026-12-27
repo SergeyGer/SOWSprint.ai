@@ -53,11 +53,16 @@ BUSINESS_STATUS_LABELS = (
     AWAITING_PROVISIONING_CONFIRMATION,
 )
 
-#: Phase 5.17B P0.1: approval uses an explicit allow-list, not a forbidden-status list.  A
-#: revision row must be explicitly ``accepted`` (the accepted-working-revision state) before
-#: any human approval is allowed.  PAUSED, REJECTED, FAILED, INCOMPLETE, SUPERSEDED, empty,
+#: Phase 5.17B P0.1 + Phase 5.17 UAT P0-02: approval uses an explicit allow-list, never a
+#: forbidden-status list.  The only row statuses that may accompany an approval are ``accepted``
+#: (the accepted-working-revision state) and ``audited`` (an audited revision awaiting review).
+#: Either status is necessary but never sufficient: every other mandatory gate (audit execution
+#: PASS, document quality PASS, Candidate Acceptance ACCEPTED, resolved findings, no open
+#: clarifications, explicit primary/diagnostic audit binding, verified audit-trail integrity and
+#: current numbering) must also pass.  PAUSED, REJECTED, FAILED, INCOMPLETE, SUPERSEDED, empty,
 #: unknown and every other state fail closed.
-_ALLOWED_REVISION_STATUSES = frozenset({"ACCEPTED"})
+ALLOWED_REVISION_STATUSES = frozenset({"ACCEPTED", "AUDITED"})
+_ALLOWED_REVISION_STATUSES = ALLOWED_REVISION_STATUSES
 
 #: Retained for human-readable diagnostics; approval never relies on this list.
 _BLOCKED_REVISION_STATUSES = frozenset(
@@ -180,10 +185,12 @@ def evaluate_gate(state: BackendState) -> GateResult:
         ),
         GateCheck(
             "revision_status",
-            "Revision explicitly accepted",
+            "Revision accepted or audited for review",
             state.revision_status_upper in _ALLOWED_REVISION_STATUSES,
             f"Revision row status is {state.revision_status_upper or 'MISSING'}; approval "
-            "requires an explicitly accepted revision for review",
+            "requires an accepted or audited revision (allowed statuses: "
+            + ", ".join(sorted(_ALLOWED_REVISION_STATUSES))
+            + ") and every other gate must still pass",
         ),
         GateCheck(
             "audit_binding",
@@ -310,7 +317,9 @@ def backend_status_reason(state: BackendState) -> str:
     if state.revision_status_upper not in _ALLOWED_REVISION_STATUSES:
         parts.append(
             f"the saved revision row is marked {state.revision_status_upper or 'MISSING'}; "
-            "approval requires an explicitly accepted revision"
+            "approval requires an accepted or audited revision (allowed statuses: "
+            + ", ".join(sorted(_ALLOWED_REVISION_STATUSES))
+            + ")"
         )
     if not state.audit_binding_ok:
         parts.append(

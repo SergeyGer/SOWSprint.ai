@@ -1,0 +1,38 @@
+{
+  "attempt": 2,
+  "audit_execution_status": "",
+  "calibration_record": {},
+  "candidate_acceptance_status": "",
+  "checked_clauses": 17,
+  "degradation_reason": "",
+  "degraded": false,
+  "dismissed": [],
+  "document_quality_status": "",
+  "final_audit_verdict": {},
+  "findings": [
+    {
+      "category": "commercial_risk",
+      "description": "The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability.",
+      "evidence": "The intellectual_property field states: 'Liability for intellectual-property infringement sits outside the USD 480,000 cap as an excluded head, with no separate cap agreed.' SYN-LIABILITY-CAP-01-C1 and SYN-COMMERCIAL-VARIATION-01-C1 set a combined USD 960,000 cap.",
+      "location": "intellectual_property; clauses 9 and 14",
+      "remediation": "Replace the liability sentence in intellectual_property with the Clause 9 position: IP infringement is subject to the combined, non-additive USD 960,000 aggregate cap for IP, data-protection and confidentiality breaches, subject to the stated exceptions. Check that the rendered PDF and all summaries match Schedule 2.",
+      "severity": "high",
+      "target_node": "legal"
+    }
+  ],
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "",
+  "judge_grounding_estimate": null,
+  "measured_grounding": null,
+  "passed": false,
+  "publication_eligibility": "",
+  "quality_score": 0.7,
+  "raw_audit_verdict": {},
+  "raw_quality_score": null,
+  "repair_instructions": [
+    "Correct the structured intellectual_property liability sentence and verify consistency with Clauses 9 and 14, Schedule 2 and the rendered PDF."
+  ],
+  "summary": "The structured IP summary contradicts the agreed liability cap. All cited evidence IDs exist; the required template headings are present.",
+  "unsupported_citations": []
+}

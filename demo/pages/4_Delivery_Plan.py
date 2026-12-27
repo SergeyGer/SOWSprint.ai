@@ -28,7 +28,7 @@ from sowsprint.demo_data import (  # noqa: E402
 )
 
 st.set_page_config(page_title="SOWSprint.ai — Delivery plan", layout="wide")
-render_sidebar("Delivery plan")
+render_sidebar("Delivery plan (demo fixtures)")
 
 CSS = """
 <style>
