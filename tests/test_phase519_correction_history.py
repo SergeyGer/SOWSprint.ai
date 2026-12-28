@@ -143,6 +143,10 @@ def test_old_revision_8_candidate_and_audits_remain_historical() -> None:
 
 
 def test_databases_and_phase519_protected_documents_are_unchanged() -> None:
+    if not (ROOT / "data" / "runs.db").exists() or not (
+        ROOT / "data" / "clarifications.db"
+    ).exists():
+        pytest.skip("NOT RUN: local protected stores are not tracked in CI")
     baseline = _read(BASELINE)
     for relative, expected in baseline["db_sha256"].items():
         assert _sha(ROOT / relative) == expected, relative
