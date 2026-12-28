@@ -10,7 +10,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from ..provisioning import ProvisioningConfirmation, ProvisioningLedger
+from ..provisioning import (
+    ProvisioningConfirmation,
+    ProvisioningLedger,
+    has_valid_session_proof,
+)
 from ..review.clarification_workflow import ClarificationRequest, ClarificationStore
 from .audit_binding import (
     AuditBindingVerification,
@@ -23,6 +27,12 @@ from .auth_context import (
     TrustedAuthContextError,
     TrustedRoleClaimError,
 )
+from .auth_session import (
+    WorkspaceSessionIdentityMismatchError,
+    WorkspaceSessionRequiredError,
+    WorkspaceSessionStore,
+    default_session_store,
+)
 from .config import WorkspaceConfig, get_workspace_config
 from .decisions import (
     ApprovalBlockedError,
@@ -34,7 +44,8 @@ from .decisions import (
     WorkspaceDecisionLedger,
     read_provisioning_confirmation,
 )
-from .roles import WorkspacePermission, ensure_permission, parse_workspace_roles
+from .roles import WorkspacePermission, WorkspaceRole, ensure_permission, parse_workspace_roles
+from .session_proof import sign_session_proof, verify_session_proof
 from .status import (
     APPROVED,
     AWAITING_PROVISIONING_CONFIRMATION,
@@ -130,6 +141,19 @@ class WorkspaceCase:
         return binding.as_dict() if binding else {"ok": False, "errors": ["binding unavailable"]}
 
 
+@dataclass(frozen=True)
+class _AuthorizedWrite:
+    """Authoritative principal data resolved by :meth:`WorkspaceService._authorize_write`."""
+
+    actor: str
+    role: str
+    auth_method: str
+    session_id: str = ""
+    auth_source: str = ""
+    session_issued_at: float = 0.0
+    session_expires_at: float = 0.0
+
+
 class WorkspaceService:
     """Server-side review/approval rules over the configured isolated Scenario B stores."""
 
@@ -138,11 +162,13 @@ class WorkspaceService:
         config: WorkspaceConfig | None = None,
         *,
         auth_context: ServerAuthContext | None = None,
+        session_store: WorkspaceSessionStore | None = None,
     ) -> None:
         self.config = config or get_workspace_config()
         self.reader = WorkspaceReader(self.config)
         self.decisions = WorkspaceDecisionLedger(self.config.review_db)
         self._provided_auth_context = auth_context
+        self._provided_session_store = session_store
 
     # -- trusted identity -----------------------------------------------------------------
     def auth_context(self) -> ServerAuthContext:
@@ -150,6 +176,12 @@ class WorkspaceService:
         if self._provided_auth_context is not None:
             return self._provided_auth_context
         return ServerAuthContext.from_settings()
+
+    def session_store(self) -> WorkspaceSessionStore:
+        """The server-side session store that validates presented principal tokens."""
+        if self._provided_session_store is not None:
+            return self._provided_session_store
+        return default_session_store()
 
     def _synthetic_contour(self) -> bool:
         return bool(self.config.synthetic or self.config.marker)
@@ -161,16 +193,64 @@ class WorkspaceService:
         permission: WorkspacePermission,
         *,
         action: str,
-    ) -> str:
-        """Authorize a write from the trusted account store, failing closed.
+        session_token: str | None = None,
+    ) -> _AuthorizedWrite:
+        """Authorize a write from a trusted session principal, failing closed.
 
-        Returns the authoritative role string that must be recorded with the action.  A trusted
-        account store is authoritative whenever configured; a non-synthetic contour without one is
-        refused.  Only an unconfigured synthetic fixture keeps the historical explicit test-role
-        fallback (see :mod:`sowsprint.workspace.auth_context`).
+        Issue #449: the primary path is a server-issued session token presented by the UI.  The
+        token is validated against the trusted server-side account store; the recorded actor and
+        role come from that session, never from the caller's strings.  A real (non-synthetic)
+        contour has **no** fallback: a username/role pair without a live session is refused.
+
+        The historical explicit test-role fallback remains only for synthetic fixtures, so the
+        independent synthetic product tests keep working.  When a trusted account store is
+        configured for a synthetic contour the caller's claim is still checked against it.
         """
-        actor = self._require_actor(actor_id)
         context = self.auth_context()
+        token = (session_token or "").strip()
+        if token:
+            principal = self.session_store().validate(token, context)
+            supplied = (actor_id or "").strip()
+            if supplied and supplied != principal.username:
+                raise WorkspaceSessionIdentityMismatchError(
+                    f"The presented Workspace session belongs to {principal.username!r}, not "
+                    f"{supplied!r}. The session principal is authoritative; no action was recorded."
+                )
+            claimed = parse_workspace_roles(actor_role)
+            trusted = parse_workspace_roles(principal.roles)
+            forged = claimed - trusted
+            if forged:
+                raise TrustedRoleClaimError(
+                    f"The role claim for {principal.username!r} includes "
+                    + ", ".join(sorted(role.value for role in forged))
+                    + " which the server-side account does not hold. The trusted roles are: "
+                    + (", ".join(sorted(role.value for role in trusted)) or "none")
+                    + ". No action was recorded."
+                )
+            ensure_permission(principal.roles, permission, action=action)
+            return _AuthorizedWrite(
+                actor=principal.username,
+                role=principal.roles,
+                auth_method="session",
+                session_id=principal.session_id,
+                auth_source=principal.auth_source,
+                session_issued_at=principal.issued_at,
+                session_expires_at=principal.expires_at,
+            )
+        if not self._synthetic_contour():
+            if not context.configured or context.error:
+                raise TrustedAuthContextError(
+                    f"A trusted server-side authentication context is required to {action} in a "
+                    "real Workspace contour, but the configured account store is unavailable. No "
+                    "decision was recorded."
+                )
+            raise WorkspaceSessionRequiredError(
+                f"A server-issued Workspace session is required to {action} in a real Workspace "
+                "contour. Sign in through the Workspace UI; a username or role string alone is not "
+                "accepted. No decision was recorded."
+            )
+        # Documented synthetic-fixture fallback (test/diagnostic only).
+        actor = self._require_actor(actor_id)
         if context.configured:
             trusted_roles = context.roles_for(actor)
             if trusted_roles is None:
@@ -192,15 +272,87 @@ class WorkspaceService:
                     + ". No decision was recorded."
                 )
             ensure_permission(trusted_roles, permission, action=action)
-            return trusted_roles
-        if self._synthetic_contour():
-            ensure_permission(actor_role, permission, action=action)
-            return (actor_role or "").strip()
-        raise TrustedAuthContextError(
-            f"A trusted server-side authentication context is required to {action} in a real "
-            "Workspace contour, but the configured account store is unavailable. No decision was "
-            "recorded."
+            return _AuthorizedWrite(
+                actor=actor,
+                role=trusted_roles,
+                auth_method="explicit_test",
+                auth_source=context.source,
+            )
+        ensure_permission(actor_role, permission, action=action)
+        return _AuthorizedWrite(actor=actor, role=(actor_role or "").strip(), auth_method="explicit_test")
+
+    def _session_action_proof(
+        self,
+        authorized: _AuthorizedWrite,
+        *,
+        action: str,
+        run_id: str,
+        revision_number: int | None,
+        snapshot_digest: str,
+        destinations: tuple[str, ...] = (),
+    ) -> str:
+        """Create the server-verifiable proof for a session-authorised ledger row (F-4)."""
+        if authorized.auth_method != "session":
+            return ""
+        return sign_session_proof(
+            action=action,
+            run_id=run_id,
+            revision_number=revision_number,
+            snapshot_digest=snapshot_digest,
+            actor_id=authorized.actor,
+            actor_role=authorized.role,
+            session_id=authorized.session_id,
+            auth_source=authorized.auth_source,
+            issued_at=authorized.session_issued_at,
+            expires_at=authorized.session_expires_at,
+            destinations=destinations,
         )
+
+    def _approval_is_trusted(self, decision: WorkspaceDecision) -> bool:
+        """Whether an existing approval has a live, trusted, server-verifiable session proof.
+
+        Used only to decide whether a new session-bound decision may supersede an old row (F-3) and
+        to report which rows publication can trust.  It mirrors the publication checks: signed
+        proof, current trusted account, Approver role, claimed roles within trust, unexpired proof.
+        """
+        if (decision.auth_method or "") != "session" or not (decision.session_id or "").strip():
+            return False
+        if not verify_session_proof(
+            decision.session_proof,
+            action=decision.decision,
+            run_id=decision.run_id,
+            revision_number=decision.revision_number,
+            snapshot_digest=decision.snapshot_digest,
+            actor_id=decision.actor_id,
+            actor_role=decision.actor_role,
+            session_id=decision.session_id,
+            auth_source=decision.auth_source,
+        ):
+            return False
+        context = self.auth_context()
+        trusted_roles_text = context.roles_for(decision.actor_id)
+        if trusted_roles_text is None:
+            return False
+        trusted_roles = parse_workspace_roles(trusted_roles_text)
+        claimed_roles = parse_workspace_roles(decision.actor_role)
+        if claimed_roles - trusted_roles:
+            return False
+        return WorkspaceRole.APPROVER in trusted_roles
+
+    def _replaceable_decision(
+        self, decision: WorkspaceDecision | None, authorized: _AuthorizedWrite
+    ) -> bool:
+        """F-3 remediation: only a session-bound write may supersede an untrusted approval row.
+
+        A legacy/raw approval (or one whose session proof expired or whose actor no longer holds the
+        Approver role) would otherwise block publication forever because approvals are append-only.
+        Rejections and trusted approvals are never replaced.
+        """
+        if decision is None or authorized.auth_method != "session":
+            return False
+        if decision.decision != "approve":
+            return False
+        return not self._approval_is_trusted(decision)
 
     # -- read ---------------------------------------------------------------------------
     def runs(self) -> tuple[RunSummary, ...]:
@@ -216,17 +368,19 @@ class WorkspaceService:
         answer: str,
         *,
         actor_id: str,
-        actor_role: str,
+        actor_role: str = "",
         complete: bool = True,
+        session_token: str | None = None,
     ) -> ClarificationRequest:
         """Answer one clarification request after enforcing the ``answer_clarifications`` permission."""
-        actor = self._require_actor(actor_id)
-        self._authorize_write(
+        authorized = self._authorize_write(
             actor_id,
             actor_role,
             WorkspacePermission.ANSWER_CLARIFICATIONS,
             action="answer a clarification",
+            session_token=session_token,
         )
+        actor = authorized.actor
         if self.config.read_only:
             raise WorkspaceDecisionError(
                 "This Workspace copy is read-only; clarification answers cannot be saved here. "
@@ -462,21 +616,31 @@ class WorkspaceService:
         snapshot_digest: str,
         actor_id: str,
         actor_role: str = "",
+        session_token: str | None = None,
     ) -> WorkspaceCase:
-        actor = self._require_actor(actor_id)
-        trusted_role = self._authorize_write(
-            actor_id, actor_role, WorkspacePermission.APPROVE, action="approve a revision"
+        authorized = self._authorize_write(
+            actor_id,
+            actor_role,
+            WorkspacePermission.APPROVE,
+            action="approve a revision",
+            session_token=session_token,
         )
+        actor = authorized.actor
+        trusted_role = authorized.role
         case = self._require_current(
             self.case(run_id),
             run_id=run_id,
             revision_number=revision_number,
             snapshot_digest=snapshot_digest,
         )
+        supersedes: WorkspaceDecision | None = None
         if case.decision is not None:
-            raise WorkspaceDecisionError(
-                f"this revision already has a recorded decision ({case.decision.decision})"
-            )
+            if self._replaceable_decision(case.decision, authorized):
+                supersedes = case.decision
+            else:
+                raise WorkspaceDecisionError(
+                    f"this revision already has a recorded decision ({case.decision.decision})"
+                )
         if not case.latest:
             raise StaleDigestError("a superseded revision cannot be approved; review the latest one")
         if not case.gate.allowed:
@@ -520,6 +684,17 @@ class WorkspaceService:
             status_label=APPROVED,
             status_reason=reason,
             synthetic=case.synthetic,
+            auth_method=authorized.auth_method,
+            session_id=authorized.session_id,
+            auth_source=authorized.auth_source,
+            session_proof=self._session_action_proof(
+                authorized,
+                action="approve",
+                run_id=run_id,
+                revision_number=case.revision_number,
+                snapshot_digest=case.snapshot_digest,
+            ),
+            supersedes_decision_id=supersedes.decision_id if supersedes is not None else None,
         )
         updated = self.case(run_id)
         if updated is None:  # pragma: no cover - the revision cannot disappear between two reads
@@ -535,11 +710,17 @@ class WorkspaceService:
         actor_id: str,
         reason: str,
         actor_role: str = "",
+        session_token: str | None = None,
     ) -> WorkspaceCase:
-        actor = self._require_actor(actor_id)
-        trusted_role = self._authorize_write(
-            actor_id, actor_role, WorkspacePermission.REJECT, action="request changes"
+        authorized = self._authorize_write(
+            actor_id,
+            actor_role,
+            WorkspacePermission.REJECT,
+            action="request changes",
+            session_token=session_token,
         )
+        actor = authorized.actor
+        trusted_role = authorized.role
         human_reason = (reason or "").strip()
         if not human_reason:
             raise WorkspaceDecisionError("A rejection requires a reason.")
@@ -549,10 +730,14 @@ class WorkspaceService:
             revision_number=revision_number,
             snapshot_digest=snapshot_digest,
         )
+        supersedes: WorkspaceDecision | None = None
         if case.decision is not None:
-            raise WorkspaceDecisionError(
-                f"this revision already has a recorded decision ({case.decision.decision})"
-            )
+            if self._replaceable_decision(case.decision, authorized):
+                supersedes = case.decision
+            else:
+                raise WorkspaceDecisionError(
+                    f"this revision already has a recorded decision ({case.decision.decision})"
+                )
         if not case.latest:
             raise StaleDigestError("a superseded revision cannot be rejected; review the latest one")
         status_reason = final_status_reason(
@@ -573,6 +758,17 @@ class WorkspaceService:
             status_reason=status_reason,
             human_reason=human_reason,
             synthetic=case.synthetic,
+            auth_method=authorized.auth_method,
+            session_id=authorized.session_id,
+            auth_source=authorized.auth_source,
+            session_proof=self._session_action_proof(
+                authorized,
+                action="reject",
+                run_id=run_id,
+                revision_number=case.revision_number,
+                snapshot_digest=case.snapshot_digest,
+            ),
+            supersedes_decision_id=supersedes.decision_id if supersedes is not None else None,
         )
         updated = self.case(run_id)
         if updated is None:  # pragma: no cover
@@ -589,15 +785,17 @@ class WorkspaceService:
         destinations: tuple[str, ...] | list[str],
         actor_role: str = "",
         confirmed: bool = False,
+        session_token: str | None = None,
     ) -> WorkspaceCase:
         """Record the separate, explicit provisioning confirmation.  No external system is called."""
-        actor = self._require_actor(actor_id)
-        self._authorize_write(
+        authorized = self._authorize_write(
             actor_id,
             actor_role,
             WorkspacePermission.PROVISION,
             action="confirm provisioning",
+            session_token=session_token,
         )
+        actor = authorized.actor
         if not confirmed:
             raise ProvisioningConfirmationRequiredError(
                 "Provisioning requires a separate explicit confirmation; approval alone does not "
@@ -620,12 +818,30 @@ class WorkspaceService:
         cleaned = tuple(dict.fromkeys(str(item).strip() for item in destinations if str(item).strip()))
         if not cleaned:
             raise WorkspaceDecisionError("A provisioning confirmation needs at least one destination.")
-        ProvisioningLedger(self.config.provisioning_db).confirm(
+        confirmation = ProvisioningLedger(self.config.provisioning_db).confirm(
             run_id=run_id,
             revision=case.snapshot_digest,
             reviewer=actor,
             destinations=cleaned,
+            auth_method=authorized.auth_method,
+            actor_role=authorized.role,
+            session_id=authorized.session_id,
+            auth_source=authorized.auth_source,
+            session_proof=self._session_action_proof(
+                authorized,
+                action="confirm_provisioning",
+                run_id=run_id,
+                revision_number=None,
+                snapshot_digest=case.snapshot_digest,
+                destinations=cleaned,
+            ),
         )
+        if authorized.auth_method == "session" and not has_valid_session_proof(confirmation):
+            # F-3: never report success while an old untrusted row remains authoritative.
+            raise WorkspaceDecisionError(
+                "The provisioning confirmation could not be recorded as a trusted session-bound "
+                "record; an older legacy row is still present. No provisioning was authorised."
+            )
         updated = self.case(run_id)
         if updated is None:  # pragma: no cover
             raise WorkspaceDecisionError("the revision disappeared after the confirmation")

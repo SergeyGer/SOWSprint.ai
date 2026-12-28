@@ -82,6 +82,13 @@ from .scenario_b_fixtures import (
     OVERALL_REMAINING_USD,
     PARENT_AUDIT_ID,
     PHASE512_ADDITIONAL_CAP_USD,
+    PHASE519_ADDITIONAL_CAP_USD,
+    PHASE519_CRITIC_CALLS,
+    PHASE519_DIAGNOSTIC_AUDITS,
+    PHASE519_LIVE_CONFIG_VERSION,
+    PHASE519_OVERALL_REMAINING_USD,
+    PHASE519_PRIMARY_AUDITS,
+    PHASE519_PRIOR_TOTAL_SPENT_USD,
     PRIOR_TOTAL_SPENT_USD,
     REQUIRED_CONFIRMATION_ROLES,
     REVIEW_ID,
@@ -178,13 +185,26 @@ def _read_json(base: Path, name: str) -> dict[str, Any]:
 
 
 def load_source_scenario_b(root: str | Path | None = None) -> dict[str, Any]:
-    """Load the source fixtures (everything except the derived trail and approval binding)."""
+    """Load the source fixtures (everything except the derived trail and approval binding).
+
+    The offline Scenario B demonstration remains pinned to the historical Phase 5.12C feed
+    configuration (v1.5.0), which is archived when the effective live configuration advances
+    to the Phase 5.19 three-Critic permission (v1.6.0).  The live loader reads the active file
+    directly, so this offline pin can never widen a live permission.
+    """
     base = scenario_b_dir(root)
     scenario: dict[str, Any] = {"root": base}
     for key, name in _FIXTURE_FILES.items():
         if key in {"trail", "approval"}:
             continue
         scenario[key] = _read_json(base, name)
+    if (
+        (scenario["live_config"] or {}).get("live_config_version")
+        == PHASE519_LIVE_CONFIG_VERSION
+    ):
+        archived = base / "archive" / "controlled-live-config-v1.5.0.json"
+        if archived.is_file():
+            scenario["live_config"] = json.loads(archived.read_text(encoding="utf-8"))
     return scenario
 
 
@@ -682,8 +702,23 @@ def validate_live_config(
     test_plan: dict[str, Any],
     semantic_matrix: dict[str, Any],
 ) -> list[str]:
-    """Validate the separate, versioned controlled-live Scenario B configuration."""
+    """Validate the separate, versioned controlled-live Scenario B configuration.
+
+    Two versions are accepted:
+
+    * ``1.5.0`` is the historical Phase 5.12C feed configuration, kept byte-equivalent in the
+      archive and offline fixtures for reproducibility;
+    * ``1.6.0`` is the effective Phase 5.19 configuration. It carries only the owner-authorised
+      three Critic audits (one primary, two diagnostics) and explicitly disables every stale
+      Phase 5.12C generation, repair, retry and additional-audit permission.
+
+    Validation is strict for the effective version, so a config that re-introduces a stale
+    allowance or the old cap cannot be used for a paid call.
+    """
     errors: list[str] = []
+    version = str(config.get("live_config_version") or "")
+    phase519_effective = version == PHASE519_LIVE_CONFIG_VERSION
+    historical = version == LIVE_CONFIG_VERSION
     _record_error(
         errors,
         config.get("scenario_id") == SCENARIO_ID,
@@ -692,8 +727,8 @@ def validate_live_config(
     _record_error(
         errors,
         config.get("live_config_id") == LIVE_CONFIG_ID
-        and config.get("live_config_version") == LIVE_CONFIG_VERSION,
-        "live config id/version must match the versioned constants",
+        and (historical or phase519_effective),
+        "live config id/version must match a versioned Scenario B configuration",
     )
     _record_error(
         errors,
@@ -716,36 +751,115 @@ def validate_live_config(
     authorisation = config.get("live_authorisation") or {}
     _record_error(
         errors,
-        float(authorisation.get("additional_cap_usd") or 0) == PHASE512_ADDITIONAL_CAP_USD,
-        "live config must use the authorised Phase 5.12 additional cap",
-    )
-    _record_error(
-        errors,
         float(authorisation.get("approved_project_budget_usd") or 0) == APPROVED_BUDGET_USD,
         "live config must preserve the approved project budget",
     )
-    _record_error(
-        errors,
-        abs(float(authorisation.get("prior_total_spent_usd") or 0) - PRIOR_TOTAL_SPENT_USD)
-        <= 1e-6,
-        "live config prior total spend must match the recorded Phase 5.11 total",
-    )
-    _record_error(
-        errors,
-        abs(
-            float(authorisation.get("overall_remaining_usd") or 0) - OVERALL_REMAINING_USD
+    if phase519_effective:
+        _record_error(
+            errors,
+            authorisation.get("phase") == "5.19",
+            "effective live config must be the authorised Phase 5.19 configuration",
         )
-        <= 1e-6,
-        "live config overall remaining budget must be arithmetically correct",
-    )
-    _record_error(
-        errors,
-        authorisation.get("external_writes") == 0
-        and authorisation.get("dry_run_integrations") is True
-        and authorisation.get("publication") == "not_allowed"
-        and authorisation.get("provisioning") == "not_allowed",
-        "live config must keep dry-run, zero external writes, and no publication/provisioning",
-    )
+        _record_error(
+            errors,
+            float(authorisation.get("additional_cap_usd") or 0)
+            == PHASE519_ADDITIONAL_CAP_USD,
+            "effective live config must use the authorised Phase 5.19 phase cap",
+        )
+        _record_error(
+            errors,
+            abs(
+                float(authorisation.get("prior_total_spent_usd") or 0)
+                - PHASE519_PRIOR_TOTAL_SPENT_USD
+            )
+            <= 1e-6,
+            "effective live config prior total spend must match the declared Phase 5.19 total",
+        )
+        _record_error(
+            errors,
+            abs(
+                float(authorisation.get("overall_remaining_usd") or 0)
+                - PHASE519_OVERALL_REMAINING_USD
+            )
+            <= 1e-6,
+            "effective live config overall remaining budget must be arithmetically correct",
+        )
+        _record_error(
+            errors,
+            authorisation.get("critic_calls_authorised") == PHASE519_CRITIC_CALLS
+            and authorisation.get("primary_audits") == PHASE519_PRIMARY_AUDITS
+            and authorisation.get("diagnostic_audits") == PHASE519_DIAGNOSTIC_AUDITS,
+            "effective live config must authorise exactly three Critic audits (1 primary, 2 diagnostics)",
+        )
+        _record_error(
+            errors,
+            authorisation.get("legal_calls_authorised") == 0
+            and authorisation.get("full_regenerations_authorised") == 0
+            and authorisation.get("repair_cycles_authorised") == 0
+            and authorisation.get("additional_audits_authorised") == 0
+            and authorisation.get("retries_authorised") == 0
+            and authorisation.get("token_limit_increases_authorised") == 0,
+            "effective live config must disable Legal, regeneration, repair, retries and further audits",
+        )
+        _record_error(
+            errors,
+            authorisation.get("external_calls") == 0
+            and authorisation.get("external_read_calls") == 0
+            and authorisation.get("external_writes") == 0
+            and authorisation.get("dry_run_integrations") is True
+            and authorisation.get("publication") == "not_allowed"
+            and authorisation.get("provisioning") == "not_allowed",
+            "effective live config must keep dry-run, zero external calls/writes and no publication/provisioning",
+        )
+        _record_error(
+            errors,
+            authorisation.get("unused_cap_remains_in_general_budget") is True
+            and config.get("stale_phase_5_12c_permissions_excluded") is True,
+            "effective live config must return unused cap to the general budget and exclude stale permissions",
+        )
+        _record_error(
+            errors,
+            (config.get("historical_authorisations") or [])
+            and all(
+                item.get("effective") is False
+                and item.get("status") == "historical_superseded"
+                for item in config.get("historical_authorisations") or []
+            ),
+            "stale Phase 5.12C permissions must be recorded as historical and not effective",
+        )
+    else:
+        _record_error(
+            errors,
+            float(authorisation.get("additional_cap_usd") or 0)
+            == PHASE512_ADDITIONAL_CAP_USD,
+            "live config must use the authorised Phase 5.12 additional cap",
+        )
+        _record_error(
+            errors,
+            abs(
+                float(authorisation.get("prior_total_spent_usd") or 0)
+                - PRIOR_TOTAL_SPENT_USD
+            )
+            <= 1e-6,
+            "live config prior total spend must match the recorded Phase 5.11 total",
+        )
+        _record_error(
+            errors,
+            abs(
+                float(authorisation.get("overall_remaining_usd") or 0)
+                - OVERALL_REMAINING_USD
+            )
+            <= 1e-6,
+            "live config overall remaining budget must be arithmetically correct",
+        )
+        _record_error(
+            errors,
+            authorisation.get("external_writes") == 0
+            and authorisation.get("dry_run_integrations") is True
+            and authorisation.get("publication") == "not_allowed"
+            and authorisation.get("provisioning") == "not_allowed",
+            "live config must keep dry-run, zero external writes, and no publication/provisioning",
+        )
 
     expected_models = {
         "triage": ("claude-haiku-5-5", "deterministic_fixed_scope"),
@@ -871,15 +985,39 @@ def validate_live_config(
         )
 
     allowance = config.get("allowance") or {}
-    _record_error(
-        errors,
-        allowance.get("full_generations") == 1
-        and allowance.get("initial_full_audits") == 1
-        and allowance.get("targeted_repair_cycles") == 2
-        and allowance.get("additional_full_audits") == 2
-        and allowance.get("second_full_regeneration_allowed") is False,
-        "live config allowance must match the authorised Phase 5.12C limits",
-    )
+    if phase519_effective:
+        _record_error(
+            errors,
+            allowance.get("full_generations") == 0
+            and allowance.get("initial_full_audits") == 0
+            and allowance.get("targeted_repair_cycles") == 0
+            and allowance.get("additional_full_audits") == 0
+            and allowance.get("second_full_regeneration_allowed") is False
+            and allowance.get("retries_authorised") == 0
+            and allowance.get("legal_calls_authorised") == 0
+            and allowance.get("critic_audits_authorised") == PHASE519_CRITIC_CALLS
+            and allowance.get("primary_critic_audits") == PHASE519_PRIMARY_AUDITS
+            and allowance.get("diagnostic_critic_audits")
+            == PHASE519_DIAGNOSTIC_AUDITS,
+            "effective live config allowance must authorise only the three Phase 5.19 Critic audits",
+        )
+        _record_error(
+            errors,
+            allowance.get("additional_audits_after_this_phase") == 0
+            and allowance.get("full_regenerations_authorised") == 0
+            and allowance.get("token_limit_increases_authorised") == 0,
+            "effective live config must not authorise further audits, regeneration or token increases",
+        )
+    else:
+        _record_error(
+            errors,
+            allowance.get("full_generations") == 1
+            and allowance.get("initial_full_audits") == 1
+            and allowance.get("targeted_repair_cycles") == 2
+            and allowance.get("additional_full_audits") == 2
+            and allowance.get("second_full_regeneration_allowed") is False,
+            "live config allowance must match the authorised Phase 5.12C limits",
+        )
     guards = config.get("guards") or {}
     _record_error(
         errors,
@@ -2321,10 +2459,25 @@ def _add_check(
 
 
 def _validate_source_build(base: Path) -> list[str]:
+    """Check the offline source fixtures against the deterministic builder.
+
+    The offline demonstration is pinned to the historical Phase 5.12C configuration
+    (v1.5.0). When the effective live configuration has advanced to v1.6.0, the archived
+    v1.5.0 file is the source fixture that must match the builder; the live loader validates
+    the active v1.6.0 configuration separately.
+    """
     errors: list[str] = []
     expected = build_source_fixtures()
     for relative, text in expected.items():
         path = base / relative
+        if relative == "controlled-live-config.json":
+            active = _read_json(base, relative)
+            archived = base / "archive" / "controlled-live-config-v1.5.0.json"
+            if (
+                active.get("live_config_version") == PHASE519_LIVE_CONFIG_VERSION
+                and archived.is_file()
+            ):
+                path = archived
         if not path.is_file():
             errors.append(f"missing generated source fixture: {relative}")
             continue

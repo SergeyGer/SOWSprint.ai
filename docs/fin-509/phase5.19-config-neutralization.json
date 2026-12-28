@@ -1,0 +1,47 @@
+{
+  "active_config": {
+    "path": "docs/fin-509/scenario-b/controlled-live-config.json",
+    "sha256": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f"
+  },
+  "archived_config_was_preexisting": true,
+  "archived_historical_config": {
+    "path": "docs/fin-509/scenario-b/archive/controlled-live-config-v1.5.0.json",
+    "sha256": "3d4824a69679741e67a44b372f9a532ae982d3805679b00c1accfd91094b484f"
+  },
+  "effective_config_sha256": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f",
+  "effective_config_version": "1.6.0",
+  "effective_permissions": {
+    "additional_audits": 0,
+    "critic_calls": 3,
+    "diagnostic_audits": 2,
+    "external_calls": 0,
+    "external_read_calls": 0,
+    "external_writes": 0,
+    "full_regenerations": 0,
+    "legal_calls": 0,
+    "primary_audits": 1,
+    "repair_cycles": 0,
+    "retries": 0,
+    "token_limit_increases": 0
+  },
+  "excluded_stale_permissions": {
+    "additional_cap_usd_effective": null,
+    "additional_full_audits_effective": 0,
+    "full_generations_effective": 0,
+    "initial_full_audits_effective": 0,
+    "phase_5_12C_effective": false,
+    "second_full_regeneration_effective": false,
+    "targeted_repair_cycles_effective": 0
+  },
+  "generated_at_utc": "2026-12-28T08:37:44.951756+00:00",
+  "historical_config_version": "1.5.0",
+  "history_preserved": true,
+  "note": "The prior Phase 5.12C configuration is archived byte-for-byte; the active file carries only the owner-authorised Phase 5.19 three-Critic permission.",
+  "phase": "5.19",
+  "previous_config_sha256": "3d4824a69679741e67a44b372f9a532ae982d3805679b00c1accfd91094b484f",
+  "validation": {
+    "errors": [],
+    "ok": true,
+    "validator": "sowsprint.review.scenario_b.validate_live_config"
+  }
+}

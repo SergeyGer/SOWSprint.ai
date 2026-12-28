@@ -112,18 +112,35 @@ class ServerAuthContext:
                 error="the server-side account store must be a JSON array",
             )
         accounts: list[TrustedAccount] = []
+        seen: set[str] = set()
+        duplicates: list[str] = []
         for entry in payload:
             if not isinstance(entry, dict):
                 continue
             username = str(entry.get("username") or "").strip()
             if not username:
                 continue
+            if username in seen and username not in duplicates:
+                duplicates.append(username)
+            seen.add(username)
             accounts.append(
                 TrustedAccount(
                     username=username,
                     display_name=str(entry.get("display_name") or ""),
                     roles=str(entry.get("role") or ""),
                 )
+            )
+        if duplicates:
+            # F-5: fail closed on a malformed duplicate-username store instead of resolving the
+            # first role while a different parser resolves the last password entry.
+            return cls(
+                accounts=(),
+                configured=True,
+                source=source,
+                error=(
+                    "SOWSPRINT_AUTH_USERS contains duplicate username(s): "
+                    + ", ".join(sorted(duplicates))
+                ),
             )
         return cls(accounts=tuple(accounts), configured=True, source=source)
 
@@ -141,14 +158,27 @@ class ServerAuthContext:
         cls, accounts: list[tuple[str, str]] | tuple[tuple[str, str], ...], *, source: str = "test"
     ) -> ServerAuthContext:
         """Build a context explicitly (used by tests and injectable server wiring)."""
-        return cls(
-            accounts=tuple(
-                TrustedAccount(username=str(username), roles=str(roles))
-                for username, roles in accounts
-            ),
-            configured=True,
-            source=source,
-        )
+        normalized = [
+            TrustedAccount(username=str(username).strip(), roles=str(roles))
+            for username, roles in accounts
+        ]
+        seen: set[str] = set()
+        duplicates: list[str] = []
+        for account in normalized:
+            if account.username in seen and account.username not in duplicates:
+                duplicates.append(account.username)
+            seen.add(account.username)
+        if duplicates:
+            return cls(
+                accounts=(),
+                configured=True,
+                source=source,
+                error=(
+                    "the trusted account store contains duplicate username(s): "
+                    + ", ".join(sorted(duplicates))
+                ),
+            )
+        return cls(accounts=tuple(normalized), configured=True, source=source)
 
 
 __all__ = [

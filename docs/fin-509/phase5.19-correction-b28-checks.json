@@ -1,0 +1,944 @@
+{
+  "active_legacy_evidence": {
+    "check": {
+      "b1_b6_represented": false,
+      "checked_surfaces": [
+        "assumptions_and_dependencies",
+        "change_control",
+        "clause_7",
+        "compliance_notes",
+        "document_text",
+        "evidence_text",
+        "revision_numbering",
+        "schedule_2_structured_history"
+      ],
+      "expected_first_applied_revision_numbers": {
+        "B10 to B12": 5,
+        "B13 to B18": 6,
+        "B19 to B25": 7,
+        "B7 to B9": 3,
+        "CF-01 and CF-02": 8
+      },
+      "expected_first_applied_revisions": {
+        "B10 to B12": "Revision 5",
+        "B13 to B18": "Revision 6",
+        "B19 to B25": "Revision 7",
+        "B7 to B9": "Revision 3",
+        "CF-01 and CF-02": "Revision 8"
+      },
+      "finding_count": 2,
+      "finding_id": "B28",
+      "findings": [
+        {
+          "code": "WRONG_RENDERED_HISTORY",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "evidence_text uses the wrong first-applied revision",
+          "observed": 4,
+          "surface": "evidence_text"
+        },
+        {
+          "code": "WRONG_RENDERED_HISTORY",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "evidence_text uses the wrong first-applied revision",
+          "observed": 4,
+          "surface": "evidence_text"
+        }
+      ],
+      "historical_groups_represented": [],
+      "observed_claims": {
+        "B10 to B12": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 5,
+              "sentence": "B10 to B12 were first applied in Revision 5",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 5,
+              "sentence": "B10 to B12 were first applied in Revision 5",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 5,
+              "sentence": "B10 to B12 were first applied in Revision 5",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[1]": [
+            {
+              "revision": 5,
+              "structured": true
+            }
+          ]
+        },
+        "B13 to B18": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 6,
+              "sentence": "B13 to B18 were first applied in Revision 6",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 6,
+              "sentence": "B13 to B18 were first applied in Revision 6",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 6,
+              "sentence": "B13 to B18 were first applied in Revision 6",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[2]": [
+            {
+              "revision": 6,
+              "structured": true
+            }
+          ]
+        },
+        "B19 to B25": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 7,
+              "sentence": "B19 to B25 are first applied in Revision 7",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 7,
+              "sentence": "B19 to B25 are first applied in Revision 7",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 7,
+              "sentence": "B19 to B25 are first applied in Revision 7",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[3]": [
+            {
+              "revision": 7,
+              "structured": true
+            }
+          ]
+        },
+        "B7 to B9": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 3,
+              "sentence": "B7 to B9 were first applied in Revision 3",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 3,
+              "sentence": "B7 to B9 were first applied in Revision 3",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 3,
+              "sentence": "B7 to B9 were first applied in Revision 3",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[0]": [
+            {
+              "revision": 3,
+              "structured": true
+            }
+          ]
+        },
+        "CF-01 and CF-02": {
+          "/assumptions_and_dependencies[27]": [
+            {
+              "revision": 8,
+              "sentence": "CF-01 and CF-02 were first applied in Revision 8",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 8,
+              "sentence": "CF-01 and CF-02 were first applied in Revision 8",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 8,
+              "sentence": "CF-01 and CF-02 were first applied in Revision 8",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[4]": [
+            {
+              "revision": 8,
+              "structured": true
+            }
+          ]
+        }
+      },
+      "ok": false,
+      "structured_history": {
+        "B10 to B12": 5,
+        "B13 to B18": 6,
+        "B19 to B25": 7,
+        "B7 to B9": 3,
+        "CF-01 and CF-02": 8
+      }
+    },
+    "passes": false,
+    "sha256": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6"
+  },
+  "authority": {
+    "B10_B12": "Phase 5.15 -> Revision 5",
+    "B13_B18": "Phase 5.16 -> Revision 6",
+    "B19_B25": "Phase 5.17 -> Revision 7",
+    "B7_B9": "Phase 5.13 -> Revision 3",
+    "CF_01_CF_02": "Phase 5.18 -> Revision 8",
+    "numbering": "user-facing 1-based revision numbers; legacy revision field is the 0-based index"
+  },
+  "b1_b6_note": "B1-B6 are not represented in the Revision 8 candidate or Schedule 2 history.",
+  "b1_b6_represented": false,
+  "corrected_candidate": {
+    "check": {
+      "b1_b6_represented": false,
+      "checked_surfaces": [
+        "assumptions_and_dependencies",
+        "change_control",
+        "clause_7",
+        "compliance_notes",
+        "document_text",
+        "evidence_text",
+        "pdf_text",
+        "revision_numbering",
+        "schedule_2_structured_history",
+        "word_text"
+      ],
+      "expected_first_applied_revision_numbers": {
+        "B10 to B12": 5,
+        "B13 to B18": 6,
+        "B19 to B25": 7,
+        "B7 to B9": 3,
+        "CF-01 and CF-02": 8
+      },
+      "expected_first_applied_revisions": {
+        "B10 to B12": "Revision 5",
+        "B13 to B18": "Revision 6",
+        "B19 to B25": "Revision 7",
+        "B7 to B9": "Revision 3",
+        "CF-01 and CF-02": "Revision 8"
+      },
+      "finding_count": 0,
+      "finding_id": "B28",
+      "findings": [],
+      "historical_groups_represented": [],
+      "observed_claims": {
+        "B10 to B12": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 5,
+              "sentence": "B10 to B12 were first applied in Revision 5",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 5,
+              "sentence": "B10 to B12 were first applied in Revision 5",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 5,
+              "sentence": "B10 to B12 were first applied in Revision 5",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[1]": [
+            {
+              "revision": 5,
+              "structured": true
+            }
+          ]
+        },
+        "B13 to B18": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 6,
+              "sentence": "B13 to B18 were first applied in Revision 6",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 6,
+              "sentence": "B13 to B18 were first applied in Revision 6",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 6,
+              "sentence": "B13 to B18 were first applied in Revision 6",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[2]": [
+            {
+              "revision": 6,
+              "structured": true
+            }
+          ]
+        },
+        "B19 to B25": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 7,
+              "sentence": "B19 to B25 are first applied in Revision 7",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 7,
+              "sentence": "B19 to B25 are first applied in Revision 7",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 7,
+              "sentence": "B19 to B25 are first applied in Revision 7",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[3]": [
+            {
+              "revision": 7,
+              "structured": true
+            }
+          ]
+        },
+        "B7 to B9": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 3,
+              "sentence": "B7 to B9 were first applied in Revision 3",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 3,
+              "sentence": "B7 to B9 were first applied in Revision 3",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 3,
+              "sentence": "B7 to B9 were first applied in Revision 3",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[0]": [
+            {
+              "revision": 3,
+              "structured": true
+            }
+          ]
+        },
+        "CF-01 and CF-02": {
+          "/assumptions_and_dependencies[27]": [
+            {
+              "revision": 8,
+              "sentence": "CF-01 and CF-02 were first applied in Revision 8",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 8,
+              "sentence": "CF-01 and CF-02 were first applied in Revision 8",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 8,
+              "sentence": "CF-01 and CF-02 were first applied in Revision 8",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[4]": [
+            {
+              "revision": 8,
+              "structured": true
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "structured_history": {
+        "B10 to B12": 5,
+        "B13 to B18": 6,
+        "B19 to B25": 7,
+        "B7 to B9": 3,
+        "CF-01 and CF-02": 8
+      }
+    },
+    "document_binding": {
+      "document_sha256": "c64efa0b59f360b724bc4b8acaf1d2b1e926a024cf38a02c099369dcd5f71023",
+      "path": "docs/fin-509/phase5.19-correction-revision-8-candidate.json"
+    },
+    "passes": true
+  },
+  "corrected_evidence": {
+    "check": {
+      "b1_b6_represented": false,
+      "checked_surfaces": [
+        "assumptions_and_dependencies",
+        "change_control",
+        "clause_7",
+        "compliance_notes",
+        "document_text",
+        "evidence_text",
+        "revision_numbering",
+        "schedule_2_structured_history"
+      ],
+      "expected_first_applied_revision_numbers": {
+        "B10 to B12": 5,
+        "B13 to B18": 6,
+        "B19 to B25": 7,
+        "B7 to B9": 3,
+        "CF-01 and CF-02": 8
+      },
+      "expected_first_applied_revisions": {
+        "B10 to B12": "Revision 5",
+        "B13 to B18": "Revision 6",
+        "B19 to B25": "Revision 7",
+        "B7 to B9": "Revision 3",
+        "CF-01 and CF-02": "Revision 8"
+      },
+      "finding_count": 0,
+      "finding_id": "B28",
+      "findings": [],
+      "historical_groups_represented": [],
+      "observed_claims": {
+        "B10 to B12": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 5,
+              "sentence": "B10 to B12 were first applied in Revision 5",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 5,
+              "sentence": "B10 to B12 were first applied in Revision 5",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 5,
+              "sentence": "B10 to B12 were first applied in Revision 5",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[1]": [
+            {
+              "revision": 5,
+              "structured": true
+            }
+          ]
+        },
+        "B13 to B18": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 6,
+              "sentence": "B13 to B18 were first applied in Revision 6",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 6,
+              "sentence": "B13 to B18 were first applied in Revision 6",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 6,
+              "sentence": "B13 to B18 were first applied in Revision 6",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[2]": [
+            {
+              "revision": 6,
+              "structured": true
+            }
+          ]
+        },
+        "B19 to B25": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 7,
+              "sentence": "B19 to B25 are first applied in Revision 7",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 7,
+              "sentence": "B19 to B25 are first applied in Revision 7",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 7,
+              "sentence": "B19 to B25 are first applied in Revision 7",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[3]": [
+            {
+              "revision": 7,
+              "structured": true
+            }
+          ]
+        },
+        "B7 to B9": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 3,
+              "sentence": "B7 to B9 were first applied in Revision 3",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 3,
+              "sentence": "B7 to B9 were first applied in Revision 3",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 3,
+              "sentence": "B7 to B9 were first applied in Revision 3",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[0]": [
+            {
+              "revision": 3,
+              "structured": true
+            }
+          ]
+        },
+        "CF-01 and CF-02": {
+          "/assumptions_and_dependencies[27]": [
+            {
+              "revision": 8,
+              "sentence": "CF-01 and CF-02 were first applied in Revision 8",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 8,
+              "sentence": "CF-01 and CF-02 were first applied in Revision 8",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 8,
+              "sentence": "CF-01 and CF-02 were first applied in Revision 8",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[4]": [
+            {
+              "revision": 8,
+              "structured": true
+            }
+          ]
+        }
+      },
+      "ok": true,
+      "structured_history": {
+        "B10 to B12": 5,
+        "B13 to B18": 6,
+        "B19 to B25": 7,
+        "B7 to B9": 3,
+        "CF-01 and CF-02": 8
+      }
+    },
+    "passes": true,
+    "path": "docs/fin-509/phase5.19-correction-evidence.txt",
+    "sha256": "8cbfea70c46fea7a735914426f8a95f82dc3276fdf14a9a2933f66c6ff368a13"
+  },
+  "finding_id": "B28",
+  "generated_at_utc": "2026-12-28T10:00:00Z",
+  "history_table": [
+    {
+      "authority": "Phase 5.13 report / B7-B9 owner decisions",
+      "decision_group": "B7 to B9",
+      "first_applied_revision": "Revision 3",
+      "first_applied_revision_number": 3,
+      "persists": "Revision 8 and every later revision"
+    },
+    {
+      "authority": "Phase 5.15 report / B10-B12 owner decisions; historical B22/Rev7 text had the 0-based Revision 4 error",
+      "decision_group": "B10 to B12",
+      "first_applied_revision": "Revision 5",
+      "first_applied_revision_number": 5,
+      "persists": "Revision 8 and every later revision"
+    },
+    {
+      "authority": "Phase 5.16 report / B13-B18 owner decisions",
+      "decision_group": "B13 to B18",
+      "first_applied_revision": "Revision 6",
+      "first_applied_revision_number": 6,
+      "persists": "Revision 8 and every later revision"
+    },
+    {
+      "authority": "Phase 5.17 report / B19-B25 owner decisions",
+      "decision_group": "B19 to B25",
+      "first_applied_revision": "Revision 7",
+      "first_applied_revision_number": 7,
+      "persists": "Revision 8 and every later revision"
+    },
+    {
+      "authority": "Phase 5.18 report / CF-01 and CF-02 owner decisions",
+      "decision_group": "CF-01 and CF-02",
+      "first_applied_revision": "Revision 8",
+      "first_applied_revision_number": 8,
+      "persists": "Revision 8 and every later revision"
+    }
+  ],
+  "negative_control": {
+    "corrected_revision8_passes": true,
+    "description": "The historical Revision 8 candidate must fail B28 because B10-B12 are stated as Revision 4.",
+    "old_rev8_fails": true,
+    "stale_active_evidence_fails": true
+  },
+  "old_rev8": {
+    "check": {
+      "b1_b6_represented": false,
+      "checked_surfaces": [
+        "assumptions_and_dependencies",
+        "change_control",
+        "clause_7",
+        "compliance_notes",
+        "document_text",
+        "evidence_text",
+        "pdf_text",
+        "revision_numbering",
+        "schedule_2_structured_history",
+        "word_text"
+      ],
+      "expected_first_applied_revision_numbers": {
+        "B10 to B12": 5,
+        "B13 to B18": 6,
+        "B19 to B25": 7,
+        "B7 to B9": 3,
+        "CF-01 and CF-02": 8
+      },
+      "expected_first_applied_revisions": {
+        "B10 to B12": "Revision 5",
+        "B13 to B18": "Revision 6",
+        "B19 to B25": "Revision 7",
+        "B7 to B9": "Revision 3",
+        "CF-01 and CF-02": "Revision 8"
+      },
+      "finding_count": 12,
+      "finding_id": "B28",
+      "findings": [
+        {
+          "code": "WRONG_FIRST_APPLIED_REVISION",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "document text uses the wrong user-facing first-applied revision",
+          "observed": 4,
+          "surface": "/assumptions_and_dependencies[17]"
+        },
+        {
+          "code": "WRONG_FIRST_APPLIED_REVISION",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "document text uses the wrong user-facing first-applied revision",
+          "observed": 4,
+          "surface": "/change_control"
+        },
+        {
+          "code": "WRONG_FIRST_APPLIED_REVISION",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "document text uses the wrong user-facing first-applied revision",
+          "observed": 4,
+          "surface": "/clauses[6]/body"
+        },
+        {
+          "code": "WRONG_FIRST_APPLIED_REVISION",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "structured history uses the wrong user-facing revision",
+          "observed": 4,
+          "surface": "/document/schedules[1]/revision_traceability/decision_application_history[1]"
+        },
+        {
+          "code": "WRONG_RENDERED_HISTORY",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "evidence_text uses the wrong first-applied revision",
+          "observed": 4,
+          "surface": "evidence_text"
+        },
+        {
+          "code": "WRONG_RENDERED_HISTORY",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "evidence_text uses the wrong first-applied revision",
+          "observed": 4,
+          "surface": "evidence_text"
+        },
+        {
+          "code": "WRONG_RENDERED_HISTORY",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "pdf_text uses the wrong first-applied revision",
+          "observed": 4,
+          "surface": "pdf_text"
+        },
+        {
+          "code": "WRONG_RENDERED_HISTORY",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "pdf_text uses the wrong first-applied revision",
+          "observed": 4,
+          "surface": "pdf_text"
+        },
+        {
+          "code": "WRONG_RENDERED_HISTORY",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "pdf_text uses the wrong first-applied revision",
+          "observed": 4,
+          "surface": "pdf_text"
+        },
+        {
+          "code": "WRONG_RENDERED_HISTORY",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "word_text uses the wrong first-applied revision",
+          "observed": 4,
+          "surface": "word_text"
+        },
+        {
+          "code": "WRONG_RENDERED_HISTORY",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "word_text uses the wrong first-applied revision",
+          "observed": 4,
+          "surface": "word_text"
+        },
+        {
+          "code": "WRONG_RENDERED_HISTORY",
+          "expected": 5,
+          "group": "B10 to B12",
+          "message": "word_text uses the wrong first-applied revision",
+          "observed": 4,
+          "surface": "word_text"
+        }
+      ],
+      "historical_groups_represented": [],
+      "observed_claims": {
+        "B10 to B12": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 4,
+              "sentence": "B10 to B12 were first applied in Revision 4",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 4,
+              "sentence": "B10 to B12 were first applied in Revision 4",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 4,
+              "sentence": "B10 to B12 were first applied in Revision 4",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[1]": [
+            {
+              "revision": 4,
+              "structured": true
+            }
+          ]
+        },
+        "B13 to B18": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 6,
+              "sentence": "B13 to B18 were first applied in Revision 6",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 6,
+              "sentence": "B13 to B18 were first applied in Revision 6",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 6,
+              "sentence": "B13 to B18 were first applied in Revision 6",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[2]": [
+            {
+              "revision": 6,
+              "structured": true
+            }
+          ]
+        },
+        "B19 to B25": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 7,
+              "sentence": "B19 to B25 are first applied in Revision 7",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 7,
+              "sentence": "B19 to B25 are first applied in Revision 7",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 7,
+              "sentence": "B19 to B25 are first applied in Revision 7",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[3]": [
+            {
+              "revision": 7,
+              "structured": true
+            }
+          ]
+        },
+        "B7 to B9": {
+          "/assumptions_and_dependencies[17]": [
+            {
+              "revision": 3,
+              "sentence": "B7 to B9 were first applied in Revision 3",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 3,
+              "sentence": "B7 to B9 were first applied in Revision 3",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 3,
+              "sentence": "B7 to B9 were first applied in Revision 3",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[0]": [
+            {
+              "revision": 3,
+              "structured": true
+            }
+          ]
+        },
+        "CF-01 and CF-02": {
+          "/assumptions_and_dependencies[27]": [
+            {
+              "revision": 8,
+              "sentence": "CF-01 and CF-02 were first applied in Revision 8",
+              "structured": false
+            }
+          ],
+          "/change_control": [
+            {
+              "revision": 8,
+              "sentence": "CF-01 and CF-02 were first applied in Revision 8",
+              "structured": false
+            }
+          ],
+          "/clauses[6]/body": [
+            {
+              "revision": 8,
+              "sentence": "CF-01 and CF-02 were first applied in Revision 8",
+              "structured": false
+            }
+          ],
+          "/document/schedules[1]/revision_traceability/decision_application_history[4]": [
+            {
+              "revision": 8,
+              "structured": true
+            }
+          ]
+        }
+      },
+      "ok": false,
+      "structured_history": {
+        "B10 to B12": 4,
+        "B13 to B18": 6,
+        "B19 to B25": 7,
+        "B7 to B9": 3,
+        "CF-01 and CF-02": 8
+      }
+    },
+    "document_binding": {
+      "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+      "file_sha256": "67fd8e03aa90a3e1e3955074ef8c67b4c5de0d5fb0ccf323cf9845772fec8fa2",
+      "path": "docs/fin-509/phase5.18-revision-8-candidate.json"
+    },
+    "passes": false
+  },
+  "phase": "5.19-correction"
+}

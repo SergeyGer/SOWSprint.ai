@@ -1,0 +1,142 @@
+{
+  "all_three_audits_pass": false,
+  "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+  "categories": {
+    "owner_decisions_required": [
+      {
+        "decision_id": "OD-1",
+        "question": "Authorise (or decline) a new versioned Revision 9 / targeted repair phase for the preserved Revision 8 findings. Phase 5.19 authorises no further paid call, repair or regeneration.",
+        "related_finding_ids": [
+          "REV8-FINDING-01",
+          "REV8-FINDING-02"
+        ]
+      },
+      {
+        "decision_id": "OD-2",
+        "question": "Decide whether the protected P1-P6 payment-trigger wording may be varied by a synthetic owner variation so Clause 4.4 and Schedule 2 expressly preserve the Clause 15 termination reconciliation.",
+        "related_finding_ids": [
+          "REV8-FINDING-01"
+        ]
+      },
+      {
+        "decision_id": "OD-3",
+        "question": "Decide whether Clause 15.1 should state the event that starts the 30-day cure period (for example receipt of a written breach notice).",
+        "related_finding_ids": [
+          "REV8-FINDING-02"
+        ]
+      },
+      {
+        "decision_id": "OD-4",
+        "open_clarification_ids": [
+          "clar-44a952d9f2e239bf",
+          "clar-794216999d1297a9"
+        ],
+        "question": "Decide how the two local open clarification requests created by the audit findings should be answered or dispositioned. Phase 5.19 does not authorise customer contact.",
+        "related_finding_ids": []
+      }
+    ],
+    "possible_false_positives": [],
+    "real_document_defects": [
+      {
+        "basis": "reported by 2 audit(s); the quoted wording and referenced clauses are unchanged from Revision 7, so this is pre-existing wording newly detected rather than a Revision 8 regression",
+        "classification": "newly detected existing",
+        "descriptions": [
+          "The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing.",
+          "The payment rule says only the six scheduled triggers release payment, but termination reconciliation permits an invoice for accepted story points in a milestone that has not reached its scheduled acceptance trigger. A party could dispute whether that termination invoice is payable."
+        ],
+        "finding_id": "REV8-FINDING-01",
+        "issue_family": "payment_trigger_termination_reconciliation",
+        "locations": [
+          "4, 15 and Schedule 2",
+          "4, 15, Schedule 2"
+        ],
+        "parent_text_evidence": {
+          "basis": "all quoted wording also appears in the saved Revision 7 text and the referenced clauses are unchanged between Revision 7 and Revision 8",
+          "parent_text_verified": true,
+          "quoted_phrases": [
+            "no other trigger releases payment"
+          ],
+          "quotes_present_in_candidate": true,
+          "quotes_present_in_parent": true,
+          "referenced_clauses": [
+            "15",
+            "4"
+          ],
+          "referenced_clauses_unchanged": true
+        },
+        "severity": [
+          "high",
+          "medium"
+        ],
+        "sources": [
+          {
+            "audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+            "audit_ordinal": 1,
+            "audit_role": "primary"
+          },
+          {
+            "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+            "audit_ordinal": 2,
+            "audit_role": "diagnostic"
+          }
+        ]
+      },
+      {
+        "basis": "reported by 1 audit(s); the quoted wording and referenced clauses are unchanged from Revision 7, so this is pre-existing wording newly detected rather than a Revision 8 regression",
+        "classification": "newly detected existing",
+        "descriptions": [
+          "The material-breach termination clause specifies a 30-day cure period but does not identify the event starting it. The parties could disagree about whether the period expired before termination."
+        ],
+        "finding_id": "REV8-FINDING-02",
+        "issue_family": "termination_cure_period",
+        "locations": [
+          "15"
+        ],
+        "parent_text_evidence": {
+          "basis": "all quoted wording also appears in the saved Revision 7 text and the referenced clauses are unchanged between Revision 7 and Revision 8",
+          "parent_text_verified": true,
+          "quoted_phrases": [
+            "by written notice after a 30-day cure period"
+          ],
+          "quotes_present_in_candidate": true,
+          "quotes_present_in_parent": true,
+          "referenced_clauses": [
+            "15"
+          ],
+          "referenced_clauses_unchanged": true
+        },
+        "severity": [
+          "medium"
+        ],
+        "sources": [
+          {
+            "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+            "audit_ordinal": 2,
+            "audit_role": "diagnostic"
+          }
+        ]
+      }
+    ]
+  },
+  "counts": {
+    "owner_decisions_required": 4,
+    "possible_false_positives": 0,
+    "real_document_defects": 2
+  },
+  "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+  "notes": [
+    "This is an owner-facing analysis of the preserved audit results, not a re-audit.",
+    "Deterministic checks (blueprint, schedule, semantic support, grounding, PDF, commercial consistency, CF-01/CF-02) were green on the frozen Revision 8.",
+    "Findings whose quoted wording and referenced clauses are unchanged from Revision 7 are classified as pre-existing wording newly detected, not as Revision 8 regressions.",
+    "A finding classified as a possible false positive is only one with no deterministic corroboration and no second independent source; it is not dismissed.",
+    "Owner-decision questions are listed separately and do not alter any audit verdict or Candidate Acceptance result.",
+    "No finding was suppressed, repaired, retried or re-audited."
+  ],
+  "open_clarification_ids": [
+    "clar-44a952d9f2e239bf",
+    "clar-794216999d1297a9"
+  ],
+  "phase": "5.19",
+  "revision": 8,
+  "revision_status": "rejected"
+}

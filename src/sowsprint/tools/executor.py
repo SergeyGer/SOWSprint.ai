@@ -109,8 +109,16 @@ class ToolExecutor:
         dry_run: bool = True,
         run_id: str = "",
         store: Any | None = None,
+        workspace_config: Any | None = None,
+        auth_context: Any | None = None,
     ) -> None:
         self.registry = registry
+        #: Optional explicit Workspace store configuration for the Issue #449 live-provisioning
+        #: boundary.  When omitted, the process environment (``SOWSPRINT_WORKSPACE_*``) is used.
+        self.workspace_config = workspace_config
+        #: Optional trusted server-side account context for the same boundary; the default resolves
+        #: ``SOWSPRINT_AUTH_USERS`` through the process settings.
+        self.auth_context = auth_context
         #: R3: the journal keys every operation by run. A default keeps standalone use possible
         #: without pretending the keys are meaningful across runs.
         self.run_id = run_id or "run-standalone"
@@ -154,12 +162,12 @@ class ToolExecutor:
             if not resolved.allowed:
                 log.warning(
                     "tools.publication_blocked",
-                    code=getattr(resolved.code, "value", None),
+                    code=getattr(resolved.code, "value", resolved.code),
                     reason=resolved.reason,
                 )
                 blocked = IntegrationReport()
                 blocked.refused_reason = resolved.reason
-                blocked.refused_code = getattr(resolved.code, "value", None)
+                blocked.refused_code = getattr(resolved.code, "value", resolved.code)
                 return blocked
 
             # #298: an approved revision may be published, but writing to external systems needs a second,
@@ -168,24 +176,86 @@ class ToolExecutor:
 
             from ..provisioning import ProvisioningLedger
 
-            confirmed = False
+            effective_run = run_id or self.run_id
+            # Issue #449 remediation (F-1): for a Workspace-managed run the raw ProvisioningLedger
+            # row is not enough.  The live boundary consumes the trusted Workspace publication gate:
+            # current revision/digest, session-bound + server-verifiable approval and provisioning
+            # proofs, trusted roles and the full audit-trail integrity check.
             try:
-                ledger = ProvisioningLedger(
-                    os.environ.get("SOWSPRINT_PROVISIONING_DB", "data/provisioning.db")
+                from ..workspace.live_boundary import (
+                    evaluate_workspace_live_gate,
+                    workspace_run_managed,
                 )
-                effective_run = run_id or self.run_id
-                confirmed = bool(effective_run and revision and ledger.confirmed(effective_run, revision))
-            except Exception as exc:  # unreadable ledger -> not confirmed
-                log.warning("tools.provisioning_confirmation_unavailable", error=str(exc))
-            if not confirmed:
-                log.warning("tools.provisioning_not_confirmed", run_id=effective_run, revision=revision)
+
+                managed, workspace_error = workspace_run_managed(effective_run, self.workspace_config)
+                if workspace_error:
+                    log.warning(
+                        "tools.workspace_live_gate_unavailable",
+                        run_id=effective_run,
+                        error=workspace_error,
+                    )
+                    blocked = IntegrationReport()
+                    blocked.refused_reason = (
+                        "The Workspace store that manages this run could not be verified: "
+                        + workspace_error
+                    )
+                    blocked.refused_code = "workspace_store_unreadable"
+                    return blocked
+            except Exception as exc:  # a missing/broken gate is never an authorisation
+                log.warning("tools.workspace_live_gate_unavailable", run_id=effective_run, error=str(exc))
                 blocked = IntegrationReport()
                 blocked.refused_reason = (
-                    "Provisioning needs an explicit confirmation for this exact revision; approval alone does not "
-                    "authorise writing to external systems."
+                    "The trusted Workspace live-provisioning gate is unavailable; no external "
+                    "system was called."
                 )
-                blocked.refused_code = "provisioning_not_confirmed"
+                blocked.refused_code = "workspace_gate_unavailable"
                 return blocked
+
+            if managed:
+                gate = evaluate_workspace_live_gate(
+                    effective_run,
+                    revision=revision,
+                    require_provisioning=True,
+                    config=self.workspace_config,
+                    auth_context=self.auth_context,
+                )
+                if not gate.allowed:
+                    log.warning(
+                        "tools.workspace_provisioning_blocked",
+                        run_id=effective_run,
+                        revision=revision,
+                        code=gate.code,
+                        reason=gate.reason,
+                    )
+                    blocked = IntegrationReport()
+                    blocked.refused_reason = (
+                        "Workspace-managed live provisioning requires the trusted publication gate "
+                        f"({gate.code}): {gate.reason} No external system was called."
+                    )
+                    blocked.refused_code = gate.code
+                    return blocked
+            else:
+                confirmed = False
+                try:
+                    ledger = ProvisioningLedger(
+                        os.environ.get("SOWSPRINT_PROVISIONING_DB", "data/provisioning.db")
+                    )
+                    confirmed = bool(
+                        effective_run and revision and ledger.confirmed(effective_run, revision)
+                    )
+                except Exception as exc:  # unreadable ledger -> not confirmed
+                    log.warning("tools.provisioning_confirmation_unavailable", error=str(exc))
+                if not confirmed:
+                    log.warning(
+                        "tools.provisioning_not_confirmed", run_id=effective_run, revision=revision
+                    )
+                    blocked = IntegrationReport()
+                    blocked.refused_reason = (
+                        "Provisioning needs an explicit confirmation for this exact revision; approval alone does not "
+                        "authorise writing to external systems."
+                    )
+                    blocked.refused_code = "provisioning_not_confirmed"
+                    return blocked
 
         report = IntegrationReport()
         journal = Journal(run_id or self.run_id, store=self.store)

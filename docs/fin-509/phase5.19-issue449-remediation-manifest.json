@@ -1,0 +1,2247 @@
+{
+ "all_unchanged": true,
+ "baseline_note": "'before' was captured at the start of this remediation workstream (after the Phase 5.19 implementation), 'after' at its end; no commit was made and no protected file was modified.",
+ "data_workspace_5_16d": {
+  "changed_count": 0,
+  "file_count": 553,
+  "files": {
+   "data/workspace-5.16d/local-auth-credentials.json": {
+    "after": "e807054590ef4699a2ed0838253de31bb76eb06501df04561332b3045f726619",
+    "before": "e807054590ef4699a2ed0838253de31bb76eb06501df04561332b3045f726619"
+   },
+   "data/workspace-5.16d/local-auth-users.json": {
+    "after": "7dca44e519495b8ad0a57f6333e5acc845fd8c413481947b68d9b044f828728a",
+    "before": "7dca44e519495b8ad0a57f6333e5acc845fd8c413481947b68d9b044f828728a"
+   },
+   "data/workspace-5.16d/real/REAL_SCENARIO_B_REVIEW_CONTOUR": {
+    "after": "8335baab36beb0a543580c47346f2a8d7a6cb4bf9b826a86e28525859f77f0f3",
+    "before": "8335baab36beb0a543580c47346f2a8d7a6cb4bf9b826a86e28525859f77f0f3"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0001-audit-18f09d8a59c1638e/blueprint.json": {
+    "after": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+    "before": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0001-audit-18f09d8a59c1638e/calibration.json": {
+    "after": "804637730b060b131079f824d71c24134155a6ca8b58a5d568a1b8fb7a60d2d5",
+    "before": "804637730b060b131079f824d71c24134155a6ca8b58a5d568a1b8fb7a60d2d5"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0001-audit-18f09d8a59c1638e/critic-request.json": {
+    "after": "d9407836b78bcf8a64a4041cf8d6995644ad6d4aa76d5932fa62f82437ab3b02",
+    "before": "d9407836b78bcf8a64a4041cf8d6995644ad6d4aa76d5932fa62f82437ab3b02"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0001-audit-18f09d8a59c1638e/deterministic-checks.json": {
+    "after": "7282ed8ad669061f35b4aa0a5b50f8d884229d028a431c138dfc65c52ea3b370",
+    "before": "7282ed8ad669061f35b4aa0a5b50f8d884229d028a431c138dfc65c52ea3b370"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0001-audit-18f09d8a59c1638e/evidence-block.txt": {
+    "after": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e",
+    "before": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0001-audit-18f09d8a59c1638e/final-verdict.json": {
+    "after": "673818674a06d2508251cd40f88da4467f5d4a470d35e00de1ade08e44b13d3c",
+    "before": "673818674a06d2508251cd40f88da4467f5d4a470d35e00de1ade08e44b13d3c"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0001-audit-18f09d8a59c1638e/input-document.json": {
+    "after": "ca651dc1b2179ad4c215b6f0d3cbea6bd62d585b8e17366ff5940ecc7a3bdf99",
+    "before": "ca651dc1b2179ad4c215b6f0d3cbea6bd62d585b8e17366ff5940ecc7a3bdf99"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0001-audit-18f09d8a59c1638e/parsed-response.json": {
+    "after": "f9a1ceb938032dd186507a66932f5c100c3699824564187dad867e61ff6ed67b",
+    "before": "f9a1ceb938032dd186507a66932f5c100c3699824564187dad867e61ff6ed67b"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0001-audit-18f09d8a59c1638e/provenance.json": {
+    "after": "7b5dfb1d249ee1571f941302b286ff8a95069cfa71d8461d4d1f9095e027f783",
+    "before": "7b5dfb1d249ee1571f941302b286ff8a95069cfa71d8461d4d1f9095e027f783"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0001-audit-18f09d8a59c1638e/raw-response.txt": {
+    "after": "764114313235aaf24a8d23995075afcec3de24bb1e140a3a1eae551510b76f95",
+    "before": "764114313235aaf24a8d23995075afcec3de24bb1e140a3a1eae551510b76f95"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0001-audit-18f09d8a59c1638e/template-rules.json": {
+    "after": "2c39a023ba9d85274bda420a4ea47623ef798d9e973ae8f06d5fba44897706c4",
+    "before": "2c39a023ba9d85274bda420a4ea47623ef798d9e973ae8f06d5fba44897706c4"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0002-audit-d08d8040e4a26621/blueprint.json": {
+    "after": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+    "before": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0002-audit-d08d8040e4a26621/calibration.json": {
+    "after": "8abe4f625bdec807b1bab0a278a69ce4c638af4bf6c201430008f6e28a76e0cc",
+    "before": "8abe4f625bdec807b1bab0a278a69ce4c638af4bf6c201430008f6e28a76e0cc"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0002-audit-d08d8040e4a26621/critic-request.json": {
+    "after": "398922f5807c2f3b022ccd1b3555c94ada4b7a9a98c4694a2ef6c902542260d7",
+    "before": "398922f5807c2f3b022ccd1b3555c94ada4b7a9a98c4694a2ef6c902542260d7"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0002-audit-d08d8040e4a26621/deterministic-checks.json": {
+    "after": "6775f6fc594f39bfab90ccd5a3c253081a84a281e5459204ee966d285f885435",
+    "before": "6775f6fc594f39bfab90ccd5a3c253081a84a281e5459204ee966d285f885435"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0002-audit-d08d8040e4a26621/evidence-block.txt": {
+    "after": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e",
+    "before": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0002-audit-d08d8040e4a26621/final-verdict.json": {
+    "after": "44c28e2eb4d5f1cb4ec1ea771a8b0a3db434bc9cd9bb739f9909e3c188fa2e4b",
+    "before": "44c28e2eb4d5f1cb4ec1ea771a8b0a3db434bc9cd9bb739f9909e3c188fa2e4b"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0002-audit-d08d8040e4a26621/input-document.json": {
+    "after": "28d9204bc6b6aaede75c6fc736dfa33024052a1e1d2161dcf5520bd82f26470f",
+    "before": "28d9204bc6b6aaede75c6fc736dfa33024052a1e1d2161dcf5520bd82f26470f"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0002-audit-d08d8040e4a26621/parsed-response.json": {
+    "after": "34041e72d13eb42e42a296804945da2c540308db26bcc84a2e4147f806fa67b2",
+    "before": "34041e72d13eb42e42a296804945da2c540308db26bcc84a2e4147f806fa67b2"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0002-audit-d08d8040e4a26621/provenance.json": {
+    "after": "82ea0d8941f3cf33a7b10c050c4b4628a365ef64aaf885b6ca78b05a72da9912",
+    "before": "82ea0d8941f3cf33a7b10c050c4b4628a365ef64aaf885b6ca78b05a72da9912"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0002-audit-d08d8040e4a26621/raw-response.txt": {
+    "after": "c41c3db9f3904c5538840f3e381c64bebf204987b2d6a1aa611a85ee227c8748",
+    "before": "c41c3db9f3904c5538840f3e381c64bebf204987b2d6a1aa611a85ee227c8748"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0002-audit-d08d8040e4a26621/template-rules.json": {
+    "after": "2c39a023ba9d85274bda420a4ea47623ef798d9e973ae8f06d5fba44897706c4",
+    "before": "2c39a023ba9d85274bda420a4ea47623ef798d9e973ae8f06d5fba44897706c4"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/blueprint.json": {
+    "after": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+    "before": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/critic-request.json": {
+    "after": "7e97397caa031bdfcb9210abd7ed689fa97cb5f19d7749450cc21672b2ff7c9b",
+    "before": "7e97397caa031bdfcb9210abd7ed689fa97cb5f19d7749450cc21672b2ff7c9b"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/evidence-block.txt": {
+    "after": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+    "before": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/input-document.json": {
+    "after": "8d3614f013cb2a30b5d24d32c550c9ea8c8db46a4cfbc8b192a91918cb7c1aef",
+    "before": "8d3614f013cb2a30b5d24d32c550c9ea8c8db46a4cfbc8b192a91918cb7c1aef"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/input-pdf.pdf": {
+    "after": "1d2493c13fa332bf98b5adc95714bad96df8b390f0bee09dcb9a3020708d2d06",
+    "before": "1d2493c13fa332bf98b5adc95714bad96df8b390f0bee09dcb9a3020708d2d06"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/provenance.json": {
+    "after": "0e8a34181faa659221c3adb003d51515e2ee21e36eecd8faf879052bbf0365ef",
+    "before": "0e8a34181faa659221c3adb003d51515e2ee21e36eecd8faf879052bbf0365ef"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/template-rules.json": {
+    "after": "e2d2feb5c17799b09c11197854537029c32344f4e180a1c9714f55a438de1761",
+    "before": "e2d2feb5c17799b09c11197854537029c32344f4e180a1c9714f55a438de1761"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0004-audit-5180ab6de428e31b/blueprint.json": {
+    "after": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+    "before": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0004-audit-5180ab6de428e31b/calibration.json": {
+    "after": "b4404da2d0efc69859847f77810e57958411a04c926c4041d6a305a9718823b9",
+    "before": "b4404da2d0efc69859847f77810e57958411a04c926c4041d6a305a9718823b9"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0004-audit-5180ab6de428e31b/critic-request.json": {
+    "after": "7e97397caa031bdfcb9210abd7ed689fa97cb5f19d7749450cc21672b2ff7c9b",
+    "before": "7e97397caa031bdfcb9210abd7ed689fa97cb5f19d7749450cc21672b2ff7c9b"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0004-audit-5180ab6de428e31b/deterministic-checks.json": {
+    "after": "af16b30357febb207306400dd29afc2ae0ae62a3c193af2505d69d9e3a1b84df",
+    "before": "af16b30357febb207306400dd29afc2ae0ae62a3c193af2505d69d9e3a1b84df"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0004-audit-5180ab6de428e31b/evidence-block.txt": {
+    "after": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+    "before": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0004-audit-5180ab6de428e31b/final-verdict.json": {
+    "after": "7f4b9019b1ead701e0c4fc97258ea11102416d6923a2f5431d6469113939533e",
+    "before": "7f4b9019b1ead701e0c4fc97258ea11102416d6923a2f5431d6469113939533e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0004-audit-5180ab6de428e31b/input-document.json": {
+    "after": "8d3614f013cb2a30b5d24d32c550c9ea8c8db46a4cfbc8b192a91918cb7c1aef",
+    "before": "8d3614f013cb2a30b5d24d32c550c9ea8c8db46a4cfbc8b192a91918cb7c1aef"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0004-audit-5180ab6de428e31b/parsed-response.json": {
+    "after": "b7c46114950f795a3101154fd50053767683b4403487ae55f0537645b61a6f49",
+    "before": "b7c46114950f795a3101154fd50053767683b4403487ae55f0537645b61a6f49"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0004-audit-5180ab6de428e31b/provenance.json": {
+    "after": "f047fbc96a8cda5124340756a4460b7658f3213a77070e83a44ee89e8d9d7663",
+    "before": "f047fbc96a8cda5124340756a4460b7658f3213a77070e83a44ee89e8d9d7663"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0004-audit-5180ab6de428e31b/raw-response.txt": {
+    "after": "865d96b5f8f2a54355939dba6678e9e6241b980d60b6cb4b2801faed84064e09",
+    "before": "865d96b5f8f2a54355939dba6678e9e6241b980d60b6cb4b2801faed84064e09"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0004-audit-5180ab6de428e31b/template-rules.json": {
+    "after": "e2d2feb5c17799b09c11197854537029c32344f4e180a1c9714f55a438de1761",
+    "before": "e2d2feb5c17799b09c11197854537029c32344f4e180a1c9714f55a438de1761"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/blueprint.json": {
+    "after": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+    "before": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/clarification-closures.json": {
+    "after": "6a236ecbc9149b173fdef3050b6e6d3ddce2247952b95b71e16a5d8ed0a93b5f",
+    "before": "6a236ecbc9149b173fdef3050b6e6d3ddce2247952b95b71e16a5d8ed0a93b5f"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/critic-request.json": {
+    "after": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+    "before": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/evidence-block.txt": {
+    "after": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+    "before": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/input-document.json": {
+    "after": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+    "before": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/input-pdf.pdf": {
+    "after": "383e09a84093dc07cffb91c71816fee2334f4fe72e3c166fddeaf281d20ea7df",
+    "before": "383e09a84093dc07cffb91c71816fee2334f4fe72e3c166fddeaf281d20ea7df"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/owner-approved-ip-text.json": {
+    "after": "aeb7f7eed1bf3681e1e14ec33f9fa92fcc2d5fc330bca0c2556ce7b695fd6716",
+    "before": "aeb7f7eed1bf3681e1e14ec33f9fa92fcc2d5fc330bca0c2556ce7b695fd6716"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/provenance.json": {
+    "after": "777c4635bca98febffaac85755b8e638e92904e95b99ffc0b9791fd1297c0ee0",
+    "before": "777c4635bca98febffaac85755b8e638e92904e95b99ffc0b9791fd1297c0ee0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/revision-3-to-4-diff.json": {
+    "after": "cfea49f196f7b405a911ec1eb5646ef145bde4d208cdaad7ea2c8641355686aa",
+    "before": "cfea49f196f7b405a911ec1eb5646ef145bde4d208cdaad7ea2c8641355686aa"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/template-rules.json": {
+    "after": "b85fcf53790035278a73ef784b5f9993ee8ab6bf2169fd87f45ba7341433fea5",
+    "before": "b85fcf53790035278a73ef784b5f9993ee8ab6bf2169fd87f45ba7341433fea5"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0006-audit-462a27e9677a3d32/blueprint.json": {
+    "after": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+    "before": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0006-audit-462a27e9677a3d32/calibration.json": {
+    "after": "a07d8ccd9c6405f1e506a096e8e37bda6909cba5aa8624593effa65a88e13c29",
+    "before": "a07d8ccd9c6405f1e506a096e8e37bda6909cba5aa8624593effa65a88e13c29"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0006-audit-462a27e9677a3d32/critic-request.json": {
+    "after": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+    "before": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0006-audit-462a27e9677a3d32/deterministic-checks.json": {
+    "after": "ba66de28c05d8dad8ddb78e66728c98d96249236ea3153be933290fcf767a755",
+    "before": "ba66de28c05d8dad8ddb78e66728c98d96249236ea3153be933290fcf767a755"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0006-audit-462a27e9677a3d32/evidence-block.txt": {
+    "after": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+    "before": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0006-audit-462a27e9677a3d32/final-verdict.json": {
+    "after": "f1f46ab2344c5d57245542e81896cab17dd46e967488ff986994b9100bedca43",
+    "before": "f1f46ab2344c5d57245542e81896cab17dd46e967488ff986994b9100bedca43"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0006-audit-462a27e9677a3d32/input-document.json": {
+    "after": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+    "before": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0006-audit-462a27e9677a3d32/parsed-response.json": {
+    "after": "6dc7cd46e6de5ef364dc1fc416d2df775060916eb6c360de739960493173b366",
+    "before": "6dc7cd46e6de5ef364dc1fc416d2df775060916eb6c360de739960493173b366"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0006-audit-462a27e9677a3d32/provenance.json": {
+    "after": "a0abcf09950d08a535c4eadf3fb628274ea2625ef26ecfaf0b3d68ada3aa9f79",
+    "before": "a0abcf09950d08a535c4eadf3fb628274ea2625ef26ecfaf0b3d68ada3aa9f79"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0006-audit-462a27e9677a3d32/raw-response.txt": {
+    "after": "8fd69ac598d4ffef6df077c19d1c92cc11ae465181bef37c5e95526030a7907c",
+    "before": "8fd69ac598d4ffef6df077c19d1c92cc11ae465181bef37c5e95526030a7907c"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0006-audit-462a27e9677a3d32/template-rules.json": {
+    "after": "b85fcf53790035278a73ef784b5f9993ee8ab6bf2169fd87f45ba7341433fea5",
+    "before": "b85fcf53790035278a73ef784b5f9993ee8ab6bf2169fd87f45ba7341433fea5"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/blueprint.json": {
+    "after": "7c269b336af7feffc6e1f6c706f44f84fb493e6f8e83d1f456e5653ed8eb9b8a",
+    "before": "7c269b336af7feffc6e1f6c706f44f84fb493e6f8e83d1f456e5653ed8eb9b8a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/clarification-closures.json": {
+    "after": "99767829c4b9543d8768bb996aea0304f7e9f953b98e301e734f4899f7f405e2",
+    "before": "99767829c4b9543d8768bb996aea0304f7e9f953b98e301e734f4899f7f405e2"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/commercial-terms.json": {
+    "after": "4800b173d14e3a8ab3e145afa2ea054156b31fc4c2ab42836fccdb16b3aa6bd6",
+    "before": "4800b173d14e3a8ab3e145afa2ea054156b31fc4c2ab42836fccdb16b3aa6bd6"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/critic-request.json": {
+    "after": "5f1b917079ddb2f63e7bf6aec01a2f42b8d251973ce0eb1fb3d91a7446551ca1",
+    "before": "5f1b917079ddb2f63e7bf6aec01a2f42b8d251973ce0eb1fb3d91a7446551ca1"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/deterministic-checks.json": {
+    "after": "9be097f0b55cb93d9e0a1fa8e4ec38fc06b44609ea2f21de2013e3c0c93bde42",
+    "before": "9be097f0b55cb93d9e0a1fa8e4ec38fc06b44609ea2f21de2013e3c0c93bde42"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/evidence-block.txt": {
+    "after": "3dbfcd40ffdd110ff1e31e9cbdea210a29537eabb8e452c7cc70e8fe15516538",
+    "before": "3dbfcd40ffdd110ff1e31e9cbdea210a29537eabb8e452c7cc70e8fe15516538"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/input-document.json": {
+    "after": "cd3114c66bd09e0afcd208a301de52bc1752aa8e08cb1f6da2a5810482b03fc0",
+    "before": "cd3114c66bd09e0afcd208a301de52bc1752aa8e08cb1f6da2a5810482b03fc0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/input-pdf.pdf": {
+    "after": "aa081294a45a7d4ab0fb153cef6e154726b2cff038582b1d5281789674bd6728",
+    "before": "aa081294a45a7d4ab0fb153cef6e154726b2cff038582b1d5281789674bd6728"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/owner-decisions.json": {
+    "after": "c7faa8235bdd76f3a1bbb1e99fc262aec6162b7b69fcd863a612c0ccc9db7504",
+    "before": "c7faa8235bdd76f3a1bbb1e99fc262aec6162b7b69fcd863a612c0ccc9db7504"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/provenance.json": {
+    "after": "db636dbae3c9bdd3723b17edc8f46ba1ae916a9b2866598b402f00b3601eea8b",
+    "before": "db636dbae3c9bdd3723b17edc8f46ba1ae916a9b2866598b402f00b3601eea8b"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/revision-4-to-5-diff.json": {
+    "after": "558f58b3e3b5e4afbf9d89da58d4ee554b030f154e467dbc83a77730b6cd0080",
+    "before": "558f58b3e3b5e4afbf9d89da58d4ee554b030f154e467dbc83a77730b6cd0080"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/semantic-support-matrix.json": {
+    "after": "8987ecaf342eed062f2622b3b5f4bb2137a0c19750499b5f773f3dca47814ecb",
+    "before": "8987ecaf342eed062f2622b3b5f4bb2137a0c19750499b5f773f3dca47814ecb"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/technical-blueprint.json": {
+    "after": "f0174fc7eef79f6b95912a78257a3e7b1aa8f2879023e7343309505636c5cde0",
+    "before": "f0174fc7eef79f6b95912a78257a3e7b1aa8f2879023e7343309505636c5cde0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/template-rules.json": {
+    "after": "60cd59bea8f0844d356971413a43668550dc43ca00b803887c7d965cafd03f6a",
+    "before": "60cd59bea8f0844d356971413a43668550dc43ca00b803887c7d965cafd03f6a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0008-audit-11faa7aab9b44f38/blueprint.json": {
+    "after": "7c269b336af7feffc6e1f6c706f44f84fb493e6f8e83d1f456e5653ed8eb9b8a",
+    "before": "7c269b336af7feffc6e1f6c706f44f84fb493e6f8e83d1f456e5653ed8eb9b8a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0008-audit-11faa7aab9b44f38/calibration.json": {
+    "after": "5ddbbe417cf85493b3152ccd957f04ea193c0033feb0375f5ccdd532c5740451",
+    "before": "5ddbbe417cf85493b3152ccd957f04ea193c0033feb0375f5ccdd532c5740451"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0008-audit-11faa7aab9b44f38/critic-request.json": {
+    "after": "5f1b917079ddb2f63e7bf6aec01a2f42b8d251973ce0eb1fb3d91a7446551ca1",
+    "before": "5f1b917079ddb2f63e7bf6aec01a2f42b8d251973ce0eb1fb3d91a7446551ca1"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0008-audit-11faa7aab9b44f38/deterministic-checks.json": {
+    "after": "f85441be6a5e3101ccd263a50c5eba617d0f15062a5418323d99b8eeec3810f2",
+    "before": "f85441be6a5e3101ccd263a50c5eba617d0f15062a5418323d99b8eeec3810f2"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0008-audit-11faa7aab9b44f38/evidence-block.txt": {
+    "after": "3dbfcd40ffdd110ff1e31e9cbdea210a29537eabb8e452c7cc70e8fe15516538",
+    "before": "3dbfcd40ffdd110ff1e31e9cbdea210a29537eabb8e452c7cc70e8fe15516538"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0008-audit-11faa7aab9b44f38/final-verdict.json": {
+    "after": "37ad92bb87be9e51cde8f0ae5cb9ef7f50d9b3653445ef63f238f3c0e5a4bffd",
+    "before": "37ad92bb87be9e51cde8f0ae5cb9ef7f50d9b3653445ef63f238f3c0e5a4bffd"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0008-audit-11faa7aab9b44f38/input-document.json": {
+    "after": "cd3114c66bd09e0afcd208a301de52bc1752aa8e08cb1f6da2a5810482b03fc0",
+    "before": "cd3114c66bd09e0afcd208a301de52bc1752aa8e08cb1f6da2a5810482b03fc0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0008-audit-11faa7aab9b44f38/parsed-response.json": {
+    "after": "ab66e1e30f9d9b731d426d4a102ce38e066a019d7f8b4f087a85a5d4a8f1f6ef",
+    "before": "ab66e1e30f9d9b731d426d4a102ce38e066a019d7f8b4f087a85a5d4a8f1f6ef"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0008-audit-11faa7aab9b44f38/provenance.json": {
+    "after": "d8f027e19601b22ded04e23de6afd461e50980cc8cca90c6f55f2d59f62a9613",
+    "before": "d8f027e19601b22ded04e23de6afd461e50980cc8cca90c6f55f2d59f62a9613"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0008-audit-11faa7aab9b44f38/raw-response.txt": {
+    "after": "36909c68347ccfa978ea0832cfd19fd4dced48b665fb5c295663e1e2fb481dc8",
+    "before": "36909c68347ccfa978ea0832cfd19fd4dced48b665fb5c295663e1e2fb481dc8"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0008-audit-11faa7aab9b44f38/template-rules.json": {
+    "after": "60cd59bea8f0844d356971413a43668550dc43ca00b803887c7d965cafd03f6a",
+    "before": "60cd59bea8f0844d356971413a43668550dc43ca00b803887c7d965cafd03f6a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/blueprint.json": {
+    "after": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+    "before": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/business-brief.json": {
+    "after": "98e553297604f93dca2ce22902849e8be1bca3a16ad6800c75dfb8b36f6eb320",
+    "before": "98e553297604f93dca2ce22902849e8be1bca3a16ad6800c75dfb8b36f6eb320"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/clarification-closures.json": {
+    "after": "253b48cd198606a19d9e9323b525051e83238c45a9d0c6c11449804cf6c2235d",
+    "before": "253b48cd198606a19d9e9323b525051e83238c45a9d0c6c11449804cf6c2235d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/commercial-terms.json": {
+    "after": "84611f84f1c1d880f432c69e45be200d8bf054b3247365001704d0f7029d9623",
+    "before": "84611f84f1c1d880f432c69e45be200d8bf054b3247365001704d0f7029d9623"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/controlled-live-config.json": {
+    "after": "b638ce2227956ac6e23f4ca3d52fa155300eade6cfb16420daed47afd795558e",
+    "before": "b638ce2227956ac6e23f4ca3d52fa155300eade6cfb16420daed47afd795558e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/critic-request.json": {
+    "after": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+    "before": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/deterministic-checks.json": {
+    "after": "3a9f0a0953f402a85955ce96ede44b84a023031cf315bae861f5e114a2b9ea64",
+    "before": "3a9f0a0953f402a85955ce96ede44b84a023031cf315bae861f5e114a2b9ea64"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/evidence-block.txt": {
+    "after": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+    "before": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/input-document.json": {
+    "after": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+    "before": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/input-pdf.pdf": {
+    "after": "3d7bde5c114d537bb3ab307be6b107a42656deabc86194c216c09b28937c9427",
+    "before": "3d7bde5c114d537bb3ab307be6b107a42656deabc86194c216c09b28937c9427"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/jira-notion-test-plan.json": {
+    "after": "b5374c98f886ebd7338618ab40ac1061c187d24c7bda9fbb9f8a1d57c6cb78ee",
+    "before": "b5374c98f886ebd7338618ab40ac1061c187d24c7bda9fbb9f8a1d57c6cb78ee"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/owner-decisions.json": {
+    "after": "9448f4fafcb3145e0bb59e62f7bff008533223cb614130c1307254fe4a5faa3b",
+    "before": "9448f4fafcb3145e0bb59e62f7bff008533223cb614130c1307254fe4a5faa3b"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/provenance.json": {
+    "after": "c564559fc4f1b7eaaf4ddce69cee7ddd1fb9ff77af275695b58b934310164deb",
+    "before": "c564559fc4f1b7eaaf4ddce69cee7ddd1fb9ff77af275695b58b934310164deb"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/revision-5-to-6-diff.json": {
+    "after": "3080413261f4610796904a64fe25a50fdbfcf8274e9179bfd6eeaaea6299d6f8",
+    "before": "3080413261f4610796904a64fe25a50fdbfcf8274e9179bfd6eeaaea6299d6f8"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/semantic-support-matrix.json": {
+    "after": "ad751ff4bfd9d24de608bc0e4dc266319364ec9127d8f425707c7ea55e4ae64c",
+    "before": "ad751ff4bfd9d24de608bc0e4dc266319364ec9127d8f425707c7ea55e4ae64c"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/synthetic-confirmations.json": {
+    "after": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+    "before": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/synthetic-evidence-sources.json": {
+    "after": "91dad200c66bf0cf5fa1aad18e84544140f685b6b365bcd36d9fcc355916eb4a",
+    "before": "91dad200c66bf0cf5fa1aad18e84544140f685b6b365bcd36d9fcc355916eb4a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/technical-blueprint.json": {
+    "after": "3580128a59ee752f215a6372853f8da3cd8b3ca1595cee840365c9b4fd418cdf",
+    "before": "3580128a59ee752f215a6372853f8da3cd8b3ca1595cee840365c9b4fd418cdf"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/template-rules.json": {
+    "after": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0",
+    "before": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0010-audit-14a898e3385500ea/blueprint.json": {
+    "after": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+    "before": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0010-audit-14a898e3385500ea/calibration.json": {
+    "after": "87ae20883c72145e1626f7c54217bec20afaf4298e9e6f96c9034c9d6586f0b2",
+    "before": "87ae20883c72145e1626f7c54217bec20afaf4298e9e6f96c9034c9d6586f0b2"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0010-audit-14a898e3385500ea/critic-request.json": {
+    "after": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+    "before": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0010-audit-14a898e3385500ea/deterministic-checks.json": {
+    "after": "4660b7ccc08118a9f939aa8c17f98ac5d0b63af03132676b73590a38b598eb18",
+    "before": "4660b7ccc08118a9f939aa8c17f98ac5d0b63af03132676b73590a38b598eb18"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0010-audit-14a898e3385500ea/evidence-block.txt": {
+    "after": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+    "before": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0010-audit-14a898e3385500ea/final-verdict.json": {
+    "after": "1b7e5dc5d86856ac5ca8a2adfe83fe757b5b88af1c3b72247beb8b9fbc3f0402",
+    "before": "1b7e5dc5d86856ac5ca8a2adfe83fe757b5b88af1c3b72247beb8b9fbc3f0402"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0010-audit-14a898e3385500ea/input-document.json": {
+    "after": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+    "before": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0010-audit-14a898e3385500ea/parsed-response.json": {
+    "after": "daf4fd973e0885fb5bc4d08c0f92b23c800564ecfe78903f82f439717a5b2557",
+    "before": "daf4fd973e0885fb5bc4d08c0f92b23c800564ecfe78903f82f439717a5b2557"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0010-audit-14a898e3385500ea/provenance.json": {
+    "after": "abf394e89df0f735f631bd8c5031953146aedc118ef16a47bb47dd27288f9023",
+    "before": "abf394e89df0f735f631bd8c5031953146aedc118ef16a47bb47dd27288f9023"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0010-audit-14a898e3385500ea/raw-response.txt": {
+    "after": "ad2894105e547fcc14b50ad6d177bc95afc2c070a101239927a46a0679426640",
+    "before": "ad2894105e547fcc14b50ad6d177bc95afc2c070a101239927a46a0679426640"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0010-audit-14a898e3385500ea/template-rules.json": {
+    "after": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0",
+    "before": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/blueprint.json": {
+    "after": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+    "before": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/business-brief.json": {
+    "after": "98e553297604f93dca2ce22902849e8be1bca3a16ad6800c75dfb8b36f6eb320",
+    "before": "98e553297604f93dca2ce22902849e8be1bca3a16ad6800c75dfb8b36f6eb320"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/clarification-closures.json": {
+    "after": "253b48cd198606a19d9e9323b525051e83238c45a9d0c6c11449804cf6c2235d",
+    "before": "253b48cd198606a19d9e9323b525051e83238c45a9d0c6c11449804cf6c2235d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/commercial-terms.json": {
+    "after": "84611f84f1c1d880f432c69e45be200d8bf054b3247365001704d0f7029d9623",
+    "before": "84611f84f1c1d880f432c69e45be200d8bf054b3247365001704d0f7029d9623"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/controlled-live-config.json": {
+    "after": "b638ce2227956ac6e23f4ca3d52fa155300eade6cfb16420daed47afd795558e",
+    "before": "b638ce2227956ac6e23f4ca3d52fa155300eade6cfb16420daed47afd795558e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/critic-request.json": {
+    "after": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+    "before": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/deterministic-checks.json": {
+    "after": "3a9f0a0953f402a85955ce96ede44b84a023031cf315bae861f5e114a2b9ea64",
+    "before": "3a9f0a0953f402a85955ce96ede44b84a023031cf315bae861f5e114a2b9ea64"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/evidence-block.txt": {
+    "after": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+    "before": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/input-document.json": {
+    "after": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+    "before": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/input-pdf.pdf": {
+    "after": "da7285c2dd42d718c83d497fd4f4d82d0b8edd118b448c5f8f58410af4f6a8d0",
+    "before": "da7285c2dd42d718c83d497fd4f4d82d0b8edd118b448c5f8f58410af4f6a8d0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/jira-notion-test-plan.json": {
+    "after": "b5374c98f886ebd7338618ab40ac1061c187d24c7bda9fbb9f8a1d57c6cb78ee",
+    "before": "b5374c98f886ebd7338618ab40ac1061c187d24c7bda9fbb9f8a1d57c6cb78ee"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/owner-decisions.json": {
+    "after": "9448f4fafcb3145e0bb59e62f7bff008533223cb614130c1307254fe4a5faa3b",
+    "before": "9448f4fafcb3145e0bb59e62f7bff008533223cb614130c1307254fe4a5faa3b"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/provenance.json": {
+    "after": "72150e0ec5b3cb9a8ce09ff58adca44af70a165c9df388e1ebf2841afa1d53d0",
+    "before": "72150e0ec5b3cb9a8ce09ff58adca44af70a165c9df388e1ebf2841afa1d53d0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/revision-5-to-6-diff.json": {
+    "after": "3080413261f4610796904a64fe25a50fdbfcf8274e9179bfd6eeaaea6299d6f8",
+    "before": "3080413261f4610796904a64fe25a50fdbfcf8274e9179bfd6eeaaea6299d6f8"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/semantic-support-matrix.json": {
+    "after": "ad751ff4bfd9d24de608bc0e4dc266319364ec9127d8f425707c7ea55e4ae64c",
+    "before": "ad751ff4bfd9d24de608bc0e4dc266319364ec9127d8f425707c7ea55e4ae64c"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/synthetic-confirmations.json": {
+    "after": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+    "before": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/synthetic-evidence-sources.json": {
+    "after": "91dad200c66bf0cf5fa1aad18e84544140f685b6b365bcd36d9fcc355916eb4a",
+    "before": "91dad200c66bf0cf5fa1aad18e84544140f685b6b365bcd36d9fcc355916eb4a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/technical-blueprint.json": {
+    "after": "3580128a59ee752f215a6372853f8da3cd8b3ca1595cee840365c9b4fd418cdf",
+    "before": "3580128a59ee752f215a6372853f8da3cd8b3ca1595cee840365c9b4fd418cdf"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/template-rules.json": {
+    "after": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0",
+    "before": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0012-audit-14a898e3385500ea/blueprint.json": {
+    "after": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+    "before": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0012-audit-14a898e3385500ea/calibration.json": {
+    "after": "1cee23cc70614a0a3375357acdba0d0f9aaa9a46d5b3d3f57e5094326bf89895",
+    "before": "1cee23cc70614a0a3375357acdba0d0f9aaa9a46d5b3d3f57e5094326bf89895"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0012-audit-14a898e3385500ea/critic-request.json": {
+    "after": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+    "before": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0012-audit-14a898e3385500ea/deterministic-checks.json": {
+    "after": "4660b7ccc08118a9f939aa8c17f98ac5d0b63af03132676b73590a38b598eb18",
+    "before": "4660b7ccc08118a9f939aa8c17f98ac5d0b63af03132676b73590a38b598eb18"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0012-audit-14a898e3385500ea/evidence-block.txt": {
+    "after": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+    "before": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0012-audit-14a898e3385500ea/final-verdict.json": {
+    "after": "b2c4ecc3f038fdbd4684eee2e90978b6cc478b298093b6c5c75413f6975dbbc2",
+    "before": "b2c4ecc3f038fdbd4684eee2e90978b6cc478b298093b6c5c75413f6975dbbc2"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0012-audit-14a898e3385500ea/input-document.json": {
+    "after": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+    "before": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0012-audit-14a898e3385500ea/parsed-response.json": {
+    "after": "ec95e43de9daf7060d3c947023b42180d2b78ba4b1f381735451d5c99007e835",
+    "before": "ec95e43de9daf7060d3c947023b42180d2b78ba4b1f381735451d5c99007e835"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0012-audit-14a898e3385500ea/provenance.json": {
+    "after": "c37610eb99cd8ac3fcac300e66143005451d4175133a335a329ab64fb36ec2a4",
+    "before": "c37610eb99cd8ac3fcac300e66143005451d4175133a335a329ab64fb36ec2a4"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0012-audit-14a898e3385500ea/raw-response.txt": {
+    "after": "53bac27dc71d8ad8bb920a66b667abcaf877cbbcef6604d85e5dee41805a29aa",
+    "before": "53bac27dc71d8ad8bb920a66b667abcaf877cbbcef6604d85e5dee41805a29aa"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0012-audit-14a898e3385500ea/template-rules.json": {
+    "after": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0",
+    "before": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/blueprint.json": {
+    "after": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+    "before": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/business-brief.json": {
+    "after": "98e553297604f93dca2ce22902849e8be1bca3a16ad6800c75dfb8b36f6eb320",
+    "before": "98e553297604f93dca2ce22902849e8be1bca3a16ad6800c75dfb8b36f6eb320"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/clarification-closures.json": {
+    "after": "253b48cd198606a19d9e9323b525051e83238c45a9d0c6c11449804cf6c2235d",
+    "before": "253b48cd198606a19d9e9323b525051e83238c45a9d0c6c11449804cf6c2235d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/commercial-terms.json": {
+    "after": "84611f84f1c1d880f432c69e45be200d8bf054b3247365001704d0f7029d9623",
+    "before": "84611f84f1c1d880f432c69e45be200d8bf054b3247365001704d0f7029d9623"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/controlled-live-config.json": {
+    "after": "b638ce2227956ac6e23f4ca3d52fa155300eade6cfb16420daed47afd795558e",
+    "before": "b638ce2227956ac6e23f4ca3d52fa155300eade6cfb16420daed47afd795558e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/critic-request.json": {
+    "after": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+    "before": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/deterministic-checks.json": {
+    "after": "3a9f0a0953f402a85955ce96ede44b84a023031cf315bae861f5e114a2b9ea64",
+    "before": "3a9f0a0953f402a85955ce96ede44b84a023031cf315bae861f5e114a2b9ea64"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/evidence-block.txt": {
+    "after": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+    "before": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/input-document.json": {
+    "after": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+    "before": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/input-pdf.pdf": {
+    "after": "d84c54aa88065bbafae090d2e3cff36e2a88294b7bc60ddbf0039372245ccfae",
+    "before": "d84c54aa88065bbafae090d2e3cff36e2a88294b7bc60ddbf0039372245ccfae"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/jira-notion-test-plan.json": {
+    "after": "b5374c98f886ebd7338618ab40ac1061c187d24c7bda9fbb9f8a1d57c6cb78ee",
+    "before": "b5374c98f886ebd7338618ab40ac1061c187d24c7bda9fbb9f8a1d57c6cb78ee"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/owner-decisions.json": {
+    "after": "9448f4fafcb3145e0bb59e62f7bff008533223cb614130c1307254fe4a5faa3b",
+    "before": "9448f4fafcb3145e0bb59e62f7bff008533223cb614130c1307254fe4a5faa3b"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/provenance.json": {
+    "after": "ad06a82ea48d0cd97e076dd3e62c625195b0de33cd5b1d5e6a551f1e14e6b67d",
+    "before": "ad06a82ea48d0cd97e076dd3e62c625195b0de33cd5b1d5e6a551f1e14e6b67d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/revision-5-to-6-diff.json": {
+    "after": "3080413261f4610796904a64fe25a50fdbfcf8274e9179bfd6eeaaea6299d6f8",
+    "before": "3080413261f4610796904a64fe25a50fdbfcf8274e9179bfd6eeaaea6299d6f8"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/semantic-support-matrix.json": {
+    "after": "ad751ff4bfd9d24de608bc0e4dc266319364ec9127d8f425707c7ea55e4ae64c",
+    "before": "ad751ff4bfd9d24de608bc0e4dc266319364ec9127d8f425707c7ea55e4ae64c"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/synthetic-confirmations.json": {
+    "after": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+    "before": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/synthetic-evidence-sources.json": {
+    "after": "91dad200c66bf0cf5fa1aad18e84544140f685b6b365bcd36d9fcc355916eb4a",
+    "before": "91dad200c66bf0cf5fa1aad18e84544140f685b6b365bcd36d9fcc355916eb4a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/technical-blueprint.json": {
+    "after": "3580128a59ee752f215a6372853f8da3cd8b3ca1595cee840365c9b4fd418cdf",
+    "before": "3580128a59ee752f215a6372853f8da3cd8b3ca1595cee840365c9b4fd418cdf"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/template-rules.json": {
+    "after": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0",
+    "before": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0014-audit-14a898e3385500ea/blueprint.json": {
+    "after": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+    "before": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0014-audit-14a898e3385500ea/calibration.json": {
+    "after": "3020368a1c70780eba14e72d3dbf43d46fe8f0018bf9ae072e6726d4617df2d3",
+    "before": "3020368a1c70780eba14e72d3dbf43d46fe8f0018bf9ae072e6726d4617df2d3"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0014-audit-14a898e3385500ea/critic-request.json": {
+    "after": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+    "before": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0014-audit-14a898e3385500ea/deterministic-checks.json": {
+    "after": "4660b7ccc08118a9f939aa8c17f98ac5d0b63af03132676b73590a38b598eb18",
+    "before": "4660b7ccc08118a9f939aa8c17f98ac5d0b63af03132676b73590a38b598eb18"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0014-audit-14a898e3385500ea/evidence-block.txt": {
+    "after": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+    "before": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0014-audit-14a898e3385500ea/final-verdict.json": {
+    "after": "8b7d5cf88404f948635e87c5be43e33a7701c421a899369d89b75060d391c200",
+    "before": "8b7d5cf88404f948635e87c5be43e33a7701c421a899369d89b75060d391c200"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0014-audit-14a898e3385500ea/input-document.json": {
+    "after": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+    "before": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0014-audit-14a898e3385500ea/parsed-response.json": {
+    "after": "55d4c1625e186e63c3375f234a52378d85885ff6eb672e02e7cdb57981dc2815",
+    "before": "55d4c1625e186e63c3375f234a52378d85885ff6eb672e02e7cdb57981dc2815"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0014-audit-14a898e3385500ea/provenance.json": {
+    "after": "0e3a2eaa10d84a0f4c9d14c1337ef79855c4ca3e88125c0575e988a06d5ef491",
+    "before": "0e3a2eaa10d84a0f4c9d14c1337ef79855c4ca3e88125c0575e988a06d5ef491"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0014-audit-14a898e3385500ea/raw-response.txt": {
+    "after": "145e6667351837f998bb43f0aabad183547e8191561f55e38c2067822f3e69c7",
+    "before": "145e6667351837f998bb43f0aabad183547e8191561f55e38c2067822f3e69c7"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0014-audit-14a898e3385500ea/template-rules.json": {
+    "after": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0",
+    "before": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/blueprint.json": {
+    "after": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+    "before": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/business-brief.json": {
+    "after": "fdf8e4f96bf5b3e7028bd96b5719fb5b39e2459455971eca4af72db898a10009",
+    "before": "fdf8e4f96bf5b3e7028bd96b5719fb5b39e2459455971eca4af72db898a10009"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/clarification-closures.json": {
+    "after": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e",
+    "before": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/commercial-terms.json": {
+    "after": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5",
+    "before": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/controlled-live-config.json": {
+    "after": "feb714cc53e200f4720afccda7d00a0246698eddd1fb6e93d21adf5d022192bb",
+    "before": "feb714cc53e200f4720afccda7d00a0246698eddd1fb6e93d21adf5d022192bb"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/critic-request.json": {
+    "after": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+    "before": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/deterministic-checks.json": {
+    "after": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902",
+    "before": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/evidence-block.txt": {
+    "after": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+    "before": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/input-document.json": {
+    "after": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+    "before": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/input-pdf.pdf": {
+    "after": "61952b310234447b17be2bf7aa77c54d815c117314d74a2fccd5b42761b6d559",
+    "before": "61952b310234447b17be2bf7aa77c54d815c117314d74a2fccd5b42761b6d559"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/jira-notion-test-plan.json": {
+    "after": "0e6fa067762df06766e1fec35309027485a851efd3ac97801bcb1b307e188a08",
+    "before": "0e6fa067762df06766e1fec35309027485a851efd3ac97801bcb1b307e188a08"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/owner-decisions.json": {
+    "after": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957",
+    "before": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/provenance.json": {
+    "after": "8afc5af798cacb06954f22a6fd59c53df649806be7d8ff6aa710a34be6b00b23",
+    "before": "8afc5af798cacb06954f22a6fd59c53df649806be7d8ff6aa710a34be6b00b23"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/revision-6-to-7-diff.json": {
+    "after": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce",
+    "before": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/semantic-support-matrix.json": {
+    "after": "3018cc992f5d3697834ee859753239224e7addb226be9ebf088b8497756e6c7c",
+    "before": "3018cc992f5d3697834ee859753239224e7addb226be9ebf088b8497756e6c7c"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/synthetic-confirmations.json": {
+    "after": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+    "before": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/synthetic-evidence-sources.json": {
+    "after": "69ca6557732812e534bcb387c3ab438020fb5b7899be2d2a3c78b85ff8ef9899",
+    "before": "69ca6557732812e534bcb387c3ab438020fb5b7899be2d2a3c78b85ff8ef9899"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/technical-blueprint.json": {
+    "after": "e010fcf9d3544aa835b313fc3f9d60d9473aab0afc59fa0a0ba4c82b48e9dff0",
+    "before": "e010fcf9d3544aa835b313fc3f9d60d9473aab0afc59fa0a0ba4c82b48e9dff0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0015-freeze-audit-0f797511301e994b/template-rules.json": {
+    "after": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+    "before": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0016-audit-0f797511301e994b/blueprint.json": {
+    "after": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+    "before": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0016-audit-0f797511301e994b/calibration.json": {
+    "after": "739496a061e600d22af665561ea8915ce62a62853bc537c59cfb3f5fb0ca0436",
+    "before": "739496a061e600d22af665561ea8915ce62a62853bc537c59cfb3f5fb0ca0436"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0016-audit-0f797511301e994b/critic-request.json": {
+    "after": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+    "before": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0016-audit-0f797511301e994b/deterministic-checks.json": {
+    "after": "a3a494d895e200c80730429e559b6bf6598d08a83e4ca979a483ef0328ea0745",
+    "before": "a3a494d895e200c80730429e559b6bf6598d08a83e4ca979a483ef0328ea0745"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0016-audit-0f797511301e994b/evidence-block.txt": {
+    "after": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+    "before": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0016-audit-0f797511301e994b/final-verdict.json": {
+    "after": "a185995e62c80e8bb24504c3f94c0d12a42151e92e70084194e939bc7b7195ee",
+    "before": "a185995e62c80e8bb24504c3f94c0d12a42151e92e70084194e939bc7b7195ee"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0016-audit-0f797511301e994b/input-document.json": {
+    "after": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+    "before": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0016-audit-0f797511301e994b/parsed-response.json": {
+    "after": "305222b88dfbb3322e47d748f221fbb3593e67633555ec73b2cbdae597ae2e4d",
+    "before": "305222b88dfbb3322e47d748f221fbb3593e67633555ec73b2cbdae597ae2e4d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0016-audit-0f797511301e994b/provenance.json": {
+    "after": "3c317937bd399eb90b9f71f46c29c115484ba32e7c7bfe87d578b6e9a9ff91c3",
+    "before": "3c317937bd399eb90b9f71f46c29c115484ba32e7c7bfe87d578b6e9a9ff91c3"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0016-audit-0f797511301e994b/raw-response.txt": {
+    "after": "b627c17872ba826b95012a10ec29c4bbf2f980332ffd5cdc40e1c527ad5ade1a",
+    "before": "b627c17872ba826b95012a10ec29c4bbf2f980332ffd5cdc40e1c527ad5ade1a"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0016-audit-0f797511301e994b/template-rules.json": {
+    "after": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+    "before": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/blueprint.json": {
+    "after": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+    "before": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/business-brief.json": {
+    "after": "fdf8e4f96bf5b3e7028bd96b5719fb5b39e2459455971eca4af72db898a10009",
+    "before": "fdf8e4f96bf5b3e7028bd96b5719fb5b39e2459455971eca4af72db898a10009"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/clarification-closures.json": {
+    "after": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e",
+    "before": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/commercial-terms.json": {
+    "after": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5",
+    "before": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/controlled-live-config.json": {
+    "after": "feb714cc53e200f4720afccda7d00a0246698eddd1fb6e93d21adf5d022192bb",
+    "before": "feb714cc53e200f4720afccda7d00a0246698eddd1fb6e93d21adf5d022192bb"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/critic-request.json": {
+    "after": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+    "before": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/deterministic-checks.json": {
+    "after": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902",
+    "before": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/evidence-block.txt": {
+    "after": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+    "before": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/input-document.json": {
+    "after": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+    "before": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/input-pdf.pdf": {
+    "after": "a12405799dc15086ac383cce534c9439e76b605a44aadf90cbc5a2a609159031",
+    "before": "a12405799dc15086ac383cce534c9439e76b605a44aadf90cbc5a2a609159031"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/jira-notion-test-plan.json": {
+    "after": "0e6fa067762df06766e1fec35309027485a851efd3ac97801bcb1b307e188a08",
+    "before": "0e6fa067762df06766e1fec35309027485a851efd3ac97801bcb1b307e188a08"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/owner-decisions.json": {
+    "after": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957",
+    "before": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/provenance.json": {
+    "after": "ececac29c10a51bcdbe1a8d4bfe39fac7877bd8756ad65680a3f9f3b4ac14923",
+    "before": "ececac29c10a51bcdbe1a8d4bfe39fac7877bd8756ad65680a3f9f3b4ac14923"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/revision-6-to-7-diff.json": {
+    "after": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce",
+    "before": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/semantic-support-matrix.json": {
+    "after": "3018cc992f5d3697834ee859753239224e7addb226be9ebf088b8497756e6c7c",
+    "before": "3018cc992f5d3697834ee859753239224e7addb226be9ebf088b8497756e6c7c"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/synthetic-confirmations.json": {
+    "after": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+    "before": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/synthetic-evidence-sources.json": {
+    "after": "69ca6557732812e534bcb387c3ab438020fb5b7899be2d2a3c78b85ff8ef9899",
+    "before": "69ca6557732812e534bcb387c3ab438020fb5b7899be2d2a3c78b85ff8ef9899"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/technical-blueprint.json": {
+    "after": "e010fcf9d3544aa835b313fc3f9d60d9473aab0afc59fa0a0ba4c82b48e9dff0",
+    "before": "e010fcf9d3544aa835b313fc3f9d60d9473aab0afc59fa0a0ba4c82b48e9dff0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0017-freeze-audit-0f797511301e994b/template-rules.json": {
+    "after": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+    "before": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0018-audit-0f797511301e994b/blueprint.json": {
+    "after": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+    "before": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0018-audit-0f797511301e994b/calibration.json": {
+    "after": "4f9f00067e7bcac7f7abc9e6acdd7be0c3a11d3854db5fabc0e3428d0690ab21",
+    "before": "4f9f00067e7bcac7f7abc9e6acdd7be0c3a11d3854db5fabc0e3428d0690ab21"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0018-audit-0f797511301e994b/critic-request.json": {
+    "after": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+    "before": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0018-audit-0f797511301e994b/deterministic-checks.json": {
+    "after": "a3a494d895e200c80730429e559b6bf6598d08a83e4ca979a483ef0328ea0745",
+    "before": "a3a494d895e200c80730429e559b6bf6598d08a83e4ca979a483ef0328ea0745"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0018-audit-0f797511301e994b/evidence-block.txt": {
+    "after": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+    "before": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0018-audit-0f797511301e994b/final-verdict.json": {
+    "after": "e2086a1a43c03ec34528afad9963647a2c9e50785f0a8e1c09cc43a14cbe593b",
+    "before": "e2086a1a43c03ec34528afad9963647a2c9e50785f0a8e1c09cc43a14cbe593b"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0018-audit-0f797511301e994b/input-document.json": {
+    "after": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+    "before": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0018-audit-0f797511301e994b/parsed-response.json": {
+    "after": "a1858c8a9b1fad6022ba4a5abff9198720cec87239b63e35c1e2007108b095e2",
+    "before": "a1858c8a9b1fad6022ba4a5abff9198720cec87239b63e35c1e2007108b095e2"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0018-audit-0f797511301e994b/provenance.json": {
+    "after": "7be3f3344942afe13499b1f4d39957acd1644348a1941fd70105413c504f9344",
+    "before": "7be3f3344942afe13499b1f4d39957acd1644348a1941fd70105413c504f9344"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0018-audit-0f797511301e994b/raw-response.txt": {
+    "after": "b35e9d2e59a6c58cba618a878d84d56c90458ca7e5e5d08f508306fc776d3e03",
+    "before": "b35e9d2e59a6c58cba618a878d84d56c90458ca7e5e5d08f508306fc776d3e03"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0018-audit-0f797511301e994b/template-rules.json": {
+    "after": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+    "before": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/blueprint.json": {
+    "after": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+    "before": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/business-brief.json": {
+    "after": "fdf8e4f96bf5b3e7028bd96b5719fb5b39e2459455971eca4af72db898a10009",
+    "before": "fdf8e4f96bf5b3e7028bd96b5719fb5b39e2459455971eca4af72db898a10009"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/clarification-closures.json": {
+    "after": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e",
+    "before": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/commercial-terms.json": {
+    "after": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5",
+    "before": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/controlled-live-config.json": {
+    "after": "feb714cc53e200f4720afccda7d00a0246698eddd1fb6e93d21adf5d022192bb",
+    "before": "feb714cc53e200f4720afccda7d00a0246698eddd1fb6e93d21adf5d022192bb"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/critic-request.json": {
+    "after": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+    "before": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/deterministic-checks.json": {
+    "after": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902",
+    "before": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/evidence-block.txt": {
+    "after": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+    "before": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/input-document.json": {
+    "after": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+    "before": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/input-pdf.pdf": {
+    "after": "db6955066b6c15ef66c1d18b9ba8dc1e97cb3ae7f2c6f4e82b711ec9ac84e882",
+    "before": "db6955066b6c15ef66c1d18b9ba8dc1e97cb3ae7f2c6f4e82b711ec9ac84e882"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/jira-notion-test-plan.json": {
+    "after": "0e6fa067762df06766e1fec35309027485a851efd3ac97801bcb1b307e188a08",
+    "before": "0e6fa067762df06766e1fec35309027485a851efd3ac97801bcb1b307e188a08"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/owner-decisions.json": {
+    "after": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957",
+    "before": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/provenance.json": {
+    "after": "37f667a3f327e8da6d4accad871ba56e490b946893b45871c2bb2adc744513e3",
+    "before": "37f667a3f327e8da6d4accad871ba56e490b946893b45871c2bb2adc744513e3"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/revision-6-to-7-diff.json": {
+    "after": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce",
+    "before": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/semantic-support-matrix.json": {
+    "after": "3018cc992f5d3697834ee859753239224e7addb226be9ebf088b8497756e6c7c",
+    "before": "3018cc992f5d3697834ee859753239224e7addb226be9ebf088b8497756e6c7c"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/synthetic-confirmations.json": {
+    "after": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+    "before": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/synthetic-evidence-sources.json": {
+    "after": "69ca6557732812e534bcb387c3ab438020fb5b7899be2d2a3c78b85ff8ef9899",
+    "before": "69ca6557732812e534bcb387c3ab438020fb5b7899be2d2a3c78b85ff8ef9899"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/technical-blueprint.json": {
+    "after": "e010fcf9d3544aa835b313fc3f9d60d9473aab0afc59fa0a0ba4c82b48e9dff0",
+    "before": "e010fcf9d3544aa835b313fc3f9d60d9473aab0afc59fa0a0ba4c82b48e9dff0"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0019-freeze-audit-0f797511301e994b/template-rules.json": {
+    "after": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+    "before": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0020-audit-0f797511301e994b/blueprint.json": {
+    "after": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+    "before": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0020-audit-0f797511301e994b/calibration.json": {
+    "after": "52a36a02eb37d3c8a48d7a3cf52a49ba1f8c5028ef1ca2de0388f1d087a65755",
+    "before": "52a36a02eb37d3c8a48d7a3cf52a49ba1f8c5028ef1ca2de0388f1d087a65755"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0020-audit-0f797511301e994b/critic-request.json": {
+    "after": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+    "before": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0020-audit-0f797511301e994b/deterministic-checks.json": {
+    "after": "a3a494d895e200c80730429e559b6bf6598d08a83e4ca979a483ef0328ea0745",
+    "before": "a3a494d895e200c80730429e559b6bf6598d08a83e4ca979a483ef0328ea0745"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0020-audit-0f797511301e994b/evidence-block.txt": {
+    "after": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+    "before": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0020-audit-0f797511301e994b/final-verdict.json": {
+    "after": "94595c46c76acf6353aa62954812561f66941c7efcd1d5340d9610a314a9eeac",
+    "before": "94595c46c76acf6353aa62954812561f66941c7efcd1d5340d9610a314a9eeac"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0020-audit-0f797511301e994b/input-document.json": {
+    "after": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+    "before": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0020-audit-0f797511301e994b/parsed-response.json": {
+    "after": "b617a4d6fa280bd93244ef5d5b668b3ec8a8b2ea55658dc104f1ee0369523a07",
+    "before": "b617a4d6fa280bd93244ef5d5b668b3ec8a8b2ea55658dc104f1ee0369523a07"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0020-audit-0f797511301e994b/provenance.json": {
+    "after": "68c2316c6606c97188b0ab309d6ba90da4c839c9b39bb7bb253f129ef36bf55f",
+    "before": "68c2316c6606c97188b0ab309d6ba90da4c839c9b39bb7bb253f129ef36bf55f"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0020-audit-0f797511301e994b/raw-response.txt": {
+    "after": "12beedf15cc5ecaf23e990d80cb8769f958d7e15873ddd802970018d118537b5",
+    "before": "12beedf15cc5ecaf23e990d80cb8769f958d7e15873ddd802970018d118537b5"
+   },
+   "data/workspace-5.16d/real/audit-trail/audits/0020-audit-0f797511301e994b/template-rules.json": {
+    "after": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+    "before": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d"
+   },
+   "data/workspace-5.16d/real/clarifications.db": {
+    "after": "c04b5786fa5530c963963f4b6fd8e70642c2d77686c5d66ce08774fb15c921bb",
+    "before": "c04b5786fa5530c963963f4b6fd8e70642c2d77686c5d66ce08774fb15c921bb"
+   },
+   "data/workspace-5.16d/real/provisioning.db": {
+    "after": "c69254d2f9cada449079219383ff0dd22bcee319c9dc913686bc2122931f9ce8",
+    "before": "c69254d2f9cada449079219383ff0dd22bcee319c9dc913686bc2122931f9ce8"
+   },
+   "data/workspace-5.16d/real/refresh-history.jsonl": {
+    "after": "911d2d2fd96d86bf5a3541c9698a1a53bef02e4e27af9bdd819aecf880f52005",
+    "before": "911d2d2fd96d86bf5a3541c9698a1a53bef02e4e27af9bdd819aecf880f52005"
+   },
+   "data/workspace-5.16d/real/review_workflow.db": {
+    "after": "57c386ce19335195270841338b79653c2c3269475b199e9589159c87bc00994a",
+    "before": "57c386ce19335195270841338b79653c2c3269475b199e9589159c87bc00994a"
+   },
+   "data/workspace-5.16d/real/runs.db": {
+    "after": "6636a307960cb59a4e62acf6b1efc4331c86b947e527866bdb4429c2fc3f11bc",
+    "before": "6636a307960cb59a4e62acf6b1efc4331c86b947e527866bdb4429c2fc3f11bc"
+   },
+   "data/workspace-5.16d/real/runs.db-shm": {
+    "after": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+    "before": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+   },
+   "data/workspace-5.16d/real/runs.db-wal": {
+    "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "data/workspace-5.16d/real/runtime.json": {
+    "after": "f542d4673ec33c5a62350c5067ec8951ec657d1d8b4f5adee1b8be81ec24d8a6",
+    "before": "f542d4673ec33c5a62350c5067ec8951ec657d1d8b4f5adee1b8be81ec24d8a6"
+   },
+   "data/workspace-5.16d/real/streamlit.log": {
+    "after": "0bd51abe7bbd3b422bce6bf9711a3ad12eddb45a5c5183a4b127d367324d6565",
+    "before": "0bd51abe7bbd3b422bce6bf9711a3ad12eddb45a5c5183a4b127d367324d6565"
+   },
+   "data/workspace-5.16d/real/workspace-meta.json": {
+    "after": "97060361ddf7d3bc705d22b851582e6dbe44ae60ca148a598577b79ad4f694b0",
+    "before": "97060361ddf7d3bc705d22b851582e6dbe44ae60ca148a598577b79ad4f694b0"
+   },
+   "data/workspace-5.16d/synthetic/SYNTHETIC_TEST_STATE": {
+    "after": "d9fa3930637f768953c0ea843c89594d1a72bad02d13ed804cdfcb111554d672",
+    "before": "d9fa3930637f768953c0ea843c89594d1a72bad02d13ed804cdfcb111554d672"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0001-audit-f77b253e4acba1d3/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0001-audit-f77b253e4acba1d3/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0001-audit-f77b253e4acba1d3/critic-request.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0001-audit-f77b253e4acba1d3/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0001-audit-f77b253e4acba1d3/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0001-audit-f77b253e4acba1d3/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0001-audit-f77b253e4acba1d3/input-document.json": {
+    "after": "af6412ba884f7611a48ffb1aa9435c12fb72a357a78b3325cc3781cd7aa86ca6",
+    "before": "af6412ba884f7611a48ffb1aa9435c12fb72a357a78b3325cc3781cd7aa86ca6"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0001-audit-f77b253e4acba1d3/parsed-response.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0001-audit-f77b253e4acba1d3/provenance.json": {
+    "after": "bb2dae357a7336d6133b8c082683876bba9fa3a11c930aa0a2b122a6d0b72df1",
+    "before": "bb2dae357a7336d6133b8c082683876bba9fa3a11c930aa0a2b122a6d0b72df1"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0001-audit-f77b253e4acba1d3/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0001-audit-f77b253e4acba1d3/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0002-audit-f77b253e4acba1d3/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0002-audit-f77b253e4acba1d3/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0002-audit-f77b253e4acba1d3/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0002-audit-f77b253e4acba1d3/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0002-audit-f77b253e4acba1d3/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0002-audit-f77b253e4acba1d3/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0002-audit-f77b253e4acba1d3/input-document.json": {
+    "after": "af6412ba884f7611a48ffb1aa9435c12fb72a357a78b3325cc3781cd7aa86ca6",
+    "before": "af6412ba884f7611a48ffb1aa9435c12fb72a357a78b3325cc3781cd7aa86ca6"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0002-audit-f77b253e4acba1d3/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0002-audit-f77b253e4acba1d3/provenance.json": {
+    "after": "1472c01b59eaa5eaabd5ebd990ded0c5270673f8a441434209edb4f3e8571000",
+    "before": "1472c01b59eaa5eaabd5ebd990ded0c5270673f8a441434209edb4f3e8571000"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0002-audit-f77b253e4acba1d3/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0002-audit-f77b253e4acba1d3/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0003-audit-f77b253e4acba1d3/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0003-audit-f77b253e4acba1d3/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0003-audit-f77b253e4acba1d3/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0003-audit-f77b253e4acba1d3/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0003-audit-f77b253e4acba1d3/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0003-audit-f77b253e4acba1d3/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0003-audit-f77b253e4acba1d3/input-document.json": {
+    "after": "af6412ba884f7611a48ffb1aa9435c12fb72a357a78b3325cc3781cd7aa86ca6",
+    "before": "af6412ba884f7611a48ffb1aa9435c12fb72a357a78b3325cc3781cd7aa86ca6"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0003-audit-f77b253e4acba1d3/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0003-audit-f77b253e4acba1d3/provenance.json": {
+    "after": "79acb1725282498841cfea87719f4cd27d7df82b0aef5c1037d944207d270d3a",
+    "before": "79acb1725282498841cfea87719f4cd27d7df82b0aef5c1037d944207d270d3a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0003-audit-f77b253e4acba1d3/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0003-audit-f77b253e4acba1d3/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0004-audit-b6e44694a8076f20/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0004-audit-b6e44694a8076f20/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0004-audit-b6e44694a8076f20/critic-request.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0004-audit-b6e44694a8076f20/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0004-audit-b6e44694a8076f20/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0004-audit-b6e44694a8076f20/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0004-audit-b6e44694a8076f20/input-document.json": {
+    "after": "eea3687177723c5279f1724024827c77f67d417abdd18ef3c2865c791a15bafd",
+    "before": "eea3687177723c5279f1724024827c77f67d417abdd18ef3c2865c791a15bafd"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0004-audit-b6e44694a8076f20/parsed-response.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0004-audit-b6e44694a8076f20/provenance.json": {
+    "after": "d71a7c1b7ffb50908e837c959b3e38821bffb180f61a78899818ef10a33570bb",
+    "before": "d71a7c1b7ffb50908e837c959b3e38821bffb180f61a78899818ef10a33570bb"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0004-audit-b6e44694a8076f20/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0004-audit-b6e44694a8076f20/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0005-audit-b6e44694a8076f20/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0005-audit-b6e44694a8076f20/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0005-audit-b6e44694a8076f20/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0005-audit-b6e44694a8076f20/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0005-audit-b6e44694a8076f20/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0005-audit-b6e44694a8076f20/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0005-audit-b6e44694a8076f20/input-document.json": {
+    "after": "eea3687177723c5279f1724024827c77f67d417abdd18ef3c2865c791a15bafd",
+    "before": "eea3687177723c5279f1724024827c77f67d417abdd18ef3c2865c791a15bafd"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0005-audit-b6e44694a8076f20/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0005-audit-b6e44694a8076f20/provenance.json": {
+    "after": "3ef07594b681e5986e1f7364f9abfcc5aa733212c2f244896e4953c1022f17dc",
+    "before": "3ef07594b681e5986e1f7364f9abfcc5aa733212c2f244896e4953c1022f17dc"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0005-audit-b6e44694a8076f20/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0005-audit-b6e44694a8076f20/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0006-audit-b6e44694a8076f20/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0006-audit-b6e44694a8076f20/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0006-audit-b6e44694a8076f20/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0006-audit-b6e44694a8076f20/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0006-audit-b6e44694a8076f20/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0006-audit-b6e44694a8076f20/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0006-audit-b6e44694a8076f20/input-document.json": {
+    "after": "eea3687177723c5279f1724024827c77f67d417abdd18ef3c2865c791a15bafd",
+    "before": "eea3687177723c5279f1724024827c77f67d417abdd18ef3c2865c791a15bafd"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0006-audit-b6e44694a8076f20/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0006-audit-b6e44694a8076f20/provenance.json": {
+    "after": "9b07973e033002e0e997aa7091e09b75c54b2e1c6439ffc69b93ba030845bb79",
+    "before": "9b07973e033002e0e997aa7091e09b75c54b2e1c6439ffc69b93ba030845bb79"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0006-audit-b6e44694a8076f20/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0006-audit-b6e44694a8076f20/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0007-audit-70e7de7fde0f7284/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0007-audit-70e7de7fde0f7284/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0007-audit-70e7de7fde0f7284/critic-request.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0007-audit-70e7de7fde0f7284/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0007-audit-70e7de7fde0f7284/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0007-audit-70e7de7fde0f7284/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0007-audit-70e7de7fde0f7284/input-document.json": {
+    "after": "324d40437de667aebc7ee739778315982072d3908b95da1b344e1822592f2391",
+    "before": "324d40437de667aebc7ee739778315982072d3908b95da1b344e1822592f2391"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0007-audit-70e7de7fde0f7284/parsed-response.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0007-audit-70e7de7fde0f7284/provenance.json": {
+    "after": "8d5d4caff935d9db049085630849227b4cf1fb52f2d613e5523694df7eb6a083",
+    "before": "8d5d4caff935d9db049085630849227b4cf1fb52f2d613e5523694df7eb6a083"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0007-audit-70e7de7fde0f7284/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0007-audit-70e7de7fde0f7284/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0008-audit-70e7de7fde0f7284/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0008-audit-70e7de7fde0f7284/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0008-audit-70e7de7fde0f7284/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0008-audit-70e7de7fde0f7284/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0008-audit-70e7de7fde0f7284/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0008-audit-70e7de7fde0f7284/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0008-audit-70e7de7fde0f7284/input-document.json": {
+    "after": "324d40437de667aebc7ee739778315982072d3908b95da1b344e1822592f2391",
+    "before": "324d40437de667aebc7ee739778315982072d3908b95da1b344e1822592f2391"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0008-audit-70e7de7fde0f7284/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0008-audit-70e7de7fde0f7284/provenance.json": {
+    "after": "4aabfe1237735b5cf5806ccf0e4d28f55c7228215068f0095c9cfbe70456ee8d",
+    "before": "4aabfe1237735b5cf5806ccf0e4d28f55c7228215068f0095c9cfbe70456ee8d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0008-audit-70e7de7fde0f7284/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0008-audit-70e7de7fde0f7284/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0009-audit-70e7de7fde0f7284/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0009-audit-70e7de7fde0f7284/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0009-audit-70e7de7fde0f7284/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0009-audit-70e7de7fde0f7284/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0009-audit-70e7de7fde0f7284/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0009-audit-70e7de7fde0f7284/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0009-audit-70e7de7fde0f7284/input-document.json": {
+    "after": "324d40437de667aebc7ee739778315982072d3908b95da1b344e1822592f2391",
+    "before": "324d40437de667aebc7ee739778315982072d3908b95da1b344e1822592f2391"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0009-audit-70e7de7fde0f7284/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0009-audit-70e7de7fde0f7284/provenance.json": {
+    "after": "f59285807bc69ac3459c90be274e1262e4cfb3b4e34f2dfc2a82758bfca0c8b9",
+    "before": "f59285807bc69ac3459c90be274e1262e4cfb3b4e34f2dfc2a82758bfca0c8b9"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0009-audit-70e7de7fde0f7284/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0009-audit-70e7de7fde0f7284/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0010-audit-4b196620dbc4651a/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0010-audit-4b196620dbc4651a/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0010-audit-4b196620dbc4651a/critic-request.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0010-audit-4b196620dbc4651a/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0010-audit-4b196620dbc4651a/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0010-audit-4b196620dbc4651a/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0010-audit-4b196620dbc4651a/input-document.json": {
+    "after": "9a1e4622f723d3396e10121bf500e57f55772e0279f80ac58b5133a2027b5d98",
+    "before": "9a1e4622f723d3396e10121bf500e57f55772e0279f80ac58b5133a2027b5d98"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0010-audit-4b196620dbc4651a/parsed-response.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0010-audit-4b196620dbc4651a/provenance.json": {
+    "after": "00de9a54deeb81f74fb828ef0455342785b96d863b6e5a123827fc274cbc4093",
+    "before": "00de9a54deeb81f74fb828ef0455342785b96d863b6e5a123827fc274cbc4093"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0010-audit-4b196620dbc4651a/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0010-audit-4b196620dbc4651a/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0011-audit-4b196620dbc4651a/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0011-audit-4b196620dbc4651a/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0011-audit-4b196620dbc4651a/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0011-audit-4b196620dbc4651a/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0011-audit-4b196620dbc4651a/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0011-audit-4b196620dbc4651a/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0011-audit-4b196620dbc4651a/input-document.json": {
+    "after": "9a1e4622f723d3396e10121bf500e57f55772e0279f80ac58b5133a2027b5d98",
+    "before": "9a1e4622f723d3396e10121bf500e57f55772e0279f80ac58b5133a2027b5d98"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0011-audit-4b196620dbc4651a/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0011-audit-4b196620dbc4651a/provenance.json": {
+    "after": "249c1b1142115220329b634a9b7a62c4fa92195e1e2b74f0fb1db3ead0d38ade",
+    "before": "249c1b1142115220329b634a9b7a62c4fa92195e1e2b74f0fb1db3ead0d38ade"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0011-audit-4b196620dbc4651a/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0011-audit-4b196620dbc4651a/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0012-audit-4b196620dbc4651a/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0012-audit-4b196620dbc4651a/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0012-audit-4b196620dbc4651a/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0012-audit-4b196620dbc4651a/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0012-audit-4b196620dbc4651a/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0012-audit-4b196620dbc4651a/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0012-audit-4b196620dbc4651a/input-document.json": {
+    "after": "9a1e4622f723d3396e10121bf500e57f55772e0279f80ac58b5133a2027b5d98",
+    "before": "9a1e4622f723d3396e10121bf500e57f55772e0279f80ac58b5133a2027b5d98"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0012-audit-4b196620dbc4651a/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0012-audit-4b196620dbc4651a/provenance.json": {
+    "after": "2aa756aae389f728f46a9dcd9d512e5e0b71f5b2db2ad4d957ee07f28e1e63c8",
+    "before": "2aa756aae389f728f46a9dcd9d512e5e0b71f5b2db2ad4d957ee07f28e1e63c8"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0012-audit-4b196620dbc4651a/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0012-audit-4b196620dbc4651a/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0013-audit-4ffa7534751d4ab1/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0013-audit-4ffa7534751d4ab1/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0013-audit-4ffa7534751d4ab1/critic-request.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0013-audit-4ffa7534751d4ab1/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0013-audit-4ffa7534751d4ab1/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0013-audit-4ffa7534751d4ab1/final-verdict.json": {
+    "after": "184ceb336b48833ba4ba891917848e95ae2f6b54c62b493fa502074f3bf8e212",
+    "before": "184ceb336b48833ba4ba891917848e95ae2f6b54c62b493fa502074f3bf8e212"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0013-audit-4ffa7534751d4ab1/input-document.json": {
+    "after": "82c72443ea4f3539a5be491dc0fbc62750fe591963877ee5efe5dc91e7d9bbea",
+    "before": "82c72443ea4f3539a5be491dc0fbc62750fe591963877ee5efe5dc91e7d9bbea"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0013-audit-4ffa7534751d4ab1/parsed-response.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0013-audit-4ffa7534751d4ab1/provenance.json": {
+    "after": "11d6d4112bb84cb09b9a09bfaa7bace84d44a12344b8cc1079e7b101775141ff",
+    "before": "11d6d4112bb84cb09b9a09bfaa7bace84d44a12344b8cc1079e7b101775141ff"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0013-audit-4ffa7534751d4ab1/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0013-audit-4ffa7534751d4ab1/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0014-audit-4ffa7534751d4ab1/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0014-audit-4ffa7534751d4ab1/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0014-audit-4ffa7534751d4ab1/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0014-audit-4ffa7534751d4ab1/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0014-audit-4ffa7534751d4ab1/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0014-audit-4ffa7534751d4ab1/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0014-audit-4ffa7534751d4ab1/input-document.json": {
+    "after": "82c72443ea4f3539a5be491dc0fbc62750fe591963877ee5efe5dc91e7d9bbea",
+    "before": "82c72443ea4f3539a5be491dc0fbc62750fe591963877ee5efe5dc91e7d9bbea"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0014-audit-4ffa7534751d4ab1/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0014-audit-4ffa7534751d4ab1/provenance.json": {
+    "after": "5e6706b7262071c5e9503de8cbe20a98e3c708bffc59e6339fa505aa7216db03",
+    "before": "5e6706b7262071c5e9503de8cbe20a98e3c708bffc59e6339fa505aa7216db03"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0014-audit-4ffa7534751d4ab1/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0014-audit-4ffa7534751d4ab1/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0015-audit-4ffa7534751d4ab1/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0015-audit-4ffa7534751d4ab1/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0015-audit-4ffa7534751d4ab1/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0015-audit-4ffa7534751d4ab1/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0015-audit-4ffa7534751d4ab1/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0015-audit-4ffa7534751d4ab1/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0015-audit-4ffa7534751d4ab1/input-document.json": {
+    "after": "82c72443ea4f3539a5be491dc0fbc62750fe591963877ee5efe5dc91e7d9bbea",
+    "before": "82c72443ea4f3539a5be491dc0fbc62750fe591963877ee5efe5dc91e7d9bbea"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0015-audit-4ffa7534751d4ab1/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0015-audit-4ffa7534751d4ab1/provenance.json": {
+    "after": "afd25ba6de0b9a6e288fe7e80225110cc1892206463ef1402fb740f91c869fe1",
+    "before": "afd25ba6de0b9a6e288fe7e80225110cc1892206463ef1402fb740f91c869fe1"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0015-audit-4ffa7534751d4ab1/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0015-audit-4ffa7534751d4ab1/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0016-audit-bd96932e35fabe0e/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0016-audit-bd96932e35fabe0e/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0016-audit-bd96932e35fabe0e/critic-request.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0016-audit-bd96932e35fabe0e/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0016-audit-bd96932e35fabe0e/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0016-audit-bd96932e35fabe0e/final-verdict.json": {
+    "after": "24a77e4c034892217ec25c1c8774231150f9c0023d65f0701d5afd009df3f7b0",
+    "before": "24a77e4c034892217ec25c1c8774231150f9c0023d65f0701d5afd009df3f7b0"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0016-audit-bd96932e35fabe0e/input-document.json": {
+    "after": "56ffd16587d52b1dd460d95853ab9170d60e894d36a93a728e82f1f019b0875a",
+    "before": "56ffd16587d52b1dd460d95853ab9170d60e894d36a93a728e82f1f019b0875a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0016-audit-bd96932e35fabe0e/parsed-response.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0016-audit-bd96932e35fabe0e/provenance.json": {
+    "after": "0212578db96290171b380a2d4a2a89e2176fd7cf1afb4743523eb6a0c9af7dcd",
+    "before": "0212578db96290171b380a2d4a2a89e2176fd7cf1afb4743523eb6a0c9af7dcd"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0016-audit-bd96932e35fabe0e/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0016-audit-bd96932e35fabe0e/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0017-audit-bd96932e35fabe0e/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0017-audit-bd96932e35fabe0e/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0017-audit-bd96932e35fabe0e/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0017-audit-bd96932e35fabe0e/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0017-audit-bd96932e35fabe0e/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0017-audit-bd96932e35fabe0e/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0017-audit-bd96932e35fabe0e/input-document.json": {
+    "after": "56ffd16587d52b1dd460d95853ab9170d60e894d36a93a728e82f1f019b0875a",
+    "before": "56ffd16587d52b1dd460d95853ab9170d60e894d36a93a728e82f1f019b0875a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0017-audit-bd96932e35fabe0e/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0017-audit-bd96932e35fabe0e/provenance.json": {
+    "after": "f6acccebc41fc5ab5ff91f04522e0a398dce3f44c98917779f923b5d964160cd",
+    "before": "f6acccebc41fc5ab5ff91f04522e0a398dce3f44c98917779f923b5d964160cd"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0017-audit-bd96932e35fabe0e/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0017-audit-bd96932e35fabe0e/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0018-audit-bd96932e35fabe0e/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0018-audit-bd96932e35fabe0e/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0018-audit-bd96932e35fabe0e/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0018-audit-bd96932e35fabe0e/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0018-audit-bd96932e35fabe0e/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0018-audit-bd96932e35fabe0e/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0018-audit-bd96932e35fabe0e/input-document.json": {
+    "after": "56ffd16587d52b1dd460d95853ab9170d60e894d36a93a728e82f1f019b0875a",
+    "before": "56ffd16587d52b1dd460d95853ab9170d60e894d36a93a728e82f1f019b0875a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0018-audit-bd96932e35fabe0e/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0018-audit-bd96932e35fabe0e/provenance.json": {
+    "after": "3634d38a0f69815588095c933d7c1d5ae3571b8df7fb2a20e3589219b7b41e91",
+    "before": "3634d38a0f69815588095c933d7c1d5ae3571b8df7fb2a20e3589219b7b41e91"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0018-audit-bd96932e35fabe0e/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0018-audit-bd96932e35fabe0e/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0019-audit-2a588f3d0f4aa5a4/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0019-audit-2a588f3d0f4aa5a4/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0019-audit-2a588f3d0f4aa5a4/critic-request.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0019-audit-2a588f3d0f4aa5a4/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0019-audit-2a588f3d0f4aa5a4/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0019-audit-2a588f3d0f4aa5a4/final-verdict.json": {
+    "after": "6a7a7106051f11f8e6a74ade894abcf292f285d88cf5d24b02e3113eae21a3ce",
+    "before": "6a7a7106051f11f8e6a74ade894abcf292f285d88cf5d24b02e3113eae21a3ce"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0019-audit-2a588f3d0f4aa5a4/input-document.json": {
+    "after": "f92c9b578f544b8c94d872159393c706e695a36c0f8a664c4d53712052a2092b",
+    "before": "f92c9b578f544b8c94d872159393c706e695a36c0f8a664c4d53712052a2092b"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0019-audit-2a588f3d0f4aa5a4/parsed-response.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0019-audit-2a588f3d0f4aa5a4/provenance.json": {
+    "after": "26c5be17defa975d1e5088f2b86601244a683c800110300627bf4417e7476f3a",
+    "before": "26c5be17defa975d1e5088f2b86601244a683c800110300627bf4417e7476f3a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0019-audit-2a588f3d0f4aa5a4/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0019-audit-2a588f3d0f4aa5a4/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0020-audit-2a588f3d0f4aa5a4/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0020-audit-2a588f3d0f4aa5a4/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0020-audit-2a588f3d0f4aa5a4/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0020-audit-2a588f3d0f4aa5a4/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0020-audit-2a588f3d0f4aa5a4/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0020-audit-2a588f3d0f4aa5a4/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0020-audit-2a588f3d0f4aa5a4/input-document.json": {
+    "after": "f92c9b578f544b8c94d872159393c706e695a36c0f8a664c4d53712052a2092b",
+    "before": "f92c9b578f544b8c94d872159393c706e695a36c0f8a664c4d53712052a2092b"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0020-audit-2a588f3d0f4aa5a4/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0020-audit-2a588f3d0f4aa5a4/provenance.json": {
+    "after": "bc705cf462d0634d00dfdf4eb4bf2f97878162774116e49a0a6a47d747758873",
+    "before": "bc705cf462d0634d00dfdf4eb4bf2f97878162774116e49a0a6a47d747758873"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0020-audit-2a588f3d0f4aa5a4/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0020-audit-2a588f3d0f4aa5a4/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0021-audit-2a588f3d0f4aa5a4/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0021-audit-2a588f3d0f4aa5a4/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0021-audit-2a588f3d0f4aa5a4/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0021-audit-2a588f3d0f4aa5a4/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0021-audit-2a588f3d0f4aa5a4/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0021-audit-2a588f3d0f4aa5a4/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0021-audit-2a588f3d0f4aa5a4/input-document.json": {
+    "after": "f92c9b578f544b8c94d872159393c706e695a36c0f8a664c4d53712052a2092b",
+    "before": "f92c9b578f544b8c94d872159393c706e695a36c0f8a664c4d53712052a2092b"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0021-audit-2a588f3d0f4aa5a4/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0021-audit-2a588f3d0f4aa5a4/provenance.json": {
+    "after": "a3a9d5b62be2560f1c929343a329b5ac3c542f1e9e9e130b60c5ed00d4c359ed",
+    "before": "a3a9d5b62be2560f1c929343a329b5ac3c542f1e9e9e130b60c5ed00d4c359ed"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0021-audit-2a588f3d0f4aa5a4/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0021-audit-2a588f3d0f4aa5a4/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0022-audit-b7c22d52a63a47a2/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0022-audit-b7c22d52a63a47a2/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0022-audit-b7c22d52a63a47a2/critic-request.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0022-audit-b7c22d52a63a47a2/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0022-audit-b7c22d52a63a47a2/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0022-audit-b7c22d52a63a47a2/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0022-audit-b7c22d52a63a47a2/input-document.json": {
+    "after": "de3276e9eb5a7d1193da929cdf2816f33f6531db2cfdf517b12b7c0e6be8e445",
+    "before": "de3276e9eb5a7d1193da929cdf2816f33f6531db2cfdf517b12b7c0e6be8e445"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0022-audit-b7c22d52a63a47a2/parsed-response.json": {
+    "after": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603",
+    "before": "afa7e13f7d21fab0db19e1b42dd497c8523e130629d42d56c324d76e0cc16603"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0022-audit-b7c22d52a63a47a2/provenance.json": {
+    "after": "e81f4dc7352f7b4e9b9d2930c5ea082b27e2745baceb7ba0e9845c9d6cd9a8c0",
+    "before": "e81f4dc7352f7b4e9b9d2930c5ea082b27e2745baceb7ba0e9845c9d6cd9a8c0"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0022-audit-b7c22d52a63a47a2/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0022-audit-b7c22d52a63a47a2/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0023-audit-b7c22d52a63a47a2/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0023-audit-b7c22d52a63a47a2/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0023-audit-b7c22d52a63a47a2/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0023-audit-b7c22d52a63a47a2/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0023-audit-b7c22d52a63a47a2/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0023-audit-b7c22d52a63a47a2/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0023-audit-b7c22d52a63a47a2/input-document.json": {
+    "after": "de3276e9eb5a7d1193da929cdf2816f33f6531db2cfdf517b12b7c0e6be8e445",
+    "before": "de3276e9eb5a7d1193da929cdf2816f33f6531db2cfdf517b12b7c0e6be8e445"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0023-audit-b7c22d52a63a47a2/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0023-audit-b7c22d52a63a47a2/provenance.json": {
+    "after": "a219bc85c487f6d36c86dd1538a9abef2404b5558484609ed3a20d476971357a",
+    "before": "a219bc85c487f6d36c86dd1538a9abef2404b5558484609ed3a20d476971357a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0023-audit-b7c22d52a63a47a2/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0023-audit-b7c22d52a63a47a2/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0024-audit-b7c22d52a63a47a2/blueprint.json": {
+    "after": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158",
+    "before": "6a5ce68a37b34a6f99e213a996ed76805848373e240e13769c53c9811f2b4158"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0024-audit-b7c22d52a63a47a2/calibration.json": {
+    "after": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01",
+    "before": "3446d5f010bd1e2f907328096c231b1844e2ba7babc52b4bc6ec7e59d79d7e01"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0024-audit-b7c22d52a63a47a2/critic-request.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0024-audit-b7c22d52a63a47a2/deterministic-checks.json": {
+    "after": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "before": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0024-audit-b7c22d52a63a47a2/evidence-block.txt": {
+    "after": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a",
+    "before": "5d9f27915c14e7303473fba6587b4be75cf0ea557411d36b01f7ef346346087a"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0024-audit-b7c22d52a63a47a2/final-verdict.json": {
+    "after": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d",
+    "before": "4ac9b8bd1c5e43f51f80a23f321586fe45227e57746c9d3e517dbcc5d8b2b26d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0024-audit-b7c22d52a63a47a2/input-document.json": {
+    "after": "de3276e9eb5a7d1193da929cdf2816f33f6531db2cfdf517b12b7c0e6be8e445",
+    "before": "de3276e9eb5a7d1193da929cdf2816f33f6531db2cfdf517b12b7c0e6be8e445"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0024-audit-b7c22d52a63a47a2/parsed-response.json": {
+    "after": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7",
+    "before": "8468df7ed9029f0668f450a58f290c4620d4b4a3d1deefaa7886aef19619c0a7"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0024-audit-b7c22d52a63a47a2/provenance.json": {
+    "after": "299c093023abd5559a5d509a977f5e06173785f238f074fb537d66d6561bd93d",
+    "before": "299c093023abd5559a5d509a977f5e06173785f238f074fb537d66d6561bd93d"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0024-audit-b7c22d52a63a47a2/raw-response.txt": {
+    "after": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3",
+    "before": "12a7f815cc7633cee1afe7bc391e77616fd98615b8f9bd4838ad295ee5f2d9c3"
+   },
+   "data/workspace-5.16d/synthetic/audit-trail/audits/0024-audit-b7c22d52a63a47a2/template-rules.json": {
+    "after": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281",
+    "before": "1b5db5f49afe45035aa440038fc06d37106c56683c10d516c4a596e9ca49b281"
+   },
+   "data/workspace-5.16d/synthetic/checkpoints.db": {
+    "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "data/workspace-5.16d/synthetic/clarifications.db": {
+    "after": "35f6d217143e5c3265ec44789ea6df4e19a26d7efaf9ab4142e4584056c1773c",
+    "before": "35f6d217143e5c3265ec44789ea6df4e19a26d7efaf9ab4142e4584056c1773c"
+   },
+   "data/workspace-5.16d/synthetic/provisioning.db": {
+    "after": "4c419c35934a4c7af4d8aafde4af986fbf978766e9e2756eb6224a1fba4f3690",
+    "before": "4c419c35934a4c7af4d8aafde4af986fbf978766e9e2756eb6224a1fba4f3690"
+   },
+   "data/workspace-5.16d/synthetic/refresh-history.jsonl": {
+    "after": "d97184d754a28501262c4cfdcb626583b81e2c07b3cf26b67de3350982b71c3c",
+    "before": "d97184d754a28501262c4cfdcb626583b81e2c07b3cf26b67de3350982b71c3c"
+   },
+   "data/workspace-5.16d/synthetic/review_workflow.db": {
+    "after": "715c8e578d10209aece04a41d9050fcedb79fedf81d413f3a688e090c075565c",
+    "before": "715c8e578d10209aece04a41d9050fcedb79fedf81d413f3a688e090c075565c"
+   },
+   "data/workspace-5.16d/synthetic/runs.db": {
+    "after": "96728d2040eb865f971b0d68a53220acfed45a8ca195941df41546f57a2a567b",
+    "before": "96728d2040eb865f971b0d68a53220acfed45a8ca195941df41546f57a2a567b"
+   },
+   "data/workspace-5.16d/synthetic/runtime.json": {
+    "after": "c6164ffbeab31793ba87eee634c11220a8433bfd25b2793e82f6e80388c35514",
+    "before": "c6164ffbeab31793ba87eee634c11220a8433bfd25b2793e82f6e80388c35514"
+   },
+   "data/workspace-5.16d/synthetic/streamlit.log": {
+    "after": "25a5b93f380a321de6626831d1be80421950182671cf0a8bb4e39b2ce97efda0",
+    "before": "25a5b93f380a321de6626831d1be80421950182671cf0a8bb4e39b2ce97efda0"
+   },
+   "data/workspace-5.16d/synthetic/workspace-meta.json": {
+    "after": "5d8a4622c4bc56e819797c3929ca428009e6a49b06774a0caf5880d3371008e8",
+    "before": "5d8a4622c4bc56e819797c3929ca428009e6a49b06774a0caf5880d3371008e8"
+   }
+  },
+  "tree_sha256_after": "f5c115e3fc953a644b97dcd1d783998bc1ea56b8b44ed3987a7df483178adc7a",
+  "tree_sha256_before": "f5c115e3fc953a644b97dcd1d783998bc1ea56b8b44ed3987a7df483178adc7a",
+  "unchanged": true
+ },
+ "fixture_count": 478,
+ "generated_at": "2026-12-28T09:58:46.987842+00:00",
+ "purpose": "Before/after SHA-256 manifest for the untracked/ignored Workspace files and frozen fixtures not covered by git status, plus the protected Scenario A databases (Issue #449 remediation).",
+ "report": "docs/fin-509/phase5.19-issue449-remediation.md",
+ "scenario_a_sha256": {
+  "data/clarifications.db": {
+   "after": "7339759d5df5a7d60b6ff585d2b8f87aeb672d282c725cd2431098b0e2306223",
+   "before": "7339759d5df5a7d60b6ff585d2b8f87aeb672d282c725cd2431098b0e2306223"
+  },
+  "data/runs.db": {
+   "after": "6b1d57d4d1a9299f89ca2416bba4b97577b40ccdc4910d1a93486dc636f9ba61",
+   "before": "6b1d57d4d1a9299f89ca2416bba4b97577b40ccdc4910d1a93486dc636f9ba61"
+  }
+ },
+ "tests_fixtures": {
+  "changed_count": 0,
+  "file_count": 478,
+  "note": "Per-file hashes are intentionally omitted to keep the manifest small; the tree hash covers sorted path/hash pairs.",
+  "tree_sha256_after": "aa48250ba20a297a007d141892192ae6ab94c66aa1b2da1ca6b0f04038be8089",
+  "tree_sha256_before": "aa48250ba20a297a007d141892192ae6ab94c66aa1b2da1ca6b0f04038be8089",
+  "unchanged": true
+ }
+}

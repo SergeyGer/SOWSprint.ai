@@ -84,7 +84,17 @@ EVIDENCE_SUPPORT_ROLES = (
 
 SEMANTIC_VERIFICATION_VERSION = "scenario-b-semantic-support-5.18A-1"
 LIVE_CONFIG_ID = "SCENARIO-B-CONTROLLED-LIVE-001"
+# Historical Phase 5.12C feed configuration (preserved for the offline fixture and archive).
 LIVE_CONFIG_VERSION = "1.5.0"
+# Effective Phase 5.19 configuration: three Critic audits only, no generation, repair, retry,
+# extra audit or other stale Phase 5.12C permission. The old configuration is archived.
+PHASE519_LIVE_CONFIG_VERSION = "1.6.0"
+PHASE519_ADDITIONAL_CAP_USD = 3.0
+PHASE519_PRIOR_TOTAL_SPENT_USD = 15.099945
+PHASE519_OVERALL_REMAINING_USD = 8.900055
+PHASE519_PRIMARY_AUDITS = 1
+PHASE519_DIAGNOSTIC_AUDITS = 2
+PHASE519_CRITIC_CALLS = PHASE519_PRIMARY_AUDITS + PHASE519_DIAGNOSTIC_AUDITS
 LIVE_RUN_ID = "run-scenario-b-live-001"
 LIVE_SESSION_ID = "phase512b-live-001"
 LIVE_STORE_PATH = "data/scenario_b_live/runs.db"

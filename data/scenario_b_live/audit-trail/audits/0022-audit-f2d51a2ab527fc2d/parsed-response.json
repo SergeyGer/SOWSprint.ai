@@ -1,0 +1,45 @@
+{
+  "attempt": 7,
+  "audit_execution_status": "",
+  "calibration_record": {},
+  "candidate_acceptance_status": "",
+  "checked_clauses": 17,
+  "degradation_reason": "",
+  "degraded": false,
+  "dismissed": [
+    "The fixed, non-additive liability caps and stated exceptions match the synthetic parameters.",
+    "No monetary service credits or separate monthly run fee are introduced.",
+    "Final Acceptance starts both hypercare and warranty; the isolated simulations do not start either period.",
+    "The B13 story-acceptance, B17 final-review and B18 retention-simulation procedures are present.",
+    "P1, reconciliation arithmetic, third-party-cost wording, retention, Severity 1 classification, precedence, schedule and current Blueprint version otherwise match the supplied synthetic parameters.",
+    "The synthetic fixture disclaimers and pending human-approval status are explicit."
+  ],
+  "document_quality_status": "",
+  "final_audit_verdict": {},
+  "findings": [
+    {
+      "category": "commercial_risk",
+      "description": "The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing.",
+      "evidence": "Clause 4.4: 'No other trigger releases payment.' Clauses 15.3–15.5 include pro-rata and eligible third-party costs in earned amounts and require an additional invoice when earned exceeds Net Invoiced.",
+      "location": "4.4, 15.3–15.5 and Schedule 2",
+      "remediation": "Clarify in Clause 4.4 and Schedule 2 that the six-trigger rule governs ordinary milestone payments and does not prevent the expressly defined termination reconciliation and payment of its invoiced balance. Preserve the agreed amounts, cap and no-double-recovery rule; obtain a synthetic owner variation if the protected trigger wording must change.",
+      "severity": "high",
+      "target_node": "legal"
+    }
+  ],
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "",
+  "judge_grounding_estimate": null,
+  "measured_grounding": null,
+  "passed": false,
+  "publication_eligibility": "",
+  "quality_score": 0.78,
+  "raw_audit_verdict": {},
+  "raw_quality_score": null,
+  "repair_instructions": [
+    "Reconcile the exclusive scheduled-payment triggers with the termination reconciliation entitlement in Clause 4.4 and Schedule 2, preserving the approved synthetic commercial amounts and cap."
+  ],
+  "summary": "The synthetic draft has one material conflict between its payment-trigger rule and termination reconciliation. All 17 required headings and all cited evidence IDs are present. Runtime consistency checks are recorded separately.",
+  "unsupported_citations": []
+}

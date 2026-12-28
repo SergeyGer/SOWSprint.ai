@@ -431,6 +431,20 @@ def _import_ledger_rows(
                     "created_at TEXT NOT NULL, synthetic INTEGER NOT NULL DEFAULT 0)"
                 )
         target_columns = _table_columns(target_review, "workspace_decisions")
+        if target_columns and target_review.exists():
+            with sqlite3.connect(target_review) as connection:
+                for name, definition in (
+                    ("auth_method", "TEXT NOT NULL DEFAULT ''"),
+                    ("session_id", "TEXT NOT NULL DEFAULT ''"),
+                    ("auth_source", "TEXT NOT NULL DEFAULT ''"),
+                    ("session_proof", "TEXT NOT NULL DEFAULT ''"),
+                    ("supersedes_decision_id", "INTEGER"),
+                ):
+                    if name not in target_columns:
+                        connection.execute(
+                            f"ALTER TABLE workspace_decisions ADD COLUMN {name} {definition}"
+                        )
+            target_columns = _table_columns(target_review, "workspace_decisions")
         wanted = [
             "run_id",
             "revision_number",
@@ -443,6 +457,11 @@ def _import_ledger_rows(
             "status_reason",
             "created_at",
             "synthetic",
+            "auth_method",
+            "session_id",
+            "auth_source",
+            "session_proof",
+            "supersedes_decision_id",
         ]
         shared = [column for column in wanted if column in source_columns and column in target_columns]
         if shared and "run_id" in shared:
@@ -470,10 +489,11 @@ def _import_ledger_rows(
                         imported["workspace_decisions"] += 1
     source_provisioning = Path(source_workspace) / "provisioning.db"
     target_provisioning = Path(target_workspace) / "provisioning.db"
+    source_provisioning_columns = _table_columns(source_provisioning, "provisioning_confirmations")
     if (
         source_provisioning.exists()
         and source_provisioning.resolve() != target_provisioning.resolve()
-        and _table_columns(source_provisioning, "provisioning_confirmations")
+        and source_provisioning_columns
     ):
         placeholders = ",".join("?" for _ in run_ids)
         with _connect_read_only(source_provisioning) as source, sqlite3.connect(
@@ -491,9 +511,36 @@ def _import_ledger_rows(
                 "reviewer": "TEXT",
                 "destinations": "TEXT",
                 "created_at": "TEXT",
+                "auth_method": "TEXT",
+                "actor_role": "TEXT",
+                "session_id": "TEXT",
+                "auth_source": "TEXT",
+                "session_proof": "TEXT",
             }
             target_cols = _table_columns(target_provisioning, "provisioning_confirmations")
-            available = [name for name in columns if name in target_cols]
+            if target_cols:
+                with sqlite3.connect(target_provisioning) as connection:
+                    for name in (
+                        "auth_method",
+                        "actor_role",
+                        "session_id",
+                        "auth_source",
+                        "session_proof",
+                    ):
+                        if name not in target_cols:
+                            connection.execute(
+                                f"ALTER TABLE provisioning_confirmations ADD COLUMN {name} "
+                                "TEXT NOT NULL DEFAULT ''"
+                            )
+                target_cols = _table_columns(target_provisioning, "provisioning_confirmations")
+            # F-2: only select columns the *source* actually has.  A pre-#449 provisioning DB has
+            # no auth_method/session_proof columns; intersecting with source columns keeps the
+            # migration working and preserves the existing rows with empty provenance.
+            available = [
+                name
+                for name in columns
+                if name in source_provisioning_columns and name in target_cols
+            ]
             rows = source.execute(
                 f"SELECT {', '.join(available)} FROM provisioning_confirmations "
                 f"WHERE run_id IN ({placeholders})",

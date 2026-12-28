@@ -428,14 +428,26 @@ def test_three_audits_are_independent_archives_of_one_frozen_revision() -> None:
     assert "0012-audit-14a898e3385500ea" in records
     assert "0013-freeze-audit-14a898e3385500ea" in records
     assert "0014-audit-14a898e3385500ea" in records
-    assert sorted(records)[-6:] == [
+    # Scope to explicit entry ids rather than assuming this Revision 6 group is the
+    # latest: the Phase 5.17D entries 0015-0020 and the Phase 5.19 Revision 8 entries
+    # 0021-0026 are preserved after it.
+    assert {
         "0015-freeze-audit-0f797511301e994b",
         "0016-audit-0f797511301e994b",
         "0017-freeze-audit-0f797511301e994b",
         "0018-audit-0f797511301e994b",
         "0019-freeze-audit-0f797511301e994b",
         "0020-audit-0f797511301e994b",
-    ]
+    } <= set(records)
+    assert {
+        "0021-freeze-audit-f2d51a2ab527fc2d",
+        "0022-audit-f2d51a2ab527fc2d",
+        "0023-freeze-audit-f2d51a2ab527fc2d",
+        "0024-audit-f2d51a2ab527fc2d",
+        "0025-freeze-audit-f2d51a2ab527fc2d",
+        "0026-audit-f2d51a2ab527fc2d",
+    } <= set(records)
+    assert len(records) == 26
     request_hashes = set()
     document_hashes = set()
     for entry in (
@@ -499,8 +511,12 @@ def test_primary_failed_document_quality_and_revision_6_is_rejected(
     run = store.get_run(sb.LIVE_RUN_ID)
     assert run is not None
     assert run.status == "failed"
-    assert run.current_version == 7
-    assert "document quality FAIL" in run.halt_reason
+    # Phase 5.19 advanced the run to Revision 8; the Revision 6 row above is unchanged.
+    assert run.current_version == 8
+    # The historical Phase 5.16 failure still records the document-quality rejection;
+    # the run row's current halt_reason now belongs to the Revision 8 outcome.
+    assert "document quality FAIL" in _read(LIVE_516)["failure"]
+    assert "Revision 8 is rejected" in run.halt_reason
 
 
 def test_phase_5_16c_budget_three_calls_and_remaining_budget_are_recorded() -> None:
@@ -508,7 +524,7 @@ def test_phase_5_16c_budget_three_calls_and_remaining_budget_are_recorded() -> N
     summary = _read(BUDGET_516)
     live = _read(LIVE_516)
     attempts = ledger["attempts"]
-    assert len(attempts) == 11
+    assert len(attempts) == 14
     phase516_attempts = [item for item in attempts if item.get("phase") == "5.16C"]
     assert len(phase516_attempts) == 3
     assert [item["audit_ordinal"] for item in phase516_attempts] == [1, 2, 3]
@@ -519,10 +535,12 @@ def test_phase_5_16c_budget_three_calls_and_remaining_budget_are_recorded() -> N
     ]
     costs = [item["spent_usd"] for item in phase516_attempts]
     assert costs == pytest.approx([0.054531, 0.015395, 0.013885])
-    assert ledger["spent_usd"] == pytest.approx(1.340548)
-    assert ledger["remaining_usd"] == pytest.approx(3.659452)
-    assert ledger["total_approved_spent_usd"] == pytest.approx(15.099945)
-    assert ledger["total_approved_remaining_usd"] == pytest.approx(8.900055)
+    # Current overarching ledger totals include the Phase 5.19 Revision 8 audits;
+    # the Phase 5.16C per-attempt costs above and summary artifact below stay historical.
+    assert ledger["spent_usd"] == pytest.approx(1.42757)
+    assert ledger["remaining_usd"] == pytest.approx(3.57243)
+    assert ledger["total_approved_spent_usd"] == pytest.approx(15.186967)
+    assert ledger["total_approved_remaining_usd"] == pytest.approx(8.813033)
     assert summary["critic_calls"] == 3
     assert summary["critic_cost_usd"] == pytest.approx(0.083811)
     assert summary["phase516_spent_this_phase_usd"] == pytest.approx(0.083811)

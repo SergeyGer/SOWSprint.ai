@@ -1,0 +1,29 @@
+{
+  "authorization_status": "PENDING_OWNER_AUTHORIZATION",
+  "corrected_candidate_document_sha256": "c64efa0b59f360b724bc4b8acaf1d2b1e926a024cf38a02c099369dcd5f71023",
+  "corrected_candidate_file_sha256": "6537192d4f1b48a8442e250562b642ee38f502cbe13348841bc156872befaf84",
+  "decisions": [
+    {
+      "decision": "Authorize or decline the paid audit of the corrected Revision 8 SHA-256.",
+      "detail": "Owner must independently verify the new corrected candidate SHA-256, the corrected history table, the evidence overlay and the cap. Until a separate record has status AUTHORIZED, matching this SHA and the pre-assigned audit group, the live path is refused.",
+      "id": "OD-B28-AUTHORIZATION",
+      "status": "PENDING"
+    },
+    {
+      "decision": "Decide how the corrected SHA-256 is recorded against revision numbering: record it against the existing Revision 8 row/audits only by an explicit owner decision, or assign a new revision number.",
+      "detail": "The live Revision 8 row and audits 0021-0026 belong to the old rejected SHA 58982c82... and are historical. No live revision row has been inserted for the corrected SHA.",
+      "id": "OD-B28-REVISION-NUMBERING",
+      "status": "OPEN"
+    }
+  ],
+  "generated_at_utc": "2026-12-28T10:00:00Z",
+  "no_agent_action": "No authorization, approval, publication, provisioning, revision row, audit-trail entry, commit or external write was performed.",
+  "old_candidate_document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+  "open_questions": [
+    "Does the owner accept Revision 5 as the unified user-facing first application for B10-B12?",
+    "How should the corrected SHA be recorded given that live Revision 8 already belongs to the old rejected SHA?",
+    "Should the corrected evidence overlay/fixtures be promoted to the active source set for the audit?"
+  ],
+  "paid_authorization_granted": false,
+  "phase": "5.19-correction"
+}

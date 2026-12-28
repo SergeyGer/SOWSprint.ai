@@ -1,0 +1,301 @@
+{
+  "after": {
+    "budget": {
+      "approved_budget_usd": 24.0,
+      "cap_usd": 5.0,
+      "last_phase": "5.19",
+      "remaining_usd": 3.57243,
+      "spent_usd": 1.42757,
+      "total_approved_remaining_usd": 8.813033,
+      "total_approved_spent_usd": 15.186967
+    },
+    "budget_attempts": 14,
+    "budget_attempts_sha256": "82722f6bb6d52bd9a00fd297ee34ba3087ab2c6c1d788357e6c6d6765e18e5d3",
+    "budget_phase_auth_sha256": "bfbae75af9e7a4ce91dccaca1dff4f7f4fbde31577872f7b3ad1d18d2a495c6c",
+    "budget_phase_authorisations": 2,
+    "db_sha256": {
+      "data/clarifications.db": "7339759d5df5a7d60b6ff585d2b8f87aeb672d282c725cd2431098b0e2306223",
+      "data/runs.db": "6b1d57d4d1a9299f89ca2416bba4b97577b40ccdc4910d1a93486dc636f9ba61",
+      "data/scenario_b_live/clarifications.db": "00300a86c3c79a840d5c80347e2c441c14ce2add616125a8c1bb9cb988ad7f86",
+      "data/scenario_b_live/runs.db": "24f0cc481db12ea3255117f20f8f0881679c77d4dc73207c3408cc2bf0dbb272",
+      "data/workspace-5.16d/real/runs.db": "6636a307960cb59a4e62acf6b1efc4331c86b947e527866bdb4429c2fc3f11bc"
+    },
+    "docs/fin-509/phase5.18-revision-8-candidate.json": "67fd8e03aa90a3e1e3955074ef8c67b4c5de0d5fb0ccf323cf9845772fec8fa2",
+    "docs/fin-509/phase5.18-revision-8-candidate.pdf": "07f168a247d753a439af5593c7cce88aaed5e3ca4b62981f9bdea352634e22f4",
+    "docs/fin-509/phase5.18-revision-8-word.docx": "80b7a6930c87e7d0acd67410844007bccf08a822558b8edde68c86a2160483cf",
+    "docs/fin-509/phase5.19-revision-8-rejected-candidate.pdf": "aab9cb975987b788f64961c77f6233cda21faa9449cfc8aefd42ca2770a6ab9c",
+    "docs/fin-509/phase5.19-revision-8-word.docx": "f2c1b2cbc3f21fbe42c069b9d6d63af0ddef08120241886df9ca98a99446a622",
+    "scenario_b_live_revision_row_hashes": {
+      "1": "64e6986ee308e5d40c9ce79fd95b6850ceb6348d4275bcce5fe4d09c8eb50bce",
+      "2": "8ded17ec5c6746ece4c97355a18e58a882b4f93fdb822f0d3daccd0997022169",
+      "3": "8ed828340e2c74f5cfa8d1dbe24ad66d4a3a3837521390f87a07e6f19ea0064a",
+      "4": "740d608cc5fead98c503afaa2567e09525aeaec36234e81e3244ec00c4243c06",
+      "5": "e52674cac909f5d7e8f71834a7f10ca83e0ac7056e06cb756fb84dc88f8861a7",
+      "6": "1e0a085f0b00103e9b1e3a8bac087d3daaf07a314aedb2a4bf221ae6fee5b120",
+      "7": "1526938f8a481cf142137d758c041dec4171dc2fa1c12062bf4d542ffba73833",
+      "8": "3817e6e81d259aa1c8c6cac03aab26687bb832461e70eebff610ce59cecec94e"
+    },
+    "scenario_b_live_revision_status": {
+      "1": "audited",
+      "2": "rejected",
+      "3": "rejected",
+      "4": "rejected",
+      "5": "rejected",
+      "6": "rejected",
+      "7": "rejected",
+      "8": "rejected"
+    },
+    "scenario_b_live_run_current_version": 8,
+    "tree:data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d": "d63dfa427b4dba1f39ef7f36d39cbb306197ed62e93f1ca9b2d2597d417d29f6",
+    "tree:data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d": "5e920165e380c8b12140a57bad5fd0fd6184e72de2a0eb3826bc3f00448ef344",
+    "tree:data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d": "ae08304f5f7f20a77f0483dc2b55e1a88a5590c19c78a4c38e34468ec111cd9a",
+    "tree:data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d": "1c88a11c828d8b68bc9c0590c89c64f39b9de32bb8adb0b0d16336ab70203d39",
+    "tree:data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d": "bad7cd5ac415e97532504ce76f0194c5a0b21707ddba33fb4e98fb632a2dc76e",
+    "tree:data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d": "ca3613ec127a6d5875b29c16090ded6ccef91325c5050376a55dba8aaecc4cdf",
+    "workspace_current_version": 7,
+    "workspace_revision_rows": [
+      [
+        1,
+        "audited"
+      ],
+      [
+        2,
+        "rejected"
+      ],
+      [
+        3,
+        "rejected"
+      ],
+      [
+        4,
+        "rejected"
+      ],
+      [
+        5,
+        "rejected"
+      ],
+      [
+        6,
+        "rejected"
+      ],
+      [
+        7,
+        "rejected"
+      ]
+    ]
+  },
+  "before": {
+    "budget": {
+      "approved_budget_usd": 24.0,
+      "cap_usd": 5.0,
+      "last_phase": "5.19",
+      "remaining_usd": 3.57243,
+      "spent_usd": 1.42757,
+      "total_approved_remaining_usd": 8.813033,
+      "total_approved_spent_usd": 15.186967
+    },
+    "budget_attempts": 14,
+    "budget_attempts_sha256": "82722f6bb6d52bd9a00fd297ee34ba3087ab2c6c1d788357e6c6d6765e18e5d3",
+    "budget_phase_auth_sha256": "5b345d5a34ca8c0f0183d84c684d32eecfb24eb0c4c530fa6964ff18b4e5af1a",
+    "budget_phase_authorisations": 1,
+    "db_sha256": {
+      "data/clarifications.db": "7339759d5df5a7d60b6ff585d2b8f87aeb672d282c725cd2431098b0e2306223",
+      "data/runs.db": "6b1d57d4d1a9299f89ca2416bba4b97577b40ccdc4910d1a93486dc636f9ba61",
+      "data/scenario_b_live/clarifications.db": "00300a86c3c79a840d5c80347e2c441c14ce2add616125a8c1bb9cb988ad7f86",
+      "data/scenario_b_live/runs.db": "24f0cc481db12ea3255117f20f8f0881679c77d4dc73207c3408cc2bf0dbb272",
+      "data/workspace-5.16d/real/runs.db": "6636a307960cb59a4e62acf6b1efc4331c86b947e527866bdb4429c2fc3f11bc"
+    },
+    "docs/fin-509/phase5.18-revision-8-candidate.json": "67fd8e03aa90a3e1e3955074ef8c67b4c5de0d5fb0ccf323cf9845772fec8fa2",
+    "docs/fin-509/phase5.18-revision-8-candidate.pdf": "07f168a247d753a439af5593c7cce88aaed5e3ca4b62981f9bdea352634e22f4",
+    "docs/fin-509/phase5.18-revision-8-word.docx": "80b7a6930c87e7d0acd67410844007bccf08a822558b8edde68c86a2160483cf",
+    "docs/fin-509/phase5.19-revision-8-rejected-candidate.pdf": "aab9cb975987b788f64961c77f6233cda21faa9449cfc8aefd42ca2770a6ab9c",
+    "docs/fin-509/phase5.19-revision-8-word.docx": "f2c1b2cbc3f21fbe42c069b9d6d63af0ddef08120241886df9ca98a99446a622",
+    "generated_at_utc": "2026-12-28T09:52:18Z",
+    "scenario_b_live_revision_row_hashes": {
+      "1": "64e6986ee308e5d40c9ce79fd95b6850ceb6348d4275bcce5fe4d09c8eb50bce",
+      "2": "8ded17ec5c6746ece4c97355a18e58a882b4f93fdb822f0d3daccd0997022169",
+      "3": "8ed828340e2c74f5cfa8d1dbe24ad66d4a3a3837521390f87a07e6f19ea0064a",
+      "4": "740d608cc5fead98c503afaa2567e09525aeaec36234e81e3244ec00c4243c06",
+      "5": "e52674cac909f5d7e8f71834a7f10ca83e0ac7056e06cb756fb84dc88f8861a7",
+      "6": "1e0a085f0b00103e9b1e3a8bac087d3daaf07a314aedb2a4bf221ae6fee5b120",
+      "7": "1526938f8a481cf142137d758c041dec4171dc2fa1c12062bf4d542ffba73833",
+      "8": "3817e6e81d259aa1c8c6cac03aab26687bb832461e70eebff610ce59cecec94e"
+    },
+    "scenario_b_live_revision_status": {
+      "1": "audited",
+      "2": "rejected",
+      "3": "rejected",
+      "4": "rejected",
+      "5": "rejected",
+      "6": "rejected",
+      "7": "rejected",
+      "8": "rejected"
+    },
+    "scenario_b_live_run_current_version": 8,
+    "tree:data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d": "d63dfa427b4dba1f39ef7f36d39cbb306197ed62e93f1ca9b2d2597d417d29f6",
+    "tree:data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d": "5e920165e380c8b12140a57bad5fd0fd6184e72de2a0eb3826bc3f00448ef344",
+    "tree:data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d": "ae08304f5f7f20a77f0483dc2b55e1a88a5590c19c78a4c38e34468ec111cd9a",
+    "tree:data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d": "1c88a11c828d8b68bc9c0590c89c64f39b9de32bb8adb0b0d16336ab70203d39",
+    "tree:data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d": "bad7cd5ac415e97532504ce76f0194c5a0b21707ddba33fb4e98fb632a2dc76e",
+    "tree:data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d": "ca3613ec127a6d5875b29c16090ded6ccef91325c5050376a55dba8aaecc4cdf",
+    "workspace_current_version": 7,
+    "workspace_revision_rows": [
+      [
+        1,
+        "audited"
+      ],
+      [
+        2,
+        "rejected"
+      ],
+      [
+        3,
+        "rejected"
+      ],
+      [
+        4,
+        "rejected"
+      ],
+      [
+        5,
+        "rejected"
+      ],
+      [
+        6,
+        "rejected"
+      ],
+      [
+        7,
+        "rejected"
+      ]
+    ]
+  },
+  "checks": {
+    "audits_0021_0026_unchanged": true,
+    "budget_attempts_unchanged": true,
+    "budget_totals_unchanged": true,
+    "live_revision_rows_1_to_8_unchanged": true,
+    "no_new_paid_spend": true,
+    "old_candidate_files_unchanged": true,
+    "old_rev8_row_still_rejected": true,
+    "pending_ledger_record_added": true,
+    "phase519_old_spend_preserved": true,
+    "phase519_protected_historical_documents_unchanged": true,
+    "prior_phase_authorisations_preserved": true,
+    "scenario_a_main_databases_unchanged": true,
+    "scenario_b_live_databases_unchanged": true,
+    "workspace_still_pinned_to_revision_7": true
+  },
+  "errors": [],
+  "historical_baseline": {
+    "path": "docs/fin-509/phase5.19-correction-historical-baseline.json",
+    "sha256": "4d63cfd12f647be5c7b6674c2968704d491063427d96b980b7c396c8a070b27c"
+  },
+  "new_pending_ledger_record": {
+    "additional_audits_authorised": 0,
+    "additional_cap_usd": 3.0,
+    "approved_project_budget_usd": 24.0,
+    "audit_group_id": "audit-group-106519d226d4b31c",
+    "audit_plan": {
+      "audit_attempt": 8,
+      "audit_group_id": "audit-group-106519d226d4b31c",
+      "audit_id": "audit-e39b632e9843e9be",
+      "destinations": [
+        "jira",
+        "notion"
+      ],
+      "diagnostic_audit_ordinals": [
+        2,
+        3
+      ],
+      "diagnostic_audits": 2,
+      "plan_hash": "248a4e4c1f76",
+      "preassigned_before_any_paid_call": true,
+      "primary_audit_ordinal": 1,
+      "primary_audits": 1,
+      "roles_pre_assigned": [
+        {
+          "audit_ordinal": 1,
+          "role": "primary"
+        },
+        {
+          "audit_ordinal": 2,
+          "role": "diagnostic"
+        },
+        {
+          "audit_ordinal": 3,
+          "role": "diagnostic"
+        }
+      ],
+      "session_ids": {
+        "1": "phase519-correction-live-1",
+        "2": "phase519-correction-live-2",
+        "3": "phase519-correction-live-3"
+      },
+      "snapshot_digest": "106519d226d4b31ca049ee1d91af0c6774e5f7994bef4839bcd73336c6bbe0e1",
+      "snapshot_version": 8
+    },
+    "authorisation_id": "SCENARIO-B-PHASE519-CORRECTION-REV8-THREE-CRITIC-AUDITS",
+    "authorisation_status": "PENDING_OWNER_AUTHORIZATION",
+    "authorised": false,
+    "authorised_by": null,
+    "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
+    "blueprint_version": "1.4.0",
+    "carry_over_assumptions": false,
+    "commercial_record": "5.18A-1",
+    "critic_calls_authorised": 0,
+    "diagnostic_audits": 2,
+    "document_sha256": "c64efa0b59f360b724bc4b8acaf1d2b1e926a024cf38a02c099369dcd5f71023",
+    "dry_run_integrations": true,
+    "external_calls": 0,
+    "external_read_calls": 0,
+    "external_writes": 0,
+    "fits_overall_budget": true,
+    "fits_phase_cap": true,
+    "full_regenerations_authorised": 0,
+    "human_approval": "not_automatic; a real Workspace decision is required",
+    "integration_calls_authorised": 0,
+    "legal_calls_authorised": 0,
+    "no_budget_increase": true,
+    "old_document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+    "old_phase_5_19_authorisation_id": "SCENARIO-B-PHASE519-REV8-THREE-CRITIC-AUDITS",
+    "old_phase_5_19_spent_usd": 0.087022,
+    "overall_remaining_before_usd": 8.813033,
+    "pending_owner_decision": true,
+    "phase": "5.19-correction",
+    "planned_critic_calls": 3,
+    "primary_audits": 1,
+    "prior_total_spent_usd": 15.186967,
+    "projected_worst_case_per_call_usd": 0.274037,
+    "projected_worst_case_total_usd": 0.822111,
+    "provisioning": "not_allowed",
+    "publication": "not_allowed",
+    "recorded_at_utc": "2026-12-28T10:00:00Z",
+    "repair_cycles_authorised": 0,
+    "retries_authorised": 0,
+    "scope": "Pending owner decision: corrected Revision 8 with new SHA-256; if authorized, exactly three Critic calls (1 primary, 2 diagnostics); zero Legal, repair, regeneration, retry, extra audit or integration calls.",
+    "spent_usd": 0.0,
+    "status": "PENDING_OWNER_AUTHORIZATION",
+    "stop_rules": [
+      "input mismatch",
+      "budget risk",
+      "no progress",
+      "repeated unresolved finding",
+      "new commercial decision required"
+    ],
+    "token_limit_increases_authorised": 0,
+    "unspent": true,
+    "unused_cap_remains_in_general_budget": true
+  },
+  "ok": true,
+  "protected_phase519_documents": {
+    "baseline": {
+      "path": "docs/fin-509/phase5.19-protected-baseline.json",
+      "sha256": "e8fe23c6a42b814d9c7498ed283dca94651716e28ab2d0fafcf288cc3ddedc23"
+    },
+    "budget_ledger_excluded_because_append_only": true,
+    "checked": 487,
+    "errors": [],
+    "ok": true
+  }
+}

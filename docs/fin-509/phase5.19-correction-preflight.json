@@ -1,0 +1,162 @@
+{
+  "agent_observed_group_id": "audit-group-106519d226d4b31c",
+  "audit_group_id": "audit-group-106519d226d4b31c",
+  "audit_plan": {
+    "audit_attempt": 8,
+    "audit_group_id": "audit-group-106519d226d4b31c",
+    "audit_id": "audit-e39b632e9843e9be",
+    "destinations": [
+      "jira",
+      "notion"
+    ],
+    "diagnostic_audit_ordinals": [
+      2,
+      3
+    ],
+    "diagnostic_audits": 2,
+    "plan_hash": "248a4e4c1f76",
+    "preassigned_before_any_paid_call": true,
+    "primary_audit_ordinal": 1,
+    "primary_audits": 1,
+    "roles_pre_assigned": [
+      {
+        "audit_ordinal": 1,
+        "role": "primary"
+      },
+      {
+        "audit_ordinal": 2,
+        "role": "diagnostic"
+      },
+      {
+        "audit_ordinal": 3,
+        "role": "diagnostic"
+      }
+    ],
+    "session_ids": {
+      "1": "phase519-correction-live-1",
+      "2": "phase519-correction-live-2",
+      "3": "phase519-correction-live-3"
+    },
+    "snapshot_digest": "106519d226d4b31ca049ee1d91af0c6774e5f7994bef4839bcd73336c6bbe0e1",
+    "snapshot_version": 8
+  },
+  "authorisation_id": "SCENARIO-B-PHASE519-CORRECTION-REV8-THREE-CRITIC-AUDITS",
+  "authorization_binding": {
+    "path": "docs/fin-509/phase5.19-correction-authorization-pending.json",
+    "sha256": "1d4844b140763271559740b19d8a7a7d277b5e407680eaf8fe5126060cf65773"
+  },
+  "b28_checks_binding": {
+    "path": "docs/fin-509/phase5.19-correction-b28-checks.json",
+    "sha256": "7cc51defa11779e142dc92e1f7b0328de861f57faf5f23410e8408994097bfa0"
+  },
+  "blocked": true,
+  "blocker_codes": [
+    "AUTHORIZATION_PENDING"
+  ],
+  "blockers": [
+    {
+      "code": "AUTHORIZATION_PENDING",
+      "detail": {
+        "authorised": false,
+        "status": "PENDING_OWNER_AUTHORIZATION"
+      },
+      "message": "authorization status is pending owner decision; paid calls are refused"
+    }
+  ],
+  "budget": {
+    "additional_cap_usd": 3.0,
+    "carry_over_assumptions": false,
+    "fits_overall_budget": true,
+    "fits_phase_cap": true,
+    "no_budget_increase": true,
+    "old_phase_5_19_spent_usd": 0.087022,
+    "pending_unspent": true,
+    "projected_worst_case_total_usd": 0.822111,
+    "total_approved_remaining_usd": 8.813033,
+    "total_approved_spent_usd": 15.186967
+  },
+  "candidate": {
+    "displayed_digest": "c64efa0b59f360b724bc4b8acaf1d2b1e926a024cf38a02c099369dcd5f71023",
+    "document_sha256": "c64efa0b59f360b724bc4b8acaf1d2b1e926a024cf38a02c099369dcd5f71023",
+    "file_sha256": "6537192d4f1b48a8442e250562b642ee38f502cbe13348841bc156872befaf84"
+  },
+  "checks": {
+    "authorization_effective": false,
+    "authorization_matches_group": true,
+    "authorization_matches_sha": true,
+    "authorization_present": true,
+    "b28_ok": true,
+    "budget_totals_unchanged": true,
+    "candidate_blueprint_commercial": true,
+    "candidate_digest_matches_document": true,
+    "config_audit_group_id": "audit-group-106519d226d4b31c",
+    "config_authorisation_status": "PENDING_OWNER_AUTHORIZATION",
+    "config_authorised_calls_is_zero_pending": true,
+    "config_blueprint_version": true,
+    "config_commercial_record": true,
+    "config_is_v1_7_0": true,
+    "config_roles_preassigned": true,
+    "config_zero_other_permissions": true,
+    "corrected_evidence_ok": true,
+    "historical_invariants_ok": true,
+    "ledger_approved_budget_usd": 24.0,
+    "ledger_available": true,
+    "ledger_old_phase519_spent_unchanged": true,
+    "ledger_old_phase519_spent_usd": 0.087022,
+    "ledger_pending_record_present": true,
+    "ledger_pending_record_unspent": true,
+    "ledger_total_remaining_usd": 8.813033,
+    "ledger_total_spent_usd": 15.186967,
+    "phase_cap_usd": 3.0,
+    "projected_worst_case_per_call_usd": 0.274037,
+    "projected_worst_case_total_usd": 0.822111,
+    "stale_config_flags": []
+  },
+  "config_binding": {
+    "path": "docs/fin-509/scenario-b/controlled-live-config-v1.7.0-pending.json",
+    "sha256": "46427d37270f8ed177d2fd0cffec08decc9825379080937cda23f25f9a850ea1"
+  },
+  "expected_audit_group_id": "audit-group-106519d226d4b31c",
+  "generated_at_utc": "2026-12-28T10:00:00Z",
+  "historical_invariants_binding": {
+    "path": "docs/fin-509/phase5.19-correction-historical-invariants.json",
+    "sha256": "acca1d01b8fc1edff507078f5f5cfbe9679e1b9ca699f840e7a21552677cdf18"
+  },
+  "ledger_binding": {
+    "path": "docs/fin-509/phase5.12b-budget.json",
+    "sha256": "d57cde9235d389e94e6eebddb78cad9e1a4dbd8c8edfb9f7d66b9308ee1a330c"
+  },
+  "network_calls_made_by_preflight": 0,
+  "note": "This preflight never spends money. The prepared state is pending owner authorization and must refuse the live path.",
+  "old_phase_5_19_preserved": {
+    "audits": [
+      "0021-freeze-audit-f2d51a2ab527fc2d",
+      "0022-audit-f2d51a2ab527fc2d",
+      "0023-freeze-audit-f2d51a2ab527fc2d",
+      "0024-audit-f2d51a2ab527fc2d",
+      "0025-freeze-audit-f2d51a2ab527fc2d",
+      "0026-audit-f2d51a2ab527fc2d"
+    ],
+    "historical_document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+    "live_revision_8_status": "rejected",
+    "workspace_revision_pinned": 7
+  },
+  "paid_calls_made_by_preflight": 0,
+  "phase": "5.19-correction",
+  "projected_worst_case_per_call_usd": 0.274037,
+  "projected_worst_case_total_usd": 0.822111,
+  "readiness_checks": {
+    "authorization_matches_audit_group": true,
+    "authorization_matches_corrected_sha": true,
+    "authorization_present": true,
+    "authorization_status": "PENDING_OWNER_AUTHORIZATION",
+    "b28_check_passes": true,
+    "budget_cap_fits": true,
+    "corrected_evidence_check_passes": true,
+    "historical_invariants_ok": true,
+    "shown_digest_matches_corrected_candidate": true,
+    "stale_phase_512c_config_effective": false
+  },
+  "ready_for_live": false,
+  "status": "BLOCKED_AWAITING_OWNER_AUTHORIZATION"
+}

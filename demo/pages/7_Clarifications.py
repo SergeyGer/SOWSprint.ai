@@ -21,7 +21,11 @@ for entry in (ROOT / "src", ROOT / "demo", ROOT):
         sys.path.insert(0, str(entry))
 
 from navigation import render_sidebar  # noqa: E402
-from workspace_auth import current_identity, render_sign_in  # noqa: E402
+from workspace_auth import (  # noqa: E402
+    current_identity,
+    current_session_token,
+    render_sign_in,
+)
 
 from sowsprint.workspace.clarification_context import (  # noqa: E402
     location_context,
@@ -61,6 +65,7 @@ if identity is None:
     st.stop()
 
 service = WorkspaceService(config)
+session_token = current_session_token()
 can_answer = has_permission(identity.role, WorkspacePermission.ANSWER_CLARIFICATIONS)
 writable, read_only_reason = service.clarification_write_status()
 
@@ -197,7 +202,7 @@ def _question_card(
                         str(request.get("request_id")),
                         answer,
                         actor_id=identity.username,
-                        actor_role=identity.role,
+                        session_token=session_token,
                     )
                     st.session_state["clarification_saved_message"] = (
                         "Answer saved verbatim. It will be used as a requirement for the next "

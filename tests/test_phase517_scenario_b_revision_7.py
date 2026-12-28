@@ -260,13 +260,30 @@ def test_five_clarifications_closed_with_history_preserved() -> None:
     assert all(item["status_after"] == "answered" for item in payload["mappings"])
     assert all(item["history_preserved"]["question_unchanged"] for item in payload["mappings"])
     assert all(item["history_preserved"]["created_at_unchanged"] for item in payload["mappings"])
+    # The five B19-B22 requests stay answered. The later Revision 8 audits
+    # raised two separate clarification requests, which are open without
+    # reopening any of the five historical rows.
     uri = CLARIFICATION_DB.resolve().as_uri() + "?mode=ro&immutable=1"
     with sqlite3.connect(uri, uri=True) as connection:
-        open_count = connection.execute(
-            "SELECT COUNT(*) FROM clarification_requests WHERE run_id = ? AND status = 'open'",
-            (sb.LIVE_RUN_ID,),
-        ).fetchone()[0]
-        assert open_count == 0
+        open_ids = {
+            row[0]
+            for row in connection.execute(
+                "SELECT request_id FROM clarification_requests "
+                "WHERE run_id = ? AND status = 'open'",
+                (sb.LIVE_RUN_ID,),
+            ).fetchall()
+        }
+        answered_ids = {
+            row[0]
+            for row in connection.execute(
+                "SELECT request_id FROM clarification_requests "
+                "WHERE run_id = ? AND status = 'answered'",
+                (sb.LIVE_RUN_ID,),
+            ).fetchall()
+        }
+    assert expected <= answered_ids
+    assert open_ids == {"clar-794216999d1297a9", "clar-44a952d9f2e239bf"}
+    assert not (open_ids & expected)
 
 
 def test_p04_severity_rule_is_activated_and_historical_recalc_is_unchanged() -> None:

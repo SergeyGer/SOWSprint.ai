@@ -43,6 +43,7 @@ from .config import WorkspaceConfig
 from .decisions import WorkspaceDecision
 from .roles import WorkspaceRole, parse_workspace_roles
 from .service import WorkspaceCase, WorkspaceService
+from .session_proof import verify_session_proof
 
 #: The audit-trail integrity detail is stable for tests and reports.
 AUDIT_TRAIL_MATCH_FIELDS = ("audit_id", "snapshot_digest", "run_id", "revision_number", "calibration_sha256")
@@ -68,6 +69,10 @@ class PublicationCode(str, Enum):
     STORE_UNREADABLE = "workspace_store_unreadable"
     TRUSTED_IDENTITY_REQUIRED = "trusted_identity_required"
     TRUSTED_ROLE_CLAIM_MISMATCH = "trusted_role_claim_mismatch"
+    APPROVAL_SESSION_REQUIRED = "approval_session_required"
+    PROVISIONING_TRUST_REQUIRED = "provisioning_trust_required"
+    APPROVAL_SESSION_PROOF_INVALID = "approval_session_proof_invalid"
+    PROVISIONING_SESSION_PROOF_INVALID = "provisioning_session_proof_invalid"
 
 
 @dataclass(frozen=True)
@@ -119,6 +124,10 @@ class WorkspacePublicationDecision:
     policy_reason: str
     requested_revision_number: int | None
     requested_snapshot_digest: str
+    #: Issue #449: whether an existing provisioning confirmation carries a valid trusted
+    #: server-side identity/session proof.  True when there is no confirmation to doubt.
+    provisioning_trusted: bool = True
+    provisioning_roles: tuple[str, ...] = ()
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -159,6 +168,8 @@ class WorkspacePublicationDecision:
             "policy_reason": self.policy_reason,
             "requested_revision_number": self.requested_revision_number,
             "requested_snapshot_digest": self.requested_snapshot_digest,
+            "provisioning_trusted": self.provisioning_trusted,
+            "provisioning_roles": list(self.provisioning_roles),
         }
 
 
@@ -478,6 +489,41 @@ def evaluate_workspace_publication(
                     "the approval actor's trusted server-side account does not hold the Approver role"
                 )
 
+    # 4c. Issue #449: a real approval must have been written by the service through a live,
+    # server-issued session.  A row created directly in the ledger (or by the old explicit test
+    # fallback) has no session proof and cannot authorise publication, even for a real Approver.
+    if approval_ok and not synthetic:
+        if (
+            (decision.auth_method or "") != "session"
+            or not (decision.session_id or "").strip()
+        ):
+            approval_ok = False
+            if code == PublicationCode.ALLOWED.value:
+                code = PublicationCode.APPROVAL_SESSION_REQUIRED.value
+            reasons.append(
+                "the approval has no server-issued session binding; it was not recorded through "
+                "an authenticated Workspace session"
+            )
+        elif not verify_session_proof(
+            decision.session_proof,
+            action=decision.decision,
+            run_id=run_id,
+            revision_number=decision.revision_number,
+            snapshot_digest=decision.snapshot_digest,
+            actor_id=decision.actor_id,
+            actor_role=decision.actor_role,
+            session_id=decision.session_id,
+            auth_source=decision.auth_source,
+        ):
+            # F-4: a fabricated auth_method/session_id pair has no valid server-side proof.
+            approval_ok = False
+            if code == PublicationCode.ALLOWED.value:
+                code = PublicationCode.APPROVAL_SESSION_PROOF_INVALID.value
+            reasons.append(
+                "the approval's session proof is missing, invalid, expired, or bound to different "
+                "run/revision/digest/actor/role/session values; the row cannot authorise publication"
+            )
+
     # 5. Real publication cannot use synthetic state, even if every other field says approved.
     if synthetic:
         approval_ok = False
@@ -526,15 +572,85 @@ def evaluate_workspace_publication(
             + (policy.reason or (policy.code.value if policy.code else "blocked"))
         )
 
-    # 8. Separate provisioning confirmation, bound to the same digest.
+    # 8. Separate provisioning confirmation, bound to the same digest.  Issue #449: a real
+    # confirmation is re-bound to the trusted server-side account store and must carry the
+    # separate Provisioning Authorizer role and a session proof.
     confirmation = case.provisioning_confirmation
     provisioning_confirmed = confirmation is not None
+    provisioning_trusted = True
+    provisioning_roles: tuple[str, ...] = ()
     if require_provisioning and not provisioning_confirmed:
         if code == PublicationCode.ALLOWED.value:
             code = PublicationCode.PROVISIONING_NOT_CONFIRMED.value
         reasons.append(
             "provisioning is separate and has not been explicitly confirmed for this exact snapshot digest"
         )
+    if confirmation is not None and not synthetic:
+        provisioning_roles = tuple(
+            role.value
+            for role in sorted(
+                parse_workspace_roles(confirmation.actor_role), key=lambda role: role.value
+            )
+        )
+        trusted_provisioning_context = auth_context or ServerAuthContext.from_settings()
+        trusted_provisioner_roles = trusted_provisioning_context.roles_for(confirmation.reviewer)
+        if trusted_provisioner_roles is None:
+            provisioning_trusted = False
+            if code == PublicationCode.ALLOWED.value:
+                code = PublicationCode.PROVISIONING_TRUST_REQUIRED.value
+            reasons.append(
+                "the provisioning confirmer is not present in the trusted server-side account "
+                "store, or that context is unavailable"
+            )
+        else:
+            trusted_roles = parse_workspace_roles(trusted_provisioner_roles)
+            claimed_roles = parse_workspace_roles(confirmation.actor_role)
+            if claimed_roles - trusted_roles:
+                provisioning_trusted = False
+                if code == PublicationCode.ALLOWED.value:
+                    code = PublicationCode.PROVISIONING_TRUST_REQUIRED.value
+                reasons.append(
+                    "the provisioning role claim exceeds the roles held by the trusted "
+                    "server-side account"
+                )
+            elif WorkspaceRole.PROVISIONING_AUTHORIZER not in trusted_roles:
+                provisioning_trusted = False
+                if code == PublicationCode.ALLOWED.value:
+                    code = PublicationCode.PROVISIONING_TRUST_REQUIRED.value
+                reasons.append(
+                    "the provisioning confirmer's trusted server-side account does not hold the "
+                    "Provisioning Authorizer role"
+                )
+            elif (
+                (confirmation.auth_method or "") != "session"
+                or not (confirmation.session_id or "").strip()
+            ):
+                provisioning_trusted = False
+                if code == PublicationCode.ALLOWED.value:
+                    code = PublicationCode.PROVISIONING_TRUST_REQUIRED.value
+                reasons.append(
+                    "the provisioning confirmation has no trusted session binding; a raw "
+                    "ledger row cannot authorise publication"
+                )
+            elif not verify_session_proof(
+                confirmation.session_proof,
+                action="confirm_provisioning",
+                run_id=run_id,
+                snapshot_digest=confirmation.revision,
+                actor_id=confirmation.reviewer,
+                actor_role=confirmation.actor_role,
+                session_id=confirmation.session_id,
+                auth_source=confirmation.auth_source,
+                destinations=confirmation.destinations,
+            ):
+                provisioning_trusted = False
+                if code == PublicationCode.ALLOWED.value:
+                    code = PublicationCode.PROVISIONING_SESSION_PROOF_INVALID.value
+                reasons.append(
+                    "the provisioning confirmation's session proof is missing, invalid, expired, "
+                    "or bound to different run/revision/digest/actor/role/session values; the row "
+                    "cannot authorise publication"
+                )
 
     approval_eligible = bool(
         request_ok
@@ -544,7 +660,11 @@ def evaluate_workspace_publication(
         and not synthetic
         and policy.allowed
     )
-    allowed = bool(approval_eligible and (not require_provisioning or provisioning_confirmed))
+    allowed = bool(
+        approval_eligible
+        and (not require_provisioning or provisioning_confirmed)
+        and provisioning_trusted
+    )
     if allowed:
         code = PublicationCode.ALLOWED.value
         reasons = []
@@ -584,6 +704,8 @@ def evaluate_workspace_publication(
         policy_reason=policy.reason,
         requested_revision_number=requested_revision,
         requested_snapshot_digest=requested_digest,
+        provisioning_trusted=provisioning_trusted,
+        provisioning_roles=provisioning_roles,
     )
 
 

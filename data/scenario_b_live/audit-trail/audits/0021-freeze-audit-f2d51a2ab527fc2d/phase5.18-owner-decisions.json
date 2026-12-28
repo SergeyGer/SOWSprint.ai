@@ -1,0 +1,182 @@
+{
+  "authorisation_scope": "Owner authorised offline preparation only. No paid LLM call, audit, audit-trail entry, approval, publication, provisioning, Jira/Notion/Film/verifier call, customer contact or commit was made.",
+  "blueprint": {
+    "change_summary": "v1.4.0 records CF-01 verified by the B23 four-ground rule in the Definition of Done and CF-02 zero external calls including read-only in SOWB-9 and the Definition of Done. Scope, four milestones, 13 stories, 73 story points, the 16-week effort and cost are unchanged.",
+    "previous_sha256": "eb1d8f063d2ec1d92d6a524b2c2a89bb29cb003ba28a165c24f7d3e064089a47",
+    "previous_version": "1.3.0",
+    "sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
+    "version": "1.4.0"
+  },
+  "commercial_record": {
+    "external_calls_policy": {
+      "applies_to": [
+        "SOWB-9",
+        "integration validation",
+        "acceptance-pack validation",
+        "dry-run plan"
+      ],
+      "external_access_permitted": false,
+      "includes_read_only_calls": true,
+      "integration_simulation_only": true,
+      "local_synthetic_data_only": true,
+      "prohibits_external_calls": true,
+      "statement": "Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
+      "zero_external_calls": true,
+      "zero_external_writes": true
+    },
+    "previous_file": "archive/commercial-terms-v5.17A-1.json",
+    "previous_version": "5.17A-1",
+    "repeated_rejection": {
+      "applies_to": [
+        "individual stories",
+        "milestone acceptance",
+        "Final Acceptance"
+      ],
+      "four_grounds_only": true,
+      "grounds": [
+        "a previously registered defect was not fully fixed",
+        "the fix introduced a new material defect or regression",
+        "a material defect objectively could not have been detected in the prior review",
+        "the fix violated a related acceptance criterion or mandatory requirement"
+      ],
+      "must_cite_applicable_criterion": true,
+      "must_describe_violation": true,
+      "no_new_requirements_outside_scope": true,
+      "periods_unchanged": true
+    },
+    "revision_traceability": {
+      "current_revision_index": 7,
+      "current_revision_label": "Revision 8",
+      "current_revision_number": 8,
+      "decision_application_history": [
+        {
+          "decision_group": "B7 to B9",
+          "first_applied_revision": "Revision 3",
+          "persists_through": "Revision 8 and every later revision"
+        },
+        {
+          "decision_group": "B10 to B12",
+          "first_applied_revision": "Revision 4",
+          "persists_through": "Revision 8 and every later revision"
+        },
+        {
+          "decision_group": "B13 to B18",
+          "first_applied_revision": "Revision 6",
+          "persists_through": "Revision 8 and every later revision"
+        },
+        {
+          "decision_group": "B19 to B25",
+          "first_applied_revision": "Revision 7",
+          "persists_through": "Revision 8 and every later revision"
+        },
+        {
+          "decision_group": "CF-01 and CF-02",
+          "first_applied_revision": "Revision 8",
+          "persists_through": "Revision 8 and every later revision"
+        }
+      ],
+      "internal_index": "0-based for backward compatibility",
+      "no_retroactive_change_to_history": true,
+      "user_facing_numbering": "1-based"
+    },
+    "sha256": "166ea4bf54b08618bfc1156426d9d48383ff9fc0bb7d354aa4dc9874a5f39d6d",
+    "version": "5.18A-1"
+  },
+  "decision_ids": [
+    "CF-01",
+    "CF-02"
+  ],
+  "decisions": [
+    {
+      "classification": "repeated_rejection_contradiction",
+      "decision": "Remove every residual limitation that restricts repeated rejection to previously stated non-conformities. All document representations of repeated rejection or remediation must match B23's four grounds: (1) a previously registered defect was not fully fixed; (2) the fix introduced a new material defect or regression; (3) a material defect objectively could not have been detected in the prior review; or (4) the fix violated a related acceptance criterion or mandatory requirement. Each repeated rejection must describe the violation and cite the applicable criterion; re-review must not introduce new requirements outside the agreed scope; no narrower limitation applies.",
+      "finding_id": "REV7-FINDING-1",
+      "id": "CF-01",
+      "implementation": "acceptance_process is rebuilt from the 5.18A-1 commercial record and no longer contains the residual 'previously stated non-conformities' sentence. Clause 5, Schedule 2, executive summary, assumptions, compliance notes, evidence, PDF and Word carry the complete B23 four-ground rule. SOWB-10 to SOWB-13 remain governed by the Clause 5.1A/5.5A B23 cross-reference. The Jira/Notion plan and structured fields contain no narrower repeated-rejection limitation.",
+      "severity": "medium",
+      "source_audits": [
+        "primary",
+        "diagnostic"
+      ],
+      "status": "applied_deterministically_in_revision_8",
+      "title": "Repeated-rejection consistency — B23 four grounds on every surface",
+      "verification": [
+        "acceptance_process, Clause 5, Schedule 2 acceptance_process and final_acceptance_definition carry all four B23 grounds plus the description and applicable-criterion rule",
+        "executive summary, assumptions, compliance notes, evidence, PDF and Word carry all four grounds",
+        "Schedule 2 and the commercial repeated_rejection object equal the exact four B23 grounds",
+        "no 'previously stated' or 'stated non-conformities' residual remains in any representation",
+        "the B23 grounds expressly apply to individual story acceptance and Final Acceptance",
+        "all and only the expected Revision 8 clauses/fields changed"
+      ]
+    },
+    {
+      "classification": "sowb9_external_calls",
+      "decision": "Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities. SOWB-9, the Clause 2 scope, acceptance process, Schedule 1/2, evidence, business brief, executive summary, Jira/Notion plan and structured fields must prohibit any external call, including any read-only external call, and any external write; no wording may permit read-only or external access. The requirement uses local synthetic data and simulation of integrations only.",
+      "finding_id": "REV7-FINDING-2",
+      "id": "CF-02",
+      "implementation": "Blueprint v1.4.0 updates the SOWB-9 acceptance criteria and Definition of Done; Clause 2, Clause 5, Schedule 1, Schedule 2, acceptance_process, final_acceptance_definition, executive summary, assumptions, compliance notes, evidence, business brief, Jira/Notion test plan, controlled-live config and structured external_calls_policy carry the exact CF-02 statement. The old write-only wording was removed.",
+      "severity": "medium",
+      "source_audits": [
+        "diagnostic"
+      ],
+      "status": "applied_deterministically_in_revision_8",
+      "title": "SOWB-9 zero external calls, including read-only calls",
+      "verification": [
+        "the exact CF-02 statement appears in every required document surface, Blueprint SOWB-9, Schedule 1/2, evidence, brief, plan, config, PDF and Word",
+        "the structured external_calls_policy and Schedule 2 policy set zero external calls and zero external writes, include read-only calls and forbid external access",
+        "no surface says 'no external writes' alone, 'without external writes', 'no live writes' or permits read-only/explore access",
+        "SOWB-9 uses local synthetic data and simulation of integrations only",
+        "B19-B25, price, milestones, stories, story points, weeks and other protected rules are unchanged"
+      ]
+    }
+  ],
+  "generated_at_utc": "2026-12-27T19:08:36.326567+00:00",
+  "historical_boundaries": {
+    "budget_unchanged": true,
+    "data_clarifications_db_untouched": true,
+    "data_runs_db_untouched": true,
+    "external_writes": 0,
+    "paid_calls": 0,
+    "scenario_a_untouched": true,
+    "scenario_b_audit_entries_0001_to_0020_untouched": true,
+    "scenario_b_live_revisions_1_to_7_untouched": true,
+    "workspace_stores_untouched": true
+  },
+  "is_real_approval": false,
+  "is_real_legal_opinion": false,
+  "phase": "5.18",
+  "prior_history": {
+    "all_previous_decisions_remain_valid": true,
+    "historical_audit_entries_0001_to_0020_preserved": true,
+    "historical_revisions_1_to_7_preserved": true,
+    "previous_blueprint_file": "archive/technical-blueprint-v1.3.0.json",
+    "previous_blueprint_sha256": "eb1d8f063d2ec1d92d6a524b2c2a89bb29cb003ba28a165c24f7d3e064089a47",
+    "previous_blueprint_version": "1.3.0",
+    "previous_record_file": "archive/commercial-terms-v5.17A-1.json",
+    "previous_record_sha256": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5",
+    "previous_record_version": "5.17A-1",
+    "prior_decisions": [
+      "B7",
+      "B8",
+      "B9",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B21",
+      "B22",
+      "B23",
+      "B24",
+      "B25"
+    ]
+  },
+  "record_version": "5.18A-1",
+  "synthetic": true
+}

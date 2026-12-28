@@ -602,8 +602,8 @@ def test_revision_4_is_persisted_rejected_with_parent_revision_3(
     run = store.get_run(sb.LIVE_RUN_ID)
     assert run is not None
     assert run.status == "failed"
-    # Later phases advanced the run; the Revision 4 row above is unchanged.
-    assert run.current_version == 7
+    # Phase 5.19 advanced the run to Revision 8; the Revision 4 row above is unchanged.
+    assert run.current_version == 8
 
 
 def test_the_single_phase_5_14d_call_cost_and_budget_are_recorded() -> None:
@@ -642,11 +642,16 @@ def test_the_single_phase_5_14d_call_cost_and_budget_are_recorded() -> None:
             "5.17D",
             "5.17D",
             "5.17D",
+            "5.19",
+            "5.19",
+            "5.19",
         ]
-        assert ledger["spent_usd"] == pytest.approx(1.340548)
-        assert ledger["remaining_usd"] == pytest.approx(3.659452)
-        assert ledger["total_approved_spent_usd"] == pytest.approx(15.099945)
-        assert ledger["total_approved_remaining_usd"] == pytest.approx(8.900055)
+        # Phase 5.19 appended three Revision 8 audit attempts; these are the
+        # ledger's current overarching totals after all 14 attempts.
+        assert ledger["spent_usd"] == pytest.approx(1.42757)
+        assert ledger["remaining_usd"] == pytest.approx(3.57243)
+        assert ledger["total_approved_spent_usd"] == pytest.approx(15.186967)
+        assert ledger["total_approved_remaining_usd"] == pytest.approx(8.813033)
     # Historical attempts 1-3 are unchanged and still precede the new row.
     assert [item["attempt_label"].split("-")[0] for item in attempts[:3]] == [
         "phase512b",

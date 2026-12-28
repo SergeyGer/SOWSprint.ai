@@ -1,0 +1,620 @@
+{
+  "approved_inputs": {
+    "business_brief": {
+      "path": "docs/fin-509/scenario-b/business-brief.json",
+      "sha256": "a8e42b28e782c304a2dc1088db7e070aa44b8402f2408c56a4333960140c9353"
+    },
+    "commercial_terms": {
+      "path": "docs/fin-509/scenario-b/commercial-terms.json",
+      "sha256": "166ea4bf54b08618bfc1156426d9d48383ff9fc0bb7d354aa4dc9874a5f39d6d"
+    },
+    "controlled_live_config": {
+      "path": "docs/fin-509/scenario-b/controlled-live-config.json",
+      "sha256": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f"
+    },
+    "jira_notion_test_plan": {
+      "path": "docs/fin-509/scenario-b/jira-notion-test-plan.json",
+      "sha256": "1b74a0434ac959081d20a0b80065d45401a558ab72856f02292cc59e9a7abf56"
+    },
+    "semantic_support_matrix": {
+      "path": "docs/fin-509/scenario-b/semantic-support-matrix.json",
+      "sha256": "e59766ea9693206fec0ed5491c871d9c2ff8dbed185316935444f6795cf79927"
+    },
+    "synthetic_confirmations": {
+      "path": "docs/fin-509/scenario-b/synthetic-confirmations.json",
+      "sha256": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d"
+    },
+    "synthetic_evidence_sources": {
+      "path": "docs/fin-509/scenario-b/synthetic-evidence-sources.json",
+      "sha256": "38b4bd14d417e0d7b59658e047f035b42bea318667430efbf12b0f842909b3ab"
+    },
+    "technical_blueprint": {
+      "path": "docs/fin-509/scenario-b/technical-blueprint.json",
+      "sha256": "e66fa8c807bebaaeb565418e28b7a249c4c2b37c237931ab01e579be871de8fe"
+    }
+  },
+  "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+  "audit_plan": {
+    "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+    "audit_id": "audit-f2d51a2ab527fc2d",
+    "destinations": [
+      "jira",
+      "notion"
+    ],
+    "diagnostic_audit_ordinals": [
+      2,
+      3
+    ],
+    "existing_audit_entry_count": 20,
+    "existing_revision_8_audit_entries": [],
+    "expected_entry_pairs": [
+      {
+        "audit_ordinal": 1,
+        "audit_sequence": 22,
+        "freeze_sequence": 21,
+        "role": "primary"
+      },
+      {
+        "audit_ordinal": 2,
+        "audit_sequence": 24,
+        "freeze_sequence": 23,
+        "role": "diagnostic"
+      },
+      {
+        "audit_ordinal": 3,
+        "audit_sequence": 26,
+        "freeze_sequence": 25,
+        "role": "diagnostic"
+      }
+    ],
+    "parent_document_text_source_entry_id": "0020-audit-0f797511301e994b",
+    "parent_primary_verdict_entry_id": "0016-audit-0f797511301e994b",
+    "plan_hash": "248a4e4c1f76",
+    "preassigned_before_any_paid_call": true,
+    "primary_audit_ordinal": 1,
+    "roles_pre_assigned": [
+      {
+        "audit_ordinal": 1,
+        "role": "primary"
+      },
+      {
+        "audit_ordinal": 2,
+        "role": "diagnostic"
+      },
+      {
+        "audit_ordinal": 3,
+        "role": "diagnostic"
+      }
+    ],
+    "session_ids": {
+      "1": "phase519-live-1",
+      "2": "phase519-live-2",
+      "3": "phase519-live-3"
+    },
+    "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+    "snapshot_version": 8
+  },
+  "authorisation": {
+    "artifact": {
+      "path": "docs/fin-509/phase5.19-authorization.json",
+      "sha256": "3cc3a1c34bfd2b19a4ea2ab7650cf5dbc02e30860b6fed482d3db03cb050b70f"
+    },
+    "config_neutralization": {
+      "active_config": {
+        "path": "docs/fin-509/scenario-b/controlled-live-config.json",
+        "sha256": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f"
+      },
+      "archived_config_was_preexisting": true,
+      "archived_historical_config": {
+        "path": "docs/fin-509/scenario-b/archive/controlled-live-config-v1.5.0.json",
+        "sha256": "3d4824a69679741e67a44b372f9a532ae982d3805679b00c1accfd91094b484f"
+      },
+      "effective_config_sha256": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f",
+      "effective_config_version": "1.6.0",
+      "effective_permissions": {
+        "additional_audits": 0,
+        "critic_calls": 3,
+        "diagnostic_audits": 2,
+        "external_calls": 0,
+        "external_read_calls": 0,
+        "external_writes": 0,
+        "full_regenerations": 0,
+        "legal_calls": 0,
+        "primary_audits": 1,
+        "repair_cycles": 0,
+        "retries": 0,
+        "token_limit_increases": 0
+      },
+      "excluded_stale_permissions": {
+        "additional_cap_usd_effective": null,
+        "additional_full_audits_effective": 0,
+        "full_generations_effective": 0,
+        "initial_full_audits_effective": 0,
+        "phase_5_12C_effective": false,
+        "second_full_regeneration_effective": false,
+        "targeted_repair_cycles_effective": 0
+      },
+      "generated_at_utc": "2026-12-28T08:37:44.951756+00:00",
+      "historical_config_version": "1.5.0",
+      "history_preserved": true,
+      "note": "The prior Phase 5.12C configuration is archived byte-for-byte; the active file carries only the owner-authorised Phase 5.19 three-Critic permission.",
+      "phase": "5.19",
+      "previous_config_sha256": "3d4824a69679741e67a44b372f9a532ae982d3805679b00c1accfd91094b484f",
+      "validation": {
+        "errors": [],
+        "ok": true,
+        "validator": "sowsprint.review.scenario_b.validate_live_config"
+      }
+    },
+    "config_neutralization_artifact": {
+      "path": "docs/fin-509/phase5.19-config-neutralization.json",
+      "sha256": "53c46bfa48c0e7b27dccb33288841dbc0175131a175c14dfa3a00681fc0d793a"
+    },
+    "entry": {
+      "additional_audits_authorised": 0,
+      "additional_cap_usd": 3.0,
+      "approved_project_budget_usd": 24.0,
+      "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+      "audit_plan": {
+        "diagnostic": [
+          2,
+          3
+        ],
+        "primary": [
+          1
+        ],
+        "roles": {
+          "1": "primary",
+          "2": "diagnostic",
+          "3": "diagnostic"
+        }
+      },
+      "authorisation_id": "SCENARIO-B-PHASE519-REV8-THREE-CRITIC-AUDITS",
+      "authorised_by": "owner",
+      "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
+      "blueprint_version": "1.4.0",
+      "commercial_record": "5.18A-1",
+      "critic_calls_authorised": 3,
+      "critic_model": "gpt-6.1-terra",
+      "critic_provider": "openai",
+      "diagnostic_audits": 2,
+      "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+      "dry_run_integrations": true,
+      "external_calls": 0,
+      "external_read_calls": 0,
+      "external_writes": 0,
+      "fits_overall_budget": true,
+      "fits_phase_cap": true,
+      "full_regenerations_authorised": 0,
+      "human_approval": "not_automatic; a real Workspace decision is required",
+      "integration_calls_authorised": 0,
+      "legal_calls_authorised": 0,
+      "overall_remaining_before_usd": 8.900055,
+      "parent_primary_audit_entry_id": "0016-audit-0f797511301e994b",
+      "parent_text_source_audit_entry_id": "0020-audit-0f797511301e994b",
+      "phase": "5.19",
+      "primary_audits": 1,
+      "prior_total_spent_usd": 15.099945,
+      "projected_worst_case_per_call_usd": 0.274037,
+      "projected_worst_case_total_usd": 0.822111,
+      "provisioning": "not_allowed",
+      "publication": "not_allowed",
+      "recorded_at_utc": "2026-12-28T08:37:05.639109+00:00",
+      "repair_cycles_authorised": 0,
+      "retries_authorised": 0,
+      "revision": 8,
+      "scope": "Scenario B Revision 8: exactly three independent Critic calls (one pre-assigned primary, two diagnostics) by gpt-6.1-terra/OpenAI on one frozen document; no Legal, repair, regeneration, retry, additional audit or integration/external write.",
+      "status": "authorised",
+      "stop_rules": [
+        "input mismatch",
+        "budget risk",
+        "no progress",
+        "repeated unresolved finding",
+        "new commercial decision required"
+      ],
+      "token_limit_increases_authorised": 0,
+      "unused_cap_remains_in_general_budget": true
+    }
+  },
+  "baseline": {
+    "audit_entries_checked": 20,
+    "budget_prior_attempts": 11,
+    "historical_documents_checked": 488,
+    "path": {
+      "path": "docs/fin-509/phase5.19-protected-baseline.json",
+      "sha256": "e8fe23c6a42b814d9c7498ed283dca94651716e28ab2d0fafcf288cc3ddedc23"
+    },
+    "scenario_a": {
+      "data/clarifications.db": "7339759d5df5a7d60b6ff585d2b8f87aeb672d282c725cd2431098b0e2306223",
+      "data/runs.db": "6b1d57d4d1a9299f89ca2416bba4b97577b40ccdc4910d1a93486dc636f9ba61"
+    },
+    "store_revisions_checked": 7
+  },
+  "budget": {
+    "approved_budget_usd": 24.0,
+    "effective_spend_check_ok": true,
+    "overall_remaining_before_usd": 8.900055,
+    "phase_cap_usd": 3.0,
+    "prior_total_spent_usd": 15.099945,
+    "projected_worst_case_fits_overall": true,
+    "projected_worst_case_fits_phase": true,
+    "projected_worst_case_usd": 0.822111,
+    "spend_checks": {
+      "authorised_calls_equals_3": true,
+      "overall_remaining_matches": true,
+      "phase_authorisation_exists": true,
+      "phase_authorisation_recorded": true,
+      "phase_cap_equals_3_usd": true,
+      "primary_diagnostic_assignment": true,
+      "prior_attempts_byte_preserved": true,
+      "prior_total_matches": true,
+      "projected_worst_case_within_overall": true,
+      "projected_worst_case_within_phase_cap": true,
+      "stale_phase_5_12c_permissions_removed": true,
+      "unused_cap_remains_general_budget": true
+    }
+  },
+  "candidate": {
+    "artifact": {
+      "path": "docs/fin-509/phase5.18-revision-8-candidate.json",
+      "sha256": "67fd8e03aa90a3e1e3955074ef8c67b4c5de0d5fb0ccf323cf9845772fec8fa2"
+    },
+    "artifact_document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+    "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+    "matches_deterministic_rebuild": true,
+    "pdf": {
+      "bytes": 94493,
+      "consistency": {
+        "checks": [
+          {
+            "detail": "all clause headings and bodies present",
+            "name": "clauses_present",
+            "ok": true
+          },
+          {
+            "detail": "all structured fields present",
+            "name": "structured_fields_present",
+            "ok": true
+          },
+          {
+            "detail": "all compliance notes and assumptions present",
+            "name": "notes_present",
+            "ok": true
+          },
+          {
+            "detail": "all payment names, triggers and percentages present",
+            "name": "payment_schedule_present",
+            "ok": true
+          },
+          {
+            "detail": "all 2 attached schedule(s) present with every leaf value",
+            "name": "attached_schedules_present",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "pdf_characters": 109052,
+        "schedules_checked": 2
+      },
+      "contains_schedule_1": true,
+      "contains_schedule_2": true,
+      "pages": 31,
+      "path": "docs/fin-509/phase5.19-revision-8-audited-input.pdf",
+      "sha256": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f"
+    },
+    "rebuilt_document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+    "revision_numbering": {
+      "consistent": true,
+      "document_revision_index": 7,
+      "record_revision": 8,
+      "revision_label": "Revision 8",
+      "revision_number": 8
+    }
+  },
+  "cf_01_cf_02_resolution": {
+    "all_reproduced": true,
+    "candidate_document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+    "candidate_resolution": {
+      "all_resolved": true,
+      "checks": {
+        "cf01_b23_four_grounds_consistency": {
+          "findings": [],
+          "resolved": true
+        },
+        "cf02_zero_external_calls": {
+          "findings": [],
+          "resolved": true
+        }
+      },
+      "findings": []
+    },
+    "candidate_revision": 8,
+    "checks": {
+      "cf01_b23_four_grounds_consistency": {
+        "findings_on_revision_7": 6,
+        "findings_on_revision_8": 0,
+        "reproduces_defect": true,
+        "revision_7_finding_descriptions": [
+          "The repeated-rejection representation does not carry all four B23 grounds and the description/criterion requirements; missing: previously registered defect was not fully fixed; new material defect or regression; objectively could not have been detected; violated a related acceptance criterion or mandatory requirement; must describe the violation and cite the applicable criterion; must not introduce new requirements outside the agreed scope.",
+          "The repeated-rejection representation does not carry all four B23 grounds and the description/criterion requirements; missing: previously registered defect was not fully fixed; new material defect or regression; objectively could not have been detected; violated a related acceptance criterion or mandatory requirement; must describe the violation and cite the applicable criterion; must not introduce new requirements outside the agreed scope.",
+          "The structured record does not mark the four grounds as exhaustive.",
+          "A residual repeated-rejection limitation remains: 'stated non-conformities'.",
+          "A residual repeated-rejection limitation remains: 'stated non-conformities'.",
+          "A residual repeated-rejection limitation remains: 'stated non-conformities'."
+        ],
+        "revision_8_finding_descriptions": []
+      },
+      "cf02_zero_external_calls": {
+        "findings_on_revision_7": 52,
+        "findings_on_revision_8": 0,
+        "reproduces_defect": true,
+        "revision_7_finding_descriptions": [
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "The structured policy is missing the exact CF-02 statement.",
+          "The structured CF-02 flag 'prohibits_external_calls' must be True.",
+          "The structured CF-02 flag 'includes_read_only_calls' must be True.",
+          "The structured CF-02 flag 'zero_external_calls' must be True.",
+          "The structured CF-02 flag 'zero_external_writes' must be True.",
+          "The structured CF-02 flag 'external_access_permitted' must be False.",
+          "The structured CF-02 flag 'local_synthetic_data_only' must be True.",
+          "The structured CF-02 flag 'integration_simulation_only' must be True.",
+          "Schedule 2 does not mirror the structured CF-02 policy.",
+          "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "A sentence prohibits only external writes without prohibiting external calls: (d) A TEST ONLY Jira and Notion dry-run payload plan with validation output and zero external writes (SOWB-9).",
+          "A sentence prohibits only external writes without prohibiting external calls: It uses no real personal data and makes no external writes.",
+          "A sentence prohibits only external writes without prohibiting external calls: SOWB-1 SOWB-2 - Audit event backbone As a synthetic delivery lead, I want a reproducible offline test environment, so that the demo can be validated without ext",
+          "A sentence prohibits only external writes without prohibiting external calls: SOWB-2 SOWB-7 SOWB-8 - Evidence-linked PDF generation As a synthetic delivery lead, I want a dry-run payload plan for TEST ONLY Jira and Notion placeholders, so",
+          "A sentence prohibits only external writes without prohibiting external calls: GIVEN a dry-run payload plan WHEN it is validated in TEST ONLY mode THEN every call matches the tool schema and zero external writes occur.",
+          "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "A sentence prohibits only external writes without prohibiting external calls: It uses no real personal data and makes no external writes.",
+          "A sentence prohibits only external writes without prohibiting external calls: (d) A TEST ONLY Jira and Notion dry-run payload plan with validation output and zero external writes (SOWB-9).",
+          "A sentence prohibits only external writes without prohibiting external calls:  SOWB-3 - Test environment and CI baseline (3 points) – As a synthetic delivery lead, I want a reproducible offline test environment, so that the demo can be v",
+          "A sentence prohibits only external writes without prohibiting external calls: SOWSprint.ai — generated Statement of Work Page 19  SOWB-9 - Jira and Notion test-environment adapter (8 points) – As a synthetic delivery lead, I want a dry-r",
+          "A sentence prohibits only external writes without prohibiting external calls: – GIVEN a dry-run payload plan WHEN it is validated in TEST ONLY mode THEN every call matches the tool schema and zero external writes occur.",
+          "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "A sentence prohibits only external writes without prohibiting external calls: It uses no real personal data and makes no external writes.",
+          "A sentence prohibits only external writes without prohibiting external calls: (d) A TEST ONLY Jira and Notion dry-run payload plan with validation output and zero external writes (SOWB-9).",
+          "A sentence prohibits only external writes without prohibiting external calls: As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario.\", ",
+          "A sentence prohibits only external writes without prohibiting external calls: TEST ONLY story SOWB-3.\\n\\nAs a synthetic delivery lead, I want a reproducible offline test environment, so that the demo can be validated without external writ",
+          "A sentence prohibits only external writes without prohibiting external calls: TEST ONLY story SOWB-9.\\n\\nAs a synthetic delivery lead, I want a dry-run payload plan for TEST ONLY Jira and Notion placeholders, so that integration structure",
+          "A sentence prohibits only external writes without prohibiting external calls: SLA, incident-response, restoration and defect-remediation obligations remain in force.\", \"total_value_usd\": 480000.0, \"warranty_days\": 90, \"warranty_start\": \"F",
+          "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "A sentence prohibits only external writes without prohibiting external calls: As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario.\", "
+        ],
+        "revision_8_finding_descriptions": []
+      }
+    },
+    "historical_document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+    "historical_inputs": {
+      "blueprint_version": "1.3.0",
+      "commercial_record_version": "5.17A-1",
+      "config_version": "1.4.0"
+    },
+    "historical_revision": 7,
+    "historical_source": "tests/fixtures/phase518_rev7",
+    "resolution_confirmed": true
+  },
+  "credentials": {
+    "anthropic_configured": true,
+    "openai_configured": true,
+    "values_not_recorded": true
+  },
+  "critic_prompt": {
+    "calls": 3,
+    "fits_overall_budget": true,
+    "fits_phase_cap": true,
+    "input_chars": 245433,
+    "input_tokens_estimate": 61615,
+    "max_output_tokens": 12000,
+    "model": "gpt-6.1-terra",
+    "prepared_message_count": 3,
+    "price_per_million": {
+      "cached_input_usd": 0.05,
+      "input_usd": 1.0,
+      "output_usd": 5.0
+    },
+    "prompt_sha256": "3a0ec87fefe0eb33b72cb369a5100b27dd59bf9025b76e889924b1ea664d3f3e",
+    "provider": "openai",
+    "request_sha256": "3a0ec87fefe0eb33b72cb369a5100b27dd59bf9025b76e889924b1ea664d3f3e",
+    "session_ids": {
+      "1": "phase519-live-1",
+      "2": "phase519-live-2",
+      "3": "phase519-live-3"
+    },
+    "system_instructions_sha256": "2952211880d550d48e01bb8101c183007457e7906ace3c82c1bebc95ae0a93b0",
+    "template_rules_sha256": "a796836e4bdb256ddbfbdc730c1b9aa3b907fac9fc79a54d52c1f56f3289c3e4",
+    "worst_case_per_call_usd": 0.274037,
+    "worst_case_total_usd": 0.822111
+  },
+  "document_revision_field": 7,
+  "evidence": {
+    "chunks": 33,
+    "evidence_block_sha256": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6"
+  },
+  "external_writes": 0,
+  "generated_at_utc": "2026-12-28T08:37:55.279089+00:00",
+  "network_calls_made_by_preflight": 0,
+  "open_clarifications": [],
+  "paid_calls_made_by_preflight": 0,
+  "parent": {
+    "audit_group_id": "audit-group-873c1b5fcfd6432a",
+    "document_text_source_entry_id": "0020-audit-0f797511301e994b",
+    "primary_findings_count": 1,
+    "primary_verdict_entry_id": "0016-audit-0f797511301e994b",
+    "separation": {
+      "common_document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+      "common_input_document_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+      "document_text_source": {
+        "audit_entry_id": "0020-audit-0f797511301e994b",
+        "audit_id": "audit-0f797511301e994b",
+        "audit_role": "diagnostic",
+        "note": "Used exclusively as the source of the byte-identical Revision 7 document text; its diagnostic verdict is not the parent verdict."
+      },
+      "entries": {
+        "0016-audit-0f797511301e994b": {
+          "audit_entry_id": "0016-audit-0f797511301e994b",
+          "audit_execution_status": "PASS",
+          "audit_group_id": "audit-group-873c1b5fcfd6432a",
+          "audit_id": "audit-0f797511301e994b",
+          "audit_role": "primary",
+          "audit_status": "FAIL",
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "FAIL",
+          "document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+          "findings_count": 1,
+          "grounding_ratio": 1.0,
+          "input_document_file_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+          "input_document_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+          "quality_score": 0.95
+        },
+        "0018-audit-0f797511301e994b": {
+          "audit_entry_id": "0018-audit-0f797511301e994b",
+          "audit_execution_status": "PASS",
+          "audit_group_id": "audit-group-873c1b5fcfd6432a",
+          "audit_id": "audit-0f797511301e994b",
+          "audit_role": "diagnostic",
+          "audit_status": "PASS",
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "PASS",
+          "document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+          "findings_count": 0,
+          "grounding_ratio": 1.0,
+          "input_document_file_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+          "input_document_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+          "quality_score": 1.0
+        },
+        "0020-audit-0f797511301e994b": {
+          "audit_entry_id": "0020-audit-0f797511301e994b",
+          "audit_execution_status": "PASS",
+          "audit_group_id": "audit-group-873c1b5fcfd6432a",
+          "audit_id": "audit-0f797511301e994b",
+          "audit_role": "diagnostic",
+          "audit_status": "FAIL",
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "FAIL",
+          "document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+          "findings_count": 2,
+          "grounding_ratio": 1.0,
+          "input_document_file_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+          "input_document_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+          "quality_score": 0.9
+        }
+      },
+      "matches_declared_parent_document": true,
+      "matches_declared_parent_input": true,
+      "parent_audit_documents_equal": true,
+      "parent_audit_input_hashes_equal": true,
+      "parent_audit_inputs_byte_identical": true,
+      "parent_document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+      "parent_revision": 7,
+      "primary_verdict": {
+        "audit_entry_id": "0016-audit-0f797511301e994b",
+        "audit_execution_status": "PASS",
+        "audit_id": "audit-0f797511301e994b",
+        "audit_role": "primary",
+        "audit_status": "FAIL",
+        "candidate_acceptance_status": "ACCEPTED",
+        "document_quality_status": "FAIL",
+        "findings_count": 1
+      },
+      "primary_verdict_is_0016": true,
+      "text_source_is_0020": true
+    },
+    "store_revision": {
+      "audit_id": "audit-0f797511301e994b",
+      "document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+      "number": 7,
+      "snapshot_digest": "873c1b5fcfd6432a95a6ef4344d8c94824518608c0d8b037ad7eda367eb3d94b",
+      "status": "rejected"
+    }
+  },
+  "parent_revision": 7,
+  "phase": "5.19",
+  "readiness_checks": {
+    "budget_authorisation_recorded": true,
+    "budget_worst_case_fits": true,
+    "candidate_artifact_hash": true,
+    "candidate_document_hash": true,
+    "candidate_matches_rebuild": true,
+    "candidate_pdf_consistency": true,
+    "candidate_validation_ok": true,
+    "cf01_cf02_resolved": true,
+    "effective_config_valid": true,
+    "effective_config_version_1_6_0": true,
+    "historical_baseline_captured": true,
+    "no_existing_revision_8_audit": true,
+    "open_clarifications_zero": true,
+    "openai_configured": true,
+    "parent_document_hash_matches": true,
+    "parent_input_hash_matches": true,
+    "parent_inputs_byte_identical": true,
+    "parent_primary_0016": true,
+    "parent_text_source_0020": true,
+    "stale_5_12c_permissions_excluded": true
+  },
+  "ready_for_live": true,
+  "revision": 8,
+  "rules": {
+    "blueprint_id": "SOWB-BLUEPRINT-001",
+    "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
+    "blueprint_version": "1.4.0",
+    "commercial_record_version": "5.18A-1",
+    "grounding_pass_threshold": 0.72,
+    "live_config_version": "1.6.0",
+    "quality_pass_threshold": 0.72,
+    "rules_version": "5.18A-1",
+    "semantic_verification_version": "scenario-b-semantic-support-5.18A-1",
+    "severity_rules_version": "5.16B-1"
+  },
+  "run_id": "run-scenario-b-live-001",
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "snapshot": {
+    "audit_id": "audit-f2d51a2ab527fc2d",
+    "destinations": [
+      "jira",
+      "notion"
+    ],
+    "digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+    "plan_hash": "248a4e4c1f76",
+    "version": 8
+  },
+  "validation": {
+    "config_validation_errors": [],
+    "consistency_findings": [],
+    "live_document_errors": [],
+    "live_document_ok": true,
+    "pdf_consistency": null,
+    "semantic": {
+      "citation_count": 47,
+      "claims": 54,
+      "claims_verified": 54,
+      "errors": [],
+      "grounding_formula": "compute_grounding (unchanged)",
+      "grounding_ratio": 1.0,
+      "known_evidence_chunks": 33,
+      "ok": true,
+      "semantic_verification_version": "scenario-b-semantic-support-5.18A-1"
+    }
+  }
+}
