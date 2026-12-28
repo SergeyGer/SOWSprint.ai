@@ -8,6 +8,8 @@ import json
 import sqlite3
 from pathlib import Path
 
+import pytest
+
 from sowsprint.review import scenario_b_audit_trail as trail
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,6 +90,10 @@ def test_invariants_artifact_reports_all_checks_green() -> None:
 
 
 def test_old_revision_8_candidate_and_audits_remain_historical() -> None:
+    if not (ROOT / "data" / "runs.db").exists() or not (
+        ROOT / "data" / "clarifications.db"
+    ).exists() or not (DOCS / "phase5.18-revision-8-word.docx").exists():
+        pytest.skip("NOT RUN: local protected/gitignored artifacts are not available in CI")
     baseline = _read(BASELINE)
     assert _sha(OLD_CANDIDATE) == OLD_FILE_SHA
     assert _read(OLD_CANDIDATE)["document_sha256"] == OLD_DOCUMENT_SHA

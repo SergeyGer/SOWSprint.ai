@@ -869,6 +869,7 @@ def _user_entry(username: str, role: str, password: str) -> dict:
 def test_fake_streamlit_sign_in_expiry_downgrade_removal_and_replay(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    pytest.importorskip("streamlit", reason="NOT RUN: streamlit is not installed in CI")
     password = "Remediation-Pass-123456!"
     users = [
         _user_entry("owner", OWNER_DEMO_ROLES, password),

@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
 from pypdf import PdfReader
 
 from sowsprint.review import scenario_b_b28 as b28
@@ -21,6 +22,8 @@ OLD_CANDIDATE = DOCS / "phase5.18-revision-8-candidate.json"
 CORRECTED_CANDIDATE = DOCS / "phase5.19-correction-revision-8-candidate.json"
 CORRECTED_PDF = DOCS / "phase5.19-correction-revision-8-candidate.pdf"
 CORRECTED_WORD = DOCS / "phase5.19-correction-revision-8-word.docx"
+OLD_WORD = DOCS / "phase5.18-revision-8-word.docx"
+HAS_GENERATED_WORD = CORRECTED_WORD.exists() and OLD_WORD.exists()
 CORRECTED_EVIDENCE = DOCS / "phase5.19-correction-evidence.txt"
 DIFF = DOCS / "phase5.19-correction-b28-diff.json"
 CHECKS = DOCS / "phase5.19-correction-b28-checks.json"
@@ -161,6 +164,10 @@ def test_negative_erroneous_revision_4_for_b10_b12_is_rejected() -> None:
     )
 
 
+@pytest.mark.skipif(
+    not HAS_GENERATED_WORD,
+    reason="NOT RUN: generated DOCX files are gitignored and not available in CI",
+)
 def test_b28_check_fails_old_revision_8_and_passes_corrected() -> None:
     old = _read(OLD_CANDIDATE)
     old_word = _word_text(DOCS / "phase5.18-revision-8-word.docx")
@@ -264,6 +271,10 @@ def test_user_facing_revision_numbering_is_consistent_and_off_by_one_is_rejected
     assert any(finding["code"] == "REVISION_LABEL_MISMATCH" for finding in result["findings"])
 
 
+@pytest.mark.skipif(
+    not HAS_GENERATED_WORD,
+    reason="NOT RUN: generated DOCX files are gitignored and not available in CI",
+)
 def test_rendered_pdf_word_schedule2_and_digests_agree() -> None:
     artifact = _read(CORRECTED_CANDIDATE)
     assert _sha(CORRECTED_CANDIDATE) == CORRECTED_FILE_SHA
@@ -344,6 +355,10 @@ def test_diff_contains_only_b28_history_changes_and_preserves_cf01_cf02() -> Non
     }
 
 
+@pytest.mark.skipif(
+    not HAS_GENERATED_WORD,
+    reason="NOT RUN: generated DOCX files are gitignored and not available in CI",
+)
 def test_deterministic_rebuild_reproduces_the_corrected_hashes(tmp_path: Path) -> None:
     old = _read(OLD_CANDIDATE)
     old["_file_sha256"] = _sha(OLD_CANDIDATE)
