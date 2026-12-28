@@ -16,6 +16,12 @@ import re
 from pathlib import Path
 
 import pytest
+
+# CI installs no browser stack; local acceptance runs require Chromium. Only this
+# environment guard differs from the attached test, so the two viewport assertions
+# remain verbatim where Playwright is available.
+pytest.importorskip("playwright.sync_api", reason="NOT RUN: playwright is not installed")
+
 from playwright.sync_api import expect
 
 HELPER_PATH = Path(__file__).with_name("test_phase517f_workspace_browser.py")
