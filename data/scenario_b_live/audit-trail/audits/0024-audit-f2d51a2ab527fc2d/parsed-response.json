@@ -1,0 +1,48 @@
+{
+  "attempt": 7,
+  "audit_execution_status": "",
+  "calibration_record": {},
+  "candidate_acceptance_status": "",
+  "checked_clauses": 17,
+  "degradation_reason": "",
+  "degraded": false,
+  "dismissed": [],
+  "document_quality_status": "",
+  "final_audit_verdict": {},
+  "findings": [
+    {
+      "category": "commercial_risk",
+      "description": "The payment rule says only the six scheduled triggers release payment, but termination reconciliation permits an invoice for accepted story points in a milestone that has not reached its scheduled acceptance trigger. A party could dispute whether that termination invoice is payable.",
+      "evidence": "Clause 4.4: 'No other trigger releases payment'; clauses 15.4–15.5 provide for pro-rata earned amounts and an additional invoice.",
+      "location": "4.4, 15.4–15.5, Schedule 2",
+      "remediation": "Clarify in both Clause 4.4 and Schedule 2 that the six triggers govern ordinary scheduled instalments and that the Clause 15 termination reconciliation is a separate settlement mechanism. Preserve the agreed percentages, cap and no-double-recovery rule.",
+      "severity": "medium",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "description": "The material-breach termination clause specifies a 30-day cure period but does not identify the event starting it. The parties could disagree about whether the period expired before termination.",
+      "evidence": "Clause 15.1 permits termination 'by written notice after a 30-day cure period' without specifying when that period begins.",
+      "location": "15.1",
+      "remediation": "Provide that the 30-day cure period begins on receipt of a written breach notice identifying the material breach and requesting cure, and that termination requires a subsequent written notice if the breach remains uncured.",
+      "severity": "medium",
+      "target_node": "legal"
+    }
+  ],
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "",
+  "judge_grounding_estimate": null,
+  "measured_grounding": null,
+  "passed": false,
+  "publication_eligibility": "",
+  "quality_score": 0.82,
+  "raw_audit_verdict": {},
+  "raw_quality_score": null,
+  "repair_instructions": [
+    "Harmonize the exclusive scheduled-payment triggers with the termination settlement mechanism without changing the agreed commercial amounts.",
+    "Define the notice and commencement of the 30-day material-breach cure period."
+  ],
+  "summary": "All 17 required headings are present and all clause citation IDs exist in the evidence. Two commercial ambiguities remain in the synthetic termination mechanics.",
+  "unsupported_citations": []
+}

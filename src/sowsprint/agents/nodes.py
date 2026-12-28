@@ -48,7 +48,7 @@ from ..models import (
     verify_missing_clause_findings,
 )
 from ..observability.logging import get_logger
-from ..policy import Snapshot, evaluate_publication
+from ..policy import Decision, Snapshot, evaluate_publication
 from ..rag.pipeline import RagPipeline, get_pipeline
 from ..review.audit_status import (
     QUALITY_PASS_THRESHOLD,
@@ -1692,19 +1692,59 @@ class AgentNodes:
             log.error("approval.revision_recheck_failed", run_id=run_id, error=str(exc))
             approved = False
 
-        # The Workspace is the only source of the review state: decisions and a final approval for exactly this
-        # run and snapshot digest. Anything missing, undecided or stale yields None, which the policy blocks.
+        # Issue #449 remediation (F-1): a Workspace-managed run's only authority is the Workspace
+        # decision/publication ledger, not the legacy review_state.  A legacy approval cannot
+        # authorise a Workspace-managed graph resume; the session-bound gate must pass (provisioning
+        # is checked separately at the tools boundary).
+        workspace_managed = False
+        workspace_block_detail = ""
+        workspace_config = getattr(self.executor, "workspace_config", None)
+        workspace_auth = getattr(self.executor, "auth_context", None)
         try:
-            from ..review.sow_review import workspace_review_state
-
-            review_db = os.environ.get("SOWSPRINT_REVIEW_DB", "data/review_workflow.db")
-            review_outstanding = workspace_review_state(
-                decisions_path=review_db, approvals_path=review_db,
-                review_id=str(state.get("run_id") or ""), revision=current.digest,
-                critique=state.get("critique"),
+            from ..workspace.live_boundary import (
+                evaluate_workspace_live_gate,
+                workspace_run_managed,
             )
-        except Exception:  # an unavailable review store is unknown state, never zero
-            review_outstanding = None
+
+            workspace_managed, workspace_error = workspace_run_managed(run_id, workspace_config)
+        except Exception as exc:  # a missing gate is never an authorisation for a live write
+            workspace_managed, workspace_error = True, f"the Workspace live gate is unavailable ({exc})"
+        if workspace_managed:
+            if workspace_error:
+                approved = False
+                review_outstanding = 1
+                workspace_block_detail = f"the Workspace store could not be verified: {workspace_error}"
+            else:
+                workspace_gate = evaluate_workspace_live_gate(
+                    run_id,
+                    revision=current.digest,
+                    require_provisioning=False,
+                    config=workspace_config,
+                    auth_context=workspace_auth,
+                )
+                if not workspace_gate.allowed:
+                    approved = False
+                    review_outstanding = 1
+                    workspace_block_detail = (
+                        "the Workspace publication gate blocked approval "
+                        f"({workspace_gate.code}): {workspace_gate.reason}"
+                    )
+                else:
+                    review_outstanding = 0
+        else:
+            # The Workspace is the only source of the review state: decisions and a final approval for exactly this
+            # run and snapshot digest. Anything missing, undecided or stale yields None, which the policy blocks.
+            try:
+                from ..review.sow_review import workspace_review_state
+
+                review_db = os.environ.get("SOWSPRINT_REVIEW_DB", "data/review_workflow.db")
+                review_outstanding = workspace_review_state(
+                    decisions_path=review_db, approvals_path=review_db,
+                    review_id=str(state.get("run_id") or ""), revision=current.digest,
+                    critique=state.get("critique"),
+                )
+            except Exception:  # an unavailable review store is unknown state, never zero
+                review_outstanding = None
         publication = evaluate_publication(
             mode=state.get("publication_mode", "dry_run"),
             audit_passed=_audit_passed(state),
@@ -1735,7 +1775,14 @@ class AgentNodes:
             "review_outstanding": review_outstanding,
             "stage": Stage.APPROVAL.value,
             "status": RunStatus.RUNNING.value if approved else RunStatus.FAILED.value,
-            "halt_reason": "" if approved else "Contract rejected by the reviewer at the approval gate.",
+            "halt_reason": (
+                ""
+                if approved
+                else (
+                    workspace_block_detail
+                    or "Contract rejected by the reviewer at the approval gate."
+                )
+            ),
             "events": [
                 _event(
                     "approval",
@@ -1765,21 +1812,62 @@ class AgentNodes:
         # writing. Re-checking is not redundant: state can be resumed from a checkpoint, and a
         # checkpoint written before an edit describes a document that no longer exists.
         current = _snapshot(state)
-        decision = evaluate_publication(
-            mode=state.get("publication_mode", "dry_run"),
-            audit_passed=_audit_passed(state),
-            audit_degraded=_audit_degraded(state),
-            approved=bool(state.get("approved")),
-            approved_snapshot=str(state.get("approved_snapshot") or "") or None,
-            current_snapshot=current,
-            completed=bool(state.get("integrations")),
-            review_outstanding=state.get("review_outstanding"),
-        )
-        if self.executor.dry_run:
-            # Dry-run validates and sends nothing; the policy has nothing to refuse.
-            decision.allowed = True
-            decision.code = None
-            decision.reason = ""
+        run_id = str(state.get("run_id") or "")
+        workspace_config = getattr(self.executor, "workspace_config", None)
+        workspace_auth = getattr(self.executor, "auth_context", None)
+        try:
+            from ..workspace.live_boundary import (
+                evaluate_workspace_live_gate,
+                workspace_run_managed,
+            )
+
+            workspace_managed, workspace_error = workspace_run_managed(run_id, workspace_config)
+        except Exception as exc:  # a missing gate is never an authorisation for a live write
+            workspace_managed, workspace_error = True, f"the Workspace live gate is unavailable ({exc})"
+        if workspace_managed:
+            # F-1: for a Workspace-managed run, the tools boundary consumes the trusted Workspace
+            # gate.  Live mode also requires the separate session-bound provisioning confirmation.
+            if workspace_error:
+                decision = Decision(
+                    allowed=False,
+                    reason=f"the Workspace store that manages this run could not be verified: {workspace_error}",
+                )
+            else:
+                workspace_gate = evaluate_workspace_live_gate(
+                    run_id,
+                    revision=current.digest,
+                    require_provisioning=not self.executor.dry_run,
+                    config=workspace_config,
+                    auth_context=workspace_auth,
+                )
+                decision = (
+                    workspace_gate.publication
+                    if workspace_gate.publication is not None
+                    else workspace_gate
+                )
+                if not workspace_gate.allowed:
+                    log.warning(
+                        "tools.workspace_gate_blocked",
+                        run_id=run_id,
+                        code=workspace_gate.code,
+                        reason=workspace_gate.reason,
+                    )
+        else:
+            decision = evaluate_publication(
+                mode=state.get("publication_mode", "dry_run"),
+                audit_passed=_audit_passed(state),
+                audit_degraded=_audit_degraded(state),
+                approved=bool(state.get("approved")),
+                approved_snapshot=str(state.get("approved_snapshot") or "") or None,
+                current_snapshot=current,
+                completed=bool(state.get("integrations")),
+                review_outstanding=state.get("review_outstanding"),
+            )
+            if self.executor.dry_run:
+                # Dry-run validates and sends nothing; the policy has nothing to refuse.
+                decision.allowed = True
+                decision.code = None
+                decision.reason = ""
 
         report = self.executor.execute(
             plan, decision=decision, run_id=str(state.get("run_id") or ""), revision=current.digest

@@ -1,243 +1,119 @@
 {
-  "scenario_id": "scenario-b-positive-complete-v1",
-  "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
-  "live_config_version": "1.5.0",
-  "previous_live_config_version": "1.4.0",
-  "synthetic": true,
-  "label": "SYNTHETIC TEST FIXTURE — SCENARIO B CONTROLLED-LIVE CONFIGURATION — TEST ONLY, ZERO EXTERNAL CALLS (INCLUDING READ-ONLY) OR WRITES",
-  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL",
-  "execution_mode": "controlled_live",
-  "offline_fixture_boundary": {
-    "directory": "docs/fin-509/scenario-b",
-    "purpose": "offline validation, deterministic positive trail, labelled mock audit",
-    "allows_live_generation": false,
-    "allows_real_critic_audit": false,
-    "allows_network": false,
-    "allows_external_calls": false,
-    "allows_read_only_external_calls": false,
-    "mock_audit_is_valid_live_evidence": false,
-    "note": "The offline SOW parent/candidate, expected trail, mock audit and approval binding remain offline demonstration artifacts. This separate live configuration is required before any real model call."
-  },
-  "live_authorisation": {
-    "phase": "5.12C",
-    "additional_cap_usd": 5.0,
-    "approved_project_budget_usd": 24.0,
-    "prior_total_spent_usd": 13.759397,
-    "overall_remaining_usd": 10.240603,
-    "dry_run_integrations": true,
-    "external_calls": 0,
-    "external_read_calls": 0,
-    "external_writes": 0,
-    "publication": "not_allowed",
-    "provisioning": "not_allowed",
-    "human_approval": "not_automatic; a real Workspace decision is required",
-    "stop_rules": [
-      "no progress",
-      "repeated unresolved finding",
-      "new commercial decision required",
-      "budget risk"
-    ]
-  },
-  "models": {
-    "triage": {
-      "model": "claude-haiku-5-5",
-      "provider": "anthropic",
-      "execution": "deterministic_fixed_scope",
-      "note": "The approved business brief already fixes a COMPLETE scope; no Triage call is needed."
-    },
-    "architect": {
-      "model": "claude-sonnet-5-5",
-      "provider": "anthropic",
-      "execution": "deterministic_fixed_blueprint",
-      "note": "The Blueprint is the approved fixed baseline and is not regenerated."
-    },
-    "legal": {
-      "model": "claude-opus-5-5",
-      "provider": "anthropic",
-      "execution": "live_generation"
-    },
-    "tools": {
-      "model": "claude-sonnet-5-5",
-      "provider": "anthropic",
-      "execution": "deterministic_fixed_test_plan",
-      "note": "The TEST ONLY Jira/Notion plan is fixed and dry-run only; no external call (including any read-only call) and no external write. Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities."
-    },
-    "critic": {
-      "model": "gpt-6.1-terra",
-      "provider": "openai",
-      "execution": "live_full_audit"
-    }
-  },
-  "run": {
-    "run_id": "run-scenario-b-live-001",
-    "review_id": "run-scenario-b-live-001",
-    "session_id": "phase512b-live-001",
-    "store_path": "data/scenario_b_live/runs.db",
-    "clarification_db": "data/scenario_b_live/clarifications.db",
-    "artifacts_dir": "data/scenario_b_live/audit-trail",
-    "private_run_store": true,
-    "note": "A distinct Scenario B run/store is used; Scenario A run-0627ffc6a2ac history and the historical revisions 1-7 / clarifications database are never modified."
+  "allowance": {
+    "additional_audits_after_this_phase": 0,
+    "additional_full_audits": 0,
+    "critic_audits_authorised": 3,
+    "diagnostic_critic_audits": 2,
+    "full_generations": 0,
+    "full_regenerations_authorised": 0,
+    "initial_full_audits": 0,
+    "legal_calls_authorised": 0,
+    "primary_critic_audits": 1,
+    "retries_authorised": 0,
+    "second_full_regeneration_allowed": false,
+    "targeted_repair_cycles": 0,
+    "targeted_repairs_only": false,
+    "token_limit_increases_authorised": 0
   },
   "approved_inputs": {
-    "business_brief": "business-brief.json",
     "blueprint": "technical-blueprint.json",
     "blueprint_id": "SOWB-BLUEPRINT-001",
-    "blueprint_version": "1.4.0",
     "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
-    "commercial_terms": "commercial-terms.json",
-    "evidence_manifest": "synthetic-evidence-sources.json",
-    "confirmations": "synthetic-confirmations.json",
-    "semantic_support_matrix": "semantic-support-matrix.json",
-    "fixed_test_plan": "jira-notion-test-plan.json",
+    "blueprint_version": "1.4.0",
+    "business_brief": "business-brief.json",
     "clause_outline": [
       {
-        "number": "1",
-        "heading": "Parties and Synthetic Fixture Notice"
+        "heading": "Parties and Synthetic Fixture Notice",
+        "number": "1"
       },
       {
-        "number": "2",
-        "heading": "Scope and Deliverables"
+        "heading": "Scope and Deliverables",
+        "number": "2"
       },
       {
-        "number": "3",
-        "heading": "Delivery Governance and Milestones"
+        "heading": "Delivery Governance and Milestones",
+        "number": "3"
       },
       {
-        "number": "4",
-        "heading": "Fees, Payment Schedule and Currency"
+        "heading": "Fees, Payment Schedule and Currency",
+        "number": "4"
       },
       {
-        "number": "5",
-        "heading": "Acceptance and Final Acceptance"
+        "heading": "Acceptance and Final Acceptance",
+        "number": "5"
       },
       {
-        "number": "6",
-        "heading": "Service Levels and Hypercare"
+        "heading": "Service Levels and Hypercare",
+        "number": "6"
       },
       {
-        "number": "7",
-        "heading": "Change Control"
+        "heading": "Change Control",
+        "number": "7"
       },
       {
-        "number": "8",
-        "heading": "Warranty"
+        "heading": "Warranty",
+        "number": "8"
       },
       {
-        "number": "9",
-        "heading": "Limitation of Liability"
+        "heading": "Limitation of Liability",
+        "number": "9"
       },
       {
-        "number": "10",
-        "heading": "Data Protection, DPO and Records"
+        "heading": "Data Protection, DPO and Records",
+        "number": "10"
       },
       {
-        "number": "11",
-        "heading": "Works Council Consultation"
+        "heading": "Works Council Consultation",
+        "number": "11"
       },
       {
-        "number": "12",
-        "heading": "Compliance Lead and Evidence"
+        "heading": "Compliance Lead and Evidence",
+        "number": "12"
       },
       {
-        "number": "13",
-        "heading": "Confidentiality"
+        "heading": "Confidentiality",
+        "number": "13"
       },
       {
-        "number": "14",
-        "heading": "Intellectual Property"
+        "heading": "Intellectual Property",
+        "number": "14"
       },
       {
-        "number": "15",
-        "heading": "Termination and Pro-Rata"
+        "heading": "Termination and Pro-Rata",
+        "number": "15"
       },
       {
-        "number": "16",
-        "heading": "Governing Law and Jurisdiction"
+        "heading": "Governing Law and Jurisdiction",
+        "number": "16"
       },
       {
-        "number": "17",
-        "heading": "Order of Precedence and Entire Agreement"
+        "heading": "Order of Precedence and Entire Agreement",
+        "number": "17"
       }
-    ]
+    ],
+    "commercial_terms": "commercial-terms.json",
+    "confirmations": "synthetic-confirmations.json",
+    "evidence_manifest": "synthetic-evidence-sources.json",
+    "fixed_test_plan": "jira-notion-test-plan.json",
+    "semantic_support_matrix": "semantic-support-matrix.json"
   },
-  "external_calls_policy": {
-    "statement": "Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
-    "prohibits_external_calls": true,
-    "includes_read_only_calls": true,
-    "zero_external_calls": true,
-    "zero_external_writes": true,
-    "external_access_permitted": false,
-    "local_synthetic_data_only": true,
-    "integration_simulation_only": true,
-    "applies_to": [
-      "SOWB-9",
-      "integration validation",
-      "acceptance-pack validation",
-      "dry-run plan"
-    ]
-  },
-  "generation_rules": {
-    "independent_of_reference_sow": true,
-    "reference_sow_is_not_required_answer": true,
-    "no_expected_positive_verdict_to_critic": true,
-    "no_mock_conclusion_to_critic": true,
-    "no_artificial_m5_defect": true,
-    "live_business_brief_view": "derived deterministically from business-brief.json: offline-only execution constraints, mock-audit success criteria and the offline-demonstration-only assumption are replaced; substantive scope, requirements and commercial parameters are preserved",
-    "semantic_verification_version": "scenario-b-semantic-support-5.18A-1",
-    "clause_outline_exact": true,
-    "grounding_formula": "unchanged",
-    "commercial_parameters": {
-      "currency": "USD",
-      "total_value_usd": 480000.0,
-      "payment_count": 6,
-      "warranty_days": 90,
-      "hypercare_days": 30,
-      "warranty_start": "Final Acceptance",
-      "hypercare_start": "Final Acceptance",
-      "liability_cap_usd": 480000.0,
-      "liability_cap_fixed": true,
-      "liability_increased_aggregate_cap_usd": 960000.0,
-      "liability_total_limited_liability_cap_usd": 960000.0,
-      "liability_caps_additive": false,
-      "p1_mobilisation_fee_usd": 48000.0,
-      "maximum_aggregate_earned_usd": 480000.0,
-      "retention": {
-        "synthetic_test_data": true,
-        "final_acceptance_days": 90,
-        "early_termination_days": 30,
-        "earlier_period_applies": true,
-        "archiving_intermediate_only": true,
-        "deletion_logged_in_audit_trail": true,
-        "mandatory_final_deletion": true,
-        "simulation": {
-          "allowed": true,
-          "context": "isolated test context",
-          "mechanism": "isolated time simulation",
-          "verifies": [
-            "retention-period expiry",
-            "mandatory deletion",
-            "temporary archiving",
-            "deletion-event logging in the audit trail"
-          ],
-          "must_not": [
-            "change actual retention periods",
-            "delete working data",
-            "create Final Acceptance"
-          ],
-          "actual_retention_unchanged": true,
-          "final_deletion_mandatory": true,
-          "statement": "Before M4 acceptance, an isolated time simulation in an isolated test context may verify retention-period expiry, mandatory deletion, temporary archiving and deletion-event logging in the audit trail. The simulation must not change actual retention periods, delete working data or create Final Acceptance. Synthetic test data is deleted 90 calendar days after Final Acceptance or 30 calendar days after early termination, whichever applicable period occurs earlier, and final deletion remains mandatory."
-        }
-      },
-      "precedence": [
-        "signature page",
-        "Schedule 2 (Commercial Terms)",
-        "substantive SOW clauses",
-        "Schedule 1 (Delivery Blueprint)",
-        "fixed Blueprint SOWB-BLUEPRINT-001"
-      ],
-      "service_credits": "No monetary service credits apply during the synthetic hypercare period because no separate monthly run fee is defined. SLA, incident-response, restoration and defect-remediation obligations remain in force."
-    }
+  "dry_run_tool_plan": {
+    "dry_run": true,
+    "environment": "TEST_ONLY",
+    "external_calls_executed": 0,
+    "external_writes_executed": 0,
+    "file": "jira-notion-test-plan.json",
+    "integration_mode": "local_synthetic_data_and_simulation",
+    "live_execution_allowed": false,
+    "planned_calls": 19,
+    "planned_counts": {
+      "jira_epics": 4,
+      "jira_projects": 1,
+      "jira_stories": 13,
+      "notion_pages": 1,
+      "total_calls": 19
+    },
+    "separate_owner_decision_required_for_test_provisioning": true
   },
   "excluded_from_generator_and_critic": [
     "sow-revision-1-parent.json",
@@ -246,47 +122,216 @@
     "approval-binding-fixture.json",
     "offline mock audit"
   ],
-  "allowance": {
-    "full_generations": 1,
-    "initial_full_audits": 1,
-    "targeted_repair_cycles": 2,
-    "additional_full_audits": 2,
-    "second_full_regeneration_allowed": false,
-    "targeted_repairs_only": true
+  "execution_mode": "controlled_live",
+  "external_calls_policy": {
+    "applies_to": [
+      "SOWB-9",
+      "integration validation",
+      "acceptance-pack validation",
+      "dry-run plan"
+    ],
+    "external_access_permitted": false,
+    "includes_read_only_calls": true,
+    "integration_simulation_only": true,
+    "local_synthetic_data_only": true,
+    "prohibits_external_calls": true,
+    "statement": "Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
+    "zero_external_calls": true,
+    "zero_external_writes": true
+  },
+  "generation_rules": {
+    "clause_outline_exact": true,
+    "commercial_parameters": {
+      "currency": "USD",
+      "hypercare_days": 30,
+      "hypercare_start": "Final Acceptance",
+      "liability_cap_fixed": true,
+      "liability_cap_usd": 480000.0,
+      "liability_caps_additive": false,
+      "liability_increased_aggregate_cap_usd": 960000.0,
+      "liability_total_limited_liability_cap_usd": 960000.0,
+      "maximum_aggregate_earned_usd": 480000.0,
+      "p1_mobilisation_fee_usd": 48000.0,
+      "payment_count": 6,
+      "precedence": [
+        "signature page",
+        "Schedule 2 (Commercial Terms)",
+        "substantive SOW clauses",
+        "Schedule 1 (Delivery Blueprint)",
+        "fixed Blueprint SOWB-BLUEPRINT-001"
+      ],
+      "retention": {
+        "archiving_intermediate_only": true,
+        "deletion_logged_in_audit_trail": true,
+        "earlier_period_applies": true,
+        "early_termination_days": 30,
+        "final_acceptance_days": 90,
+        "mandatory_final_deletion": true,
+        "simulation": {
+          "actual_retention_unchanged": true,
+          "allowed": true,
+          "context": "isolated test context",
+          "final_deletion_mandatory": true,
+          "mechanism": "isolated time simulation",
+          "must_not": [
+            "change actual retention periods",
+            "delete working data",
+            "create Final Acceptance"
+          ],
+          "statement": "Before M4 acceptance, an isolated time simulation in an isolated test context may verify retention-period expiry, mandatory deletion, temporary archiving and deletion-event logging in the audit trail. The simulation must not change actual retention periods, delete working data or create Final Acceptance. Synthetic test data is deleted 90 calendar days after Final Acceptance or 30 calendar days after early termination, whichever applicable period occurs earlier, and final deletion remains mandatory.",
+          "verifies": [
+            "retention-period expiry",
+            "mandatory deletion",
+            "temporary archiving",
+            "deletion-event logging in the audit trail"
+          ]
+        },
+        "synthetic_test_data": true
+      },
+      "service_credits": "No monetary service credits apply during the synthetic hypercare period because no separate monthly run fee is defined. SLA, incident-response, restoration and defect-remediation obligations remain in force.",
+      "total_value_usd": 480000.0,
+      "warranty_days": 90,
+      "warranty_start": "Final Acceptance"
+    },
+    "grounding_formula": "unchanged",
+    "independent_of_reference_sow": true,
+    "live_business_brief_view": "derived deterministically from business-brief.json: offline-only execution constraints, mock-audit success criteria and the offline-demonstration-only assumption are replaced; substantive scope, requirements and commercial parameters are preserved",
+    "no_artificial_m5_defect": true,
+    "no_expected_positive_verdict_to_critic": true,
+    "no_mock_conclusion_to_critic": true,
+    "reference_sow_is_not_required_answer": true,
+    "semantic_verification_version": "scenario-b-semantic-support-5.18A-1"
   },
   "guards": {
-    "external_calls": 0,
-    "external_read_calls": 0,
-    "external_jira_notion_writes": 0,
-    "credentials_in_fixtures": false,
-    "mock_audit_not_accepted": true,
-    "human_approval_not_automatic": true,
-    "publication_not_allowed": true,
-    "provisioning_requires_separate_confirmation": true,
-    "pre_call_budget_guard_required": true,
+    "additional_audits_disabled": true,
     "all_costs_tracked": [
       "llm_calls",
       "embeddings",
       "retries",
       "token_limit_increases"
-    ]
+    ],
+    "credentials_in_fixtures": false,
+    "external_calls": 0,
+    "external_jira_notion_writes": 0,
+    "external_read_calls": 0,
+    "full_generation_disabled": true,
+    "human_approval_not_automatic": true,
+    "legal_calls": 0,
+    "mock_audit_not_accepted": true,
+    "pre_call_budget_guard_required": true,
+    "provisioning_requires_separate_confirmation": true,
+    "publication_not_allowed": true,
+    "repair_disabled": true,
+    "retries_disabled": true
   },
-  "dry_run_tool_plan": {
-    "file": "jira-notion-test-plan.json",
-    "environment": "TEST_ONLY",
-    "dry_run": true,
-    "live_execution_allowed": false,
-    "integration_mode": "local_synthetic_data_and_simulation",
-    "external_calls_executed": 0,
-    "external_writes_executed": 0,
-    "planned_calls": 19,
-    "planned_counts": {
-      "jira_projects": 1,
-      "jira_epics": 4,
-      "jira_stories": 13,
-      "notion_pages": 1,
-      "total_calls": 19
+  "historical_authorisations": [
+    {
+      "archive": "docs/fin-509/scenario-b/archive/controlled-live-config-v1.5.0.json",
+      "archive_sha256": "3d4824a69679741e67a44b372f9a532ae982d3805679b00c1accfd91094b484f",
+      "effective": false,
+      "note": "The Phase 5.12C cap, generation, initial-audit and repair allowances are historical and are not effective. Only the Phase 5.19 three-Critic authorisation below is effective.",
+      "phase": "5.12C",
+      "status": "historical_superseded"
+    }
+  ],
+  "label": "SYNTHETIC TEST FIXTURE — SCENARIO B CONTROLLED-LIVE CONFIGURATION — TEST ONLY, ZERO EXTERNAL CALLS (INCLUDING READ-ONLY) OR WRITES",
+  "live_authorisation": {
+    "additional_audits_authorised": 0,
+    "additional_cap_usd": 3.0,
+    "approved_project_budget_usd": 24.0,
+    "authorisation_id": "SCENARIO-B-PHASE519-REV8-THREE-CRITIC-AUDITS",
+    "authorised_by": "owner",
+    "authorised_provider_calls": "exactly three Critic calls (one primary, two independent diagnostics) on the frozen Revision 8; no Legal, repair, regeneration, retry or integration call",
+    "blueprint_version": "1.4.0",
+    "commercial_record": "5.18A-1",
+    "critic_calls_authorised": 3,
+    "critic_model": "gpt-6.1-terra",
+    "critic_provider": "openai",
+    "diagnostic_audits": 2,
+    "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+    "dry_run_integrations": true,
+    "external_calls": 0,
+    "external_read_calls": 0,
+    "external_writes": 0,
+    "full_regenerations_authorised": 0,
+    "human_approval": "not_automatic; a real Workspace decision is required",
+    "integration_calls_authorised": 0,
+    "legal_calls_authorised": 0,
+    "overall_remaining_usd": 8.900055,
+    "phase": "5.19",
+    "primary_audits": 1,
+    "prior_total_spent_usd": 15.099945,
+    "provisioning": "not_allowed",
+    "publication": "not_allowed",
+    "repair_cycles_authorised": 0,
+    "retries_authorised": 0,
+    "revision": 8,
+    "stop_rules": [
+      "no progress",
+      "repeated unresolved finding",
+      "new commercial decision required",
+      "budget risk",
+      "input mismatch"
+    ],
+    "token_limit_increases_authorised": 0,
+    "unused_cap_remains_in_general_budget": true
+  },
+  "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
+  "live_config_version": "1.6.0",
+  "models": {
+    "architect": {
+      "execution": "deterministic_fixed_blueprint",
+      "model": "claude-sonnet-5-5",
+      "note": "The Blueprint is the approved fixed baseline and is not regenerated.",
+      "provider": "anthropic"
     },
-    "separate_owner_decision_required_for_test_provisioning": true
-  }
+    "critic": {
+      "execution": "live_full_audit",
+      "model": "gpt-6.1-terra",
+      "provider": "openai"
+    },
+    "legal": {
+      "execution": "live_generation",
+      "model": "claude-opus-5-5",
+      "provider": "anthropic"
+    },
+    "tools": {
+      "execution": "deterministic_fixed_test_plan",
+      "model": "claude-sonnet-5-5",
+      "note": "The TEST ONLY Jira/Notion plan is fixed and dry-run only; no external call (including any read-only call) and no external write. Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
+      "provider": "anthropic"
+    },
+    "triage": {
+      "execution": "deterministic_fixed_scope",
+      "model": "claude-haiku-5-5",
+      "note": "The approved business brief already fixes a COMPLETE scope; no Triage call is needed.",
+      "provider": "anthropic"
+    }
+  },
+  "offline_fixture_boundary": {
+    "allows_external_calls": false,
+    "allows_live_generation": false,
+    "allows_network": false,
+    "allows_read_only_external_calls": false,
+    "allows_real_critic_audit": false,
+    "directory": "docs/fin-509/scenario-b",
+    "mock_audit_is_valid_live_evidence": false,
+    "note": "The offline SOW parent/candidate, expected trail, mock audit and approval binding remain offline demonstration artifacts. This separate live configuration is required before any real model call.",
+    "purpose": "offline validation, deterministic positive trail, labelled mock audit"
+  },
+  "previous_live_config_version": "1.5.0",
+  "run": {
+    "artifacts_dir": "data/scenario_b_live/audit-trail",
+    "clarification_db": "data/scenario_b_live/clarifications.db",
+    "note": "A distinct Scenario B run/store is used; Scenario A run-0627ffc6a2ac history and the historical revisions 1-7 / clarifications database are never modified.",
+    "private_run_store": true,
+    "review_id": "run-scenario-b-live-001",
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase512b-live-001",
+    "store_path": "data/scenario_b_live/runs.db"
+  },
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "stale_phase_5_12c_permissions_excluded": true,
+  "synthetic": true,
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL"
 }

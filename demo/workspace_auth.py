@@ -5,7 +5,14 @@ The Workspace never assumes a name: an approval/rejection uses the identifier of
 session, and a deployment with authentication disabled (or an anonymous session) has no identity, so the
 application-level gate refuses the decision.  A hard-coded reviewer fallback is never used.
 
-Nothing here prints a password, hash or API key.  The session stores only the public account fields.
+Issue #449: a successful password sign-in also asks the server-side
+:class:`sowsprint.workspace.auth_session.WorkspaceSessionStore` for a short-lived session token bound
+to the account's trusted roles.  The token is kept only in Streamlit server-side session state and is
+presented to the Workspace service on every write; the service validates it and resolves the actor and
+roles from the token, never from the display identity.  The token is never printed or logged.
+
+Nothing here prints a password, hash, API key or session token.  The session stores only the public
+account fields plus the opaque token.
 """
 
 from __future__ import annotations
@@ -16,8 +23,12 @@ import streamlit as st
 
 from sowsprint.config import get_settings
 from sowsprint.security import Authenticator
+from sowsprint.workspace.auth_context import ServerAuthContext
+from sowsprint.workspace.auth_session import default_session_store
+from sowsprint.workspace.roles import WorkspacePermissionError
 
 _SESSION_KEY = "workspace_identity"
+_SESSION_TOKEN_KEY = "workspace_session_token"
 
 
 @dataclass(frozen=True)
@@ -51,6 +62,24 @@ def _auth_state() -> tuple[Authenticator | None, str]:
         )
 
 
+def current_principal():
+    """Validate the session token against the trusted store and return its principal.
+
+    Returns ``None`` (and clears the local identity) when the token is missing, expired, revoked
+    or bound to changed roles.  Failing closed here means a stale session is asked to sign in again
+    instead of showing controls the server would reject.
+    """
+    token = str(st.session_state.get(_SESSION_TOKEN_KEY) or "").strip()
+    if not token:
+        return None
+    try:
+        return default_session_store().validate(token, ServerAuthContext.from_settings())
+    except WorkspacePermissionError:
+        st.session_state.pop(_SESSION_KEY, None)
+        st.session_state.pop(_SESSION_TOKEN_KEY, None)
+        return None
+
+
 def current_identity() -> WorkspaceIdentity | None:
     """The signed-in identity for this Streamlit session, or ``None``."""
     stored = st.session_state.get(_SESSION_KEY)
@@ -64,8 +93,31 @@ def current_identity() -> WorkspaceIdentity | None:
         )
     except (KeyError, TypeError):
         st.session_state.pop(_SESSION_KEY, None)
+        st.session_state.pop(_SESSION_TOKEN_KEY, None)
         return None
-    return identity if identity.username.strip() else None
+    if not identity.username.strip():
+        return None
+    principal = current_principal()
+    if principal is None:
+        st.session_state.pop(_SESSION_KEY, None)
+        st.session_state.pop(_SESSION_TOKEN_KEY, None)
+        return None
+    if principal.username != identity.username:
+        # The session is authoritative; never show a different stored identity.
+        st.session_state.pop(_SESSION_KEY, None)
+        st.session_state.pop(_SESSION_TOKEN_KEY, None)
+        return None
+    return WorkspaceIdentity(
+        username=principal.username,
+        display_name=identity.display_name or principal.username,
+        role=principal.roles,
+    )
+
+
+def current_session_token() -> str | None:
+    """Return the opaque server-issued token for the current session state (never printed)."""
+    token = str(st.session_state.get(_SESSION_TOKEN_KEY) or "").strip()
+    return token or None
 
 
 def sign_in(username: str, password: str) -> tuple[bool, str]:
@@ -79,17 +131,33 @@ def sign_in(username: str, password: str) -> tuple[bool, str]:
         return False, "Sign-in failed. Check the account credentials and try again."
     if not str(account.username or "").strip():  # pragma: no cover - defensive
         return False, "Sign-in did not return an account identifier."
+    context = ServerAuthContext.from_settings()
+    previous = current_session_token()
+    if previous:
+        default_session_store().revoke(previous)
+    try:
+        issued = default_session_store().issue(str(account.username), context)
+    except WorkspacePermissionError:
+        return False, (
+            "Sign-in succeeded but no trusted Workspace session could be issued for this account. "
+            "Ask the operator to configure the account in the server-side account store."
+        )
     identity = WorkspaceIdentity(
-        username=str(account.username),
+        username=issued.principal.username,
         display_name=str(account.display_name or account.username),
-        role=str(account.role or ""),
+        role=issued.principal.roles,
     )
     st.session_state[_SESSION_KEY] = asdict(identity)
+    st.session_state[_SESSION_TOKEN_KEY] = issued.token
     return True, ""
 
 
 def sign_out() -> None:
+    token = current_session_token()
+    if token:
+        default_session_store().revoke(token)
     st.session_state.pop(_SESSION_KEY, None)
+    st.session_state.pop(_SESSION_TOKEN_KEY, None)
 
 
 def render_sign_in(*, key: str = "workspace_login", intro: str = "") -> None:

@@ -1,0 +1,31 @@
+{
+  "attempt": 7,
+  "audit_execution_status": "",
+  "calibration_record": {},
+  "candidate_acceptance_status": "",
+  "checked_clauses": 17,
+  "degradation_reason": "",
+  "degraded": false,
+  "dismissed": [
+    "The six payment percentages total 100%, and the triggers reference defined acceptance procedures.",
+    "The liability caps are fixed and non-additive; the specified exceptions remain.",
+    "Hypercare and warranty start only at Final Acceptance; the pre-acceptance simulations do not start either period.",
+    "The draft and confirmations are expressly synthetic and do not represent real approvals."
+  ],
+  "document_quality_status": "",
+  "final_audit_verdict": {},
+  "findings": [],
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "",
+  "judge_grounding_estimate": null,
+  "measured_grounding": null,
+  "passed": true,
+  "publication_eligibility": "",
+  "quality_score": 1.0,
+  "raw_audit_verdict": {},
+  "raw_quality_score": null,
+  "repair_instructions": [],
+  "summary": "No active findings in the document audit. The required headings, cited evidence, blueprint, synthetic safeguards, acceptance mechanics and listed Scenario B commercial constraints were checked. Runtime conformance and PDF checks are recorded separately by the runner.",
+  "unsupported_citations": []
+}

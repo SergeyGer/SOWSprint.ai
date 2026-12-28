@@ -1,0 +1,89 @@
+{
+  "captured_at": "2026-12-28T08:59:06+00:00",
+  "app_url": "http://127.0.0.1:8517",
+  "app_pid": 2316473,
+  "contour": "REAL Scenario B Revision 7 frozen fixture copy (read-only; no writes)",
+  "visual_contract": {
+    "shortcut": "one Open consolidated findings action per place (no duplicate Jump to button)",
+    "after_one_click": "Consolidated findings heading rendered at the top of the main content",
+    "viewport_requirement": "heading visible ratio >= 0.5 on 1440x1000 and 390x844",
+    "horizontal_overflow": "none",
+    "focus": "heading receives focus when supported by the browser",
+    "return": "Close consolidated findings returns to the summary"
+  },
+  "screenshots": [
+    {
+      "file": "docs/fin-509/workspace-5.19-nav/01-real-rev7-before-open-desktop.png",
+      "name": "01-real-rev7-before-open-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "state": "REAL Revision 7 first screen before any click: Rev7 status, 2 unique findings, one Open consolidated findings action"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.19-nav/02-real-rev7-after-open-desktop.png",
+      "name": "02-real-rev7-after-open-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 62,
+      "state": "REAL Revision 7 immediately after ONE click on Open consolidated findings: the heading is in the viewport (no second scroll) and receives focus",
+      "y": 152,
+      "visible_ratio": 1,
+      "text": "Consolidated findings — unique across the three audits",
+      "focused_element": {
+        "tag": "H3",
+        "text": "Consolidated findings — unique across the three audits",
+        "id": "consolidated-findings"
+      },
+      "horizontal_overflow": {
+        "scroll": 1440,
+        "client": 1440
+      }
+    },
+    {
+      "file": "docs/fin-509/workspace-5.19-nav/03-real-rev7-closed-desktop.png",
+      "name": "03-real-rev7-closed-desktop",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "state": "REAL Revision 7 after Close consolidated findings: back to the status / next-step / At a glance first screen"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.19-nav/01-real-rev7-before-open-mobile.png",
+      "name": "01-real-rev7-before-open-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "state": "REAL Revision 7 first screen before any click: Rev7 status, 2 unique findings, one Open consolidated findings action"
+    },
+    {
+      "file": "docs/fin-509/workspace-5.19-nav/02-real-rev7-after-open-mobile.png",
+      "name": "02-real-rev7-after-open-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 68,
+      "state": "REAL Revision 7 immediately after ONE click on Open consolidated findings: the heading is in the viewport (no second scroll) and receives focus",
+      "y": 152,
+      "visible_ratio": 1,
+      "text": "Consolidated findings — unique across the three audits",
+      "focused_element": {
+        "tag": "H3",
+        "text": "Consolidated findings — unique across the three audits",
+        "id": "consolidated-findings"
+      },
+      "horizontal_overflow": {
+        "scroll": 390,
+        "client": 390
+      }
+    },
+    {
+      "file": "docs/fin-509/workspace-5.19-nav/03-real-rev7-closed-mobile.png",
+      "name": "03-real-rev7-closed-mobile",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "state": "REAL Revision 7 after Close consolidated findings: back to the status / next-step / At a glance first screen"
+    }
+  ],
+  "secrets": "none: no password, token, API key or external address is recorded"
+}

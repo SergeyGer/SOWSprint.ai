@@ -7,6 +7,7 @@ only view the real revision (no real approval, rejection, provisioning or extern
 from __future__ import annotations
 
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -231,10 +232,16 @@ def test_first_screen_status_unique_findings_action_and_jump(
         page.wait_for_timeout(800)
         assert long_text.is_visible()
         assert "Workspace roles:" in page.inner_text("body")
-        # Direct jump to the consolidated findings (button rerenders the section inline).
-        jump = page.get_by_role("button", name="Jump to consolidated findings")
-        assert jump.count() >= 1
-        page.get_by_role("button", name="Open consolidated findings — 2 unique").first.click()
+        # UX-01: exactly one explicit action per place; the old duplicate "Jump to" button is gone.
+        assert page.get_by_role("button", name="Jump to consolidated findings").count() == 0
+        shortcuts = page.get_by_role(
+            "button",
+            name=re.compile(
+                r"^(?:Open|Jump to|View|Review) (?:the )?(?:\d+ )?(?:consolidated )?findings\b"
+            ),
+        )
+        assert shortcuts.count() >= 1
+        shortcuts.first.click()
         _wait_text(page, "Consolidated findings — unique across the three audits")
         page.wait_for_timeout(800)
         body = page.inner_text("body")

@@ -21,13 +21,18 @@ import sys
 import tempfile
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "demo"))
 
 from navigation import render_sidebar  # noqa: E402
-from workspace_auth import current_identity, render_sign_in  # noqa: E402
+from workspace_auth import (  # noqa: E402
+    current_identity,
+    current_session_token,
+    render_sign_in,
+)
 
 from sowsprint.export.sow_markdown import render_sow_markdown  # noqa: E402
 from sowsprint.export.sow_pdf import render_sow_pdf  # noqa: E402
@@ -234,7 +239,10 @@ def _next_step_panel(case: WorkspaceCase, unique_findings: int) -> None:
     st.write(next_action)
     if unique_findings:
         _jump_to_findings_button(unique_findings, key_suffix="next-step")
-    st.caption(f"Blocked now: {case.gate.reason}")
+    st.caption(
+        "Approval is unavailable until every gate check passes. Expand the Approval gate checks "
+        "section for the detailed checks and their results."
+    )
     if st.button("Open clarification history", key="workspace_open_clarifications"):
         st.switch_page("pages/7_Clarifications.py", query_params={"run": case.run_id})
 
@@ -253,12 +261,63 @@ def _jump_to_findings_button(
     ):
         st.session_state["workspace_show_consolidated"] = True
         st.rerun()
-    if st.button(
-        "Jump to consolidated findings",
-        key=f"workspace_jump_consolidated_findings_{key_suffix}",
-    ):
-        st.session_state["workspace_show_consolidated"] = True
-        st.rerun()
+
+
+def _focus_consolidated_findings() -> None:
+    """Bring the freshly rendered findings heading into view and move focus to it.
+
+    Streamlit reruns reuse the browser scroll position, so a heading rendered near the top can
+    still be off-screen.  This deterministic, idempotent script scrolls the rendered heading into
+    the viewport and focuses it after every render of the open panel.  It contains no data and
+    never touches any control other than the heading's own focus/scroll state.
+    """
+    # components.html runs in a same-origin iframe, which lets it reach the parent Streamlit
+    # document.  This is only a scroll/focus convenience: every permission and gate decision is
+    # still made server-side, and the script contains no user data.
+    components.html(
+        """
+<script>
+(function () {
+  var attempts = 0;
+  function reveal() {
+    attempts += 1;
+    var doc;
+    try { doc = window.parent.document; } catch (e) { return attempts < 100; }
+    var headings = Array.prototype.slice.call(doc.querySelectorAll("h1,h2,h3,h4,h5"));
+    var target = headings.find(function (el) {
+      return (el.textContent || "").trim().indexOf("Consolidated findings") === 0;
+    });
+    if (!target) { return attempts < 100; }
+    target.setAttribute("tabindex", "-1");
+    target.setAttribute("id", "consolidated-findings");
+    var panel = doc.querySelector(".st-key-workspace_findings_top");
+    var anchor = panel || target;
+    try { anchor.scrollIntoView({ behavior: "auto", block: "start" }); } catch (e) {}
+    // Streamlit scrolls an inner main container rather than the window.  Leave room for the fixed
+    // header so the Close control above the heading stays visible too.
+    try {
+      var scroller = anchor.parentElement;
+      while (scroller) {
+        var style = window.parent.getComputedStyle(scroller);
+        if (/(auto|scroll)/.test(style.overflowY) && scroller.scrollHeight > scroller.clientHeight) {
+          scroller.scrollBy(0, -80);
+          break;
+        }
+        scroller = scroller.parentElement;
+      }
+    } catch (e) {}
+    try { target.focus({ preventScroll: true }); } catch (e) {}
+    return false;
+  }
+  var timer = setInterval(function () {
+    if (!reveal()) { clearInterval(timer); }
+  }, 100);
+})();
+</script>
+""",
+        height=1,
+        width=1,
+    )
 
 
 def _finding_sources_with_entries(finding, bundle: AuditBundle) -> str:
@@ -632,7 +691,11 @@ def _stale_decisions(case: WorkspaceCase) -> None:
 
 
 def _decision_panel(
-    service: WorkspaceService, case: WorkspaceCase, actor_id: str, actor_role: str
+    service: WorkspaceService,
+    case: WorkspaceCase,
+    actor_id: str,
+    actor_role: str,
+    session_token: str | None = None,
 ) -> None:
     st.subheader("Human decision")
     can_approve = has_permission(actor_role, WorkspacePermission.APPROVE)
@@ -685,7 +748,7 @@ def _decision_panel(
                         revision_number=case.revision_number,
                         snapshot_digest=case.snapshot_digest,
                         actor_id=actor_id,
-                        actor_role=actor_role,
+                        session_token=session_token,
                     )
                 except Exception as exc:
                     _decision_error(exc)
@@ -712,7 +775,7 @@ def _decision_panel(
                     snapshot_digest=case.snapshot_digest,
                     actor_id=actor_id,
                     reason=reason,
-                    actor_role=actor_role,
+                    session_token=session_token,
                 )
             except Exception as exc:
                 _decision_error(exc)
@@ -723,7 +786,11 @@ def _decision_panel(
 
 
 def _provisioning_panel(
-    service: WorkspaceService, case: WorkspaceCase, actor_id: str, actor_role: str
+    service: WorkspaceService,
+    case: WorkspaceCase,
+    actor_id: str,
+    actor_role: str,
+    session_token: str | None = None,
 ) -> None:
     st.subheader("Provisioning")
     if case.synthetic:
@@ -775,7 +842,7 @@ def _provisioning_panel(
                 snapshot_digest=case.snapshot_digest,
                 actor_id=actor_id,
                 destinations=destinations,
-                actor_role=actor_role,
+                session_token=session_token,
                 confirmed=confirmed,
             )
         except Exception as exc:
@@ -1353,6 +1420,7 @@ render_sidebar(PAGE_TITLE)
 
 config = get_workspace_config()
 identity = current_identity()
+session_token = current_session_token()
 
 st.title(PAGE_TITLE)
 # Compact, always-visible mode marker (Phase 5.17F UX).  Long storage, roles and technical
@@ -1436,21 +1504,31 @@ mandatory_checks = build_checks_dashboard(
     case, audit_bundle, document_consistency=document_consistency
 )
 
+focus = str(st.query_params.get("focus") or "").strip().lower()
+show_consolidated = bool(st.session_state.get("workspace_show_consolidated")) or focus in {
+    "findings",
+    "consolidated-findings",
+}
+# UX-01: when the owner opens the consolidated findings, render the section at the top of the main
+# content (before status/next-step/At a glance), bring its heading into the viewport on the same
+# rerun, focus it, and offer a way back to the summary.  One click per shortcut, no second scroll.
+if show_consolidated:
+    st.session_state["workspace_show_consolidated"] = True
+    with st.container(border=True, key="workspace_findings_top"):
+        if st.button("Close consolidated findings", key="workspace_close_consolidated"):
+            st.session_state["workspace_show_consolidated"] = False
+            if "focus" in st.query_params:
+                del st.query_params["focus"]
+            st.rerun()
+        _consolidated_findings_panel(audit_bundle, consolidated_findings)
+    _focus_consolidated_findings()
+
 # First-screen reading order (Phase 5.17F UX): document status, findings and the next available
 # action come before the technical details, before the long storage/roles prose and before the
 # full SOW (which remains the last tab).
 st.subheader(_case_headline(case, unique_findings))
 _next_step_panel(case, unique_findings)
 _at_a_glance_panel(case, unique_findings, consolidated_findings, audit_bundle)
-
-focus = str(st.query_params.get("focus") or "").strip().lower()
-if st.session_state.get("workspace_show_consolidated") or focus in {
-    "findings",
-    "consolidated-findings",
-}:
-    st.markdown('<a id="consolidated-findings"></a>', unsafe_allow_html=True)
-    with st.container(border=True):
-        _consolidated_findings_panel(audit_bundle, consolidated_findings)
 
 with st.expander(
     "About this Workspace — storage, roles and technical limitations", expanded=False
@@ -1501,13 +1579,13 @@ with review_tab:
     # before the long gate/download sections and before the Full SOW tab (now last).
     _clarifications_panel(service, case)
     _findings_panel(case, unique_findings)
-    _decision_panel(service, case, identity.username, identity.role)
+    _decision_panel(service, case, identity.username, identity.role, session_token)
     _gate_panel(case)
     _backend_columns(case, unique_findings)
     _audit_separation_banner(case, audit_bundle)
     _publication_panel(config, run_id, case)
     _downloads_panel(case)
-    _provisioning_panel(service, case, identity.username, identity.role)
+    _provisioning_panel(service, case, identity.username, identity.role, session_token)
 with audits_tab:
     _audits_panel(audit_bundle, case)
 with findings_tab:

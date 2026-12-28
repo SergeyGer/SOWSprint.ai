@@ -31,6 +31,7 @@ from sowsprint.workspace.auth_context import (
     TrustedAuthContextError,
     TrustedRoleClaimError,
 )
+from sowsprint.workspace.auth_session import WorkspaceSessionStore
 from sowsprint.workspace.config import SYNTHETIC_MARKER, WorkspaceConfig
 from sowsprint.workspace.decisions import (
     ApprovalBlockedError,
@@ -487,13 +488,14 @@ def test_real_contour_requires_trusted_context_and_publication_rebinds_identity(
     assert unauthenticated.decision_history(READY_C) == ()
 
     auth = _auth()
-    service = WorkspaceService(config, auth_context=auth)
+    sessions = WorkspaceSessionStore()
+    service = WorkspaceService(config, auth_context=auth, session_store=sessions)
     approved = service.approve(
         run_id=READY_C,
         revision_number=case.revision_number,
         snapshot_digest=case.snapshot_digest,
         actor_id="approver",
-        actor_role="approver",
+        session_token=sessions.issue("approver", auth).token,
     )
     assert approved.is_approved and approved.decision is not None
     assert approved.decision.actor_role == "approver"

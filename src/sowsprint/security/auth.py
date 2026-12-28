@@ -165,6 +165,22 @@ class Authenticator:
 
     def __init__(self, accounts: list[Account], *, enabled: bool = True) -> None:
         self.enabled = enabled
+        seen: set[str] = set()
+        duplicates: list[str] = []
+        for account in accounts:
+            name = str(account.username or "").strip()
+            if name in seen and name not in duplicates:
+                duplicates.append(name)
+            seen.add(name)
+        if duplicates:
+            # Issue #449 remediation (F-5): duplicates used to bind inconsistently (Authenticator
+            # kept the last password entry while the trusted auth context returned the first role).
+            # Refuse the malformed configuration instead of silently choosing one of them.
+            raise AuthConfigError(
+                "SOWSPRINT_AUTH_USERS contains duplicate username(s): "
+                + ", ".join(sorted(duplicates))
+                + ". Each account must be uniquely named."
+            )
         self.accounts: dict[str, Account] = {a.username: a for a in accounts}
         self._failures: dict[str, list[float]] = {}
 
@@ -340,15 +356,18 @@ def _parse_user_entries(raw: str) -> list[Account]:
                     f"entry {item['username']!r} does not look like a scrypt digest; "
                     f"generate one with `python -m sowsprint.security.passwd`.{hint}"
                 )
+            username = str(item["username"]).strip()
+            if not username:
+                raise AuthConfigError("each SOWSPRINT_AUTH_USERS entry needs a 'username'")
             accounts.append(
                 Account(
-                    username=str(item["username"]),
+                    username=username,
                     display_name=str(item.get("display_name", "")),
                     role=str(item.get("role", "member")),
                     password_hash=digest,
                 )
             )
-        return accounts
+        return _reject_duplicate_usernames(accounts)
 
     accounts = []
     for entry in raw.replace("\n", ";").split(";"):
@@ -361,4 +380,22 @@ def _parse_user_entries(raw: str) -> list[Account]:
         if not digest.strip():
             raise AuthConfigError(f"entry {entry!r} is missing a password hash")
         accounts.append(Account(username=username.strip(), password_hash=digest.strip()))
+    return _reject_duplicate_usernames(accounts)
+
+
+def _reject_duplicate_usernames(accounts: list[Account]) -> list[Account]:
+    """Reject duplicate account names rather than binding them inconsistently (F-5)."""
+    seen: set[str] = set()
+    duplicates: list[str] = []
+    for account in accounts:
+        name = str(account.username or "").strip()
+        if name in seen and name not in duplicates:
+            duplicates.append(name)
+        seen.add(name)
+    if duplicates:
+        raise AuthConfigError(
+            "SOWSPRINT_AUTH_USERS contains duplicate username(s): "
+            + ", ".join(sorted(duplicates))
+            + ". Each account must be uniquely named."
+        )
     return accounts

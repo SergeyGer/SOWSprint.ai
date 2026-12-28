@@ -415,7 +415,7 @@ def test_all_deterministic_layers_semantic_pdf_word_and_plan_are_green() -> None
     assert sbl.validate_live_document(artifact["document"], _active_inputs())["ok"] is True
 
 
-def test_historical_invariants_budget_and_live_store_are_pinned_to_revision_7() -> None:
+def test_historical_preflight_invariants_and_current_revision_8_state() -> None:
     protected = _read(PROTECTED)
     assert protected["ok"] is True
     assert protected["scenario_b_audit_entries"] == [
@@ -478,8 +478,19 @@ def test_historical_invariants_budget_and_live_store_are_pinned_to_revision_7() 
         current = connection.execute(
             "SELECT current_version FROM runs WHERE run_id = ?", (sb.LIVE_RUN_ID,)
         ).fetchone()
-    assert numbers == [1, 2, 3, 4, 5, 6, 7]
-    assert current[0] == 7
+    # Phase 5.18's preflight artifact remains the historical snapshot (7 revisions,
+    # $8.900055 remaining). The live store subsequently received the Phase 5.19
+    # Revision 8 audit: eight revisions, current_version 8, Revision 8 rejected.
+    assert numbers == [1, 2, 3, 4, 5, 6, 7, 8]
+    assert current[0] == 8
+    with sqlite3.connect(
+        f"file:{ROOT / 'data' / 'scenario_b_live' / 'runs.db'}?mode=ro", uri=True
+    ) as connection:
+        rev8 = connection.execute(
+            "SELECT status FROM revisions WHERE run_id = ? AND number = 8",
+            (sb.LIVE_RUN_ID,),
+        ).fetchone()
+    assert rev8 == ("rejected",)
     assert not list(DOCS.glob("phase5.18-*budget*.json"))
     readiness = _read(READINESS)
     assert readiness["verdict"].startswith("READY for a separately authorised paid audit")

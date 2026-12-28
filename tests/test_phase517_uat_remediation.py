@@ -69,6 +69,11 @@ def frozen_scenario(tmp_path: Path) -> tuple[Path, Path, WorkspaceService]:
     return source, target, WorkspaceService(settings(target), auth_context=auth)
 
 
+def _session_token(service: WorkspaceService, username: str) -> str:
+    """Test-side session issuance through the service's trusted store (Issue #449)."""
+    return service.session_store().issue(username, service.auth_context()).token
+
+
 def synthetic_ready(tmp_path: Path) -> tuple[Path, WorkspaceService]:
     target = tmp_path / "synthetic"
     build_workspace(target, copy_live=False, live_root=FIXTURE)
@@ -287,7 +292,10 @@ def test_refresh_preserves_metadata_and_adds_new_source_questions(tmp_path: Path
     _add_question(source / "clarifications.db", request_id, run_id=RUN)
     refresh_real_workspace(target, live_root=source)
     service.answer_clarification(
-        request_id, "local workspace answer", actor_id="reviewer", actor_role="reviewer"
+        request_id,
+        "local workspace answer",
+        actor_id="reviewer",
+        session_token=_session_token(service, "reviewer"),
     )
     new_question = "clar-uat-new-source-only"
     _add_question(source / "clarifications.db", new_question)

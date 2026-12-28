@@ -1,0 +1,137 @@
+{
+  "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+  "classification_legend": {
+    "new regression": "the candidate introduced the audited wording",
+    "new/uncertain (origin not determined)": "no previous audit match and no verified parent-text evidence",
+    "newly detected existing": "the quoted wording and referenced clauses existed in the parent Revision 7 and were not reported in its primary audit",
+    "repeated/persisting": "the same defect was reported in the previous audit"
+  },
+  "count": 2,
+  "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+  "findings": [
+    {
+      "blocking_sources": [
+        {
+          "audit_ordinal": 1,
+          "audit_role": "primary",
+          "severity": "high"
+        }
+      ],
+      "category": [
+        "commercial_risk"
+      ],
+      "classification": "newly detected existing",
+      "descriptions": [
+        "The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing.",
+        "The payment rule says only the six scheduled triggers release payment, but termination reconciliation permits an invoice for accepted story points in a milestone that has not reached its scheduled acceptance trigger. A party could dispute whether that termination invoice is payable."
+      ],
+      "finding_id": "REV8-FINDING-01",
+      "issue_family": "payment_trigger_termination_reconciliation",
+      "locations": [
+        "4, 15 and Schedule 2",
+        "4, 15, Schedule 2"
+      ],
+      "member_count": 2,
+      "origin_rationales": [],
+      "origin_statuses": [
+        "Uncertain"
+      ],
+      "parent_text_evidence": {
+        "basis": "all quoted wording also appears in the saved Revision 7 text and the referenced clauses are unchanged between Revision 7 and Revision 8",
+        "parent_text_verified": true,
+        "quoted_phrases": [
+          "no other trigger releases payment"
+        ],
+        "quotes_present_in_candidate": true,
+        "quotes_present_in_parent": true,
+        "referenced_clauses": [
+          "15",
+          "4"
+        ],
+        "referenced_clauses_unchanged": true
+      },
+      "remediations": [
+        "Clarify in Clause 4.4 and Schedule 2 that the six-trigger rule governs ordinary milestone payments and does not prevent the expressly defined termination reconciliation and payment of its invoiced balance. Preserve the agreed amounts, cap and no-double-recovery rule; obtain a synthetic owner variation if the protected trigger wording must change.",
+        "Clarify in both Clause 4.4 and Schedule 2 that the six triggers govern ordinary scheduled instalments and that the Clause 15 termination reconciliation is a separate settlement mechanism. Preserve the agreed percentages, cap and no-double-recovery rule."
+      ],
+      "severity": [
+        "high",
+        "medium"
+      ],
+      "source_audits": [
+        "diagnostic",
+        "primary"
+      ],
+      "source_ordinals": [
+        1,
+        2
+      ],
+      "sources": [
+        {
+          "audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+          "audit_ordinal": 1,
+          "audit_role": "primary"
+        },
+        {
+          "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+          "audit_ordinal": 2,
+          "audit_role": "diagnostic"
+        }
+      ]
+    },
+    {
+      "blocking_sources": [],
+      "category": [
+        "ambiguity"
+      ],
+      "classification": "newly detected existing",
+      "descriptions": [
+        "The material-breach termination clause specifies a 30-day cure period but does not identify the event starting it. The parties could disagree about whether the period expired before termination."
+      ],
+      "finding_id": "REV8-FINDING-02",
+      "issue_family": "termination_cure_period",
+      "locations": [
+        "15"
+      ],
+      "member_count": 1,
+      "origin_rationales": [],
+      "origin_statuses": [
+        "Uncertain"
+      ],
+      "parent_text_evidence": {
+        "basis": "all quoted wording also appears in the saved Revision 7 text and the referenced clauses are unchanged between Revision 7 and Revision 8",
+        "parent_text_verified": true,
+        "quoted_phrases": [
+          "by written notice after a 30-day cure period"
+        ],
+        "quotes_present_in_candidate": true,
+        "quotes_present_in_parent": true,
+        "referenced_clauses": [
+          "15"
+        ],
+        "referenced_clauses_unchanged": true
+      },
+      "remediations": [
+        "Provide that the 30-day cure period begins on receipt of a written breach notice identifying the material breach and requesting cure, and that termination requires a subsequent written notice if the breach remains uncured."
+      ],
+      "severity": [
+        "medium"
+      ],
+      "source_audits": [
+        "diagnostic"
+      ],
+      "source_ordinals": [
+        2
+      ],
+      "sources": [
+        {
+          "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+          "audit_ordinal": 2,
+          "audit_role": "diagnostic"
+        }
+      ]
+    }
+  ],
+  "phase": "5.19",
+  "revision": 8
+}

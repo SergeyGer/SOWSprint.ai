@@ -1,0 +1,503 @@
+{
+  "attempt": 7,
+  "audit_error": "",
+  "audit_execution_status": "PASS",
+  "audit_identifiers": {
+    "audit_id": "audit-f2d51a2ab527fc2d",
+    "completion_tokens": 2324,
+    "configured_provider": "openai",
+    "cost_usd": 0.064185,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 52565,
+    "provider": "openai",
+    "revision": 8,
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase519-live-1",
+    "snapshot_hash": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+    "used_provider": "openai"
+  },
+  "audit_status": "FAIL",
+  "audit_status_reason": "all mandatory checks completed; active findings remain",
+  "audit_trace": {
+    "audit_status": "FAIL",
+    "audit_status_reason": "all mandatory checks completed; active findings remain",
+    "calibration": {
+      "blocking_after_calibration": 1,
+      "deterministic_checks_added": 0,
+      "dismissed": 0,
+      "final_blocking": 1,
+      "final_findings": 1,
+      "final_quality_score": 0.7,
+      "findings_after_calibration": 1,
+      "judge_blocking": 1,
+      "judge_findings": 1,
+      "judge_grounding_estimate": 1.0,
+      "judge_quality_score": 0.78,
+      "measured_grounding": 1.0,
+      "model_reported_degradation_interpretation": {
+        "changed": false
+      },
+      "scenario_b_commercial_consistency_ok": true,
+      "scenario_b_semantic_ok": true,
+      "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.18A-1",
+      "severity_decisions": [
+        {
+          "action": "retained",
+          "after": "high",
+          "before": "high",
+          "category": "commercial_risk",
+          "location": "4, 15 and Schedule 2",
+          "rationale": "A contradiction, circularity or unresolvable condition that can block a milestone acceptance, Final Acceptance, Hypercare, Warranty or payment trigger has the commercial effect of a missing clause. It must remain blocking until fixed or confirmed by a responsible specialist; genuine stylistic ambiguity stays advisory.",
+          "rule_id": "acceptance_payment_blocking_contradiction"
+        }
+      ],
+      "severity_rules_version": "5.16B-1",
+      "verdict_before_status_gate": false
+    },
+    "deterministic_checks": [
+      {
+        "added": 0,
+        "error": "",
+        "findings": [],
+        "name": "blueprint_conformance",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "error": "",
+        "findings": [],
+        "name": "schedule_completeness",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "applicable": true,
+        "checks": {
+          "acceptance_dependency_circularity": {
+            "findings": [],
+            "ok": true
+          },
+          "blueprint_reference_consistency": {
+            "findings": [],
+            "ok": true
+          },
+          "calendar_arithmetic_consistency": {
+            "findings": [],
+            "ok": true
+          },
+          "commercial_terminology_consistency": {
+            "findings": [],
+            "ok": true
+          },
+          "future_event_demonstration": {
+            "findings": [],
+            "ok": true
+          },
+          "mandatory_prerequisite_procedures": {
+            "findings": [],
+            "ok": true
+          },
+          "revision_5_regression": {
+            "findings": [],
+            "ok": true
+          }
+        },
+        "error": "",
+        "findings": [],
+        "name": "scenario_b_phase516_checks",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "applicable": true,
+        "checks": {
+          "acceptance_pack_statement": {
+            "findings": [],
+            "ok": true
+          },
+          "business_day_definition": {
+            "findings": [],
+            "ok": true
+          },
+          "gdpr_evidence": {
+            "findings": [],
+            "ok": true
+          },
+          "invoice_cap_credit_notes": {
+            "findings": [],
+            "ok": true
+          },
+          "p6_final_acceptance_timing": {
+            "findings": [],
+            "ok": true
+          },
+          "repeated_rejection_remediation": {
+            "findings": [],
+            "ok": true
+          },
+          "revision_traceability": {
+            "findings": [],
+            "ok": true
+          }
+        },
+        "error": "",
+        "findings": [],
+        "name": "scenario_b_phase517_checks",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "claims": 54,
+        "claims_verified": 54,
+        "error": "",
+        "findings": [],
+        "grounding_formula": "compute_grounding (unchanged)",
+        "grounding_ratio": 1.0,
+        "name": "scenario_b_semantic_support",
+        "semantic_verification_version": "scenario-b-semantic-support-5.18A-1",
+        "status": "completed"
+      },
+      {
+        "added": 0,
+        "checks": [
+          "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+          "derived liability text synchronised from the same structured record: intellectual_property, executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
+          "structured B8 P1 earning conditions and final termination reconciliation",
+          "structured B9 retention periods, Severity 1 classification and precedence ranking",
+          "B10 P1 exact trigger without a separate offline demonstration and P1/P6 trigger clarity",
+          "B11 Supplier final-reconciliation deadline and dependent earlier-of refund deadline",
+          "B12 isolated synthetic SOWB-13 simulation without starting Hypercare or Warranty",
+          "no monetary service credits and no separate monthly run fee",
+          "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+          "intermediate milestone acceptance starts neither period",
+          "final payment bound to Final Acceptance without circularity",
+          "no circular dependency among milestone acceptance, Final Acceptance, Hypercare, Warranty and payment triggers",
+          "payment terms identical across Clause 4, structured fields, the SOW payment schedule and Schedule 2",
+          "deadlines defined for obligations on which payment or refund duties depend",
+          "no recurrence of previously resolved Revision 1-4 defects",
+          "Blueprint, SOW, Schedule 1-2, evidence and rendered PDF are consistent",
+          "rendered PDF contains the synchronised text and both schedules",
+          "every mandatory acceptance prerequisite has a described procedure: milestone pack review, B13 individual story acceptance for SOWB-10 to SOWB-12 and B17 Final Acceptance review",
+          "no circular dependency among stories, individual story acceptance, milestones, Final Acceptance, Hypercare, Warranty, retention-period demonstration and payments",
+          "all current Blueprint references, including free text, appendices, executive summary, PDF, Word and the Jira/Notion plan, come from one Blueprint version source",
+          "calendar arithmetic consistency for sequential work weeks 1-3, 4-7, 8-12 and 13-16 and automatically included contractual review periods",
+          "commercial terminology consistency for the exact B14 third-party-cost sentence with no double recovery and the USD 480,000 maximum",
+          "time events that must be demonstrated before they occur use the B12 and B18 isolated simulations without starting periods, deleting working data or creating Final Acceptance",
+          "no recurrence of previously fixed Scenario B audit findings"
+        ],
+        "error": "",
+        "findings": [],
+        "name": "scenario_b_commercial_consistency",
+        "status": "completed"
+      }
+    ],
+    "errors": [],
+    "identifiers": {
+      "audit_id": "audit-f2d51a2ab527fc2d",
+      "completion_tokens": 2324,
+      "configured_provider": "openai",
+      "cost_usd": 0.064185,
+      "model": "gpt-6.1-terra",
+      "prompt_tokens": 52565,
+      "provider": "openai",
+      "revision": 8,
+      "run_id": "run-scenario-b-live-001",
+      "session_id": "phase519-live-1",
+      "snapshot_hash": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+      "used_provider": "openai"
+    },
+    "mandatory_checks_complete": true,
+    "normalization": {
+      "changed": 1,
+      "error": "",
+      "moved_locations": [
+        {
+          "after": "4, 15 and Schedule 2",
+          "before": "4.4, 15.3–15.5 and Schedule 2"
+        }
+      ]
+    },
+    "raw_finish_reason": "stop",
+    "raw_response_text": "{\n  \"passed\": false,\n  \"quality_score\": 0.78,\n  \"hallucination_score\": 0.0,\n  \"grounding_ratio\": 1.0,\n  \"summary\": \"The synthetic draft has one material conflict between its payment-trigger rule and termination reconciliation. All 17 required headings and all cited evidence IDs are present. Runtime consistency checks are recorded separately.\",\n  \"findings\": [\n    {\n      \"category\": \"commercial_risk\",\n      \"severity\": \"high\",\n      \"location\": \"4.4, 15.3–15.5 and Schedule 2\",\n      \"description\": \"The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing.\",\n      \"evidence\": \"Clause 4.4: 'No other trigger releases payment.' Clauses 15.3–15.5 include pro-rata and eligible third-party costs in earned amounts and require an additional invoice when earned exceeds Net Invoiced.\",\n      \"remediation\": \"Clarify in Clause 4.4 and Schedule 2 that the six-trigger rule governs ordinary milestone payments and does not prevent the expressly defined termination reconciliation and payment of its invoiced balance. Preserve the agreed amounts, cap and no-double-recovery rule; obtain a synthetic owner variation if the protected trigger wording must change.\",\n      \"target_node\": \"legal\"\n    }\n  ],\n  \"degraded\": false,\n  \"dismissed\": [\n    \"The fixed, non-additive liability caps and stated exceptions match the synthetic parameters.\",\n    \"No monetary service credits or separate monthly run fee are introduced.\",\n    \"Final Acceptance starts both hypercare and warranty; the isolated simulations do not start either period.\",\n    \"The B13 story-acceptance, B17 final-review and B18 retention-simulation procedures are present.\",\n    \"P1, reconciliation arithmetic, third-party-cost wording, retention, Severity 1 classification, precedence, schedule and current Blueprint version otherwise match the supplied synthetic parameters.\",\n    \"The synthetic fixture disclaimers and pending human-approval status are explicit.\"\n  ],\n  \"checked_clauses\": 17,\n  \"unsupported_citations\": [],\n  \"repair_instructions\": [\n    \"Reconcile the exclusive scheduled-payment triggers with the termination reconciliation entitlement in Clause 4.4 and Schedule 2, preserving the approved synthetic commercial amounts and cap.\"\n  ],\n  \"attempt\": 7\n}",
+    "raw_structured_response": {
+      "attempt": 7,
+      "audit_execution_status": "",
+      "calibration_record": {},
+      "candidate_acceptance_status": "",
+      "checked_clauses": 17,
+      "degradation_reason": "",
+      "degraded": false,
+      "dismissed": [
+        "The fixed, non-additive liability caps and stated exceptions match the synthetic parameters.",
+        "No monetary service credits or separate monthly run fee are introduced.",
+        "Final Acceptance starts both hypercare and warranty; the isolated simulations do not start either period.",
+        "The B13 story-acceptance, B17 final-review and B18 retention-simulation procedures are present.",
+        "P1, reconciliation arithmetic, third-party-cost wording, retention, Severity 1 classification, precedence, schedule and current Blueprint version otherwise match the supplied synthetic parameters.",
+        "The synthetic fixture disclaimers and pending human-approval status are explicit."
+      ],
+      "document_quality_status": "",
+      "final_audit_verdict": {},
+      "findings": [
+        {
+          "category": "commercial_risk",
+          "description": "The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing.",
+          "evidence": "Clause 4.4: 'No other trigger releases payment.' Clauses 15.3–15.5 include pro-rata and eligible third-party costs in earned amounts and require an additional invoice when earned exceeds Net Invoiced.",
+          "location": "4.4, 15.3–15.5 and Schedule 2",
+          "remediation": "Clarify in Clause 4.4 and Schedule 2 that the six-trigger rule governs ordinary milestone payments and does not prevent the expressly defined termination reconciliation and payment of its invoiced balance. Preserve the agreed amounts, cap and no-double-recovery rule; obtain a synthetic owner variation if the protected trigger wording must change.",
+          "severity": "high",
+          "target_node": "legal"
+        }
+      ],
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "human_approval_status": "",
+      "judge_grounding_estimate": null,
+      "measured_grounding": null,
+      "passed": false,
+      "publication_eligibility": "",
+      "quality_score": 0.78,
+      "raw_audit_verdict": {},
+      "raw_quality_score": null,
+      "repair_instructions": [
+        "Reconcile the exclusive scheduled-payment triggers with the termination reconciliation entitlement in Clause 4.4 and Schedule 2, preserving the approved synthetic commercial amounts and cap."
+      ],
+      "summary": "The synthetic draft has one material conflict between its payment-trigger rule and termination reconciliation. All 17 required headings and all cited evidence IDs are present. Runtime consistency checks are recorded separately.",
+      "unsupported_citations": []
+    },
+    "scenario_b_consistency": {
+      "checks": [
+        "structured B7 liability caps: USD 480,000 general, USD 960,000 combined increased aggregate, non-additive total, no fees-based formula",
+        "derived liability text synchronised from the same structured record: intellectual_property, executive_summary, compliance_notes, Clause 9, Clause 14.5 and Schedule 2",
+        "structured B8 P1 earning conditions and final termination reconciliation",
+        "structured B9 retention periods, Severity 1 classification and precedence ranking",
+        "B10 P1 exact trigger without a separate offline demonstration and P1/P6 trigger clarity",
+        "B11 Supplier final-reconciliation deadline and dependent earlier-of refund deadline",
+        "B12 isolated synthetic SOWB-13 simulation without starting Hypercare or Warranty",
+        "no monetary service credits and no separate monthly run fee",
+        "hypercare 30 calendar days and warranty 90 calendar days start only on Final Acceptance",
+        "intermediate milestone acceptance starts neither period",
+        "final payment bound to Final Acceptance without circularity",
+        "no circular dependency among milestone acceptance, Final Acceptance, Hypercare, Warranty and payment triggers",
+        "payment terms identical across Clause 4, structured fields, the SOW payment schedule and Schedule 2",
+        "deadlines defined for obligations on which payment or refund duties depend",
+        "no recurrence of previously resolved Revision 1-4 defects",
+        "Blueprint, SOW, Schedule 1-2, evidence and rendered PDF are consistent",
+        "rendered PDF contains the synchronised text and both schedules",
+        "every mandatory acceptance prerequisite has a described procedure: milestone pack review, B13 individual story acceptance for SOWB-10 to SOWB-12 and B17 Final Acceptance review",
+        "no circular dependency among stories, individual story acceptance, milestones, Final Acceptance, Hypercare, Warranty, retention-period demonstration and payments",
+        "all current Blueprint references, including free text, appendices, executive summary, PDF, Word and the Jira/Notion plan, come from one Blueprint version source",
+        "calendar arithmetic consistency for sequential work weeks 1-3, 4-7, 8-12 and 13-16 and automatically included contractual review periods",
+        "commercial terminology consistency for the exact B14 third-party-cost sentence with no double recovery and the USD 480,000 maximum",
+        "time events that must be demonstrated before they occur use the B12 and B18 isolated simulations without starting periods, deleting working data or creating Final Acceptance",
+        "no recurrence of previously fixed Scenario B audit findings"
+      ],
+      "findings": [],
+      "ok": true
+    },
+    "scenario_b_semantic_verification": {
+      "citation_count": 47,
+      "claims": 54,
+      "claims_verified": 54,
+      "errors": [],
+      "grounding_formula": "compute_grounding (unchanged)",
+      "grounding_ratio": 1.0,
+      "known_evidence_chunks": 33,
+      "ok": true,
+      "semantic_verification_version": "scenario-b-semantic-support-5.18A-1"
+    }
+  },
+  "calibration_record": {
+    "blocking_after_calibration": 1,
+    "deterministic_checks_added": 0,
+    "dismissed": 0,
+    "final_blocking": 1,
+    "final_findings": 1,
+    "final_quality_score": 0.7,
+    "findings_after_calibration": 1,
+    "judge_blocking": 1,
+    "judge_findings": 1,
+    "judge_grounding_estimate": 1.0,
+    "judge_quality_score": 0.78,
+    "measured_grounding": 1.0,
+    "model_reported_degradation_interpretation": {
+      "changed": false
+    },
+    "scenario_b_commercial_consistency_ok": true,
+    "scenario_b_semantic_ok": true,
+    "scenario_b_semantic_verification_version": "scenario-b-semantic-support-5.18A-1",
+    "severity_decisions": [
+      {
+        "action": "retained",
+        "after": "high",
+        "before": "high",
+        "category": "commercial_risk",
+        "location": "4, 15 and Schedule 2",
+        "rationale": "A contradiction, circularity or unresolvable condition that can block a milestone acceptance, Final Acceptance, Hypercare, Warranty or payment trigger has the commercial effect of a missing clause. It must remain blocking until fixed or confirmed by a responsible specialist; genuine stylistic ambiguity stays advisory.",
+        "rule_id": "acceptance_payment_blocking_contradiction"
+      }
+    ],
+    "severity_rules_version": "5.16B-1",
+    "verdict_before_status_gate": false
+  },
+  "candidate_acceptance": {
+    "accepted": false,
+    "audit_passed": false,
+    "candidate_acceptance_status": "REJECTED",
+    "change_summary": {
+      "acceptance_process_identical": false,
+      "added_clauses": [],
+      "changed_clause_numbers": [
+        "2",
+        "3",
+        "5",
+        "7"
+      ],
+      "changed_fields": [
+        "acceptance_process",
+        "assumptions_and_dependencies",
+        "blueprint_sha256",
+        "blueprint_version",
+        "change_control",
+        "compliance_notes",
+        "executive_summary",
+        "revision_index",
+        "revision_label",
+        "revision_number",
+        "schedules"
+      ],
+      "clause_order_changed": false,
+      "expected_changed_clause_numbers": [
+        "2",
+        "3",
+        "5",
+        "7"
+      ],
+      "expected_changed_fields": [
+        "acceptance_process",
+        "assumptions_and_dependencies",
+        "blueprint_sha256",
+        "blueprint_version",
+        "change_control",
+        "compliance_notes",
+        "executive_summary",
+        "revision_index",
+        "revision_label",
+        "revision_number",
+        "schedules"
+      ],
+      "material_regression": false,
+      "payment_schedule_identical": true,
+      "removed_clauses": [],
+      "schedules_identical": false,
+      "total_value_identical": true,
+      "unexpected_changed_clause_numbers": [],
+      "unexpected_changed_fields": []
+    },
+    "commercial_terms_report": {
+      "acceptance_process_identical": false,
+      "intact": true,
+      "payment_schedule_identical_to_parent": true
+    },
+    "finding_classification": [
+      {
+        "confidence": 0.0,
+        "finding": {
+          "category": "commercial_risk",
+          "description": "The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing.",
+          "evidence": "Clause 4.4: 'No other trigger releases payment.' Clauses 15.3–15.5 include pro-rata and eligible third-party costs in earned amounts and require an additional invoice when earned exceeds Net Invoiced.",
+          "location": "4, 15 and Schedule 2",
+          "remediation": "Clarify in Clause 4.4 and Schedule 2 that the six-trigger rule governs ordinary milestone payments and does not prevent the expressly defined termination reconciliation and payment of its invoiced balance. Preserve the agreed amounts, cap and no-double-recovery rule; obtain a synthetic owner variation if the protected trigger wording must change.",
+          "severity": "high",
+          "target_node": "legal"
+        },
+        "matched_key": "",
+        "origin_evidence": "the defect needs customer data or a decision; a human must clarify",
+        "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+        "status": "Uncertain"
+      },
+      {
+        "confidence": 1.0,
+        "finding": {
+          "category": "ambiguity",
+          "description": "The summary limits repeated rejection to previously stated non-conformities, but later permits rejection for new material regressions and previously undetectable material defects. A party could invoke the narrower statement to contest an otherwise permitted rejection.",
+          "evidence": "Paragraph 3: 'Any repeated rejection is limited to the stated non-conformities.' Paragraph 8 and Clause 5.4 permit four broader repeated-rejection grounds.",
+          "location": "acceptance_process, paragraphs 3 and 8",
+          "remediation": "Replace the paragraph 3 limitation with a cross-reference to the four repeated-rejection grounds in Clause 5.4, preserving the approved review and correction periods.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        "matched_key": "acceptance_process, paragraphs 3 and 8 :: The summary limits repeated rejection to previously stated non-conformities, but later permits rejection for new material regressions and previously undetectable material defects. A party could invoke the narrower statement to contest an otherwise permitted rejection.",
+        "origin_evidence": "absent from the current revision and no plausible re-description",
+        "rationale": "absent from the current revision and no plausible re-description",
+        "status": "Resolved"
+      }
+    ],
+    "fresh_audit_complete": true,
+    "material_regression": false,
+    "new_blockers": [
+      "4, 15 and Schedule 2 :: The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing."
+    ],
+    "new_findings": [
+      "4, 15 and Schedule 2 :: The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing."
+    ],
+    "persisting": [],
+    "protected_terms_intact": true,
+    "reason": "the candidate introduces new blocking findings",
+    "removed": [
+      "acceptance_process, paragraphs 3 and 8 :: The summary limits repeated rejection to previously stated non-conformities, but later permits rejection for new material regressions and previously undetectable material defects. A party could invoke the narrower statement to contest an otherwise permitted rejection."
+    ]
+  },
+  "candidate_acceptance_status": "REJECTED",
+  "checked_clauses": 17,
+  "degradation_reason": "",
+  "degraded": false,
+  "dismissed": [
+    "The fixed, non-additive liability caps and stated exceptions match the synthetic parameters.",
+    "No monetary service credits or separate monthly run fee are introduced.",
+    "Final Acceptance starts both hypercare and warranty; the isolated simulations do not start either period.",
+    "The B13 story-acceptance, B17 final-review and B18 retention-simulation procedures are present.",
+    "P1, reconciliation arithmetic, third-party-cost wording, retention, Severity 1 classification, precedence, schedule and current Blueprint version otherwise match the supplied synthetic parameters.",
+    "The synthetic fixture disclaimers and pending human-approval status are explicit."
+  ],
+  "document_quality_status": "FAIL",
+  "final_audit_verdict": {
+    "audit_execution_status": "PASS",
+    "document_quality_status": "FAIL",
+    "findings_count": 1,
+    "passed": false,
+    "quality_score": 0.7
+  },
+  "findings": [
+    {
+      "category": "commercial_risk",
+      "description": "The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing.",
+      "evidence": "Clause 4.4: 'No other trigger releases payment.' Clauses 15.3–15.5 include pro-rata and eligible third-party costs in earned amounts and require an additional invoice when earned exceeds Net Invoiced.",
+      "location": "4, 15 and Schedule 2",
+      "remediation": "Clarify in Clause 4.4 and Schedule 2 that the six-trigger rule governs ordinary milestone payments and does not prevent the expressly defined termination reconciliation and payment of its invoiced balance. Preserve the agreed amounts, cap and no-double-recovery rule; obtain a synthetic owner variation if the protected trigger wording must change.",
+      "severity": "high",
+      "target_node": "legal"
+    }
+  ],
+  "findings_complete": true,
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "NOT_REQUESTED",
+  "judge_grounding_estimate": 1.0,
+  "measured_grounding": 1.0,
+  "passed": false,
+  "publication_eligibility": "NOT_ELIGIBLE",
+  "quality_score": 0.7,
+  "raw_audit_verdict": {
+    "blocking_findings": 1,
+    "findings_count": 1,
+    "passed": false,
+    "quality_score": 0.78,
+    "source": "raw_structured_response"
+  },
+  "raw_quality_score": 0.78,
+  "repair_instructions": [
+    "Reconcile the exclusive scheduled-payment triggers with the termination reconciliation entitlement in Clause 4.4 and Schedule 2, preserving the approved synthetic commercial amounts and cap."
+  ],
+  "summary": "The synthetic draft has one material conflict between its payment-trigger rule and termination reconciliation. All 17 required headings and all cited evidence IDs are present. Runtime consistency checks are recorded separately.",
+  "unsupported_citations": []
+}

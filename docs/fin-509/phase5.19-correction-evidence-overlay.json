@@ -1,0 +1,59 @@
+{
+  "active_evidence": {
+    "chars": 28470,
+    "sha256": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+    "stale_occurrences": 2
+  },
+  "active_semantic_support_matrix": {
+    "path": "docs/fin-509/scenario-b/semantic-support-matrix.json",
+    "sha256": "e59766ea9693206fec0ed5491c871d9c2ff8dbed185316935444f6795cf79927",
+    "stale_occurrences": 2
+  },
+  "active_synthetic_sources": [
+    {
+      "corrected_after_overlay": 0,
+      "path": "docs/fin-509/scenario-b/synthetic-sources/SYN-COMMERCIAL-01.md",
+      "sha256": "5704a44329c8b40af8c8d03cae7cac0d1e82aaefd7223b7d875b461b37766216",
+      "stale_occurrences": 1
+    },
+    {
+      "corrected_after_overlay": 0,
+      "path": "docs/fin-509/scenario-b/synthetic-sources/SYN-COMMERCIAL-VARIATION-01.md",
+      "sha256": "53b0de6f0cabf15f76ac8d1a7ae246ba4bfc9ae8ee6aeefec2b7d4282d87faeb",
+      "stale_occurrences": 1
+    }
+  ],
+  "authority": "Phase 5.15 report / Phase 5.15A owner-decision record (user-facing 1-based numbering).",
+  "corrected_evidence": {
+    "path": "docs/fin-509/phase5.19-correction-evidence.txt",
+    "sha256": "8cbfea70c46fea7a735914426f8a95f82dc3276fdf14a9a2933f66c6ff368a13"
+  },
+  "corrected_semantic_support_matrix": {
+    "path": "docs/fin-509/phase5.19-correction-semantic-support-matrix.json",
+    "replacements": [
+      {
+        "new": "B10 to B12 were first applied in Revision 5",
+        "occurrences": 1,
+        "old": "B10 to B12 were first applied in Revision 4",
+        "path": "//clauses[6]/claims[2]/claim"
+      },
+      {
+        "new": "B10 to B12 were first applied in Revision 5",
+        "occurrences": 1,
+        "old": "B10 to B12 were first applied in Revision 4",
+        "path": "//claims[51]/claim"
+      }
+    ],
+    "sha256": "6950f779c812cf43035abe36128c8cc79735cde386fabc39aac59d9496b8ec51"
+  },
+  "finding": "B10-B12 first applied revision was stated as Revision 4; authority is Revision 5.",
+  "finding_id": "B28",
+  "generated_at_utc": "2026-12-28T10:00:00Z",
+  "historical_inputs_preserved": true,
+  "note": "The active Scenario B fixtures are locked by the Phase 5.19 protected baseline and remain byte-identical. A corrected audit must consume the corrected evidence artifact; the overlay is the deterministic bridge.",
+  "phase": "5.19-correction",
+  "replacement": {
+    "new": "B10 to B12 were first applied in Revision 5",
+    "old": "B10 to B12 were first applied in Revision 4"
+  }
+}

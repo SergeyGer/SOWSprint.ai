@@ -1,0 +1,64 @@
+{
+  "budget_after_preparation": {
+    "approved_budget_usd": 24.0,
+    "fits_existing_overall_remaining": true,
+    "pending_unspent_cap_usd": 3.0,
+    "remaining_not_reduced_until_spent": true,
+    "total_approved_remaining_usd": 8.813033,
+    "total_approved_spent_usd": 15.186967
+  },
+  "generated_at_utc": "2026-12-28T10:00:00Z",
+  "ledger": {
+    "attempts_count_after": 14,
+    "path": "docs/fin-509/phase5.12b-budget.json",
+    "pending_record_authorisation_id": "SCENARIO-B-PHASE519-CORRECTION-REV8-THREE-CRITIC-AUDITS",
+    "phase_authorisations_count_after": 2,
+    "prior_attempts_count": 14,
+    "prior_attempts_preserved": true,
+    "prior_phase_authorisations_count": 1,
+    "prior_phase_authorisations_preserved": true,
+    "sha256": "d57cde9235d389e94e6eebddb78cad9e1a4dbd8c8edfb9f7d66b9308ee1a330c",
+    "totals_unchanged": true
+  },
+  "new_pending_request": {
+    "additional_audits_authorised": 0,
+    "additional_cap_usd": 3.0,
+    "audit_group_id": "audit-group-106519d226d4b31c",
+    "authorisation_id": "SCENARIO-B-PHASE519-CORRECTION-REV8-THREE-CRITIC-AUDITS",
+    "authorisation_status": "PENDING_OWNER_AUTHORIZATION",
+    "carry_over_assumptions": false,
+    "critic_calls_authorised": 0,
+    "document_sha256": "c64efa0b59f360b724bc4b8acaf1d2b1e926a024cf38a02c099369dcd5f71023",
+    "fits_overall_budget": true,
+    "fits_phase_cap": true,
+    "full_regenerations_authorised": 0,
+    "legal_calls_authorised": 0,
+    "no_budget_increase": true,
+    "planned_critic_calls": 3,
+    "projected_worst_case_per_call_usd": 0.274037,
+    "projected_worst_case_total_usd": 0.822111,
+    "repair_cycles_authorised": 0,
+    "retries_authorised": 0,
+    "spent_usd": 0.0,
+    "token_limit_increases_authorised": 0,
+    "unspent": true
+  },
+  "note": "No budget increase and no carry-over assumptions. The $3.00 cap is a proposed pending allocation from the existing $8.813033 overall remaining; it is unspent and does not reduce the ledger until a paid call is actually made.",
+  "old_phase_5_19": {
+    "audits": [
+      "0021-freeze-audit-f2d51a2ab527fc2d",
+      "0022-audit-f2d51a2ab527fc2d",
+      "0023-freeze-audit-f2d51a2ab527fc2d",
+      "0024-audit-f2d51a2ab527fc2d",
+      "0025-freeze-audit-f2d51a2ab527fc2d",
+      "0026-audit-f2d51a2ab527fc2d"
+    ],
+    "authorisation_id": "SCENARIO-B-PHASE519-REV8-THREE-CRITIC-AUDITS",
+    "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+    "remaining_after_old_phase_usd": 8.813033,
+    "spent_usd": 0.087022,
+    "total_spent_after_old_phase_usd": 15.186967
+  },
+  "phase": "5.19-correction",
+  "status": "PENDING_OWNER_AUTHORIZATION_UNSPENT"
+}

@@ -1,0 +1,2868 @@
+{
+  "acceptance_pack": null,
+  "additional_audits": 0,
+  "all_three_audits_pass": false,
+  "audit_group": {
+    "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+    "audit_id": "audit-f2d51a2ab527fc2d",
+    "audits": [
+      {
+        "audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+        "audit_id": "audit-f2d51a2ab527fc2d",
+        "freeze_entry_id": "0021-freeze-audit-f2d51a2ab527fc2d",
+        "results": {
+          "audit_execution_status": "PASS",
+          "blocking_findings_count": 1,
+          "candidate_acceptance_status": "REJECTED",
+          "document_quality_status": "FAIL",
+          "findings_count": 1,
+          "grounding_ratio": 1.0,
+          "hallucination_score": 0.0,
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE",
+          "quality_score": 0.7
+        },
+        "role": "primary",
+        "rules_version": "5.18A-1",
+        "severity_rules_version": "5.16B-1",
+        "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1"
+      },
+      {
+        "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+        "audit_id": "audit-f2d51a2ab527fc2d",
+        "freeze_entry_id": "0023-freeze-audit-f2d51a2ab527fc2d",
+        "results": {
+          "audit_execution_status": "PASS",
+          "blocking_findings_count": 0,
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "FAIL",
+          "findings_count": 2,
+          "grounding_ratio": 1.0,
+          "hallucination_score": 0.0,
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE",
+          "quality_score": 0.9
+        },
+        "role": "diagnostic",
+        "rules_version": "5.18A-1",
+        "severity_rules_version": "5.16B-1",
+        "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1"
+      },
+      {
+        "audit_entry_id": "0026-audit-f2d51a2ab527fc2d",
+        "audit_id": "audit-f2d51a2ab527fc2d",
+        "freeze_entry_id": "0025-freeze-audit-f2d51a2ab527fc2d",
+        "results": {
+          "audit_execution_status": "PASS",
+          "blocking_findings_count": 0,
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "PASS",
+          "findings_count": 0,
+          "grounding_ratio": 1.0,
+          "hallucination_score": 0.0,
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE",
+          "quality_score": 1.0
+        },
+        "role": "diagnostic",
+        "rules_version": "5.18A-1",
+        "severity_rules_version": "5.16B-1",
+        "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1"
+      }
+    ],
+    "diagnostic_audit_entry_ids": [
+      "0024-audit-f2d51a2ab527fc2d",
+      "0026-audit-f2d51a2ab527fc2d"
+    ],
+    "parent": {
+      "audit_inputs_byte_identical": true,
+      "document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+      "document_text_source_audit_id": "audit-0f797511301e994b",
+      "document_text_source_entry_id": "0020-audit-0f797511301e994b",
+      "input_document_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+      "note": "0016 is the primary verdict of parent Revision 7. 0020 is used exclusively as the source of the byte-identical Revision 7 document text.",
+      "primary_verdict_audit_id": "audit-0f797511301e994b",
+      "primary_verdict_entry_id": "0016-audit-0f797511301e994b",
+      "primary_verdict_findings_count": 1,
+      "revision": 7
+    },
+    "primary_audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+    "rules_version": "5.18A-1",
+    "severity_rules_version": "5.16B-1",
+    "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1"
+  },
+  "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+  "audit_plan": {
+    "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+    "audit_id": "audit-f2d51a2ab527fc2d",
+    "destinations": [
+      "jira",
+      "notion"
+    ],
+    "diagnostic_audit_ordinals": [
+      2,
+      3
+    ],
+    "existing_audit_entry_count": 20,
+    "existing_revision_8_audit_entries": [],
+    "expected_entry_pairs": [
+      {
+        "audit_ordinal": 1,
+        "audit_sequence": 22,
+        "freeze_sequence": 21,
+        "role": "primary"
+      },
+      {
+        "audit_ordinal": 2,
+        "audit_sequence": 24,
+        "freeze_sequence": 23,
+        "role": "diagnostic"
+      },
+      {
+        "audit_ordinal": 3,
+        "audit_sequence": 26,
+        "freeze_sequence": 25,
+        "role": "diagnostic"
+      }
+    ],
+    "parent_document_text_source_entry_id": "0020-audit-0f797511301e994b",
+    "parent_primary_verdict_entry_id": "0016-audit-0f797511301e994b",
+    "plan_hash": "248a4e4c1f76",
+    "preassigned_before_any_paid_call": true,
+    "primary_audit_ordinal": 1,
+    "roles_pre_assigned": [
+      {
+        "audit_ordinal": 1,
+        "role": "primary"
+      },
+      {
+        "audit_ordinal": 2,
+        "role": "diagnostic"
+      },
+      {
+        "audit_ordinal": 3,
+        "role": "diagnostic"
+      }
+    ],
+    "session_ids": {
+      "1": "phase519-live-1",
+      "2": "phase519-live-2",
+      "3": "phase519-live-3"
+    },
+    "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+    "snapshot_version": 8
+  },
+  "audit_report_path": "docs/fin-509/phase5.19-audit-report.json",
+  "audit_trail_records": [
+    {
+      "audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+      "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d",
+      "files": {
+        "blueprint.json": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+        "calibration.json": "50964ae9463247909d5b123d3714a9a74c908863d483c7b3dc2ac97a42406395",
+        "critic-request.json": "774db928962fdb2cba82321b7862ba23a1526f31ff41a92acb205eae9a9cdd95",
+        "deterministic-checks.json": "916f683ec8289fef12ed7887ca17e83bca399f7ecc007fda1318b32f2765f1bc",
+        "evidence-block.txt": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+        "final-verdict.json": "9ed50e07be07db5c62de88aad66b3e5f2c23a8f2844685ac59e0f5443cce5fd6",
+        "input-document.json": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+        "parsed-response.json": "3323bfb44bbb87398c99b38e981084f22e07c10b0e5263ae5fdf100988019078",
+        "raw-response.txt": "c071c518a66131d983f4abdb50c45688060d23e1ce334c5a5369220f118cf946",
+        "template-rules.json": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e"
+      },
+      "record_type": "audit"
+    },
+    {
+      "audit_entry_id": "0021-freeze-audit-f2d51a2ab527fc2d",
+      "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d",
+      "files": {
+        "authorization.json": "3cc3a1c34bfd2b19a4ea2ab7650cf5dbc02e30860b6fed482d3db03cb050b70f",
+        "blueprint.json": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+        "business-brief.json": "a8e42b28e782c304a2dc1088db7e070aa44b8402f2408c56a4333960140c9353",
+        "commercial-terms.json": "166ea4bf54b08618bfc1156426d9d48383ff9fc0bb7d354aa4dc9874a5f39d6d",
+        "controlled-live-config.json": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f",
+        "critic-request.json": "baa590a11c25013f99c94501ad3d88864b23a20abcfd07f6728794a444d908e6",
+        "evidence-block.txt": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+        "input-document.json": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+        "input-pdf.pdf": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f",
+        "jira-notion-test-plan.json": "1b74a0434ac959081d20a0b80065d45401a558ab72856f02292cc59e9a7abf56",
+        "phase5.18-deterministic-checks.json": "fa9a150333d3bf47c6a7a97c223a0be70eaee668802807715977c0ea4a4775eb",
+        "phase5.18-owner-decisions.json": "6f73f8d558c81f70ed65acc86307f5924c2a899a3aa76e2cb13fefd99b9f8a32",
+        "preflight.json": "8a37dd479bcdd606965b308897c31559275b48644f05dfd2ed3278385c67eff1",
+        "revision-7-to-8-diff.json": "bebf111f96e54738130c98bf81559f1ec2755e76b55603d9cc293ed37d2ec7ca",
+        "semantic-support-matrix.json": "e59766ea9693206fec0ed5491c871d9c2ff8dbed185316935444f6795cf79927",
+        "synthetic-confirmations.json": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+        "synthetic-evidence-sources.json": "38b4bd14d417e0d7b59658e047f035b42bea318667430efbf12b0f842909b3ab",
+        "technical-blueprint.json": "e66fa8c807bebaaeb565418e28b7a249c4c2b37c237931ab01e579be871de8fe",
+        "template-rules.json": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e"
+      },
+      "record_type": "input_freeze"
+    },
+    {
+      "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+      "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d",
+      "files": {
+        "blueprint.json": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+        "calibration.json": "66b9a8592eb27e68980dd7ce0830bda4c3d4e82a3680361fda77cd6072d210f6",
+        "critic-request.json": "774db928962fdb2cba82321b7862ba23a1526f31ff41a92acb205eae9a9cdd95",
+        "deterministic-checks.json": "916f683ec8289fef12ed7887ca17e83bca399f7ecc007fda1318b32f2765f1bc",
+        "evidence-block.txt": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+        "final-verdict.json": "a7ac28c3674039cdc46e0c000264607fd7d14ee87733bbc2fcc2191c3c6de4b1",
+        "input-document.json": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+        "parsed-response.json": "c3db25fe789c009636d07cc8b0728d6e324a1c2e612a20f940db43e24c4b6872",
+        "raw-response.txt": "824cc0782d8ccdaa7fc6fc21a8d08dc51ce14d5f86d655a044d2e2b160505cc0",
+        "template-rules.json": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e"
+      },
+      "record_type": "audit"
+    },
+    {
+      "audit_entry_id": "0023-freeze-audit-f2d51a2ab527fc2d",
+      "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d",
+      "files": {
+        "authorization.json": "3cc3a1c34bfd2b19a4ea2ab7650cf5dbc02e30860b6fed482d3db03cb050b70f",
+        "blueprint.json": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+        "business-brief.json": "a8e42b28e782c304a2dc1088db7e070aa44b8402f2408c56a4333960140c9353",
+        "commercial-terms.json": "166ea4bf54b08618bfc1156426d9d48383ff9fc0bb7d354aa4dc9874a5f39d6d",
+        "controlled-live-config.json": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f",
+        "critic-request.json": "baa590a11c25013f99c94501ad3d88864b23a20abcfd07f6728794a444d908e6",
+        "evidence-block.txt": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+        "input-document.json": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+        "input-pdf.pdf": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f",
+        "jira-notion-test-plan.json": "1b74a0434ac959081d20a0b80065d45401a558ab72856f02292cc59e9a7abf56",
+        "phase5.18-deterministic-checks.json": "fa9a150333d3bf47c6a7a97c223a0be70eaee668802807715977c0ea4a4775eb",
+        "phase5.18-owner-decisions.json": "6f73f8d558c81f70ed65acc86307f5924c2a899a3aa76e2cb13fefd99b9f8a32",
+        "preflight.json": "8a37dd479bcdd606965b308897c31559275b48644f05dfd2ed3278385c67eff1",
+        "revision-7-to-8-diff.json": "bebf111f96e54738130c98bf81559f1ec2755e76b55603d9cc293ed37d2ec7ca",
+        "semantic-support-matrix.json": "e59766ea9693206fec0ed5491c871d9c2ff8dbed185316935444f6795cf79927",
+        "synthetic-confirmations.json": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+        "synthetic-evidence-sources.json": "38b4bd14d417e0d7b59658e047f035b42bea318667430efbf12b0f842909b3ab",
+        "technical-blueprint.json": "e66fa8c807bebaaeb565418e28b7a249c4c2b37c237931ab01e579be871de8fe",
+        "template-rules.json": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e"
+      },
+      "record_type": "input_freeze"
+    },
+    {
+      "audit_entry_id": "0026-audit-f2d51a2ab527fc2d",
+      "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d",
+      "files": {
+        "blueprint.json": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+        "calibration.json": "3ddb9edd17d6c908806a4b94aae7605c171e208b93e22a2f6546175c0c253125",
+        "critic-request.json": "774db928962fdb2cba82321b7862ba23a1526f31ff41a92acb205eae9a9cdd95",
+        "deterministic-checks.json": "916f683ec8289fef12ed7887ca17e83bca399f7ecc007fda1318b32f2765f1bc",
+        "evidence-block.txt": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+        "final-verdict.json": "861cdfdd47b652c7db3e7fd34fb308660a8d148e0dbc82f5a0452d57c4335546",
+        "input-document.json": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+        "parsed-response.json": "4920fb7e1c0f0da8fc0a4f5ae526856104141d565475edb262404b7b4439bc97",
+        "raw-response.txt": "990ae4345e5548feedf8f4288dd6f0f8aff644de3d7963bfd6e9cb94fed62086",
+        "template-rules.json": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e"
+      },
+      "record_type": "audit"
+    },
+    {
+      "audit_entry_id": "0025-freeze-audit-f2d51a2ab527fc2d",
+      "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d",
+      "files": {
+        "authorization.json": "3cc3a1c34bfd2b19a4ea2ab7650cf5dbc02e30860b6fed482d3db03cb050b70f",
+        "blueprint.json": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+        "business-brief.json": "a8e42b28e782c304a2dc1088db7e070aa44b8402f2408c56a4333960140c9353",
+        "commercial-terms.json": "166ea4bf54b08618bfc1156426d9d48383ff9fc0bb7d354aa4dc9874a5f39d6d",
+        "controlled-live-config.json": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f",
+        "critic-request.json": "baa590a11c25013f99c94501ad3d88864b23a20abcfd07f6728794a444d908e6",
+        "evidence-block.txt": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+        "input-document.json": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+        "input-pdf.pdf": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f",
+        "jira-notion-test-plan.json": "1b74a0434ac959081d20a0b80065d45401a558ab72856f02292cc59e9a7abf56",
+        "phase5.18-deterministic-checks.json": "fa9a150333d3bf47c6a7a97c223a0be70eaee668802807715977c0ea4a4775eb",
+        "phase5.18-owner-decisions.json": "6f73f8d558c81f70ed65acc86307f5924c2a899a3aa76e2cb13fefd99b9f8a32",
+        "preflight.json": "8a37dd479bcdd606965b308897c31559275b48644f05dfd2ed3278385c67eff1",
+        "revision-7-to-8-diff.json": "bebf111f96e54738130c98bf81559f1ec2755e76b55603d9cc293ed37d2ec7ca",
+        "semantic-support-matrix.json": "e59766ea9693206fec0ed5491c871d9c2ff8dbed185316935444f6795cf79927",
+        "synthetic-confirmations.json": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+        "synthetic-evidence-sources.json": "38b4bd14d417e0d7b59658e047f035b42bea318667430efbf12b0f842909b3ab",
+        "technical-blueprint.json": "e66fa8c807bebaaeb565418e28b7a249c4c2b37c237931ab01e579be871de8fe",
+        "template-rules.json": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e"
+      },
+      "record_type": "input_freeze"
+    }
+  ],
+  "audit_trail_verification": {
+    "audit_entry_ids": [
+      "0001-audit-18f09d8a59c1638e",
+      "0002-audit-d08d8040e4a26621",
+      "0003-freeze-audit-5180ab6de428e31b",
+      "0004-audit-5180ab6de428e31b",
+      "0005-freeze-audit-462a27e9677a3d32",
+      "0006-audit-462a27e9677a3d32",
+      "0007-freeze-audit-11faa7aab9b44f38",
+      "0008-audit-11faa7aab9b44f38",
+      "0009-freeze-audit-14a898e3385500ea",
+      "0010-audit-14a898e3385500ea",
+      "0011-freeze-audit-14a898e3385500ea",
+      "0012-audit-14a898e3385500ea",
+      "0013-freeze-audit-14a898e3385500ea",
+      "0014-audit-14a898e3385500ea",
+      "0015-freeze-audit-0f797511301e994b",
+      "0016-audit-0f797511301e994b",
+      "0017-freeze-audit-0f797511301e994b",
+      "0018-audit-0f797511301e994b",
+      "0019-freeze-audit-0f797511301e994b",
+      "0020-audit-0f797511301e994b",
+      "0021-freeze-audit-f2d51a2ab527fc2d",
+      "0022-audit-f2d51a2ab527fc2d",
+      "0023-freeze-audit-f2d51a2ab527fc2d",
+      "0024-audit-f2d51a2ab527fc2d",
+      "0025-freeze-audit-f2d51a2ab527fc2d",
+      "0026-audit-f2d51a2ab527fc2d"
+    ],
+    "checked_files": 333,
+    "errors": [],
+    "ok": true,
+    "records": 26
+  },
+  "audits": [
+    {
+      "advisory_findings_count": 0,
+      "audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+      "audit_error": "",
+      "audit_execution_status": "PASS",
+      "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+      "audit_id": "audit-f2d51a2ab527fc2d",
+      "audit_ordinal": 1,
+      "audit_role": "primary",
+      "audit_status": "FAIL",
+      "audit_status_reason": "all mandatory checks completed; active findings remain",
+      "blocking_findings_count": 1,
+      "call": {
+        "cached_tokens": 0,
+        "completion_tokens": 2324,
+        "cost_usd": 0.064185,
+        "error": "",
+        "finish_reason": "stop",
+        "max_tokens_requested": 12000,
+        "model": "gpt-6.1-terra",
+        "prompt_tokens": 52565,
+        "provider": "openai",
+        "success": true
+      },
+      "candidate_acceptance_status": "REJECTED",
+      "document_quality_status": "FAIL",
+      "findings": [
+        {
+          "category": "commercial_risk",
+          "description": "The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing.",
+          "evidence": "Clause 4.4: 'No other trigger releases payment.' Clauses 15.3–15.5 include pro-rata and eligible third-party costs in earned amounts and require an additional invoice when earned exceeds Net Invoiced.",
+          "location": "4, 15 and Schedule 2",
+          "remediation": "Clarify in Clause 4.4 and Schedule 2 that the six-trigger rule governs ordinary milestone payments and does not prevent the expressly defined termination reconciliation and payment of its invoiced balance. Preserve the agreed amounts, cap and no-double-recovery rule; obtain a synthetic owner variation if the protected trigger wording must change.",
+          "severity": "high",
+          "target_node": "legal"
+        }
+      ],
+      "freeze_entry_id": "0021-freeze-audit-f2d51a2ab527fc2d",
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "human_approval_status": "NOT_REQUESTED",
+      "identifier": "e2fa9984e01d410e7bb2b3df00acba91cc1e3617b5740e00b2f3b0366c77774d",
+      "model_requested": "gpt-6.1-terra",
+      "phase519_remaining_after_usd": 2.935815,
+      "provider_requested": "openai",
+      "publication_eligibility": "NOT_ELIGIBLE",
+      "quality_score": 0.7,
+      "raw_quality_score": 0.78,
+      "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+      "spent_usd": 0.064185
+    },
+    {
+      "advisory_findings_count": 2,
+      "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+      "audit_error": "",
+      "audit_execution_status": "PASS",
+      "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+      "audit_id": "audit-f2d51a2ab527fc2d",
+      "audit_ordinal": 2,
+      "audit_role": "diagnostic",
+      "audit_status": "FAIL",
+      "audit_status_reason": "all mandatory checks completed; active findings remain",
+      "blocking_findings_count": 0,
+      "call": {
+        "cached_tokens": 52562,
+        "completion_tokens": 2511,
+        "cost_usd": 0.015186,
+        "error": "",
+        "finish_reason": "stop",
+        "max_tokens_requested": 12000,
+        "model": "gpt-6.1-terra",
+        "prompt_tokens": 52565,
+        "provider": "openai",
+        "success": true
+      },
+      "candidate_acceptance_status": "ACCEPTED",
+      "document_quality_status": "FAIL",
+      "findings": [
+        {
+          "category": "commercial_risk",
+          "description": "The payment rule says only the six scheduled triggers release payment, but termination reconciliation permits an invoice for accepted story points in a milestone that has not reached its scheduled acceptance trigger. A party could dispute whether that termination invoice is payable.",
+          "evidence": "Clause 4.4: 'No other trigger releases payment'; clauses 15.4–15.5 provide for pro-rata earned amounts and an additional invoice.",
+          "location": "4, 15, Schedule 2",
+          "remediation": "Clarify in both Clause 4.4 and Schedule 2 that the six triggers govern ordinary scheduled instalments and that the Clause 15 termination reconciliation is a separate settlement mechanism. Preserve the agreed percentages, cap and no-double-recovery rule.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The material-breach termination clause specifies a 30-day cure period but does not identify the event starting it. The parties could disagree about whether the period expired before termination.",
+          "evidence": "Clause 15.1 permits termination 'by written notice after a 30-day cure period' without specifying when that period begins.",
+          "location": "15",
+          "remediation": "Provide that the 30-day cure period begins on receipt of a written breach notice identifying the material breach and requesting cure, and that termination requires a subsequent written notice if the breach remains uncured.",
+          "severity": "medium",
+          "target_node": "legal"
+        }
+      ],
+      "freeze_entry_id": "0023-freeze-audit-f2d51a2ab527fc2d",
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "human_approval_status": "NOT_REQUESTED",
+      "identifier": "e2fa9984e01d410e7bb2b3df00acba91cc1e3617b5740e00b2f3b0366c77774d",
+      "model_requested": "gpt-6.1-terra",
+      "phase519_remaining_after_usd": 2.920629,
+      "provider_requested": "openai",
+      "publication_eligibility": "NOT_ELIGIBLE",
+      "quality_score": 0.9,
+      "raw_quality_score": 0.82,
+      "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+      "spent_usd": 0.015186
+    },
+    {
+      "advisory_findings_count": 0,
+      "audit_entry_id": "0026-audit-f2d51a2ab527fc2d",
+      "audit_error": "",
+      "audit_execution_status": "PASS",
+      "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+      "audit_id": "audit-f2d51a2ab527fc2d",
+      "audit_ordinal": 3,
+      "audit_role": "diagnostic",
+      "audit_status": "PASS",
+      "audit_status_reason": "all mandatory checks completed; agreed thresholds met; no active findings",
+      "blocking_findings_count": 0,
+      "call": {
+        "cached_tokens": 52562,
+        "completion_tokens": 1004,
+        "cost_usd": 0.007651,
+        "error": "",
+        "finish_reason": "stop",
+        "max_tokens_requested": 12000,
+        "model": "gpt-6.1-terra",
+        "prompt_tokens": 52565,
+        "provider": "openai",
+        "success": true
+      },
+      "candidate_acceptance_status": "ACCEPTED",
+      "document_quality_status": "PASS",
+      "findings": [],
+      "freeze_entry_id": "0025-freeze-audit-f2d51a2ab527fc2d",
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "human_approval_status": "NOT_REQUESTED",
+      "identifier": "e2fa9984e01d410e7bb2b3df00acba91cc1e3617b5740e00b2f3b0366c77774d",
+      "model_requested": "gpt-6.1-terra",
+      "phase519_remaining_after_usd": 2.912978,
+      "provider_requested": "openai",
+      "publication_eligibility": "NOT_ELIGIBLE",
+      "quality_score": 1.0,
+      "raw_quality_score": 1.0,
+      "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+      "spent_usd": 0.007651
+    }
+  ],
+  "budget": {
+    "actual_vs_projected": {
+      "actual_total_usd": 0.087022,
+      "projected_worst_case_total_usd": 0.822111,
+      "within_phase_cap": true,
+      "within_projection": true
+    },
+    "approved_budget_usd": 24.0,
+    "audits": [
+      {
+        "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+        "audit_ordinal": 1,
+        "audit_role": "primary",
+        "calls": [
+          {
+            "cached_tokens": 0,
+            "completion_tokens": 2324,
+            "cost_usd": 0.064185,
+            "error": null,
+            "finish_reason": "stop",
+            "label": "critic",
+            "max_tokens_requested": 12000,
+            "model": "gpt-6.1-terra",
+            "model_requested": "gpt-6.1-terra",
+            "node": "critic",
+            "prompt_tokens": 52565,
+            "provider": "openai",
+            "provider_requested": "openai",
+            "schema": "CritiqueReport",
+            "success": true
+          }
+        ],
+        "phase519_remaining_after_usd": 2.935815,
+        "result_summary": {
+          "audit_execution_status": "PASS",
+          "audit_role": "primary",
+          "audit_status": "FAIL",
+          "candidate_acceptance_status": "REJECTED",
+          "document_quality_status": "FAIL",
+          "error": "",
+          "findings_count": 1
+        },
+        "spent_usd": 0.064185
+      },
+      {
+        "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+        "audit_ordinal": 2,
+        "audit_role": "diagnostic",
+        "calls": [
+          {
+            "cached_tokens": 52562,
+            "completion_tokens": 2511,
+            "cost_usd": 0.015186,
+            "error": null,
+            "finish_reason": "stop",
+            "label": "critic",
+            "max_tokens_requested": 12000,
+            "model": "gpt-6.1-terra",
+            "model_requested": "gpt-6.1-terra",
+            "node": "critic",
+            "prompt_tokens": 52565,
+            "provider": "openai",
+            "provider_requested": "openai",
+            "schema": "CritiqueReport",
+            "success": true
+          }
+        ],
+        "phase519_remaining_after_usd": 2.920629,
+        "result_summary": {
+          "audit_execution_status": "PASS",
+          "audit_role": "diagnostic",
+          "audit_status": "FAIL",
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "FAIL",
+          "error": "",
+          "findings_count": 2
+        },
+        "spent_usd": 0.015186
+      },
+      {
+        "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+        "audit_ordinal": 3,
+        "audit_role": "diagnostic",
+        "calls": [
+          {
+            "cached_tokens": 52562,
+            "completion_tokens": 1004,
+            "cost_usd": 0.007651,
+            "error": null,
+            "finish_reason": "stop",
+            "label": "critic",
+            "max_tokens_requested": 12000,
+            "model": "gpt-6.1-terra",
+            "model_requested": "gpt-6.1-terra",
+            "node": "critic",
+            "prompt_tokens": 52565,
+            "provider": "openai",
+            "provider_requested": "openai",
+            "schema": "CritiqueReport",
+            "success": true
+          }
+        ],
+        "phase519_remaining_after_usd": 2.912978,
+        "result_summary": {
+          "audit_execution_status": "PASS",
+          "audit_role": "diagnostic",
+          "audit_status": "PASS",
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "PASS",
+          "error": "",
+          "findings_count": 0
+        },
+        "spent_usd": 0.007651
+      }
+    ],
+    "continuation_cap_usd": 5.0,
+    "continuation_remaining_usd": 3.57243,
+    "continuation_spent_usd": 1.42757,
+    "critic_calls": 3,
+    "critic_cost_usd": 0.087022,
+    "embedding_cost_usd": 0.0,
+    "external_writes": 0,
+    "generated_at_utc": "2026-12-28T08:53:02.912732+00:00",
+    "ledger_attempts_count": 14,
+    "ledger_path": "docs/fin-509/phase5.12b-budget.json",
+    "ledger_phase_authorisations": [
+      {
+        "additional_audits_authorised": 0,
+        "additional_cap_usd": 3.0,
+        "approved_project_budget_usd": 24.0,
+        "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+        "audit_plan": {
+          "diagnostic": [
+            2,
+            3
+          ],
+          "primary": [
+            1
+          ],
+          "roles": {
+            "1": "primary",
+            "2": "diagnostic",
+            "3": "diagnostic"
+          }
+        },
+        "authorisation_id": "SCENARIO-B-PHASE519-REV8-THREE-CRITIC-AUDITS",
+        "authorised_by": "owner",
+        "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
+        "blueprint_version": "1.4.0",
+        "commercial_record": "5.18A-1",
+        "critic_calls_authorised": 3,
+        "critic_model": "gpt-6.1-terra",
+        "critic_provider": "openai",
+        "diagnostic_audits": 2,
+        "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+        "dry_run_integrations": true,
+        "external_calls": 0,
+        "external_read_calls": 0,
+        "external_writes": 0,
+        "fits_overall_budget": true,
+        "fits_phase_cap": true,
+        "full_regenerations_authorised": 0,
+        "human_approval": "not_automatic; a real Workspace decision is required",
+        "integration_calls_authorised": 0,
+        "legal_calls_authorised": 0,
+        "overall_remaining_before_usd": 8.900055,
+        "parent_primary_audit_entry_id": "0016-audit-0f797511301e994b",
+        "parent_text_source_audit_entry_id": "0020-audit-0f797511301e994b",
+        "phase": "5.19",
+        "primary_audits": 1,
+        "prior_total_spent_usd": 15.099945,
+        "projected_worst_case_per_call_usd": 0.274037,
+        "projected_worst_case_total_usd": 0.822111,
+        "provisioning": "not_allowed",
+        "publication": "not_allowed",
+        "recorded_at_utc": "2026-12-28T08:37:05.639109+00:00",
+        "repair_cycles_authorised": 0,
+        "retries_authorised": 0,
+        "revision": 8,
+        "scope": "Scenario B Revision 8: exactly three independent Critic calls (one pre-assigned primary, two diagnostics) by gpt-6.1-terra/OpenAI on one frozen document; no Legal, repair, regeneration, retry, additional audit or integration/external write.",
+        "status": "authorised",
+        "stop_rules": [
+          "input mismatch",
+          "budget risk",
+          "no progress",
+          "repeated unresolved finding",
+          "new commercial decision required"
+        ],
+        "token_limit_increases_authorised": 0,
+        "unused_cap_remains_in_general_budget": true
+      }
+    ],
+    "ledger_sha256": "3eb95d72a4b3b24b63f344ff13ac779ace619b375acc41ec2874b67b6de1f3e3",
+    "legal_cost_usd": 0.0,
+    "note": "Actual costs are the provider-reported costs of the three authorised Critic calls only. No Legal, repair, embedding, regeneration or integration call was made; unused Phase 5.19 cap remains in the general budget.",
+    "overall_remaining_before_usd": 8.900055,
+    "phase": "5.19",
+    "phase519_authorisation_cap_usd": 3.0,
+    "phase519_authorisation_id": "SCENARIO-B-PHASE519-REV8-THREE-CRITIC-AUDITS",
+    "phase519_remaining_after_usd": 2.912978,
+    "phase519_spent_before_usd": 0.0,
+    "phase519_spent_this_phase_usd": 0.087022,
+    "prior_total_spent_usd": 15.099945,
+    "projected_worst_case_total_usd": 0.822111,
+    "regeneration_cost_usd": 0.0,
+    "repair_cost_usd": 0.0,
+    "total_approved_remaining_usd": 8.813033,
+    "total_approved_spent_usd": 15.186967,
+    "unused_cap_remains_in_general_budget": true
+  },
+  "calls": [
+    {
+      "actual_model": "gpt-6.1-terra",
+      "actual_provider": "openai",
+      "audit_ordinal": 1,
+      "audit_role": "primary",
+      "cached_tokens": 0,
+      "completion_tokens": 2324,
+      "cost_usd": 0.064185,
+      "finish_reason": "stop",
+      "model_requested": "gpt-6.1-terra",
+      "prompt_tokens": 52565,
+      "provider_requested": "openai",
+      "success": true
+    },
+    {
+      "actual_model": "gpt-6.1-terra",
+      "actual_provider": "openai",
+      "audit_ordinal": 2,
+      "audit_role": "diagnostic",
+      "cached_tokens": 52562,
+      "completion_tokens": 2511,
+      "cost_usd": 0.015186,
+      "finish_reason": "stop",
+      "model_requested": "gpt-6.1-terra",
+      "prompt_tokens": 52565,
+      "provider_requested": "openai",
+      "success": true
+    },
+    {
+      "actual_model": "gpt-6.1-terra",
+      "actual_provider": "openai",
+      "audit_ordinal": 3,
+      "audit_role": "diagnostic",
+      "cached_tokens": 52562,
+      "completion_tokens": 1004,
+      "cost_usd": 0.007651,
+      "finish_reason": "stop",
+      "model_requested": "gpt-6.1-terra",
+      "prompt_tokens": 52565,
+      "provider_requested": "openai",
+      "success": true
+    }
+  ],
+  "candidate": {
+    "artifact": {
+      "path": "docs/fin-509/phase5.18-revision-8-candidate.json",
+      "sha256": "67fd8e03aa90a3e1e3955074ef8c67b4c5de0d5fb0ccf323cf9845772fec8fa2"
+    },
+    "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d"
+  },
+  "cf_01_cf_02_resolution": {
+    "audit_cf01_cf02_findings": 0,
+    "audit_confirms_no_cf01_cf02_findings": true,
+    "confirmed": true,
+    "finding_ids": [],
+    "preflight_all_reproduced": true,
+    "preflight_candidate_all_resolved": true,
+    "preflight_checks": {
+      "cf01_b23_four_grounds_consistency": {
+        "findings_on_revision_7": 6,
+        "findings_on_revision_8": 0,
+        "reproduces_defect": true,
+        "revision_7_finding_descriptions": [
+          "The repeated-rejection representation does not carry all four B23 grounds and the description/criterion requirements; missing: previously registered defect was not fully fixed; new material defect or regression; objectively could not have been detected; violated a related acceptance criterion or mandatory requirement; must describe the violation and cite the applicable criterion; must not introduce new requirements outside the agreed scope.",
+          "The repeated-rejection representation does not carry all four B23 grounds and the description/criterion requirements; missing: previously registered defect was not fully fixed; new material defect or regression; objectively could not have been detected; violated a related acceptance criterion or mandatory requirement; must describe the violation and cite the applicable criterion; must not introduce new requirements outside the agreed scope.",
+          "The structured record does not mark the four grounds as exhaustive.",
+          "A residual repeated-rejection limitation remains: 'stated non-conformities'.",
+          "A residual repeated-rejection limitation remains: 'stated non-conformities'.",
+          "A residual repeated-rejection limitation remains: 'stated non-conformities'."
+        ],
+        "revision_8_finding_descriptions": []
+      },
+      "cf02_zero_external_calls": {
+        "findings_on_revision_7": 52,
+        "findings_on_revision_8": 0,
+        "reproduces_defect": true,
+        "revision_7_finding_descriptions": [
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "The surface does not carry the exact CF-02 prohibition of every external call, including read-only calls, with local synthetic data and simulated integrations only.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "does not carry the exact CF-02 zero-external-calls statement including read-only calls and local synthetic simulation.",
+          "The structured policy is missing the exact CF-02 statement.",
+          "The structured CF-02 flag 'prohibits_external_calls' must be True.",
+          "The structured CF-02 flag 'includes_read_only_calls' must be True.",
+          "The structured CF-02 flag 'zero_external_calls' must be True.",
+          "The structured CF-02 flag 'zero_external_writes' must be True.",
+          "The structured CF-02 flag 'external_access_permitted' must be False.",
+          "The structured CF-02 flag 'local_synthetic_data_only' must be True.",
+          "The structured CF-02 flag 'integration_simulation_only' must be True.",
+          "Schedule 2 does not mirror the structured CF-02 policy.",
+          "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "A sentence prohibits only external writes without prohibiting external calls: (d) A TEST ONLY Jira and Notion dry-run payload plan with validation output and zero external writes (SOWB-9).",
+          "A sentence prohibits only external writes without prohibiting external calls: It uses no real personal data and makes no external writes.",
+          "A sentence prohibits only external writes without prohibiting external calls: SOWB-1 SOWB-2 - Audit event backbone As a synthetic delivery lead, I want a reproducible offline test environment, so that the demo can be validated without ext",
+          "A sentence prohibits only external writes without prohibiting external calls: SOWB-2 SOWB-7 SOWB-8 - Evidence-linked PDF generation As a synthetic delivery lead, I want a dry-run payload plan for TEST ONLY Jira and Notion placeholders, so",
+          "A sentence prohibits only external writes without prohibiting external calls: GIVEN a dry-run payload plan WHEN it is validated in TEST ONLY mode THEN every call matches the tool schema and zero external writes occur.",
+          "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "A sentence prohibits only external writes without prohibiting external calls: It uses no real personal data and makes no external writes.",
+          "A sentence prohibits only external writes without prohibiting external calls: (d) A TEST ONLY Jira and Notion dry-run payload plan with validation output and zero external writes (SOWB-9).",
+          "A sentence prohibits only external writes without prohibiting external calls:  SOWB-3 - Test environment and CI baseline (3 points) – As a synthetic delivery lead, I want a reproducible offline test environment, so that the demo can be v",
+          "A sentence prohibits only external writes without prohibiting external calls: SOWSprint.ai — generated Statement of Work Page 19  SOWB-9 - Jira and Notion test-environment adapter (8 points) – As a synthetic delivery lead, I want a dry-r",
+          "A sentence prohibits only external writes without prohibiting external calls: – GIVEN a dry-run payload plan WHEN it is validated in TEST ONLY mode THEN every call matches the tool schema and zero external writes occur.",
+          "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "A sentence prohibits only external writes without prohibiting external calls: It uses no real personal data and makes no external writes.",
+          "A sentence prohibits only external writes without prohibiting external calls: (d) A TEST ONLY Jira and Notion dry-run payload plan with validation output and zero external writes (SOWB-9).",
+          "A sentence prohibits only external writes without prohibiting external calls: As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario.\", ",
+          "A sentence prohibits only external writes without prohibiting external calls: TEST ONLY story SOWB-3.\\n\\nAs a synthetic delivery lead, I want a reproducible offline test environment, so that the demo can be validated without external writ",
+          "A sentence prohibits only external writes without prohibiting external calls: TEST ONLY story SOWB-9.\\n\\nAs a synthetic delivery lead, I want a dry-run payload plan for TEST ONLY Jira and Notion placeholders, so that integration structure",
+          "A sentence prohibits only external writes without prohibiting external calls: SLA, incident-response, restoration and defect-remediation obligations remain in force.\", \"total_value_usd\": 480000.0, \"warranty_days\": 90, \"warranty_start\": \"F",
+          "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "The representation still contains wording that limits the prohibition to writes or permits read-only/external access.",
+          "A sentence prohibits only external writes without prohibiting external calls: As of its generation, no real customer approval, legal approval, external provisioning or Jira/Notion write has been performed under this synthetic scenario.\", "
+        ],
+        "revision_8_finding_descriptions": []
+      }
+    },
+    "preflight_resolution_confirmed": true
+  },
+  "comparison": {
+    "path": "docs/fin-509/phase5.19-audit-comparison.json",
+    "sha256": "9316dc081a2038d36acf261268c93b5b4038710d6bfc5eb65575b3af3d79f969"
+  },
+  "completed_at_utc": "2026-12-28T08:53:04.007944+00:00",
+  "consolidated_findings": [
+    {
+      "blocking_sources": [
+        {
+          "audit_ordinal": 1,
+          "audit_role": "primary",
+          "severity": "high"
+        }
+      ],
+      "category": [
+        "commercial_risk"
+      ],
+      "classification": "newly detected existing",
+      "descriptions": [
+        "The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing.",
+        "The payment rule says only the six scheduled triggers release payment, but termination reconciliation permits an invoice for accepted story points in a milestone that has not reached its scheduled acceptance trigger. A party could dispute whether that termination invoice is payable."
+      ],
+      "finding_id": "REV8-FINDING-01",
+      "issue_family": "payment_trigger_termination_reconciliation",
+      "locations": [
+        "4, 15 and Schedule 2",
+        "4, 15, Schedule 2"
+      ],
+      "member_count": 2,
+      "origin_rationales": [],
+      "origin_statuses": [
+        "Uncertain"
+      ],
+      "parent_text_evidence": {
+        "basis": "all quoted wording also appears in the saved Revision 7 text and the referenced clauses are unchanged between Revision 7 and Revision 8",
+        "parent_text_verified": true,
+        "quoted_phrases": [
+          "no other trigger releases payment"
+        ],
+        "quotes_present_in_candidate": true,
+        "quotes_present_in_parent": true,
+        "referenced_clauses": [
+          "15",
+          "4"
+        ],
+        "referenced_clauses_unchanged": true
+      },
+      "remediations": [
+        "Clarify in Clause 4.4 and Schedule 2 that the six-trigger rule governs ordinary milestone payments and does not prevent the expressly defined termination reconciliation and payment of its invoiced balance. Preserve the agreed amounts, cap and no-double-recovery rule; obtain a synthetic owner variation if the protected trigger wording must change.",
+        "Clarify in both Clause 4.4 and Schedule 2 that the six triggers govern ordinary scheduled instalments and that the Clause 15 termination reconciliation is a separate settlement mechanism. Preserve the agreed percentages, cap and no-double-recovery rule."
+      ],
+      "severity": [
+        "high",
+        "medium"
+      ],
+      "source_audits": [
+        "diagnostic",
+        "primary"
+      ],
+      "source_ordinals": [
+        1,
+        2
+      ],
+      "sources": [
+        {
+          "audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+          "audit_ordinal": 1,
+          "audit_role": "primary"
+        },
+        {
+          "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+          "audit_ordinal": 2,
+          "audit_role": "diagnostic"
+        }
+      ]
+    },
+    {
+      "blocking_sources": [],
+      "category": [
+        "ambiguity"
+      ],
+      "classification": "newly detected existing",
+      "descriptions": [
+        "The material-breach termination clause specifies a 30-day cure period but does not identify the event starting it. The parties could disagree about whether the period expired before termination."
+      ],
+      "finding_id": "REV8-FINDING-02",
+      "issue_family": "termination_cure_period",
+      "locations": [
+        "15"
+      ],
+      "member_count": 1,
+      "origin_rationales": [],
+      "origin_statuses": [
+        "Uncertain"
+      ],
+      "parent_text_evidence": {
+        "basis": "all quoted wording also appears in the saved Revision 7 text and the referenced clauses are unchanged between Revision 7 and Revision 8",
+        "parent_text_verified": true,
+        "quoted_phrases": [
+          "by written notice after a 30-day cure period"
+        ],
+        "quotes_present_in_candidate": true,
+        "quotes_present_in_parent": true,
+        "referenced_clauses": [
+          "15"
+        ],
+        "referenced_clauses_unchanged": true
+      },
+      "remediations": [
+        "Provide that the 30-day cure period begins on receipt of a written breach notice identifying the material breach and requesting cure, and that termination requires a subsequent written notice if the breach remains uncured."
+      ],
+      "severity": [
+        "medium"
+      ],
+      "source_audits": [
+        "diagnostic"
+      ],
+      "source_ordinals": [
+        2
+      ],
+      "sources": [
+        {
+          "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+          "audit_ordinal": 2,
+          "audit_role": "diagnostic"
+        }
+      ]
+    }
+  ],
+  "diagnostic_audit_ordinals": [
+    2,
+    3
+  ],
+  "diagnostic_audits": [
+    {
+      "advisory_findings_count": 2,
+      "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+      "audit_error": "",
+      "audit_execution_status": "PASS",
+      "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+      "audit_id": "audit-f2d51a2ab527fc2d",
+      "audit_ordinal": 2,
+      "audit_role": "diagnostic",
+      "audit_status": "FAIL",
+      "audit_status_reason": "all mandatory checks completed; active findings remain",
+      "blocking_findings_count": 0,
+      "call": {
+        "cached_tokens": 52562,
+        "completion_tokens": 2511,
+        "cost_usd": 0.015186,
+        "error": "",
+        "finish_reason": "stop",
+        "max_tokens_requested": 12000,
+        "model": "gpt-6.1-terra",
+        "prompt_tokens": 52565,
+        "provider": "openai",
+        "success": true
+      },
+      "candidate_acceptance_status": "ACCEPTED",
+      "document_quality_status": "FAIL",
+      "findings": [
+        {
+          "category": "commercial_risk",
+          "description": "The payment rule says only the six scheduled triggers release payment, but termination reconciliation permits an invoice for accepted story points in a milestone that has not reached its scheduled acceptance trigger. A party could dispute whether that termination invoice is payable.",
+          "evidence": "Clause 4.4: 'No other trigger releases payment'; clauses 15.4–15.5 provide for pro-rata earned amounts and an additional invoice.",
+          "location": "4, 15, Schedule 2",
+          "remediation": "Clarify in both Clause 4.4 and Schedule 2 that the six triggers govern ordinary scheduled instalments and that the Clause 15 termination reconciliation is a separate settlement mechanism. Preserve the agreed percentages, cap and no-double-recovery rule.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "The material-breach termination clause specifies a 30-day cure period but does not identify the event starting it. The parties could disagree about whether the period expired before termination.",
+          "evidence": "Clause 15.1 permits termination 'by written notice after a 30-day cure period' without specifying when that period begins.",
+          "location": "15",
+          "remediation": "Provide that the 30-day cure period begins on receipt of a written breach notice identifying the material breach and requesting cure, and that termination requires a subsequent written notice if the breach remains uncured.",
+          "severity": "medium",
+          "target_node": "legal"
+        }
+      ],
+      "freeze_entry_id": "0023-freeze-audit-f2d51a2ab527fc2d",
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "human_approval_status": "NOT_REQUESTED",
+      "identifier": "e2fa9984e01d410e7bb2b3df00acba91cc1e3617b5740e00b2f3b0366c77774d",
+      "model_requested": "gpt-6.1-terra",
+      "phase519_remaining_after_usd": 2.920629,
+      "provider_requested": "openai",
+      "publication_eligibility": "NOT_ELIGIBLE",
+      "quality_score": 0.9,
+      "raw_quality_score": 0.82,
+      "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+      "spent_usd": 0.015186
+    },
+    {
+      "advisory_findings_count": 0,
+      "audit_entry_id": "0026-audit-f2d51a2ab527fc2d",
+      "audit_error": "",
+      "audit_execution_status": "PASS",
+      "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+      "audit_id": "audit-f2d51a2ab527fc2d",
+      "audit_ordinal": 3,
+      "audit_role": "diagnostic",
+      "audit_status": "PASS",
+      "audit_status_reason": "all mandatory checks completed; agreed thresholds met; no active findings",
+      "blocking_findings_count": 0,
+      "call": {
+        "cached_tokens": 52562,
+        "completion_tokens": 1004,
+        "cost_usd": 0.007651,
+        "error": "",
+        "finish_reason": "stop",
+        "max_tokens_requested": 12000,
+        "model": "gpt-6.1-terra",
+        "prompt_tokens": 52565,
+        "provider": "openai",
+        "success": true
+      },
+      "candidate_acceptance_status": "ACCEPTED",
+      "document_quality_status": "PASS",
+      "findings": [],
+      "freeze_entry_id": "0025-freeze-audit-f2d51a2ab527fc2d",
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "human_approval_status": "NOT_REQUESTED",
+      "identifier": "e2fa9984e01d410e7bb2b3df00acba91cc1e3617b5740e00b2f3b0366c77774d",
+      "model_requested": "gpt-6.1-terra",
+      "phase519_remaining_after_usd": 2.912978,
+      "provider_requested": "openai",
+      "publication_eligibility": "NOT_ELIGIBLE",
+      "quality_score": 1.0,
+      "raw_quality_score": 1.0,
+      "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+      "spent_usd": 0.007651
+    }
+  ],
+  "diagnostics_complete": true,
+  "discrepancies": [
+    {
+      "audits": [
+        1,
+        2
+      ],
+      "detail": "audit 1 reported 1 finding(s); audit 2 reported 2 finding(s).",
+      "kind": "finding_count_mismatch"
+    },
+    {
+      "audits": [
+        1,
+        3
+      ],
+      "detail": "audit 1 reported 1 finding(s); audit 3 reported 0 finding(s).",
+      "kind": "finding_count_mismatch"
+    },
+    {
+      "audits": [
+        1,
+        3
+      ],
+      "detail": "audit 1 quality FAIL; audit 3 quality PASS.",
+      "kind": "document_quality_verdict_discrepancy"
+    },
+    {
+      "audits": [
+        2,
+        3
+      ],
+      "detail": "audit 2 reported 2 finding(s); audit 3 reported 0 finding(s).",
+      "kind": "finding_count_mismatch"
+    },
+    {
+      "audits": [
+        2,
+        3
+      ],
+      "detail": "audit 2 quality FAIL; audit 3 quality PASS.",
+      "kind": "document_quality_verdict_discrepancy"
+    },
+    {
+      "detail": "severity varies across audits: ['high', 'medium'] for sources [1, 2].",
+      "finding_id": "REV8-FINDING-01",
+      "kind": "severity_discrepancy"
+    }
+  ],
+  "document_revision_field": 7,
+  "evidence_audit_summary": {
+    "path": "docs/fin-509/phase5.19-evidence-audit-summary.json",
+    "sha256": "44f35f653b447c827b1362876f554afb3356a4daa62eef9ac2153da909d857f9"
+  },
+  "external_writes": 0,
+  "failure": "Not all three independent Critic audits passed; the owner-authorised all-three-pass gate is not satisfied. audit 1 (primary): execution PASS, quality FAIL, findings 1; audit 2 (diagnostic): execution PASS, quality FAIL, findings 2; open clarifications: ['clar-44a952d9f2e239bf', 'clar-794216999d1297a9']. Revision 8 is rejected. No further paid call, retry or automatic repair was made.",
+  "final_pdf": {
+    "bytes": 94446,
+    "consistency": {
+      "checks": [
+        {
+          "detail": "all clause headings and bodies present",
+          "name": "clauses_present",
+          "ok": true
+        },
+        {
+          "detail": "all structured fields present",
+          "name": "structured_fields_present",
+          "ok": true
+        },
+        {
+          "detail": "all compliance notes and assumptions present",
+          "name": "notes_present",
+          "ok": true
+        },
+        {
+          "detail": "all payment names, triggers and percentages present",
+          "name": "payment_schedule_present",
+          "ok": true
+        },
+        {
+          "detail": "all 2 attached schedule(s) present with every leaf value",
+          "name": "attached_schedules_present",
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "pdf_characters": 109003,
+      "schedules_checked": 2
+    },
+    "consistency_ok": true,
+    "pages": 31,
+    "path": "docs/fin-509/phase5.19-revision-8-rejected-candidate.pdf",
+    "sha256": "aab9cb975987b788f64961c77f6233cda21faa9449cfc8aefd42ca2770a6ab9c",
+    "status_note": "SCENARIO B CONTROLLED LIVE — REVISION 8 REJECTED — NOT APPROVED — NOT PUBLISHED"
+  },
+  "final_success": false,
+  "final_word": {
+    "bytes": 62843,
+    "path": "docs/fin-509/phase5.19-revision-8-word.docx",
+    "sha256": "f2c1b2cbc3f21fbe42c069b9d6d63af0ddef08120241886df9ca98a99446a622"
+  },
+  "finished_at_utc": "2026-12-28T08:53:04.007970+00:00",
+  "five_statuses": {
+    "audit_execution_status": "PASS",
+    "candidate_acceptance_status": "REJECTED",
+    "document_quality_status": "FAIL",
+    "human_approval_status": "NOT_REQUESTED",
+    "publication_eligibility": "NOT_ELIGIBLE"
+  },
+  "freeze_summaries": [
+    {
+      "audit_entry_id": "0021-freeze-audit-f2d51a2ab527fc2d",
+      "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+      "audit_id": "audit-f2d51a2ab527fc2d",
+      "audit_ordinal": 1,
+      "audit_role": "primary",
+      "blueprint_sha256": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+      "budget": {
+        "continuation_cap_usd": 5.0,
+        "continuation_remaining_usd": 3.659452,
+        "continuation_spent_usd": 1.340548,
+        "phase_attempt_count": 0,
+        "phase_remaining_usd": 3.0,
+        "phase_spent_usd": 0,
+        "total_approved_remaining_usd": 8.900055,
+        "total_approved_spent_usd": 15.099945
+      },
+      "critic_prompt_sha256": "3a0ec87fefe0eb33b72cb369a5100b27dd59bf9025b76e889924b1ea664d3f3e",
+      "critic_request_sha256": "baa590a11c25013f99c94501ad3d88864b23a20abcfd07f6728794a444d908e6",
+      "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d",
+      "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+      "evidence_block_sha256": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+      "files": {
+        "authorization.json": "3cc3a1c34bfd2b19a4ea2ab7650cf5dbc02e30860b6fed482d3db03cb050b70f",
+        "blueprint.json": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+        "business-brief.json": "a8e42b28e782c304a2dc1088db7e070aa44b8402f2408c56a4333960140c9353",
+        "commercial-terms.json": "166ea4bf54b08618bfc1156426d9d48383ff9fc0bb7d354aa4dc9874a5f39d6d",
+        "controlled-live-config.json": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f",
+        "critic-request.json": "baa590a11c25013f99c94501ad3d88864b23a20abcfd07f6728794a444d908e6",
+        "evidence-block.txt": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+        "input-document.json": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+        "input-pdf.pdf": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f",
+        "jira-notion-test-plan.json": "1b74a0434ac959081d20a0b80065d45401a558ab72856f02292cc59e9a7abf56",
+        "phase5.18-deterministic-checks.json": "fa9a150333d3bf47c6a7a97c223a0be70eaee668802807715977c0ea4a4775eb",
+        "phase5.18-owner-decisions.json": "6f73f8d558c81f70ed65acc86307f5924c2a899a3aa76e2cb13fefd99b9f8a32",
+        "preflight.json": "8a37dd479bcdd606965b308897c31559275b48644f05dfd2ed3278385c67eff1",
+        "revision-7-to-8-diff.json": "bebf111f96e54738130c98bf81559f1ec2755e76b55603d9cc293ed37d2ec7ca",
+        "semantic-support-matrix.json": "e59766ea9693206fec0ed5491c871d9c2ff8dbed185316935444f6795cf79927",
+        "synthetic-confirmations.json": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+        "synthetic-evidence-sources.json": "38b4bd14d417e0d7b59658e047f035b42bea318667430efbf12b0f842909b3ab",
+        "technical-blueprint.json": "e66fa8c807bebaaeb565418e28b7a249c4c2b37c237931ab01e579be871de8fe",
+        "template-rules.json": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e"
+      },
+      "generated_at_utc": "2026-12-28T08:44:09.350637+00:00",
+      "immutable": true,
+      "input_document_file_sha256": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+      "input_pdf": {
+        "bytes": 94493,
+        "consistency": {
+          "checks": [
+            {
+              "detail": "all clause headings and bodies present",
+              "name": "clauses_present",
+              "ok": true
+            },
+            {
+              "detail": "all structured fields present",
+              "name": "structured_fields_present",
+              "ok": true
+            },
+            {
+              "detail": "all compliance notes and assumptions present",
+              "name": "notes_present",
+              "ok": true
+            },
+            {
+              "detail": "all payment names, triggers and percentages present",
+              "name": "payment_schedule_present",
+              "ok": true
+            },
+            {
+              "detail": "all 2 attached schedule(s) present with every leaf value",
+              "name": "attached_schedules_present",
+              "ok": true
+            }
+          ],
+          "ok": true,
+          "pdf_characters": 109052,
+          "schedules_checked": 2
+        },
+        "contains_schedule_1": true,
+        "contains_schedule_2": true,
+        "pages": 31,
+        "path": "docs/fin-509/phase5.19-revision-8-audited-input.pdf",
+        "sha256": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f"
+      },
+      "input_pdf_file_sha256": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f",
+      "model": "gpt-6.1-terra",
+      "paid_calls_made_before_freeze": 0,
+      "parent_primary_audit_entry_id": "0016-audit-0f797511301e994b",
+      "parent_text_source_audit_entry_id": "0020-audit-0f797511301e994b",
+      "phase": "5.19",
+      "provenance_path": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/provenance.json",
+      "provider": "openai",
+      "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+      "template_rules_sha256": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e",
+      "worst_case_per_call_usd": 0.274037
+    },
+    {
+      "audit_entry_id": "0023-freeze-audit-f2d51a2ab527fc2d",
+      "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+      "audit_id": "audit-f2d51a2ab527fc2d",
+      "audit_ordinal": 2,
+      "audit_role": "diagnostic",
+      "blueprint_sha256": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+      "budget": {
+        "continuation_cap_usd": 5.0,
+        "continuation_remaining_usd": 3.595267,
+        "continuation_spent_usd": 1.404733,
+        "phase_attempt_count": 1,
+        "phase_remaining_usd": 2.935815,
+        "phase_spent_usd": 0.064185,
+        "total_approved_remaining_usd": 8.83587,
+        "total_approved_spent_usd": 15.16413
+      },
+      "critic_prompt_sha256": "3a0ec87fefe0eb33b72cb369a5100b27dd59bf9025b76e889924b1ea664d3f3e",
+      "critic_request_sha256": "baa590a11c25013f99c94501ad3d88864b23a20abcfd07f6728794a444d908e6",
+      "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d",
+      "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+      "evidence_block_sha256": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+      "files": {
+        "authorization.json": "3cc3a1c34bfd2b19a4ea2ab7650cf5dbc02e30860b6fed482d3db03cb050b70f",
+        "blueprint.json": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+        "business-brief.json": "a8e42b28e782c304a2dc1088db7e070aa44b8402f2408c56a4333960140c9353",
+        "commercial-terms.json": "166ea4bf54b08618bfc1156426d9d48383ff9fc0bb7d354aa4dc9874a5f39d6d",
+        "controlled-live-config.json": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f",
+        "critic-request.json": "baa590a11c25013f99c94501ad3d88864b23a20abcfd07f6728794a444d908e6",
+        "evidence-block.txt": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+        "input-document.json": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+        "input-pdf.pdf": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f",
+        "jira-notion-test-plan.json": "1b74a0434ac959081d20a0b80065d45401a558ab72856f02292cc59e9a7abf56",
+        "phase5.18-deterministic-checks.json": "fa9a150333d3bf47c6a7a97c223a0be70eaee668802807715977c0ea4a4775eb",
+        "phase5.18-owner-decisions.json": "6f73f8d558c81f70ed65acc86307f5924c2a899a3aa76e2cb13fefd99b9f8a32",
+        "preflight.json": "8a37dd479bcdd606965b308897c31559275b48644f05dfd2ed3278385c67eff1",
+        "revision-7-to-8-diff.json": "bebf111f96e54738130c98bf81559f1ec2755e76b55603d9cc293ed37d2ec7ca",
+        "semantic-support-matrix.json": "e59766ea9693206fec0ed5491c871d9c2ff8dbed185316935444f6795cf79927",
+        "synthetic-confirmations.json": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+        "synthetic-evidence-sources.json": "38b4bd14d417e0d7b59658e047f035b42bea318667430efbf12b0f842909b3ab",
+        "technical-blueprint.json": "e66fa8c807bebaaeb565418e28b7a249c4c2b37c237931ab01e579be871de8fe",
+        "template-rules.json": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e"
+      },
+      "generated_at_utc": "2026-12-28T08:48:31.670655+00:00",
+      "immutable": true,
+      "input_document_file_sha256": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+      "input_pdf": {
+        "bytes": 94493,
+        "consistency": {
+          "checks": [
+            {
+              "detail": "all clause headings and bodies present",
+              "name": "clauses_present",
+              "ok": true
+            },
+            {
+              "detail": "all structured fields present",
+              "name": "structured_fields_present",
+              "ok": true
+            },
+            {
+              "detail": "all compliance notes and assumptions present",
+              "name": "notes_present",
+              "ok": true
+            },
+            {
+              "detail": "all payment names, triggers and percentages present",
+              "name": "payment_schedule_present",
+              "ok": true
+            },
+            {
+              "detail": "all 2 attached schedule(s) present with every leaf value",
+              "name": "attached_schedules_present",
+              "ok": true
+            }
+          ],
+          "ok": true,
+          "pdf_characters": 109052,
+          "schedules_checked": 2
+        },
+        "contains_schedule_1": true,
+        "contains_schedule_2": true,
+        "pages": 31,
+        "path": "docs/fin-509/phase5.19-revision-8-audited-input.pdf",
+        "sha256": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f"
+      },
+      "input_pdf_file_sha256": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f",
+      "model": "gpt-6.1-terra",
+      "paid_calls_made_before_freeze": 1,
+      "parent_primary_audit_entry_id": "0016-audit-0f797511301e994b",
+      "parent_text_source_audit_entry_id": "0020-audit-0f797511301e994b",
+      "phase": "5.19",
+      "provenance_path": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/provenance.json",
+      "provider": "openai",
+      "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+      "template_rules_sha256": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e",
+      "worst_case_per_call_usd": 0.274037
+    },
+    {
+      "audit_entry_id": "0025-freeze-audit-f2d51a2ab527fc2d",
+      "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+      "audit_id": "audit-f2d51a2ab527fc2d",
+      "audit_ordinal": 3,
+      "audit_role": "diagnostic",
+      "blueprint_sha256": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+      "budget": {
+        "continuation_cap_usd": 5.0,
+        "continuation_remaining_usd": 3.580081,
+        "continuation_spent_usd": 1.419919,
+        "phase_attempt_count": 2,
+        "phase_remaining_usd": 2.920629,
+        "phase_spent_usd": 0.079371,
+        "total_approved_remaining_usd": 8.820684,
+        "total_approved_spent_usd": 15.179316
+      },
+      "critic_prompt_sha256": "3a0ec87fefe0eb33b72cb369a5100b27dd59bf9025b76e889924b1ea664d3f3e",
+      "critic_request_sha256": "baa590a11c25013f99c94501ad3d88864b23a20abcfd07f6728794a444d908e6",
+      "directory": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d",
+      "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+      "evidence_block_sha256": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+      "files": {
+        "authorization.json": "3cc3a1c34bfd2b19a4ea2ab7650cf5dbc02e30860b6fed482d3db03cb050b70f",
+        "blueprint.json": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+        "business-brief.json": "a8e42b28e782c304a2dc1088db7e070aa44b8402f2408c56a4333960140c9353",
+        "commercial-terms.json": "166ea4bf54b08618bfc1156426d9d48383ff9fc0bb7d354aa4dc9874a5f39d6d",
+        "controlled-live-config.json": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f",
+        "critic-request.json": "baa590a11c25013f99c94501ad3d88864b23a20abcfd07f6728794a444d908e6",
+        "evidence-block.txt": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+        "input-document.json": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+        "input-pdf.pdf": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f",
+        "jira-notion-test-plan.json": "1b74a0434ac959081d20a0b80065d45401a558ab72856f02292cc59e9a7abf56",
+        "phase5.18-deterministic-checks.json": "fa9a150333d3bf47c6a7a97c223a0be70eaee668802807715977c0ea4a4775eb",
+        "phase5.18-owner-decisions.json": "6f73f8d558c81f70ed65acc86307f5924c2a899a3aa76e2cb13fefd99b9f8a32",
+        "preflight.json": "8a37dd479bcdd606965b308897c31559275b48644f05dfd2ed3278385c67eff1",
+        "revision-7-to-8-diff.json": "bebf111f96e54738130c98bf81559f1ec2755e76b55603d9cc293ed37d2ec7ca",
+        "semantic-support-matrix.json": "e59766ea9693206fec0ed5491c871d9c2ff8dbed185316935444f6795cf79927",
+        "synthetic-confirmations.json": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+        "synthetic-evidence-sources.json": "38b4bd14d417e0d7b59658e047f035b42bea318667430efbf12b0f842909b3ab",
+        "technical-blueprint.json": "e66fa8c807bebaaeb565418e28b7a249c4c2b37c237931ab01e579be871de8fe",
+        "template-rules.json": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e"
+      },
+      "generated_at_utc": "2026-12-28T08:49:22.626231+00:00",
+      "immutable": true,
+      "input_document_file_sha256": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+      "input_pdf": {
+        "bytes": 94493,
+        "consistency": {
+          "checks": [
+            {
+              "detail": "all clause headings and bodies present",
+              "name": "clauses_present",
+              "ok": true
+            },
+            {
+              "detail": "all structured fields present",
+              "name": "structured_fields_present",
+              "ok": true
+            },
+            {
+              "detail": "all compliance notes and assumptions present",
+              "name": "notes_present",
+              "ok": true
+            },
+            {
+              "detail": "all payment names, triggers and percentages present",
+              "name": "payment_schedule_present",
+              "ok": true
+            },
+            {
+              "detail": "all 2 attached schedule(s) present with every leaf value",
+              "name": "attached_schedules_present",
+              "ok": true
+            }
+          ],
+          "ok": true,
+          "pdf_characters": 109052,
+          "schedules_checked": 2
+        },
+        "contains_schedule_1": true,
+        "contains_schedule_2": true,
+        "pages": 31,
+        "path": "docs/fin-509/phase5.19-revision-8-audited-input.pdf",
+        "sha256": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f"
+      },
+      "input_pdf_file_sha256": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f",
+      "model": "gpt-6.1-terra",
+      "paid_calls_made_before_freeze": 2,
+      "parent_primary_audit_entry_id": "0016-audit-0f797511301e994b",
+      "parent_text_source_audit_entry_id": "0020-audit-0f797511301e994b",
+      "phase": "5.19",
+      "provenance_path": "/root/projects/SOWSprint/data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/provenance.json",
+      "provider": "openai",
+      "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+      "template_rules_sha256": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e",
+      "worst_case_per_call_usd": 0.274037
+    }
+  ],
+  "full_regenerations": 0,
+  "historical_invariants": {
+    "errors": [],
+    "file": {
+      "path": "docs/fin-509/phase5.19-historical-invariants-after.json",
+      "sha256": "c1861516c3820ebfc78ff748e51d26753238bee3ddc91edb5df6bbe9105edccf"
+    },
+    "ok": true
+  },
+  "jira_notion_dry_run_plan": null,
+  "legal_calls": 0,
+  "next_step": "Owner reviews the preserved three-audit results and discrepancy analysis, then decides whether to authorise a new versioned revision/repair phase. No further paid call is authorised by Phase 5.19.",
+  "open_clarifications_after_audit": [
+    "clar-44a952d9f2e239bf",
+    "clar-794216999d1297a9"
+  ],
+  "outcome": "REJECTED_CANDIDATE",
+  "parent": {
+    "audit_group_id": "audit-group-873c1b5fcfd6432a",
+    "document_text_source_entry_id": "0020-audit-0f797511301e994b",
+    "primary_findings_count": 1,
+    "primary_verdict_entry_id": "0016-audit-0f797511301e994b",
+    "separation": {
+      "common_document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+      "common_input_document_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+      "document_text_source": {
+        "audit_entry_id": "0020-audit-0f797511301e994b",
+        "audit_id": "audit-0f797511301e994b",
+        "audit_role": "diagnostic",
+        "note": "Used exclusively as the source of the byte-identical Revision 7 document text; its diagnostic verdict is not the parent verdict."
+      },
+      "entries": {
+        "0016-audit-0f797511301e994b": {
+          "audit_entry_id": "0016-audit-0f797511301e994b",
+          "audit_execution_status": "PASS",
+          "audit_group_id": "audit-group-873c1b5fcfd6432a",
+          "audit_id": "audit-0f797511301e994b",
+          "audit_role": "primary",
+          "audit_status": "FAIL",
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "FAIL",
+          "document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+          "findings_count": 1,
+          "grounding_ratio": 1.0,
+          "input_document_file_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+          "input_document_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+          "quality_score": 0.95
+        },
+        "0018-audit-0f797511301e994b": {
+          "audit_entry_id": "0018-audit-0f797511301e994b",
+          "audit_execution_status": "PASS",
+          "audit_group_id": "audit-group-873c1b5fcfd6432a",
+          "audit_id": "audit-0f797511301e994b",
+          "audit_role": "diagnostic",
+          "audit_status": "PASS",
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "PASS",
+          "document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+          "findings_count": 0,
+          "grounding_ratio": 1.0,
+          "input_document_file_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+          "input_document_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+          "quality_score": 1.0
+        },
+        "0020-audit-0f797511301e994b": {
+          "audit_entry_id": "0020-audit-0f797511301e994b",
+          "audit_execution_status": "PASS",
+          "audit_group_id": "audit-group-873c1b5fcfd6432a",
+          "audit_id": "audit-0f797511301e994b",
+          "audit_role": "diagnostic",
+          "audit_status": "FAIL",
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "FAIL",
+          "document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+          "findings_count": 2,
+          "grounding_ratio": 1.0,
+          "input_document_file_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+          "input_document_sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+          "quality_score": 0.9
+        }
+      },
+      "matches_declared_parent_document": true,
+      "matches_declared_parent_input": true,
+      "parent_audit_documents_equal": true,
+      "parent_audit_input_hashes_equal": true,
+      "parent_audit_inputs_byte_identical": true,
+      "parent_document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+      "parent_revision": 7,
+      "primary_verdict": {
+        "audit_entry_id": "0016-audit-0f797511301e994b",
+        "audit_execution_status": "PASS",
+        "audit_id": "audit-0f797511301e994b",
+        "audit_role": "primary",
+        "audit_status": "FAIL",
+        "candidate_acceptance_status": "ACCEPTED",
+        "document_quality_status": "FAIL",
+        "findings_count": 1
+      },
+      "primary_verdict_is_0016": true,
+      "text_source_is_0020": true
+    },
+    "store_revision": {
+      "audit_id": "audit-0f797511301e994b",
+      "document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+      "number": 7,
+      "snapshot_digest": "873c1b5fcfd6432a95a6ef4344d8c94824518608c0d8b037ad7eda367eb3d94b",
+      "status": "rejected"
+    }
+  },
+  "parent_revision": 7,
+  "phase": "5.19",
+  "postprocessing_note": "The first live invocation completed the primary audit, then interrupted in post-processing before final reports were written. No audit was re-run; this resume completed only the two remaining authorised diagnostic calls under the same frozen preflight and input hashes.",
+  "primary_audit": {
+    "advisory_findings_count": 0,
+    "audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+    "audit_error": "",
+    "audit_execution_status": "PASS",
+    "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+    "audit_id": "audit-f2d51a2ab527fc2d",
+    "audit_ordinal": 1,
+    "audit_role": "primary",
+    "audit_status": "FAIL",
+    "audit_status_reason": "all mandatory checks completed; active findings remain",
+    "blocking_findings_count": 1,
+    "call": {
+      "cached_tokens": 0,
+      "completion_tokens": 2324,
+      "cost_usd": 0.064185,
+      "error": "",
+      "finish_reason": "stop",
+      "max_tokens_requested": 12000,
+      "model": "gpt-6.1-terra",
+      "prompt_tokens": 52565,
+      "provider": "openai",
+      "success": true
+    },
+    "candidate_acceptance_status": "REJECTED",
+    "document_quality_status": "FAIL",
+    "findings": [
+      {
+        "category": "commercial_risk",
+        "description": "The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing.",
+        "evidence": "Clause 4.4: 'No other trigger releases payment.' Clauses 15.3–15.5 include pro-rata and eligible third-party costs in earned amounts and require an additional invoice when earned exceeds Net Invoiced.",
+        "location": "4, 15 and Schedule 2",
+        "remediation": "Clarify in Clause 4.4 and Schedule 2 that the six-trigger rule governs ordinary milestone payments and does not prevent the expressly defined termination reconciliation and payment of its invoiced balance. Preserve the agreed amounts, cap and no-double-recovery rule; obtain a synthetic owner variation if the protected trigger wording must change.",
+        "severity": "high",
+        "target_node": "legal"
+      }
+    ],
+    "freeze_entry_id": "0021-freeze-audit-f2d51a2ab527fc2d",
+    "grounding_ratio": 1.0,
+    "hallucination_score": 0.0,
+    "human_approval_status": "NOT_REQUESTED",
+    "identifier": "e2fa9984e01d410e7bb2b3df00acba91cc1e3617b5740e00b2f3b0366c77774d",
+    "model_requested": "gpt-6.1-terra",
+    "phase519_remaining_after_usd": 2.935815,
+    "provider_requested": "openai",
+    "publication_eligibility": "NOT_ELIGIBLE",
+    "quality_score": 0.7,
+    "raw_quality_score": 0.78,
+    "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+    "spent_usd": 0.064185
+  },
+  "primary_audit_ordinal": 1,
+  "primary_five_statuses": {
+    "audit_execution_status": "PASS",
+    "candidate_acceptance_status": "REJECTED",
+    "document_quality_status": "FAIL",
+    "human_approval_status": "NOT_REQUESTED",
+    "publication_eligibility": "NOT_ELIGIBLE"
+  },
+  "primary_ok": false,
+  "primary_outcome": "FAIL",
+  "refresh_command": ".venv/bin/python scripts/phase517e_workspace_refresh.py --contour real --require-revision 8 --require-audits 3",
+  "repair_calls": 0,
+  "review_report": null,
+  "revision": {
+    "audit_id": "audit-f2d51a2ab527fc2d",
+    "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+    "number": 8,
+    "parent_audit_id": "audit-0f797511301e994b",
+    "parent_digest": "873c1b5fcfd6432a95a6ef4344d8c94824518608c0d8b037ad7eda367eb3d94b",
+    "parent_number": 7,
+    "reason": "Not all three independent Critic audits passed; the owner-authorised all-three-pass gate is not satisfied. audit 1 (primary): execution PASS, quality FAIL, findings 1; audit 2 (diagnostic): execution PASS, quality FAIL, findings 2; open clarifications: ['clar-44a952d9f2e239bf', 'clar-794216999d1297a9']. Revision 8 is rejected. No further paid call, retry or automatic repair was made.",
+    "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+    "status": "rejected"
+  },
+  "revision_history": {
+    "final_revision": 8,
+    "revisions": [
+      {
+        "audit_id": "audit-18f09d8a59c1638e",
+        "audit_passed": false,
+        "audit_status": "FAIL",
+        "blocking_findings_count": 8,
+        "candidate_acceptance": null,
+        "created_at": "2026-12-25T15:10:15.218946+00:00",
+        "document_revision_field": 0,
+        "document_sha256": "88b49c6b130a676817f72b76cefb53d075c12e687da375051d8e12fc1de44c02",
+        "findings_count": 12,
+        "five_statuses": {
+          "audit_execution_status": "PASS",
+          "candidate_acceptance_status": "NOT_EVALUATED",
+          "document_quality_status": "FAIL",
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE"
+        },
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "number": 1,
+        "parent_audit_id": "",
+        "parent_digest": "",
+        "parent_number": 0,
+        "quality_score": 0.0,
+        "raw_quality_score": 0.48,
+        "reason": "initial generation audit failed with active findings; real provider and mandatory deterministic checks completed (system interpretation correction for the model-reported degraded flag); targeted repair follows",
+        "snapshot_digest": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+        "status": "audited"
+      },
+      {
+        "audit_id": "audit-d08d8040e4a26621",
+        "audit_passed": false,
+        "audit_status": "FAIL",
+        "blocking_findings_count": 5,
+        "candidate_acceptance": {
+          "accepted": false,
+          "audit_passed": false,
+          "candidate_acceptance_status": "REJECTED",
+          "change_summary": {
+            "acceptance_process_identical": true,
+            "added_clauses": [],
+            "changed_clause_numbers": [
+              "1",
+              "10",
+              "15",
+              "3",
+              "5",
+              "9"
+            ],
+            "changed_fields": [
+              "schedules"
+            ],
+            "clause_order_changed": false,
+            "expected_changed_clause_numbers": [
+              "1",
+              "10",
+              "15",
+              "3",
+              "5",
+              "9"
+            ],
+            "expected_changed_fields": [
+              "schedules"
+            ],
+            "material_regression": false,
+            "payment_schedule_identical": true,
+            "removed_clauses": [],
+            "schedules_identical": false,
+            "total_value_identical": true,
+            "unexpected_changed_clause_numbers": [],
+            "unexpected_changed_fields": []
+          },
+          "commercial_terms_report": {
+            "intact": true
+          },
+          "fresh_audit_complete": true,
+          "material_regression": false,
+          "new_blockers": [
+            "15 :: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing."
+          ],
+          "new_findings": [
+            "10 :: Deletion is required at the end of the test retention window, but neither its duration nor its start is defined. The parties cannot determine when deletion is due.",
+            "15 :: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+            "17 :: The precedence clause ranks the signature page, schedules and fixed Blueprint but does not rank the SOW's substantive clauses. A conflict between a clause and a schedule therefore has no specified resolution.",
+            "6 :: The hypercare response and restoration commitments apply to severity 1 incidents, but the draft defines no severity classification. The parties could dispute whether a particular incident triggers those commitments."
+          ],
+          "persisting": [
+            "10 :: Clause 10.2 requires deletion at the end of the test retention window, while Clause 10.3 permits archiving instead. A party could argue that retained archived data satisfies the latter despite the deletion requirement.",
+            "5 :: Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+            "5 :: Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+            "9 :: Clause 9 does not state the fixed general liability cap of USD 480,000.",
+            "9 :: Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit."
+          ],
+          "protected_terms_intact": false,
+          "reason": "a protected term was not preserved",
+          "removed": [
+            "1 :: clause 1 cites existing but substantively irrelevant evidence ['SYN-COMPLIANCE-01-C2']; allowed support=['SYN-COMPLIANCE-01-C1', 'SYN-LEGAL-REVIEW-01-C1']",
+            "15 :: The termination clause directs the Supplier to invoice fees for accepted milestones even when their acceptance-triggered payments have already been invoiced. It does not reconcile prior invoices or the kick-off payment, allowing a dispute over duplicate charges and the remaining balance.",
+            "15 :: clause 15 cites existing but substantively irrelevant evidence ['SYN-COMMERCIAL-01-C1']; allowed support=['SYN-TERMINATION-01-C1', 'SYN-TERMINATION-01-C2']",
+            "3 :: clause 3 cites existing but substantively irrelevant evidence ['SYN-GOVERNANCE-01-C2']; allowed support=['SYN-GOVERNANCE-01-C1']",
+            "3 and Schedule 1 :: Clause 3.1 directs the reader to dependencies in Schedule 1, and the deliverable promises story dependencies, but Schedule 1 omits the Blueprint's story-level dependency lists. A reader using the schedule cannot verify the promised sequencing.",
+            "3, 5 and Schedule 1 Definition of Done :: The milestone acceptance pack must evidence the applicable Definition of Done, but the only listed Definition of Done includes demonstrating all 13 stories. Read literally, this can prevent M1 acceptance until M4 is demonstrated, while SOWB-13 requires prior stories to be accepted before its pack is assembled.",
+            "schedule_basis and 3 :: Milestones are assigned consecutive elapsed weeks 1–16, but acceptance reviews are also said to run in addition to delivery weeks. The draft does not explain how the stated week ranges move when those additional review periods occur, creating a dispute over milestone deadlines."
+          ]
+        },
+        "created_at": "2026-12-25T15:19:43.269885+00:00",
+        "document_revision_field": 1,
+        "document_sha256": "a74c1ebb3ac15dad491ce5a1c8ec0bcbea52638f0d7d1b74717550bcb982bcb7",
+        "findings_count": 8,
+        "five_statuses": {
+          "audit_execution_status": "PASS",
+          "candidate_acceptance_status": "REJECTED",
+          "document_quality_status": "FAIL",
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE"
+        },
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "number": 2,
+        "parent_audit_id": "audit-18f09d8a59c1638e",
+        "parent_digest": "ae1b3d2a17d1dd26fcedbf027e1ffa5d8dd2fda436b5eca8c01e0e4c6b05c6b7",
+        "parent_number": 1,
+        "quality_score": 0.0,
+        "raw_quality_score": 0.52,
+        "reason": "a protected term was not preserved",
+        "snapshot_digest": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+        "status": "rejected"
+      },
+      {
+        "audit_id": "audit-5180ab6de428e31b",
+        "audit_passed": false,
+        "audit_status": "FAIL",
+        "blocking_findings_count": 1,
+        "candidate_acceptance": {
+          "accepted": false,
+          "audit_passed": false,
+          "candidate_acceptance_status": "REJECTED",
+          "change_summary": {
+            "acceptance_process_identical": true,
+            "added_clauses": [],
+            "changed_clause_numbers": [
+              "10",
+              "15",
+              "17",
+              "6",
+              "7",
+              "9"
+            ],
+            "changed_fields": [
+              "assumptions_and_dependencies",
+              "change_control",
+              "compliance_notes",
+              "data_protection",
+              "executive_summary",
+              "payment_schedule",
+              "retrieved_evidence_ids",
+              "schedules",
+              "termination"
+            ],
+            "clause_order_changed": false,
+            "expected_changed_clause_numbers": [
+              "10",
+              "15",
+              "17",
+              "6",
+              "7",
+              "9"
+            ],
+            "expected_changed_fields": [
+              "assumptions_and_dependencies",
+              "change_control",
+              "compliance_notes",
+              "data_protection",
+              "executive_summary",
+              "payment_schedule",
+              "retrieved_evidence_ids",
+              "schedules",
+              "termination"
+            ],
+            "material_regression": false,
+            "payment_schedule_identical": false,
+            "removed_clauses": [],
+            "schedules_identical": false,
+            "total_value_identical": true,
+            "unexpected_changed_clause_numbers": [],
+            "unexpected_changed_fields": []
+          },
+          "commercial_terms_report": {
+            "acceptance_process_identical": true,
+            "intact": true,
+            "payment_schedule_identical_to_parent": false
+          },
+          "fresh_audit_complete": true,
+          "material_regression": false,
+          "new_blockers": [
+            "intellectual_property; clauses 9 and 14 :: The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability."
+          ],
+          "new_findings": [
+            "intellectual_property; clauses 9 and 14 :: The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability."
+          ],
+          "persisting": [
+            "9 :: Clause 9 does not state the fixed general liability cap of USD 480,000."
+          ],
+          "protected_terms_intact": true,
+          "reason": "the candidate introduces new blocking findings",
+          "removed": [
+            "10 :: Deletion is required at the end of the test retention window, but neither its duration nor its start is defined. The parties cannot determine when deletion is due.",
+            "15 :: Termination reconciliation can produce a negative balance without saying how to handle it. For example, after P1 is invoiced but before any story points are accepted, the specified earned amounts can be zero while USD 48,000 is deducted, even though P1 is retained without credit. The parties could dispute repayment or further invoicing.",
+            "17 :: The precedence clause ranks the signature page, schedules and fixed Blueprint but does not rank the SOW's substantive clauses. A conflict between a clause and a schedule therefore has no specified resolution.",
+            "5 :: Clause 5 does not break the circular dependency between Final Acceptance, warranty start and final payment.",
+            "5 :: Clause 5 does not state that intermediate milestone acceptance starts neither hypercare nor the warranty.",
+            "6 :: The hypercare response and restoration commitments apply to severity 1 incidents, but the draft defines no severity classification. The parties could dispute whether a particular incident triggers those commitments.",
+            "9 :: Data-protection, intellectual-property and confidentiality breaches have no liability ceiling. Although the exclusions are approved synthetic terms and the draft flags the exposure, a qualifying claim can exceed the USD 480,000 general cap without limit."
+          ]
+        },
+        "created_at": "2026-12-25T17:10:22.174960+00:00",
+        "document_revision_field": 2,
+        "document_sha256": "f8e1bae4a21483f28a37bc4c334009ade60acf374ca37d4e6b4d230a677e35f7",
+        "findings_count": 1,
+        "five_statuses": {
+          "audit_execution_status": "PASS",
+          "candidate_acceptance_status": "REJECTED",
+          "document_quality_status": "FAIL",
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE"
+        },
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "number": 3,
+        "parent_audit_id": "audit-d08d8040e4a26621",
+        "parent_digest": "866feb4d04603eeab8eff7896c70f96f83f9a63358fa72e735f559be6ed5b983",
+        "parent_number": 2,
+        "quality_score": 0.7,
+        "raw_quality_score": 0.7,
+        "reason": "the candidate introduces new blocking findings",
+        "snapshot_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+        "status": "rejected"
+      },
+      {
+        "audit_id": "audit-462a27e9677a3d32",
+        "audit_passed": false,
+        "audit_status": "FAIL",
+        "blocking_findings_count": 0,
+        "candidate_acceptance": {
+          "accepted": true,
+          "audit_passed": false,
+          "candidate_acceptance_status": "ACCEPTED",
+          "change_summary": {
+            "acceptance_process_identical": true,
+            "added_clauses": [],
+            "changed_clause_numbers": [],
+            "changed_fields": [
+              "intellectual_property"
+            ],
+            "clause_order_changed": false,
+            "expected_changed_clause_numbers": [],
+            "expected_changed_fields": [
+              "intellectual_property",
+              "schedules"
+            ],
+            "material_regression": false,
+            "payment_schedule_identical": true,
+            "removed_clauses": [],
+            "schedules_identical": true,
+            "total_value_identical": true,
+            "unexpected_changed_clause_numbers": [],
+            "unexpected_changed_fields": []
+          },
+          "commercial_terms_report": {
+            "acceptance_process_identical": true,
+            "intact": true,
+            "payment_schedule_identical_to_parent": true
+          },
+          "fresh_audit_complete": true,
+          "material_regression": false,
+          "new_blockers": [],
+          "new_findings": [
+            "15 :: The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+            "4; payment_schedule.P1 :: Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+            "5; Schedule 1, SOWB-13 :: M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6."
+          ],
+          "persisting": [],
+          "protected_terms_intact": true,
+          "reason": "removed 1 specific defect(s); no new blockers",
+          "removed": [
+            "intellectual_property; clauses 9 and 14 :: The structured IP summary says infringement liability is outside the general cap with no separate cap. Clauses 9 and 14 and Schedule 2 instead place it within the combined USD 960,000 aggregate cap. The conflicting summary could support an argument for uncapped infringement liability."
+          ]
+        },
+        "created_at": "2026-12-26T09:31:05.619083+00:00",
+        "document_revision_field": 3,
+        "document_sha256": "3e932e475801502b2db39a2c635538424476161f007529de8f1b1dcd4bdd94cc",
+        "findings_count": 3,
+        "five_statuses": {
+          "audit_execution_status": "PASS",
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "FAIL",
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE"
+        },
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "number": 4,
+        "parent_audit_id": "audit-5180ab6de428e31b",
+        "parent_digest": "8c3d66a2e899a772a02a652e4c202813277264168e9f23973b205d5458d39756",
+        "parent_number": 3,
+        "quality_score": 0.85,
+        "raw_quality_score": 0.58,
+        "reason": "removed 1 specific defect(s); no new blockers",
+        "snapshot_digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+        "status": "rejected"
+      },
+      {
+        "audit_id": "audit-11faa7aab9b44f38",
+        "audit_passed": false,
+        "audit_status": "FAIL",
+        "blocking_findings_count": 1,
+        "candidate_acceptance": {
+          "accepted": false,
+          "audit_passed": false,
+          "candidate_acceptance_status": "REJECTED",
+          "change_summary": {
+            "acceptance_process_identical": false,
+            "added_clauses": [],
+            "changed_clause_numbers": [
+              "15",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8"
+            ],
+            "changed_fields": [
+              "acceptance_process",
+              "assumptions_and_dependencies",
+              "blueprint_sha256",
+              "blueprint_version",
+              "change_control",
+              "compliance_notes",
+              "executive_summary",
+              "payment_schedule",
+              "schedule_basis",
+              "schedules",
+              "termination"
+            ],
+            "clause_order_changed": false,
+            "expected_changed_clause_numbers": [
+              "15",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8"
+            ],
+            "expected_changed_fields": [
+              "acceptance_process",
+              "assumptions_and_dependencies",
+              "blueprint_sha256",
+              "blueprint_version",
+              "change_control",
+              "compliance_notes",
+              "executive_summary",
+              "payment_schedule",
+              "schedule_basis",
+              "schedules",
+              "termination"
+            ],
+            "material_regression": false,
+            "payment_schedule_identical": false,
+            "removed_clauses": [],
+            "schedules_identical": false,
+            "total_value_identical": true,
+            "unexpected_changed_clause_numbers": [],
+            "unexpected_changed_fields": []
+          },
+          "commercial_terms_report": {
+            "acceptance_process_identical": false,
+            "intact": true,
+            "payment_schedule_identical_to_parent": false
+          },
+          "finding_classification": [
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "commercial_risk",
+                "description": "The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance.",
+                "evidence": "Clause 5.1 requires evidence that applicable story criteria are met; SOWB-13 states: 'GIVEN all prior synthetic stories are accepted'.",
+                "location": "5; Schedule 1, SOWB-13",
+                "remediation": "Add a timed written review and reasoned-rejection process for individual M4 stories before the M4 pack is assembled, including an escalation route if review is withheld. Preserve the approved story criteria and the written story-acceptance basis for pro-rata calculation.",
+                "severity": "high",
+                "target_node": "legal"
+              },
+              "matched_key": "",
+              "origin_evidence": "the defect needs customer data or a decision; a human must clarify",
+              "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "scope_drift",
+                "description": "The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+                "evidence": "Clause 2.1: 'version 1.0.0'; blueprint_version, clause 3.1 and SYN-GOVERNANCE-01-C1 specify version 1.1.0.",
+                "location": "2",
+                "remediation": "Replace version 1.0.0 in clause 2.1 with version 1.1.0 and verify that all Blueprint references use the approved identifier and version.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "",
+              "origin_evidence": "no matching defect in the previous revision",
+              "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+                "evidence": "Clause 3.1 assigns M2 to weeks 4–7 but adds acceptance periods before later dependent delivery weeks; schedule_basis says every milestone date is expressed in weeks from kick-off.",
+                "location": "3; schedule_basis",
+                "remediation": "Distinguish cumulative delivery-effort weeks from elapsed calendar weeks throughout clause 3.1 and schedule_basis. State how each actual milestone start and end is calculated after review or remediation periods, while retaining the fixed milestone durations and dependencies.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "",
+              "origin_evidence": "no matching defect in the previous revision",
+              "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+                "evidence": "Clause 5.5 requires both M4 acceptance and final-pack handover, and refers to deemed acceptance under clauses 5.2–5.4.",
+                "location": "5",
+                "remediation": "Specify when the final-pack review period begins if the pack is submitted before M4 acceptance, and when final deemed acceptance occurs in that case. Keep M4 acceptance and complete final-pack handover as prerequisites and preserve Final Acceptance as the sole start point.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "",
+              "origin_evidence": "no matching defect in the previous revision",
+              "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "commercial_risk",
+                "description": "Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+                "evidence": "Clause 4.1: 'non-cancellable third-party costs'; clause 15.3: 'non-refundable third-party costs'.",
+                "location": "4; 15",
+                "remediation": "Use the approved 'documented non-refundable third-party costs at actual cost' formulation consistently in clause 4.1 and the termination provisions.",
+                "severity": "low",
+                "target_node": "legal"
+              },
+              "matched_key": "",
+              "origin_evidence": "the defect needs customer data or a decision; a human must clarify",
+              "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 1.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6.",
+                "evidence": "Clause 5.1 requires M4 story criteria and all 13 stories to be demonstrated; SOWB-13 states 'GIVEN cutover is complete WHEN hypercare begins'; clauses 5.5–5.7 start hypercare only on Final Acceptance after M4 acceptance.",
+                "location": "5; Schedule 1, SOWB-13",
+                "remediation": "Specify that SOWB-13's term-visibility criterion is demonstrated before M4 acceptance using a controlled synthetic future-event simulation that does not start contractual hypercare or warranty; retain Final Acceptance as their sole start point and do not condition acceptance on post-acceptance SLA results.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "5; Schedule 1, SOWB-13 :: M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6.",
+              "origin_evidence": "absent from the current revision and no plausible re-description",
+              "rationale": "absent from the current revision and no plausible re-description",
+              "status": "Resolved"
+            },
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+                "evidence": "Clause 4.2(a): 'the fixed Blueprint baseline recorded in the offline demonstration'; approved P1 terms require kick-off and recording of the initial agreed Blueprint, and the brief separately authorises controlled-live generation and audit.",
+                "location": "4; payment_schedule.P1",
+                "remediation": "Align clause 4.2(a) with the structured P1 trigger: require synthetic kick-off and recording of the initial agreed Blueprint, without imposing a separate offline-demonstration condition; preserve the TEST ONLY and zero-external-write restrictions.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "4; payment_schedule.P1 :: Clause 4.2 requires the P1 baseline to be recorded in the offline demonstration, while the structured payment schedule and approved terms require only kick-off and initial Blueprint recording. A party could dispute P1 where those conditions are met in the separately authorised controlled-live workflow rather than a separate offline demonstration.",
+              "origin_evidence": "not found verbatim, but a current finding may re-describe it",
+              "rationale": "possibly re-described by a current finding; human review required",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 1.0,
+              "finding": {
+                "category": "commercial_risk",
+                "description": "The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+                "evidence": "Clause 15.5 requires repayment 'within 30 calendar days after final reconciliation' but sets no date by which the reconciliation must be prepared.",
+                "location": "15",
+                "remediation": "Require the Supplier to issue the final reconciliation within a specified period after termination, such as 10 business days, while retaining the approved positive, zero and negative balance rules and the 30-calendar-day post-reconciliation refund period.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "15 :: The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+              "origin_evidence": "absent from the current revision and no plausible re-description",
+              "rationale": "absent from the current revision and no plausible re-description",
+              "status": "Resolved"
+            }
+          ],
+          "fresh_audit_complete": true,
+          "material_regression": false,
+          "new_blockers": [
+            "5; Schedule 1, SOWB-13 :: The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance."
+          ],
+          "new_findings": [
+            "2 :: The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+            "3; schedule_basis :: The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+            "4; 15 :: Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+            "5 :: The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+            "5; Schedule 1, SOWB-13 :: The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance."
+          ],
+          "persisting": [],
+          "protected_terms_intact": true,
+          "reason": "the candidate introduces new blocking findings",
+          "removed": [
+            "15 :: The Supplier prepares the final reconciliation but has no deadline to do so. Because the 30-day refund period starts only after reconciliation, a party could defer an otherwise due overpayment refund indefinitely.",
+            "5; Schedule 1, SOWB-13 :: M4 acceptance requires evidence that its story criteria are met and demonstration of all 13 stories. SOWB-13 tests visibility of the hypercare and warranty terms when hypercare begins, but hypercare cannot begin until Final Acceptance, which itself requires M4 acceptance. Without an express simulated-test mechanism, either party could argue that M4 cannot be accepted, blocking P5 and P6."
+          ]
+        },
+        "created_at": "2026-12-26T12:58:57.750808+00:00",
+        "document_revision_field": 4,
+        "document_sha256": "919867e7291abee16ddd4f988e305f4d23cea1bbf12d98ce9ef446085889b81f",
+        "findings_count": 5,
+        "five_statuses": {
+          "audit_execution_status": "PASS",
+          "candidate_acceptance_status": "REJECTED",
+          "document_quality_status": "FAIL",
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE"
+        },
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "number": 5,
+        "parent_audit_id": "audit-462a27e9677a3d32",
+        "parent_digest": "b18b67528b0e6426c0fbeb39f38469a34345abc8d5fd5928e29df8ed04f0ee12",
+        "parent_number": 4,
+        "quality_score": 0.5,
+        "raw_quality_score": 0.58,
+        "reason": "the candidate introduces new blocking findings",
+        "snapshot_digest": "83342afb87fea04ccda2396a9acec7d4a02256f04ebb61fc11b1506f62b3e624",
+        "status": "rejected"
+      },
+      {
+        "audit_id": "audit-14a898e3385500ea",
+        "audit_passed": false,
+        "audit_status": "FAIL",
+        "blocking_findings_count": 0,
+        "candidate_acceptance": {
+          "accepted": true,
+          "audit_passed": false,
+          "candidate_acceptance_status": "ACCEPTED",
+          "change_summary": {
+            "acceptance_process_identical": false,
+            "added_clauses": [],
+            "changed_clause_numbers": [
+              "10",
+              "15",
+              "2",
+              "3",
+              "4",
+              "5",
+              "7"
+            ],
+            "changed_fields": [
+              "acceptance_process",
+              "assumptions_and_dependencies",
+              "blueprint_sha256",
+              "blueprint_version",
+              "change_control",
+              "compliance_notes",
+              "data_protection",
+              "executive_summary",
+              "payment_schedule",
+              "schedule_basis",
+              "schedules",
+              "termination"
+            ],
+            "clause_order_changed": false,
+            "expected_changed_clause_numbers": [
+              "10",
+              "15",
+              "2",
+              "3",
+              "4",
+              "5",
+              "7"
+            ],
+            "expected_changed_fields": [
+              "acceptance_process",
+              "assumptions_and_dependencies",
+              "blueprint_sha256",
+              "blueprint_version",
+              "change_control",
+              "compliance_notes",
+              "data_protection",
+              "executive_summary",
+              "payment_schedule",
+              "schedule_basis",
+              "schedules",
+              "termination"
+            ],
+            "material_regression": false,
+            "payment_schedule_identical": false,
+            "removed_clauses": [],
+            "schedules_identical": false,
+            "total_value_identical": true,
+            "unexpected_changed_clause_numbers": [],
+            "unexpected_changed_fields": []
+          },
+          "commercial_terms_report": {
+            "acceptance_process_identical": false,
+            "intact": true,
+            "payment_schedule_identical_to_parent": false
+          },
+          "finding_classification": [
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "commercial_risk",
+                "description": "P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+                "evidence": "Clause 5.5 permits Final Acceptance by certificate; Clause 5.5A makes it the sole trigger for P6. P6's trigger says acceptance is 'after the ten-Business-Day Final Acceptance review period'.",
+                "location": "4, 5, Schedule 2 payment_schedule",
+                "remediation": "Harmonise P6 throughout the SOW and Schedule 2: expressly state whether a written certificate issued before the review deadline releases P6 immediately or only on expiry. Record any change to the protected payment terms through the prescribed synthetic written-variation process.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "",
+              "origin_evidence": "the defect needs customer data or a decision; a human must clarify",
+              "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+                "evidence": "Clause 5.4 states: 'Any repeated rejection is limited to the non-conformities stated in the earlier rejection.' Clause 5.5A applies the same rules to final acceptance.",
+                "location": "5A",
+                "remediation": "Amend the re-review rule to permit reasoned rejection of newly introduced defects and previously untestable affected criteria, while retaining the existing review periods and documenting any required variation.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "",
+              "origin_evidence": "no matching defect in the previous revision",
+              "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "commercial_risk",
+                "description": "The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+                "evidence": "Clause 15.3 caps 'the total of all invoices' at USD 480,000; Clause 15.5 requires another invoice where earned exceeds invoiced less credits.",
+                "location": "15",
+                "remediation": "Specify a consistent reconciliation treatment for credited invoices and the invoice ceiling, including how a positive balance is documented without breaching the agreed cap. Use the synthetic written-variation process if the protected commercial rule must change.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "",
+              "origin_evidence": "the defect needs customer data or a decision; a human must clarify",
+              "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+                "evidence": "Clauses 5, 6 and 15 use Business-Day periods; no Business Day definition appears in the supplied SOW.",
+                "location": "5, 6, 15",
+                "remediation": "Define Business Day consistently throughout the SOW, including the applicable location, weekdays and public holidays, and specify the time zone used to calculate deadlines.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "",
+              "origin_evidence": "no matching defect in the previous revision",
+              "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.",
+                "evidence": "SYN-COMMERCIAL-VARIATION-01-C4 says B13–B18 are applied in Revision 6; the draft has revision 5.",
+                "location": "revision; 7",
+                "remediation": "Reconcile the draft revision identifier and synthetic owner-decision record with the authorised version history, retaining prior versions and not representing the correction as a real approval.",
+                "severity": "low",
+                "target_node": "legal"
+              },
+              "matched_key": "",
+              "origin_evidence": "no matching defect in the previous revision",
+              "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 1.0,
+              "finding": {
+                "category": "commercial_risk",
+                "description": "The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance.",
+                "evidence": "Clause 5.1 requires evidence that applicable story criteria are met; SOWB-13 states: 'GIVEN all prior synthetic stories are accepted'.",
+                "location": "5; Schedule 1, SOWB-13",
+                "remediation": "Add a timed written review and reasoned-rejection process for individual M4 stories before the M4 pack is assembled, including an escalation route if review is withheld. Preserve the approved story criteria and the written story-acceptance basis for pro-rata calculation.",
+                "severity": "high",
+                "target_node": "legal"
+              },
+              "matched_key": "5; Schedule 1, SOWB-13 :: The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance.",
+              "origin_evidence": "absent from the current revision and no plausible re-description",
+              "rationale": "absent from the current revision and no plausible re-description",
+              "status": "Resolved"
+            },
+            {
+              "confidence": 1.0,
+              "finding": {
+                "category": "scope_drift",
+                "description": "The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+                "evidence": "Clause 2.1: 'version 1.0.0'; blueprint_version, clause 3.1 and SYN-GOVERNANCE-01-C1 specify version 1.1.0.",
+                "location": "2",
+                "remediation": "Replace version 1.0.0 in clause 2.1 with version 1.1.0 and verify that all Blueprint references use the approved identifier and version.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "2 :: The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+              "origin_evidence": "absent from the current revision and no plausible re-description",
+              "rationale": "absent from the current revision and no plausible re-description",
+              "status": "Resolved"
+            },
+            {
+              "confidence": 1.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+                "evidence": "Clause 3.1 assigns M2 to weeks 4–7 but adds acceptance periods before later dependent delivery weeks; schedule_basis says every milestone date is expressed in weeks from kick-off.",
+                "location": "3; schedule_basis",
+                "remediation": "Distinguish cumulative delivery-effort weeks from elapsed calendar weeks throughout clause 3.1 and schedule_basis. State how each actual milestone start and end is calculated after review or remediation periods, while retaining the fixed milestone durations and dependencies.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "3; schedule_basis :: The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+              "origin_evidence": "absent from the current revision and no plausible re-description",
+              "rationale": "absent from the current revision and no plausible re-description",
+              "status": "Resolved"
+            },
+            {
+              "confidence": 1.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+                "evidence": "Clause 5.5 requires both M4 acceptance and final-pack handover, and refers to deemed acceptance under clauses 5.2–5.4.",
+                "location": "5",
+                "remediation": "Specify when the final-pack review period begins if the pack is submitted before M4 acceptance, and when final deemed acceptance occurs in that case. Keep M4 acceptance and complete final-pack handover as prerequisites and preserve Final Acceptance as the sole start point.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "5 :: The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+              "origin_evidence": "absent from the current revision and no plausible re-description",
+              "rationale": "absent from the current revision and no plausible re-description",
+              "status": "Resolved"
+            },
+            {
+              "confidence": 1.0,
+              "finding": {
+                "category": "commercial_risk",
+                "description": "Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+                "evidence": "Clause 4.1: 'non-cancellable third-party costs'; clause 15.3: 'non-refundable third-party costs'.",
+                "location": "4; 15",
+                "remediation": "Use the approved 'documented non-refundable third-party costs at actual cost' formulation consistently in clause 4.1 and the termination provisions.",
+                "severity": "low",
+                "target_node": "legal"
+              },
+              "matched_key": "4; 15 :: Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+              "origin_evidence": "absent from the current revision and no plausible re-description",
+              "rationale": "absent from the current revision and no plausible re-description",
+              "status": "Resolved"
+            }
+          ],
+          "fresh_audit_complete": true,
+          "material_regression": false,
+          "new_blockers": [],
+          "new_findings": [
+            "15 :: The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+            "4, 5, Schedule 2 payment_schedule :: P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+            "5, 6, 15 :: Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+            "5A :: Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+            "revision; 7 :: The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear."
+          ],
+          "persisting": [],
+          "protected_terms_intact": true,
+          "reason": "removed 5 specific defect(s); no new blockers",
+          "removed": [
+            "2 :: The scope clause incorporates Blueprint version 1.0.0, while the fixed approved baseline and the rest of the draft identify version 1.1.0. The substantive clause could be invoked to dispute which deliverables apply.",
+            "3; schedule_basis :: The schedule states milestone weeks are counted from kick-off, but clause 3.1 also moves later dependent delivery weeks until after preceding acceptance reviews. For example, M2 cannot both start in kick-off week 4 and start after a ten-business-day review beginning after M1's week 3. The parties could dispute milestone deadlines.",
+            "4; 15 :: Clause 4.1 describes reimbursable third-party costs as non-cancellable, while clause 15.3 and Schedule 2 use non-refundable. A cost may satisfy one description but not the other, inviting a reimbursement dispute.",
+            "5 :: The final deemed-acceptance mechanism cross-references the pack review procedure but does not say how it operates if the final pack is handed over and its review period expires before M4 acceptance. Final Acceptance is prohibited before M4 acceptance, leaving the timing of P6 and the start of hypercare and warranty disputed.",
+            "5; Schedule 1, SOWB-13 :: The M4 pack must demonstrate SOWB-13, whose acceptance scenario requires all prior stories to be accepted, including M4 stories SOWB-10 through SOWB-12. Clause 5 provides a timed review for milestone packs but no timed procedure for obtaining those individual story acceptances first. A customer could withhold them, preventing a complete M4 pack and its deemed-acceptance clock, and thereby blocking P5 and Final Acceptance."
+          ]
+        },
+        "created_at": "2026-12-26T14:14:51.533393+00:00",
+        "document_revision_field": 5,
+        "document_sha256": "51fbc44679668dd8b21e062a66a2b42cc6653c321daa280203032c52cd2efae0",
+        "findings_count": 5,
+        "five_statuses": {
+          "audit_execution_status": "PASS",
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "FAIL",
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE"
+        },
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "number": 6,
+        "parent_audit_id": "audit-11faa7aab9b44f38",
+        "parent_digest": "83342afb87fea04ccda2396a9acec7d4a02256f04ebb61fc11b1506f62b3e624",
+        "parent_number": 5,
+        "quality_score": 0.8,
+        "raw_quality_score": 0.69,
+        "reason": "Primary Critic audit execution PASS but document quality FAIL with 5 active findings (0 high/critical blocking); Candidate Acceptance ACCEPTED relative to Revision 5; Revision 6 rejected. Diagnostic audits also failed document quality with 4 and 3 active findings. No retry or additional paid call was made.",
+        "snapshot_digest": "81da638331ae173e852d3d8ecaef7f86a2611d6df2dde93a9f524a587f89b856",
+        "status": "rejected"
+      },
+      {
+        "audit_id": "audit-0f797511301e994b",
+        "audit_passed": false,
+        "audit_status": "FAIL",
+        "blocking_findings_count": 0,
+        "candidate_acceptance": {
+          "accepted": true,
+          "audit_passed": false,
+          "candidate_acceptance_status": "ACCEPTED",
+          "change_summary": {
+            "acceptance_process_identical": false,
+            "added_clauses": [],
+            "changed_clause_numbers": [
+              "1",
+              "10",
+              "15",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "changed_fields": [
+              "acceptance_pack_statement",
+              "acceptance_process",
+              "assumptions_and_dependencies",
+              "blueprint_sha256",
+              "blueprint_version",
+              "change_control",
+              "compliance_notes",
+              "data_protection",
+              "executive_summary",
+              "payment_schedule",
+              "revision_index",
+              "revision_label",
+              "revision_number",
+              "schedule_basis",
+              "schedules",
+              "termination"
+            ],
+            "clause_order_changed": false,
+            "expected_changed_clause_numbers": [
+              "1",
+              "10",
+              "15",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "expected_changed_fields": [
+              "acceptance_pack_statement",
+              "acceptance_process",
+              "assumptions_and_dependencies",
+              "blueprint_sha256",
+              "blueprint_version",
+              "change_control",
+              "compliance_notes",
+              "data_protection",
+              "executive_summary",
+              "payment_schedule",
+              "revision_index",
+              "revision_label",
+              "revision_number",
+              "schedule_basis",
+              "schedules",
+              "termination"
+            ],
+            "material_regression": false,
+            "payment_schedule_identical": false,
+            "removed_clauses": [],
+            "schedules_identical": false,
+            "total_value_identical": true,
+            "unexpected_changed_clause_numbers": [],
+            "unexpected_changed_fields": []
+          },
+          "commercial_terms_report": {
+            "acceptance_process_identical": false,
+            "intact": true,
+            "payment_schedule_identical_to_parent": false
+          },
+          "finding_classification": [
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "The summary limits repeated rejection to previously stated non-conformities, but later permits rejection for new material regressions and previously undetectable material defects. A party could invoke the narrower statement to contest an otherwise permitted rejection.",
+                "evidence": "Paragraph 3: 'Any repeated rejection is limited to the stated non-conformities.' Paragraph 8 and Clause 5.4 permit four broader repeated-rejection grounds.",
+                "location": "acceptance_process, paragraphs 3 and 8",
+                "remediation": "Replace the paragraph 3 limitation with a cross-reference to the four repeated-rejection grounds in Clause 5.4, preserving the approved review and correction periods.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "",
+              "origin_evidence": "no matching defect in the previous revision",
+              "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 1.0,
+              "finding": {
+                "category": "commercial_risk",
+                "description": "P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+                "evidence": "Clause 5.5 permits Final Acceptance by certificate; Clause 5.5A makes it the sole trigger for P6. P6's trigger says acceptance is 'after the ten-Business-Day Final Acceptance review period'.",
+                "location": "4, 5, Schedule 2 payment_schedule",
+                "remediation": "Harmonise P6 throughout the SOW and Schedule 2: expressly state whether a written certificate issued before the review deadline releases P6 immediately or only on expiry. Record any change to the protected payment terms through the prescribed synthetic written-variation process.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "4, 5, Schedule 2 payment_schedule :: P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+              "origin_evidence": "absent from the current revision and no plausible re-description",
+              "rationale": "absent from the current revision and no plausible re-description",
+              "status": "Resolved"
+            },
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+                "evidence": "Clause 5.4 states: 'Any repeated rejection is limited to the non-conformities stated in the earlier rejection.' Clause 5.5A applies the same rules to final acceptance.",
+                "location": "5A",
+                "remediation": "Amend the re-review rule to permit reasoned rejection of newly introduced defects and previously untestable affected criteria, while retaining the existing review periods and documenting any required variation.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "5A :: Repeated rejection is restricted to previously stated non-conformities without an exception for new defects introduced by remediation. A supplier could argue that a customer cannot reject a resubmission that fixes the original defect but introduces a different material regression.",
+              "origin_evidence": "not found verbatim, but a current finding may re-describe it",
+              "rationale": "possibly re-described by a current finding; human review required",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 1.0,
+              "finding": {
+                "category": "commercial_risk",
+                "description": "The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+                "evidence": "Clause 15.3 caps 'the total of all invoices' at USD 480,000; Clause 15.5 requires another invoice where earned exceeds invoiced less credits.",
+                "location": "15",
+                "remediation": "Specify a consistent reconciliation treatment for credited invoices and the invoice ceiling, including how a positive balance is documented without breaching the agreed cap. Use the synthetic written-variation process if the protected commercial rule must change.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "15 :: The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+              "origin_evidence": "absent from the current revision and no plausible re-description",
+              "rationale": "absent from the current revision and no plausible re-description",
+              "status": "Resolved"
+            },
+            {
+              "confidence": 1.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+                "evidence": "Clauses 5, 6 and 15 use Business-Day periods; no Business Day definition appears in the supplied SOW.",
+                "location": "5, 6, 15",
+                "remediation": "Define Business Day consistently throughout the SOW, including the applicable location, weekdays and public holidays, and specify the time zone used to calculate deadlines.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "5, 6, 15 :: Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+              "origin_evidence": "absent from the current revision and no plausible re-description",
+              "rationale": "absent from the current revision and no plausible re-description",
+              "status": "Resolved"
+            },
+            {
+              "confidence": 1.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.",
+                "evidence": "SYN-COMMERCIAL-VARIATION-01-C4 says B13–B18 are applied in Revision 6; the draft has revision 5.",
+                "location": "revision; 7",
+                "remediation": "Reconcile the draft revision identifier and synthetic owner-decision record with the authorised version history, retaining prior versions and not representing the correction as a real approval.",
+                "severity": "low",
+                "target_node": "legal"
+              },
+              "matched_key": "revision; 7 :: The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear.",
+              "origin_evidence": "absent from the current revision and no plausible re-description",
+              "rationale": "absent from the current revision and no plausible re-description",
+              "status": "Resolved"
+            }
+          ],
+          "fresh_audit_complete": true,
+          "material_regression": false,
+          "new_blockers": [],
+          "new_findings": [
+            "acceptance_process, paragraphs 3 and 8 :: The summary limits repeated rejection to previously stated non-conformities, but later permits rejection for new material regressions and previously undetectable material defects. A party could invoke the narrower statement to contest an otherwise permitted rejection."
+          ],
+          "persisting": [],
+          "protected_terms_intact": true,
+          "reason": "removed 4 specific defect(s); no new blockers",
+          "removed": [
+            "15 :: The cap on the total of all invoices can conflict with the obligation to issue an additional invoice based on invoices net of credits. If earlier gross invoices approach the cap and are subsequently credited, a required additional invoice can exceed the gross-invoice cap even though the net amount remains below USD 480,000.",
+            "4, 5, Schedule 2 payment_schedule :: P6 is described as payable after the ten-Business-Day review period, while a final acceptance certificate may be issued earlier and Final Acceptance is stated to be the sole trigger for releasing P6. The parties could dispute whether early written acceptance releases P6 immediately or only after the review period expires.",
+            "5, 6, 15 :: Business Day is used to determine acceptance, escalation, restoration and reconciliation deadlines but is not defined. Different views of applicable public holidays could change the date of deemed acceptance, payment release or a missed service deadline.",
+            "revision; 7 :: The draft identifies itself as Revision 5 and states that B13–B18 are applied in this revision, while the cited variation record describes those decisions as applied in Revision 6. This makes the exact-revision decision trail unclear."
+          ]
+        },
+        "created_at": "2026-12-26T22:10:17.974578+00:00",
+        "document_revision_field": 6,
+        "document_sha256": "e58e16c7324eb51ce7f8b25f2dcd4197334659a5cbda8ee044c52a86dbf0b142",
+        "findings_count": 1,
+        "five_statuses": {
+          "audit_execution_status": "PASS",
+          "candidate_acceptance_status": "ACCEPTED",
+          "document_quality_status": "FAIL",
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE"
+        },
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "number": 7,
+        "parent_audit_id": "audit-14a898e3385500ea",
+        "parent_digest": "81da638331ae173e852d3d8ecaef7f86a2611d6df2dde93a9f524a587f89b856",
+        "parent_number": 6,
+        "quality_score": 0.95,
+        "raw_quality_score": 0.88,
+        "reason": "Primary Critic audit execution PASS but document quality FAIL with 1 active finding(s) (0 high/critical blocking); Candidate Acceptance ACCEPTED relative to Revision 6; Revision 7 rejected. diagnostic audit 2 document quality PASS with 0 active finding(s); diagnostic audit 3 document quality FAIL with 2 active finding(s). 2 new material diagnostic finding(s). No retry or additional paid call was made.",
+        "snapshot_digest": "873c1b5fcfd6432a95a6ef4344d8c94824518608c0d8b037ad7eda367eb3d94b",
+        "status": "rejected"
+      },
+      {
+        "audit_id": "audit-f2d51a2ab527fc2d",
+        "audit_passed": false,
+        "audit_status": "FAIL",
+        "blocking_findings_count": 1,
+        "candidate_acceptance": {
+          "accepted": false,
+          "audit_passed": false,
+          "candidate_acceptance_status": "REJECTED",
+          "change_summary": {
+            "acceptance_process_identical": false,
+            "added_clauses": [],
+            "changed_clause_numbers": [
+              "2",
+              "3",
+              "5",
+              "7"
+            ],
+            "changed_fields": [
+              "acceptance_process",
+              "assumptions_and_dependencies",
+              "blueprint_sha256",
+              "blueprint_version",
+              "change_control",
+              "compliance_notes",
+              "executive_summary",
+              "revision_index",
+              "revision_label",
+              "revision_number",
+              "schedules"
+            ],
+            "clause_order_changed": false,
+            "expected_changed_clause_numbers": [
+              "2",
+              "3",
+              "5",
+              "7"
+            ],
+            "expected_changed_fields": [
+              "acceptance_process",
+              "assumptions_and_dependencies",
+              "blueprint_sha256",
+              "blueprint_version",
+              "change_control",
+              "compliance_notes",
+              "executive_summary",
+              "revision_index",
+              "revision_label",
+              "revision_number",
+              "schedules"
+            ],
+            "material_regression": false,
+            "payment_schedule_identical": true,
+            "removed_clauses": [],
+            "schedules_identical": false,
+            "total_value_identical": true,
+            "unexpected_changed_clause_numbers": [],
+            "unexpected_changed_fields": []
+          },
+          "commercial_terms_report": {
+            "acceptance_process_identical": false,
+            "intact": true,
+            "payment_schedule_identical_to_parent": true
+          },
+          "finding_classification": [
+            {
+              "confidence": 0.0,
+              "finding": {
+                "category": "commercial_risk",
+                "description": "The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing.",
+                "evidence": "Clause 4.4: 'No other trigger releases payment.' Clauses 15.3–15.5 include pro-rata and eligible third-party costs in earned amounts and require an additional invoice when earned exceeds Net Invoiced.",
+                "location": "4, 15 and Schedule 2",
+                "remediation": "Clarify in Clause 4.4 and Schedule 2 that the six-trigger rule governs ordinary milestone payments and does not prevent the expressly defined termination reconciliation and payment of its invoiced balance. Preserve the agreed amounts, cap and no-double-recovery rule; obtain a synthetic owner variation if the protected trigger wording must change.",
+                "severity": "high",
+                "target_node": "legal"
+              },
+              "matched_key": "",
+              "origin_evidence": "the defect needs customer data or a decision; a human must clarify",
+              "rationale": "no previous audit match and no verified parent-text evidence; origin not determined",
+              "status": "Uncertain"
+            },
+            {
+              "confidence": 1.0,
+              "finding": {
+                "category": "ambiguity",
+                "description": "The summary limits repeated rejection to previously stated non-conformities, but later permits rejection for new material regressions and previously undetectable material defects. A party could invoke the narrower statement to contest an otherwise permitted rejection.",
+                "evidence": "Paragraph 3: 'Any repeated rejection is limited to the stated non-conformities.' Paragraph 8 and Clause 5.4 permit four broader repeated-rejection grounds.",
+                "location": "acceptance_process, paragraphs 3 and 8",
+                "remediation": "Replace the paragraph 3 limitation with a cross-reference to the four repeated-rejection grounds in Clause 5.4, preserving the approved review and correction periods.",
+                "severity": "medium",
+                "target_node": "legal"
+              },
+              "matched_key": "acceptance_process, paragraphs 3 and 8 :: The summary limits repeated rejection to previously stated non-conformities, but later permits rejection for new material regressions and previously undetectable material defects. A party could invoke the narrower statement to contest an otherwise permitted rejection.",
+              "origin_evidence": "absent from the current revision and no plausible re-description",
+              "rationale": "absent from the current revision and no plausible re-description",
+              "status": "Resolved"
+            }
+          ],
+          "fresh_audit_complete": true,
+          "material_regression": false,
+          "new_blockers": [
+            "4, 15 and Schedule 2 :: The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing."
+          ],
+          "new_findings": [
+            "4, 15 and Schedule 2 :: The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing."
+          ],
+          "persisting": [],
+          "protected_terms_intact": true,
+          "reason": "the candidate introduces new blocking findings",
+          "removed": [
+            "acceptance_process, paragraphs 3 and 8 :: The summary limits repeated rejection to previously stated non-conformities, but later permits rejection for new material regressions and previously undetectable material defects. A party could invoke the narrower statement to contest an otherwise permitted rejection."
+          ]
+        },
+        "created_at": "2026-12-28T08:45:00.665803+00:00",
+        "document_revision_field": 7,
+        "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+        "findings_count": 1,
+        "five_statuses": {
+          "audit_execution_status": "PASS",
+          "candidate_acceptance_status": "REJECTED",
+          "document_quality_status": "FAIL",
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE"
+        },
+        "grounding_ratio": 1.0,
+        "hallucination_score": 0.0,
+        "number": 8,
+        "parent_audit_id": "audit-0f797511301e994b",
+        "parent_digest": "873c1b5fcfd6432a95a6ef4344d8c94824518608c0d8b037ad7eda367eb3d94b",
+        "parent_number": 7,
+        "quality_score": 0.7,
+        "raw_quality_score": 0.78,
+        "reason": "Not all three independent Critic audits passed; the owner-authorised all-three-pass gate is not satisfied. audit 1 (primary): execution PASS, quality FAIL, findings 1; audit 2 (diagnostic): execution PASS, quality FAIL, findings 2; open clarifications: ['clar-44a952d9f2e239bf', 'clar-794216999d1297a9']. Revision 8 is rejected. No further paid call, retry or automatic repair was made.",
+        "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+        "status": "rejected"
+      }
+    ],
+    "run_id": "run-scenario-b-live-001"
+  },
+  "revision_number": 8,
+  "revision_numbering": {
+    "consistent": true,
+    "db_revision_number": 8,
+    "document_revision_index": 7,
+    "revision_label": "Revision 8",
+    "user_facing_revision": 8
+  },
+  "revision_status": "rejected",
+  "run_id": "run-scenario-b-live-001",
+  "same_frozen_revision": true,
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "snapshot": {
+    "audit_id": "audit-f2d51a2ab527fc2d",
+    "destinations": [
+      "jira",
+      "notion"
+    ],
+    "digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+    "plan_hash": "248a4e4c1f76",
+    "version": 8
+  },
+  "started_at_utc": "2026-12-28T08:44:08.355862+00:00",
+  "status": "rejected"
+}

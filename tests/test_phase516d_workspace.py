@@ -153,6 +153,38 @@ def _ready_real_workspace(tmp_path: Path) -> tuple[Path, WorkspaceService, str]:
     return target, service, READY_A
 
 
+def _session_token(service: WorkspaceService, username: str) -> str:
+    """Issue a test-side session through the service's own server-side store (Issue #449).
+
+    The repository's product tests exercise the real-contour publication rules; with session-bound
+    principals they must present a server-issued token exactly like the UI does.  No password or
+    real login is involved and no token is printed.
+    """
+    return service.session_store().issue(username, service.auth_context()).token
+
+
+def _approve_with_session(service: WorkspaceService, run_id: str, case) -> object:
+    return service.approve(
+        run_id=run_id,
+        revision_number=5,
+        snapshot_digest=case.snapshot_digest,
+        actor_id="approver",
+        session_token=_session_token(service, "approver"),
+    )
+
+
+def _confirm_with_session(service: WorkspaceService, run_id: str, case) -> object:
+    return service.confirm_provisioning(
+        run_id=run_id,
+        revision_number=5,
+        snapshot_digest=case.snapshot_digest,
+        actor_id="provisioner",
+        destinations=["Jira"],
+        session_token=_session_token(service, "provisioner"),
+        confirmed=True,
+    )
+
+
 def _hash_tree(path: Path) -> dict[str, str]:
     result: dict[str, str] = {}
     for item in sorted(path.rglob("*")):
@@ -390,13 +422,7 @@ def test_current_digest_workspace_approval_is_required(tmp_path: Path) -> None:
     assert before.code == PublicationCode.APPROVAL_REQUIRED.value
     case = service.case(run_id)
     assert case is not None
-    service.approve(
-        run_id=run_id,
-        revision_number=5,
-        snapshot_digest=case.snapshot_digest,
-        actor_id="approver",
-        actor_role="approver",
-    )
+    _approve_with_session(service, run_id, case)
     after = evaluate_workspace_publication(config, run_id=run_id, require_provisioning=False)
     assert after.allowed and after.eligible
     assert after.approval_decision_id is not None
@@ -409,13 +435,7 @@ def test_stale_digest_and_synthetic_approval_are_rejected(tmp_path: Path) -> Non
     _, service, run_id = _ready_real_workspace(tmp_path)
     case = service.case(run_id)
     assert case is not None
-    service.approve(
-        run_id=run_id,
-        revision_number=5,
-        snapshot_digest=case.snapshot_digest,
-        actor_id="approver",
-        actor_role="approver",
-    )
+    _approve_with_session(service, run_id, case)
     stale = evaluate_workspace_publication(
         service.config,
         run_id=run_id,
@@ -431,13 +451,7 @@ def test_approval_is_invalidated_when_a_new_revision_appears(tmp_path: Path) -> 
     _, service, run_id = _ready_real_workspace(tmp_path)
     case = service.case(run_id)
     assert case is not None
-    service.approve(
-        run_id=run_id,
-        revision_number=5,
-        snapshot_digest=case.snapshot_digest,
-        actor_id="approver",
-        actor_role="approver",
-    )
+    _approve_with_session(service, run_id, case)
     with sqlite3.connect(service.config.runs_db) as connection:
         row = connection.execute(
             "SELECT snapshot_hash, audit_passed, audit_report, plan_hash, mode, destinations, "
@@ -526,13 +540,7 @@ def test_legacy_chainlit_approval_cannot_authorise_publication(tmp_path: Path) -
     assert blocked.code == PublicationCode.APPROVAL_REQUIRED.value
     claimed, reason = legacy_chainlit_approval_blocked(service.config, run_id)
     assert claimed and "legacy Chainlit" in reason
-    service.approve(
-        run_id=run_id,
-        revision_number=5,
-        snapshot_digest=case.snapshot_digest,
-        actor_id="approver",
-        actor_role="approver",
-    )
+    _approve_with_session(service, run_id, case)
     allowed = evaluate_workspace_publication(
         service.config, run_id=run_id, require_provisioning=False
     )
@@ -604,13 +612,7 @@ def test_provisioning_is_a_separate_gate_for_the_same_digest(tmp_path: Path) -> 
     _, service, run_id = _ready_real_workspace(tmp_path)
     case = service.case(run_id)
     assert case is not None
-    service.approve(
-        run_id=run_id,
-        revision_number=5,
-        snapshot_digest=case.snapshot_digest,
-        actor_id="approver",
-        actor_role="approver",
-    )
+    _approve_with_session(service, run_id, case)
     without_confirmation = evaluate_workspace_publication(
         service.config, run_id=run_id, require_provisioning=True
     )
@@ -618,15 +620,7 @@ def test_provisioning_is_a_separate_gate_for_the_same_digest(tmp_path: Path) -> 
     assert without_confirmation.eligible
     assert without_confirmation.provisioning_confirmed is False
     assert without_confirmation.code == PublicationCode.PROVISIONING_NOT_CONFIRMED.value
-    service.confirm_provisioning(
-        run_id=run_id,
-        revision_number=5,
-        snapshot_digest=case.snapshot_digest,
-        actor_id="provisioner",
-        actor_role="provisioning_authorizer",
-        destinations=["Jira"],
-        confirmed=True,
-    )
+    _confirm_with_session(service, run_id, case)
     with_confirmation = evaluate_workspace_publication(
         service.config, run_id=run_id, require_provisioning=True
     )
@@ -640,13 +634,7 @@ def test_audit_trail_integrity_is_mandatory_even_after_a_valid_approval(tmp_path
     target, service, run_id = _ready_real_workspace(tmp_path)
     case = service.case(run_id)
     assert case is not None
-    service.approve(
-        run_id=run_id,
-        revision_number=5,
-        snapshot_digest=case.snapshot_digest,
-        actor_id="approver",
-        actor_role="approver",
-    )
+    _approve_with_session(service, run_id, case)
     baseline = evaluate_workspace_publication(
         service.config, run_id=run_id, require_provisioning=False
     )
