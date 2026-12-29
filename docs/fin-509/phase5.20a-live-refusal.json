@@ -1,0 +1,26 @@
+{
+  "audit_trail_entries_added": 0,
+  "blocker_codes": [
+    "AUTHORIZATION_PENDING"
+  ],
+  "blockers": [
+    {
+      "code": "AUTHORIZATION_PENDING",
+      "detail": {
+        "authorised": false,
+        "status": "PENDING_OWNER_AUTHORIZATION"
+      },
+      "message": "authorization status is pending owner decision; paid calls are refused"
+    }
+  ],
+  "exception": "live paid-audit path refused: AUTHORIZATION_PENDING",
+  "generated_at_utc": "2026-12-29T16:00:00Z",
+  "live_path": "--live",
+  "live_store_revision_rows_added": 0,
+  "network_calls_made": 0,
+  "note": "The --live path refuses while the Revision 9 authorization is pending. This record is produced by the preflight gate; no paid or network call is attempted.",
+  "paid_calls_made": 0,
+  "phase": "5.20A",
+  "ready_for_live": false,
+  "refused": true
+}

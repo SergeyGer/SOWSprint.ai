@@ -221,11 +221,18 @@ def _plan_fixture() -> dict[str, Any]:
     return json.loads(PLAN_PATH.read_text(encoding="utf-8"))
 
 
-def run_sowb9_dry_run() -> dict[str, Any]:
+def run_sowb9_dry_run(
+    *,
+    phase: str = "5.19-correction",
+    generated_at: str = FIXED_GENERATED_AT,
+    run_id: str = "phase519-correction-sowb9-dryrun",
+) -> dict[str, Any]:
     """Execute the real SOWB-9 dry-run entry points under the runtime probe.
 
     Returns a deterministic evidence payload.  It does not write files or make any paid,
-    model, network, browser, subprocess or external write call.
+    model, network, browser, subprocess or external write call.  The default labels keep
+    the historical Phase 5.19 evidence reproducible; later phases may pass their own fixed
+    phase label and run id.
     """
     from sowsprint.config import get_settings
     from sowsprint.review import scenario_b as sb
@@ -253,7 +260,7 @@ def run_sowb9_dry_run() -> dict[str, Any]:
     executor = ToolExecutor(
         registry,
         dry_run=True,
-        run_id="phase519-correction-sowb9-dryrun",
+        run_id=run_id,
     )
 
     with RuntimeNetworkProbe() as probe:
@@ -353,8 +360,8 @@ def run_sowb9_dry_run() -> dict[str, Any]:
         and runtime["observed_external_writes"] == 0,
     }
     return {
-        "phase": "5.19-correction",
-        "generated_at_utc": FIXED_GENERATED_AT,
+        "phase": phase,
+        "generated_at_utc": generated_at,
         "finding": "SOWB-9 Jira/Notion dry-run zero external calls — runtime observation",
         "entry_points": [
             {

@@ -8,6 +8,7 @@ review tool rather than a stub.
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -18,6 +19,12 @@ from .planner import ToolCallPlan
 from .registry import ToolExecutionResult, ToolRegistry
 
 log = get_logger(__name__)
+
+#: Issue #451 (R-2): the historical non-Workspace raw-confirmation live path is retired by default.
+#: It can be re-enabled only for an explicitly trusted legacy Scenario A deployment, never in
+#: production.  Values are 1/true/yes/on.
+LEGACY_RAW_PROVISIONING_ENV = "SOWSPRINT_ENABLE_LEGACY_RAW_PROVISIONING_CONFIRMATION"
+LEGACY_RAW_PROVISIONING_DISABLED = "legacy_raw_provisioning_disabled"
 
 
 @dataclass
@@ -111,8 +118,12 @@ class ToolExecutor:
         store: Any | None = None,
         workspace_config: Any | None = None,
         auth_context: Any | None = None,
+        allow_legacy_raw_confirmation: bool | None = None,
     ) -> None:
         self.registry = registry
+        #: Issue #451 (R-2): explicit legacy Scenario A opt-in.  ``None`` reads the environment
+        #: switch; ``True`` still fails closed in the production environment.  The default is off.
+        self.allow_legacy_raw_confirmation = allow_legacy_raw_confirmation
         #: Optional explicit Workspace store configuration for the Issue #449 live-provisioning
         #: boundary.  When omitted, the process environment (``SOWSPRINT_WORKSPACE_*``) is used.
         self.workspace_config = workspace_config
@@ -128,6 +139,27 @@ class ToolExecutor:
         # setting themselves, so the layer that decides whether to write had no idea whether
         # writing was allowed.
         self.dry_run = dry_run
+
+    def _legacy_raw_confirmation_allowed(self) -> bool:
+        """Whether the retired non-Workspace raw-confirmation path is explicitly allowed.
+
+        Issue #451 (R-2): fail closed by default.  An operator must explicitly set the legacy
+        Scenario A switch (or pass ``allow_legacy_raw_confirmation=True``) on a non-production
+        process.  The production environment always refuses, even if the flag is set.
+        """
+        try:
+            from ..config import get_settings
+
+            environment = get_settings().environment
+        except Exception:
+            # An unresolvable environment is treated as fail-closed.
+            return False
+        if environment == "production":
+            return False
+        if self.allow_legacy_raw_confirmation is not None:
+            return bool(self.allow_legacy_raw_confirmation)
+        raw = (os.environ.get(LEGACY_RAW_PROVISIONING_ENV) or "").strip().lower()
+        return raw in {"1", "true", "yes", "on"}
 
     def execute(
         self, plan: ToolCallPlan, *, decision: Any | None = None, run_id: str = "", revision: str = ""
@@ -172,8 +204,6 @@ class ToolExecutor:
 
             # #298: an approved revision may be published, but writing to external systems needs a second,
             # explicit confirmation bound to that same revision. Unknown state is never a confirmation.
-            import os
-
             from ..provisioning import ProvisioningLedger
 
             effective_run = run_id or self.run_id
@@ -235,6 +265,25 @@ class ToolExecutor:
                     blocked.refused_code = gate.code
                     return blocked
             else:
+                # Issue #451 (R-2): a non-Workspace run id must not silently fall back to the raw
+                # ProvisioningLedger path.  The legacy Scenario A compatibility path is retired by
+                # default and requires an explicit, non-production opt-in.
+                if not self._legacy_raw_confirmation_allowed():
+                    log.warning(
+                        "tools.legacy_provisioning_path_refused",
+                        run_id=effective_run,
+                        revision=revision,
+                    )
+                    blocked = IntegrationReport()
+                    blocked.refused_reason = (
+                        "This run is not managed by the configured Workspace store, and the legacy "
+                        "raw-confirmation provisioning path is disabled. Workspace-managed runs "
+                        "must use the trusted session-bound publication/provisioning gate; the "
+                        "legacy Scenario A path requires an explicit legacy opt-in and is never "
+                        "allowed in production. No external system was called."
+                    )
+                    blocked.refused_code = LEGACY_RAW_PROVISIONING_DISABLED
+                    return blocked
                 confirmed = False
                 try:
                     ledger = ProvisioningLedger(

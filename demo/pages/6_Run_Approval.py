@@ -700,28 +700,39 @@ def _decision_panel(
     st.subheader("Human decision")
     can_approve = has_permission(actor_role, WorkspacePermission.APPROVE)
     can_reject = has_permission(actor_role, WorkspacePermission.REJECT)
+    remediation = ""
     if case.decision is not None:
         decision = case.decision
-        if decision.is_approval:
-            st.success(
-                f"**Approved** by {decision.actor_id} for {case.revision_label} "
-                f"(recorded {decision.created_at})."
+        remediation = service.decision_remediation_reason(case)
+        if remediation:
+            # Issue #451: a legacy/expired/no-longer-trusted approval is replaceable by a fresh
+            # session-bound decision.  Surface the remediation instead of silently returning early.
+            st.warning(remediation)
+            st.caption(
+                "The existing record remains in the decision history. A new session-bound decision "
+                "recorded below supersedes it for this revision."
             )
         else:
-            st.warning(
-                f"**Changes requested** by {decision.actor_id} for {case.revision_label} "
-                f"(recorded {decision.created_at})."
+            if decision.is_approval:
+                st.success(
+                    f"**Approved** by {decision.actor_id} for {case.revision_label} "
+                    f"(recorded {decision.created_at})."
+                )
+            else:
+                st.warning(
+                    f"**Changes requested** by {decision.actor_id} for {case.revision_label} "
+                    f"(recorded {decision.created_at})."
+                )
+            if decision.human_reason:
+                st.markdown(f"**Reviewer reason:** {decision.human_reason}")
+            st.caption(f"Stored status reason: {decision.status_reason}")
+            st.caption(
+                f"Bound to run `{decision.run_id}` and snapshot digest `{decision.snapshot_digest}`. "
+                "Any new revision invalidates this decision."
             )
-        if decision.human_reason:
-            st.markdown(f"**Reviewer reason:** {decision.human_reason}")
-        st.caption(f"Stored status reason: {decision.status_reason}")
-        st.caption(
-            f"Bound to run `{decision.run_id}` and snapshot digest `{decision.snapshot_digest}`. "
-            "Any new revision invalidates this decision."
-        )
-        if decision.synthetic:
-            st.caption("This decision belongs to a SYNTHETIC TEST STATE fixture.")
-        return
+            if decision.synthetic:
+                st.caption("This decision belongs to a SYNTHETIC TEST STATE fixture.")
+            return
 
     if not case.latest:
         st.info("This revision is superseded; decisions apply only to the latest revision.")
@@ -740,7 +751,7 @@ def _decision_panel(
             "Scenario B document."
         )
     if can_approve:
-        if case.approvable:
+        if case.approvable or (bool(remediation) and case.gate.allowed):
             if st.button("Approve this revision", type="primary", key="workspace_approve"):
                 try:
                     service.approve(
@@ -803,13 +814,23 @@ def _provisioning_panel(
         "the same run and snapshot digest; this Workspace does not call Jira, Notion or any external "
         "system."
     )
+    remediation = ""
     if case.provisioning_confirmation is not None:
         confirmation = case.provisioning_confirmation
-        st.success(
-            f"Provisioning confirmed for this revision by **{confirmation.reviewer}** for "
-            f"{', '.join(confirmation.destinations)}. No external system was called."
+        remediation = service.provisioning_remediation_reason(case)
+        if not remediation:
+            st.success(
+                f"Provisioning confirmed for this revision by **{confirmation.reviewer}** for "
+                f"{', '.join(confirmation.destinations)}. No external system was called."
+            )
+            return
+        # Issue #451: surface a legacy/expired/no-longer-trusted confirmation and allow a fresh
+        # session-bound confirmation to supersede it; the old row is archived in the ledger history.
+        st.warning(remediation)
+        st.caption(
+            "The existing confirmation is preserved in the confirmation history. A new "
+            "session-bound confirmation recorded below supersedes it for this revision."
         )
-        return
     if not case.is_approved:
         st.info("Provisioning is unavailable until the current revision is approved.")
         return
@@ -819,10 +840,16 @@ def _provisioning_panel(
             "Provisioning Authorizer role. Your account does not hold it."
         )
         return
-    st.info(
-        "**Awaiting provisioning confirmation** — the revision is approved, but no provisioning "
-        "confirmation has been recorded."
-    )
+    if remediation:
+        st.info(
+            "**Awaiting a fresh session-bound provisioning confirmation** — the existing record "
+            "cannot authorise publication, so a new confirmation is required."
+        )
+    else:
+        st.info(
+            "**Awaiting provisioning confirmation** — the revision is approved, but no provisioning "
+            "confirmation has been recorded."
+        )
     with st.form("workspace_provisioning_form"):
         destinations = st.multiselect(
             "Destinations (local recording only; nothing is sent)",

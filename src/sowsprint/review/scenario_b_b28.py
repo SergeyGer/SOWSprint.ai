@@ -104,13 +104,29 @@ def _scan_history_claims(text: str) -> list[dict[str, Any]]:
 
 
 def _numbering_findings(
-    document: dict[str, Any], artifact: dict[str, Any] | None
+    document: dict[str, Any],
+    artifact: dict[str, Any] | None,
+    *,
+    expected_number: int | None = None,
+    expected_index: int | None = None,
+    expected_label: str | None = None,
 ) -> list[dict[str, Any]]:
     findings: list[dict[str, Any]] = []
     number = document.get("revision_number")
     index = document.get("revision_index")
     label = str(document.get("revision_label") or "")
     legacy = document.get("revision")
+    expected_number = (
+        EXPECTED_REVISION_NUMBER if expected_number is None else int(expected_number)
+    )
+    expected_index = (
+        EXPECTED_REVISION_INDEX
+        if expected_index is None
+        else int(expected_index)
+    )
+    expected_label_value = (
+        EXPECTED_REVISION_LABEL if expected_label is None else str(expected_label)
+    )
 
     def add(code: str, message: str, expected: Any, observed: Any) -> None:
         findings.append(
@@ -124,25 +140,25 @@ def _numbering_findings(
             }
         )
 
-    if number != EXPECTED_REVISION_NUMBER:
+    if number != expected_number:
         add(
             "REVISION_NUMBER_MISMATCH",
-            "user-facing revision_number must be 8",
-            EXPECTED_REVISION_NUMBER,
+            f"user-facing revision_number must be {expected_number}",
+            expected_number,
             number,
         )
-    if index != EXPECTED_REVISION_INDEX:
+    if index != expected_index:
         add(
             "REVISION_INDEX_MISMATCH",
             "0-based revision_index must be revision_number - 1",
-            EXPECTED_REVISION_INDEX,
+            expected_index,
             index,
         )
-    if label != EXPECTED_REVISION_LABEL:
+    if label != expected_label_value:
         add(
             "REVISION_LABEL_MISMATCH",
-            "revision_label must be the user-facing Revision 8",
-            EXPECTED_REVISION_LABEL,
+            f"revision_label must be the user-facing {expected_label_value}",
+            expected_label_value,
             label,
         )
     if legacy != index:
@@ -169,25 +185,25 @@ def _numbering_findings(
         )
 
     traceability = _schedule_2(document).get("revision_traceability") or {}
-    if traceability.get("current_revision_index") != EXPECTED_REVISION_INDEX:
+    if traceability.get("current_revision_index") != expected_index:
         add(
             "TRACEABILITY_CURRENT_INDEX_MISMATCH",
-            "Schedule 2 current_revision_index must be 7",
-            EXPECTED_REVISION_INDEX,
+            f"Schedule 2 current_revision_index must be {expected_index}",
+            expected_index,
             traceability.get("current_revision_index"),
         )
-    if traceability.get("current_revision_number") != EXPECTED_REVISION_NUMBER:
+    if traceability.get("current_revision_number") != expected_number:
         add(
             "TRACEABILITY_CURRENT_NUMBER_MISMATCH",
-            "Schedule 2 current_revision_number must be 8",
-            EXPECTED_REVISION_NUMBER,
+            f"Schedule 2 current_revision_number must be {expected_number}",
+            expected_number,
             traceability.get("current_revision_number"),
         )
-    if traceability.get("current_revision_label") != EXPECTED_REVISION_LABEL:
+    if traceability.get("current_revision_label") != expected_label_value:
         add(
             "TRACEABILITY_CURRENT_LABEL_MISMATCH",
-            "Schedule 2 current_revision_label must be Revision 8",
-            EXPECTED_REVISION_LABEL,
+            f"Schedule 2 current_revision_label must be {expected_label_value}",
+            expected_label_value,
             traceability.get("current_revision_label"),
         )
     if traceability.get("user_facing_numbering") != "1-based":
@@ -207,16 +223,16 @@ def _numbering_findings(
 
     if artifact is not None:
         for key, expected in (
-            ("revision_number", EXPECTED_REVISION_NUMBER),
-            ("revision_index", EXPECTED_REVISION_INDEX),
-            ("revision_label", EXPECTED_REVISION_LABEL),
-            ("record_revision", EXPECTED_REVISION_NUMBER),
-            ("document_revision_field", EXPECTED_REVISION_INDEX),
+            ("revision_number", expected_number),
+            ("revision_index", expected_index),
+            ("revision_label", expected_label_value),
+            ("record_revision", expected_number),
+            ("document_revision_field", expected_index),
         ):
             if artifact.get(key) != expected:
                 add(
                     "ARTIFACT_REVISION_FIELD_MISMATCH",
-                    f"artifact {key} must equal the corrected Revision 8 field",
+                    f"artifact {key} must equal the expected revised field",
                     expected,
                     artifact.get(key),
                 )
@@ -231,6 +247,9 @@ def check_b28_history(
     word_text: str | None = None,
     evidence_text: str | None = None,
     extra_texts: dict[str, str] | None = None,
+    expected_number: int | None = None,
+    expected_index: int | None = None,
+    expected_label: str | None = None,
 ) -> dict[str, Any]:
     """Check the exact first-application history across every represented surface.
 
@@ -479,7 +498,15 @@ def check_b28_history(
                         claim["revision"],
                     )
 
-    findings.extend(_numbering_findings(document, artifact))
+    findings.extend(
+        _numbering_findings(
+            document,
+            artifact,
+            expected_number=expected_number,
+            expected_index=expected_index,
+            expected_label=expected_label,
+        )
+    )
 
     # Stable ordering for deterministic artifacts.
     findings.sort(key=lambda item: (item["code"], item["surface"], item["group"], item["message"]))

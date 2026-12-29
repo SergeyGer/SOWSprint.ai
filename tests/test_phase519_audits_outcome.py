@@ -363,17 +363,26 @@ def test_discrepancy_analysis_and_open_clarifications() -> None:
         "clar-794216999d1297a9",
     ]
     assert (DOCS / "phase5.19-discrepancy-analysis.md").is_file()
+    # Phase 5.20A OD-4 later answered both requests.  The historical 5.19 discrepancy
+    # analysis above is preserved, while the current database state must show the repaired
+    # provenance and application in Revision 9.
     with sqlite3.connect(
         f"file:{ROOT / 'data/scenario_b_live/clarifications.db'}?mode=ro", uri=True
     ) as connection:
         rows = connection.execute(
-            "SELECT request_id, status, answered_at FROM clarification_requests "
-            "WHERE run_id = ? AND status IN ('open', 'partially_answered') ORDER BY request_id",
+            "SELECT request_id, status, source_revision, applied_revision FROM "
+            "clarification_requests WHERE request_id IN (?, ?) ORDER BY request_id",
+            ("clar-44a952d9f2e239bf", "clar-794216999d1297a9"),
+        ).fetchall()
+        open_rows = connection.execute(
+            "SELECT request_id FROM clarification_requests "
+            "WHERE run_id = ? AND status IN ('open', 'partially_answered')",
             (LIVE_RUN_ID,),
         ).fetchall()
+    assert open_rows == []
     assert rows == [
-        ("clar-44a952d9f2e239bf", "open", ""),
-        ("clar-794216999d1297a9", "open", ""),
+        ("clar-44a952d9f2e239bf", "answered", 8, 9),
+        ("clar-794216999d1297a9", "answered", 8, 9),
     ]
 
 

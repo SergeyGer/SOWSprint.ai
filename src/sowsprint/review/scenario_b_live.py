@@ -1175,12 +1175,18 @@ def phase518_checks(
 
 
 def validate_live_document(
-    document: dict[str, Any], live_inputs: dict[str, Any]
+    document: dict[str, Any],
+    live_inputs: dict[str, Any],
+    *,
+    evidence_text: str | None = None,
+    word_text: str | None = None,
 ) -> dict[str, Any]:
     """Validate the generated document against the approved live inputs.
 
     This mirrors the offline SOW checks without treating the document as the offline parent
-    or candidate. It is deterministic and makes no provider call.
+    or candidate. It is deterministic and makes no provider call. A later-revision runner
+    may pass the versioned evidence block and Word text explicitly; when omitted the
+    historical default reconstruction from the active fixtures is used.
     """
     errors: list[str] = []
     blueprint = live_inputs["blueprint"]
@@ -1269,19 +1275,31 @@ def validate_live_document(
         pdf_text=pdf_text,
     )
     errors.extend(f"SOW consistency: {finding['description']}" for finding in consistency)
-    phase516 = phase516_checks(data, live_inputs, pdf_text=pdf_text)
+    phase516 = phase516_checks(
+        data,
+        live_inputs,
+        pdf_text=pdf_text,
+        word_text=word_text,
+        evidence_text=evidence_text,
+    )
     for check_name, check in (phase516.get("checks") or {}).items():
         for finding in check.get("findings") or []:
             errors.append(
                 f"SOW {check_name}: {finding.get('description')}"
             )
-    phase517 = phase517_checks(data, live_inputs)
+    phase517 = phase517_checks(data, live_inputs, evidence_text=evidence_text)
     for check_name, check in (phase517.get("checks") or {}).items():
         for finding in check.get("findings") or []:
             errors.append(
                 f"SOW {check_name}: {finding.get('description')}"
             )
-    phase518 = phase518_checks(data, live_inputs, pdf_text=pdf_text)
+    phase518 = phase518_checks(
+        data,
+        live_inputs,
+        pdf_text=pdf_text,
+        word_text=word_text,
+        evidence_text=evidence_text,
+    )
     for check_name, check in (phase518.get("checks") or {}).items():
         for finding in check.get("findings") or []:
             errors.append(

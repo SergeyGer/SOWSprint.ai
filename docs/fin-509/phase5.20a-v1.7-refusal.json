@@ -1,0 +1,38 @@
+{
+  "audit_group_id": "audit-group-106519d226d4b31c",
+  "audit_plan_snapshot_digest": "106519d226d4b31ca049ee1d91af0c6774e5f7994bef4839bcd73336c6bbe0e1",
+  "audit_trail_entries_added": 0,
+  "authorisation_id": "SCENARIO-B-PHASE519-CORRECTION-REV8-THREE-CRITIC-AUDITS",
+  "authorisation_status": "DECLINED_BY_OWNER_ZERO_CALLS",
+  "budget_ledger_modified": false,
+  "calls_made": 0,
+  "config_binding": {
+    "path": "docs/fin-509/scenario-b/controlled-live-config-v1.7.0-pending.json",
+    "sha256": "46427d37270f8ed177d2fd0cffec08decc9825379080937cda23f25f9a850ea1"
+  },
+  "config_status": "inactive_pending_preserved",
+  "config_version_refused": "1.7.0",
+  "critic_calls_authorised": 0,
+  "critic_calls_planned_but_not_authorised": 3,
+  "decision": "OWNER_DECLINED",
+  "decision_status": "NOT_AUTHORIZED",
+  "document_sha256": "c64efa0b59f360b724bc4b8acaf1d2b1e926a024cf38a02c099369dcd5f71023",
+  "external_writes": 0,
+  "generated_at_utc": "2026-12-29T16:00:00Z",
+  "generated_candidate_binding_current": {
+    "path": "docs/fin-509/phase5.20a-revision-9-candidate.json",
+    "sha256": "633e3be854e0e52b6ea8e65223dda2af5173a55d87cd5867a7272f00e6127562"
+  },
+  "historical_pending_record_preserved": true,
+  "live_revision_rows_added": 0,
+  "no_budget_charge": true,
+  "no_budget_increase": true,
+  "note": "This is a separate refusal record; it does not authorize any call and does not modify the historical v1.7.0 pending file or the append-only budget ledger.",
+  "paid_audits_completed": 0,
+  "phase": "5.20A",
+  "reason": "OD-1: the corrected Revision 8 candidate (c64efa0b...) is preserved as an intermediate artifact; the owner does not authorise a paid re-audit of it. Historical Revision 8 and audits 0021-0026 remain unchanged.",
+  "record_type": "separate_refusal_record",
+  "remaining_usd_unchanged": 8.813033,
+  "spent_usd": 0.0,
+  "subject": "paid re-audit of corrected Revision 8"
+}

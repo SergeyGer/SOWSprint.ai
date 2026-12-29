@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import dataclasses
 import hashlib
+import json
 import os
 import sqlite3
 import threading
@@ -84,6 +85,27 @@ class ClarificationStore:
                 self._db.execute(
                     "ALTER TABLE clarification_requests ADD COLUMN applied_revision INTEGER NOT NULL DEFAULT 0"
                 )
+            self._db.execute(
+                """CREATE TABLE IF NOT EXISTS clarification_provenance (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    request_id TEXT NOT NULL DEFAULT '',
+                    event TEXT NOT NULL,
+                    recorded_at TEXT NOT NULL,
+                    source_revision INTEGER NOT NULL DEFAULT 0,
+                    origin TEXT NOT NULL DEFAULT '',
+                    audit_entry_id TEXT NOT NULL DEFAULT '',
+                    audit_role TEXT NOT NULL DEFAULT '',
+                    finding_id TEXT NOT NULL DEFAULT '',
+                    finding_key TEXT NOT NULL DEFAULT '',
+                    answer_sha256 TEXT NOT NULL DEFAULT '',
+                    applied_revision INTEGER NOT NULL DEFAULT 0,
+                    verified_revision INTEGER NOT NULL DEFAULT 0,
+                    verified_document_sha256 TEXT NOT NULL DEFAULT '',
+                    verification_note TEXT NOT NULL DEFAULT '',
+                    previous_json TEXT NOT NULL DEFAULT '{}',
+                    details_json TEXT NOT NULL DEFAULT '{}'
+                )"""
+            )
             self._db.commit()
 
     def close(self) -> None:
@@ -99,13 +121,66 @@ class ClarificationStore:
             **{key: value for key, value in dict(row).items() if key in allowed}
         )
 
-    def request_from_finding(self, run_id: str, finding: dict, finding_key: str) -> ClarificationRequest:
-        """Create (or return the existing) question for a finding that needs a customer answer."""
+    def request_from_finding(
+        self,
+        run_id: str,
+        finding: dict,
+        finding_key: str,
+        *,
+        source_revision: int | None = None,
+        origin: str | None = None,
+        audit_entry_id: str | None = None,
+        audit_role: str | None = None,
+        finding_id: str | None = None,
+    ) -> ClarificationRequest:
+        """Create (or return the existing) question for a finding that needs a customer answer.
+
+        Phase 5.20A OD-4: provenance is part of creation, not a later repair.  The caller may
+        pass the revision/audit/finding explicitly, or the finding may carry the metadata
+        keys ``source_revision``, ``origin``, ``audit_entry_id``, ``audit_role`` and
+        ``finding_id``.  When only audit/finding identifiers are available, a stable origin
+        string is composed so the row remains traceable.  A legacy caller with no metadata
+        keeps the historical defaults (0 / empty) and no provenance row is added.
+        """
         questions = build_clarification_questions([finding])
         if not questions:
             raise ValueError("the finding does not require a customer clarification")
         q = questions[0]
         request_id = request_id_for(run_id, finding_key)
+        resolved_source = int(
+            source_revision
+            if source_revision is not None
+            else (finding.get("source_revision") or 0)
+        )
+        resolved_origin = str(
+            origin if origin is not None else (finding.get("origin") or "")
+        ).strip()
+        resolved_audit = str(
+            audit_entry_id
+            if audit_entry_id is not None
+            else (finding.get("audit_entry_id") or "")
+        ).strip()
+        resolved_role = str(
+            audit_role
+            if audit_role is not None
+            else (finding.get("audit_role") or "")
+        ).strip()
+        resolved_finding = str(
+            finding_id
+            if finding_id is not None
+            else (finding.get("finding_id") or "")
+        ).strip()
+        if not resolved_origin and (resolved_audit or resolved_finding):
+            parts = []
+            if resolved_source:
+                parts.append(f"Revision {resolved_source}")
+            if resolved_role:
+                parts.append(f"{resolved_role} audit")
+            if resolved_audit:
+                parts.append(resolved_audit)
+            if resolved_finding:
+                parts.append(f"finding {resolved_finding}")
+            resolved_origin = ", ".join(parts)
         with self._lock:
             existing = self._db.execute(
                 "SELECT * FROM clarification_requests WHERE request_id = ?", (request_id,)
@@ -113,19 +188,46 @@ class ClarificationStore:
             if existing is not None:
                 return self._row(existing)
             self._db.execute(
-                "INSERT INTO clarification_requests (request_id, run_id, finding_key, category, location, question, why, status, created_at) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO clarification_requests (request_id, run_id, finding_key, category, location, question, why, status, created_at, source_revision, origin) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (request_id, run_id, finding_key, q.category, str(finding.get("location") or ""),
-                 q.question, q.why, OPEN, _now()),
+                 q.question, q.why, OPEN, _now(), resolved_source, resolved_origin),
             )
+            if resolved_source or resolved_origin or resolved_audit or resolved_finding:
+                self._insert_provenance(
+                    request_id=request_id,
+                    event="created",
+                    source_revision=resolved_source,
+                    origin=resolved_origin,
+                    audit_entry_id=resolved_audit,
+                    audit_role=resolved_role,
+                    finding_id=resolved_finding,
+                    finding_key=finding_key,
+                    details={"status": OPEN},
+                )
             self._db.commit()
             row = self._db.execute(
                 "SELECT * FROM clarification_requests WHERE request_id = ?", (request_id,)
             ).fetchone()
             return self._row(row)
 
-    def requests_from_findings(self, run_id: str, findings: list[dict], keys: list[str] | None = None) -> list[ClarificationRequest]:
-        """Persist one question per human-category finding; other findings are ignored."""
+    def requests_from_findings(
+        self,
+        run_id: str,
+        findings: list[dict],
+        keys: list[str] | None = None,
+        *,
+        source_revision: int | None = None,
+        origin: str | None = None,
+        audit_entry_id: str | None = None,
+        audit_role: str | None = None,
+        finding_id: str | None = None,
+    ) -> list[ClarificationRequest]:
+        """Persist one question per human-category finding; other findings are ignored.
+
+        Provenance defaults may be supplied once for the whole batch; per-finding metadata
+        keys override them.
+        """
         out: list[ClarificationRequest] = []
         for index, finding in enumerate(findings):
             if not classify_finding(finding).needs_human:
@@ -133,8 +235,129 @@ class ClarificationStore:
             key = keys[index] if keys and index < len(keys) else (
                 f"{str(finding.get('location') or '').strip()} :: {str(finding.get('description') or '').strip()}"
             )
-            out.append(self.request_from_finding(run_id, finding, key))
+            out.append(
+                self.request_from_finding(
+                    run_id,
+                    finding,
+                    key,
+                    source_revision=source_revision,
+                    origin=origin,
+                    audit_entry_id=audit_entry_id,
+                    audit_role=audit_role,
+                    finding_id=finding_id,
+                )
+            )
         return out
+
+    def _insert_provenance(
+        self,
+        *,
+        request_id: str = "",
+        event: str,
+        source_revision: int = 0,
+        origin: str = "",
+        audit_entry_id: str = "",
+        audit_role: str = "",
+        finding_id: str = "",
+        finding_key: str = "",
+        answer: str = "",
+        applied_revision: int = 0,
+        verified_revision: int = 0,
+        verified_document_sha256: str = "",
+        verification_note: str = "",
+        previous: dict | None = None,
+        details: dict | None = None,
+        recorded_at: str = "",
+    ) -> None:
+        """Append one immutable provenance/history event (caller holds the lock)."""
+        self._db.execute(
+            "INSERT INTO clarification_provenance (request_id, event, recorded_at, source_revision, origin, "
+            "audit_entry_id, audit_role, finding_id, finding_key, answer_sha256, applied_revision, "
+            "verified_revision, verified_document_sha256, verification_note, previous_json, details_json) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                request_id,
+                event,
+                recorded_at or _now(),
+                int(source_revision or 0),
+                str(origin or ""),
+                str(audit_entry_id or ""),
+                str(audit_role or ""),
+                str(finding_id or ""),
+                str(finding_key or ""),
+                hashlib.sha256(str(answer).encode("utf-8")).hexdigest() if answer else "",
+                int(applied_revision or 0),
+                int(verified_revision or 0),
+                str(verified_document_sha256 or ""),
+                str(verification_note or ""),
+                json.dumps(previous or {}, sort_keys=True, ensure_ascii=False),
+                json.dumps(details or {}, sort_keys=True, ensure_ascii=False),
+            ),
+        )
+
+    def record_provenance(
+        self,
+        *,
+        request_id: str = "",
+        event: str,
+        source_revision: int = 0,
+        origin: str = "",
+        audit_entry_id: str = "",
+        audit_role: str = "",
+        finding_id: str = "",
+        finding_key: str = "",
+        answer: str = "",
+        applied_revision: int = 0,
+        verified_revision: int = 0,
+        verified_document_sha256: str = "",
+        verification_note: str = "",
+        previous: dict | None = None,
+        details: dict | None = None,
+        recorded_at: str = "",
+    ) -> None:
+        """Append a provenance event publicly (for history-preserving provenance repair)."""
+        with self._lock:
+            self._insert_provenance(
+                request_id=request_id,
+                event=event,
+                source_revision=source_revision,
+                origin=origin,
+                audit_entry_id=audit_entry_id,
+                audit_role=audit_role,
+                finding_id=finding_id,
+                finding_key=finding_key,
+                answer=answer,
+                applied_revision=applied_revision,
+                verified_revision=verified_revision,
+                verified_document_sha256=verified_document_sha256,
+                verification_note=verification_note,
+                previous=previous,
+                details=details,
+                recorded_at=recorded_at,
+            )
+            self._db.commit()
+
+    def raw_row(self, request_id: str) -> dict | None:
+        """Return every persisted column of a request (including applied_revision)."""
+        with self._lock:
+            row = self._db.execute(
+                "SELECT * FROM clarification_requests WHERE request_id = ?", (request_id,)
+            ).fetchone()
+        return None if row is None else dict(row)
+
+    def provenance_rows(self, request_id: str | None = None) -> list[dict]:
+        """Return append-only provenance events, oldest first."""
+        with self._lock:
+            if request_id is None:
+                rows = self._db.execute(
+                    "SELECT * FROM clarification_provenance ORDER BY id"
+                ).fetchall()
+            else:
+                rows = self._db.execute(
+                    "SELECT * FROM clarification_provenance WHERE request_id = ? ORDER BY id",
+                    (request_id,),
+                ).fetchall()
+        return [dict(row) for row in rows]
 
     def list_requests(self, run_id: str) -> list[ClarificationRequest]:
         with self._lock:
@@ -183,6 +406,7 @@ class ClarificationStore:
         origin: str | None = None,
         source_revision: int | None = None,
         applied_revision: int | None = None,
+        answered_at: str | None = None,
     ) -> ClarificationRequest:
         """Store the customer's answer verbatim; an empty answer is refused, never invented.
 
@@ -223,7 +447,7 @@ class ClarificationStore:
                     ANSWERED if complete else PARTIAL,
                     text,
                     answered_by,
-                    _now(),
+                    answered_at or _now(),
                     new_source,
                     new_origin,
                     applied,

@@ -149,7 +149,21 @@ def test_databases_and_phase519_protected_documents_are_unchanged() -> None:
         pytest.skip("NOT RUN: local protected stores are not tracked in CI")
     baseline = _read(BASELINE)
     for relative, expected in baseline["db_sha256"].items():
+        if relative == "data/scenario_b_live/clarifications.db":
+            # Phase 5.20A OD-4 answered the two Revision 8 clarification requests and
+            # recorded their provenance.  This private clarification database is the only
+            # allowed change; its runs store and all other protected databases stay
+            # byte-identical.
+            continue
         assert _sha(ROOT / relative) == expected, relative
+    provenance = _read(DOCS / "phase5.20a-clarification-provenance.json")
+    assert provenance["ok"] is True
+    assert provenance["open_after"] == []
+    assert provenance["rows_before"] == 16
+    assert set(provenance["answered_requests"]) == {
+        "clar-44a952d9f2e239bf",
+        "clar-794216999d1297a9",
+    }
     protected = _read(PROTECTED)["historical_documents"]
     for relative, expected in protected.items():
         if relative == "docs/fin-509/phase5.12b-budget.json":

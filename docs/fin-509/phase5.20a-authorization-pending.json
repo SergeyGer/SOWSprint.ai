@@ -1,0 +1,136 @@
+{
+  "additional_audits_authorised": 0,
+  "additional_cap_usd": 3.0,
+  "approved_project_budget_usd": 24.0,
+  "audit_group_id": "audit-group-523da1b7d3364509",
+  "audit_plan": {
+    "audit_attempt": 9,
+    "audit_group_id": "audit-group-523da1b7d3364509",
+    "audit_id": "audit-ddd8cfa5cb179281",
+    "destinations": [
+      "jira",
+      "notion"
+    ],
+    "diagnostic_audit_ordinals": [
+      2,
+      3
+    ],
+    "diagnostic_audits": 2,
+    "plan_hash": "248a4e4c1f76",
+    "preassigned_before_any_paid_call": true,
+    "primary_audit_ordinal": 1,
+    "primary_audits": 1,
+    "roles_pre_assigned": [
+      {
+        "audit_ordinal": 1,
+        "role": "primary"
+      },
+      {
+        "audit_ordinal": 2,
+        "role": "diagnostic"
+      },
+      {
+        "audit_ordinal": 3,
+        "role": "diagnostic"
+      }
+    ],
+    "session_ids": {
+      "1": "phase520b-live-1",
+      "2": "phase520b-live-2",
+      "3": "phase520b-live-3"
+    },
+    "snapshot_digest": "523da1b7d3364509975fa8cd98d302d4a32f85cd9996a4f3663f84faef58a526",
+    "snapshot_version": 9
+  },
+  "authorisation_id": "SCENARIO-B-PHASE520B-REV9-THREE-CRITIC-AUDITS",
+  "authorisation_status": "PENDING_OWNER_AUTHORIZATION",
+  "authorised": false,
+  "authorised_by": null,
+  "authorization_record_is_an_authorization": false,
+  "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
+  "blueprint_version": "1.4.0",
+  "candidate_binding": {
+    "path": "docs/fin-509/phase5.20a-revision-9-candidate.json",
+    "sha256": "633e3be854e0e52b6ea8e65223dda2af5173a55d87cd5867a7272f00e6127562"
+  },
+  "cap_usd": 3.0,
+  "carry_over_assumptions": false,
+  "clarification_provenance_binding": {
+    "path": "docs/fin-509/phase5.20a-clarification-provenance.json",
+    "sha256": "1d2d9e6f729cc988f7f44fb10257aaa5ad74bb02a3bd6807228d8c27df7fbdc4"
+  },
+  "commercial_record": "5.20A-1",
+  "commercial_requirements_binding": {
+    "path": "docs/fin-509/scenario-b/commercial-terms-v5.20A-1.json",
+    "sha256": "302237339f74c94c00ebbad9af76e65fec50733f377c19fc801f3e15e9ad2217"
+  },
+  "config_binding": {
+    "path": "docs/fin-509/scenario-b/controlled-live-config-v1.8.0-pending.json",
+    "sha256": "939e223d9cc3a97d21f88c74a234edc2ff78c86633316d4b25f83508ae84812c"
+  },
+  "corrected_intermediate_document_sha256": "c64efa0b59f360b724bc4b8acaf1d2b1e926a024cf38a02c099369dcd5f71023",
+  "critic_calls_authorised": 0,
+  "diagnostic_audits": 2,
+  "document_sha256": "8de7fb5722441cc7e0d31fa7f7adebe3e5dc8d3ffa07b26e60a31347fe9e8868",
+  "dry_run_integrations": true,
+  "evidence_binding": {
+    "path": "docs/fin-509/phase5.20a-evidence.txt",
+    "sha256": "33b8645f6d92a2accfaa064281f4952a7d8370608189d9dfd30620af158b7951"
+  },
+  "external_calls": 0,
+  "external_read_calls": 0,
+  "external_writes": 0,
+  "fits_overall_budget": true,
+  "fits_phase_cap": true,
+  "full_regenerations_authorised": 0,
+  "generated_at_utc": "2026-12-29T16:00:00Z",
+  "human_approval": "not_automatic; a real Workspace decision is required",
+  "integration_calls_authorised": 0,
+  "legal_calls_authorised": 0,
+  "no_budget_increase": true,
+  "no_inherited_permissions": true,
+  "note": "Prepared pending record. This is not authorization: it grants zero paid calls. No new revision row, audit entry, approval, publication or external write is made.",
+  "overall_remaining_before_usd": 8.813033,
+  "owner_decision_record_binding": {
+    "path": "docs/fin-509/phase5.20a-owner-decisions.json",
+    "sha256": "49f6438e80271dc9b0dd7d4a9fe63782c4aca4ef98c17bee20affd47e8226d8f"
+  },
+  "owner_decision_required": true,
+  "owner_decisions_required": [
+    {
+      "decision": "Authorize or decline one primary and two diagnostic Critic audits on Revision 9.",
+      "detail": "Owner must independently verify the Revision 9 document SHA-256, the v1.8.0 config, the versioned commercial record 5.20A-1, semantic matrix, updated evidence and the USD 3.00 provisional cap. Until a separate record has status AUTHORIZED with this SHA and group, the live path is refused.",
+      "id": "OD-REV9-AUTHORIZATION",
+      "status": "PENDING"
+    }
+  ],
+  "parent_document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+  "parent_primary_audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+  "parent_snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+  "pending_owner_decision": true,
+  "phase": "5.20A",
+  "planned_critic_calls": 3,
+  "planned_live_phase": "5.20B",
+  "primary_audits": 1,
+  "prior_total_spent_usd": 15.186967,
+  "projected_worst_case_per_call_usd": 0.286583,
+  "projected_worst_case_total_usd": 0.859749,
+  "provisioning": "not_allowed",
+  "publication": "not_allowed",
+  "repair_cycles_authorised": 0,
+  "retries_authorised": 0,
+  "semantic_support_matrix_binding": {
+    "path": "docs/fin-509/scenario-b/semantic-support-matrix-v5.20A-1.json",
+    "sha256": "cbc5479138b757a371017a91be04c848b26e6fac1fa25a4cba533a87e0fdc5a0"
+  },
+  "spent_usd": 0.0,
+  "status": "PENDING_OWNER_AUTHORIZATION",
+  "status_summary": "PENDING_OWNER_AUTHORIZATION_UNSPENT",
+  "token_limit_increases_authorised": 0,
+  "unspent": true,
+  "v1_7_refusal_binding": {
+    "path": "docs/fin-509/phase5.20a-v1.7-refusal.json",
+    "sha256": "2d5a86146dab14122aa70d2754cb886968204337c762559f50cf1a0d5b83fdd6"
+  },
+  "v1_7_refusal_record": "docs/fin-509/phase5.20a-v1.7-refusal.json"
+}

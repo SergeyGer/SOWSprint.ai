@@ -8,6 +8,8 @@ confirmation stale. The ledger stores who confirmed what, when, and to which des
 from __future__ import annotations
 
 import sqlite3
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -66,6 +68,15 @@ def has_valid_session_proof(
     )
 
 
+class ProvisioningConfirmationConflictError(ValueError):
+    """A currently trusted confirmation exists and the requested confirmation differs.
+
+    Issue #451 (R-1): the caller must not receive success while leaving a different trusted row
+    authoritative.  The row is never overwritten; a trusted confirmation becomes replaceable only
+    after its session proof expires or its actor is no longer trusted.
+    """
+
+
 class ProvisioningLedger:
     def __init__(self, path: str | Path) -> None:
         self.path = Path(path)
@@ -113,6 +124,34 @@ class ProvisioningLedger:
     def _connect(self) -> sqlite3.Connection:
         return sqlite3.connect(self.path)
 
+    @contextmanager
+    def _write_transaction(self) -> Iterator[sqlite3.Connection]:
+        """One atomic read-check-write transaction; a failure rolls back archive and update."""
+        connection = sqlite3.connect(self.path, timeout=5.0, isolation_level=None)
+        connection.execute("PRAGMA busy_timeout = 5000")
+        try:
+            connection.execute("BEGIN IMMEDIATE")
+            yield connection
+            connection.execute("COMMIT")
+        except BaseException:
+            with suppress(sqlite3.Error):
+                connection.execute("ROLLBACK")
+            raise
+        finally:
+            connection.close()
+
+    @staticmethod
+    def _same_request(
+        existing: ProvisioningConfirmation, record: ProvisioningConfirmation
+    ) -> bool:
+        existing_destinations = {
+            str(item).strip() for item in existing.destinations if str(item).strip()
+        }
+        requested_destinations = {
+            str(item).strip() for item in record.destinations if str(item).strip()
+        }
+        return existing_destinations == requested_destinations
+
     def confirm(
         self,
         *,
@@ -125,14 +164,19 @@ class ProvisioningLedger:
         session_id: str = "",
         auth_source: str = "",
         session_proof: str = "",
+        existing_is_trusted: Callable[[ProvisioningConfirmation], bool] | None = None,
     ) -> ProvisioningConfirmation:
         """Record the explicit confirmation and return the authoritative row.
 
-        Issue #449 remediation (F-3): a legacy/raw row (or a row whose session proof is missing,
-        invalid or expired) can be superseded by a fresh session-bound confirmation.  A valid
-        session-bound row is never overwritten, and a raw/legacy call never overwrites anything, so
-        re-running an old script cannot weaken a trusted confirmation.  The superseded row is kept in
-        ``provisioning_confirmation_history`` as evidence.
+        Issue #449 remediation (F-3) plus Issue #451 (R-1): a legacy/raw row, or a row whose
+        session proof is missing/invalid/expired **or whose author no longer holds the trusted
+        role** (checked by ``existing_is_trusted`` when supplied), can be superseded by a fresh
+        session-bound confirmation.  A currently trusted session-bound row is never overwritten:
+        a request for the same destination set is idempotent, while different destinations raise
+        :class:`ProvisioningConfirmationConflictError` instead of reporting false success.  A
+        raw/legacy call never weakens a trusted row.  The superseded row is archived in
+        ``provisioning_confirmation_history`` in the same transaction as the update, so a failed
+        update cannot leave a partial archive behind.
         """
         reviewer = reviewer.strip()
         if not run_id or not revision:
@@ -154,7 +198,7 @@ class ProvisioningLedger:
             session_proof=(session_proof or "").strip(),
         )
         new_is_trusted = has_valid_session_proof(record)
-        with self._connect() as connection:
+        with self._write_transaction() as connection:
             existing = self._select_confirmation(connection, run_id, revision)
             if existing is None:
                 connection.execute(
@@ -163,39 +207,56 @@ class ProvisioningLedger:
                     "session_proof) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     self._values(record),
                 )
-            elif new_is_trusted and not has_valid_session_proof(existing):
-                # Explicit remediation: archive the legacy/untrusted row and let the fresh
-                # session-bound confirmation become the authoritative record.
-                connection.execute(
-                    "INSERT INTO provisioning_confirmation_history (run_id, revision, reviewer, "
-                    "destinations, created_at, auth_method, actor_role, session_id, auth_source, "
-                    "session_proof, archived_at, archived_reason) "
-                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                    (
-                        *self._values(existing),
-                        datetime.now(UTC).isoformat(),
-                        "superseded by a session-bound provisioning confirmation",
-                    ),
-                )
-                connection.execute(
-                    "UPDATE provisioning_confirmations SET reviewer = ?, destinations = ?, "
-                    "created_at = ?, auth_method = ?, actor_role = ?, session_id = ?, "
-                    "auth_source = ?, session_proof = ? WHERE run_id = ? AND revision = ?",
-                    (
-                        record.reviewer,
-                        ",".join(record.destinations),
-                        record.created_at,
-                        record.auth_method,
-                        record.actor_role,
-                        record.session_id,
-                        record.auth_source,
-                        record.session_proof,
-                        record.run_id,
-                        record.revision,
-                    ),
-                )
-            # Otherwise keep the existing row: a trusted confirmation is never replaced by a
-            # different write, and a raw/legacy call can never weaken one.
+            else:
+                if existing_is_trusted is not None:
+                    existing_trusted = bool(existing_is_trusted(existing))
+                else:
+                    existing_trusted = has_valid_session_proof(existing)
+                if new_is_trusted and not existing_trusted:
+                    # Explicit remediation: archive the legacy/untrusted row and let the fresh
+                    # session-bound confirmation become the authoritative record.
+                    connection.execute(
+                        "INSERT INTO provisioning_confirmation_history (run_id, revision, reviewer, "
+                        "destinations, created_at, auth_method, actor_role, session_id, auth_source, "
+                        "session_proof, archived_at, archived_reason) "
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        (
+                            *self._values(existing),
+                            datetime.now(UTC).isoformat(),
+                            "superseded by a session-bound provisioning confirmation",
+                        ),
+                    )
+                    connection.execute(
+                        "UPDATE provisioning_confirmations SET reviewer = ?, destinations = ?, "
+                        "created_at = ?, auth_method = ?, actor_role = ?, session_id = ?, "
+                        "auth_source = ?, session_proof = ? WHERE run_id = ? AND revision = ?",
+                        (
+                            record.reviewer,
+                            ",".join(record.destinations),
+                            record.created_at,
+                            record.auth_method,
+                            record.actor_role,
+                            record.session_id,
+                            record.auth_source,
+                            record.session_proof,
+                            record.run_id,
+                            record.revision,
+                        ),
+                    )
+                elif new_is_trusted and existing_trusted and not self._same_request(
+                    existing, record
+                ):
+                    raise ProvisioningConfirmationConflictError(
+                        "a trusted provisioning confirmation already exists for this run/revision "
+                        f"(by {existing.reviewer!r} for "
+                        f"{', '.join(existing.destinations) or 'no destinations'}); the requested "
+                        f"destinations ({', '.join(record.destinations) or 'none'}) were not "
+                        "recorded. A trusted confirmation is never overwritten; it becomes "
+                        "replaceable only once its session proof expires or its author is no "
+                        "longer trusted."
+                    )
+                # Otherwise keep the existing row: a trusted confirmation is never replaced by a
+                # different write, and a raw/legacy call can never weaken one.
         return self.latest(run_id, revision) or record
 
     @staticmethod

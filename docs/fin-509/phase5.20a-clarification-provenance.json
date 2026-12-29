@@ -1,0 +1,158 @@
+{
+  "answered_requests": {
+    "clar-44a952d9f2e239bf": {
+      "answer_exact_od2": true,
+      "answer_sha256": "7fa9a1e1ceaafc1b4d6bc816d7f627d993222c0669d0ba21a43771fd7cb35155",
+      "answered_at": "2026-12-29T16:00:00.000000Z",
+      "answered_by": "SYNTHETIC OWNER DECISION OD-2 — PHASE 5.20A — NOT A REAL PERSON OR APPROVAL",
+      "applied_revision": 9,
+      "audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+      "audit_ordinal": 1,
+      "audit_role": "primary",
+      "created_at_unchanged": true,
+      "finding_id": "REV8-FINDING-01",
+      "finding_key": "4, 15 and Schedule 2 :: The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing.",
+      "location": "4, 15 and Schedule 2",
+      "origin_after": "Revision 8, primary audit 0022-audit-f2d51a2ab527fc2d, finding REV8-FINDING-01 (consolidated payment-trigger / termination-reconciliation finding); OD-2 applied in Revision 9",
+      "origin_before": "",
+      "provenance_event_ids": [
+        1
+      ],
+      "question_unchanged": true,
+      "request_id": "clar-44a952d9f2e239bf",
+      "run_id": "run-scenario-b-live-001",
+      "source_revision_after": 8,
+      "source_revision_before": 0,
+      "status_after": "answered",
+      "status_before": "open",
+      "verification": {
+        "note": "Verified Revision 9 surfaces: Clause 4.1/4.3/4.4, Clause 15.3–15.6, termination field, Schedule 2 payment_terms/payment_trigger_rule/termination_reconciliation and the updated evidence block carry the OD-2 rule; both absolute six-trigger prohibition formulations are absent.",
+        "verified_document_sha256": "8de7fb5722441cc7e0d31fa7f7adebe3e5dc8d3ffa07b26e60a31347fe9e8868",
+        "verified_evidence_sha256": "33b8645f6d92a2accfaa064281f4952a7d8370608189d9dfd30620af158b7951",
+        "verified_revision": 9
+      }
+    },
+    "clar-794216999d1297a9": {
+      "answer_exact_od2": true,
+      "answer_sha256": "7fa9a1e1ceaafc1b4d6bc816d7f627d993222c0669d0ba21a43771fd7cb35155",
+      "answered_at": "2026-12-29T16:00:00.000000Z",
+      "answered_by": "SYNTHETIC OWNER DECISION OD-2 — PHASE 5.20A — NOT A REAL PERSON OR APPROVAL",
+      "applied_revision": 9,
+      "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+      "audit_ordinal": 2,
+      "audit_role": "diagnostic",
+      "created_at_unchanged": true,
+      "finding_id": "REV8-FINDING-01",
+      "finding_key": "4, 15, Schedule 2 :: The payment rule says only the six scheduled triggers release payment, but termination reconciliation permits an invoice for accepted story points in a milestone that has not reached its scheduled acceptance trigger. A party could dispute whether that termination invoice is payable.",
+      "location": "4, 15, Schedule 2",
+      "origin_after": "Revision 8, diagnostic audit 0024-audit-f2d51a2ab527fc2d, finding REV8-FINDING-01 (consolidated payment-trigger / termination-reconciliation finding); OD-2 applied in Revision 9",
+      "origin_before": "",
+      "provenance_event_ids": [
+        2
+      ],
+      "question_unchanged": true,
+      "request_id": "clar-794216999d1297a9",
+      "run_id": "run-scenario-b-live-001",
+      "source_revision_after": 8,
+      "source_revision_before": 0,
+      "status_after": "answered",
+      "status_before": "open",
+      "verification": {
+        "note": "Verified Revision 9 surfaces: Clause 4.1/4.3/4.4, Clause 15.3–15.6, termination field, Schedule 2 payment_terms/payment_trigger_rule/termination_reconciliation and the updated evidence block carry the OD-2 rule; both absolute six-trigger prohibition formulations are absent.",
+        "verified_document_sha256": "8de7fb5722441cc7e0d31fa7f7adebe3e5dc8d3ffa07b26e60a31347fe9e8868",
+        "verified_evidence_sha256": "33b8645f6d92a2accfaa064281f4952a7d8370608189d9dfd30620af158b7951",
+        "verified_revision": 9
+      }
+    }
+  },
+  "candidate_document_sha256": "8de7fb5722441cc7e0d31fa7f7adebe3e5dc8d3ffa07b26e60a31347fe9e8868",
+  "clarification_db": "data/scenario_b_live/clarifications.db",
+  "evidence_sha256": "33b8645f6d92a2accfaa064281f4952a7d8370608189d9dfd30620af158b7951",
+  "generated_at_utc": "2026-12-29T16:00:00Z",
+  "history_preservation": {
+    "all_other_rows_unchanged": true,
+    "created_at_unchanged": true,
+    "original_open_rows": {
+      "clar-44a952d9f2e239bf": {
+        "answer": "",
+        "answered_at": "",
+        "answered_by": "",
+        "applied_revision": 0,
+        "created_at": "2026-12-28T08:44:55.303202Z",
+        "origin": "",
+        "question": "The contract cannot state the commercial or organisational terms at 4, 15 and Schedule 2 without customer input. Please provide the missing data the audit asks for: The rule that only the six scheduled triggers release payment conflicts with the termination entitlement to invoice the pro-rata value of an unfinished milestone and eligible third-party costs. For example, the Customer could argue that no P3 payment is due after termination because M2 was not accepted, even though some M2 story points were accepted in writing.",
+        "source_revision": 0,
+        "status": "open"
+      },
+      "clar-794216999d1297a9": {
+        "answer": "",
+        "answered_at": "",
+        "answered_by": "",
+        "applied_revision": 0,
+        "created_at": "2026-12-28T08:49:17.591565Z",
+        "origin": "",
+        "question": "The contract cannot state the commercial or organisational terms at 4, 15, Schedule 2 without customer input. Please provide the missing data the audit asks for: The payment rule says only the six scheduled triggers release payment, but termination reconciliation permits an invoice for accepted story points in a milestone that has not reached its scheduled acceptance trigger. A party could dispute whether that termination invoice is payable.",
+        "source_revision": 0,
+        "status": "open"
+      }
+    },
+    "original_values_recorded_in_provenance_table": true,
+    "question_unchanged": true
+  },
+  "no_audit_trail_entries": true,
+  "no_customer_contact": true,
+  "no_external_writes": true,
+  "no_paid_calls": true,
+  "od3_separate_record": {
+    "answer_exact_od3": true,
+    "answer_sha256": "334edaa6e3b5e65c74fc7a7effa67d54808a0ac106f6fe83193b2049b1d76eba",
+    "applied_revision": 9,
+    "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+    "audit_ordinal": 2,
+    "audit_role": "diagnostic",
+    "decision_id": "OD-3",
+    "event_ids": [
+      3
+    ],
+    "finding_id": "REV8-FINDING-02",
+    "proof": "provenance event owner_decision_recorded with finding REV8-FINDING-02",
+    "source_revision": 8,
+    "verified_document_sha256": "8de7fb5722441cc7e0d31fa7f7adebe3e5dc8d3ffa07b26e60a31347fe9e8868",
+    "verified_revision": 9
+  },
+  "ok": true,
+  "open_after": [],
+  "open_before": [
+    "clar-44a952d9f2e239bf",
+    "clar-794216999d1297a9"
+  ],
+  "owner_decision": "OD-4",
+  "phase": "5.20A",
+  "rows_before": 16,
+  "run_id": "run-scenario-b-live-001",
+  "verification": {
+    "b28": {
+      "clause_7_revision_5": true
+    },
+    "document_check_errors": [],
+    "document_check_ok": true,
+    "od2": {
+      "clause_15": true,
+      "clause_4": true,
+      "evidence": true,
+      "no_absolute_trigger_prohibition": true,
+      "schedule_2_payment_terms": true,
+      "schedule_2_payment_trigger_rule": true,
+      "schedule_2_termination_reconciliation": true,
+      "termination": true
+    },
+    "od3": {
+      "clause_15_1": true,
+      "compliance_notes": true,
+      "evidence": true,
+      "no_old_cure_wording": true,
+      "termination": true
+    },
+    "ok": true
+  }
+}
