@@ -1,0 +1,57 @@
+{
+  "allowed_additional_now_usd": 0.0,
+  "approved_budget_usd": 24.0,
+  "carry_over_assumptions": false,
+  "generated_at_utc": "2026-12-29T16:00:00Z",
+  "ledger": {
+    "approved_budget_usd": 24.0,
+    "attempts_count": 14,
+    "new_records_appended": 0,
+    "note": "The append-only Phase 5.19 budget ledger was not modified in Phase 5.20A. The v1.7 refusal and v1.8 pending allocation are separate artifacts, so the historical 14 attempts and 2 phase authorisations remain byte-identical.",
+    "path": "docs/fin-509/phase5.12b-budget.json",
+    "phase_authorisations_count": 2,
+    "sha256": "d57cde9235d389e94e6eebddb78cad9e1a4dbd8c8edfb9f7d66b9308ee1a330c",
+    "total_approved_remaining_usd": 8.813033,
+    "total_approved_spent_usd": 15.186967,
+    "unchanged": true
+  },
+  "no_budget_increase": true,
+  "note": "No paid call was made. The USD 3.00 cap is a provisional Phase 5.20B allocation from the existing USD 8.813033 remaining and is not authorized or spent.",
+  "phase": "5.20A",
+  "phase_5_20a": {
+    "audit_trail_entries_added": 0,
+    "audits": 0,
+    "external_writes": 0,
+    "live_revision_rows_added": 0,
+    "paid_calls": 0,
+    "spent_usd": 0.0
+  },
+  "phase_5_20b_provisional": {
+    "audit_group_id": "audit-group-523da1b7d3364509",
+    "authorisation_id": "SCENARIO-B-PHASE520B-REV9-THREE-CRITIC-AUDITS",
+    "authorised": false,
+    "critic_calls_authorised": 0,
+    "document_sha256": "8de7fb5722441cc7e0d31fa7f7adebe3e5dc8d3ffa07b26e60a31347fe9e8868",
+    "fits_overall_budget": true,
+    "fits_phase_cap": true,
+    "planned_critic_calls": 3,
+    "projected_worst_case_per_call_usd": 0.286583,
+    "projected_worst_case_total_usd": 0.859749,
+    "provisional_cap_usd": 3.0,
+    "spent_usd": 0.0,
+    "status": "PENDING_OWNER_AUTHORIZATION_UNSPENT"
+  },
+  "remaining_verified_arithmetic": 8.813033,
+  "status": "NO_SPEND_TOTALS_UNCHANGED",
+  "total_approved_remaining_usd": 8.813033,
+  "total_approved_spent_usd": 15.186967,
+  "v1_7_corrected_revision_8_refusal": {
+    "audit_group_id": "audit-group-106519d226d4b31c",
+    "calls_made": 0,
+    "critic_calls_authorised": 0,
+    "document_sha256": "c64efa0b59f360b724bc4b8acaf1d2b1e926a024cf38a02c099369dcd5f71023",
+    "refusal_record": "docs/fin-509/phase5.20a-v1.7-refusal.json",
+    "spent_usd": 0.0,
+    "status": "OWNER_DECLINED"
+  }
+}

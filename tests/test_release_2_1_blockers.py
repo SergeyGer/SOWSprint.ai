@@ -93,8 +93,14 @@ def _plan() -> ToolCallPlan:
 
 @pytest.fixture(autouse=True)
 def _confirmed_provisioning(tmp_path, monkeypatch):
-    """Live writes in these tests carry the explicit provisioning confirmation for run-1/snap-1 (#298)."""
+    """Live writes in these tests carry the explicit provisioning confirmation for run-1/snap-1 (#298).
+
+    Issue #451 (R-2) retired the non-Workspace raw-confirmation path by default.  These historical
+    Scenario A compatibility tests exercise that path deliberately, so they opt in explicitly here;
+    production never allows the switch (see ``LEGACY_RAW_PROVISIONING_ENV``).
+    """
     monkeypatch.setenv("SOWSPRINT_PROVISIONING_DB", str(tmp_path / "provisioning.db"))
+    monkeypatch.setenv("SOWSPRINT_ENABLE_LEGACY_RAW_PROVISIONING_CONFIRMATION", "1")
     from sowsprint.provisioning import ProvisioningLedger
 
     ProvisioningLedger(tmp_path / "provisioning.db").confirm(

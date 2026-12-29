@@ -12,8 +12,8 @@ from dataclasses import dataclass
 
 from ..provisioning import (
     ProvisioningConfirmation,
+    ProvisioningConfirmationConflictError,
     ProvisioningLedger,
-    has_valid_session_proof,
 )
 from ..review.clarification_workflow import ClarificationRequest, ClarificationStore
 from .audit_binding import (
@@ -353,6 +353,80 @@ class WorkspaceService:
         if decision.decision != "approve":
             return False
         return not self._approval_is_trusted(decision)
+
+    def confirmation_is_trusted(
+        self, confirmation: ProvisioningConfirmation | None
+    ) -> bool:
+        """Whether a provisioning confirmation authorises real publication under the current store.
+
+        Issue #451 (R-1): mirrors the publication checks, including the *current* trusted account
+        and Provisioning Authorizer role, not merely the cryptographic validity of the proof.  A
+        confirmation whose author lost the role is therefore replaceable by a fresh session-bound
+        confirmation.  Synthetic fixtures keep their historical local semantics (never real
+        authority).
+        """
+        if confirmation is None:
+            return False
+        if self._synthetic_contour():
+            return True
+        if (confirmation.auth_method or "").strip() != "session" or not (
+            confirmation.session_id or ""
+        ).strip():
+            return False
+        if not verify_session_proof(
+            confirmation.session_proof,
+            action="confirm_provisioning",
+            run_id=confirmation.run_id,
+            snapshot_digest=confirmation.revision,
+            actor_id=confirmation.reviewer,
+            actor_role=confirmation.actor_role,
+            session_id=confirmation.session_id,
+            auth_source=confirmation.auth_source,
+            destinations=confirmation.destinations,
+        ):
+            return False
+        trusted_roles_text = self.auth_context().roles_for(confirmation.reviewer)
+        if trusted_roles_text is None:
+            return False
+        trusted_roles = parse_workspace_roles(trusted_roles_text)
+        claimed_roles = parse_workspace_roles(confirmation.actor_role)
+        if claimed_roles - trusted_roles:
+            return False
+        return WorkspaceRole.PROVISIONING_AUTHORIZER in trusted_roles
+
+    def decision_remediation_reason(self, case: WorkspaceCase) -> str:
+        """Explain why a recorded approval cannot authorise publication, or return ``""``.
+
+        Issue #451 UI path: a legacy/expired/no-longer-trusted approval is replaceable by a fresh
+        session-bound decision through the service.  The Streamlit screen uses this to surface the
+        remediation instead of silently returning early.  A rejection is not replaceable here; a
+        new revision is required.
+        """
+        decision = case.decision
+        if decision is None or case.synthetic or not decision.is_approval:
+            return ""
+        if self._approval_is_trusted(decision):
+            return ""
+        return (
+            "The recorded approval for this revision cannot authorise publication: it is a legacy "
+            "row without a server-verified session proof, its session has expired, or its "
+            "actor/role is no longer trusted. Record a new session-bound approval to supersede it; "
+            "the old row remains in the audit history."
+        )
+
+    def provisioning_remediation_reason(self, case: WorkspaceCase) -> str:
+        """Explain why a recorded provisioning confirmation is not authoritative, or return ``""``."""
+        confirmation = case.provisioning_confirmation
+        if confirmation is None or case.synthetic:
+            return ""
+        if self.confirmation_is_trusted(confirmation):
+            return ""
+        return (
+            "The recorded provisioning confirmation cannot authorise publication: it is a legacy "
+            "row without a server-verified session proof, its session has expired, or its confirmer "
+            "no longer holds the trusted Provisioning Authorizer role. Record a new session-bound "
+            "confirmation to supersede it; the old row is preserved in the confirmation history."
+        )
 
     # -- read ---------------------------------------------------------------------------
     def runs(self) -> tuple[RunSummary, ...]:
@@ -818,30 +892,48 @@ class WorkspaceService:
         cleaned = tuple(dict.fromkeys(str(item).strip() for item in destinations if str(item).strip()))
         if not cleaned:
             raise WorkspaceDecisionError("A provisioning confirmation needs at least one destination.")
-        confirmation = ProvisioningLedger(self.config.provisioning_db).confirm(
-            run_id=run_id,
-            revision=case.snapshot_digest,
-            reviewer=actor,
-            destinations=cleaned,
-            auth_method=authorized.auth_method,
-            actor_role=authorized.role,
-            session_id=authorized.session_id,
-            auth_source=authorized.auth_source,
-            session_proof=self._session_action_proof(
-                authorized,
-                action="confirm_provisioning",
+        ledger = ProvisioningLedger(self.config.provisioning_db)
+        try:
+            confirmation = ledger.confirm(
                 run_id=run_id,
-                revision_number=None,
-                snapshot_digest=case.snapshot_digest,
+                revision=case.snapshot_digest,
+                reviewer=actor,
                 destinations=cleaned,
-            ),
-        )
-        if authorized.auth_method == "session" and not has_valid_session_proof(confirmation):
-            # F-3: never report success while an old untrusted row remains authoritative.
-            raise WorkspaceDecisionError(
-                "The provisioning confirmation could not be recorded as a trusted session-bound "
-                "record; an older legacy row is still present. No provisioning was authorised."
+                auth_method=authorized.auth_method,
+                actor_role=authorized.role,
+                session_id=authorized.session_id,
+                auth_source=authorized.auth_source,
+                session_proof=self._session_action_proof(
+                    authorized,
+                    action="confirm_provisioning",
+                    run_id=run_id,
+                    revision_number=None,
+                    snapshot_digest=case.snapshot_digest,
+                    destinations=cleaned,
+                ),
+                # R-1: the ledger must know whether a cryptographically valid old row is still
+                # trusted under the *current* account store before deciding it cannot be replaced.
+                existing_is_trusted=self.confirmation_is_trusted,
             )
+        except ProvisioningConfirmationConflictError as exc:
+            raise WorkspaceDecisionError(str(exc)) from exc
+        if authorized.auth_method == "session":
+            # F-3/R-1: never report success while the authoritative row is untrusted or records a
+            # different destination set than the one requested.
+            if not self.confirmation_is_trusted(confirmation):
+                raise WorkspaceDecisionError(
+                    "The provisioning confirmation could not be recorded as a trusted session-bound "
+                    "record; an older legacy or no-longer-trusted row is still present. No "
+                    "provisioning was authorised."
+                )
+            recorded_destinations = {
+                str(item).strip() for item in confirmation.destinations if str(item).strip()
+            }
+            if recorded_destinations != set(cleaned):
+                raise WorkspaceDecisionError(
+                    "The requested provisioning destinations were not recorded as the authoritative "
+                    "confirmation. No provisioning was authorised."
+                )
         updated = self.case(run_id)
         if updated is None:  # pragma: no cover
             raise WorkspaceDecisionError("the revision disappeared after the confirmation")

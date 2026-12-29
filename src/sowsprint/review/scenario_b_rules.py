@@ -18,7 +18,9 @@ import itertools
 import json
 import re
 from collections.abc import Iterable
+from datetime import date, datetime, time, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
 
 SCENARIO_B_RULES_VERSION = "5.18A-1"
 COMMERCIAL_RECORD_VERSION = "5.18A-1"
@@ -30,6 +32,7 @@ SUPPORTED_COMMERCIAL_RECORD_VERSIONS = (
     "5.16A-1",
     "5.17A-1",
     "5.18A-1",
+    "5.20A-1",
 )
 
 # Owner-decision values (synthetic demo only).  They are intentionally fixed here so that a
@@ -368,7 +371,7 @@ def owner_decisions_5_15(commercial: dict[str, Any]) -> bool:
     owner = commercial.get("owner_decisions") or {}
     return bool(
         str(commercial.get("commercial_record_version") or "")
-        in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1"}
+        in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1", "5.20A-1"}
         or str(owner.get("record_version") or "")
         in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1"}
         or commercial.get("hypercare_acceptance_demonstration")
@@ -385,7 +388,7 @@ def owner_decisions_5_16(commercial: dict[str, Any]) -> bool:
     decisions = list(owner.get("decision_ids") or [])
     return bool(
         str(commercial.get("commercial_record_version") or "")
-        in {"5.16A-1", "5.17A-1", "5.18A-1"}
+        in {"5.16A-1", "5.17A-1", "5.18A-1", "5.20A-1"}
         and str(owner.get("record_version") or "")
         in {"5.16A-1", "5.17A-1", "5.18A-1"}
         and decisions
@@ -402,7 +405,8 @@ def owner_decisions_5_17(commercial: dict[str, Any]) -> bool:
     owner = commercial.get("owner_decisions") or {}
     decisions = list(owner.get("decision_ids") or [])
     return bool(
-        str(commercial.get("commercial_record_version") or "") in {"5.17A-1", "5.18A-1"}
+        str(commercial.get("commercial_record_version") or "")
+        in {"5.17A-1", "5.18A-1", "5.20A-1"}
         and str(owner.get("record_version") or "") in {"5.17A-1", "5.18A-1"}
         and decisions
         and {"B19", "B20", "B21", "B22", "B23", "B24", "B25"}.issubset(set(decisions))
@@ -414,10 +418,16 @@ def owner_decisions_5_18(commercial: dict[str, Any]) -> bool:
     owner = commercial.get("owner_decisions") or {}
     decisions = list(owner.get("decision_ids") or [])
     return bool(
-        str(commercial.get("commercial_record_version") or "") == "5.18A-1"
+        str(commercial.get("commercial_record_version") or "")
+        in {"5.18A-1", "5.20A-1"}
         and str(owner.get("record_version") or "") == "5.18A-1"
         and {"CF-01", "CF-02"}.issubset(set(decisions))
     )
+
+
+def owner_decisions_5_20a(commercial: dict[str, Any]) -> bool:
+    """True when the record is the Phase 5.20A Revision 9 commercial version."""
+    return str(commercial.get("commercial_record_version") or "") == "5.20A-1"
 
 
 # --------------------------------------------------------------------------------------
@@ -761,7 +771,9 @@ def _validate_b19_b25_commercial_record(commercial: dict[str, Any]) -> list[str]
         errors.append("B21 must use the corresponding local time on the next Business Day for restoration")
 
     traceability = commercial.get("revision_traceability") or {}
-    if owner_decisions_5_18(commercial):
+    if owner_decisions_5_20a(commercial):
+        expected_index, expected_number, expected_label = 8, 9, "Revision 9"
+    elif owner_decisions_5_18(commercial):
         expected_index, expected_number, expected_label = 7, 8, "Revision 8"
     else:
         expected_index, expected_number, expected_label = 6, 7, "Revision 7"
@@ -4147,7 +4159,9 @@ def _b22_revision_traceability_findings(
     number = document.get("revision_number")
     label = str(document.get("revision_label") or "")
     internal = document.get("revision")
-    if owner_decisions_5_18(commercial):
+    if owner_decisions_5_20a(commercial):
+        expected_index, expected_number, expected_label = 8, 9, "Revision 9"
+    elif owner_decisions_5_18(commercial):
         expected_index, expected_number, expected_label = 7, 8, "Revision 8"
     else:
         expected_index, expected_number, expected_label = 6, 7, "Revision 7"
@@ -4170,7 +4184,12 @@ def _b22_revision_traceability_findings(
             )
         )
     clause7 = _flat(_clause_texts(document).get("7", ""))
-    if B22_OWNER_DECISION_HISTORY not in clause7:
+    expected_history = (
+        B22_OWNER_DECISION_HISTORY.replace("Revision 4", "Revision 5")
+        if owner_decisions_5_20a(commercial)
+        else B22_OWNER_DECISION_HISTORY
+    )
+    if expected_history not in clause7:
         findings.append(
             _check_finding(
                 "7",
@@ -4187,8 +4206,25 @@ def _b22_revision_traceability_findings(
                 "Append the CF-01/CF-02 decision-application history.",
             )
         )
+    if owner_decisions_5_20a(commercial):
+        for required in (
+            "B28 is separately recorded",
+            "OD-2 and OD-3 are recorded in the Phase 5.20A owner-decision record and first applied in Revision 9",
+        ):
+            if required not in clause7:
+                findings.append(
+                    _check_finding(
+                        "7",
+                        "Clause 7 does not record the Revision 9 B28/OD-2/OD-3 decisions.",
+                        "Append the Phase 5.20A decision-application history.",
+                    )
+                )
     if evidence_text is not None:
-        required_label = "Revision 8" if owner_decisions_5_18(commercial) else "Revision 7"
+        required_label = (
+            "Revision 9"
+            if owner_decisions_5_20a(commercial)
+            else ("Revision 8" if owner_decisions_5_18(commercial) else "Revision 7")
+        )
         if required_label not in evidence_text or "persist" not in evidence_text:
             findings.append(
                 _check_finding(
@@ -5142,6 +5178,215 @@ def consistency_findings(
 # --------------------------------------------------------------------------------------
 
 
+BERLIN_TIMEZONE = ZoneInfo("Europe/Berlin")
+
+
+def _berlin_datetime(value: Any) -> datetime:
+    """Parse a date/datetime as a Europe/Berlin calendar timestamp.
+
+    A date-only value is interpreted as local midnight; an aware timestamp is converted to
+    Europe/Berlin before its calendar date is used.  This keeps the cure-period arithmetic
+    on the Berlin calendar across DST changes.
+    """
+    if isinstance(value, datetime):
+        parsed = value
+    else:
+        text = str(value).strip()
+        try:
+            parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        except ValueError:
+            parsed_date = date.fromisoformat(text)
+            parsed = datetime.combine(parsed_date, time.min)
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=BERLIN_TIMEZONE)
+    return parsed.astimezone(BERLIN_TIMEZONE)
+
+
+def cure_period_schedule(
+    receipt_at: Any,
+    *,
+    receipt_documented: bool = True,
+    send_at: Any = None,
+) -> dict[str, Any]:
+    """Return the deterministic Clause 15.1 (OD-3) 30-calendar-day cure schedule.
+
+    The period starts on the calendar day following documented receipt, excludes the day
+    of receipt, and expires at 00:00 Europe/Berlin on the day immediately following day 30.
+    Calendar days, weekends and DST changes do not move the deadline.  ``send_at`` is
+    accepted only to make explicit that the send day is not the trigger; it never starts
+    the period.
+    """
+    if not receipt_documented or receipt_at in (None, ""):
+        return {
+            "started": False,
+            "reason": "no documented receipt; the cure period has not started",
+            "receipt_at": None,
+            "send_at": str(send_at) if send_at not in (None, "") else None,
+            "cure_start_date": None,
+            "day_30_date": None,
+            "expiry_at": None,
+            "expiry_utc": None,
+            "calendar_days": 30,
+            "expiry_timezone": "Europe/Berlin",
+            "weekend_or_holiday_adjustment": False,
+            "dst_adjustment": "none; expiry is local 00:00 on the day after day 30",
+        }
+    receipt = _berlin_datetime(receipt_at)
+    cure_start_date = receipt.date() + timedelta(days=1)
+    day_30_date = cure_start_date + timedelta(days=29)
+    expiry_date = day_30_date + timedelta(days=1)
+    expiry_at = datetime.combine(expiry_date, time.min, tzinfo=BERLIN_TIMEZONE)
+    return {
+        "started": True,
+        "reason": "cure period starts on the calendar day following documented receipt",
+        "receipt_at": receipt.isoformat(),
+        "send_at": str(send_at) if send_at not in (None, "") else None,
+        "receipt_day_excluded": True,
+        "cure_start_date": cure_start_date.isoformat(),
+        "day_30_date": day_30_date.isoformat(),
+        "expiry_at": expiry_at.isoformat(),
+        "expiry_utc": expiry_at.astimezone(ZoneInfo("UTC")).isoformat(),
+        "calendar_days": 30,
+        "expiry_timezone": "Europe/Berlin",
+        "weekend_or_holiday_adjustment": False,
+        "dst_adjustment": "none; expiry is local 00:00 on the day after day 30",
+        "automatic_termination_on_expiry": False,
+        "separate_written_termination_notice_required": True,
+    }
+
+
+def cure_termination_eligibility(
+    receipt_at: Any,
+    *,
+    receipt_documented: bool = True,
+    send_at: Any = None,
+    cured_at: Any = None,
+    termination_notice_at: Any = None,
+) -> dict[str, Any]:
+    """Return whether a separate material-breach termination notice may follow the cure.
+
+    The breach must remain uncured at expiry and the non-breaching party must issue a
+    separate written notice.  Expiry alone never terminates the SOW.  A cure before expiry,
+    or no documented receipt, prevents termination.
+    """
+    schedule = cure_period_schedule(
+        receipt_at, receipt_documented=receipt_documented, send_at=send_at
+    )
+    if not schedule["started"]:
+        return {
+            **schedule,
+            "termination_allowed": False,
+            "breach_uncured_at_expiry": False,
+            "timely_cure": False,
+            "reason": schedule["reason"],
+            "automatic_termination": False,
+            "separate_written_notice_required": True,
+        }
+    expiry_at = _berlin_datetime(schedule["expiry_at"])
+    cure_at = _berlin_datetime(cured_at) if cured_at not in (None, "") else None
+    timely_cure = bool(cure_at is not None and cure_at < expiry_at)
+    uncured = not timely_cure
+    notice_at = (
+        _berlin_datetime(termination_notice_at)
+        if termination_notice_at not in (None, "")
+        else None
+    )
+    if timely_cure:
+        allowed = False
+        reason = "the breach was cured before the cure period expired"
+    elif notice_at is None:
+        allowed = False
+        reason = "separate written termination notice required; expiry alone does not terminate"
+    elif notice_at < expiry_at:
+        allowed = False
+        reason = "termination notice was issued before the cure period expired"
+    else:
+        allowed = True
+        reason = (
+            "the breach remained uncured at expiry and a separate written termination "
+            "notice was issued at or after expiry"
+        )
+    return {
+        **schedule,
+        "termination_allowed": allowed,
+        "breach_uncured_at_expiry": uncured,
+        "timely_cure": timely_cure,
+        "reason": reason,
+        "automatic_termination": False,
+        "separate_written_notice_required": True,
+        "cured_at": cure_at.isoformat() if cure_at is not None else None,
+        "termination_notice_at": (
+            notice_at.isoformat() if notice_at is not None else None
+        ),
+    }
+
+
+def validate_final_acceptance_state(
+    fully_accepted_milestones: Iterable[str],
+    *,
+    final_acceptance: bool,
+    acceptance_pack_transfer_conditions_met: bool,
+) -> None:
+    """Fail closed when Final Acceptance / pack-transfer claims omit accepted M4.
+
+    B19 makes M4 acceptance and complete Final Acceptance Pack delivery mandatory
+    prerequisites for P6.  A caller that supplies ``final_acceptance=True`` or
+    ``acceptance_pack_transfer_conditions_met=True`` while M4 is not in the fully accepted
+    milestone set is internally contradictory.  The reconciliation helper is the primary
+    mandatory validation layer: it rejects such input before computing any monetary result,
+    so P6 can never be earned without accepted M4.  Callers remain responsible for the
+    earlier workflow state that produces Final Acceptance in the first place; this gate is
+    the last deterministic line of defence and does not itself create acceptance.
+    """
+    accepted = {str(item) for item in fully_accepted_milestones}
+    if (final_acceptance or acceptance_pack_transfer_conditions_met) and "M4" not in accepted:
+        raise ValueError(
+            "contradictory Final Acceptance state: final_acceptance or "
+            "acceptance_pack_transfer_conditions_met is true but M4 is not a fully "
+            "accepted milestone; P6 cannot be earned without accepted M4"
+        )
+
+
+def p6_eligibility(
+    commercial: dict[str, Any],
+    *,
+    fully_accepted_milestones: Iterable[str],
+    final_acceptance: bool,
+    acceptance_pack_transfer_conditions_met: bool,
+) -> dict[str, Any]:
+    """Return P6 eligibility after enforcing the B19 M4 prerequisite.
+
+    This is the public eligibility/commercial gate: both the legacy reconciliation helper
+    and any later billing/workspace caller can use it, and an inconsistent state raises
+    ``ValueError`` instead of producing a P6 amount.  No model, network or database call is
+    made.
+    """
+    accepted = [str(item) for item in fully_accepted_milestones]
+    validate_final_acceptance_state(
+        accepted,
+        final_acceptance=final_acceptance,
+        acceptance_pack_transfer_conditions_met=acceptance_pack_transfer_conditions_met,
+    )
+    amount = float(
+        next(
+            payment["amount_usd"]
+            for payment in commercial["payments"]
+            if payment.get("id") == "PAY-B-6"
+        )
+    )
+    eligible = bool(final_acceptance and acceptance_pack_transfer_conditions_met)
+    return {
+        "eligible": eligible,
+        "amount_usd": amount if eligible else 0.0,
+        "requires_m4_accepted": True,
+        "m4_accepted": "M4" in accepted,
+        "final_acceptance": bool(final_acceptance),
+        "acceptance_pack_transfer_conditions_met": bool(
+            acceptance_pack_transfer_conditions_met
+        ),
+    }
+
+
 def termination_reconciliation(
     commercial: dict[str, Any],
     *,
@@ -5161,7 +5406,8 @@ def termination_reconciliation(
     """Apply the agreed B8 earned/reconciliation arithmetic.
 
     All amounts are tracked separately as earned, invoiced, credited, paid and refunded.  The
-    result is deterministic and makes no model or network call.
+    result is deterministic and makes no model or network call.  Contradictory Final
+    Acceptance inputs are rejected before any monetary result is computed (B19 P6/M4).
     """
     termination = commercial["termination_reconciliation"]
     max_earned = float(termination["maximum_aggregate_earned_usd"])
@@ -5178,6 +5424,11 @@ def termination_reconciliation(
             raise ValueError(f"unknown milestone {milestone!r}")
     if inflight_milestone and inflight_milestone not in milestone_fees:
         raise ValueError(f"unknown milestone {inflight_milestone!r}")
+    validate_final_acceptance_state(
+        accepted,
+        final_acceptance=final_acceptance,
+        acceptance_pack_transfer_conditions_met=acceptance_pack_transfer_conditions_met,
+    )
 
     p1_conditions_met = bool(kickoff_held and blueprint_initial_version_recorded)
     p1_component = float(termination["p1"]["amount_usd"]) if p1_conditions_met else 0.0
@@ -5201,16 +5452,13 @@ def termination_reconciliation(
             "total_story_points": total_points,
             "pro_rata_usd": pro_rata_component,
         }
-    p6_component = (
-        float(
-            next(
-                payment["amount_usd"]
-                for payment in commercial["payments"]
-                if payment.get("id") == "PAY-B-6"
-            )
-        )
-        if final_acceptance and acceptance_pack_transfer_conditions_met
-        else 0.0
+    p6_component = float(
+        p6_eligibility(
+            commercial,
+            fully_accepted_milestones=accepted,
+            final_acceptance=final_acceptance,
+            acceptance_pack_transfer_conditions_met=acceptance_pack_transfer_conditions_met,
+        )["amount_usd"]
     )
     third_party_component = round(float(third_party_costs_usd), 2)
     if third_party_component < 0:

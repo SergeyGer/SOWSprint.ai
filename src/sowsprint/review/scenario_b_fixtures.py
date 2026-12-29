@@ -2648,7 +2648,7 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
                 ),
             }
             if commercial.get("commercial_record_version")
-            in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1"}
+            in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1", "5.20A-1"}
             else {}
         ),
         **(
@@ -2668,7 +2668,7 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
                 "retention": copy.deepcopy(commercial.get("retention") or {}),
             }
             if commercial.get("commercial_record_version")
-            in {"5.16A-1", "5.17A-1", "5.18A-1"}
+            in {"5.16A-1", "5.17A-1", "5.18A-1", "5.20A-1"}
             else {}
         ),
         **(
@@ -2689,7 +2689,7 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
                 ),
                 "gdpr_evidence": copy.deepcopy(commercial.get("gdpr_evidence") or {}),
             }
-            if commercial.get("commercial_record_version") in {"5.17A-1", "5.18A-1"}
+            if commercial.get("commercial_record_version") in {"5.17A-1", "5.18A-1", "5.20A-1"}
             else {}
         ),
         **(
@@ -2698,7 +2698,7 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
                     commercial.get("external_calls_policy") or {}
                 ),
             }
-            if commercial.get("commercial_record_version") == "5.18A-1"
+            if commercial.get("commercial_record_version") in {"5.18A-1", "5.20A-1"}
             else {}
         ),
         "maximum_aggregate_earned_usd": commercial["termination_reconciliation"][

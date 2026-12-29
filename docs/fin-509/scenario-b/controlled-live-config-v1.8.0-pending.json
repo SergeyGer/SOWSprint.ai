@@ -1,0 +1,546 @@
+{
+  "allowance": {
+    "additional_audits_after_this_phase": 0,
+    "additional_full_audits": 0,
+    "critic_audits_authorised": 0,
+    "diagnostic_critic_audits": 0,
+    "full_generations": 0,
+    "full_regenerations_authorised": 0,
+    "initial_full_audits": 0,
+    "legal_calls_authorised": 0,
+    "primary_critic_audits": 0,
+    "proposed_critic_audits": 3,
+    "proposed_diagnostic_critic_audits": 2,
+    "proposed_primary_critic_audits": 1,
+    "retries_authorised": 0,
+    "second_full_regeneration_allowed": false,
+    "targeted_repair_cycles": 0,
+    "targeted_repairs_only": false,
+    "token_limit_increases_authorised": 0
+  },
+  "approved_inputs": {
+    "blueprint": "technical-blueprint.json",
+    "blueprint_id": "SOWB-BLUEPRINT-001",
+    "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
+    "blueprint_version": "1.4.0",
+    "business_brief": "business-brief.json",
+    "clause_outline": [
+      {
+        "heading": "Parties and Synthetic Fixture Notice",
+        "number": "1"
+      },
+      {
+        "heading": "Scope and Deliverables",
+        "number": "2"
+      },
+      {
+        "heading": "Delivery Governance and Milestones",
+        "number": "3"
+      },
+      {
+        "heading": "Fees, Payment Schedule and Currency",
+        "number": "4"
+      },
+      {
+        "heading": "Acceptance and Final Acceptance",
+        "number": "5"
+      },
+      {
+        "heading": "Service Levels and Hypercare",
+        "number": "6"
+      },
+      {
+        "heading": "Change Control",
+        "number": "7"
+      },
+      {
+        "heading": "Warranty",
+        "number": "8"
+      },
+      {
+        "heading": "Limitation of Liability",
+        "number": "9"
+      },
+      {
+        "heading": "Data Protection, DPO and Records",
+        "number": "10"
+      },
+      {
+        "heading": "Works Council Consultation",
+        "number": "11"
+      },
+      {
+        "heading": "Compliance Lead and Evidence",
+        "number": "12"
+      },
+      {
+        "heading": "Confidentiality",
+        "number": "13"
+      },
+      {
+        "heading": "Intellectual Property",
+        "number": "14"
+      },
+      {
+        "heading": "Termination and Pro-Rata",
+        "number": "15"
+      },
+      {
+        "heading": "Governing Law and Jurisdiction",
+        "number": "16"
+      },
+      {
+        "heading": "Order of Precedence and Entire Agreement",
+        "number": "17"
+      }
+    ],
+    "commercial_record": "5.20A-1",
+    "commercial_terms": "commercial-terms.json",
+    "commercial_terms_file": "commercial-terms-v5.20A-1.json",
+    "commercial_terms_path": "docs/fin-509/scenario-b/commercial-terms-v5.20A-1.json",
+    "confirmations": "synthetic-confirmations.json",
+    "evidence_block_path": "docs/fin-509/phase5.20a-evidence.txt",
+    "evidence_manifest": "synthetic-evidence-sources.json",
+    "fixed_test_plan": "jira-notion-test-plan.json",
+    "revision_9_candidate_path": "docs/fin-509/phase5.20a-revision-9-candidate.json",
+    "semantic_support_matrix": "semantic-support-matrix.json",
+    "semantic_support_matrix_file": "semantic-support-matrix-v5.20A-1.json",
+    "semantic_support_matrix_path": "docs/fin-509/scenario-b/semantic-support-matrix-v5.20A-1.json"
+  },
+  "dry_run_tool_plan": {
+    "dry_run": true,
+    "environment": "TEST_ONLY",
+    "external_calls_executed": 0,
+    "external_writes_executed": 0,
+    "file": "jira-notion-test-plan.json",
+    "integration_mode": "local_synthetic_data_and_simulation",
+    "live_execution_allowed": false,
+    "planned_calls": 19,
+    "planned_counts": {
+      "jira_epics": 4,
+      "jira_projects": 1,
+      "jira_stories": 13,
+      "notion_pages": 1,
+      "total_calls": 19
+    },
+    "separate_owner_decision_required_for_test_provisioning": true
+  },
+  "excluded_from_generator_and_critic": [
+    "sow-revision-1-parent.json",
+    "sow-revision-2-candidate.json",
+    "expected-audit-acceptance-trail.json",
+    "approval-binding-fixture.json",
+    "offline mock audit"
+  ],
+  "execution_mode": "controlled_live",
+  "external_calls_policy": {
+    "applies_to": [
+      "SOWB-9",
+      "integration validation",
+      "acceptance-pack validation",
+      "dry-run plan"
+    ],
+    "external_access_permitted": false,
+    "includes_read_only_calls": true,
+    "integration_simulation_only": true,
+    "local_synthetic_data_only": true,
+    "prohibits_external_calls": true,
+    "statement": "Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
+    "zero_external_calls": true,
+    "zero_external_writes": true
+  },
+  "generation_rules": {
+    "clause_outline_exact": true,
+    "commercial_parameters": {
+      "currency": "USD",
+      "hypercare_days": 30,
+      "hypercare_start": "Final Acceptance",
+      "liability_cap_fixed": true,
+      "liability_cap_usd": 480000.0,
+      "liability_caps_additive": false,
+      "liability_increased_aggregate_cap_usd": 960000.0,
+      "liability_total_limited_liability_cap_usd": 960000.0,
+      "maximum_aggregate_earned_usd": 480000.0,
+      "p1_mobilisation_fee_usd": 48000.0,
+      "payment_count": 6,
+      "precedence": [
+        "signature page",
+        "Schedule 2 (Commercial Terms)",
+        "substantive SOW clauses",
+        "Schedule 1 (Delivery Blueprint)",
+        "fixed Blueprint SOWB-BLUEPRINT-001"
+      ],
+      "retention": {
+        "archiving_intermediate_only": true,
+        "deletion_logged_in_audit_trail": true,
+        "earlier_period_applies": true,
+        "early_termination_days": 30,
+        "final_acceptance_days": 90,
+        "mandatory_final_deletion": true,
+        "simulation": {
+          "actual_retention_unchanged": true,
+          "allowed": true,
+          "context": "isolated test context",
+          "final_deletion_mandatory": true,
+          "mechanism": "isolated time simulation",
+          "must_not": [
+            "change actual retention periods",
+            "delete working data",
+            "create Final Acceptance"
+          ],
+          "statement": "Before M4 acceptance, an isolated time simulation in an isolated test context may verify retention-period expiry, mandatory deletion, temporary archiving and deletion-event logging in the audit trail. The simulation must not change actual retention periods, delete working data or create Final Acceptance. Synthetic test data is deleted 90 calendar days after Final Acceptance or 30 calendar days after early termination, whichever applicable period occurs earlier, and final deletion remains mandatory.",
+          "verifies": [
+            "retention-period expiry",
+            "mandatory deletion",
+            "temporary archiving",
+            "deletion-event logging in the audit trail"
+          ]
+        },
+        "synthetic_test_data": true
+      },
+      "service_credits": "No monetary service credits apply during the synthetic hypercare period because no separate monthly run fee is defined. SLA, incident-response, restoration and defect-remediation obligations remain in force.",
+      "total_value_usd": 480000.0,
+      "warranty_days": 90,
+      "warranty_start": "Final Acceptance"
+    },
+    "grounding_formula": "unchanged",
+    "independent_of_reference_sow": true,
+    "live_business_brief_view": "derived deterministically from business-brief.json: offline-only execution constraints, mock-audit success criteria and the offline-demonstration-only assumption are replaced; substantive scope, requirements and commercial parameters are preserved",
+    "no_artificial_m5_defect": true,
+    "no_expected_positive_verdict_to_critic": true,
+    "no_mock_conclusion_to_critic": true,
+    "reference_sow_is_not_required_answer": true,
+    "semantic_verification_version": "scenario-b-semantic-support-5.20A-1"
+  },
+  "guards": {
+    "additional_audits_disabled": true,
+    "all_costs_tracked": [
+      "llm_calls",
+      "embeddings",
+      "retries",
+      "token_limit_increases"
+    ],
+    "authorization_pending_blocks_paid_calls": true,
+    "corrected_candidate_only": true,
+    "credentials_in_fixtures": false,
+    "external_calls": 0,
+    "external_jira_notion_writes": 0,
+    "external_read_calls": 0,
+    "full_generation_disabled": true,
+    "human_approval_not_automatic": true,
+    "legal_calls": 0,
+    "live_row_insertion_disallowed": true,
+    "mock_audit_not_accepted": true,
+    "pre_call_budget_guard_required": true,
+    "provisioning_requires_separate_confirmation": true,
+    "publication_not_allowed": true,
+    "repair_disabled": true,
+    "retries_disabled": true,
+    "revision_9_candidate_only": true,
+    "v1_7_refusal_enforced": true
+  },
+  "historical_authorisations": [
+    {
+      "archive": "docs/fin-509/scenario-b/archive/controlled-live-config-v1.5.0.json",
+      "archive_sha256": "3d4824a69679741e67a44b372f9a532ae982d3805679b00c1accfd91094b484f",
+      "effective": false,
+      "note": "The Phase 5.12C cap, generation, initial-audit and repair allowances are historical and are not effective. Only the Phase 5.19 three-Critic authorisation below is effective.",
+      "phase": "5.12C",
+      "status": "historical_superseded"
+    },
+    {
+      "archive": {
+        "path": "docs/fin-509/scenario-b/archive/controlled-live-config-v1.6.0.json",
+        "sha256": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f"
+      },
+      "audits": [
+        "0021-freeze-audit-f2d51a2ab527fc2d",
+        "0022-audit-f2d51a2ab527fc2d",
+        "0023-freeze-audit-f2d51a2ab527fc2d",
+        "0024-audit-f2d51a2ab527fc2d",
+        "0025-freeze-audit-f2d51a2ab527fc2d",
+        "0026-audit-f2d51a2ab527fc2d"
+      ],
+      "authorisation_id": "SCENARIO-B-PHASE519-REV8-THREE-CRITIC-AUDITS",
+      "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+      "effective": false,
+      "note": "Historical Phase 5.19 authorization is exhausted and effective=false. Its active config is archived unchanged; the old Revision 8 audits and live rejected row are preserved.",
+      "phase": "5.19",
+      "spent_usd": 0.087022,
+      "status": "historical_completed_old_sha_rejected"
+    },
+    {
+      "audit_group_id": "audit-group-106519d226d4b31c",
+      "authorisation_id": "SCENARIO-B-PHASE519-CORRECTION-REV8-THREE-CRITIC-AUDITS",
+      "calls_made": 0,
+      "config_file": "docs/fin-509/scenario-b/controlled-live-config-v1.7.0-pending.json",
+      "critic_calls_authorised": 0,
+      "document_sha256": "c64efa0b59f360b724bc4b8acaf1d2b1e926a024cf38a02c099369dcd5f71023",
+      "effective": false,
+      "note": "The owner declined a paid re-audit of the corrected Revision 8 (c64efa0b...). v1.7.0 remains inactive and authorizes zero calls; the historical pending record and all old artifacts are preserved.",
+      "phase": "5.19-correction",
+      "refusal_record": "docs/fin-509/phase5.20a-v1.7-refusal.json",
+      "spent_usd": 0.0,
+      "status": "owner_declined_not_authorized"
+    }
+  ],
+  "inactive_pending_config_versions": [
+    "1.7.0"
+  ],
+  "label": "SYNTHETIC TEST FIXTURE — SCENARIO B CONTROLLED-LIVE CONFIGURATION v1.8.0 — REVISION 9 — PENDING OWNER AUTHORIZATION — TEST ONLY, ZERO EXTERNAL CALLS (INCLUDING READ-ONLY) OR WRITES",
+  "live_authorisation": {
+    "additional_audits_authorised": 0,
+    "additional_cap_usd": 3.0,
+    "approved_project_budget_usd": 24.0,
+    "audit_group_id": "audit-group-523da1b7d3364509",
+    "audit_plan": {
+      "audit_attempt": 9,
+      "audit_group_id": "audit-group-523da1b7d3364509",
+      "audit_id": "audit-ddd8cfa5cb179281",
+      "destinations": [
+        "jira",
+        "notion"
+      ],
+      "diagnostic_audit_ordinals": [
+        2,
+        3
+      ],
+      "diagnostic_audits": 2,
+      "plan_hash": "248a4e4c1f76",
+      "preassigned_before_any_paid_call": true,
+      "primary_audit_ordinal": 1,
+      "primary_audits": 1,
+      "roles_pre_assigned": [
+        {
+          "audit_ordinal": 1,
+          "role": "primary"
+        },
+        {
+          "audit_ordinal": 2,
+          "role": "diagnostic"
+        },
+        {
+          "audit_ordinal": 3,
+          "role": "diagnostic"
+        }
+      ],
+      "session_ids": {
+        "1": "phase520b-live-1",
+        "2": "phase520b-live-2",
+        "3": "phase520b-live-3"
+      },
+      "snapshot_digest": "523da1b7d3364509975fa8cd98d302d4a32f85cd9996a4f3663f84faef58a526",
+      "snapshot_version": 9
+    },
+    "authorisation_id": "SCENARIO-B-PHASE520B-REV9-THREE-CRITIC-AUDITS",
+    "authorisation_status": "PENDING_OWNER_AUTHORIZATION",
+    "authorised": false,
+    "authorised_by": null,
+    "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
+    "blueprint_version": "1.4.0",
+    "carry_over_assumptions": false,
+    "commercial_record": "5.20A-1",
+    "corrected_intermediate_document_sha256": "c64efa0b59f360b724bc4b8acaf1d2b1e926a024cf38a02c099369dcd5f71023",
+    "critic_calls_authorised": 0,
+    "cutoff": "Revision 9 candidate document SHA-256 must match exactly; v1.7 corrected Revision 8 authorization/refusal and all prior permissions cannot be inherited, carried over or retried.",
+    "diagnostic_audits": 2,
+    "document_sha256": "8de7fb5722441cc7e0d31fa7f7adebe3e5dc8d3ffa07b26e60a31347fe9e8868",
+    "dry_run_integrations": true,
+    "external_calls": 0,
+    "external_read_calls": 0,
+    "external_writes": 0,
+    "full_regenerations_authorised": 0,
+    "human_approval": "not_automatic; a real Workspace decision is required",
+    "integration_calls_authorised": 0,
+    "legal_calls_authorised": 0,
+    "no_budget_increase": true,
+    "no_inherited_permissions": true,
+    "overall_remaining_usd": 8.813033,
+    "parent_document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+    "parent_primary_audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+    "parent_snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+    "pending_owner_decision": true,
+    "phase": "5.20A",
+    "planned_critic_calls": 3,
+    "planned_live_phase": "5.20B",
+    "primary_audits": 1,
+    "prior_total_spent_usd": 15.186967,
+    "projected_worst_case_per_call_usd": 0.286583,
+    "projected_worst_case_total_usd": 0.859749,
+    "proposed_authorised_provider_calls": "if owner-authorized: exactly three Critic calls (one primary, two diagnostics) on Revision 9 with the versioned 5.20A-1 commercial record, semantic matrix and updated evidence; no Legal, repair, regeneration, retry, extra audit or integration call",
+    "proposed_cap_usd": 3.0,
+    "provisioning": "not_allowed",
+    "publication": "not_allowed",
+    "repair_cycles_authorised": 0,
+    "retries_authorised": 0,
+    "status": "PENDING_OWNER_AUTHORIZATION",
+    "stop_rules": [
+      "input mismatch",
+      "budget risk",
+      "no progress",
+      "repeated unresolved finding",
+      "new commercial decision required"
+    ],
+    "token_limit_increases_authorised": 0,
+    "unused_cap_remains_in_general_budget": true
+  },
+  "live_config_id": "SCENARIO-B-CONTROLLED-LIVE-001",
+  "live_config_version": "1.8.0",
+  "models": {
+    "architect": {
+      "execution": "deterministic_fixed_blueprint",
+      "model": "claude-sonnet-5-5",
+      "note": "The Blueprint is the approved fixed baseline and is not regenerated.",
+      "provider": "anthropic"
+    },
+    "critic": {
+      "execution": "live_full_audit",
+      "model": "gpt-6.1-terra",
+      "provider": "openai"
+    },
+    "legal": {
+      "execution": "live_generation",
+      "model": "claude-opus-5-5",
+      "provider": "anthropic"
+    },
+    "tools": {
+      "execution": "deterministic_fixed_test_plan",
+      "model": "claude-sonnet-5-5",
+      "note": "The TEST ONLY Jira/Notion plan is fixed and dry-run only; no external call (including any read-only call) and no external write. Every SOWB-9 integration check uses only local synthetic data and simulation of integrations. No external call of any kind, including any read-only external call, and no external write, is permitted. Zero external calls and zero external writes apply to all validation, acceptance-pack and dry-run activities.",
+      "provider": "anthropic"
+    },
+    "triage": {
+      "execution": "deterministic_fixed_scope",
+      "model": "claude-haiku-5-5",
+      "note": "The approved business brief already fixes a COMPLETE scope; no Triage call is needed.",
+      "provider": "anthropic"
+    }
+  },
+  "offline_fixture_boundary": {
+    "allows_external_calls": false,
+    "allows_live_generation": false,
+    "allows_network": false,
+    "allows_read_only_external_calls": false,
+    "allows_real_critic_audit": false,
+    "directory": "docs/fin-509/scenario-b",
+    "mock_audit_is_valid_live_evidence": false,
+    "note": "The offline SOW parent/candidate, expected trail, mock audit and approval binding remain offline demonstration artifacts. This separate live configuration is required before any real model call.",
+    "purpose": "offline validation, deterministic positive trail, labelled mock audit"
+  },
+  "previous_live_config_version": "1.6.0",
+  "revision_9": {
+    "audit_group_id": "audit-group-523da1b7d3364509",
+    "audit_plan": {
+      "audit_attempt": 9,
+      "audit_group_id": "audit-group-523da1b7d3364509",
+      "audit_id": "audit-ddd8cfa5cb179281",
+      "destinations": [
+        "jira",
+        "notion"
+      ],
+      "diagnostic_audit_ordinals": [
+        2,
+        3
+      ],
+      "diagnostic_audits": 2,
+      "plan_hash": "248a4e4c1f76",
+      "preassigned_before_any_paid_call": true,
+      "primary_audit_ordinal": 1,
+      "primary_audits": 1,
+      "roles_pre_assigned": [
+        {
+          "audit_ordinal": 1,
+          "role": "primary"
+        },
+        {
+          "audit_ordinal": 2,
+          "role": "diagnostic"
+        },
+        {
+          "audit_ordinal": 3,
+          "role": "diagnostic"
+        }
+      ],
+      "session_ids": {
+        "1": "phase520b-live-1",
+        "2": "phase520b-live-2",
+        "3": "phase520b-live-3"
+      },
+      "snapshot_digest": "523da1b7d3364509975fa8cd98d302d4a32f85cd9996a4f3663f84faef58a526",
+      "snapshot_version": 9
+    },
+    "authorization_record": "docs/fin-509/phase5.20a-authorization-pending.json",
+    "b28_transfer": {
+      "audit_0022_unchanged": true,
+      "cf_01_cf_02_first_applied_revision_preserved": "Revision 8",
+      "finding_id": "B28",
+      "first_applied_revision_for_b10_b12": "Revision 5",
+      "historical_rejected_revision_8_unchanged": true,
+      "recorded_as_separate_source": true,
+      "source": "Phase 5.19 correction addendum",
+      "transferred": true
+    },
+    "candidate": {
+      "path": "docs/fin-509/phase5.20a-revision-9-candidate.json",
+      "sha256": "633e3be854e0e52b6ea8e65223dda2af5173a55d87cd5867a7272f00e6127562"
+    },
+    "clarification_provenance": {
+      "path": "docs/fin-509/phase5.20a-clarification-provenance.json",
+      "sha256": "1d2d9e6f729cc988f7f44fb10257aaa5ad74bb02a3bd6807228d8c27df7fbdc4"
+    },
+    "commercial_requirements": {
+      "path": "docs/fin-509/scenario-b/commercial-terms-v5.20A-1.json",
+      "sha256": "302237339f74c94c00ebbad9af76e65fec50733f377c19fc801f3e15e9ad2217"
+    },
+    "document_sha256": "8de7fb5722441cc7e0d31fa7f7adebe3e5dc8d3ffa07b26e60a31347fe9e8868",
+    "evidence": {
+      "path": "docs/fin-509/phase5.20a-evidence.txt",
+      "sha256": "33b8645f6d92a2accfaa064281f4952a7d8370608189d9dfd30620af158b7951"
+    },
+    "historical_artifacts_modified": false,
+    "live_store_revision_row_inserted": false,
+    "no_paid_calls_authorised": true,
+    "owner_decisions": {
+      "path": "docs/fin-509/phase5.20a-owner-decisions.json",
+      "sha256": "49f6438e80271dc9b0dd7d4a9fe63782c4aca4ef98c17bee20affd47e8226d8f"
+    },
+    "parent": {
+      "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+      "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+      "primary_audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+      "revision": 8,
+      "snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1"
+    },
+    "pending_owner_authorization": true,
+    "projected_worst_case_per_call_usd": 0.286583,
+    "projected_worst_case_total_usd": 0.859749,
+    "semantic_support_matrix": {
+      "path": "docs/fin-509/scenario-b/semantic-support-matrix-v5.20A-1.json",
+      "sha256": "cbc5479138b757a371017a91be04c848b26e6fac1fa25a4cba533a87e0fdc5a0"
+    },
+    "v1_7_refusal_record": "docs/fin-509/phase5.20a-v1.7-refusal.json",
+    "workspace_revision_pinned": 7
+  },
+  "run": {
+    "artifacts_dir": "data/scenario_b_live/audit-trail",
+    "clarification_db": "data/scenario_b_live/clarifications.db",
+    "corrected_candidate_only": true,
+    "live_row_insertion_allowed": false,
+    "note": "Revision 9 is prepared only. No live revision row is inserted; Workspace remains pinned to Revision 7. Historical Revision 1-8 rows and audits are immutable. The v1.7.0 corrected-Revision-8 configuration is inactive and the owner declined its paid re-audit with zero calls and zero spend.",
+    "private_run_store": true,
+    "review_id": "run-scenario-b-live-001",
+    "revision_9_candidate_only": true,
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase520b-live-1",
+    "store_path": "data/scenario_b_live/runs.db"
+  },
+  "scenario_id": "scenario-b-positive-complete-v1",
+  "stale_phase_5_12c_permissions_excluded": true,
+  "superseded_pending_config": {
+    "path": "docs/fin-509/scenario-b/controlled-live-config-v1.7.0-pending.json",
+    "sha256": "46427d37270f8ed177d2fd0cffec08decc9825379080937cda23f25f9a850ea1"
+  },
+  "superseded_pending_config_version": "1.7.0",
+  "synthetic": true,
+  "synthetic_marker": "SYNTHETIC TEST FIXTURE — NOT A REAL LEGAL OPINION / NOT REAL APPROVAL"
+}

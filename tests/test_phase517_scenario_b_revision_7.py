@@ -281,8 +281,11 @@ def test_five_clarifications_closed_with_history_preserved() -> None:
                 (sb.LIVE_RUN_ID,),
             ).fetchall()
         }
+    # Phase 5.20A OD-4 later answered the two Revision 8 requests; the five B19-B22
+    # historical request rows above remain answered and untouched.
     assert expected <= answered_ids
-    assert open_ids == {"clar-794216999d1297a9", "clar-44a952d9f2e239bf"}
+    assert open_ids == set()
+    assert {"clar-794216999d1297a9", "clar-44a952d9f2e239bf"} <= answered_ids
     assert not (open_ids & expected)
 
 

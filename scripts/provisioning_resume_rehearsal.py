@@ -106,7 +106,15 @@ def _registry(client: RecordingClient) -> ToolRegistry:
 
 
 def _executor(client: RecordingClient, store: RunStore, *, run_id: str) -> ToolExecutor:
-    return ToolExecutor(_registry(client), store=store, run_id=run_id, dry_run=False)
+    # Rehearsal-only, non-production opt-in for the legacy raw Scenario A path; Issue #451
+    # keeps raw provisioning fail-closed by default and always refuses in production.
+    return ToolExecutor(
+        _registry(client),
+        store=store,
+        run_id=run_id,
+        dry_run=False,
+        allow_legacy_raw_confirmation=True,
+    )
 
 
 def _allowed() -> object:

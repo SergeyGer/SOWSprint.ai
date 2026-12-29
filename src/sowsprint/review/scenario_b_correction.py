@@ -57,8 +57,18 @@ def _load_upgrade():
     return sbl, upgrade
 
 
-def render_pdf(document: dict[str, Any], path: pathlib.Path) -> dict[str, Any]:
-    """Render a deterministic PDF and return its binding plus consistency report."""
+def render_pdf(
+    document: dict[str, Any],
+    path: pathlib.Path,
+    *,
+    status_note: str | None = None,
+    source_date_epoch: int | None = None,
+) -> dict[str, Any]:
+    """Render a deterministic PDF and return its binding plus consistency report.
+
+    ``status_note`` and ``source_date_epoch`` are optional so later revisions can render
+    their own status marker while the historical Revision 8 build keeps its exact bytes.
+    """
     import reportlab.rl_config as rl_config
 
     from ..export.sow_pdf import render_sow_pdf
@@ -68,13 +78,14 @@ def render_pdf(document: dict[str, Any], path: pathlib.Path) -> dict[str, Any]:
     path.parent.mkdir(parents=True, exist_ok=True)
     previous_invariant = rl_config.invariant
     previous_epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    epoch = PDF_SOURCE_DATE_EPOCH if source_date_epoch is None else int(source_date_epoch)
     rl_config.invariant = 1
-    os.environ["SOURCE_DATE_EPOCH"] = str(PDF_SOURCE_DATE_EPOCH)
+    os.environ["SOURCE_DATE_EPOCH"] = str(epoch)
     try:
         render_sow_pdf(
             sbl.SOWDocument.model_validate(document),
             path,
-            status_note=STATUS_NOTE,
+            status_note=STATUS_NOTE if status_note is None else status_note,
         )
     finally:
         rl_config.invariant = previous_invariant
@@ -98,8 +109,12 @@ def render_pdf(document: dict[str, Any], path: pathlib.Path) -> dict[str, Any]:
         "text_sha256": sha256_bytes(text.encode("utf-8")),
         "deterministic": {
             "mode": "reportlab-invariant",
-            "source_date_epoch": PDF_SOURCE_DATE_EPOCH,
-            "creation_date": "2026-12-27T19:26:09+00:00",
+            "source_date_epoch": epoch,
+            "creation_date": (
+                "2026-12-27T19:26:09+00:00"
+                if epoch == PDF_SOURCE_DATE_EPOCH
+                else "fixed source-date epoch (Revision 9)"
+            ),
         },
     }
 
