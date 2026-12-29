@@ -21,6 +21,7 @@ DOCS = ROOT / "docs" / "fin-509"
 CANDIDATE = DOCS / "phase5.20a-revision-9-candidate.json"
 CANDIDATE_PDF = DOCS / "phase5.20a-revision-9-candidate.pdf"
 CANDIDATE_WORD = DOCS / "phase5.20a-revision-9-word.docx"
+HAS_CANDIDATE_WORD = CANDIDATE_WORD.exists()
 EVIDENCE = DOCS / "phase5.20a-evidence.txt"
 COMMERCIAL = DOCS / "scenario-b" / "commercial-terms-v5.20A-1.json"
 MATRIX = DOCS / "scenario-b" / "semantic-support-matrix-v5.20A-1.json"
@@ -102,6 +103,10 @@ def test_revision9_identity_parent_and_state() -> None:
     )
 
 
+@pytest.mark.skipif(
+    not HAS_CANDIDATE_WORD,
+    reason="NOT RUN: generated DOCX is gitignored and not available in CI",
+)
 def test_saved_parent_has_od2_od3_b28_defects_and_rev9_fixes_them() -> None:
     parent = _read(SAVED_PARENT)["document"]
     candidate = _read(CANDIDATE)["document"]
@@ -153,6 +158,10 @@ def test_saved_parent_has_od2_od3_b28_defects_and_rev9_fixes_them() -> None:
     assert rev9_check["ok"] is True
 
 
+@pytest.mark.skipif(
+    not HAS_CANDIDATE_WORD,
+    reason="NOT RUN: generated DOCX is gitignored and not available in CI",
+)
 def test_synchronised_commercial_schedule2_evidence_and_rendered_surfaces() -> None:
     artifact = _read(CANDIDATE)
     document = artifact["document"]
@@ -351,6 +360,10 @@ def test_request_snapshot_binds_preassigned_audit_group() -> None:
     }
 
 
+@pytest.mark.skipif(
+    not HAS_CANDIDATE_WORD,
+    reason="NOT RUN: generated DOCX is gitignored and not available in CI",
+)
 def test_checks_and_artifact_bindings_are_green() -> None:
     artifact = _read(CANDIDATE)
     checks = _read(CHECKS)

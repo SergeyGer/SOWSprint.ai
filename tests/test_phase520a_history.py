@@ -8,6 +8,8 @@ import json
 import sqlite3
 from pathlib import Path
 
+import pytest
+
 from sowsprint.review import scenario_b_audit_trail as trail
 from sowsprint.review.scenario_b_fixtures import canonical_digest
 
@@ -95,6 +97,10 @@ def test_invariants_artifact_is_green_and_checks_history() -> None:
 
 
 def test_revision8_corrected_intermediate_and_revision9_are_separate() -> None:
+    if not (DOCS / "phase5.18-revision-8-word.docx").exists() or not (
+        DOCS / "phase5.19-correction-revision-8-word.docx"
+    ).exists():
+        pytest.skip("NOT RUN: generated DOCX files are gitignored and not available in CI")
     saved = _read(SAVED_PARENT)
     corrected = _read(CORRECTED)
     candidate = _read(CANDIDATE)
@@ -149,6 +155,8 @@ def test_audits_0021_to_0026_and_live_store_unchanged() -> None:
 
 
 def test_workspace_stays_revision7_and_main_databases_unchanged() -> None:
+    if not (ROOT / "data" / "runs.db").exists() or not WORKSPACE_DB.exists():
+        pytest.skip("NOT RUN: local protected stores are not tracked in CI")
     baseline = _read(HISTORICAL_REPRO)["comparison"]["before"]
     workspace_rows = _revision_rows(WORKSPACE_DB)
     assert [[row["number"], row["status"]] for row in workspace_rows] == [
