@@ -53,7 +53,7 @@ def test_schedule_2_visible_current_and_historical_versions() -> None:
     assert artifact["checks"]["ok"] is True
 
 
-def test_schedule_2_versions_are_visible_in_pdf_docx_and_request() -> None:
+def test_schedule_2_versions_are_visible_in_pdf_docx_and_request(tmp_path: Path) -> None:
     candidate = _read(CANDIDATE)
     try:
         from pypdf import PdfReader
@@ -65,7 +65,12 @@ def test_schedule_2_versions_are_visible_in_pdf_docx_and_request() -> None:
             for page in PdfReader(DOCS / "phase5.20a1-revision-9-candidate.pdf").pages
         )
     pytest.importorskip("docx")
-    word_text = correction.read_docx_text(DOCS / "phase5.20a1-revision-9-word.docx")
+    word_path = DOCS / "phase5.20a1-revision-9-word.docx"
+    if not word_path.is_file():
+        # Generated DOCX is gitignored; reproduce it deterministically in CI.
+        word_path = tmp_path / "reproduced.docx"
+        correction.render_docx(candidate["document"], word_path)
+    word_text = correction.read_docx_text(word_path)
     request_text = "\n".join(
         message["content"] for message in _read(REQUEST)["request"]["messages"]
     )

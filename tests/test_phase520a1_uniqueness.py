@@ -48,7 +48,7 @@ def test_structured_document_has_unique_numbered_clauses_and_one_complete_5_5a()
     assert clause5.count("including any read-only external call") == 1
 
 
-def test_pdf_docx_and_actual_critic_request_have_unique_numbered_clauses() -> None:
+def test_pdf_docx_and_actual_critic_request_have_unique_numbered_clauses(tmp_path: Path) -> None:
     candidate = _read(CANDIDATE)
     document = candidate["document"]
     try:
@@ -61,9 +61,12 @@ def test_pdf_docx_and_actual_critic_request_have_unique_numbered_clauses() -> No
             for page in PdfReader(DOCS / "phase5.20a1-revision-9-candidate.pdf").pages
         )
     pytest.importorskip("docx")
-    word_text = correction.read_docx_text(
-        DOCS / "phase5.20a1-revision-9-word.docx"
-    )
+    word_path = DOCS / "phase5.20a1-revision-9-word.docx"
+    if not word_path.is_file():
+        # Generated DOCX is gitignored; reproduce it deterministically in CI.
+        word_path = tmp_path / "reproduced.docx"
+        correction.render_docx(candidate["document"], word_path)
+    word_text = correction.read_docx_text(word_path)
     request_text = "\n".join(
         message["content"]
         for message in _read(REQUEST)["request"]["messages"]

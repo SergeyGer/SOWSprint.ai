@@ -29,7 +29,7 @@ def _read(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def test_corrected_build_identity_bindings_and_owner_versions() -> None:
+def test_corrected_build_identity_bindings_and_owner_versions(tmp_path: Path) -> None:
     candidate = _read(CANDIDATE)
     assert candidate["build_id"].startswith("scenario-b-revision-9-build-5.20A1-")
     assert candidate["build_id"].endswith(candidate["snapshot_digest"][:12])
@@ -47,9 +47,14 @@ def test_corrected_build_identity_bindings_and_owner_versions() -> None:
     )
     assert candidate["supersedes_intermediate"]["paid_calls"] == 0
     assert candidate["pdf"]["sha256"] == _sha(ROOT / candidate["pdf"]["path"])
-    assert candidate["word_surface"]["sha256"] == _sha(
-        ROOT / candidate["word_surface"]["path"]
-    )
+    word_path = ROOT / candidate["word_surface"]["path"]
+    if not word_path.is_file():
+        # Generated DOCX is gitignored; reproduce it deterministically in CI.
+        from sowsprint.review.scenario_b_correction import render_docx
+
+        word_path = tmp_path / "reproduced.docx"
+        render_docx(candidate["document"], word_path)
+    assert candidate["word_surface"]["sha256"] == _sha(word_path)
     assert candidate["evidence"]["sha256"] == _sha(ROOT / candidate["evidence"]["path"])
     assert candidate["commercial_requirements"]["sha256"] == _sha(
         ROOT / candidate["commercial_requirements"]["path"]
