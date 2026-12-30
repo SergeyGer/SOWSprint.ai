@@ -1,0 +1,30 @@
+{
+  "audit_group_id": "audit-group-d61262794521a6cd",
+  "audit_trail_entries_added": 0,
+  "blocker_codes": [
+    "AUTHORIZATION_PENDING"
+  ],
+  "blockers": [
+    {
+      "code": "AUTHORIZATION_PENDING",
+      "detail": {
+        "authorised": false,
+        "status": "PENDING_OWNER_AUTHORIZATION"
+      },
+      "message": "authorization status is pending owner decision; paid calls are refused"
+    }
+  ],
+  "build_id": "scenario-b-revision-9-build-5.20A1-d61262794521",
+  "document_sha256": "6896fba83059bc202a3c32791977a00b76dab9ec65ecd3cc68d77783eae3c7dc",
+  "exception": "live paid-audit path refused: AUTHORIZATION_PENDING",
+  "generated_at_utc": "2026-12-30T10:00:00Z",
+  "live_path": "--live",
+  "live_store_revision_rows_added": 0,
+  "network_calls_made": 0,
+  "note": "The --live path refuses while the corrected Revision 9 build 5.20A1 authorization is pending. No paid or network call is attempted; zero calls are authorized now.",
+  "paid_calls_made": 0,
+  "phase": "5.20A1",
+  "ready_for_live": false,
+  "refused": true,
+  "snapshot_digest": "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85"
+}

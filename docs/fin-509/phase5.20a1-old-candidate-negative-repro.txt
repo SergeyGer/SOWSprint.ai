@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0
+rootdir: /root/projects/SOWSprint
+configfile: pyproject.toml
+plugins: cov-7.1.0, langsmith-0.14.4, anyio-4.15.1, asyncio-1.4.0, platformdirs-4.13.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 12 items
+
+tests/test_pr452_revision9_consistency.py .FFFFFFFF.F.                   [100%]
+
+=========================== short test summary info ============================
+FAILED tests/test_pr452_revision9_consistency.py::test_keep_one_complete_5_5a
+FAILED tests/test_pr452_revision9_consistency.py::test_numbered_paragraphs_in_clause_5_are_unique
+FAILED tests/test_pr452_revision9_consistency.py::test_b24_is_not_repeated_around_the_sowb9_policy
+FAILED tests/test_pr452_revision9_consistency.py::test_commercial_sync_does_not_multiply_the_clauses
+FAILED tests/test_pr452_revision9_consistency.py::test_visible_owner_decision_version_matches_current_record
+FAILED tests/test_pr452_revision9_consistency.py::test_pdf_clause_5 - Asserti...
+FAILED tests/test_pr452_revision9_consistency.py::test_docx_clause_5 - Assert...
+FAILED tests/test_pr452_revision9_consistency.py::test_critic_request_has_one_complete_clause
+FAILED tests/test_pr452_revision9_consistency.py::test_resync_preserves_revision_identity_and_owner_decisions
+========================= 9 failed, 3 passed in 3.38s ==========================

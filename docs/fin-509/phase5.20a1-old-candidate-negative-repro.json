@@ -1,0 +1,38 @@
+{
+  "audits": 0,
+  "check": "attached tests/test_pr452_revision9_consistency.py with env override to the preserved Phase 5.20A candidate",
+  "env": {
+    "SOWB_CANDIDATE": "docs/fin-509/phase5.20a-revision-9-candidate.json",
+    "SOWB_CRITIC_REQUEST": "docs/fin-509/phase5.20a-critic-request.json"
+  },
+  "external_writes": 0,
+  "failed_tests": [
+    "test_keep_one_complete_5_5a",
+    "test_numbered_paragraphs_in_clause_5_are_unique",
+    "test_b24_is_not_repeated_around_the_sowb9_policy",
+    "test_commercial_sync_does_not_multiply_the_clauses",
+    "test_visible_owner_decision_version_matches_current_record",
+    "test_pdf_clause_5",
+    "test_docx_clause_5",
+    "test_critic_request_has_one_complete_clause",
+    "test_resync_preserves_revision_identity_and_owner_decisions"
+  ],
+  "generated_at_utc": "2026-12-30T10:00:00Z",
+  "note": "The old 5.20A candidate remains unchanged as the negative example. Its legacy sync now rejects Revision 9 before modifying the document; the document still contains the inherited duplicate 5.5A paragraphs and the stale Schedule 2 owner-decision version. No paid call or audit was made.",
+  "old_artifacts_modified": false,
+  "old_candidate_audit_group_id": "audit-group-523da1b7d3364509",
+  "old_candidate_document_sha256": "8de7fb5722441cc7e0d31fa7f7adebe3e5dc8d3ffa07b26e60a31347fe9e8868",
+  "old_critic_request_sha256": "44c20f5b698aeb3f55a1870e8ab76128aa9716df696e31a54ec92a86ebebed2b",
+  "paid_calls": 0,
+  "passed_tests": [
+    "test_document_binding",
+    "test_revision_number_and_b28_history",
+    "test_request_contains_current_cure_and_reconciliation_decisions"
+  ],
+  "phase": "5.20A1",
+  "result": {
+    "failed": 9,
+    "passed": 3,
+    "total": 12
+  }
+}

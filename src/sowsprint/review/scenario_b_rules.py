@@ -33,6 +33,7 @@ SUPPORTED_COMMERCIAL_RECORD_VERSIONS = (
     "5.17A-1",
     "5.18A-1",
     "5.20A-1",
+    "5.20A1-1",
 )
 
 # Owner-decision values (synthetic demo only).  They are intentionally fixed here so that a
@@ -371,7 +372,7 @@ def owner_decisions_5_15(commercial: dict[str, Any]) -> bool:
     owner = commercial.get("owner_decisions") or {}
     return bool(
         str(commercial.get("commercial_record_version") or "")
-        in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1", "5.20A-1"}
+        in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1", "5.20A-1", "5.20A1-1"}
         or str(owner.get("record_version") or "")
         in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1"}
         or commercial.get("hypercare_acceptance_demonstration")
@@ -388,7 +389,7 @@ def owner_decisions_5_16(commercial: dict[str, Any]) -> bool:
     decisions = list(owner.get("decision_ids") or [])
     return bool(
         str(commercial.get("commercial_record_version") or "")
-        in {"5.16A-1", "5.17A-1", "5.18A-1", "5.20A-1"}
+        in {"5.16A-1", "5.17A-1", "5.18A-1", "5.20A-1", "5.20A1-1"}
         and str(owner.get("record_version") or "")
         in {"5.16A-1", "5.17A-1", "5.18A-1"}
         and decisions
@@ -406,7 +407,7 @@ def owner_decisions_5_17(commercial: dict[str, Any]) -> bool:
     decisions = list(owner.get("decision_ids") or [])
     return bool(
         str(commercial.get("commercial_record_version") or "")
-        in {"5.17A-1", "5.18A-1", "5.20A-1"}
+        in {"5.17A-1", "5.18A-1", "5.20A-1", "5.20A1-1"}
         and str(owner.get("record_version") or "") in {"5.17A-1", "5.18A-1"}
         and decisions
         and {"B19", "B20", "B21", "B22", "B23", "B24", "B25"}.issubset(set(decisions))
@@ -419,15 +420,28 @@ def owner_decisions_5_18(commercial: dict[str, Any]) -> bool:
     decisions = list(owner.get("decision_ids") or [])
     return bool(
         str(commercial.get("commercial_record_version") or "")
-        in {"5.18A-1", "5.20A-1"}
+        in {"5.18A-1", "5.20A-1", "5.20A1-1"}
         and str(owner.get("record_version") or "") == "5.18A-1"
         and {"CF-01", "CF-02"}.issubset(set(decisions))
     )
 
 
 def owner_decisions_5_20a(commercial: dict[str, Any]) -> bool:
-    """True when the record is the Phase 5.20A Revision 9 commercial version."""
-    return str(commercial.get("commercial_record_version") or "") == "5.20A-1"
+    """True for the Phase 5.20A Revision 9 commercial records.
+
+    Both the original 5.20A-1 intermediate record and the corrected 5.20A1-1
+    record carry OD-2/OD-3 and the B28 transfer; the user-facing revision stays
+    Revision 9 / index 8.
+    """
+    return str(commercial.get("commercial_record_version") or "") in {
+        "5.20A-1",
+        "5.20A1-1",
+    }
+
+
+def owner_decisions_5_20a1(commercial: dict[str, Any]) -> bool:
+    """True only for the corrected Phase 5.20A1 Revision 9 commercial record."""
+    return str(commercial.get("commercial_record_version") or "") == "5.20A1-1"
 
 
 # --------------------------------------------------------------------------------------

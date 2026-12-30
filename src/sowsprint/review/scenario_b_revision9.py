@@ -996,7 +996,8 @@ def check_revision_9_document(
             json.dumps(commercial, ensure_ascii=False, sort_keys=True)
         )
         checks["commercial_revision_9"] = (
-            commercial.get("commercial_record_version") == COMMERCIAL_RECORD_VERSION
+            commercial.get("commercial_record_version")
+            in {COMMERCIAL_RECORD_VERSION, "5.20A1-1"}
             and (commercial.get("revision_9_owner_decisions") or {}).get("b28_transfer", {}).get(
                 "applied_in"
             )

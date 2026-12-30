@@ -2641,14 +2641,44 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
                     commercial.get("hypercare_acceptance_demonstration") or {}
                 ),
                 "owner_decision_record_version": (
-                    commercial.get("owner_decisions") or {}
-                ).get("record_version"),
+                    commercial.get("owner_decision_record_version")
+                    or (commercial.get("owner_decisions") or {}).get("record_version")
+                ),
                 "variation_decision_ids": copy.deepcopy(
                     (commercial.get("variation_record") or {}).get("decision_ids") or []
                 ),
             }
             if commercial.get("commercial_record_version")
-            in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1", "5.20A-1"}
+            in {"5.15A-1", "5.16A-1", "5.17A-1", "5.18A-1", "5.20A-1", "5.20A1-1"}
+            else {}
+        ),
+        **(
+            {
+                "current_owner_decision_record_version": str(
+                    commercial.get("owner_decision_record_version") or "5.20A-1"
+                ),
+                "historical_owner_decision_record_version": str(
+                    commercial.get("previous_owner_decision_record_version") or "5.18A-1"
+                ),
+                "owner_decision_record_version_history": [
+                    {
+                        "record_version": str(
+                            commercial.get("previous_owner_decision_record_version")
+                            or "5.18A-1"
+                        ),
+                        "role": "historical",
+                        "status": "preserved_for_traceability",
+                    },
+                    {
+                        "record_version": str(
+                            commercial.get("owner_decision_record_version") or "5.20A-1"
+                        ),
+                        "role": "current",
+                        "status": "visible_current_record",
+                    },
+                ],
+            }
+            if commercial.get("commercial_record_version") == "5.20A1-1"
             else {}
         ),
         **(
@@ -2668,7 +2698,7 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
                 "retention": copy.deepcopy(commercial.get("retention") or {}),
             }
             if commercial.get("commercial_record_version")
-            in {"5.16A-1", "5.17A-1", "5.18A-1", "5.20A-1"}
+            in {"5.16A-1", "5.17A-1", "5.18A-1", "5.20A-1", "5.20A1-1"}
             else {}
         ),
         **(
@@ -2689,7 +2719,7 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
                 ),
                 "gdpr_evidence": copy.deepcopy(commercial.get("gdpr_evidence") or {}),
             }
-            if commercial.get("commercial_record_version") in {"5.17A-1", "5.18A-1", "5.20A-1"}
+            if commercial.get("commercial_record_version") in {"5.17A-1", "5.18A-1", "5.20A-1", "5.20A1-1"}
             else {}
         ),
         **(
@@ -2698,7 +2728,7 @@ def _schedule_2(commercial: dict[str, Any]) -> dict[str, Any]:
                     commercial.get("external_calls_policy") or {}
                 ),
             }
-            if commercial.get("commercial_record_version") in {"5.18A-1", "5.20A-1"}
+            if commercial.get("commercial_record_version") in {"5.18A-1", "5.20A-1", "5.20A1-1"}
             else {}
         ),
         "maximum_aggregate_earned_usd": commercial["termination_reconciliation"][

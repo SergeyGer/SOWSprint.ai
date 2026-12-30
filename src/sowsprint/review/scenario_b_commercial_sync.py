@@ -16,6 +16,7 @@ import copy
 import re
 from typing import Any
 
+from .scenario_b_clause_uniqueness import normalise_clause_5
 from .scenario_b_fixtures import _schedule_2
 from .scenario_b_rules import (
     APPROVED_IP_LIABILITY_STATEMENT,
@@ -41,6 +42,7 @@ from .scenario_b_rules import (
     owner_decisions_5_16,
     owner_decisions_5_17,
     owner_decisions_5_18,
+    owner_decisions_5_20a1,
 )
 
 _LIABILITY_LINE_RE = re.compile(r"^\s*-\s*Liability\s*:.*$", flags=re.IGNORECASE | re.MULTILINE)
@@ -1509,6 +1511,150 @@ def _sync_schedule_basis_517(text: str) -> str:
     return result
 
 
+def _synchronise_5_20a1_document(
+    document: dict[str, Any],
+    commercial: dict[str, Any],
+    blueprint_fixture: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Idempotent current-revision sync for the corrected 5.20A1 commercial record.
+
+    Revision 9 / index 8 stays user-facing.  The historical 5.15-5.18 branches
+    are intentionally not run: they carry Revision 7/8 constants and would
+    downgrade the document.  Unsupported document revisions are rejected before
+    any field is changed.
+    """
+    from . import scenario_b_revision9 as r9
+
+    if document.get("revision_number") != r9.REVISION_NUMBER or document.get(
+        "revision_index"
+    ) != r9.REVISION_INDEX:
+        raise ValueError(
+            "The 5.20A1 commercial sync supports only Revision 9 (index 8); "
+            f"got revision_number={document.get('revision_number')!r}, "
+            f"revision_index={document.get('revision_index')!r}"
+        )
+
+    candidate = copy.deepcopy(document)
+    report: dict[str, Any] = {"changed": [], "unchanged": []}
+
+    def record(name: str, before: Any, after: Any) -> None:
+        report["changed" if before != after else "unchanged"].append(name)
+
+    before = candidate.get("intellectual_property", "")
+    candidate["intellectual_property"] = _synchronise_intellectual_property(
+        str(before or ""), commercial
+    )
+    record("intellectual_property", before, candidate["intellectual_property"])
+
+    before = candidate.get("executive_summary", "")
+    bullet = liability_executive_bullet(commercial)
+    summary = str(before or "")
+    if _LIABILITY_LINE_RE.search(summary):
+        summary = _LIABILITY_LINE_RE.sub(lambda _match: bullet, summary, count=1)
+    elif summary.strip():
+        summary = summary.rstrip() + "\n\nCommercial terms:\n" + bullet
+    else:
+        summary = bullet
+    candidate["executive_summary"] = summary
+    record("executive_summary", before, summary)
+
+    before = copy.deepcopy(candidate.get("compliance_notes") or [])
+    notes = [str(note or "") for note in before]
+    note = liability_compliance_note(commercial)
+    replaced = False
+    for index, text in enumerate(notes):
+        if _LIABILITY_NOTE_RE.search(text):
+            notes[index] = note
+            replaced = True
+            break
+    if not replaced:
+        notes.append(note)
+    candidate["compliance_notes"] = notes
+    record("compliance_notes", before, notes)
+
+    for clause in candidate.get("clauses") or []:
+        number = str(clause.get("number"))
+        before = clause.get("body", "")
+        if number == "4":
+            clause["body"] = r9.CLAUSE_4_BODY
+        elif number == "5":
+            clause["body"] = normalise_clause_5(str(before or ""))
+        elif number == "7":
+            clause["body"] = str(candidate.get("change_control") or "")
+        elif number == "15":
+            clause["body"] = r9.CLAUSE_15_BODY
+        elif number == "9":
+            clause["body"] = clause_9_body(commercial)
+        elif number == "14":
+            clause["body"] = _synchronise_clause_14(str(before or ""))
+        record(f"clause_{number}", before, clause.get("body", ""))
+
+    change_control = str(candidate.get("change_control") or "")
+    if r9.REV9_CLAUSE_7_APPENDIX not in change_control:
+        change_control = change_control.rstrip() + r9.REV9_CLAUSE_7_APPENDIX
+    before = candidate.get("change_control")
+    candidate["change_control"] = change_control
+    record("change_control", before, change_control)
+    for clause in candidate.get("clauses") or []:
+        if str(clause.get("number")) == "7":
+            clause["body"] = change_control
+
+    termination = str(candidate.get("termination") or "")
+    old_intro = (
+        "Terminate for material breach after a 30-day cure, or for convenience on 30 days' "
+        "notice. "
+    )
+    if old_intro in termination and r9.OD3_TEXT not in termination:
+        termination = r9.REV9_TERMINATION_INTRO + termination[len(old_intro) :]
+    if r9.REV9_TERMINATION_ADDITION not in termination:
+        termination = termination.rstrip() + r9.REV9_TERMINATION_ADDITION
+    before = candidate.get("termination")
+    candidate["termination"] = termination
+    record("termination", before, termination)
+
+    before = copy.deepcopy(candidate.get("schedules") or [])
+    schedules = copy.deepcopy(before)
+    for index, schedule in enumerate(schedules):
+        if isinstance(schedule, dict) and str(schedule.get("schedule")) == "2":
+            schedules[index] = _schedule_2(commercial)
+    candidate["schedules"] = schedules
+    record("schedule_2", before, schedules)
+
+    for field, value in (
+        ("revision", r9.DOCUMENT_REVISION_FIELD),
+        ("revision_index", r9.REVISION_INDEX),
+        ("revision_number", r9.REVISION_NUMBER),
+        ("revision_label", r9.REVISION_LABEL),
+        ("acceptance_pack_statement", B24_ACCEPTANCE_PACK_STATEMENT),
+    ):
+        before = candidate.get(field)
+        candidate[field] = value
+        record(field, before, value)
+
+    report["commercial_record_version"] = commercial.get("commercial_record_version")
+    report["approved_ip_liability_statement"] = APPROVED_IP_LIABILITY_STATEMENT
+    report["derived_fields"] = [
+        "intellectual_property",
+        "executive_summary",
+        "compliance_notes",
+        "clause_4",
+        "clause_5",
+        "clause_7",
+        "clause_9",
+        "clause_14_5",
+        "clause_15",
+        "change_control",
+        "termination",
+        "schedule_2",
+        "revision",
+        "revision_index",
+        "revision_number",
+        "revision_label",
+        "acceptance_pack_statement",
+    ]
+    return {"document": candidate, "report": report}
+
+
 def synchronise_scenario_b_commercial_text(
     document: dict[str, Any],
     commercial: dict[str, Any],
@@ -1520,6 +1666,14 @@ def synchronise_scenario_b_commercial_text(
     Clause 9 / Clause 14.5, citations, the Blueprint, Schedule 1 and every other clause are
     preserved byte-for-byte.
     """
+    if owner_decisions_5_20a1(commercial):
+        return _synchronise_5_20a1_document(document, commercial, blueprint_fixture)
+    if int(document.get("revision_number") or 0) >= 9:
+        raise ValueError(
+            "Legacy commercial sync applies only to historical revisions <= 8; "
+            "use the 5.20A1 current branch for Revision 9"
+        )
+
     candidate = copy.deepcopy(document)
     report: dict[str, Any] = {"changed": [], "unchanged": []}
 

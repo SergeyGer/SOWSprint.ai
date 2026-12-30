@@ -1,0 +1,94 @@
+{
+  "audit_group_id": "audit-group-d61262794521a6cd",
+  "audit_trail_entries_added_by_preflight": 0,
+  "authorization_id": "SCENARIO-B-PHASE520B-REV9A1-THREE-CRITIC-AUDITS",
+  "blocked": true,
+  "blocker_codes": [
+    "AUTHORIZATION_PENDING"
+  ],
+  "blockers": [
+    {
+      "code": "AUTHORIZATION_PENDING",
+      "detail": {
+        "authorised": false,
+        "status": "PENDING_OWNER_AUTHORIZATION"
+      },
+      "message": "authorization status is pending owner decision; paid calls are refused"
+    }
+  ],
+  "build_id": "scenario-b-revision-9-build-5.20A1-d61262794521",
+  "candidate_binding": {
+    "path": "docs/fin-509/phase5.20a1-revision-9-candidate.json",
+    "sha256": "c40640f504d3e498542a123e1c6545587b83616fb0e1eb0cdd9f0d7d644c1aa5"
+  },
+  "checks": {
+    "artifact_consistency": true,
+    "authorization_pending": true,
+    "authorization_stale": false,
+    "budget_ok": true,
+    "config_v1_9_0": true,
+    "deterministic_checks_ok": true,
+    "group_derived_from_snapshot": true,
+    "historical_preserved": true,
+    "projected_worst_case_per_call_usd": 0.28657,
+    "request_hash_matches": true,
+    "stale_config_flags": [],
+    "within_phase_cap": true
+  },
+  "config_binding": {
+    "path": "docs/fin-509/scenario-b/controlled-live-config-v1.9.0-pending.json",
+    "sha256": "d777bd419736ac776d60ae6b7aafbffc74a6804ed6dd245b14987c1f5450817b"
+  },
+  "config_version": "1.9.0",
+  "document_sha256": "6896fba83059bc202a3c32791977a00b76dab9ec65ecd3cc68d77783eae3c7dc",
+  "evidence_binding": {
+    "path": "docs/fin-509/phase5.20a1-evidence.txt",
+    "sha256": "33b8645f6d92a2accfaa064281f4952a7d8370608189d9dfd30620af158b7951"
+  },
+  "generated_at_utc": "2026-12-30T10:00:00Z",
+  "network_calls_made_by_preflight": 0,
+  "note": "No paid call, audit, audit-trail entry, live revision row, approval, publication, provisioning or external write is made. The configured group is pre-assigned but zero calls are authorized while pending.",
+  "paid_calls_made_by_preflight": 0,
+  "phase": "5.20A1",
+  "planned_live_phase": "5.20B",
+  "prepared_request_check": {
+    "critic_request": {
+      "frozen_sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e",
+      "ok": true,
+      "sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e"
+    },
+    "frozen_sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e",
+    "ok": true,
+    "pre_call": {
+      "checks": {
+        "max_tokens_matches": true,
+        "model_matches": true,
+        "node_matches": true,
+        "provider_matches": true,
+        "request_hash_matches_frozen": true,
+        "schema_matches": true,
+        "session_id_not_in_request": true,
+        "three_messages": true
+      },
+      "frozen_sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e",
+      "max_tokens": 12000,
+      "model": "gpt-6.1-terra",
+      "ok": true,
+      "prepared_sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e",
+      "provider": "openai"
+    },
+    "prepared_sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e",
+    "request": {
+      "frozen_sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e",
+      "ok": true,
+      "sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e"
+    }
+  },
+  "projected_worst_case_total_usd": 0.85971,
+  "ready_for_live": false,
+  "request_binding": {
+    "path": "docs/fin-509/phase5.20a1-critic-request.json",
+    "sha256": "0aca40aecd5bfd62593d5862d00d5ebe00ed376ee33a05712a71ef76b0858523"
+  },
+  "snapshot_digest": "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85"
+}
