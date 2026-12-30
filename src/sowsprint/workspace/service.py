@@ -14,6 +14,7 @@ from ..provisioning import (
     ProvisioningConfirmation,
     ProvisioningConfirmationConflictError,
     ProvisioningLedger,
+    read_provisioning_history,
 )
 from ..review.clarification_workflow import ClarificationRequest, ClarificationStore
 from .audit_binding import (
@@ -45,7 +46,11 @@ from .decisions import (
     read_provisioning_confirmation,
 )
 from .roles import WorkspacePermission, WorkspaceRole, ensure_permission, parse_workspace_roles
-from .session_proof import sign_session_proof, verify_session_proof
+from .session_proof import (
+    is_session_auth_method,
+    sign_session_proof,
+    verify_session_proof,
+)
 from .status import (
     APPROVED,
     AWAITING_PROVISIONING_CONFIRMATION,
@@ -315,7 +320,9 @@ class WorkspaceService:
         to report which rows publication can trust.  It mirrors the publication checks: signed
         proof, current trusted account, Approver role, claimed roles within trust, unexpired proof.
         """
-        if (decision.auth_method or "") != "session" or not (decision.session_id or "").strip():
+        if not is_session_auth_method(decision.auth_method) or not (
+            decision.session_id or ""
+        ).strip():
             return False
         if not verify_session_proof(
             decision.session_proof,
@@ -369,7 +376,7 @@ class WorkspaceService:
             return False
         if self._synthetic_contour():
             return True
-        if (confirmation.auth_method or "").strip() != "session" or not (
+        if not is_session_auth_method(confirmation.auth_method) or not (
             confirmation.session_id or ""
         ).strip():
             return False
@@ -513,6 +520,17 @@ class WorkspaceService:
 
     def decision_history(self, run_id: str) -> tuple[WorkspaceDecision, ...]:
         return self.decisions.history(run_id)
+
+    def provisioning_history(
+        self, run_id: str, revision: str | None = None
+    ) -> tuple[ProvisioningConfirmation, ...]:
+        """Archived/superseded provisioning confirmations for a run (read-only, issue #454 UI).
+
+        Legacy/untrusted rows replaced by a session-bound confirmation are preserved in
+        ``provisioning_confirmation_history``; the Workspace shows them so the supersede is
+        auditable and old rows are never silently lost.  Missing files/tables read as empty.
+        """
+        return read_provisioning_history(self.config.provisioning_db, run_id, revision)
 
     def _build_case(self, revision: RevisionRecord) -> WorkspaceCase:
         open_requests, clarifications_error = self.reader.open_clarifications(revision.run_id)

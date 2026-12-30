@@ -31,6 +31,7 @@ and explicit revocation invalidate them.  See ``docs/fin-509/phase5.20a-issue451
 from __future__ import annotations
 
 import hashlib
+import math
 import os
 import secrets
 import sqlite3
@@ -131,9 +132,24 @@ def _token_digest(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
-def _bounded_ttl(seconds: float) -> float:
-    """Validate and clamp a session lifetime to the documented hard upper bound."""
-    lifetime = float(seconds)
+def _bounded_ttl(seconds: object) -> float:
+    """Validate and clamp a session lifetime to the documented hard upper bound.
+
+    Issue #454 (L-3): NaN, infinity, zero, negative, boolean and non-numeric values are refused
+    for every in-memory and persistent construction/issue path.  A NaN expiry would otherwise
+    never compare as expired and produce a non-expiring session; non-finite values are never
+    clamped into a valid lifetime.
+    """
+    if isinstance(seconds, bool):
+        raise ValueError("the Workspace session lifetime must be a finite positive number")
+    try:
+        lifetime = float(seconds)  # type: ignore[arg-type]
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(
+            "the Workspace session lifetime must be a finite positive number"
+        ) from exc
+    if not math.isfinite(lifetime):
+        raise ValueError("the Workspace session lifetime must be a finite positive number")
     if lifetime <= 0:
         raise ValueError("the Workspace session lifetime must be positive")
     return min(lifetime, float(MAX_SESSION_TTL_SECONDS))
@@ -533,6 +549,72 @@ class WorkspaceSessionStore:
         }
 
 
+def revoke_session_store(
+    path: str | Path,
+    *,
+    username: str = "",
+    session_id: str = "",
+    revoke_all: bool = False,
+) -> int:
+    """Revoke sessions directly in a persistent session store (Issue #454 L-1).
+
+    This is the DB-only administrative revocation path used by
+    ``scripts/workspace_auth_admin.py revoke-*``.  It intentionally does **not** construct a
+    :class:`WorkspaceSessionStore`, because that store requires the shared proof key in production
+    and revocation neither signs nor verifies anything.  It only deletes session rows (token
+    digests) and therefore cannot grant access or weaken authentication; sign-in and writes still
+    require the production session store and proof key.  The raw bearer token is never read or
+    printed.
+    """
+    text = str(path or "").strip()
+    if not text:
+        raise WorkspaceSessionConfigurationError("no session store path was provided")
+    target = Path(text)
+    if not target.exists():
+        raise WorkspaceSessionConfigurationError(
+            f"the session store does not exist at {target}"
+        )
+    criteria = int(bool(username)) + int(bool(session_id)) + int(bool(revoke_all))
+    if criteria != 1:
+        raise ValueError(
+            "revocation needs exactly one of a username, a session id, or revoke_all"
+        )
+    try:
+        connection = sqlite3.connect(target, timeout=5.0)
+    except sqlite3.Error as exc:
+        raise WorkspaceSessionError(
+            "the shared Workspace session store could not be opened for revocation"
+        ) from exc
+    try:
+        connection.execute("PRAGMA busy_timeout = 5000")
+        exists = connection.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'workspace_sessions'"
+        ).fetchone()
+        if exists is None:
+            raise WorkspaceSessionConfigurationError(
+                f"the session store at {target} has no workspace_sessions table"
+            )
+        with connection:
+            if revoke_all:
+                cursor = connection.execute("DELETE FROM workspace_sessions")
+            elif username:
+                cursor = connection.execute(
+                    "DELETE FROM workspace_sessions WHERE username = ?", (username,)
+                )
+            else:
+                cursor = connection.execute(
+                    "DELETE FROM workspace_sessions WHERE session_id = ?", (session_id,)
+                )
+            count = int(cursor.rowcount or 0)
+        return count
+    except sqlite3.Error as exc:
+        raise WorkspaceSessionError(
+            "the shared Workspace session store could not revoke the session(s)"
+        ) from exc
+    finally:
+        connection.close()
+
+
 _DEFAULT_STORE: WorkspaceSessionStore | None = None
 _DEFAULT_STORE_LOCK = threading.Lock()
 
@@ -571,4 +653,5 @@ __all__ = [
     "WorkspaceSessionStore",
     "default_session_store",
     "reset_default_session_store",
+    "revoke_session_store",
 ]

@@ -112,11 +112,19 @@ def test_revision8_corrected_intermediate_and_revision9_are_separate() -> None:
     assert candidate["revision_9"]["corrected_intermediate"]["document_sha256"] == CORRECTED_SHA
     # The old rejected Revision 8 live row remains the saved SHA and status.
     rows = {int(row["number"]): row for row in _revision_rows(LIVE_DB)}
-    assert set(rows) == set(range(1, 9))
+    assert set(rows) == set(range(1, 10))
     assert rows[8]["status"] == "rejected"
     assert canonical_digest(rows[8]["document"]) == SAVED_PARENT_SHA
     assert rows[8]["document"]["revision_number"] == 8
-    assert _current_version(LIVE_DB) == 8
+    # Phase 5.20B appended the Revision 9 row after the historical Revision 8 row.
+    assert rows[9]["status"] == "rejected"
+    assert rows[9]["parent_number"] == 8
+    assert rows[9]["audit_id"] == "audit-354afa7fe7b5483d"
+    # Row 9 carries the Phase 5.20A1 corrected Revision 9 document, not either Rev8.
+    assert canonical_digest(rows[9]["document"]) == (
+        "6896fba83059bc202a3c32791977a00b76dab9ec65ecd3cc68d77783eae3c7dc"
+    )
+    assert _current_version(LIVE_DB) == 9
     # The historical file bindings are preserved against the repro snapshot.
     repro = _read(HISTORICAL_REPRO)["comparison"]["before"]["artifacts"]
     assert _sha(SAVED_PARENT) == repro["docs/fin-509/phase5.18-revision-8-candidate.json"]
@@ -143,14 +151,19 @@ def test_audits_0021_to_0026_and_live_store_unchanged() -> None:
     for audit_id, expected in baseline["audits"].items():
         assert _tree(audit_dir / audit_id) == expected
     records = trail.list_audit_records(ROOT / "data" / "scenario_b_live" / "audit-trail")
-    assert len(records) == 26
+    assert len(records) == 28
+    assert {
+        "0027-freeze-audit-354afa7fe7b5483d",
+        "0028-audit-354afa7fe7b5483d",
+    } <= {record["audit_entry_id"] for record in records}
     rows = _revision_rows(LIVE_DB)
-    assert len(rows) == 8
-    for row in rows:
+    assert len(rows) == 9
+    for row in rows[:8]:
         assert _canonical(row) == baseline["scenario_b_live"]["revision_row_hashes"][
             str(row["number"])
         ]
-    assert _current_version(LIVE_DB) == 8
+    assert rows[8]["status"] == "rejected"
+    assert _current_version(LIVE_DB) == 9
     assert baseline["scenario_b_live"]["current_version"] == 8
 
 
@@ -173,22 +186,34 @@ def test_workspace_stays_revision7_and_main_databases_unchanged() -> None:
     assert _sha(ROOT / "data" / "clarifications.db") == baseline["databases"][
         "data/clarifications.db"
     ]
-    assert _sha(LIVE_DB) == baseline["databases"]["data/scenario_b_live/runs.db"]
+    # Phase 5.20B appended Revision 9 to the Scenario B live store. The historical
+    # baseline file hash is preserved for the row/entry checks above (rows 1-8 and
+    # audits 0021-0026), while the live file itself now contains the new row.
+    assert _sha(LIVE_DB) != baseline["databases"]["data/scenario_b_live/runs.db"]
+    assert [row["number"] for row in _revision_rows(LIVE_DB)] == list(range(1, 10))
+    assert _current_version(LIVE_DB) == 9
 
 
 def test_budget_configs_and_active_518_inputs_unchanged() -> None:
     baseline = _read(HISTORICAL_REPRO)["comparison"]["before"]
     ledger = _read(LEDGER)
-    assert _sha(LEDGER) == baseline["budget"]["sha256"]
     assert ledger["approved_budget_usd"] == 24.0
     assert ledger["total_approved_spent_usd"] == 15.186967
     assert ledger["total_approved_remaining_usd"] == 8.813033
-    assert len(ledger["attempts"]) == 14
-    assert len(ledger["phase_authorisations"]) == 2
-    assert _canonical(ledger["attempts"]) == baseline["budget"]["attempts_sha256"]
-    assert _canonical(ledger["phase_authorisations"]) == baseline["budget"][
+    # The historical ledger file hash changed with Phase 5.20B's append-only entries;
+    # the preserved prefix and current totals are checked explicitly.
+    assert _sha(LEDGER) != baseline["budget"]["sha256"]
+    assert len(ledger["attempts"]) == 15
+    assert len(ledger["phase_authorisations"]) == 3
+    assert _canonical(ledger["attempts"][:14]) == baseline["budget"]["attempts_sha256"]
+    assert _canonical(ledger["phase_authorisations"][:2]) == baseline["budget"][
         "phase_authorisations_sha256"
     ]
+    assert ledger["attempts"][14]["phase"] == "5.20B"
+    assert ledger["attempts"][14]["calls"] == []
+    assert ledger["attempts"][14]["spent_usd"] == 0.0
+    assert ledger["attempts"][14]["result_summary"]["audit_execution_status"] == "ERROR"
+    assert ledger["phase_authorisations"][2]["phase"] == "5.20B"
     assert _sha(CONFIG_V160) == baseline["configs"]["active_v1.6.0"]["sha256"]
     assert _sha(CONFIG_V170) == baseline["configs"]["pending_v1.7.0"]["sha256"]
     assert _sha(COMMERCIAL_518) == baseline["configs"]["active_commercial_5.18A-1"]["sha256"]

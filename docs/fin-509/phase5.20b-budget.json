@@ -1,0 +1,319 @@
+{
+  "actual_vs_projected": {
+    "actual_total_usd": 0.0,
+    "projected_worst_case_total_usd": 0.85971,
+    "within_phase_cap": true,
+    "within_projection": true
+  },
+  "approved_budget_usd": 24.0,
+  "audits": [
+    {
+      "audit_group_id": "audit-group-d61262794521a6cd",
+      "audit_ordinal": 1,
+      "audit_role": "primary",
+      "calls": [],
+      "phase520b_remaining_after_usd": 3.0,
+      "result_summary": {
+        "audit_execution_status": "ERROR",
+        "audit_role": "primary",
+        "audit_status": "ERROR",
+        "candidate_acceptance_status": "REJECTED",
+        "document_quality_status": "FAIL",
+        "error": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
+        "findings_count": 0
+      },
+      "spent_usd": 0.0
+    }
+  ],
+  "call_attempts": 1,
+  "continuation_cap_usd": 5.0,
+  "continuation_remaining_usd": 3.57243,
+  "continuation_spent_usd": 1.42757,
+  "critic_calls": 1,
+  "critic_cost_usd": 0.0,
+  "embedding_cost_usd": 0.0,
+  "external_writes": 0,
+  "failed_settled_ordinals": [
+    1
+  ],
+  "generated_at_utc": "2026-12-30T16:20:56.257619+00:00",
+  "ledger_attempts_count": 15,
+  "ledger_path": "docs/fin-509/phase5.12b-budget.json",
+  "ledger_phase_authorisations": [
+    {
+      "additional_audits_authorised": 0,
+      "additional_cap_usd": 3.0,
+      "approved_project_budget_usd": 24.0,
+      "audit_group_id": "audit-group-44cf6f11bc2ee5c4",
+      "audit_plan": {
+        "diagnostic": [
+          2,
+          3
+        ],
+        "primary": [
+          1
+        ],
+        "roles": {
+          "1": "primary",
+          "2": "diagnostic",
+          "3": "diagnostic"
+        }
+      },
+      "authorisation_id": "SCENARIO-B-PHASE519-REV8-THREE-CRITIC-AUDITS",
+      "authorised_by": "owner",
+      "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
+      "blueprint_version": "1.4.0",
+      "commercial_record": "5.18A-1",
+      "critic_calls_authorised": 3,
+      "critic_model": "gpt-6.1-terra",
+      "critic_provider": "openai",
+      "diagnostic_audits": 2,
+      "document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+      "dry_run_integrations": true,
+      "external_calls": 0,
+      "external_read_calls": 0,
+      "external_writes": 0,
+      "fits_overall_budget": true,
+      "fits_phase_cap": true,
+      "full_regenerations_authorised": 0,
+      "human_approval": "not_automatic; a real Workspace decision is required",
+      "integration_calls_authorised": 0,
+      "legal_calls_authorised": 0,
+      "overall_remaining_before_usd": 8.900055,
+      "parent_primary_audit_entry_id": "0016-audit-0f797511301e994b",
+      "parent_text_source_audit_entry_id": "0020-audit-0f797511301e994b",
+      "phase": "5.19",
+      "primary_audits": 1,
+      "prior_total_spent_usd": 15.099945,
+      "projected_worst_case_per_call_usd": 0.274037,
+      "projected_worst_case_total_usd": 0.822111,
+      "provisioning": "not_allowed",
+      "publication": "not_allowed",
+      "recorded_at_utc": "2026-12-28T08:37:05.639109+00:00",
+      "repair_cycles_authorised": 0,
+      "retries_authorised": 0,
+      "revision": 8,
+      "scope": "Scenario B Revision 8: exactly three independent Critic calls (one pre-assigned primary, two diagnostics) by gpt-6.1-terra/OpenAI on one frozen document; no Legal, repair, regeneration, retry, additional audit or integration/external write.",
+      "status": "authorised",
+      "stop_rules": [
+        "input mismatch",
+        "budget risk",
+        "no progress",
+        "repeated unresolved finding",
+        "new commercial decision required"
+      ],
+      "token_limit_increases_authorised": 0,
+      "unused_cap_remains_in_general_budget": true
+    },
+    {
+      "additional_audits_authorised": 0,
+      "additional_cap_usd": 3.0,
+      "approved_project_budget_usd": 24.0,
+      "audit_group_id": "audit-group-106519d226d4b31c",
+      "audit_plan": {
+        "audit_attempt": 8,
+        "audit_group_id": "audit-group-106519d226d4b31c",
+        "audit_id": "audit-e39b632e9843e9be",
+        "destinations": [
+          "jira",
+          "notion"
+        ],
+        "diagnostic_audit_ordinals": [
+          2,
+          3
+        ],
+        "diagnostic_audits": 2,
+        "plan_hash": "248a4e4c1f76",
+        "preassigned_before_any_paid_call": true,
+        "primary_audit_ordinal": 1,
+        "primary_audits": 1,
+        "roles_pre_assigned": [
+          {
+            "audit_ordinal": 1,
+            "role": "primary"
+          },
+          {
+            "audit_ordinal": 2,
+            "role": "diagnostic"
+          },
+          {
+            "audit_ordinal": 3,
+            "role": "diagnostic"
+          }
+        ],
+        "session_ids": {
+          "1": "phase519-correction-live-1",
+          "2": "phase519-correction-live-2",
+          "3": "phase519-correction-live-3"
+        },
+        "snapshot_digest": "106519d226d4b31ca049ee1d91af0c6774e5f7994bef4839bcd73336c6bbe0e1",
+        "snapshot_version": 8
+      },
+      "authorisation_id": "SCENARIO-B-PHASE519-CORRECTION-REV8-THREE-CRITIC-AUDITS",
+      "authorisation_status": "PENDING_OWNER_AUTHORIZATION",
+      "authorised": false,
+      "authorised_by": null,
+      "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
+      "blueprint_version": "1.4.0",
+      "carry_over_assumptions": false,
+      "commercial_record": "5.18A-1",
+      "critic_calls_authorised": 0,
+      "diagnostic_audits": 2,
+      "document_sha256": "c64efa0b59f360b724bc4b8acaf1d2b1e926a024cf38a02c099369dcd5f71023",
+      "dry_run_integrations": true,
+      "external_calls": 0,
+      "external_read_calls": 0,
+      "external_writes": 0,
+      "fits_overall_budget": true,
+      "fits_phase_cap": true,
+      "full_regenerations_authorised": 0,
+      "human_approval": "not_automatic; a real Workspace decision is required",
+      "integration_calls_authorised": 0,
+      "legal_calls_authorised": 0,
+      "no_budget_increase": true,
+      "old_document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+      "old_phase_5_19_authorisation_id": "SCENARIO-B-PHASE519-REV8-THREE-CRITIC-AUDITS",
+      "old_phase_5_19_spent_usd": 0.087022,
+      "overall_remaining_before_usd": 8.813033,
+      "pending_owner_decision": true,
+      "phase": "5.19-correction",
+      "planned_critic_calls": 3,
+      "primary_audits": 1,
+      "prior_total_spent_usd": 15.186967,
+      "projected_worst_case_per_call_usd": 0.274037,
+      "projected_worst_case_total_usd": 0.822111,
+      "provisioning": "not_allowed",
+      "publication": "not_allowed",
+      "recorded_at_utc": "2026-12-28T10:00:00Z",
+      "repair_cycles_authorised": 0,
+      "retries_authorised": 0,
+      "scope": "Pending owner decision: corrected Revision 8 with new SHA-256; if authorized, exactly three Critic calls (1 primary, 2 diagnostics); zero Legal, repair, regeneration, retry, extra audit or integration calls.",
+      "spent_usd": 0.0,
+      "status": "PENDING_OWNER_AUTHORIZATION",
+      "stop_rules": [
+        "input mismatch",
+        "budget risk",
+        "no progress",
+        "repeated unresolved finding",
+        "new commercial decision required"
+      ],
+      "token_limit_increases_authorised": 0,
+      "unspent": true,
+      "unused_cap_remains_in_general_budget": true
+    },
+    {
+      "additional_audits_authorised": 0,
+      "additional_cap_usd": 3.0,
+      "approved_project_budget_usd": 24.0,
+      "audit_group_id": "audit-group-d61262794521a6cd",
+      "audit_plan": {
+        "audit_attempt": 9,
+        "audit_group_id": "audit-group-d61262794521a6cd",
+        "audit_id": "audit-354afa7fe7b5483d",
+        "destinations": [
+          "jira",
+          "notion"
+        ],
+        "diagnostic_audit_ordinals": [
+          2,
+          3
+        ],
+        "diagnostic_audits": 2,
+        "plan_hash": "248a4e4c1f76",
+        "preassigned_before_any_paid_call": true,
+        "primary_audit_ordinal": 1,
+        "primary_audits": 1,
+        "roles_pre_assigned": [
+          {
+            "audit_ordinal": 1,
+            "role": "primary"
+          },
+          {
+            "audit_ordinal": 2,
+            "role": "diagnostic"
+          },
+          {
+            "audit_ordinal": 3,
+            "role": "diagnostic"
+          }
+        ],
+        "session_ids": {
+          "1": "phase520b-live-1",
+          "2": "phase520b-live-2",
+          "3": "phase520b-live-3"
+        },
+        "snapshot_digest": "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85",
+        "snapshot_version": 9
+      },
+      "authorisation_id": "SCENARIO-B-PHASE520B-REV9A1-THREE-CRITIC-AUDITS",
+      "authorisation_status": "AUTHORIZED",
+      "authorised": true,
+      "authorised_by": "owner",
+      "authorization_record": "docs/fin-509/phase5.20b-owner-authorization.json",
+      "blueprint_sha256": "02de7ade8a5bc250c18bba5dc72cf9267f540e6fc8ac1ee3771765500f5b3478",
+      "blueprint_version": "1.4.0",
+      "cap_usd": 3.0,
+      "commercial_record": "5.20A1-1",
+      "critic_calls_authorised": 3,
+      "critic_model": "gpt-6.1-terra",
+      "critic_provider": "openai",
+      "diagnostic_audits": 2,
+      "document_sha256": "6896fba83059bc202a3c32791977a00b76dab9ec65ecd3cc68d77783eae3c7dc",
+      "dry_run_integrations": true,
+      "external_calls": 0,
+      "external_read_calls": 0,
+      "external_writes": 0,
+      "fits_overall_budget": true,
+      "fits_phase_cap": true,
+      "full_regenerations_authorised": 0,
+      "human_approval": "not_automatic; a real Workspace decision is required",
+      "integration_calls_authorised": 0,
+      "legal_calls_authorised": 0,
+      "max_output_tokens_per_call": 12000,
+      "overall_remaining_before_usd": 8.813033,
+      "parent_document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+      "parent_primary_audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+      "parent_snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+      "phase": "5.20B",
+      "phase_label": "Phase 5.20B",
+      "planned_critic_calls": 3,
+      "primary_audits": 1,
+      "prior_total_spent_usd": 15.186967,
+      "projected_worst_case_per_call_usd": 0.28657,
+      "projected_worst_case_total_usd": 0.85971,
+      "recorded_at_utc": "2026-12-30T16:17:08.898427+00:00",
+      "repair_cycles_authorised": 0,
+      "retries_authorised": 0,
+      "revision": 9,
+      "snapshot_digest": "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85",
+      "status": "authorized",
+      "token_limit_increases_authorised": 0
+    }
+  ],
+  "ledger_sha256": "3dfd7dd3a1af33dc16455d7066729ddd3243b2f720990bed011ca9c714c5b8ef",
+  "legal_cost_usd": 0.0,
+  "note": "No paid Critic call was made. The ledger contains one Phase 5.20B attempt row for audit 1 with spent_usd 0.0 and status ERROR (executor pre-call NameError). Unused Phase 5.20B cap remains in the general budget; the remaining ordinals are not retried.",
+  "overall_remaining_before_usd": 8.813033,
+  "paid_calls_made": 0,
+  "phase": "5.20B",
+  "phase520b_authorisation_cap_usd": 3.0,
+  "phase520b_authorisation_id": "SCENARIO-B-PHASE520B-REV9A1-THREE-CRITIC-AUDITS",
+  "phase520b_remaining_after_usd": 3.0,
+  "phase520b_spent_before_usd": 0.0,
+  "phase520b_spent_this_phase_usd": 0.0,
+  "prior_total_spent_usd": 15.186967,
+  "projected_worst_case_total_usd": 0.85971,
+  "regeneration_cost_usd": 0.0,
+  "remaining_authorised_ordinals_not_used": [
+    2,
+    3
+  ],
+  "repair_cost_usd": 0.0,
+  "reserved_call_ordinals": [
+    1
+  ],
+  "technical_stop": "docs/fin-509/phase5.20b-technical-stop.json",
+  "total_approved_remaining_usd": 8.813033,
+  "total_approved_spent_usd": 15.186967,
+  "unused_cap_remains_in_general_budget": true
+}

@@ -40,6 +40,7 @@ import base64
 import hashlib
 import hmac
 import json
+import math
 import secrets
 import time
 
@@ -89,6 +90,31 @@ def _clean(value: object) -> str:
     return str(value or "").strip()
 
 
+def normalize_auth_method(value: object) -> str:
+    """Canonical text for the ``auth_method`` column (issue #454 L-4).
+
+    The service and publication predicates must agree on what counts as a session-bound row.
+    Direct SQLite tampering can produce values such as ``" session "`` or ``"SESSION"``; both
+    predicates now use this single normalisation instead of one stripping and the other comparing
+    raw.  This only affects the label: the HMAC proof, trusted account/role checks and session
+    binding remain mandatory.
+    """
+    return _clean(value).lower()
+
+
+def is_session_auth_method(value: object) -> bool:
+    """Whether a ledger row's ``auth_method`` denotes a server-issued session (normalised)."""
+    return normalize_auth_method(value) == "session"
+
+
+def _finite_number(value: object) -> float | None:
+    try:
+        number = float(value)  # type: ignore[arg-type]
+    except (TypeError, ValueError, OverflowError):
+        return None
+    return number if math.isfinite(number) else None
+
+
 def sign_session_proof(
     *,
     action: str,
@@ -120,6 +146,12 @@ def sign_session_proof(
         raise ValueError("a session proof needs an action, run, digest, actor, role and session id")
     if not session_text:
         raise ValueError("a session proof needs a session id")
+    issued_number = _finite_number(issued_at)
+    expires_number = _finite_number(expires_at)
+    if issued_number is None or expires_number is None:
+        raise ValueError("session proof timestamps must be finite numbers")
+    if expires_number <= issued_number:
+        raise ValueError("a session proof must expire after it was issued")
     active_key = _candidate_keys()[0]
     destinations_list = [str(item) for item in destinations if str(item).strip()]
     payload: dict[str, object] = {
@@ -132,8 +164,8 @@ def sign_session_proof(
         "actor_role": role_text,
         "session_id": session_text,
         "auth_source": _clean(auth_source),
-        "issued_at": round(float(issued_at), 6),
-        "expires_at": round(float(expires_at), 6),
+        "issued_at": round(issued_number, 6),
+        "expires_at": round(expires_number, 6),
         "destinations": destinations_list,
     }
     encoded = _b64encode(_canonical(payload))
@@ -144,9 +176,12 @@ def sign_session_proof(
 def _decode_payload(encoded: str) -> dict[str, object] | None:
     try:
         payload = json.loads(_b64decode(encoded).decode("utf-8"))
-    except (ValueError, UnicodeDecodeError):
+    except (ValueError, UnicodeDecodeError, TypeError):
         return None
-    if not isinstance(payload, dict) or int(payload.get("v") or 0) != PROOF_VERSION:
+    if not isinstance(payload, dict):
+        return None
+    version = payload.get("v")
+    if isinstance(version, bool) or not isinstance(version, int) or version != PROOF_VERSION:
         return None
     return payload
 
@@ -160,14 +195,21 @@ def decode_session_proof(proof: str) -> dict[str, object] | None:
     if len(parts) != 3 or parts[0] != PROOF_PREFIX:
         return None
     encoded = parts[1]
+    signature = parts[2]
+    try:
+        encoded_bytes = encoded.encode("ascii")
+        signature_bytes = signature.encode("ascii")
+    except UnicodeEncodeError:
+        # A malformed/non-ASCII proof is data, not a crash: fail closed.
+        return None
     try:
         keys = _candidate_keys()
     except AuthKeyConfigurationError:
         # Missing/unreadable required production key: verification fails closed.
         return None
-    payload_bytes = encoded.encode("ascii")
     for key in keys:
-        if hmac.compare_digest(parts[2], _mac(payload_bytes, key)):
+        expected = _mac(encoded_bytes, key).encode("ascii")
+        if hmac.compare_digest(signature_bytes, expected):
             return _decode_payload(encoded)
     return None
 
@@ -212,24 +254,33 @@ def verify_session_proof(
     if _clean(payload.get("auth_source")) != _clean(auth_source):
         return False
     signed_revision = payload.get("revision_number")
-    if (None if signed_revision is None else int(signed_revision)) != (
-        None if revision_number is None else int(revision_number)
-    ):
+    try:
+        signed_revision_number = None if signed_revision is None else int(signed_revision)
+        expected_revision_number = None if revision_number is None else int(revision_number)
+    except (TypeError, ValueError, OverflowError):
+        return False
+    if signed_revision_number != expected_revision_number:
         return False
     signed_destinations = payload.get("destinations") or []
+    if not isinstance(signed_destinations, list) or not all(
+        isinstance(item, str) for item in signed_destinations
+    ):
+        return False
     expected_destinations = [str(item) for item in destinations if str(item).strip()]
     if sorted(str(item) for item in signed_destinations) != sorted(expected_destinations):
         return False
-    expires_raw = payload.get("expires_at")
-    issued_raw = payload.get("issued_at")
-    try:
-        expires_at = float(expires_raw)  # type: ignore[arg-type]
-        issued_at = float(issued_raw)  # type: ignore[arg-type]
-    except (TypeError, ValueError):
+    expires_at = _finite_number(payload.get("expires_at"))
+    issued_at = _finite_number(payload.get("issued_at"))
+    if expires_at is None or issued_at is None:
         return False
     if expires_at <= issued_at:
         return False
-    return not (require_unexpired and (time.time() if now is None else now) >= expires_at)
+    if not require_unexpired:
+        return True
+    current = _finite_number(time.time() if now is None else now)
+    if current is None:
+        return False
+    return current < expires_at
 
 
 def session_proof_key_status() -> dict[str, object]:
@@ -245,6 +296,8 @@ __all__ = [
     "PROOF_VERSION",
     "AuthKeyConfigurationError",
     "decode_session_proof",
+    "is_session_auth_method",
+    "normalize_auth_method",
     "session_proof_key_status",
     "sign_session_proof",
     "verify_session_proof",

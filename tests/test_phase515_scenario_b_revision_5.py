@@ -550,8 +550,8 @@ def test_revision_5_audit_failed_and_is_persisted_rejected(
     run = store.get_run(sb.LIVE_RUN_ID)
     assert run is not None
     assert run.status == "failed"
-    # Phase 5.19 advanced the run to Revision 8; the Revision 5 row above is unchanged.
-    assert run.current_version == 8
+    # Phase 5.20B advanced the run to Revision 9; the Revision 5 row above is unchanged.
+    assert run.current_version == 9
     assert run.publication_mode == "dry_run"
 
 
@@ -577,9 +577,10 @@ def test_revision_5_audit_report_entry_0007_0008_and_prior_entries_are_preserved
     assert "0008-audit-11faa7aab9b44f38" in records
     verification = trail.verify_audit_store(AUDIT_ROOT)
     assert verification["ok"] is True
-    assert verification["records"] == 26
+    assert verification["records"] == 28
     # Entries 0001-0020 from Phases 5.12B-5.17D remain preserved in order within the
-    # 26-record trail; Phase 5.19 appended the Revision 8 group 0021-0026.
+    # 28-record trail; Phase 5.19 appended the Revision 8 group 0021-0026 and
+    # Phase 5.20B appended the Revision 9 group 0027-0028.
     assert verification["audit_entry_ids"][:20] == [
         "0001-audit-18f09d8a59c1638e",
         "0002-audit-d08d8040e4a26621",
@@ -602,13 +603,17 @@ def test_revision_5_audit_report_entry_0007_0008_and_prior_entries_are_preserved
         "0019-freeze-audit-0f797511301e994b",
         "0020-audit-0f797511301e994b",
     ]
-    assert verification["audit_entry_ids"][20:] == [
+    assert verification["audit_entry_ids"][20:26] == [
         "0021-freeze-audit-f2d51a2ab527fc2d",
         "0022-audit-f2d51a2ab527fc2d",
         "0023-freeze-audit-f2d51a2ab527fc2d",
         "0024-audit-f2d51a2ab527fc2d",
         "0025-freeze-audit-f2d51a2ab527fc2d",
         "0026-audit-f2d51a2ab527fc2d",
+    ]
+    assert verification["audit_entry_ids"][26:] == [
+        "0027-freeze-audit-354afa7fe7b5483d",
+        "0028-audit-354afa7fe7b5483d",
     ]
     freeze = records["0007-freeze-audit-11faa7aab9b44f38"]
     audit = records["0008-audit-11faa7aab9b44f38"]
@@ -639,7 +644,7 @@ def test_phase_5_15_budget_and_single_call_are_recorded() -> None:
     summary = _read(BUDGET_SUMMARY)
     result = _read(LIVE_RESULT)
     attempts = ledger["attempts"]
-    assert len(attempts) == 14
+    assert len(attempts) == 15
     assert [item.get("phase") for item in attempts[5:]] == [
         "5.16C",
         "5.16C",
@@ -650,6 +655,7 @@ def test_phase_5_15_budget_and_single_call_are_recorded() -> None:
         "5.19",
         "5.19",
         "5.19",
+        "5.20B",
     ]
     attempt = attempts[4]
     assert attempt["phase"] == "5.15D"
@@ -666,7 +672,8 @@ def test_phase_5_15_budget_and_single_call_are_recorded() -> None:
     assert attempt["result_summary"]["targeted_repairs_used"] == 0
     assert attempt["phase515_authorisation_cap_usd"] == 3.0
     assert attempt["phase515_remaining_after_usd"] == pytest.approx(2.948464)
-    # Current overarching ledger totals include the Phase 5.19 Revision 8 audits.
+    # Current overarching ledger totals include the Phase 5.19 Revision 8 audits and
+    # the zero-spend Phase 5.20B technical-stop attempt.
     assert ledger["spent_usd"] == pytest.approx(1.42757)
     assert ledger["remaining_usd"] == pytest.approx(3.57243)
     assert ledger["total_approved_spent_usd"] == pytest.approx(15.186967)

@@ -43,7 +43,7 @@ from .config import WorkspaceConfig
 from .decisions import WorkspaceDecision
 from .roles import WorkspaceRole, parse_workspace_roles
 from .service import WorkspaceCase, WorkspaceService
-from .session_proof import verify_session_proof
+from .session_proof import is_session_auth_method, verify_session_proof
 
 #: The audit-trail integrity detail is stable for tests and reports.
 AUDIT_TRAIL_MATCH_FIELDS = ("audit_id", "snapshot_digest", "run_id", "revision_number", "calibration_sha256")
@@ -493,10 +493,9 @@ def evaluate_workspace_publication(
     # server-issued session.  A row created directly in the ledger (or by the old explicit test
     # fallback) has no session proof and cannot authorise publication, even for a real Approver.
     if approval_ok and not synthetic:
-        if (
-            (decision.auth_method or "") != "session"
-            or not (decision.session_id or "").strip()
-        ):
+        if not is_session_auth_method(decision.auth_method) or not (
+            decision.session_id or ""
+        ).strip():
             approval_ok = False
             if code == PublicationCode.ALLOWED.value:
                 code = PublicationCode.APPROVAL_SESSION_REQUIRED.value
@@ -621,10 +620,9 @@ def evaluate_workspace_publication(
                     "the provisioning confirmer's trusted server-side account does not hold the "
                     "Provisioning Authorizer role"
                 )
-            elif (
-                (confirmation.auth_method or "") != "session"
-                or not (confirmation.session_id or "").strip()
-            ):
+            elif not is_session_auth_method(confirmation.auth_method) or not (
+                confirmation.session_id or ""
+            ).strip():
                 provisioning_trusted = False
                 if code == PublicationCode.ALLOWED.value:
                     code = PublicationCode.PROVISIONING_TRUST_REQUIRED.value

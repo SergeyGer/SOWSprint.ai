@@ -23,10 +23,19 @@ HISTORICAL = DOCS / "phase5.20a1-historical-repro.json"
 DRYRUN = DOCS / "phase5.20a1-sowb9-dryrun-evidence.json"
 OLD_CANDIDATE = DOCS / "phase5.20a-revision-9-candidate.json"
 LEDGER = DOCS / "phase5.12b-budget.json"
+OWNER_520B = DOCS / "phase5.20b-owner-authorization.json"
 
 
 def _read(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _canonical(value: object) -> str:
+    import hashlib
+
+    return hashlib.sha256(
+        json.dumps(value, sort_keys=True, ensure_ascii=False, default=str).encode("utf-8")
+    ).hexdigest()
 
 
 def test_corrected_build_identity_bindings_and_owner_versions(tmp_path: Path) -> None:
@@ -111,9 +120,31 @@ def test_pending_config_authorization_budget_and_zero_calls() -> None:
     assert budget["phase_5_20b_provisional"]["provisional_cap_usd"] == 3.0
     assert budget["old_5_20a_intermediate"]["calls_made"] == 0
     ledger = _read(LEDGER)
-    assert len(ledger["attempts"]) == 14
-    assert len(ledger["phase_authorisations"]) == 2
-    assert budget["ledger"]["sha256"] == _sha(LEDGER)
+    historical = _read(HISTORICAL)["comparison"]["before"]
+    # The 5.20A1 budget artifact records the ledger as it stood before Phase 5.20B;
+    # its historical snapshot stays bound to the repro baseline.
+    assert budget["ledger"]["attempts_count"] == 14
+    assert budget["ledger"]["sha256"] == historical["budget"]["sha256"]
+    # The current ledger is append-only: 5.20B appended the Revision 9 technical-stop
+    # attempt and phase authorisation after the preserved 14 attempts / 2 authorisations.
+    assert len(ledger["attempts"]) == 15
+    assert len(ledger["phase_authorisations"]) == 3
+    assert _canonical(ledger["attempts"][:14]) == historical["budget"]["attempts_sha256"]
+    assert _canonical(ledger["phase_authorisations"][:2]) == historical["budget"][
+        "phase_authorisations_sha256"
+    ]
+    assert ledger["attempts"][14]["phase"] == "5.20B"
+    assert ledger["attempts"][14]["calls"] == []
+    assert ledger["attempts"][14]["spent_usd"] == 0.0
+    assert ledger["attempts"][14]["result_summary"]["audit_execution_status"] == "ERROR"
+    assert ledger["phase_authorisations"][2]["phase"] == "5.20B"
+    assert ledger["total_approved_spent_usd"] == 15.186967
+    assert ledger["total_approved_remaining_usd"] == 8.813033
+    owner = _read(OWNER_520B)
+    assert owner["status"] == "AUTHORIZED"
+    assert owner["authorization"]["authorisation_status"] == "AUTHORIZED"
+    assert owner["authorization"]["additional_cap_usd"] == 3.0
+    assert owner["authorization"]["audit_group_id"] == "audit-group-d61262794521a6cd"
 
 
 def test_preflight_blocks_pending_and_live_refusal_records_zero_calls() -> None:

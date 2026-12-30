@@ -20,6 +20,12 @@ Defaults come from ``SOWSPRINT_WORKSPACE_SESSION_KEY_FILE`` and
 ``SOWSPRINT_WORKSPACE_SESSION_DB``.  Rotation keeps old keys as verification-only keys for a
 bounded overlap; ``retire-previous-keys`` revokes them.  Revocation is immediate for all processes
 sharing the session SQLite file.
+
+Issue #454 (L-1): ``revoke-user``/``revoke-session``/``revoke-all`` operate directly on the shared
+session store and deliberately do **not** require the proof key.  Revocation only deletes session
+rows (token digests); it cannot sign or validate a session, so a production deployment with a
+missing or malformed proof key can still revoke access.  Sign-in and Workspace writes continue to
+fail closed until the production key and store are configured.
 """
 
 from __future__ import annotations
@@ -181,7 +187,10 @@ def _cmd_retire_previous(args: argparse.Namespace) -> int:
 
 
 def _cmd_revoke(args: argparse.Namespace) -> int:
-    from sowsprint.workspace.auth_session import WorkspaceSessionStore
+    from sowsprint.workspace.auth_session import (
+        WorkspaceSessionError,
+        revoke_session_store,
+    )
 
     path = _session_db(args)
     if not path:
@@ -194,13 +203,19 @@ def _cmd_revoke(args: argparse.Namespace) -> int:
     if not pathlib.Path(path).exists():
         print(f"error: session store does not exist at {path}", file=sys.stderr)
         return 2
-    store = WorkspaceSessionStore(path=path)
-    if args.command == "revoke-user":
-        count = store.revoke_user(args.username)
-    elif args.command == "revoke-session":
-        count = store.revoke_session(args.session_id)
-    else:
-        count = store.revoke_all()
+    # Issue #454 (L-1): revocation is a DB-only deletion and must stay operable even when the
+    # production proof key is missing/misconfigured.  It never weakens sign-in/writes, which
+    # still require the production session store and the shared proof key.
+    try:
+        if args.command == "revoke-user":
+            count = revoke_session_store(path, username=args.username)
+        elif args.command == "revoke-session":
+            count = revoke_session_store(path, session_id=args.session_id)
+        else:
+            count = revoke_session_store(path, revoke_all=True)
+    except (WorkspaceSessionError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     print(f"{args.command}: revoked={count}")
     return 0
 

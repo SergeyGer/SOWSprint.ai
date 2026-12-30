@@ -1,0 +1,170 @@
+{
+  "b28_transfer": {
+    "audit_0022_unchanged": true,
+    "cf_01_cf_02_first_applied_revision_preserved": "Revision 8",
+    "finding_id": "B28",
+    "first_applied_revision_for_b10_b12": "Revision 5",
+    "historical_rejected_revision_8_unchanged": true,
+    "recorded_as_separate_source": true,
+    "source": "Phase 5.19 correction addendum",
+    "transferred": true
+  },
+  "budget": {
+    "approved_budget_usd": 24.0,
+    "phase_5_20a_spent_usd": 0.0,
+    "phase_5_20b_authorised": false,
+    "phase_5_20b_provisional_cap_usd": 3.0,
+    "projected_worst_case_total_usd": 0.859749,
+    "total_approved_remaining_usd": 8.813033,
+    "total_approved_spent_usd": 15.186967
+  },
+  "clarification_provenance_binding": {
+    "path": "docs/fin-509/phase5.20a-clarification-provenance.json",
+    "sha256": "1d2d9e6f729cc988f7f44fb10257aaa5ad74bb02a3bd6807228d8c27df7fbdc4"
+  },
+  "external_writes": 0,
+  "generated_at_utc": "2026-12-29T16:00:00Z",
+  "is_real_approval": false,
+  "is_real_legal_opinion": false,
+  "no_approval_publication_provisioning": true,
+  "no_audits": true,
+  "no_live_revision_row": true,
+  "no_paid_calls": true,
+  "owner_decisions": [
+    {
+      "b28_transfer": {
+        "audit_0022_unchanged": true,
+        "cf_01_cf_02_first_applied_revision_preserved": "Revision 8",
+        "finding_id": "B28",
+        "first_applied_revision_for_b10_b12": "Revision 5",
+        "historical_rejected_revision_8_unchanged": true,
+        "recorded_as_separate_source": true,
+        "source": "Phase 5.19 correction addendum",
+        "transferred": true
+      },
+      "corrected_intermediate_document_sha256": "c64efa0b59f360b724bc4b8acaf1d2b1e926a024cf38a02c099369dcd5f71023",
+      "id": "OD-1",
+      "paid_reaudit_of_corrected_revision_8_authorised": false,
+      "parent_primary_audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+      "revision_9_document_sha256": "8de7fb5722441cc7e0d31fa7f7adebe3e5dc8d3ffa07b26e60a31347fe9e8868",
+      "saved_parent_document_sha256": "58982c821d109f34429847d4799566b19fd0ccb679f10aa1f309aa9fad62004d",
+      "saved_parent_snapshot_digest": "44cf6f11bc2ee5c4dd9132e02ae117f282eb7970d99b55a0983620fd4d268ff1",
+      "status": "IMPLEMENTED_AS_OFFLINE_PREPARATION",
+      "summary": "Historical Revision 8 (58982c82...), audits 0021-0026 and the corrected Revision 8 candidate (c64efa0b...) are preserved. Revision 9 is prepared offline with saved Revision 8 as parent (snapshot digest 44cf6f11..., primary audit 0022), user-facing revision_number 9 / revision_index 8 / Revision 9; B28 is recorded as the separate source of the transferred B10-B12 Revision 5 history correction. CF-01/CF-02 remain first applied in Revision 8. No live row is inserted; Workspace stays Revision 7."
+    },
+    {
+      "absolute_formulations_removed": [
+        "Only the six triggers above release payment",
+        "No other trigger releases payment",
+        "Only the six defined triggers release payment"
+      ],
+      "applied_surfaces": [
+        "Clause 4.1",
+        "Clause 4.3",
+        "Clause 4.4",
+        "Clause 15.3-15.5",
+        "termination field",
+        "payment_terms",
+        "payment_trigger_rule",
+        "Schedule 2",
+        "commercial requirements 5.20A-1",
+        "evidence block",
+        "PDF",
+        "Word"
+      ],
+      "approved_answer_text": "For Scenario B, the six payment triggers in Clause 4.2 govern ordinary scheduled payments. On termination for convenience under Clause 15.2, Clauses 15.3–15.6 govern the final reconciliation and prevail solely for that purpose. The Supplier may invoice a positive reconciliation balance without the unfinished milestone having reached its scheduled acceptance trigger. Count only story points accepted in writing by the Customer for the unfinished milestone. Include eligible documented non-refundable third-party costs once, at actual cost. Retain the existing conditions for P1 and P6, the USD 480,000 limits on aggregate earned amounts and Net Invoiced, and the existing credit and refund rules. The reconciliation does not create a seventh scheduled payment, deem an unfinished milestone accepted or accelerate P6. A valid additional invoice is payable within 30 calendar days after receipt.",
+      "clarification_request_ids": [
+        "clar-44a952d9f2e239bf",
+        "clar-794216999d1297a9"
+      ],
+      "consolidated_finding_id": "REV8-FINDING-01",
+      "control_example": {
+        "accepted_points": "8 of 18",
+        "additional_invoice_usd": 43666.67,
+        "earned_usd": 163666.67,
+        "m2_fee_usd": 96000.0,
+        "p1_m1_invoiced_paid_usd": 120000.0,
+        "p6_usd": 0.0,
+        "pro_rata_usd": 42666.67,
+        "third_party_costs_usd": 1000.0
+      },
+      "id": "OD-2",
+      "status": "APPLIED_IN_REVISION_9",
+      "validation": "verified by revision-9 deterministic checks and legacy gates"
+    },
+    {
+      "applied_surfaces": [
+        "Clause 15.1",
+        "termination field",
+        "executive summary",
+        "compliance notes",
+        "assumptions and dependencies",
+        "Schedule 2 cure_period record",
+        "commercial requirements 5.20A-1",
+        "evidence block"
+      ],
+      "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+      "audit_role": "diagnostic",
+      "deterministic_boundary_tests": [
+        "receipt vs send on different days",
+        "no confirmed receipt",
+        "30th-day expiry",
+        "weekends",
+        "DST change",
+        "timely cure",
+        "no automatic termination"
+      ],
+      "exact_clause_15_1_text": "The 30-calendar-day cure period starts on the calendar day following documented receipt by the breaching party of a written notice identifying the material breach and the required remedy. The day of receipt is excluded. The cure period expires at 00:00 Europe/Berlin on the day immediately following day 30. Only if the breach remains uncured at expiry may the non-breaching party terminate by a separate written notice. Expiry does not automatically terminate the SOW. Clause 15.2 remains unchanged.",
+      "finding_id": "REV8-FINDING-02",
+      "id": "OD-3",
+      "status": "APPLIED_IN_REVISION_9"
+    },
+    {
+      "applied_revision": 9,
+      "clarification_mapping": {
+        "clar-44a952d9f2e239bf": {
+          "answer": "OD-2",
+          "audit_entry_id": "0022-audit-f2d51a2ab527fc2d",
+          "audit_role": "primary",
+          "finding_id": "REV8-FINDING-01",
+          "source_revision": 8
+        },
+        "clar-794216999d1297a9": {
+          "answer": "OD-2",
+          "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+          "audit_role": "diagnostic",
+          "finding_id": "REV8-FINDING-01",
+          "source_revision": 8
+        }
+      },
+      "clarification_provenance_binding": {
+        "path": "docs/fin-509/phase5.20a-clarification-provenance.json",
+        "sha256": "1d2d9e6f729cc988f7f44fb10257aaa5ad74bb02a3bd6807228d8c27df7fbdc4"
+      },
+      "history_preserved": true,
+      "id": "OD-4",
+      "no_customer_contact": true,
+      "od3_separate_record": {
+        "applied_revision": 9,
+        "audit_entry_id": "0024-audit-f2d51a2ab527fc2d",
+        "finding_id": "REV8-FINDING-02"
+      },
+      "source_revision_after": 8,
+      "status": "APPLIED",
+      "verification": {
+        "document_sha256": "8de7fb5722441cc7e0d31fa7f7adebe3e5dc8d3ffa07b26e60a31347fe9e8868",
+        "evidence_sha256": "33b8645f6d92a2accfaa064281f4952a7d8370608189d9dfd30620af158b7951",
+        "verified_before_applied_revision_recorded": true
+      }
+    }
+  ],
+  "phase": "5.20A",
+  "planned_live_phase": "5.20B",
+  "record_version": "5.20A-1",
+  "source": "Independent owner review of PR #450 (SOWSprint_PR450_Review_RU.md), 29 December 2026; synthetic scenario fixture only",
+  "synthetic": true,
+  "validation": {
+    "clarification_provenance_ok": true,
+    "ok": true
+  }
+}

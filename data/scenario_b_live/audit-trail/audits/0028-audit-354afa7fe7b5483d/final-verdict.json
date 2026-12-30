@@ -1,0 +1,54 @@
+{
+  "audit_error": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
+  "audit_execution_status": "ERROR",
+  "audit_identifiers": {
+    "audit_id": "audit-354afa7fe7b5483d",
+    "completion_tokens": 0,
+    "configured_provider": "openai",
+    "cost_usd": 0.0,
+    "model": "gpt-6.1-terra",
+    "prompt_tokens": 0,
+    "provider": "openai",
+    "revision": 9,
+    "run_id": "run-scenario-b-live-001",
+    "session_id": "phase520b-live-1",
+    "snapshot_hash": "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85",
+    "used_provider": "openai"
+  },
+  "audit_status": "ERROR",
+  "audit_status_reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
+  "audit_trace": {
+    "calibration": {},
+    "deterministic_checks": [],
+    "errors": [
+      "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined"
+    ],
+    "normalization": {}
+  },
+  "candidate_acceptance": {
+    "accepted": false,
+    "candidate_acceptance_status": "REJECTED",
+    "reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined"
+  },
+  "candidate_acceptance_status": "REJECTED",
+  "degradation_reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
+  "degraded": true,
+  "document_quality_status": "FAIL",
+  "final_audit_verdict": {
+    "audit_execution_status": "ERROR",
+    "document_quality_status": "FAIL",
+    "findings_count": 0,
+    "passed": false,
+    "quality_score": 0.0
+  },
+  "findings": [],
+  "findings_complete": false,
+  "grounding_ratio": 0.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "NOT_REQUESTED",
+  "passed": false,
+  "publication_eligibility": "NOT_ELIGIBLE",
+  "quality_score": 0.0,
+  "raw_quality_score": 0.0,
+  "summary": ""
+}
