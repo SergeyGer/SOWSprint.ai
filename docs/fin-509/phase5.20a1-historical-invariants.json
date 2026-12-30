@@ -1,0 +1,26 @@
+{
+  "budget": {
+    "approved_budget_usd": 24.0,
+    "remaining_usd": 8.813033,
+    "spent_usd": 15.186967
+  },
+  "checked": [
+    "saved/corrected Revision 8 and Revision 7 artifacts",
+    "old Phase 5.20A candidate JSON/PDF/Word, request, checks, auth, budget, preflight and all phase5.20a-* files",
+    "audits 0021-0026 trees and audit directory list",
+    "live Scenario B revisions 1-8 and current_version 8",
+    "Workspace revisions 1-7 and current_version 7",
+    "Scenario A and main databases",
+    "budget ledger totals, attempts and phase authorisations",
+    "active v1.6.0 config, archived v1.6.0, pending v1.7.0, pending v1.8.0",
+    "old commercial 5.20A-1, semantic matrix 5.20A-1, evidence 5.20a",
+    "clarification rows 16 (unchanged; no rewrite)"
+  ],
+  "errors": [],
+  "generated_at_utc": "2026-12-30T10:00:00Z",
+  "ok": true,
+  "old_audit_group": "audit-group-523da1b7d3364509",
+  "old_calls_made": 0,
+  "old_candidate_document_sha256": "8de7fb5722441cc7e0d31fa7f7adebe3e5dc8d3ffa07b26e60a31347fe9e8868",
+  "phase": "5.20A1"
+}

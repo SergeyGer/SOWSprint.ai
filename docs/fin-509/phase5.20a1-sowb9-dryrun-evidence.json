@@ -1,0 +1,373 @@
+{
+  "checks": {
+    "adapter_all_dry_run": true,
+    "adapter_all_ok": true,
+    "adapter_executed_matches_plan_calls": true,
+    "declared_zero": true,
+    "plan_valid": true,
+    "preview_count_matches_plan_calls": true,
+    "runtime_observed_zero": true,
+    "validation_errors": []
+  },
+  "distinction": {
+    "conclusion": "Both are true; the runtime observation is the independent proof.",
+    "runtime_observed_zero": "runtime_observation.observed_zero is true and counts/events are empty",
+    "text_says_zero": "text_claim.values records zero and dry_run=True"
+  },
+  "entry_points": [
+    {
+      "function": "validate_jira_notion_plan",
+      "meaning": "validates the fixed TEST ONLY dry-run plan",
+      "module": "sowsprint.review.scenario_b"
+    },
+    {
+      "function": "dry_run_preview",
+      "meaning": "the SOWB-9 preview called by the paid-run scripts",
+      "module": "sowsprint.review.scenario_b"
+    },
+    {
+      "function": "dry-run adapter simulation",
+      "meaning": "executes all 19 planned calls through the Jira/Notion connectors with dry_run=True",
+      "module": "sowsprint.tools.executor.ToolExecutor.execute"
+    }
+  ],
+  "external_writes": 0,
+  "finding": "SOWB-9 Jira/Notion dry-run zero external calls — runtime observation",
+  "generated_at_utc": "2026-12-30T10:00:00Z",
+  "paid_calls": 0,
+  "passed": true,
+  "phase": "5.20A1",
+  "plan_binding": {
+    "path": "docs/fin-509/scenario-b/jira-notion-test-plan.json",
+    "plan_calls": 19,
+    "sha256": "1b74a0434ac959081d20a0b80065d45401a558ab72856f02292cc59e9a7abf56",
+    "tools": {
+      "create_jira_issue": 17,
+      "create_jira_project_workspace": 1,
+      "create_notion_page": 1
+    }
+  },
+  "runtime_observation": {
+    "adapter_dry_run": {
+      "all_dry_run": true,
+      "executed": 19,
+      "failed": 0,
+      "report_dry_run": true,
+      "report_target": "jira+notion",
+      "results": [
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST",
+          "resource_url": "https://jira.local/projects/SOWBTEST",
+          "tool": "create_jira_project_workspace"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-1",
+          "resource_url": "https://jira.local/browse/SOWBTEST-1",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-2",
+          "resource_url": "https://jira.local/browse/SOWBTEST-2",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-3",
+          "resource_url": "https://jira.local/browse/SOWBTEST-3",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-4",
+          "resource_url": "https://jira.local/browse/SOWBTEST-4",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-5",
+          "resource_url": "https://jira.local/browse/SOWBTEST-5",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-6",
+          "resource_url": "https://jira.local/browse/SOWBTEST-6",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-7",
+          "resource_url": "https://jira.local/browse/SOWBTEST-7",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-8",
+          "resource_url": "https://jira.local/browse/SOWBTEST-8",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-9",
+          "resource_url": "https://jira.local/browse/SOWBTEST-9",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-10",
+          "resource_url": "https://jira.local/browse/SOWBTEST-10",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-11",
+          "resource_url": "https://jira.local/browse/SOWBTEST-11",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-12",
+          "resource_url": "https://jira.local/browse/SOWBTEST-12",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-13",
+          "resource_url": "https://jira.local/browse/SOWBTEST-13",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-14",
+          "resource_url": "https://jira.local/browse/SOWBTEST-14",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-15",
+          "resource_url": "https://jira.local/browse/SOWBTEST-15",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-16",
+          "resource_url": "https://jira.local/browse/SOWBTEST-16",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "SOWBTEST-17",
+          "resource_url": "https://jira.local/browse/SOWBTEST-17",
+          "tool": "create_jira_issue"
+        },
+        {
+          "dry_run": true,
+          "ok": true,
+          "resource_key": "notion-page-0001",
+          "resource_url": "https://notion.so/notion-page-0001",
+          "tool": "create_notion_page"
+        }
+      ],
+      "succeeded": 19,
+      "summary": "19 call(s) succeeded, 0 failed against jira+notion (dry-run)."
+    },
+    "counts": {
+      "dns_lookup": 0,
+      "http_client_connect": 0,
+      "httpx_request": 0,
+      "os_exec": 0,
+      "os_spawn": 0,
+      "os_system": 0,
+      "requests_request": 0,
+      "socket_connect": 0,
+      "socket_connect_ex": 0,
+      "socket_create_connection": 0,
+      "socket_sendto": 0,
+      "subprocess": 0,
+      "urllib_request": 0,
+      "webbrowser": 0
+    },
+    "events": [],
+    "guard": {
+      "instrumented": [
+        "socket",
+        "http.client",
+        "urllib.request",
+        "httpx",
+        "requests",
+        "subprocess (audit hook)",
+        "webbrowser",
+        "playwright (import observation; browser launch is a subprocess)"
+      ],
+      "instrumented_modules_seen_at_entry": {
+        "playwright": false,
+        "pyppeteer": false,
+        "selenium": false
+      },
+      "raise_on_attempt": true
+    },
+    "kind": "observed_at_runtime",
+    "observed_external_calls": 0,
+    "observed_external_writes": 0,
+    "observed_zero": true,
+    "preview": [
+      {
+        "index": 1,
+        "issue_type": "",
+        "summary": "SOWBTEST",
+        "tool": "create_jira_project_workspace"
+      },
+      {
+        "index": 2,
+        "issue_type": "Epic",
+        "summary": "[M1] Platform Foundation",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 3,
+        "issue_type": "Story",
+        "summary": "Identity and SSO baseline",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 4,
+        "issue_type": "Story",
+        "summary": "Audit event backbone",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 5,
+        "issue_type": "Story",
+        "summary": "Test environment and CI baseline",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 6,
+        "issue_type": "Epic",
+        "summary": "[M2] Case Lifecycle",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 7,
+        "issue_type": "Story",
+        "summary": "Case intake and validation",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 8,
+        "issue_type": "Story",
+        "summary": "Assignment workflow",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 9,
+        "issue_type": "Story",
+        "summary": "SLA clock and alerts",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 10,
+        "issue_type": "Epic",
+        "summary": "[M3] Document Automation",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 11,
+        "issue_type": "Story",
+        "summary": "Template versioning",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 12,
+        "issue_type": "Story",
+        "summary": "Evidence-linked PDF generation",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 13,
+        "issue_type": "Story",
+        "summary": "Jira and Notion test-environment adapter",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 14,
+        "issue_type": "Epic",
+        "summary": "[M4] Production Readiness",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 15,
+        "issue_type": "Story",
+        "summary": "GDPR retention and data-minimisation controls",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 16,
+        "issue_type": "Story",
+        "summary": "Works Council consultation record",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 17,
+        "issue_type": "Story",
+        "summary": "Security and performance hardening",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 18,
+        "issue_type": "Story",
+        "summary": "Cutover, hypercare and acceptance pack",
+        "tool": "create_jira_issue"
+      },
+      {
+        "index": 19,
+        "issue_type": "",
+        "summary": "Scenario B Synthetic Engagement Summary - TEST ONLY",
+        "tool": "create_notion_page"
+      }
+    ],
+    "preview_count": 19
+  },
+  "text_claim": {
+    "kind": "declared_by_fixture_text",
+    "note": "This is what the plan says; it is not runtime evidence by itself.",
+    "values": {
+      "counts": {
+        "jira_epics": 4,
+        "jira_projects": 1,
+        "jira_stories": 13,
+        "notion_pages": 1,
+        "total_calls": 19
+      },
+      "credentials_used": false,
+      "dry_run": true,
+      "environment": "TEST_ONLY",
+      "external_calls_executed": 0,
+      "external_read_calls_executed": 0,
+      "external_writes_executed": 0,
+      "live_execution_allowed": false,
+      "owner_authorisation_required": true
+    }
+  }
+}
