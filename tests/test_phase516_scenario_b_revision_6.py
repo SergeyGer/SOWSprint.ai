@@ -429,8 +429,8 @@ def test_three_audits_are_independent_archives_of_one_frozen_revision() -> None:
     assert "0013-freeze-audit-14a898e3385500ea" in records
     assert "0014-audit-14a898e3385500ea" in records
     # Scope to explicit entry ids rather than assuming this Revision 6 group is the
-    # latest: the Phase 5.17D entries 0015-0020 and the Phase 5.19 Revision 8 entries
-    # 0021-0026 are preserved after it.
+    # latest: the Phase 5.17D entries 0015-0020, the Phase 5.19 Revision 8 entries
+    # 0021-0026, and the Phase 5.20B Revision 9 entries 0027-0028 are preserved after it.
     assert {
         "0015-freeze-audit-0f797511301e994b",
         "0016-audit-0f797511301e994b",
@@ -447,7 +447,11 @@ def test_three_audits_are_independent_archives_of_one_frozen_revision() -> None:
         "0025-freeze-audit-f2d51a2ab527fc2d",
         "0026-audit-f2d51a2ab527fc2d",
     } <= set(records)
-    assert len(records) == 26
+    assert {
+        "0027-freeze-audit-354afa7fe7b5483d",
+        "0028-audit-354afa7fe7b5483d",
+    } <= set(records)
+    assert len(records) == 28
     request_hashes = set()
     document_hashes = set()
     for entry in (
@@ -511,12 +515,12 @@ def test_primary_failed_document_quality_and_revision_6_is_rejected(
     run = store.get_run(sb.LIVE_RUN_ID)
     assert run is not None
     assert run.status == "failed"
-    # Phase 5.19 advanced the run to Revision 8; the Revision 6 row above is unchanged.
-    assert run.current_version == 8
+    # Phase 5.20B advanced the run to Revision 9; the Revision 6 row above is unchanged.
+    assert run.current_version == 9
     # The historical Phase 5.16 failure still records the document-quality rejection;
-    # the run row's current halt_reason now belongs to the Revision 8 outcome.
+    # the run row's current halt_reason now belongs to the Revision 9 technical stop.
     assert "document quality FAIL" in _read(LIVE_516)["failure"]
-    assert "Revision 8 is rejected" in run.halt_reason
+    assert "CritiqueReport" in run.halt_reason
 
 
 def test_phase_5_16c_budget_three_calls_and_remaining_budget_are_recorded() -> None:
@@ -524,7 +528,10 @@ def test_phase_5_16c_budget_three_calls_and_remaining_budget_are_recorded() -> N
     summary = _read(BUDGET_516)
     live = _read(LIVE_516)
     attempts = ledger["attempts"]
-    assert len(attempts) == 14
+    assert len(attempts) == 15
+    assert attempts[-1]["phase"] == "5.20B"
+    assert attempts[-1]["spent_usd"] == 0.0
+    assert attempts[-1]["result_summary"]["audit_execution_status"] == "ERROR"
     phase516_attempts = [item for item in attempts if item.get("phase") == "5.16C"]
     assert len(phase516_attempts) == 3
     assert [item["audit_ordinal"] for item in phase516_attempts] == [1, 2, 3]

@@ -1,0 +1,30 @@
+{
+  "audit_id": "audit-354afa7fe7b5483d",
+  "audit_ordinal": 1,
+  "audit_role": "primary",
+  "cached_tokens": null,
+  "captured_at_utc": "2026-12-30T16:18:52.025863+00:00",
+  "completion_tokens": null,
+  "cost_usd": null,
+  "error": "NameError: name 'CritiqueReport' is not defined",
+  "finish_reason": null,
+  "freeze_entry_id": "0027-freeze-audit-354afa7fe7b5483d",
+  "freeze_prompt_sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e",
+  "model_reported": null,
+  "model_requested": "gpt-6.1-terra",
+  "phase": "5.20B",
+  "prompt_tokens": null,
+  "provider_reported": null,
+  "provider_requested": "openai",
+  "raw_response_text": "",
+  "request": {
+    "max_tokens_requested": null,
+    "messages": [],
+    "model_requested": null,
+    "node": null,
+    "schema": null
+  },
+  "revision": 9,
+  "snapshot_digest": "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85",
+  "success": null
+}

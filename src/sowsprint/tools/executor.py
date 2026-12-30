@@ -25,6 +25,56 @@ log = get_logger(__name__)
 #: production.  Values are 1/true/yes/on.
 LEGACY_RAW_PROVISIONING_ENV = "SOWSPRINT_ENABLE_LEGACY_RAW_PROVISIONING_CONFIRMATION"
 LEGACY_RAW_PROVISIONING_DISABLED = "legacy_raw_provisioning_disabled"
+#: Issue #454 (L-5): a dry-run executor must never drive live adapters.  This code is returned when
+#: the registry is found to contain a live connector despite ``dry_run=True`` (mode desync).
+TOOL_EXECUTOR_MODE_MISMATCH = "tool_executor_mode_mismatch"
+
+
+class ToolExecutorConfigurationError(RuntimeError):
+    """The executor's dry-run flag disagrees with the registry it was given (fail closed)."""
+
+
+def _bound_handler_owner(handler: Any) -> Any:
+    owner = getattr(handler, "__self__", None)
+    if owner is not None:
+        return owner
+    # functools.partial-style wrappers around a bound method.
+    return getattr(getattr(handler, "func", None), "__self__", None)
+
+
+def registry_has_live_adapters(registry: Any) -> bool:
+    """Whether any registry handler is a bound connector whose own mode is live.
+
+    The executor's ``dry_run`` flag and the adapters' ``dry_run`` property were independent
+    inputs.  ``ToolExecutor(live_registry, dry_run=True)`` therefore skipped every publication
+    gate while the connector still wrote to the external system (issue #454 L-5).  Bound connector
+    handlers expose ``dry_run``; an uninspectable registry is treated as live (fail closed).
+    Arbitrary test registries with plain functions have no such owner and retain dry-run use.
+    """
+    all_tools = getattr(registry, "all", None)
+    if not callable(all_tools):
+        return False
+    try:
+        specs = all_tools()
+    except Exception:
+        return True
+    for spec in specs:
+        owner = _bound_handler_owner(getattr(spec, "handler", None))
+        if owner is None:
+            continue
+        try:
+            marker = owner.dry_run
+        except AttributeError:
+            continue
+        except Exception:
+            return True
+        try:
+            dry = bool(marker() if callable(marker) else marker)
+        except Exception:
+            return True
+        if not dry:
+            return True
+    return False
 
 
 @dataclass
@@ -139,6 +189,15 @@ class ToolExecutor:
         # setting themselves, so the layer that decides whether to write had no idea whether
         # writing was allowed.
         self.dry_run = dry_run
+        # Issue #454 (L-5): reject a mode-desynced direct construction.  AgentNodes builds both
+        # the registry and this flag from the same settings, so normal wiring stays consistent;
+        # a caller cannot pair a live registry with dry_run=True and skip the gate.
+        if self.dry_run and registry_has_live_adapters(self.registry):
+            raise ToolExecutorConfigurationError(
+                "ToolExecutor was constructed with dry_run=True but its registry contains a live "
+                "connector. Construct the registry and executor from the same settings; live "
+                "execution must pass through the publication/provisioning gate."
+            )
 
     def _legacy_raw_confirmation_allowed(self) -> bool:
         """Whether the retired non-Workspace raw-confirmation path is explicitly allowed.
@@ -183,6 +242,19 @@ class ToolExecutor:
         arguments. Without this, a live run would file every story against a
         non-existent parent.
         """
+        # Issue #454 (L-5): also re-check at execution time.  A connector's settings can change
+        # after construction; a dry-run executor must never call a now-live adapter.
+        if self.dry_run and registry_has_live_adapters(self.registry):
+            log.warning("tools.executor_mode_mismatch", run_id=run_id or self.run_id)
+            blocked = IntegrationReport()
+            blocked.refused_reason = (
+                "The executor is in dry-run mode but its registry contains a live connector. "
+                "Refusing to execute; configure the registry and executor consistently so live "
+                "execution passes through the trusted publication/provisioning gate."
+            )
+            blocked.refused_code = TOOL_EXECUTOR_MODE_MISMATCH
+            return blocked
+
         if not self.dry_run:
             from ..policy import PublicationMode, evaluate_publication
 

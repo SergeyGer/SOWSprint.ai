@@ -1,0 +1,48 @@
+{
+  "blocker_codes": [],
+  "external_writes": 0,
+  "generated_at_utc": "2026-12-30T16:18:18.382873+00:00",
+  "network_calls_made": 0,
+  "owner_authorization_record": {
+    "path": "docs/fin-509/phase5.20b-owner-authorization.json",
+    "sha256": "61b1bc0edab9374b5befc1f8875a144579701b6a9523327ee5645bf9f78679ee"
+  },
+  "paid_calls_made": 0,
+  "phase": "5.20B",
+  "pre_authorization_validator": {
+    "path": "docs/fin-509/phase5.20b-mandate-authorization.json",
+    "sha256": "35b0b488e6ef9dc579c1a0fe83bffc60c1c0ae8675dd4d12be2c6e9d40f1fc30"
+  },
+  "preflight": {
+    "path": "docs/fin-509/phase5.20b-preflight.json",
+    "sha256": "f165dd59f36534f0bcb0919080d3990168f3dedb5d5ae4b24d8d0f281ab2a2d5"
+  },
+  "preflight_ready": true,
+  "preserved_pending_record": {
+    "path": "docs/fin-509/phase5.20a1-authorization-pending.json",
+    "sha256": "8d94c3f3c276675c186f71fadef01243d8c9529615a29d0e3ea015d691e8a0b4"
+  },
+  "step1_mandate_fix": {
+    "attached_test_file": "tests/test_pr453_audit_mandate.py",
+    "attached_test_sha256": "f710f0ed68c360deadafb51c728bae9f61da3060a7631a3be278641250d393ba",
+    "command": ".venv/bin/python -m pytest tests/test_pr453_audit_mandate.py -rA",
+    "copied_verbatim": true,
+    "log": {
+      "path": "docs/fin-509/phase5.20b-mandate-tests.log",
+      "sha256": "5e70db24ce848755a26b1582ec5ee0004920fb5115562fd95963614066cb4a82"
+    },
+    "post_fix_result": "15 passed",
+    "pre_fix_result": "5 passed, 10 failed (bdf31ea)",
+    "result": "15 passed"
+  },
+  "validator_tests": {
+    "begin_call_requires_validator": true,
+    "command": ".venv/bin/python -m pytest tests/test_phase520b_mandate.py tests/test_phase520a1_preflight.py -rA",
+    "log": {
+      "path": "docs/fin-509/phase5.20b-validator-tests.log",
+      "sha256": "e1c03a6c9b07210c4c7981a3ea7ade5c7a92c12ff6b78cd3e5debf3351a9e305"
+    },
+    "restart_and_cumulative_budget_tests": true,
+    "result": "25 passed"
+  }
+}

@@ -187,17 +187,28 @@ def test_pending_budget_ledger_is_append_only_and_unspent() -> None:
     ledger = _read(LEDGER)
     baseline = _read(BASELINE)
     budget = _read(BUDGET)
-    assert len(ledger["attempts"]) == 14
-    assert _canonical(ledger["attempts"]) == baseline["budget_attempts_sha256"]
+    assert len(ledger["attempts"]) == 15
+    # The historical 14 attempts stay byte-identical; Phase 5.20B appended a zero-spend
+    # technical-stop attempt after them.
+    assert _canonical(ledger["attempts"][:14]) == baseline["budget_attempts_sha256"]
+    appended = ledger["attempts"][14]
+    assert appended["phase"] == "5.20B"
+    assert appended["calls"] == []
+    assert appended["spent_usd"] == 0.0
+    assert appended["result_summary"]["audit_execution_status"] == "ERROR"
     assert ledger["total_approved_spent_usd"] == 15.186967
     assert ledger["total_approved_remaining_usd"] == 8.813033
     assert ledger["approved_budget_usd"] == 24.0
     assert ledger["spent_usd"] == 1.42757
     assert ledger["remaining_usd"] == 3.57243
-    assert len(ledger["phase_authorisations"]) == 2
+    assert len(ledger["phase_authorisations"]) == 3
     assert _canonical(ledger["phase_authorisations"][:1]) == baseline[
         "budget_phase_auth_sha256"
     ]
+    appended_auth = ledger["phase_authorisations"][2]
+    assert appended_auth["phase"] == "5.20B"
+    assert appended_auth["authorised"] is True
+    assert appended_auth["additional_cap_usd"] == 3.0
     pending = [item for item in ledger["phase_authorisations"] if item["phase"] == "5.19-correction"]
     assert len(pending) == 1
     entry = pending[0]

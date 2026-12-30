@@ -815,22 +815,28 @@ def _provisioning_panel(
         "system."
     )
     remediation = ""
+    trusted_confirmation = False
     if case.provisioning_confirmation is not None:
         confirmation = case.provisioning_confirmation
         remediation = service.provisioning_remediation_reason(case)
         if not remediation:
+            trusted_confirmation = True
             st.success(
                 f"Provisioning confirmed for this revision by **{confirmation.reviewer}** for "
                 f"{', '.join(confirmation.destinations)}. No external system was called."
             )
-            return
-        # Issue #451: surface a legacy/expired/no-longer-trusted confirmation and allow a fresh
-        # session-bound confirmation to supersede it; the old row is archived in the ledger history.
-        st.warning(remediation)
-        st.caption(
-            "The existing confirmation is preserved in the confirmation history. A new "
-            "session-bound confirmation recorded below supersedes it for this revision."
-        )
+        else:
+            # Issue #451: surface a legacy/expired/no-longer-trusted confirmation and allow a fresh
+            # session-bound confirmation to supersede it; the old row is archived in the ledger
+            # history.  Issue #454: the archived row is displayed below, never silently dropped.
+            st.warning(remediation)
+            st.caption(
+                "The existing confirmation is preserved in the confirmation history. A new "
+                "session-bound confirmation recorded below supersedes it for this revision."
+            )
+    _provisioning_history_panel(service, case)
+    if trusted_confirmation:
+        return
     if not case.is_approved:
         st.info("Provisioning is unavailable until the current revision is approved.")
         return
@@ -876,6 +882,34 @@ def _provisioning_panel(
             _decision_error(exc)
         else:
             st.rerun()
+
+
+def _provisioning_history_panel(service: WorkspaceService, case: WorkspaceCase) -> None:
+    """Show archived/superseded provisioning confirmation rows (Issue #454 UI gap).
+
+    A legacy/untrusted confirmation replaced by a session-bound confirmation is archived in
+    ``provisioning_confirmation_history``.  The current row is still shown above; this panel keeps
+    the superseded rows visible and auditable.  It reads the local ledger only: no external system
+    is called and no real provisioning is authorised by displaying history.
+    """
+    history = service.provisioning_history(case.run_id)
+    st.markdown(f"**Provisioning confirmation history ({len(history)})**")
+    if not history:
+        st.caption("No archived/superseded provisioning confirmation is recorded for this run.")
+        return
+    st.caption(
+        "Archived rows preserved by the ledger; superseding a confirmation never deletes the old "
+        "row. Displaying history calls no Jira, Notion or other external system."
+        + (" This is SYNTHETIC TEST STATE history." if case.synthetic else "")
+    )
+    for item in history:
+        st.caption(
+            f"Archived/superseded confirmation — revision digest `{item.revision[:16]}…` by "
+            f"{item.reviewer} for {', '.join(item.destinations) or 'no destinations'} at "
+            f"{item.created_at} · auth_method={item.auth_method or 'legacy/unsigned'} · "
+            f"role={item.actor_role or 'not recorded'} · "
+            f"session={item.session_id or 'not recorded'}"
+        )
 
 
 def _history_panel(service: WorkspaceService, case: WorkspaceCase) -> None:

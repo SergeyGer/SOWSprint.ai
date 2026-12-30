@@ -34,6 +34,11 @@ class ProvisioningConfirmation:
     session_proof: str = ""
 
 
+def _text(value: object) -> str:
+    """Safe text for malformed/tampered DB values (never raises on wrong Python types)."""
+    return str(value or "").strip()
+
+
 def has_valid_session_proof(
     confirmation: ProvisioningConfirmation,
     *,
@@ -43,15 +48,18 @@ def has_valid_session_proof(
     """Whether a confirmation carries a genuine session proof for its exact fields.
 
     This is a server-side cryptographic check only; the trusted-role binding remains the job of the
-    publication evaluator (which re-resolves the confirmer from ``SOWSPRINT_AUTH_USERS``).
+    publication evaluator (which re-resolves the confirmer from ``SOWSPRINT_AUTH_USERS``).  The
+    ``auth_method`` comparison is normalised identically by the service and publication (issue #454
+    L-4); malformed Python types fail closed instead of raising.
     """
+    from .workspace.session_proof import is_session_auth_method, verify_session_proof
+
     if (
-        (confirmation.auth_method or "").strip() != "session"
-        or not (confirmation.session_id or "").strip()
-        or not (confirmation.session_proof or "").strip()
+        not is_session_auth_method(confirmation.auth_method)
+        or not _text(confirmation.session_id)
+        or not _text(confirmation.session_proof)
     ):
         return False
-    from .workspace.session_proof import verify_session_proof
 
     return verify_session_proof(
         confirmation.session_proof,
@@ -336,3 +344,85 @@ class ProvisioningLedger:
 
     def confirmed(self, run_id: str, revision: str) -> bool:
         return self.latest(run_id, revision) is not None
+
+
+def read_provisioning_history(
+    path: str | Path, run_id: str, revision: str | None = None
+) -> tuple[ProvisioningConfirmation, ...]:
+    """Read archived/superseded confirmation rows without creating or writing the ledger.
+
+    Issue #454 UI gap: the Workspace shows the historical rows preserved when a legacy/untrusted
+    confirmation is superseded.  This read-only helper mirrors the decision reader: a missing file
+    or table returns an empty history and never creates a database or a schema.
+    """
+    target = Path(path)
+    if not target.exists():
+        return ()
+    try:
+        connection = sqlite3.connect(f"file:{target.resolve().as_posix()}?mode=ro", uri=True)
+        connection.row_factory = sqlite3.Row
+        try:
+            tables = {
+                str(row[0])
+                for row in connection.execute(
+                    "SELECT name FROM sqlite_master WHERE type = 'table'"
+                ).fetchall()
+            }
+            if "provisioning_confirmation_history" not in tables:
+                return ()
+            columns = {
+                str(item[1])
+                for item in connection.execute(
+                    "PRAGMA table_info(provisioning_confirmation_history)"
+                ).fetchall()
+            }
+            base = ("run_id", "revision", "reviewer", "destinations", "created_at")
+            if not all(name in columns for name in base):
+                return ()
+            optional = [
+                name
+                for name in (
+                    "auth_method",
+                    "actor_role",
+                    "session_id",
+                    "auth_source",
+                    "session_proof",
+                )
+                if name in columns
+            ]
+            selected = ", ".join(base + tuple(optional))
+            query = (
+                f"SELECT {selected} FROM provisioning_confirmation_history WHERE run_id = ?"
+            )
+            args: list[str] = [run_id]
+            if revision is not None:
+                query += " AND revision = ?"
+                args.append(revision)
+            query += " ORDER BY rowid"
+            rows = connection.execute(query, args).fetchall()
+        finally:
+            connection.close()
+    except sqlite3.Error:
+        return ()
+    confirmations: list[ProvisioningConfirmation] = []
+    for row in rows:
+        values = dict(row)
+        confirmations.append(
+            ProvisioningConfirmation(
+                run_id=str(values.get("run_id") or ""),
+                revision=str(values.get("revision") or ""),
+                reviewer=str(values.get("reviewer") or ""),
+                destinations=(
+                    tuple(str(values.get("destinations") or "").split(","))
+                    if values.get("destinations")
+                    else ()
+                ),
+                created_at=str(values.get("created_at") or ""),
+                auth_method=str(values.get("auth_method") or ""),
+                actor_role=str(values.get("actor_role") or ""),
+                session_id=str(values.get("session_id") or ""),
+                auth_source=str(values.get("auth_source") or ""),
+                session_proof=str(values.get("session_proof") or ""),
+            )
+        )
+    return tuple(confirmations)

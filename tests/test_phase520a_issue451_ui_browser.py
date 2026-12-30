@@ -1,10 +1,12 @@
-"""Phase 5.20A — Issue #451 browser check for the legacy-row remediation UI.
+"""Phase 5.20A — Issue #451 (updated by Issue #454) browser check for the legacy-row UI.
 
 Launches the real Workspace against a temporary isolated copy of the frozen Revision 7 fixture,
 seeds one legacy (unsigned) approval and one legacy provisioning row, then verifies that the review
 screen surfaces the remediation and lets the signed-in owner supersede both rows with fresh
-session-bound records.  The temporary copy is refreshed per test module; the real Workspace and the
-real Scenario B stores are never touched.  No external system is called.
+session-bound records.  Issue #454 extends the browser flow to actually use the provisioning
+confirmation form and verify the archived legacy row is shown in the provisioning history.  The
+temporary copy is refreshed per test module; the real Workspace and the real Scenario B stores are
+never touched.  No external system is called.
 """
 
 from __future__ import annotations
@@ -207,11 +209,7 @@ def _login(page, running: dict) -> None:
     _wait_text(page, "Signed in as")
 
 
-def _ledger_history_empty(config: WorkspaceConfig) -> bool:
-    return ProvisioningLedger(config.provisioning_db).history(READY_C) == ()
-
-
-def test_legacy_rows_surface_remediation_and_approval_supersede(legacy_running: dict) -> None:
+def test_legacy_rows_surface_remediation_and_both_supersedes(legacy_running: dict) -> None:
     from playwright.sync_api import sync_playwright
 
     playwright = sync_playwright().start()
@@ -248,6 +246,35 @@ def test_legacy_rows_surface_remediation_and_approval_supersede(legacy_running: 
                 "Destinations (local recording only; nothing is sent)"
             ).count() == 1
             assert "Record a new session-bound confirmation to supersede it" in body
+
+            # Issue #454: actually use the provisioning form in the browser (not only service
+            # tests): choose a destination, tick the explicit confirmation, submit, and verify
+            # the legacy row is archived and shown in the provisioning history.
+            # The multiselect is a react-aria combobox; focus it, open the list, filter to Jira
+            # and select it.  This exercises the real form submission path in the browser.
+            field = page.get_by_label("Destinations (local recording only; nothing is sent)")
+            field.click()
+            page.keyboard.press("ArrowDown")
+            page.wait_for_timeout(1000)
+            field.fill("Jira")
+            page.wait_for_timeout(1000)
+            page.keyboard.press("Enter")
+            page.wait_for_timeout(800)
+            page.get_by_text(
+                "I explicitly confirm provisioning for this exact revision and snapshot digest.",
+                exact=True,
+            ).click()
+            page.get_by_role("button", name="Confirm provisioning").click()
+            _wait_text(page, "Provisioning confirmed for this revision")
+            page.wait_for_timeout(2500)
+            body = page.inner_text("body")
+            assert (
+                "The recorded provisioning confirmation cannot authorise publication" not in body
+            )
+            assert "Provisioning confirmation history (1)" in body
+            assert "Archived/superseded confirmation" in body
+            assert "legacy-provisioner" in body
+            assert page.get_by_role("button", name="Confirm provisioning").count() == 0
         finally:
             context.close()
     finally:
@@ -255,16 +282,17 @@ def test_legacy_rows_surface_remediation_and_approval_supersede(legacy_running: 
             instance.close()
         playwright.stop()
 
-    # The local temporary ledgers now show the browser-superseded session-bound approval and the
-    # still-legacy provisioning row; publication remains blocked until a separate confirmation.
+    # The local temporary ledgers now show the browser-superseded session-bound approval and
+    # provisioning confirmation; the legacy rows are preserved in history, not deleted.
     config = legacy_running["config"]
     auth = ServerAuthContext.from_accounts([("owner", OWNER_DEMO_ROLES)], source="browser-test")
     publication = evaluate_workspace_publication(
         config, run_id=READY_C, require_provisioning=True, auth_context=auth
     )
     # The test process uses its own process-random proof key (the browser server process has a
-    # different one), so cross-process verification fails closed as expected; either way the
-    # legacy provisioning row must not authorise publication.
+    # different one), so cross-process proof verification fails closed as expected.  The browser
+    # UI itself confirmed the record through the server's ledger, and the authoritative row is
+    # now the session-bound one below.
     assert publication.allowed is False
     service = WorkspaceService(config, auth_context=auth)
     case = service.case(READY_C)
@@ -273,6 +301,16 @@ def test_legacy_rows_surface_remediation_and_approval_supersede(legacy_running: 
     assert case.decision.session_proof
     assert case.decision.supersedes_decision_id is not None
     confirmation = case.provisioning_confirmation
-    assert confirmation is not None and confirmation.auth_method == ""
-    assert _ledger_history_empty(config)
+    assert confirmation is not None
+    assert confirmation.auth_method == "session"
+    assert confirmation.reviewer == "owner"
+    assert confirmation.destinations == ("Jira",)
+    assert confirmation.session_proof.startswith("sp1.")
+    history = ProvisioningLedger(config.provisioning_db).history(READY_C)
+    assert len(history) == 1
+    assert history[0].reviewer == "legacy-provisioner"
+    assert history[0].auth_method == ""
+    assert history[0].session_proof == ""
+    assert history[0].destinations == ("Jira",)
+    assert len(service.provisioning_history(READY_C)) == 1
     assert len(service.decision_history(READY_C)) == 2

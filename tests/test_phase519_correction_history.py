@@ -122,18 +122,25 @@ def test_old_revision_8_candidate_and_audits_remain_historical() -> None:
             ROOT / "data" / "scenario_b_live" / "audit-trail"
         )
     )
-    assert len(record_ids) == 26
-    assert record_ids[-6:] == expected_ids
-    # The old live row is still Revision 8 and rejected; no corrected-SHA row was inserted.
+    assert len(record_ids) == 28
+    assert record_ids[20:26] == expected_ids
+    assert record_ids[26:] == [
+        "0027-freeze-audit-354afa7fe7b5483d",
+        "0028-audit-354afa7fe7b5483d",
+    ]
+    # The old live row 8 is still Revision 8 and rejected; the historical rows 1-8 are
+    # byte-identical. Phase 5.20B appended Revision 9 (also rejected) after them.
     rows = _revision_rows(ROOT / "data" / "scenario_b_live" / "runs.db")
-    assert [row["number"] for row in rows] == list(range(1, 9))
-    assert rows[-1]["status"] == "rejected"
-    assert rows[-1]["document"]["revision_number"] == 8
-    for row in rows:
+    assert [row["number"] for row in rows] == list(range(1, 10))
+    assert rows[7]["status"] == "rejected"
+    assert rows[7]["document"]["revision_number"] == 8
+    assert rows[8]["status"] == "rejected"
+    assert rows[8]["document"]["revision_number"] == 9
+    for row in rows[:8]:
         assert _canonical(row) == baseline["scenario_b_live_revision_row_hashes"][
             str(row["number"])
         ]
-    assert _current_version(ROOT / "data" / "scenario_b_live" / "runs.db") == 8
+    assert _current_version(ROOT / "data" / "scenario_b_live" / "runs.db") == 9
     # Workspace remains pinned to Revision 7 and has no corrected row.
     workspace_rows = _revision_rows(ROOT / "data" / "workspace-5.16d" / "real" / "runs.db")
     assert [[row["number"], row["status"]] for row in workspace_rows] == baseline[
@@ -155,7 +162,16 @@ def test_databases_and_phase519_protected_documents_are_unchanged() -> None:
             # allowed change; its runs store and all other protected databases stay
             # byte-identical.
             continue
+        if relative == "data/scenario_b_live/runs.db":
+            # Phase 5.20B appended the rejected Revision 9 row (plus audits 0027-0028);
+            # the historical rows 1-8 and their hashes remain verified above against the
+            # Phase 5.19 baseline, so only the live file hash legitimately changed.
+            continue
         assert _sha(ROOT / relative) == expected, relative
+    live_rows = _revision_rows(ROOT / "data" / "scenario_b_live" / "runs.db")
+    assert [row["number"] for row in live_rows] == list(range(1, 10))
+    assert live_rows[-1]["status"] == "rejected"
+    assert _current_version(ROOT / "data" / "scenario_b_live" / "runs.db") == 9
     provenance = _read(DOCS / "phase5.20a-clarification-provenance.json")
     assert provenance["ok"] is True
     assert provenance["open_after"] == []
@@ -180,12 +196,17 @@ def test_budget_totals_unchanged_and_only_pending_record_added() -> None:
     assert ledger["spent_usd"] == 1.42757
     assert ledger["remaining_usd"] == 3.57243
     assert ledger["cap_usd"] == 5.0
-    assert len(ledger["attempts"]) == 14
-    assert _canonical(ledger["attempts"]) == baseline["budget_attempts_sha256"]
-    assert len(ledger["phase_authorisations"]) == 2
+    assert len(ledger["attempts"]) == 15
+    assert _canonical(ledger["attempts"][:14]) == baseline["budget_attempts_sha256"]
+    assert ledger["attempts"][14]["phase"] == "5.20B"
+    assert ledger["attempts"][14]["spent_usd"] == 0.0
+    assert ledger["attempts"][14]["calls"] == []
+    assert ledger["attempts"][14]["result_summary"]["audit_execution_status"] == "ERROR"
+    assert len(ledger["phase_authorisations"]) == 3
     assert _canonical(ledger["phase_authorisations"][:1]) == baseline[
         "budget_phase_auth_sha256"
     ]
+    assert ledger["phase_authorisations"][2]["phase"] == "5.20B"
     pending = ledger["phase_authorisations"][1]
     assert pending["phase"] == "5.19-correction"
     assert pending["status"] == "PENDING_OWNER_AUTHORIZATION"

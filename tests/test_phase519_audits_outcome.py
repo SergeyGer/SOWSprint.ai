@@ -88,8 +88,12 @@ def _revision_row(connection: sqlite3.Connection, number: int) -> sqlite3.Row:
 
 def test_exactly_six_new_entries_and_three_independent_audits() -> None:
     records = _records()
-    assert len(records) == 26
-    assert sorted(records)[20:] == EXPECTED_IDS
+    assert len(records) == 28
+    assert sorted(records)[20:26] == EXPECTED_IDS
+    assert sorted(records)[26:] == [
+        "0027-freeze-audit-354afa7fe7b5483d",
+        "0028-audit-354afa7fe7b5483d",
+    ]
     assert trail.verify_audit_store(AUDIT_ROOT)["ok"] is True
     for ordinal, freeze_id, audit_id in (
         (1, FREEZE_IDS[0], AUDIT_IDS[0]),
@@ -268,8 +272,9 @@ def test_revision_8_is_rejected_with_parent_lineage_and_no_approval() -> None:
     ) as connection:
         connection.row_factory = sqlite3.Row
         row = _revision_from_sql(_revision_row(connection, 8))
+        row9 = _revision_from_sql(_revision_row(connection, 9))
         run = _run_row(connection)
-    assert row is not None and run is not None
+    assert row is not None and row9 is not None and run is not None
     assert row.status == "rejected"
     assert row.parent_number == 7
     assert row.parent_digest == (
@@ -292,10 +297,23 @@ def test_revision_8_is_rejected_with_parent_lineage_and_no_approval() -> None:
     assert row.audit_report["audit_group"]["parent"][
         "document_text_source_entry_id"
     ] == "0020-audit-0f797511301e994b"
+    # Phase 5.20B appended Revision 9 and advanced the run; the Revision 8 row above
+    # and the historical 5.19 live result remain unchanged.
+    assert row9.status == "rejected"
+    assert row9.parent_number == 8
+    assert row9.parent_digest == row.snapshot_hash
+    assert row9.audit_id == "audit-354afa7fe7b5483d"
+    assert row9.snapshot_hash == (
+        "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85"
+    )
+    assert row9.audit_report["audit_execution_status"] == "ERROR"
+    assert row9.audit_report["audit_group"]["audit_group_id"] == (
+        "audit-group-d61262794521a6cd"
+    )
     assert run["status"] == "failed"
-    assert run["current_version"] == 8
+    assert run["current_version"] == 9
     assert round(run["cost_usd"], 6) == 1.42757
-    assert "all-three-pass gate" in (run["halt_reason"] or "")
+    assert "CritiqueReport" in (run["halt_reason"] or "")
 
 
 def test_consolidated_findings_classification_cf_and_discrepancies() -> None:

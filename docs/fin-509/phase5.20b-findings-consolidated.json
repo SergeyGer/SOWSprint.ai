@@ -1,0 +1,14 @@
+{
+  "audit_group_id": "audit-group-d61262794521a6cd",
+  "classification_legend": {
+    "new regression": "the candidate introduced the audited wording",
+    "new/uncertain (origin not determined)": "no previous audit match and no verified parent-text evidence",
+    "newly detected existing": "the quoted wording and referenced clauses existed in the parent Revision 8 and were not reported in its primary audit",
+    "repeated/persisting": "the same defect was reported in the previous audit"
+  },
+  "count": 0,
+  "document_sha256": "6896fba83059bc202a3c32791977a00b76dab9ec65ecd3cc68d77783eae3c7dc",
+  "findings": [],
+  "phase": "5.20B",
+  "revision": 9
+}

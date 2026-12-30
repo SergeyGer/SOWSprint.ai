@@ -1,0 +1,22 @@
+{
+  "all_match": true,
+  "expected_request_sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e",
+  "network_calls": 0,
+  "paid_calls": 0,
+  "phase": "5.20B",
+  "purpose": "offline pre-call reconstruction regression; no provider call, no network",
+  "sessions": {
+    "1": {
+      "request_sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e",
+      "session_id": "phase520b-live-1"
+    },
+    "2": {
+      "request_sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e",
+      "session_id": "phase520b-live-2"
+    },
+    "3": {
+      "request_sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e",
+      "session_id": "phase520b-live-3"
+    }
+  }
+}

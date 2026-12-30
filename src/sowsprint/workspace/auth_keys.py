@@ -147,7 +147,18 @@ def read_key_file(path: str | Path) -> AuthKeyRing:
         raise AuthKeyConfigurationError(f"the session proof key file {target} cannot be read") from exc
     except ValueError as exc:
         raise AuthKeyConfigurationError(f"the session proof key file {target} is not valid JSON") from exc
-    if not isinstance(payload, dict) or int(payload.get("version") or 0) != KEY_FILE_VERSION:
+    if not isinstance(payload, dict):
+        raise AuthKeyConfigurationError(
+            f"the session proof key file {target} has an unsupported version"
+        )
+    version = payload.get("version")
+    # A malformed version (string/list/object/bool) is operator/DB-controlled input: fail with a
+    # structured AuthKeyConfigurationError instead of leaking ValueError/TypeError.
+    if (
+        isinstance(version, bool)
+        or not isinstance(version, int)
+        or version != KEY_FILE_VERSION
+    ):
         raise AuthKeyConfigurationError(
             f"the session proof key file {target} has an unsupported version"
         )
@@ -276,7 +287,7 @@ def keyring_status(*, key_file: str | Path | None = None) -> dict[str, object]:
     production = is_production_environment()
     try:
         ring = load_keyring(key_file=key_file)
-    except AuthKeyConfigurationError as exc:
+    except (AuthKeyConfigurationError, ValueError, TypeError) as exc:
         return {
             "production": production,
             "configured": False,
