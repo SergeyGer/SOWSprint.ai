@@ -1,0 +1,29 @@
+{
+  "artifacts": {
+    "rejected_pdf": {
+      "bytes": 104751,
+      "path": "docs/fin-509/phase5.20b-attempt02-revision-9-rejected-candidate.pdf",
+      "sha256": "2b2ae94df3b5daefb4a565312f90cae10964ac76b97344531d89493be94035dc",
+      "source_sha256": "2b2ae94df3b5daefb4a565312f90cae10964ac76b97344531d89493be94035dc"
+    },
+    "rejected_word": {
+      "bytes": 65331,
+      "path": "docs/fin-509/phase5.20b-attempt02-revision-9-rejected-candidate.docx",
+      "sha256": "0b21b84dc220c7f2b2aff7238ea95cffc19842cd04d3a737eb788708ed121d8a",
+      "source_sha256": "0b21b84dc220c7f2b2aff7238ea95cffc19842cd04d3a737eb788708ed121d8a"
+    }
+  },
+  "attempt": 2,
+  "document_sha256": "6896fba83059bc202a3c32791977a00b76dab9ec65ecd3cc68d77783eae3c7dc",
+  "no_new_document_content": true,
+  "note": "No document content changed after the frozen Revision 9 inputs. The rejected final artifacts are byte-identical copies of the audited/frozen candidate PDF and Word; the Attempt 02 status is 'rejected' on revision row 9 and in the Workspace attempt history.",
+  "phase": "5.20B",
+  "rejected": true,
+  "revision": 9,
+  "snapshot_digest": "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85",
+  "source": {
+    "candidate_json": "docs/fin-509/phase5.20a1-revision-9-candidate.json",
+    "candidate_pdf": "docs/fin-509/phase5.20a1-revision-9-candidate.pdf",
+    "candidate_word": "docs/fin-509/phase5.20a1-revision-9-word.docx"
+  }
+}

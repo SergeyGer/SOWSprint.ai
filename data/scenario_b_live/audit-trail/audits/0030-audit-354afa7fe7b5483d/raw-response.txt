@@ -1,0 +1,25 @@
+{
+  "passed": false,
+  "quality_score": 0.68,
+  "hallucination_score": 0.0,
+  "grounding_ratio": 1.0,
+  "summary": "All required headings and cited evidence IDs are present. A revision-traceability conflict remains in the acceptance baseline.",
+  "findings": [
+    {
+      "category": "scope_drift",
+      "severity": "high",
+      "location": "Schedule 1, Definition of Done; Clause 5.1",
+      "description": "The engagement-wide Definition of Done requires the final revision to be Revision 8, but the audited candidate and higher-precedence Schedule 2 identify it as Revision 9. Clause 5.1 applies that Definition of Done to M4 and Final Acceptance, so the conflicting revision test can block acceptance and the associated P5 and P6 triggers. Schedule 2's precedence does not correct the contradictory fixed-Blueprint acceptance test.",
+      "evidence": "Schedule 1 requires the final revision to have revision_index 7, revision_number 8 and label 'Revision 8'; the draft and approved commercial traceability specify index 8, number 9 and label 'Revision 9'.",
+      "remediation": "Obtain an explicit written variation authorizing the Revision 9 final-candidate requirement, then align the current Blueprint and Schedule 1 Definition of Done with the Revision 9 structured fields. Preserve Revision 8 as historical and update current Blueprint references consistently; do not silently overwrite the fixed baseline.",
+      "target_node": "legal"
+    }
+  ],
+  "degraded": false,
+  "checked_clauses": 17,
+  "unsupported_citations": [],
+  "repair_instructions": [
+    "Resolve the Revision 8 versus Revision 9 Definition of Done conflict through the approved change-control process while preserving historical records."
+  ],
+  "attempt": 9
+}

@@ -1,0 +1,852 @@
+{
+  "actual_launch_command": ".venv/bin/python scripts/phase520b_attempt02_run.py --live",
+  "actual_launch_note": "Lead launches after review. The old phase520b_run.py --live path remains the closed Attempt 01 historical runner and is not the Attempt 02 launch path. The lead must have the configured OpenAI credential resolution available; the offline dry-run does not use a real key.",
+  "artifacts": {
+    "phase5.20b-attempt02-attached-tests.log": {
+      "path": "docs/fin-509/phase5.20b-attempt02-attached-tests.log",
+      "sha256": "4ca132dd6f889c30f89159a97bbb2e291d42550260ee32860c586b93097c52dd",
+      "size": 98
+    },
+    "phase5.20b-attempt02-authorization.json": {
+      "path": "docs/fin-509/phase5.20b-attempt02-authorization.json",
+      "sha256": "87e394cbe6f2136f7eef02e8b49a18d3263aeb56e4ecc94a2da0bcc0cbddd33e",
+      "size": 8969
+    },
+    "phase5.20b-attempt02-call-journal.jsonl": {
+      "path": "docs/fin-509/phase5.20b-attempt02-call-journal.jsonl",
+      "sha256": "f3aed04fcd31d9a6301dcf1a016797c555f93a7fd6b55dd7709676ce8fa640f0",
+      "size": 689
+    },
+    "phase5.20b-attempt02-mandate-15-tests.log": {
+      "path": "docs/fin-509/phase5.20b-attempt02-mandate-15-tests.log",
+      "sha256": "1c446df41096238bf8bc5f26599d9d0a76838559bc5547aab6940d958ad95220",
+      "size": 99
+    },
+    "phase5.20b-attempt02-new-tests.log": {
+      "path": "docs/fin-509/phase5.20b-attempt02-new-tests.log",
+      "sha256": "c3bccf381074f7f7bb543d3957061d1fbaeabfb58d29001ea0c9d88c1a41b73c",
+      "size": 100
+    },
+    "phase5.20b-attempt02-offline-dryrun.json": {
+      "path": "docs/fin-509/phase5.20b-attempt02-offline-dryrun.json",
+      "sha256": "afda5371a9c00ec1c1d631fb6323e7e8fbd6f0c1087b169defbe053e4486df97",
+      "size": 832515
+    },
+    "phase5.20b-attempt02-preflight.json": {
+      "path": "docs/fin-509/phase5.20b-attempt02-preflight.json",
+      "sha256": "caff04e5ee157091f6dfecab4242c4971b6262e40ec0313af59adf42910c1a98",
+      "size": 44925
+    },
+    "phase5.20b-attempt02-protected-baseline.json": {
+      "path": "docs/fin-509/phase5.20b-attempt02-protected-baseline.json",
+      "sha256": "43582397c8290182542b3d74b36045585479d50e37316ea39d455fac1958a3e1",
+      "size": 104332
+    },
+    "phase5.20b-attempt02-protected-comparison.json": {
+      "path": "docs/fin-509/phase5.20b-attempt02-protected-comparison.json",
+      "sha256": "3247e0713bf03e2aac82ac5ef636cd23392b2cbce82f914cb5effbe3adcb467a",
+      "size": 6206
+    },
+    "phase5.20b-attempt02-ruff.log": {
+      "path": "docs/fin-509/phase5.20b-attempt02-ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "size": 19
+    },
+    "phase5.20b-attempt02-validator-preflight-tests.log": {
+      "path": "docs/fin-509/phase5.20b-attempt02-validator-preflight-tests.log",
+      "sha256": "7320b927f9020b44883f08656c339adb50c5258be703259f7ae76534937bf744",
+      "size": 99
+    }
+  },
+  "attempt": 2,
+  "attempt_authorization_id": "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02",
+  "authorization": {
+    "additional_cap_usd": 0.0,
+    "attempt": 2,
+    "audit_plan_sessions": {
+      "1": "phase520b-attempt02-live-1",
+      "2": "phase520b-attempt02-live-2",
+      "3": "phase520b-attempt02-live-3"
+    },
+    "authorised_by": "owner",
+    "authorization_id": "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02",
+    "closes_attempt_01": {
+      "attempt": 1,
+      "authorization_closed": true,
+      "authorization_id": "SCENARIO-B-PHASE520B-REV9A1-THREE-CRITIC-AUDITS",
+      "authorization_path": "docs/fin-509/phase5.20b-owner-authorization.json",
+      "authorization_sha256": "61b1bc0edab9374b5befc1f8875a144579701b6a9523327ee5645bf9f78679ee",
+      "journal_call_1_spent_usd": 0.0,
+      "journal_call_1_status": "ERROR",
+      "journal_entries": 2,
+      "journal_path": "docs/fin-509/phase5.20b-call-journal.jsonl",
+      "journal_sha256": "9b5faa0ae81c31074d6604a93a758643bf2543ffb064829ba261327d417d00d6",
+      "journal_unused_and_closed_ordinals": [
+        2,
+        3
+      ],
+      "journal_used_ordinals": [
+        1
+      ],
+      "ordinals_2_3_non_reusable": true,
+      "reuse_authorization_forbidden": true,
+      "spent_usd": 0.0,
+      "technical_stop": true
+    },
+    "critic_calls_authorised": 3,
+    "critic_model": "gpt-6.1-terra",
+    "critic_provider": "openai",
+    "diagnostic_audits": 2,
+    "does_not_add_phase_cap": true,
+    "max_output_tokens_per_call": 12000,
+    "old_authorization_rejected": true,
+    "old_ordinals_2_3_non_reusable": true,
+    "path": "/root/projects/SOWSprint/docs/fin-509/phase5.20b-attempt02-authorization.json",
+    "phase_cap_usd": 3.0,
+    "primary_audits": 1,
+    "sha256": "87e394cbe6f2136f7eef02e8b49a18d3263aeb56e4ecc94a2da0bcc0cbddd33e",
+    "status": "AUTHORIZED"
+  },
+  "blockers": [],
+  "blockers_and_notes": [
+    "No preconditions blocker. The lead launches the actual three paid calls later after review.",
+    "The live audit trail, budget ledger, row 9 and all Attempt 01 artifacts remain byte/logically unchanged.",
+    "Audit trail entries 0029–0034 are expected for a complete actual Attempt 02; only the technical-error pair 0029–0030 appeared in the isolated negative scenario.",
+    "The offline dry-run used a synthetic provider and a synthetic non-secret API key; no real credential or network was used.",
+    "The old phase520b_run.py --live path remains the closed Attempt 01 historical path; the Attempt 02 launch path is scripts/phase520b_attempt02_run.py --live.",
+    "Full test suite was not run in this step; targeted suite total was 59 passed.",
+    "Approval, publication, provisioning, Jira/Notion, Film and customer contact remain prohibited; none was performed.",
+    "Transient empty SQLite -wal/-shm sidecars created by test-time read connections to the live runs DB were removed after verification; the runs DB, clarifications DB, audit trail, budget and logical row-9 state remain unchanged.",
+    "The Attempt 02 live path persists the audit/result/history and Workspace-visible statuses; final accepted PDF/Word/review-report/comparison artifact preparation and Workspace refresh after the real calls remain the follow-on finalization step. No automatic approval or publication is performed.",
+    "src/sowsprint/workspace/* is intentionally untouched per instructions. Both outcomes are embedded in row 9 audit_report.attempt_history and exposed by the read-only Workspace status helper; rendering them in an existing Workspace screen requires the workspace-owning agent/lead to consume that field."
+  ],
+  "budget_unchanged": {
+    "after": {
+      "phase_cap_usd": 3.0,
+      "phase_spent_usd": 0.0,
+      "total_approved_remaining_usd": 8.813033,
+      "total_approved_spent_usd": 15.186967
+    },
+    "before": {
+      "phase_cap_usd": 3.0,
+      "phase_spent_usd": 0.0,
+      "total_approved_remaining_usd": 8.813033,
+      "total_approved_spent_usd": 15.186967
+    },
+    "continuation_cap_usd": 5.0,
+    "continuation_remaining_usd": 3.57243,
+    "continuation_spent_usd": 1.42757,
+    "ledger_sha256": "3dfd7dd3a1af33dc16455d7066729ddd3243b2f720990bed011ca9c714c5b8ef",
+    "no_second_cap_added": true,
+    "phase_cap_unspent_usd": 3.0
+  },
+  "checklist": {
+    "actual_audit_entries_0029_0034_only_on_live_run": true,
+    "all_pass_synthetic_scenario": true,
+    "attached_tests_6_of_6": true,
+    "attempt_separation": true,
+    "both_attempt_outcomes_visible": true,
+    "budget_unchanged": true,
+    "mandate_tests_15_of_15": true,
+    "negative_case_matrix_blocks": true,
+    "new_tests_12_of_12": true,
+    "no_commit": true,
+    "no_findings_without_response_does_not_confirm_quality": true,
+    "no_live_store_writes": true,
+    "no_network": true,
+    "no_paid_call_made": true,
+    "offline_three_call_full_cycle": true,
+    "old_authorization_refused": true,
+    "old_ordinals_2_3_not_reused": true,
+    "overall_budget_unchanged": true,
+    "placeholder_0_0_excluded_from_quality_statistics": true,
+    "post_0028_launch_selection": true,
+    "protected_hashes_unchanged": true,
+    "row9_attempt_01_preserved": true,
+    "separate_attempt_authorization": true,
+    "separate_attempt_journal_ordinals_1_3": true,
+    "shared_one_phase_cap_usd_3": true,
+    "synthetic_labels": true,
+    "technical_error_first_call_scenario": true,
+    "workspace_status_read": true
+  },
+  "closed_authorization_id": "SCENARIO-B-PHASE520B-REV9A1-THREE-CRITIC-AUDITS",
+  "commit_made": false,
+  "dry_run": {
+    "all_three_calls_exercised": true,
+    "artifact": "docs/fin-509/phase5.20b-attempt02-offline-dryrun.json",
+    "live_protected_after_sha256": {
+      "audit_trail_files": 394,
+      "audit_trail_sha256": "c3aedf3c8f47eb5048a957b02e4340a70092bdfdfad7de4b7b719bccb675aae7",
+      "budget_ledger_sha256": "3dfd7dd3a1af33dc16455d7066729ddd3243b2f720990bed011ca9c714c5b8ef",
+      "clarifications_db_sha256": "9716e56a8964412391efdd976085fb44dc6268246dc320823cbbb2b9f20fa9ec",
+      "old_authorization_sha256": "61b1bc0edab9374b5befc1f8875a144579701b6a9523327ee5645bf9f78679ee",
+      "old_journal_sha256": "9b5faa0ae81c31074d6604a93a758643bf2543ffb064829ba261327d417d00d6",
+      "old_preflight_sha256": "f165dd59f36534f0bcb0919080d3990168f3dedb5d5ae4b24d8d0f281ab2a2d5",
+      "runs_db_sha256": "afe944e4d888d6c04e49a1b7533a84bbab5e9fa50fa0a61061971a3b3b73016f"
+    },
+    "live_protected_before_sha256": {
+      "audit_trail_files": 394,
+      "audit_trail_sha256": "c3aedf3c8f47eb5048a957b02e4340a70092bdfdfad7de4b7b719bccb675aae7",
+      "budget_ledger_sha256": "3dfd7dd3a1af33dc16455d7066729ddd3243b2f720990bed011ca9c714c5b8ef",
+      "clarifications_db_sha256": "9716e56a8964412391efdd976085fb44dc6268246dc320823cbbb2b9f20fa9ec",
+      "old_authorization_sha256": "61b1bc0edab9374b5befc1f8875a144579701b6a9523327ee5645bf9f78679ee",
+      "old_journal_sha256": "9b5faa0ae81c31074d6604a93a758643bf2543ffb064829ba261327d417d00d6",
+      "old_preflight_sha256": "f165dd59f36534f0bcb0919080d3990168f3dedb5d5ae4b24d8d0f281ab2a2d5",
+      "runs_db_sha256": "afe944e4d888d6c04e49a1b7533a84bbab5e9fa50fa0a61061971a3b3b73016f"
+    },
+    "live_protected_unchanged": true,
+    "negative_cases": {
+      "case_count": 10,
+      "cases": {
+        "attempt_membership_mismatch": {
+          "blocked": true,
+          "blocker_codes": [
+            "ATTEMPT_NUMBER_MISMATCH"
+          ],
+          "case": "attempt_membership_mismatch",
+          "detail": {
+            "claimed_attempt": 1
+          },
+          "expected": "BLOCK",
+          "observed": "BLOCK"
+        },
+        "budget_exceed": {
+          "blocked": true,
+          "blocker_codes": [
+            "BUDGET_EXCEEDED"
+          ],
+          "case": "budget_exceed",
+          "detail": {
+            "attempt_spent_usd": 2.95
+          },
+          "expected": "BLOCK",
+          "observed": "BLOCK"
+        },
+        "extra_phase_cap_rejected": {
+          "blocked": true,
+          "blocker_codes": [
+            "ATTEMPT_AUTHORIZATION_CAP"
+          ],
+          "case": "extra_phase_cap_rejected",
+          "detail": {
+            "additional_cap_usd": 3.0
+          },
+          "expected": "BLOCK",
+          "observed": "BLOCK"
+        },
+        "old_authorization": {
+          "blocked": true,
+          "blocker_codes": [
+            "ATTEMPT_AUTHORIZATION_CAP",
+            "ATTEMPT_AUTHORIZATION_CLOSED_PREVIOUS",
+            "ATTEMPT_AUTHORIZATION_FROZEN_INPUT",
+            "ATTEMPT_AUTHORIZATION_ID_MISMATCH",
+            "ATTEMPT_AUTHORIZATION_PLAN",
+            "ATTEMPT_NUMBER_MISMATCH",
+            "OLD_AUTHORIZATION_NOT_ACCEPTED"
+          ],
+          "case": "old_authorization",
+          "detail": {
+            "authorization_id": "SCENARIO-B-PHASE520B-REV9A1-THREE-CRITIC-AUDITS"
+          },
+          "expected": "BLOCK",
+          "observed": "BLOCK"
+        },
+        "old_authorization_ordinals_2_3_closed": {
+          "blocked": true,
+          "blocker_codes": [
+            "ATTEMPT_AUTHORIZATION_CAP",
+            "ATTEMPT_AUTHORIZATION_CLOSED_PREVIOUS",
+            "ATTEMPT_AUTHORIZATION_FROZEN_INPUT",
+            "ATTEMPT_AUTHORIZATION_ID_MISMATCH",
+            "ATTEMPT_AUTHORIZATION_PLAN",
+            "ATTEMPT_NUMBER_MISMATCH",
+            "OLD_AUTHORIZATION_NOT_ACCEPTED"
+          ],
+          "case": "old_authorization_ordinals_2_3_closed",
+          "detail": {
+            "new_attempt_has_its_own_ordinals": [
+              1,
+              2,
+              3
+            ],
+            "new_journal_calls_used": 0,
+            "old_journal_unused_ordinals_closed": [
+              2,
+              3
+            ],
+            "old_journal_used_ordinals": [
+              1
+            ]
+          },
+          "expected": "BLOCK",
+          "observed": "BLOCK"
+        },
+        "repeated_ordinal": {
+          "blocked": true,
+          "blocker_codes": [
+            "CALL_ORDINAL"
+          ],
+          "case": "repeated_ordinal",
+          "detail": {},
+          "expected": "BLOCK",
+          "observed": "BLOCK"
+        },
+        "request_sha_mismatch": {
+          "blocked": true,
+          "blocker_codes": [
+            "ATTEMPT_AUTHORIZATION_FROZEN_INPUT"
+          ],
+          "case": "request_sha_mismatch",
+          "detail": {
+            "frozen_request_sha256": "1d455c9ea375cb29e8760bcbe48ae8a16cfe51466f2d4252e7bec949cbd7870e"
+          },
+          "expected": "BLOCK",
+          "observed": "BLOCK"
+        },
+        "reserved_call_repeated_after_restart": {
+          "blocked": true,
+          "blocker_codes": [
+            "CALL_ORDINAL"
+          ],
+          "case": "reserved_call_repeated_after_restart",
+          "detail": {},
+          "expected": "BLOCK",
+          "observed": "BLOCK"
+        },
+        "reserved_call_uncertain_next_call_after_restart": {
+          "blocked": true,
+          "blocker_codes": [
+            "CALL_ORDINAL"
+          ],
+          "case": "reserved_call_uncertain_next_call_after_restart",
+          "detail": {
+            "unsettled_ordinals": [
+              1
+            ]
+          },
+          "expected": "BLOCK",
+          "observed": "BLOCK"
+        },
+        "technical_error_first_call": {
+          "blocked": true,
+          "blocker_codes": [
+            "PREVIOUS_CALL_FAILED"
+          ],
+          "case": "technical_error_first_call",
+          "detail": {
+            "failed_calls": [
+              1
+            ]
+          },
+          "expected": "BLOCK",
+          "observed": "BLOCK"
+        }
+      },
+      "ok": true
+    },
+    "network_calls": 0,
+    "network_probe": {
+      "counts": {},
+      "events": [],
+      "observed_zero": true
+    },
+    "paid_calls": 0,
+    "real_runner_path": [
+      "preflight",
+      "attempt authorization/validator",
+      "freeze",
+      "begin/reserve ordinal",
+      "prepare actual request and request SHA check",
+      "fake SDK replacement",
+      "response processing",
+      "cost calculation",
+      "audit trail persistence",
+      "budget attempt persistence",
+      "row 9 attempt history save",
+      "Workspace status read"
+    ],
+    "scenarios": {
+      "all_pass": {
+        "attempt_history": [
+          {
+            "attempt": 1,
+            "authorization_id": "SCENARIO-B-PHASE520B-REV9A1-THREE-CRITIC-AUDITS",
+            "quality": {
+              "audit_completed": false,
+              "audit_execution_status": "ERROR",
+              "correction_statistics_eligible": false,
+              "critic_response_present": false,
+              "document_quality_display": "NOT_ASSESSED",
+              "document_quality_raw": "FAIL",
+              "findings_confirm_quality": false,
+              "findings_count": 0,
+              "outcome": "TECHNICAL_STOP",
+              "placeholder_policy": "A zero quality_score without a Critic response is a technical-stop placeholder; it is excluded from quality comparisons and correction statistics. An empty findings list without a Critic response does not confirm quality.",
+              "quality_assessed": false,
+              "quality_comparison_eligible": false,
+              "quality_placeholder_excluded": true,
+              "quality_score_display": null,
+              "quality_score_for_statistics": null,
+              "quality_score_raw": 0.0,
+              "quality_statement": "Audit not completed. Document quality not assessed.",
+              "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+            },
+            "status": "rejected"
+          },
+          {
+            "attempt": 2,
+            "authorization_id": "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02",
+            "quality": {
+              "audit_completed": true,
+              "audit_execution_status": "PASS",
+              "correction_statistics_eligible": true,
+              "critic_response_present": true,
+              "document_quality_display": "PASS",
+              "document_quality_raw": "PASS",
+              "findings_confirm_quality": true,
+              "findings_count": 0,
+              "outcome": "PASS",
+              "placeholder_policy": "A zero quality_score without a Critic response is a technical-stop placeholder; it is excluded from quality comparisons and correction statistics. An empty findings list without a Critic response does not confirm quality.",
+              "quality_assessed": true,
+              "quality_comparison_eligible": true,
+              "quality_placeholder_excluded": false,
+              "quality_score_display": 1.0,
+              "quality_score_for_statistics": 1.0,
+              "quality_score_raw": 1.0,
+              "quality_statement": "Audit completed; document quality PASS.",
+              "quality_statement_ru": ""
+            },
+            "status": "accepted"
+          }
+        ],
+        "audit_entry_ids": [
+          "0030-audit-354afa7fe7b5483d",
+          "0032-audit-354afa7fe7b5483d",
+          "0034-audit-354afa7fe7b5483d"
+        ],
+        "audit_trail_entry_ids": [
+          "0029-freeze-audit-354afa7fe7b5483d",
+          "0030-audit-354afa7fe7b5483d",
+          "0031-freeze-audit-354afa7fe7b5483d",
+          "0032-audit-354afa7fe7b5483d",
+          "0033-freeze-audit-354afa7fe7b5483d",
+          "0034-audit-354afa7fe7b5483d"
+        ],
+        "audits": 3,
+        "budget": {
+          "attempt_01_spent_usd": 0.0,
+          "attempt_02_attempts_count": 3,
+          "attempt_02_spent_usd": 0.211884,
+          "ledger_attempts_total": 18,
+          "phase_attempts_count": 4,
+          "phase_remaining_usd": 2.788116,
+          "phase_spent_usd": 0.211884,
+          "total_approved_remaining_usd": 8.601149,
+          "total_approved_spent_usd": 15.398851
+        },
+        "external_writes": 0,
+        "final_success": true,
+        "freeze_entry_ids": [
+          "0029-freeze-audit-354afa7fe7b5483d",
+          "0031-freeze-audit-354afa7fe7b5483d",
+          "0033-freeze-audit-354afa7fe7b5483d"
+        ],
+        "network_calls": 0,
+        "outcome": "ACCEPTED_WORKING_REVISION_READY_FOR_MANUAL_REVIEW_AND_APPROVAL",
+        "paid_calls": 0,
+        "row9_saved": {
+          "attempt_authorization_id": "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02",
+          "audit_passed": true,
+          "has_attempt_history": true,
+          "reason": "Attempt 02: all three independent Critic audits of the same frozen Revision 9 passed execution and document quality with no findings; grounding is at or above the unchanged threshold; Candidate Acceptance is ACCEPTED; no open clarifications. Revision 9 is accepted and ready for manual owner review (human approval NOT_REQUESTED; publication NOT_ELIGIBLE).",
+          "status": "accepted"
+        },
+        "status": "accepted",
+        "synthetic_label": "SYNTHETIC OFFLINE DRY RUN — NOT A REAL PROVIDER AUDIT",
+        "synthetic_provider_requests": 3,
+        "workspace": {
+          "approvable": true,
+          "business_status": "Ready for approval",
+          "decision_required": true,
+          "human_approval_requested": false,
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE",
+          "revision_status": "accepted",
+          "status_reason": "All checks passed: audit execution PASS, document quality PASS, Candidate Acceptance ACCEPTED, no unresolved findings, no open clarifications. Awaiting human approval.",
+          "workspace_ready_for_approval": true
+        },
+        "workspace_quality": {
+          "audit_completed": true,
+          "audit_execution_status": "PASS",
+          "correction_statistics_eligible": true,
+          "critic_response_present": true,
+          "document_quality_display": "PASS",
+          "document_quality_raw": "PASS",
+          "findings_confirm_quality": true,
+          "findings_count": 0,
+          "outcome": "PASS",
+          "placeholder_policy": "A zero quality_score without a Critic response is a technical-stop placeholder; it is excluded from quality comparisons and correction statistics. An empty findings list without a Critic response does not confirm quality.",
+          "quality_assessed": true,
+          "quality_comparison_eligible": true,
+          "quality_placeholder_excluded": false,
+          "quality_score_display": 1.0,
+          "quality_score_for_statistics": 1.0,
+          "quality_score_raw": 1.0,
+          "quality_statement": "Audit completed; document quality PASS.",
+          "quality_statement_ru": ""
+        }
+      },
+      "technical_error_first_call": {
+        "attempt_history": [
+          {
+            "attempt": 1,
+            "authorization_id": "SCENARIO-B-PHASE520B-REV9A1-THREE-CRITIC-AUDITS",
+            "quality": {
+              "audit_completed": false,
+              "audit_execution_status": "ERROR",
+              "correction_statistics_eligible": false,
+              "critic_response_present": false,
+              "document_quality_display": "NOT_ASSESSED",
+              "document_quality_raw": "FAIL",
+              "findings_confirm_quality": false,
+              "findings_count": 0,
+              "outcome": "TECHNICAL_STOP",
+              "placeholder_policy": "A zero quality_score without a Critic response is a technical-stop placeholder; it is excluded from quality comparisons and correction statistics. An empty findings list without a Critic response does not confirm quality.",
+              "quality_assessed": false,
+              "quality_comparison_eligible": false,
+              "quality_placeholder_excluded": true,
+              "quality_score_display": null,
+              "quality_score_for_statistics": null,
+              "quality_score_raw": 0.0,
+              "quality_statement": "Audit not completed. Document quality not assessed.",
+              "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+            },
+            "status": "rejected"
+          },
+          {
+            "attempt": 2,
+            "authorization_id": "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02",
+            "quality": {
+              "audit_completed": false,
+              "audit_execution_status": "ERROR",
+              "correction_statistics_eligible": false,
+              "critic_response_present": false,
+              "document_quality_display": "NOT_ASSESSED",
+              "document_quality_raw": "FAIL",
+              "findings_confirm_quality": false,
+              "findings_count": 0,
+              "outcome": "TECHNICAL_STOP",
+              "placeholder_policy": "A zero quality_score without a Critic response is a technical-stop placeholder; it is excluded from quality comparisons and correction statistics. An empty findings list without a Critic response does not confirm quality.",
+              "quality_assessed": false,
+              "quality_comparison_eligible": false,
+              "quality_placeholder_excluded": true,
+              "quality_score_display": null,
+              "quality_score_for_statistics": null,
+              "quality_score_raw": 0.0,
+              "quality_statement": "Audit not completed. Document quality not assessed.",
+              "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+            },
+            "status": "rejected"
+          }
+        ],
+        "audit_entry_ids": [
+          "0030-audit-354afa7fe7b5483d"
+        ],
+        "audit_trail_entry_ids": [
+          "0029-freeze-audit-354afa7fe7b5483d",
+          "0030-audit-354afa7fe7b5483d"
+        ],
+        "audits": 1,
+        "budget": {
+          "attempt_01_spent_usd": 0.0,
+          "attempt_02_attempts_count": 1,
+          "attempt_02_spent_usd": 0.0,
+          "ledger_attempts_total": 16,
+          "phase_attempts_count": 2,
+          "phase_remaining_usd": 3.0,
+          "phase_spent_usd": 0.0,
+          "total_approved_remaining_usd": 8.813033,
+          "total_approved_spent_usd": 15.186967
+        },
+        "external_writes": 0,
+        "final_success": false,
+        "freeze_entry_ids": [
+          "0029-freeze-audit-354afa7fe7b5483d"
+        ],
+        "network_calls": 0,
+        "outcome": "REJECTED_CANDIDATE",
+        "paid_calls": 0,
+        "row9_saved": {
+          "attempt_authorization_id": "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02",
+          "audit_passed": null,
+          "has_attempt_history": true,
+          "reason": "LLMError: openai call failed after 1 attempts: SYNTHETIC OFFLINE PROVIDER FAILURE — no network call",
+          "status": "rejected"
+        },
+        "status": "rejected",
+        "synthetic_label": "SYNTHETIC OFFLINE DRY RUN — NOT A REAL PROVIDER AUDIT",
+        "synthetic_provider_requests": 1,
+        "workspace": {
+          "approvable": false,
+          "business_status": "Review required",
+          "decision_required": true,
+          "human_approval_requested": false,
+          "human_approval_status": "NOT_REQUESTED",
+          "publication_eligibility": "NOT_ELIGIBLE",
+          "revision_status": "rejected",
+          "status_reason": "Approval blocked: the saved revision row is marked REJECTED; human approval requires an explicitly accepted revision (allowed statuses: ACCEPTED); audited is not sufficient. the audit report has no verified explicit primary/diagnostic binding: exactly two diagnostic_audit_entry_ids are required; the audit binding must contain exactly three audit results; exactly one primary audit result is required. diagnostic audit results are unavailable without a verified binding. diagnostic audit results are unavailable without a verified binding. diagnostic findings could not be read. audit execution is ERROR. document quality is FAIL. Candidate Acceptance is REJECTED.",
+          "workspace_ready_for_approval": false
+        },
+        "workspace_quality": {
+          "audit_completed": false,
+          "audit_execution_status": "ERROR",
+          "correction_statistics_eligible": false,
+          "critic_response_present": false,
+          "document_quality_display": "NOT_ASSESSED",
+          "document_quality_raw": "FAIL",
+          "findings_confirm_quality": false,
+          "findings_count": 0,
+          "outcome": "TECHNICAL_STOP",
+          "placeholder_policy": "A zero quality_score without a Critic response is a technical-stop placeholder; it is excluded from quality comparisons and correction statistics. An empty findings list without a Critic response does not confirm quality.",
+          "quality_assessed": false,
+          "quality_comparison_eligible": false,
+          "quality_placeholder_excluded": true,
+          "quality_score_display": null,
+          "quality_score_for_statistics": null,
+          "quality_score_raw": 0.0,
+          "quality_statement": "Audit not completed. Document quality not assessed.",
+          "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+        }
+      }
+    },
+    "sha256": "afda5371a9c00ec1c1d631fb6323e7e8fbd6f0c1087b169defbe053e4486df97",
+    "synthetic": true,
+    "synthetic_label": "SYNTHETIC OFFLINE DRY RUN — NOT A REAL PROVIDER AUDIT"
+  },
+  "external_writes": 0,
+  "generated_at_utc": "2027-01-01T20:42:35.859173+00:00",
+  "history_preservation": {
+    "attempt_01_original_audit_report_sha256": "2934b2e112783767ea60d00c46ce02061eabe00f27cf0d589ee08a01efbcaa3d",
+    "attempt_01_quality_semantics": {
+      "correction_statistics_eligible": false,
+      "findings_confirm_quality": false,
+      "quality_assessed": false,
+      "quality_comparison_eligible": false,
+      "quality_placeholder_excluded": true,
+      "quality_score_for_statistics": null,
+      "quality_statement": "Audit not completed. Document quality not assessed.",
+      "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+    },
+    "attempt_02_quality_semantics": "Assessed only when a Critic response exists; a technical stop is NOT_ASSESSED.",
+    "both_outcomes_visible_in_report_and_workspace": true,
+    "design": "Before the single revision-9 row is updated, the complete original Attempt 01 row is appended to an append-only attempt-history JSONL. The updated row carries Attempt 02 as the current outcome and embeds both attempts in audit_report.attempt_history. A second append-only record captures the saved Attempt 02 row. If history cannot be written first, the row is not overwritten. A row already marked Attempt 02 refuses a second overwrite.",
+    "history_path": "/root/projects/SOWSprint/docs/fin-509/phase5.20b-attempt02-attempt-history.jsonl"
+  },
+  "journal": {
+    "attempt": 2,
+    "authorised_ordinals": [
+      1,
+      2,
+      3
+    ],
+    "authorization_id": "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02",
+    "calls_used_before_actual_launch": 0,
+    "failed_calls": [],
+    "header_only": true,
+    "old_journal_failed_calls": [
+      1
+    ],
+    "old_journal_path": "/root/projects/SOWSprint/docs/fin-509/phase5.20b-call-journal.jsonl",
+    "old_journal_sha256": "9b5faa0ae81c31074d6604a93a758643bf2543ffb064829ba261327d417d00d6",
+    "old_journal_spent_usd": 0.0,
+    "old_journal_unused_and_closed_ordinals": [
+      2,
+      3
+    ],
+    "old_journal_used_ordinals": [
+      1
+    ],
+    "path": "/root/projects/SOWSprint/docs/fin-509/phase5.20b-attempt02-call-journal.jsonl",
+    "settled_ordinals": [],
+    "sha256": "f3aed04fcd31d9a6301dcf1a016797c555f93a7fd6b55dd7709676ce8fa640f0"
+  },
+  "lead_must_launch_actual_calls": true,
+  "live_state_before_launch": {
+    "approved_project_budget_usd": 24.0,
+    "attempt_authorizations": [
+      "SCENARIO-B-PHASE520B-REV9A1-THREE-CRITIC-AUDITS",
+      "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02"
+    ],
+    "audit_trail_records": 28,
+    "audit_trail_revision_9_entries": [
+      "0027-freeze-audit-354afa7fe7b5483d",
+      "0028-audit-354afa7fe7b5483d"
+    ],
+    "budget_attempts": 15,
+    "clarifications_open": 0,
+    "clarifications_total": 16,
+    "current_version": 9,
+    "phase_5_20b_closed_authorisation_rows": 1,
+    "phase_attempts": 1,
+    "phase_authorisations_ledger_rows": 3,
+    "phase_spent_usd": 0.0,
+    "revision_rows": 9,
+    "row9_audit_execution_status": "ERROR",
+    "row9_audit_report_sha256": "2934b2e112783767ea60d00c46ce02061eabe00f27cf0d589ee08a01efbcaa3d",
+    "row9_status": "rejected",
+    "total_approved_remaining_usd": 8.813033,
+    "total_approved_spent_usd": 15.186967,
+    "workspace_revision": 7
+  },
+  "live_store_writes": 0,
+  "live_workspace_writes": 0,
+  "network_calls_made_in_this_step": 0,
+  "paid_calls_made_in_this_step": 0,
+  "phase": "5.20B",
+  "preflight": {
+    "attempt_01_preservation": {
+      "history_design": "Attempt 01 full row snapshot is appended to the attempt history before row 9 is updated; row 9 then embeds both attempt outcomes.",
+      "original_audit_entries": [
+        "0027-freeze-audit-354afa7fe7b5483d",
+        "0028-audit-354afa7fe7b5483d"
+      ],
+      "original_authorization": "SCENARIO-B-PHASE520B-REV9A1-THREE-CRITIC-AUDITS",
+      "original_journal": "docs/fin-509/phase5.20b-call-journal.jsonl",
+      "original_row9_audit_report_sha256": "2934b2e112783767ea60d00c46ce02061eabe00f27cf0d589ee08a01efbcaa3d"
+    },
+    "audit_plan_session_ids": {
+      "1": "phase520b-attempt02-live-1",
+      "2": "phase520b-attempt02-live-2",
+      "3": "phase520b-attempt02-live-3"
+    },
+    "budget": {
+      "additional_cap_usd": 0.0,
+      "approved_project_budget_usd": 24.0,
+      "overall_remaining_before_usd": 8.813033,
+      "phase_attempts": 1,
+      "phase_cap_usd": 3.0,
+      "phase_spent_usd": 0.0,
+      "prior_total_spent_usd": 15.186967,
+      "shared_phase_cap_usd": 3.0,
+      "total_approved_remaining_usd": 8.813033,
+      "total_approved_spent_usd": 15.186967
+    },
+    "counts": {
+      "attempt_01_audit_entries": [
+        "0027-freeze-audit-354afa7fe7b5483d",
+        "0028-audit-354afa7fe7b5483d"
+      ],
+      "attempt_authorization_files": 2,
+      "attempt_authorizations": [
+        "SCENARIO-B-PHASE520B-REV9A1-THREE-CRITIC-AUDITS",
+        "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02"
+      ],
+      "audit_trail_records": 28,
+      "budget_attempts": 15,
+      "clarifications": {
+        "error": "",
+        "open": 0,
+        "statuses": {
+          "answered": 16
+        },
+        "total": 16
+      },
+      "current_version": 9,
+      "expected_new_audit_entries": [
+        "0029-freeze-audit-354afa7fe7b5483d",
+        "0030-audit-354afa7fe7b5483d",
+        "0031-freeze-audit-354afa7fe7b5483d",
+        "0032-audit-354afa7fe7b5483d",
+        "0033-freeze-audit-354afa7fe7b5483d",
+        "0034-audit-354afa7fe7b5483d"
+      ],
+      "phase_attempts": 1,
+      "row9_status": "rejected",
+      "rows": 9
+    },
+    "critic_prompt_session_ids": {
+      "1": "phase520b-attempt02-live-1",
+      "2": "phase520b-attempt02-live-2",
+      "3": "phase520b-attempt02-live-3"
+    },
+    "expected_new_audit_entries": [
+      "0029-freeze-audit-354afa7fe7b5483d",
+      "0030-audit-354afa7fe7b5483d",
+      "0031-freeze-audit-354afa7fe7b5483d",
+      "0032-audit-354afa7fe7b5483d",
+      "0033-freeze-audit-354afa7fe7b5483d",
+      "0034-audit-354afa7fe7b5483d"
+    ],
+    "generated_at_utc": "2027-01-01T20:40:57.429955+00:00",
+    "path": "/root/projects/SOWSprint/docs/fin-509/phase5.20b-attempt02-preflight.json",
+    "ready_for_live": true,
+    "sha256": "caff04e5ee157091f6dfecab4242c4971b6262e40ec0313af59adf42910c1a98",
+    "state_checks": {
+      "attempt_authorization_ok": true,
+      "attempt_journal_has_no_failed_or_unsettled_state": true,
+      "attempt_journal_header_ok": true,
+      "audit_trail_record_count": true,
+      "audit_trail_revision_9_exact_ids": true,
+      "audit_trail_verify_ok": true,
+      "clarifications_count_and_open": true,
+      "closed_attempt_01_ok": true,
+      "expected_new_entry_pair_sequence": true,
+      "expected_next_audit_pair": true,
+      "ledger_attempt02_rows_match_journal": true,
+      "ledger_attempt02_spend_matches_journal": true,
+      "old_preflight_present": true,
+      "phase_attempt01_attempt_count": true,
+      "phase_authorisation_rows": true,
+      "row9_is_original_attempt_01": true,
+      "run_is_post_0028_technical_stop": true,
+      "shared_phase_and_overall_totals": true,
+      "shared_phase_cap": true,
+      "total_attempt_count": true
+    },
+    "state_errors": []
+  },
+  "protected_data": {
+    "added": [],
+    "baseline": "docs/fin-509/phase5.20b-attempt02-protected-baseline.json",
+    "baseline_sha256": "43582397c8290182542b3d74b36045585479d50e37316ea39d455fac1958a3e1",
+    "changed": [],
+    "comparison": "docs/fin-509/phase5.20b-attempt02-protected-comparison.json",
+    "comparison_sha256": "3247e0713bf03e2aac82ac5ef636cd23392b2cbce82f914cb5effbe3adcb467a",
+    "core_hashes": {
+      "audit_trail_sha256": "c3aedf3c8f47eb5048a957b02e4340a70092bdfdfad7de4b7b719bccb675aae7",
+      "budget_ledger_sha256": "3dfd7dd3a1af33dc16455d7066729ddd3243b2f720990bed011ca9c714c5b8ef",
+      "clarifications_db_sha256": "9716e56a8964412391efdd976085fb44dc6268246dc320823cbbb2b9f20fa9ec",
+      "old_authorization_sha256": "61b1bc0edab9374b5befc1f8875a144579701b6a9523327ee5645bf9f78679ee",
+      "old_journal_sha256": "9b5faa0ae81c31074d6604a93a758643bf2543ffb064829ba261327d417d00d6",
+      "runs_db_sha256": "afe944e4d888d6c04e49a1b7533a84bbab5e9fa50fa0a61061971a3b3b73016f"
+    },
+    "core_hashes_unchanged": true,
+    "file_count": 498,
+    "logical_state_unchanged": true,
+    "missing": [],
+    "unchanged": true
+  },
+  "schema": "sowsprint-phase5.20b-attempt02-readiness-v1",
+  "tests": {
+    "attached_critic": "6 passed",
+    "attached_test_file": "tests/test_pr455_critic_offline.py",
+    "attached_test_sha256": "c370b3415e327636b33ef9c0836f4caa01497e71e9b4746b101cad7b2c1ae62f",
+    "attached_test_verbatim": true,
+    "full_suite": "deferred to lead/CI",
+    "logs": {
+      "attached": "docs/fin-509/phase5.20b-attempt02-attached-tests.log",
+      "mandate_15": "docs/fin-509/phase5.20b-attempt02-mandate-15-tests.log",
+      "new_attempt_02": "docs/fin-509/phase5.20b-attempt02-new-tests.log",
+      "validator_preflight": "docs/fin-509/phase5.20b-attempt02-validator-preflight-tests.log"
+    },
+    "mandate_15": "15 passed",
+    "new_attempt_02": "12 passed",
+    "ruff": "All checks passed!",
+    "ruff_log": "docs/fin-509/phase5.20b-attempt02-ruff.log",
+    "total_targeted": "59 passed",
+    "validator_preflight": "26 passed"
+  },
+  "verdict": "READY to launch Attempt 02"
+}

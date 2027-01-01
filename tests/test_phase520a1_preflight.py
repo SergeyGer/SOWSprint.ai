@@ -32,6 +32,27 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _historical_ledger_pre_520b() -> dict:
+    """Reconstruct the ledger as it stood at the pending 5.20A.1/5.20B authorization.
+
+    ``phase5.12b-budget.json`` is append-only.  Phase 5.20B Attempt 01 (USD 0.00) and Attempt
+    02 (three calls) were appended after this pending-authorization state.  The historical tests
+    below must keep testing that state, so they use the preserved first 14 attempts and first two
+    phase-authorization rows from the current append-only ledger with the recorded pre-5.20B
+    totals.  No historical assertion is relaxed.
+    """
+    ledger = _read(LEDGER)
+    ledger["attempts"] = list(ledger.get("attempts") or [])[:14]
+    ledger["phase_authorisations"] = list(ledger.get("phase_authorisations") or [])[:2]
+    ledger["cap_usd"] = 5.0
+    ledger["spent_usd"] = 1.42757
+    ledger["remaining_usd"] = 3.57243
+    ledger["approved_budget_usd"] = 24.0
+    ledger["total_approved_spent_usd"] = 15.186967
+    ledger["total_approved_remaining_usd"] = 8.813033
+    return ledger
+
+
 def _inputs():
     config = _read(CONFIG)
     candidate = _read(CANDIDATE)
@@ -54,7 +75,7 @@ def _inputs():
     return {
         "config": config,
         "authorization": _read(AUTH),
-        "ledger": _read(LEDGER),
+        "ledger": _historical_ledger_pre_520b(),
         "candidate": candidate,
         "candidate_document_sha256": candidate["document_sha256"],
         "candidate_file_sha256": _sha(CANDIDATE),

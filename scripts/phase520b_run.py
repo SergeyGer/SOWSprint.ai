@@ -439,6 +439,8 @@ def _freeze_audit(
     *,
     audit_ordinal: int,
     audit_role: str,
+    attempt_number: int | None = None,
+    attempt_authorization_id: str | None = None,
 ) -> dict[str, Any]:
     inputs = context["inputs"]
     candidate = context["candidate"]
@@ -484,6 +486,14 @@ def _freeze_audit(
             "parent_audit_inputs_byte_identical": True,
             "phase_audit_calls": CRITIC_CALLS_AUTHORISED,
             "phase520b_authorisation_id": common.PHASE_AUTHORISATION_ID,
+            **(
+                {
+                    "attempt": int(attempt_number),
+                    "attempt_authorization_id": str(attempt_authorization_id),
+                }
+                if attempt_number is not None and attempt_authorization_id
+                else {}
+            ),
         },
         cost_guard={
             "model": CRITIC_MODEL,
@@ -572,6 +582,8 @@ def _freeze_audit(
                 "document_text_source"
             ],
             "phase520b_authorisation_id": common.PHASE_AUTHORISATION_ID,
+            "attempt": attempt_number,
+            "attempt_authorization_id": attempt_authorization_id,
             "effective_config_version": inputs["config"].get("live_config_version"),
             "rules_version": sbl.SCENARIO_B_RULES_VERSION,
             "severity_rules_version": common.template_rules(inputs)[
@@ -1132,6 +1144,8 @@ def _append_budget_attempt(
     finished_at: str,
     result_summary: dict[str, Any],
     preflight: dict[str, Any],
+    attempt_number: int | None = None,
+    attempt_authorization_id: str | None = None,
 ) -> dict[str, Any]:
     ledger = common.read_json(BUDGET_LEDGER_JSON)
     cap = float(ledger.get("cap_usd") or 0.0)
@@ -1146,8 +1160,13 @@ def _append_budget_attempt(
         6,
     )
     cost = round(float((call or {}).get("cost_usd") or 0.0), 6)
+    attempt_label = (
+        f"phase520b-attempt{int(attempt_number):02d}-audit-{audit_ordinal}-{started_at}"
+        if attempt_number is not None
+        else f"phase520b-audit-{audit_ordinal}-{started_at}"
+    )
     attempt = {
-        "attempt_label": f"phase520b-audit-{audit_ordinal}-{started_at}",
+        "attempt_label": attempt_label,
         "phase": PHASE,
         "audit_ordinal": audit_ordinal,
         "audit_role": audit_role,
@@ -1196,6 +1215,10 @@ def _append_budget_attempt(
             **result_summary,
         },
     }
+    if attempt_number is not None:
+        attempt["attempt"] = int(attempt_number)
+    if attempt_authorization_id:
+        attempt["attempt_authorization_id"] = str(attempt_authorization_id)
     ledger.setdefault("attempts", []).append(attempt)
     spent_after = round(spent_before + cost, 6)
     ledger["spent_usd"] = spent_after
@@ -2974,7 +2997,10 @@ def run_live() -> int:
             acceptance = final_audit["candidate_acceptance"]
         else:
             merged_audit = sbl.merge_scenario_b_checks(
-                critique, context["candidate"], context["inputs"]
+                critique,
+                context["candidate"],
+                context["inputs"],
+                evidence_text=context["evidence_block"],
             )
             acceptance = sbl.candidate_acceptance(
                 parent_document=context["parent_document"],
@@ -2994,6 +3020,7 @@ def run_live() -> int:
                     )
                     or []
                 ),
+                evidence_text=context["evidence_block"],
             )
             final_audit = _finalise_audit(merged_audit, acceptance)
         final_audit.setdefault("audit_identifiers", {})

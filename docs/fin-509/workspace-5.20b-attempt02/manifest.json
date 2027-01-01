@@ -1,0 +1,407 @@
+{
+  "attempt": 2,
+  "attempt_history": [
+    "Attempt 01 technical stop (no quality assessment)",
+    "Attempt 02 three audits"
+  ],
+  "checks": {
+    "desktop": {
+      "blocked_approval": true,
+      "downloads_desktop": {
+        "contract_pdf": {
+          "bytes": 104963,
+          "contains_rejected": true,
+          "contains_review_required": true,
+          "contains_revision_9": true,
+          "sha256": "2a1b76abc70129e4b31396d1355d335fdc82f20cbbc7ae95a5c78adca0bee245"
+        },
+        "contract_word": {
+          "bytes": 67614,
+          "contains_revision_9": true,
+          "paragraphs": 836,
+          "sha256": "39a96d0550937c67a451d258ef08803bee1097ea8bc4b1003cb91b2bf0063a8c"
+        },
+        "review_report_pdf": {
+          "bytes": 7303,
+          "contains_attempt_history": true,
+          "contains_both_attempts": true,
+          "sha256": "83e54a1c353b23d7d96990dbe4fd55862e4567a4c538d64500ad64f18c4b7942"
+        }
+      },
+      "downloads_overflow": {
+        "client": 1440,
+        "scroll": 1440
+      },
+      "findings_overflow": {
+        "client": 1440,
+        "scroll": 1440
+      },
+      "history_overflow": {
+        "client": 1440,
+        "scroll": 1440
+      },
+      "plan_blocked_overflow": {
+        "client": 1440,
+        "scroll": 1440
+      },
+      "review_no_approval": true,
+      "review_overflow": {
+        "client": 1440,
+        "scroll": 1440
+      },
+      "sow_overflow": {
+        "client": 1440,
+        "scroll": 1440
+      },
+      "three_audits_overflow": {
+        "client": 1440,
+        "scroll": 1440
+      }
+    },
+    "mobile": {
+      "blocked_approval": true,
+      "downloads_mobile": {
+        "contract_pdf": {
+          "bytes": 104963,
+          "contains_rejected": true,
+          "contains_review_required": true,
+          "contains_revision_9": true,
+          "sha256": "2a1b76abc70129e4b31396d1355d335fdc82f20cbbc7ae95a5c78adca0bee245"
+        },
+        "contract_word": {
+          "bytes": 67614,
+          "contains_revision_9": true,
+          "paragraphs": 836,
+          "sha256": "39a96d0550937c67a451d258ef08803bee1097ea8bc4b1003cb91b2bf0063a8c"
+        },
+        "review_report_pdf": {
+          "bytes": 7303,
+          "contains_attempt_history": true,
+          "contains_both_attempts": true,
+          "sha256": "7b2824f40fdc251994e97ead70ccce106fa2bae17b28e728f82dbc8b54ac3e72"
+        }
+      },
+      "downloads_overflow": {
+        "client": 390,
+        "scroll": 390
+      },
+      "findings_overflow": {
+        "client": 390,
+        "scroll": 390
+      },
+      "history_overflow": {
+        "client": 390,
+        "scroll": 390
+      },
+      "plan_blocked_overflow": {
+        "client": 390,
+        "scroll": 390
+      },
+      "review_no_approval": true,
+      "review_overflow": {
+        "client": 390,
+        "scroll": 390
+      },
+      "sow_overflow": {
+        "client": 390,
+        "scroll": 390
+      },
+      "three_audits_overflow": {
+        "client": 390,
+        "scroll": 390
+      }
+    }
+  },
+  "no_secret_or_ip_recorded": true,
+  "phase": "5.20B",
+  "revision": 9,
+  "revision_status": "rejected",
+  "screenshots": [
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/01-attempt-history-desktop.png",
+      "height": 1000,
+      "name": "01-attempt-history-desktop",
+      "revision": 9,
+      "state": "both Revision 9 attempts retained; Attempt 01 technical stop, Attempt 02 three audits",
+      "synthetic": false,
+      "viewport": "desktop",
+      "width": 1440
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/01b-attempt-02-result-desktop.png",
+      "height": 1000,
+      "name": "01b-attempt-02-result-desktop",
+      "revision": 9,
+      "state": "current Attempt 02: three audits PASS execution, quality FAIL, acceptance split, tokens and cost",
+      "synthetic": false,
+      "viewport": "desktop",
+      "width": 1440
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/02-blocked-approval-desktop.png",
+      "height": 1000,
+      "name": "02-blocked-approval-desktop",
+      "revision": 9,
+      "state": "approval blocked; Approve disabled; no real decision recorded",
+      "synthetic": false,
+      "viewport": "desktop",
+      "width": 1440
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/03-three-audits-desktop.png",
+      "height": 1000,
+      "name": "03-three-audits-desktop",
+      "revision": 9,
+      "state": "primary 0030 and diagnostics 0032/0034 displayed separately",
+      "synthetic": false,
+      "viewport": "desktop",
+      "width": 1440
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/04-consolidated-findings-desktop.png",
+      "height": 1000,
+      "name": "04-consolidated-findings-desktop",
+      "revision": 9,
+      "state": "finalized findings REV9-A2-FINDING-01/02 with sources 0030/0032/0034 and classification",
+      "synthetic": false,
+      "viewport": "desktop",
+      "width": 1440
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/05-contract-quotes-actions-desktop.png",
+      "height": 1000,
+      "name": "05-contract-quotes-actions-desktop",
+      "revision": 9,
+      "state": "contract quote and proposed action for the shared Definition of Done finding",
+      "synthetic": false,
+      "viewport": "desktop",
+      "width": 1440
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/06-discrepancy-owner-questions-desktop.png",
+      "height": 1000,
+      "name": "06-discrepancy-owner-questions-desktop",
+      "revision": 9,
+      "state": "judge divergence, wording errors and owner/legal questions",
+      "synthetic": false,
+      "viewport": "desktop",
+      "width": 1440
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/07-mandatory-checks-desktop.png",
+      "height": 1000,
+      "name": "07-mandatory-checks-desktop",
+      "revision": 9,
+      "state": "mandatory-check dashboard for the rejected revision",
+      "synthetic": false,
+      "viewport": "desktop",
+      "width": 1440
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/08-plan-not-prepared-desktop.png",
+      "height": 1000,
+      "name": "08-plan-not-prepared-desktop",
+      "revision": 9,
+      "state": "Jira/Notion plan NOT PREPARED/BLOCKED; frozen plan is audit-input evidence only, bound to Attempt 02 freeze 0029",
+      "synthetic": false,
+      "viewport": "desktop",
+      "width": 1440
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/09-history-both-attempts-desktop.png",
+      "height": 1000,
+      "name": "09-history-both-attempts-desktop",
+      "revision": 9,
+      "state": "revision history includes both Attempt 01 and Attempt 02 outcomes",
+      "synthetic": false,
+      "viewport": "desktop",
+      "width": 1440
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/10-diff-rev8-rev9-desktop.png",
+      "height": 1000,
+      "name": "10-diff-rev8-rev9-desktop",
+      "revision": 9,
+      "state": "Revision 8 → Revision 9 diff",
+      "synthetic": false,
+      "viewport": "desktop",
+      "width": 1440
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/11-full-sow-desktop.png",
+      "height": 1000,
+      "name": "11-full-sow-desktop",
+      "revision": 9,
+      "state": "full Revision 9 SOW with PDF/Word/review-report downloads available in Review tab",
+      "synthetic": false,
+      "viewport": "desktop",
+      "width": 1440
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/12-downloads-desktop.png",
+      "height": 1000,
+      "name": "12-downloads-desktop",
+      "revision": 9,
+      "state": "separate contract PDF/Word and review-report download controls",
+      "synthetic": false,
+      "viewport": "desktop",
+      "width": 1440
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/01-attempt-history-mobile.png",
+      "height": 844,
+      "name": "01-attempt-history-mobile",
+      "revision": 9,
+      "state": "both Revision 9 attempts retained; Attempt 01 technical stop, Attempt 02 three audits",
+      "synthetic": false,
+      "viewport": "mobile",
+      "width": 390
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/01b-attempt-02-result-mobile.png",
+      "height": 844,
+      "name": "01b-attempt-02-result-mobile",
+      "revision": 9,
+      "state": "current Attempt 02: three audits PASS execution, quality FAIL, acceptance split, tokens and cost",
+      "synthetic": false,
+      "viewport": "mobile",
+      "width": 390
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/02-blocked-approval-mobile.png",
+      "height": 844,
+      "name": "02-blocked-approval-mobile",
+      "revision": 9,
+      "state": "approval blocked; Approve disabled; no real decision recorded",
+      "synthetic": false,
+      "viewport": "mobile",
+      "width": 390
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/03-three-audits-mobile.png",
+      "height": 844,
+      "name": "03-three-audits-mobile",
+      "revision": 9,
+      "state": "primary 0030 and diagnostics 0032/0034 displayed separately",
+      "synthetic": false,
+      "viewport": "mobile",
+      "width": 390
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/04-consolidated-findings-mobile.png",
+      "height": 844,
+      "name": "04-consolidated-findings-mobile",
+      "revision": 9,
+      "state": "finalized findings REV9-A2-FINDING-01/02 with sources 0030/0032/0034 and classification",
+      "synthetic": false,
+      "viewport": "mobile",
+      "width": 390
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/05-contract-quotes-actions-mobile.png",
+      "height": 844,
+      "name": "05-contract-quotes-actions-mobile",
+      "revision": 9,
+      "state": "contract quote and proposed action for the shared Definition of Done finding",
+      "synthetic": false,
+      "viewport": "mobile",
+      "width": 390
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/06-discrepancy-owner-questions-mobile.png",
+      "height": 844,
+      "name": "06-discrepancy-owner-questions-mobile",
+      "revision": 9,
+      "state": "judge divergence, wording errors and owner/legal questions",
+      "synthetic": false,
+      "viewport": "mobile",
+      "width": 390
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/07-mandatory-checks-mobile.png",
+      "height": 844,
+      "name": "07-mandatory-checks-mobile",
+      "revision": 9,
+      "state": "mandatory-check dashboard for the rejected revision",
+      "synthetic": false,
+      "viewport": "mobile",
+      "width": 390
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/08-plan-not-prepared-mobile.png",
+      "height": 844,
+      "name": "08-plan-not-prepared-mobile",
+      "revision": 9,
+      "state": "Jira/Notion plan NOT PREPARED/BLOCKED; frozen plan is audit-input evidence only, bound to Attempt 02 freeze 0029",
+      "synthetic": false,
+      "viewport": "mobile",
+      "width": 390
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/09-history-both-attempts-mobile.png",
+      "height": 844,
+      "name": "09-history-both-attempts-mobile",
+      "revision": 9,
+      "state": "revision history includes both Attempt 01 and Attempt 02 outcomes",
+      "synthetic": false,
+      "viewport": "mobile",
+      "width": 390
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/10-diff-rev8-rev9-mobile.png",
+      "height": 844,
+      "name": "10-diff-rev8-rev9-mobile",
+      "revision": 9,
+      "state": "Revision 8 → Revision 9 diff",
+      "synthetic": false,
+      "viewport": "mobile",
+      "width": 390
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/11-full-sow-mobile.png",
+      "height": 844,
+      "name": "11-full-sow-mobile",
+      "revision": 9,
+      "state": "full Revision 9 SOW with PDF/Word/review-report downloads available in Review tab",
+      "synthetic": false,
+      "viewport": "mobile",
+      "width": 390
+    },
+    {
+      "attempt": 2,
+      "file": "docs/fin-509/workspace-5.20b-attempt02/12-downloads-mobile.png",
+      "height": 844,
+      "name": "12-downloads-mobile",
+      "revision": 9,
+      "state": "separate contract PDF/Word and review-report download controls",
+      "synthetic": false,
+      "viewport": "mobile",
+      "width": 390
+    }
+  ]
+}

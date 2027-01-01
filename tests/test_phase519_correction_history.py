@@ -122,11 +122,17 @@ def test_old_revision_8_candidate_and_audits_remain_historical() -> None:
             ROOT / "data" / "scenario_b_live" / "audit-trail"
         )
     )
-    assert len(record_ids) == 28
+    assert len(record_ids) == 34
     assert record_ids[20:26] == expected_ids
     assert record_ids[26:] == [
         "0027-freeze-audit-354afa7fe7b5483d",
         "0028-audit-354afa7fe7b5483d",
+        "0029-freeze-audit-354afa7fe7b5483d",
+        "0030-audit-354afa7fe7b5483d",
+        "0031-freeze-audit-354afa7fe7b5483d",
+        "0032-audit-354afa7fe7b5483d",
+        "0033-freeze-audit-354afa7fe7b5483d",
+        "0034-audit-354afa7fe7b5483d",
     ]
     # The old live row 8 is still Revision 8 and rejected; the historical rows 1-8 are
     # byte-identical. Phase 5.20B appended Revision 9 (also rejected) after them.
@@ -141,12 +147,17 @@ def test_old_revision_8_candidate_and_audits_remain_historical() -> None:
             str(row["number"])
         ]
     assert _current_version(ROOT / "data" / "scenario_b_live" / "runs.db") == 9
-    # Workspace remains pinned to Revision 7 and has no corrected row.
+    # The real Workspace store is refreshed to Revision 9 (rejected); the historical
+    # rows 1-7 remain exactly as recorded in the Phase 5.19 baseline.
     workspace_rows = _revision_rows(ROOT / "data" / "workspace-5.16d" / "real" / "runs.db")
-    assert [[row["number"], row["status"]] for row in workspace_rows] == baseline[
+    assert [[row["number"], row["status"]] for row in workspace_rows[:7]] == baseline[
         "workspace_revision_rows"
     ]
-    assert _current_version(ROOT / "data" / "workspace-5.16d" / "real" / "runs.db") == 7
+    assert [[row["number"], row["status"]] for row in workspace_rows[7:]] == [
+        [8, "rejected"],
+        [9, "rejected"],
+    ]
+    assert _current_version(ROOT / "data" / "workspace-5.16d" / "real" / "runs.db") == 9
 
 
 def test_databases_and_phase519_protected_documents_are_unchanged() -> None:
@@ -163,9 +174,15 @@ def test_databases_and_phase519_protected_documents_are_unchanged() -> None:
             # byte-identical.
             continue
         if relative == "data/scenario_b_live/runs.db":
-            # Phase 5.20B appended the rejected Revision 9 row (plus audits 0027-0028);
-            # the historical rows 1-8 and their hashes remain verified above against the
-            # Phase 5.19 baseline, so only the live file hash legitimately changed.
+            # Phase 5.20B appended the rejected Revision 9 row (plus audits 0027-0028)
+            # and then Attempt 02's audit trail; the historical rows 1-8 and their hashes
+            # remain verified above against the Phase 5.19 baseline, so only the live file
+            # hash legitimately changed.
+            continue
+        if relative == "data/workspace-5.16d/real/runs.db":
+            # The real Workspace contour was refreshed to the post-Attempt-02 Revision 9
+            # row; its historical rows 1-7 remain verified above and the live workspace
+            # file hash legitimately changed.
             continue
         assert _sha(ROOT / relative) == expected, relative
     live_rows = _revision_rows(ROOT / "data" / "scenario_b_live" / "runs.db")
@@ -187,21 +204,31 @@ def test_databases_and_phase519_protected_documents_are_unchanged() -> None:
         assert _sha(ROOT / relative) == expected, relative
 
 
-def test_budget_totals_unchanged_and_only_pending_record_added() -> None:
+def test_budget_appends_preserve_history_and_keep_pending_record() -> None:
     baseline = _read(BASELINE)
     ledger = _read(LEDGER)
     assert ledger["approved_budget_usd"] == 24.0
-    assert ledger["total_approved_spent_usd"] == 15.186967
-    assert ledger["total_approved_remaining_usd"] == 8.813033
-    assert ledger["spent_usd"] == 1.42757
-    assert ledger["remaining_usd"] == 3.57243
+    assert ledger["total_approved_spent_usd"] == 15.27633
+    assert ledger["total_approved_remaining_usd"] == 8.72367
+    assert ledger["spent_usd"] == 1.516933
+    assert ledger["remaining_usd"] == 3.483067
     assert ledger["cap_usd"] == 5.0
-    assert len(ledger["attempts"]) == 15
+    assert len(ledger["attempts"]) == 18
     assert _canonical(ledger["attempts"][:14]) == baseline["budget_attempts_sha256"]
     assert ledger["attempts"][14]["phase"] == "5.20B"
     assert ledger["attempts"][14]["spent_usd"] == 0.0
     assert ledger["attempts"][14]["calls"] == []
     assert ledger["attempts"][14]["result_summary"]["audit_execution_status"] == "ERROR"
+    assert [item["spent_usd"] for item in ledger["attempts"][15:]] == [
+        0.067367,
+        0.009913,
+        0.012083,
+    ]
+    assert all(
+        item.get("attempt_authorization_id")
+        == "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02"
+        for item in ledger["attempts"][15:]
+    )
     assert len(ledger["phase_authorisations"]) == 3
     assert _canonical(ledger["phase_authorisations"][:1]) == baseline[
         "budget_phase_auth_sha256"

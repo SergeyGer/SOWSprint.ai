@@ -1,0 +1,25 @@
+{
+  "passed": false,
+  "quality_score": 0.7,
+  "hallucination_score": 0.0,
+  "grounding_ratio": 1.0,
+  "summary": "All 17 required headings are present and the cited evidence IDs exist. A revision-traceability conflict can block M4 and Final Acceptance.",
+  "findings": [
+    {
+      "category": "scope_drift",
+      "severity": "high",
+      "location": "Schedule 1, Definition of Done; Clause 5.1",
+      "description": "Schedule 1 requires the final revision to be Revision 8, while the draft and approved commercial parameters identify the current final candidate as Revision 9. Clause 5.1 applies the engagement-wide Definition of Done to M4 and Final Acceptance, so the conflicting revision requirements can prevent acceptance and release of P6.",
+      "evidence": "Schedule 1: \"The final revision is traceable by revision_index 7, revision_number 8 and revision_label 'Revision 8'\"; draft fields: revision_index 8, revision_number 9, revision_label \"Revision 9\".",
+      "remediation": "Obtain an explicit synthetic written variation under Clause 7 to reconcile the fixed Blueprint's final-revision criterion with Revision 9. Update the current Schedule 1 and Blueprint version source consistently, while preserving Revision 8 and earlier decision history as historical records.",
+      "target_node": "architect"
+    }
+  ],
+  "degraded": false,
+  "checked_clauses": 17,
+  "unsupported_citations": [],
+  "repair_instructions": [
+    "Reconcile the Schedule 1 and fixed Blueprint final-revision criterion with the approved Revision 9 metadata through an explicit synthetic written variation, preserving historical records."
+  ],
+  "attempt": 9
+}

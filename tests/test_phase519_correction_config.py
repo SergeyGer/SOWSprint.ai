@@ -187,20 +187,30 @@ def test_pending_budget_ledger_is_append_only_and_unspent() -> None:
     ledger = _read(LEDGER)
     baseline = _read(BASELINE)
     budget = _read(BUDGET)
-    assert len(ledger["attempts"]) == 15
-    # The historical 14 attempts stay byte-identical; Phase 5.20B appended a zero-spend
-    # technical-stop attempt after them.
+    assert len(ledger["attempts"]) == 18
+    # The historical 14 attempts stay byte-identical; Phase 5.20B appended Attempt 01
+    # (zero-spend technical stop) and Attempt 02's three paid audits after them.
     assert _canonical(ledger["attempts"][:14]) == baseline["budget_attempts_sha256"]
     appended = ledger["attempts"][14]
     assert appended["phase"] == "5.20B"
     assert appended["calls"] == []
     assert appended["spent_usd"] == 0.0
     assert appended["result_summary"]["audit_execution_status"] == "ERROR"
-    assert ledger["total_approved_spent_usd"] == 15.186967
-    assert ledger["total_approved_remaining_usd"] == 8.813033
+    assert [item["spent_usd"] for item in ledger["attempts"][15:]] == [
+        0.067367,
+        0.009913,
+        0.012083,
+    ]
+    assert all(
+        item.get("attempt_authorization_id")
+        == "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02"
+        for item in ledger["attempts"][15:]
+    )
+    assert ledger["total_approved_spent_usd"] == 15.27633
+    assert ledger["total_approved_remaining_usd"] == 8.72367
     assert ledger["approved_budget_usd"] == 24.0
-    assert ledger["spent_usd"] == 1.42757
-    assert ledger["remaining_usd"] == 3.57243
+    assert ledger["spent_usd"] == 1.516933
+    assert ledger["remaining_usd"] == 3.483067
     assert len(ledger["phase_authorisations"]) == 3
     assert _canonical(ledger["phase_authorisations"][:1]) == baseline[
         "budget_phase_auth_sha256"
@@ -251,14 +261,19 @@ def test_pending_budget_ledger_is_append_only_and_unspent() -> None:
     assert budget["ledger"]["prior_attempts_preserved"] is True
 
 
-def test_default_preflight_blocks_only_pending_authorization() -> None:
+def test_default_preflight_blocks_pending_authorization_and_changed_budget_baseline() -> None:
     inputs = _inputs()
     result = _evaluate(inputs)
     assert result["ready_for_live"] is False
-    assert result["blocker_codes"] == ["AUTHORIZATION_PENDING"]
+    # Phase 5.20B Attempt 01 and Attempt 02 legitimately advanced the append-only ledger;
+    # the preserved pending 5.19-correction baseline therefore also reports the mismatch.
+    assert result["blocker_codes"] == [
+        "AUTHORIZATION_PENDING",
+        "BUDGET_BASELINE_MISMATCH",
+    ]
     assert result["checks"]["b28_ok"] is True
     assert result["checks"]["corrected_evidence_ok"] is True
-    assert result["checks"]["budget_totals_unchanged"] is True
+    assert result["checks"]["budget_totals_unchanged"] is False
     assert result["checks"]["ledger_old_phase519_spent_unchanged"] is True
     assert result["checks"]["projected_worst_case_total_usd"] == 0.822111
     assert result["paid_calls_made_by_preflight"] == 0
@@ -359,10 +374,14 @@ def test_live_cli_refuses_while_authorization_is_pending() -> None:
     assert payload["live_path"] == "--live"
     assert payload["refused"] is True
     assert payload["ready_for_live"] is False
-    assert payload["blocker_codes"] == ["AUTHORIZATION_PENDING"]
+    assert payload["blocker_codes"] == [
+        "AUTHORIZATION_PENDING",
+        "BUDGET_BASELINE_MISMATCH",
+    ]
     assert payload["paid_calls_made"] == 0
     assert payload["network_calls_made"] == 0
     assert "AUTHORIZATION_PENDING" in payload["exception"]
+    assert "BUDGET_BASELINE_MISMATCH" in payload["exception"]
 
 
 def test_owner_decisions_record_authorization_and_revision_numbering_are_open() -> None:

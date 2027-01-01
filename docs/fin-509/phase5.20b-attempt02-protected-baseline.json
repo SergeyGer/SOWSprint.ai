@@ -1,0 +1,2071 @@
+{
+  "attempt": 2,
+  "core_hashes": {
+    "audit_trail_sha256": "c3aedf3c8f47eb5048a957b02e4340a70092bdfdfad7de4b7b719bccb675aae7",
+    "budget_ledger_sha256": "3dfd7dd3a1af33dc16455d7066729ddd3243b2f720990bed011ca9c714c5b8ef",
+    "clarifications_db_sha256": "9716e56a8964412391efdd976085fb44dc6268246dc320823cbbb2b9f20fa9ec",
+    "old_authorization_sha256": "61b1bc0edab9374b5befc1f8875a144579701b6a9523327ee5645bf9f78679ee",
+    "old_journal_sha256": "9b5faa0ae81c31074d6604a93a758643bf2543ffb064829ba261327d417d00d6",
+    "runs_db_sha256": "afe944e4d888d6c04e49a1b7533a84bbab5e9fa50fa0a61061971a3b3b73016f"
+  },
+  "file_count": 498,
+  "files": {
+    "data/scenario_b_live/audit-trail/.audit-store.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e/blueprint.json": {
+      "sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+      "size": 19543
+    },
+    "data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e/calibration.json": {
+      "sha256": "804637730b060b131079f824d71c24134155a6ca8b58a5d568a1b8fb7a60d2d5",
+      "size": 2603
+    },
+    "data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e/critic-request.json": {
+      "sha256": "d9407836b78bcf8a64a4041cf8d6995644ad6d4aa76d5932fa62f82437ab3b02",
+      "size": 121931
+    },
+    "data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e/deterministic-checks.json": {
+      "sha256": "7282ed8ad669061f35b4aa0a5b50f8d884229d028a431c138dfc65c52ea3b370",
+      "size": 3498
+    },
+    "data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e/evidence-block.txt": {
+      "sha256": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e",
+      "size": 9807
+    },
+    "data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e/final-verdict.json": {
+      "sha256": "673818674a06d2508251cd40f88da4467f5d4a470d35e00de1ade08e44b13d3c",
+      "size": 40008
+    },
+    "data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e/input-document.json": {
+      "sha256": "ca651dc1b2179ad4c215b6f0d3cbea6bd62d585b8e17366ff5940ecc7a3bdf99",
+      "size": 58089
+    },
+    "data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e/parsed-response.json": {
+      "sha256": "f9a1ceb938032dd186507a66932f5c100c3699824564187dad867e61ff6ed67b",
+      "size": 7199
+    },
+    "data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e/provenance.json": {
+      "sha256": "7b5dfb1d249ee1571f941302b286ff8a95069cfa71d8461d4d1f9095e027f783",
+      "size": 3523
+    },
+    "data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e/raw-response.txt": {
+      "sha256": "764114313235aaf24a8d23995075afcec3de24bb1e140a3a1eae551510b76f95",
+      "size": 6834
+    },
+    "data/scenario_b_live/audit-trail/audits/0001-audit-18f09d8a59c1638e/template-rules.json": {
+      "sha256": "2c39a023ba9d85274bda420a4ea47623ef798d9e973ae8f06d5fba44897706c4",
+      "size": 1355
+    },
+    "data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621/blueprint.json": {
+      "sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+      "size": 19543
+    },
+    "data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621/calibration.json": {
+      "sha256": "8abe4f625bdec807b1bab0a278a69ce4c638af4bf6c201430008f6e28a76e0cc",
+      "size": 2319
+    },
+    "data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621/critic-request.json": {
+      "sha256": "398922f5807c2f3b022ccd1b3555c94ada4b7a9a98c4694a2ef6c902542260d7",
+      "size": 126812
+    },
+    "data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621/deterministic-checks.json": {
+      "sha256": "6775f6fc594f39bfab90ccd5a3c253081a84a281e5459204ee966d285f885435",
+      "size": 2108
+    },
+    "data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621/evidence-block.txt": {
+      "sha256": "362be56e682bc1b5068511dd8132223c2d151423d9efb39b3ad32b934436034e",
+      "size": 9807
+    },
+    "data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621/final-verdict.json": {
+      "sha256": "44c28e2eb4d5f1cb4ec1ea771a8b0a3db434bc9cd9bb739f9909e3c188fa2e4b",
+      "size": 33812
+    },
+    "data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621/input-document.json": {
+      "sha256": "28d9204bc6b6aaede75c6fc736dfa33024052a1e1d2161dcf5520bd82f26470f",
+      "size": 62487
+    },
+    "data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621/parsed-response.json": {
+      "sha256": "34041e72d13eb42e42a296804945da2c540308db26bcc84a2e4147f806fa67b2",
+      "size": 5243
+    },
+    "data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621/provenance.json": {
+      "sha256": "82ea0d8941f3cf33a7b10c050c4b4628a365ef64aaf885b6ca78b05a72da9912",
+      "size": 3532
+    },
+    "data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621/raw-response.txt": {
+      "sha256": "c41c3db9f3904c5538840f3e381c64bebf204987b2d6a1aa611a85ee227c8748",
+      "size": 4850
+    },
+    "data/scenario_b_live/audit-trail/audits/0002-audit-d08d8040e4a26621/template-rules.json": {
+      "sha256": "2c39a023ba9d85274bda420a4ea47623ef798d9e973ae8f06d5fba44897706c4",
+      "size": 1355
+    },
+    "data/scenario_b_live/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/blueprint.json": {
+      "sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+      "size": 19543
+    },
+    "data/scenario_b_live/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/critic-request.json": {
+      "sha256": "7e97397caa031bdfcb9210abd7ed689fa97cb5f19d7749450cc21672b2ff7c9b",
+      "size": 136140
+    },
+    "data/scenario_b_live/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/evidence-block.txt": {
+      "sha256": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+      "size": 15241
+    },
+    "data/scenario_b_live/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/input-document.json": {
+      "sha256": "8d3614f013cb2a30b5d24d32c550c9ea8c8db46a4cfbc8b192a91918cb7c1aef",
+      "size": 60657
+    },
+    "data/scenario_b_live/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/input-pdf.pdf": {
+      "sha256": "1d2493c13fa332bf98b5adc95714bad96df8b390f0bee09dcb9a3020708d2d06",
+      "size": 45430
+    },
+    "data/scenario_b_live/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/provenance.json": {
+      "sha256": "0e8a34181faa659221c3adb003d51515e2ee21e36eecd8faf879052bbf0365ef",
+      "size": 2970
+    },
+    "data/scenario_b_live/audit-trail/audits/0003-freeze-audit-5180ab6de428e31b/template-rules.json": {
+      "sha256": "e2d2feb5c17799b09c11197854537029c32344f4e180a1c9714f55a438de1761",
+      "size": 1984
+    },
+    "data/scenario_b_live/audit-trail/audits/0004-audit-5180ab6de428e31b/blueprint.json": {
+      "sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+      "size": 19543
+    },
+    "data/scenario_b_live/audit-trail/audits/0004-audit-5180ab6de428e31b/calibration.json": {
+      "sha256": "b4404da2d0efc69859847f77810e57958411a04c926c4041d6a305a9718823b9",
+      "size": 1169
+    },
+    "data/scenario_b_live/audit-trail/audits/0004-audit-5180ab6de428e31b/critic-request.json": {
+      "sha256": "7e97397caa031bdfcb9210abd7ed689fa97cb5f19d7749450cc21672b2ff7c9b",
+      "size": 136140
+    },
+    "data/scenario_b_live/audit-trail/audits/0004-audit-5180ab6de428e31b/deterministic-checks.json": {
+      "sha256": "af16b30357febb207306400dd29afc2ae0ae62a3c193af2505d69d9e3a1b84df",
+      "size": 1367
+    },
+    "data/scenario_b_live/audit-trail/audits/0004-audit-5180ab6de428e31b/evidence-block.txt": {
+      "sha256": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+      "size": 15241
+    },
+    "data/scenario_b_live/audit-trail/audits/0004-audit-5180ab6de428e31b/final-verdict.json": {
+      "sha256": "7f4b9019b1ead701e0c4fc97258ea11102416d6923a2f5431d6469113939533e",
+      "size": 17094
+    },
+    "data/scenario_b_live/audit-trail/audits/0004-audit-5180ab6de428e31b/input-document.json": {
+      "sha256": "8d3614f013cb2a30b5d24d32c550c9ea8c8db46a4cfbc8b192a91918cb7c1aef",
+      "size": 60657
+    },
+    "data/scenario_b_live/audit-trail/audits/0004-audit-5180ab6de428e31b/parsed-response.json": {
+      "sha256": "b7c46114950f795a3101154fd50053767683b4403487ae55f0537645b61a6f49",
+      "size": 2047
+    },
+    "data/scenario_b_live/audit-trail/audits/0004-audit-5180ab6de428e31b/provenance.json": {
+      "sha256": "f047fbc96a8cda5124340756a4460b7658f3213a77070e83a44ee89e8d9d7663",
+      "size": 4997
+    },
+    "data/scenario_b_live/audit-trail/audits/0004-audit-5180ab6de428e31b/raw-response.txt": {
+      "sha256": "865d96b5f8f2a54355939dba6678e9e6241b980d60b6cb4b2801faed84064e09",
+      "size": 1654
+    },
+    "data/scenario_b_live/audit-trail/audits/0004-audit-5180ab6de428e31b/template-rules.json": {
+      "sha256": "e2d2feb5c17799b09c11197854537029c32344f4e180a1c9714f55a438de1761",
+      "size": 1984
+    },
+    "data/scenario_b_live/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/blueprint.json": {
+      "sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+      "size": 19543
+    },
+    "data/scenario_b_live/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/clarification-closures.json": {
+      "sha256": "6a236ecbc9149b173fdef3050b6e6d3ddce2247952b95b71e16a5d8ed0a93b5f",
+      "size": 11965
+    },
+    "data/scenario_b_live/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/critic-request.json": {
+      "sha256": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+      "size": 136730
+    },
+    "data/scenario_b_live/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/evidence-block.txt": {
+      "sha256": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+      "size": 15241
+    },
+    "data/scenario_b_live/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/input-document.json": {
+      "sha256": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+      "size": 60852
+    },
+    "data/scenario_b_live/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/input-pdf.pdf": {
+      "sha256": "383e09a84093dc07cffb91c71816fee2334f4fe72e3c166fddeaf281d20ea7df",
+      "size": 45676
+    },
+    "data/scenario_b_live/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/owner-approved-ip-text.json": {
+      "sha256": "aeb7f7eed1bf3681e1e14ec33f9fa92fcc2d5fc330bca0c2556ce7b695fd6716",
+      "size": 1320
+    },
+    "data/scenario_b_live/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/provenance.json": {
+      "sha256": "777c4635bca98febffaac85755b8e638e92904e95b99ffc0b9791fd1297c0ee0",
+      "size": 3761
+    },
+    "data/scenario_b_live/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/revision-3-to-4-diff.json": {
+      "sha256": "cfea49f196f7b405a911ec1eb5646ef145bde4d208cdaad7ea2c8641355686aa",
+      "size": 8930
+    },
+    "data/scenario_b_live/audit-trail/audits/0005-freeze-audit-462a27e9677a3d32/template-rules.json": {
+      "sha256": "b85fcf53790035278a73ef784b5f9993ee8ab6bf2169fd87f45ba7341433fea5",
+      "size": 2227
+    },
+    "data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32/blueprint.json": {
+      "sha256": "78f7feedc0d1d0daa29674a82beee3984b0f1d8afdc684f4d89901c6b6ba06ee",
+      "size": 19543
+    },
+    "data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32/calibration.json": {
+      "sha256": "a07d8ccd9c6405f1e506a096e8e37bda6909cba5aa8624593effa65a88e13c29",
+      "size": 1633
+    },
+    "data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32/critic-request.json": {
+      "sha256": "5492f4e794692d154211b451a1075bc629c6a091d0cb14781238eab02607a889",
+      "size": 136730
+    },
+    "data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32/deterministic-checks.json": {
+      "sha256": "ba66de28c05d8dad8ddb78e66728c98d96249236ea3153be933290fcf767a755",
+      "size": 1614
+    },
+    "data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32/evidence-block.txt": {
+      "sha256": "95dff28feb02abd490c87594de6e6733a28afef3981b037825ba1f044be3d01f",
+      "size": 15241
+    },
+    "data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32/final-verdict.json": {
+      "sha256": "f1f46ab2344c5d57245542e81896cab17dd46e967488ff986994b9100bedca43",
+      "size": 24738
+    },
+    "data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32/input-document.json": {
+      "sha256": "ce57844a8bb623cfc9869122d7aafe86e39cf8a998ee64e3d8a645f0d28f8931",
+      "size": 60852
+    },
+    "data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32/parsed-response.json": {
+      "sha256": "6dc7cd46e6de5ef364dc1fc416d2df775060916eb6c360de739960493173b366",
+      "size": 4426
+    },
+    "data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32/provenance.json": {
+      "sha256": "a0abcf09950d08a535c4eadf3fb628274ea2625ef26ecfaf0b3d68ada3aa9f79",
+      "size": 6713
+    },
+    "data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32/raw-response.txt": {
+      "sha256": "8fd69ac598d4ffef6df077c19d1c92cc11ae465181bef37c5e95526030a7907c",
+      "size": 4033
+    },
+    "data/scenario_b_live/audit-trail/audits/0006-audit-462a27e9677a3d32/template-rules.json": {
+      "sha256": "b85fcf53790035278a73ef784b5f9993ee8ab6bf2169fd87f45ba7341433fea5",
+      "size": 2227
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/blueprint.json": {
+      "sha256": "7c269b336af7feffc6e1f6c706f44f84fb493e6f8e83d1f456e5653ed8eb9b8a",
+      "size": 20034
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/clarification-closures.json": {
+      "sha256": "99767829c4b9543d8768bb996aea0304f7e9f953b98e301e734f4899f7f405e2",
+      "size": 10179
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/commercial-terms.json": {
+      "sha256": "4800b173d14e3a8ab3e145afa2ea054156b31fc4c2ab42836fccdb16b3aa6bd6",
+      "size": 16106
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/critic-request.json": {
+      "sha256": "5f1b917079ddb2f63e7bf6aec01a2f42b8d251973ce0eb1fb3d91a7446551ca1",
+      "size": 154779
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/deterministic-checks.json": {
+      "sha256": "9be097f0b55cb93d9e0a1fa8e4ec38fc06b44609ea2f21de2013e3c0c93bde42",
+      "size": 2692
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/evidence-block.txt": {
+      "sha256": "3dbfcd40ffdd110ff1e31e9cbdea210a29537eabb8e452c7cc70e8fe15516538",
+      "size": 16858
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/input-document.json": {
+      "sha256": "cd3114c66bd09e0afcd208a301de52bc1752aa8e08cb1f6da2a5810482b03fc0",
+      "size": 72147
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/input-pdf.pdf": {
+      "sha256": "aa081294a45a7d4ab0fb153cef6e154726b2cff038582b1d5281789674bd6728",
+      "size": 54946
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/owner-decisions.json": {
+      "sha256": "c7faa8235bdd76f3a1bbb1e99fc262aec6162b7b69fcd863a612c0ccc9db7504",
+      "size": 9810
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/provenance.json": {
+      "sha256": "db636dbae3c9bdd3723b17edc8f46ba1ae916a9b2866598b402f00b3601eea8b",
+      "size": 4251
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/revision-4-to-5-diff.json": {
+      "sha256": "558f58b3e3b5e4afbf9d89da58d4ee554b030f154e467dbc83a77730b6cd0080",
+      "size": 68586
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/semantic-support-matrix.json": {
+      "sha256": "8987ecaf342eed062f2622b3b5f4bb2137a0c19750499b5f773f3dca47814ecb",
+      "size": 35155
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/technical-blueprint.json": {
+      "sha256": "f0174fc7eef79f6b95912a78257a3e7b1aa8f2879023e7343309505636c5cde0",
+      "size": 22486
+    },
+    "data/scenario_b_live/audit-trail/audits/0007-freeze-audit-11faa7aab9b44f38/template-rules.json": {
+      "sha256": "60cd59bea8f0844d356971413a43668550dc43ca00b803887c7d965cafd03f6a",
+      "size": 3326
+    },
+    "data/scenario_b_live/audit-trail/audits/0008-audit-11faa7aab9b44f38/blueprint.json": {
+      "sha256": "7c269b336af7feffc6e1f6c706f44f84fb493e6f8e83d1f456e5653ed8eb9b8a",
+      "size": 20034
+    },
+    "data/scenario_b_live/audit-trail/audits/0008-audit-11faa7aab9b44f38/calibration.json": {
+      "sha256": "5ddbbe417cf85493b3152ccd957f04ea193c0033feb0375f5ccdd532c5740451",
+      "size": 2159
+    },
+    "data/scenario_b_live/audit-trail/audits/0008-audit-11faa7aab9b44f38/critic-request.json": {
+      "sha256": "5f1b917079ddb2f63e7bf6aec01a2f42b8d251973ce0eb1fb3d91a7446551ca1",
+      "size": 154779
+    },
+    "data/scenario_b_live/audit-trail/audits/0008-audit-11faa7aab9b44f38/deterministic-checks.json": {
+      "sha256": "f85441be6a5e3101ccd263a50c5eba617d0f15062a5418323d99b8eeec3810f2",
+      "size": 2353
+    },
+    "data/scenario_b_live/audit-trail/audits/0008-audit-11faa7aab9b44f38/evidence-block.txt": {
+      "sha256": "3dbfcd40ffdd110ff1e31e9cbdea210a29537eabb8e452c7cc70e8fe15516538",
+      "size": 16858
+    },
+    "data/scenario_b_live/audit-trail/audits/0008-audit-11faa7aab9b44f38/final-verdict.json": {
+      "sha256": "37ad92bb87be9e51cde8f0ae5cb9ef7f50d9b3653445ef63f238f3c0e5a4bffd",
+      "size": 46235
+    },
+    "data/scenario_b_live/audit-trail/audits/0008-audit-11faa7aab9b44f38/input-document.json": {
+      "sha256": "cd3114c66bd09e0afcd208a301de52bc1752aa8e08cb1f6da2a5810482b03fc0",
+      "size": 72147
+    },
+    "data/scenario_b_live/audit-trail/audits/0008-audit-11faa7aab9b44f38/parsed-response.json": {
+      "sha256": "ab66e1e30f9d9b731d426d4a102ce38e066a019d7f8b4f087a85a5d4a8f1f6ef",
+      "size": 6196
+    },
+    "data/scenario_b_live/audit-trail/audits/0008-audit-11faa7aab9b44f38/provenance.json": {
+      "sha256": "d8f027e19601b22ded04e23de6afd461e50980cc8cca90c6f55f2d59f62a9613",
+      "size": 8333
+    },
+    "data/scenario_b_live/audit-trail/audits/0008-audit-11faa7aab9b44f38/raw-response.txt": {
+      "sha256": "36909c68347ccfa978ea0832cfd19fd4dced48b665fb5c295663e1e2fb481dc8",
+      "size": 5850
+    },
+    "data/scenario_b_live/audit-trail/audits/0008-audit-11faa7aab9b44f38/template-rules.json": {
+      "sha256": "60cd59bea8f0844d356971413a43668550dc43ca00b803887c7d965cafd03f6a",
+      "size": 3326
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/blueprint.json": {
+      "sha256": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+      "size": 22113
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/business-brief.json": {
+      "sha256": "98e553297604f93dca2ce22902849e8be1bca3a16ad6800c75dfb8b36f6eb320",
+      "size": 9745
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/clarification-closures.json": {
+      "sha256": "253b48cd198606a19d9e9323b525051e83238c45a9d0c6c11449804cf6c2235d",
+      "size": 10652
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/commercial-terms.json": {
+      "sha256": "84611f84f1c1d880f432c69e45be200d8bf054b3247365001704d0f7029d9623",
+      "size": 24810
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/controlled-live-config.json": {
+      "sha256": "b638ce2227956ac6e23f4ca3d52fa155300eade6cfb16420daed47afd795558e",
+      "size": 9555
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/critic-request.json": {
+      "sha256": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+      "size": 192585
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/deterministic-checks.json": {
+      "sha256": "3a9f0a0953f402a85955ce96ede44b84a023031cf315bae861f5e114a2b9ea64",
+      "size": 3720
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/evidence-block.txt": {
+      "sha256": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+      "size": 20989
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/input-document.json": {
+      "sha256": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+      "size": 93382
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/input-pdf.pdf": {
+      "sha256": "3d7bde5c114d537bb3ab307be6b107a42656deabc86194c216c09b28937c9427",
+      "size": 69590
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/jira-notion-test-plan.json": {
+      "sha256": "b5374c98f886ebd7338618ab40ac1061c187d24c7bda9fbb9f8a1d57c6cb78ee",
+      "size": 24640
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/owner-decisions.json": {
+      "sha256": "9448f4fafcb3145e0bb59e62f7bff008533223cb614130c1307254fe4a5faa3b",
+      "size": 14877
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/provenance.json": {
+      "sha256": "c564559fc4f1b7eaaf4ddce69cee7ddd1fb9ff77af275695b58b934310164deb",
+      "size": 4905
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/revision-5-to-6-diff.json": {
+      "sha256": "3080413261f4610796904a64fe25a50fdbfcf8274e9179bfd6eeaaea6299d6f8",
+      "size": 94628
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/semantic-support-matrix.json": {
+      "sha256": "ad751ff4bfd9d24de608bc0e4dc266319364ec9127d8f425707c7ea55e4ae64c",
+      "size": 43309
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/synthetic-confirmations.json": {
+      "sha256": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+      "size": 5810
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/synthetic-evidence-sources.json": {
+      "sha256": "91dad200c66bf0cf5fa1aad18e84544140f685b6b365bcd36d9fcc355916eb4a",
+      "size": 11596
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/technical-blueprint.json": {
+      "sha256": "3580128a59ee752f215a6372853f8da3cd8b3ca1595cee840365c9b4fd418cdf",
+      "size": 25549
+    },
+    "data/scenario_b_live/audit-trail/audits/0009-freeze-audit-14a898e3385500ea/template-rules.json": {
+      "sha256": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0",
+      "size": 4877
+    },
+    "data/scenario_b_live/audit-trail/audits/0010-audit-14a898e3385500ea/blueprint.json": {
+      "sha256": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+      "size": 22113
+    },
+    "data/scenario_b_live/audit-trail/audits/0010-audit-14a898e3385500ea/calibration.json": {
+      "sha256": "87ae20883c72145e1626f7c54217bec20afaf4298e9e6f96c9034c9d6586f0b2",
+      "size": 2202
+    },
+    "data/scenario_b_live/audit-trail/audits/0010-audit-14a898e3385500ea/critic-request.json": {
+      "sha256": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+      "size": 192585
+    },
+    "data/scenario_b_live/audit-trail/audits/0010-audit-14a898e3385500ea/deterministic-checks.json": {
+      "sha256": "4660b7ccc08118a9f939aa8c17f98ac5d0b63af03132676b73590a38b598eb18",
+      "size": 4251
+    },
+    "data/scenario_b_live/audit-trail/audits/0010-audit-14a898e3385500ea/evidence-block.txt": {
+      "sha256": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+      "size": 20989
+    },
+    "data/scenario_b_live/audit-trail/audits/0010-audit-14a898e3385500ea/final-verdict.json": {
+      "sha256": "1b7e5dc5d86856ac5ca8a2adfe83fe757b5b88af1c3b72247beb8b9fbc3f0402",
+      "size": 51390
+    },
+    "data/scenario_b_live/audit-trail/audits/0010-audit-14a898e3385500ea/input-document.json": {
+      "sha256": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+      "size": 93382
+    },
+    "data/scenario_b_live/audit-trail/audits/0010-audit-14a898e3385500ea/parsed-response.json": {
+      "sha256": "daf4fd973e0885fb5bc4d08c0f92b23c800564ecfe78903f82f439717a5b2557",
+      "size": 5895
+    },
+    "data/scenario_b_live/audit-trail/audits/0010-audit-14a898e3385500ea/provenance.json": {
+      "sha256": "abf394e89df0f735f631bd8c5031953146aedc118ef16a47bb47dd27288f9023",
+      "size": 9300
+    },
+    "data/scenario_b_live/audit-trail/audits/0010-audit-14a898e3385500ea/raw-response.txt": {
+      "sha256": "ad2894105e547fcc14b50ad6d177bc95afc2c070a101239927a46a0679426640",
+      "size": 5549
+    },
+    "data/scenario_b_live/audit-trail/audits/0010-audit-14a898e3385500ea/template-rules.json": {
+      "sha256": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0",
+      "size": 4877
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/blueprint.json": {
+      "sha256": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+      "size": 22113
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/business-brief.json": {
+      "sha256": "98e553297604f93dca2ce22902849e8be1bca3a16ad6800c75dfb8b36f6eb320",
+      "size": 9745
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/clarification-closures.json": {
+      "sha256": "253b48cd198606a19d9e9323b525051e83238c45a9d0c6c11449804cf6c2235d",
+      "size": 10652
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/commercial-terms.json": {
+      "sha256": "84611f84f1c1d880f432c69e45be200d8bf054b3247365001704d0f7029d9623",
+      "size": 24810
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/controlled-live-config.json": {
+      "sha256": "b638ce2227956ac6e23f4ca3d52fa155300eade6cfb16420daed47afd795558e",
+      "size": 9555
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/critic-request.json": {
+      "sha256": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+      "size": 192585
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/deterministic-checks.json": {
+      "sha256": "3a9f0a0953f402a85955ce96ede44b84a023031cf315bae861f5e114a2b9ea64",
+      "size": 3720
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/evidence-block.txt": {
+      "sha256": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+      "size": 20989
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/input-document.json": {
+      "sha256": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+      "size": 93382
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/input-pdf.pdf": {
+      "sha256": "da7285c2dd42d718c83d497fd4f4d82d0b8edd118b448c5f8f58410af4f6a8d0",
+      "size": 69590
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/jira-notion-test-plan.json": {
+      "sha256": "b5374c98f886ebd7338618ab40ac1061c187d24c7bda9fbb9f8a1d57c6cb78ee",
+      "size": 24640
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/owner-decisions.json": {
+      "sha256": "9448f4fafcb3145e0bb59e62f7bff008533223cb614130c1307254fe4a5faa3b",
+      "size": 14877
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/provenance.json": {
+      "sha256": "72150e0ec5b3cb9a8ce09ff58adca44af70a165c9df388e1ebf2841afa1d53d0",
+      "size": 4915
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/revision-5-to-6-diff.json": {
+      "sha256": "3080413261f4610796904a64fe25a50fdbfcf8274e9179bfd6eeaaea6299d6f8",
+      "size": 94628
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/semantic-support-matrix.json": {
+      "sha256": "ad751ff4bfd9d24de608bc0e4dc266319364ec9127d8f425707c7ea55e4ae64c",
+      "size": 43309
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/synthetic-confirmations.json": {
+      "sha256": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+      "size": 5810
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/synthetic-evidence-sources.json": {
+      "sha256": "91dad200c66bf0cf5fa1aad18e84544140f685b6b365bcd36d9fcc355916eb4a",
+      "size": 11596
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/technical-blueprint.json": {
+      "sha256": "3580128a59ee752f215a6372853f8da3cd8b3ca1595cee840365c9b4fd418cdf",
+      "size": 25549
+    },
+    "data/scenario_b_live/audit-trail/audits/0011-freeze-audit-14a898e3385500ea/template-rules.json": {
+      "sha256": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0",
+      "size": 4877
+    },
+    "data/scenario_b_live/audit-trail/audits/0012-audit-14a898e3385500ea/blueprint.json": {
+      "sha256": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+      "size": 22113
+    },
+    "data/scenario_b_live/audit-trail/audits/0012-audit-14a898e3385500ea/calibration.json": {
+      "sha256": "1cee23cc70614a0a3375357acdba0d0f9aaa9a46d5b3d3f57e5094326bf89895",
+      "size": 1964
+    },
+    "data/scenario_b_live/audit-trail/audits/0012-audit-14a898e3385500ea/critic-request.json": {
+      "sha256": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+      "size": 192585
+    },
+    "data/scenario_b_live/audit-trail/audits/0012-audit-14a898e3385500ea/deterministic-checks.json": {
+      "sha256": "4660b7ccc08118a9f939aa8c17f98ac5d0b63af03132676b73590a38b598eb18",
+      "size": 4251
+    },
+    "data/scenario_b_live/audit-trail/audits/0012-audit-14a898e3385500ea/evidence-block.txt": {
+      "sha256": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+      "size": 20989
+    },
+    "data/scenario_b_live/audit-trail/audits/0012-audit-14a898e3385500ea/final-verdict.json": {
+      "sha256": "b2c4ecc3f038fdbd4684eee2e90978b6cc478b298093b6c5c75413f6975dbbc2",
+      "size": 45513
+    },
+    "data/scenario_b_live/audit-trail/audits/0012-audit-14a898e3385500ea/input-document.json": {
+      "sha256": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+      "size": 93382
+    },
+    "data/scenario_b_live/audit-trail/audits/0012-audit-14a898e3385500ea/parsed-response.json": {
+      "sha256": "ec95e43de9daf7060d3c947023b42180d2b78ba4b1f381735451d5c99007e835",
+      "size": 4667
+    },
+    "data/scenario_b_live/audit-trail/audits/0012-audit-14a898e3385500ea/provenance.json": {
+      "sha256": "c37610eb99cd8ac3fcac300e66143005451d4175133a335a329ab64fb36ec2a4",
+      "size": 9313
+    },
+    "data/scenario_b_live/audit-trail/audits/0012-audit-14a898e3385500ea/raw-response.txt": {
+      "sha256": "53bac27dc71d8ad8bb920a66b667abcaf877cbbcef6604d85e5dee41805a29aa",
+      "size": 4274
+    },
+    "data/scenario_b_live/audit-trail/audits/0012-audit-14a898e3385500ea/template-rules.json": {
+      "sha256": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0",
+      "size": 4877
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/blueprint.json": {
+      "sha256": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+      "size": 22113
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/business-brief.json": {
+      "sha256": "98e553297604f93dca2ce22902849e8be1bca3a16ad6800c75dfb8b36f6eb320",
+      "size": 9745
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/clarification-closures.json": {
+      "sha256": "253b48cd198606a19d9e9323b525051e83238c45a9d0c6c11449804cf6c2235d",
+      "size": 10652
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/commercial-terms.json": {
+      "sha256": "84611f84f1c1d880f432c69e45be200d8bf054b3247365001704d0f7029d9623",
+      "size": 24810
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/controlled-live-config.json": {
+      "sha256": "b638ce2227956ac6e23f4ca3d52fa155300eade6cfb16420daed47afd795558e",
+      "size": 9555
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/critic-request.json": {
+      "sha256": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+      "size": 192585
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/deterministic-checks.json": {
+      "sha256": "3a9f0a0953f402a85955ce96ede44b84a023031cf315bae861f5e114a2b9ea64",
+      "size": 3720
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/evidence-block.txt": {
+      "sha256": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+      "size": 20989
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/input-document.json": {
+      "sha256": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+      "size": 93382
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/input-pdf.pdf": {
+      "sha256": "d84c54aa88065bbafae090d2e3cff36e2a88294b7bc60ddbf0039372245ccfae",
+      "size": 69590
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/jira-notion-test-plan.json": {
+      "sha256": "b5374c98f886ebd7338618ab40ac1061c187d24c7bda9fbb9f8a1d57c6cb78ee",
+      "size": 24640
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/owner-decisions.json": {
+      "sha256": "9448f4fafcb3145e0bb59e62f7bff008533223cb614130c1307254fe4a5faa3b",
+      "size": 14877
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/provenance.json": {
+      "sha256": "ad06a82ea48d0cd97e076dd3e62c625195b0de33cd5b1d5e6a551f1e14e6b67d",
+      "size": 4915
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/revision-5-to-6-diff.json": {
+      "sha256": "3080413261f4610796904a64fe25a50fdbfcf8274e9179bfd6eeaaea6299d6f8",
+      "size": 94628
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/semantic-support-matrix.json": {
+      "sha256": "ad751ff4bfd9d24de608bc0e4dc266319364ec9127d8f425707c7ea55e4ae64c",
+      "size": 43309
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/synthetic-confirmations.json": {
+      "sha256": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+      "size": 5810
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/synthetic-evidence-sources.json": {
+      "sha256": "91dad200c66bf0cf5fa1aad18e84544140f685b6b365bcd36d9fcc355916eb4a",
+      "size": 11596
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/technical-blueprint.json": {
+      "sha256": "3580128a59ee752f215a6372853f8da3cd8b3ca1595cee840365c9b4fd418cdf",
+      "size": 25549
+    },
+    "data/scenario_b_live/audit-trail/audits/0013-freeze-audit-14a898e3385500ea/template-rules.json": {
+      "sha256": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0",
+      "size": 4877
+    },
+    "data/scenario_b_live/audit-trail/audits/0014-audit-14a898e3385500ea/blueprint.json": {
+      "sha256": "4934048cdd37c88bd89c69ae531618d31962f3fde2ad298601ca545bca6128ba",
+      "size": 22113
+    },
+    "data/scenario_b_live/audit-trail/audits/0014-audit-14a898e3385500ea/calibration.json": {
+      "sha256": "3020368a1c70780eba14e72d3dbf43d46fe8f0018bf9ae072e6726d4617df2d3",
+      "size": 1639
+    },
+    "data/scenario_b_live/audit-trail/audits/0014-audit-14a898e3385500ea/critic-request.json": {
+      "sha256": "d7aeabb6c967d527cb71fa048d197ee2fa94295300c6e461844fa4c25cb59671",
+      "size": 192585
+    },
+    "data/scenario_b_live/audit-trail/audits/0014-audit-14a898e3385500ea/deterministic-checks.json": {
+      "sha256": "4660b7ccc08118a9f939aa8c17f98ac5d0b63af03132676b73590a38b598eb18",
+      "size": 4251
+    },
+    "data/scenario_b_live/audit-trail/audits/0014-audit-14a898e3385500ea/evidence-block.txt": {
+      "sha256": "0701829eb738d56e5fed62f3eb258fdef54243f59a8b8584959d6e2b5e0138b2",
+      "size": 20989
+    },
+    "data/scenario_b_live/audit-trail/audits/0014-audit-14a898e3385500ea/final-verdict.json": {
+      "sha256": "8b7d5cf88404f948635e87c5be43e33a7701c421a899369d89b75060d391c200",
+      "size": 43635
+    },
+    "data/scenario_b_live/audit-trail/audits/0014-audit-14a898e3385500ea/input-document.json": {
+      "sha256": "f2d342600735eae3de96a15b003d5064ff0eb5a3ef50ad584b6622aa1719be8a",
+      "size": 93382
+    },
+    "data/scenario_b_live/audit-trail/audits/0014-audit-14a898e3385500ea/parsed-response.json": {
+      "sha256": "55d4c1625e186e63c3375f234a52378d85885ff6eb672e02e7cdb57981dc2815",
+      "size": 4771
+    },
+    "data/scenario_b_live/audit-trail/audits/0014-audit-14a898e3385500ea/provenance.json": {
+      "sha256": "0e3a2eaa10d84a0f4c9d14c1337ef79855c4ca3e88125c0575e988a06d5ef491",
+      "size": 9313
+    },
+    "data/scenario_b_live/audit-trail/audits/0014-audit-14a898e3385500ea/raw-response.txt": {
+      "sha256": "145e6667351837f998bb43f0aabad183547e8191561f55e38c2067822f3e69c7",
+      "size": 4425
+    },
+    "data/scenario_b_live/audit-trail/audits/0014-audit-14a898e3385500ea/template-rules.json": {
+      "sha256": "e9cc071be4875594ba98cac2d2ad464d23e424c758bafb8233eb9fb92d19d4b0",
+      "size": 4877
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/blueprint.json": {
+      "sha256": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+      "size": 23161
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/business-brief.json": {
+      "sha256": "fdf8e4f96bf5b3e7028bd96b5719fb5b39e2459455971eca4af72db898a10009",
+      "size": 9902
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/clarification-closures.json": {
+      "sha256": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e",
+      "size": 19926
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/commercial-terms.json": {
+      "sha256": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5",
+      "size": 35075
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/controlled-live-config.json": {
+      "sha256": "feb714cc53e200f4720afccda7d00a0246698eddd1fb6e93d21adf5d022192bb",
+      "size": 9555
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/critic-request.json": {
+      "sha256": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+      "size": 235594
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/deterministic-checks.json": {
+      "sha256": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902",
+      "size": 4449
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/evidence-block.txt": {
+      "sha256": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+      "size": 27130
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/input-document.json": {
+      "sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+      "size": 117380
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/input-pdf.pdf": {
+      "sha256": "61952b310234447b17be2bf7aa77c54d815c117314d74a2fccd5b42761b6d559",
+      "size": 88607
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/jira-notion-test-plan.json": {
+      "sha256": "0e6fa067762df06766e1fec35309027485a851efd3ac97801bcb1b307e188a08",
+      "size": 24882
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/owner-decisions.json": {
+      "sha256": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957",
+      "size": 16032
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/provenance.json": {
+      "sha256": "8afc5af798cacb06954f22a6fd59c53df649806be7d8ff6aa710a34be6b00b23",
+      "size": 4960
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/revision-6-to-7-diff.json": {
+      "sha256": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce",
+      "size": 126426
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/semantic-support-matrix.json": {
+      "sha256": "3018cc992f5d3697834ee859753239224e7addb226be9ebf088b8497756e6c7c",
+      "size": 54893
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/synthetic-confirmations.json": {
+      "sha256": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+      "size": 5810
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/synthetic-evidence-sources.json": {
+      "sha256": "69ca6557732812e534bcb387c3ab438020fb5b7899be2d2a3c78b85ff8ef9899",
+      "size": 11596
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/technical-blueprint.json": {
+      "sha256": "e010fcf9d3544aa835b313fc3f9d60d9473aab0afc59fa0a0ba4c82b48e9dff0",
+      "size": 27425
+    },
+    "data/scenario_b_live/audit-trail/audits/0015-freeze-audit-0f797511301e994b/template-rules.json": {
+      "sha256": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+      "size": 4878
+    },
+    "data/scenario_b_live/audit-trail/audits/0016-audit-0f797511301e994b/blueprint.json": {
+      "sha256": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+      "size": 23161
+    },
+    "data/scenario_b_live/audit-trail/audits/0016-audit-0f797511301e994b/calibration.json": {
+      "sha256": "739496a061e600d22af665561ea8915ce62a62853bc537c59cfb3f5fb0ca0436",
+      "size": 1034
+    },
+    "data/scenario_b_live/audit-trail/audits/0016-audit-0f797511301e994b/critic-request.json": {
+      "sha256": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+      "size": 235594
+    },
+    "data/scenario_b_live/audit-trail/audits/0016-audit-0f797511301e994b/deterministic-checks.json": {
+      "sha256": "a3a494d895e200c80730429e559b6bf6598d08a83e4ca979a483ef0328ea0745",
+      "size": 5037
+    },
+    "data/scenario_b_live/audit-trail/audits/0016-audit-0f797511301e994b/evidence-block.txt": {
+      "sha256": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+      "size": 27130
+    },
+    "data/scenario_b_live/audit-trail/audits/0016-audit-0f797511301e994b/final-verdict.json": {
+      "sha256": "a185995e62c80e8bb24504c3f94c0d12a42151e92e70084194e939bc7b7195ee",
+      "size": 30578
+    },
+    "data/scenario_b_live/audit-trail/audits/0016-audit-0f797511301e994b/input-document.json": {
+      "sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+      "size": 117380
+    },
+    "data/scenario_b_live/audit-trail/audits/0016-audit-0f797511301e994b/parsed-response.json": {
+      "sha256": "305222b88dfbb3322e47d748f221fbb3593e67633555ec73b2cbdae597ae2e4d",
+      "size": 1798
+    },
+    "data/scenario_b_live/audit-trail/audits/0016-audit-0f797511301e994b/provenance.json": {
+      "sha256": "3c317937bd399eb90b9f71f46c29c115484ba32e7c7bfe87d578b6e9a9ff91c3",
+      "size": 10606
+    },
+    "data/scenario_b_live/audit-trail/audits/0016-audit-0f797511301e994b/raw-response.txt": {
+      "sha256": "b627c17872ba826b95012a10ec29c4bbf2f980332ffd5cdc40e1c527ad5ade1a",
+      "size": 1405
+    },
+    "data/scenario_b_live/audit-trail/audits/0016-audit-0f797511301e994b/template-rules.json": {
+      "sha256": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+      "size": 4878
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/blueprint.json": {
+      "sha256": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+      "size": 23161
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/business-brief.json": {
+      "sha256": "fdf8e4f96bf5b3e7028bd96b5719fb5b39e2459455971eca4af72db898a10009",
+      "size": 9902
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/clarification-closures.json": {
+      "sha256": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e",
+      "size": 19926
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/commercial-terms.json": {
+      "sha256": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5",
+      "size": 35075
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/controlled-live-config.json": {
+      "sha256": "feb714cc53e200f4720afccda7d00a0246698eddd1fb6e93d21adf5d022192bb",
+      "size": 9555
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/critic-request.json": {
+      "sha256": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+      "size": 235594
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/deterministic-checks.json": {
+      "sha256": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902",
+      "size": 4449
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/evidence-block.txt": {
+      "sha256": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+      "size": 27130
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/input-document.json": {
+      "sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+      "size": 117380
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/input-pdf.pdf": {
+      "sha256": "a12405799dc15086ac383cce534c9439e76b605a44aadf90cbc5a2a609159031",
+      "size": 88607
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/jira-notion-test-plan.json": {
+      "sha256": "0e6fa067762df06766e1fec35309027485a851efd3ac97801bcb1b307e188a08",
+      "size": 24882
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/owner-decisions.json": {
+      "sha256": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957",
+      "size": 16032
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/provenance.json": {
+      "sha256": "ececac29c10a51bcdbe1a8d4bfe39fac7877bd8756ad65680a3f9f3b4ac14923",
+      "size": 4969
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/revision-6-to-7-diff.json": {
+      "sha256": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce",
+      "size": 126426
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/semantic-support-matrix.json": {
+      "sha256": "3018cc992f5d3697834ee859753239224e7addb226be9ebf088b8497756e6c7c",
+      "size": 54893
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/synthetic-confirmations.json": {
+      "sha256": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+      "size": 5810
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/synthetic-evidence-sources.json": {
+      "sha256": "69ca6557732812e534bcb387c3ab438020fb5b7899be2d2a3c78b85ff8ef9899",
+      "size": 11596
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/technical-blueprint.json": {
+      "sha256": "e010fcf9d3544aa835b313fc3f9d60d9473aab0afc59fa0a0ba4c82b48e9dff0",
+      "size": 27425
+    },
+    "data/scenario_b_live/audit-trail/audits/0017-freeze-audit-0f797511301e994b/template-rules.json": {
+      "sha256": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+      "size": 4878
+    },
+    "data/scenario_b_live/audit-trail/audits/0018-audit-0f797511301e994b/blueprint.json": {
+      "sha256": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+      "size": 23161
+    },
+    "data/scenario_b_live/audit-trail/audits/0018-audit-0f797511301e994b/calibration.json": {
+      "sha256": "4f9f00067e7bcac7f7abc9e6acdd7be0c3a11d3854db5fabc0e3428d0690ab21",
+      "size": 689
+    },
+    "data/scenario_b_live/audit-trail/audits/0018-audit-0f797511301e994b/critic-request.json": {
+      "sha256": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+      "size": 235594
+    },
+    "data/scenario_b_live/audit-trail/audits/0018-audit-0f797511301e994b/deterministic-checks.json": {
+      "sha256": "a3a494d895e200c80730429e559b6bf6598d08a83e4ca979a483ef0328ea0745",
+      "size": 5037
+    },
+    "data/scenario_b_live/audit-trail/audits/0018-audit-0f797511301e994b/evidence-block.txt": {
+      "sha256": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+      "size": 27130
+    },
+    "data/scenario_b_live/audit-trail/audits/0018-audit-0f797511301e994b/final-verdict.json": {
+      "sha256": "e2086a1a43c03ec34528afad9963647a2c9e50785f0a8e1c09cc43a14cbe593b",
+      "size": 26571
+    },
+    "data/scenario_b_live/audit-trail/audits/0018-audit-0f797511301e994b/input-document.json": {
+      "sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+      "size": 117380
+    },
+    "data/scenario_b_live/audit-trail/audits/0018-audit-0f797511301e994b/parsed-response.json": {
+      "sha256": "a1858c8a9b1fad6022ba4a5abff9198720cec87239b63e35c1e2007108b095e2",
+      "size": 1108
+    },
+    "data/scenario_b_live/audit-trail/audits/0018-audit-0f797511301e994b/provenance.json": {
+      "sha256": "7be3f3344942afe13499b1f4d39957acd1644348a1941fd70105413c504f9344",
+      "size": 10619
+    },
+    "data/scenario_b_live/audit-trail/audits/0018-audit-0f797511301e994b/raw-response.txt": {
+      "sha256": "b35e9d2e59a6c58cba618a878d84d56c90458ca7e5e5d08f508306fc776d3e03",
+      "size": 734
+    },
+    "data/scenario_b_live/audit-trail/audits/0018-audit-0f797511301e994b/template-rules.json": {
+      "sha256": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+      "size": 4878
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/blueprint.json": {
+      "sha256": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+      "size": 23161
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/business-brief.json": {
+      "sha256": "fdf8e4f96bf5b3e7028bd96b5719fb5b39e2459455971eca4af72db898a10009",
+      "size": 9902
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/clarification-closures.json": {
+      "sha256": "291bb27cad25c1055a5928755d7be09f69258d47836ee08c3ac9af74afa1a03e",
+      "size": 19926
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/commercial-terms.json": {
+      "sha256": "f061c0080bc2315d0d3134906db7b81f8bab7bdbd75da66dd2008b87683fd6d5",
+      "size": 35075
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/controlled-live-config.json": {
+      "sha256": "feb714cc53e200f4720afccda7d00a0246698eddd1fb6e93d21adf5d022192bb",
+      "size": 9555
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/critic-request.json": {
+      "sha256": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+      "size": 235594
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/deterministic-checks.json": {
+      "sha256": "dcec30fe512efaf37d7dbfa9309aa33cdbb0ac57e0254c889ed1d0f6daf68902",
+      "size": 4449
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/evidence-block.txt": {
+      "sha256": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+      "size": 27130
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/input-document.json": {
+      "sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+      "size": 117380
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/input-pdf.pdf": {
+      "sha256": "db6955066b6c15ef66c1d18b9ba8dc1e97cb3ae7f2c6f4e82b711ec9ac84e882",
+      "size": 88607
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/jira-notion-test-plan.json": {
+      "sha256": "0e6fa067762df06766e1fec35309027485a851efd3ac97801bcb1b307e188a08",
+      "size": 24882
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/owner-decisions.json": {
+      "sha256": "6d3e3dc4026172670da476d828908a4fc9dc89489ad18b6736b0a9a936468957",
+      "size": 16032
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/provenance.json": {
+      "sha256": "37f667a3f327e8da6d4accad871ba56e490b946893b45871c2bb2adc744513e3",
+      "size": 4969
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/revision-6-to-7-diff.json": {
+      "sha256": "1749429f1b14dfae89ccc50223ba09c8526f5ec1e10822fa41e13bf28bc0adce",
+      "size": 126426
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/semantic-support-matrix.json": {
+      "sha256": "3018cc992f5d3697834ee859753239224e7addb226be9ebf088b8497756e6c7c",
+      "size": 54893
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/synthetic-confirmations.json": {
+      "sha256": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+      "size": 5810
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/synthetic-evidence-sources.json": {
+      "sha256": "69ca6557732812e534bcb387c3ab438020fb5b7899be2d2a3c78b85ff8ef9899",
+      "size": 11596
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/technical-blueprint.json": {
+      "sha256": "e010fcf9d3544aa835b313fc3f9d60d9473aab0afc59fa0a0ba4c82b48e9dff0",
+      "size": 27425
+    },
+    "data/scenario_b_live/audit-trail/audits/0019-freeze-audit-0f797511301e994b/template-rules.json": {
+      "sha256": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+      "size": 4878
+    },
+    "data/scenario_b_live/audit-trail/audits/0020-audit-0f797511301e994b/blueprint.json": {
+      "sha256": "2124da88bcaffc27c0def008e4dca38df27bf1fd617552023fd7b108dadfb282",
+      "size": 23161
+    },
+    "data/scenario_b_live/audit-trail/audits/0020-audit-0f797511301e994b/calibration.json": {
+      "sha256": "52a36a02eb37d3c8a48d7a3cf52a49ba1f8c5028ef1ca2de0388f1d087a65755",
+      "size": 1336
+    },
+    "data/scenario_b_live/audit-trail/audits/0020-audit-0f797511301e994b/critic-request.json": {
+      "sha256": "bef477102adfae8dd2947940d75558b9e819528dd16055ace2e6535d4e74cc1e",
+      "size": 235594
+    },
+    "data/scenario_b_live/audit-trail/audits/0020-audit-0f797511301e994b/deterministic-checks.json": {
+      "sha256": "a3a494d895e200c80730429e559b6bf6598d08a83e4ca979a483ef0328ea0745",
+      "size": 5037
+    },
+    "data/scenario_b_live/audit-trail/audits/0020-audit-0f797511301e994b/evidence-block.txt": {
+      "sha256": "408be74fe862c03619c5e84afe3dd3999137bacb165e50fc680c59af6eb326b5",
+      "size": 27130
+    },
+    "data/scenario_b_live/audit-trail/audits/0020-audit-0f797511301e994b/final-verdict.json": {
+      "sha256": "94595c46c76acf6353aa62954812561f66941c7efcd1d5340d9610a314a9eeac",
+      "size": 35102
+    },
+    "data/scenario_b_live/audit-trail/audits/0020-audit-0f797511301e994b/input-document.json": {
+      "sha256": "383c2853c3c8024d84984b3c5ea207d8960a93833089c1cd93f900a37d928b98",
+      "size": 117380
+    },
+    "data/scenario_b_live/audit-trail/audits/0020-audit-0f797511301e994b/parsed-response.json": {
+      "sha256": "b617a4d6fa280bd93244ef5d5b668b3ec8a8b2ea55658dc104f1ee0369523a07",
+      "size": 2827
+    },
+    "data/scenario_b_live/audit-trail/audits/0020-audit-0f797511301e994b/provenance.json": {
+      "sha256": "68c2316c6606c97188b0ab309d6ba90da4c839c9b39bb7bb253f129ef36bf55f",
+      "size": 10619
+    },
+    "data/scenario_b_live/audit-trail/audits/0020-audit-0f797511301e994b/raw-response.txt": {
+      "sha256": "12beedf15cc5ecaf23e990d80cb8769f958d7e15873ddd802970018d118537b5",
+      "size": 2434
+    },
+    "data/scenario_b_live/audit-trail/audits/0020-audit-0f797511301e994b/template-rules.json": {
+      "sha256": "38fcb4421ef65f5eef50538a1f02d3298c7ed5427aa3d06d5daf879d2cbdb85d",
+      "size": 4878
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/authorization.json": {
+      "sha256": "3cc3a1c34bfd2b19a4ea2ab7650cf5dbc02e30860b6fed482d3db03cb050b70f",
+      "size": 3872
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/blueprint.json": {
+      "sha256": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+      "size": 24653
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/business-brief.json": {
+      "sha256": "a8e42b28e782c304a2dc1088db7e070aa44b8402f2408c56a4333960140c9353",
+      "size": 10971
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/commercial-terms.json": {
+      "sha256": "166ea4bf54b08618bfc1156426d9d48383ff9fc0bb7d354aa4dc9874a5f39d6d",
+      "size": 37138
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/controlled-live-config.json": {
+      "sha256": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f",
+      "size": 13046
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/critic-request.json": {
+      "sha256": "baa590a11c25013f99c94501ad3d88864b23a20abcfd07f6728794a444d908e6",
+      "size": 250252
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/evidence-block.txt": {
+      "sha256": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+      "size": 28560
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/input-document.json": {
+      "sha256": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+      "size": 125833
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/input-pdf.pdf": {
+      "sha256": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f",
+      "size": 94493
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/jira-notion-test-plan.json": {
+      "sha256": "1b74a0434ac959081d20a0b80065d45401a558ab72856f02292cc59e9a7abf56",
+      "size": 27574
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/phase5.18-deterministic-checks.json": {
+      "sha256": "fa9a150333d3bf47c6a7a97c223a0be70eaee668802807715977c0ea4a4775eb",
+      "size": 7826
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/phase5.18-owner-decisions.json": {
+      "sha256": "6f73f8d558c81f70ed65acc86307f5924c2a899a3aa76e2cb13fefd99b9f8a32",
+      "size": 9673
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/preflight.json": {
+      "sha256": "8a37dd479bcdd606965b308897c31559275b48644f05dfd2ed3278385c67eff1",
+      "size": 30733
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/provenance.json": {
+      "sha256": "81dbae929f12baf2144dff624c6847f3f746cbb2133a99d709d10c878f88ef44",
+      "size": 9765
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/revision-7-to-8-diff.json": {
+      "sha256": "bebf111f96e54738130c98bf81559f1ec2755e76b55603d9cc293ed37d2ec7ca",
+      "size": 103595
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/semantic-support-matrix.json": {
+      "sha256": "e59766ea9693206fec0ed5491c871d9c2ff8dbed185316935444f6795cf79927",
+      "size": 55801
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/synthetic-confirmations.json": {
+      "sha256": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+      "size": 5810
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/synthetic-evidence-sources.json": {
+      "sha256": "38b4bd14d417e0d7b59658e047f035b42bea318667430efbf12b0f842909b3ab",
+      "size": 11596
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/technical-blueprint.json": {
+      "sha256": "e66fa8c807bebaaeb565418e28b7a249c4c2b37c237931ab01e579be871de8fe",
+      "size": 29554
+    },
+    "data/scenario_b_live/audit-trail/audits/0021-freeze-audit-f2d51a2ab527fc2d/template-rules.json": {
+      "sha256": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e",
+      "size": 4684
+    },
+    "data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d/blueprint.json": {
+      "sha256": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+      "size": 24653
+    },
+    "data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d/calibration.json": {
+      "sha256": "50964ae9463247909d5b123d3714a9a74c908863d483c7b3dc2ac97a42406395",
+      "size": 1263
+    },
+    "data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d/critic-request.json": {
+      "sha256": "774db928962fdb2cba82321b7862ba23a1526f31ff41a92acb205eae9a9cdd95",
+      "size": 250263
+    },
+    "data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d/deterministic-checks.json": {
+      "sha256": "916f683ec8289fef12ed7887ca17e83bca399f7ecc007fda1318b32f2765f1bc",
+      "size": 5037
+    },
+    "data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d/evidence-block.txt": {
+      "sha256": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+      "size": 28560
+    },
+    "data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d/final-verdict.json": {
+      "sha256": "9ed50e07be07db5c62de88aad66b3e5f2c23a8f2844685ac59e0f5443cce5fd6",
+      "size": 28073
+    },
+    "data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d/input-document.json": {
+      "sha256": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+      "size": 125833
+    },
+    "data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d/parsed-response.json": {
+      "sha256": "3323bfb44bbb87398c99b38e981084f22e07c10b0e5263ae5fdf100988019078",
+      "size": 2914
+    },
+    "data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d/provenance.json": {
+      "sha256": "bb918f98667e23e50632f60df8e776ac8aa4458cddfc3c378c730d6d122764a4",
+      "size": 10135
+    },
+    "data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d/raw-response.txt": {
+      "sha256": "c071c518a66131d983f4abdb50c45688060d23e1ce334c5a5369220f118cf946",
+      "size": 2540
+    },
+    "data/scenario_b_live/audit-trail/audits/0022-audit-f2d51a2ab527fc2d/template-rules.json": {
+      "sha256": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e",
+      "size": 4684
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/authorization.json": {
+      "sha256": "3cc3a1c34bfd2b19a4ea2ab7650cf5dbc02e30860b6fed482d3db03cb050b70f",
+      "size": 3872
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/blueprint.json": {
+      "sha256": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+      "size": 24653
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/business-brief.json": {
+      "sha256": "a8e42b28e782c304a2dc1088db7e070aa44b8402f2408c56a4333960140c9353",
+      "size": 10971
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/commercial-terms.json": {
+      "sha256": "166ea4bf54b08618bfc1156426d9d48383ff9fc0bb7d354aa4dc9874a5f39d6d",
+      "size": 37138
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/controlled-live-config.json": {
+      "sha256": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f",
+      "size": 13046
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/critic-request.json": {
+      "sha256": "baa590a11c25013f99c94501ad3d88864b23a20abcfd07f6728794a444d908e6",
+      "size": 250252
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/evidence-block.txt": {
+      "sha256": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+      "size": 28560
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/input-document.json": {
+      "sha256": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+      "size": 125833
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/input-pdf.pdf": {
+      "sha256": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f",
+      "size": 94493
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/jira-notion-test-plan.json": {
+      "sha256": "1b74a0434ac959081d20a0b80065d45401a558ab72856f02292cc59e9a7abf56",
+      "size": 27574
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/phase5.18-deterministic-checks.json": {
+      "sha256": "fa9a150333d3bf47c6a7a97c223a0be70eaee668802807715977c0ea4a4775eb",
+      "size": 7826
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/phase5.18-owner-decisions.json": {
+      "sha256": "6f73f8d558c81f70ed65acc86307f5924c2a899a3aa76e2cb13fefd99b9f8a32",
+      "size": 9673
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/preflight.json": {
+      "sha256": "8a37dd479bcdd606965b308897c31559275b48644f05dfd2ed3278385c67eff1",
+      "size": 30733
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/provenance.json": {
+      "sha256": "43de8fbb7ad348f61a0788c2fa577377a37b39a7a5495da54a9172959a2f2caf",
+      "size": 9788
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/revision-7-to-8-diff.json": {
+      "sha256": "bebf111f96e54738130c98bf81559f1ec2755e76b55603d9cc293ed37d2ec7ca",
+      "size": 103595
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/semantic-support-matrix.json": {
+      "sha256": "e59766ea9693206fec0ed5491c871d9c2ff8dbed185316935444f6795cf79927",
+      "size": 55801
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/synthetic-confirmations.json": {
+      "sha256": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+      "size": 5810
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/synthetic-evidence-sources.json": {
+      "sha256": "38b4bd14d417e0d7b59658e047f035b42bea318667430efbf12b0f842909b3ab",
+      "size": 11596
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/technical-blueprint.json": {
+      "sha256": "e66fa8c807bebaaeb565418e28b7a249c4c2b37c237931ab01e579be871de8fe",
+      "size": 29554
+    },
+    "data/scenario_b_live/audit-trail/audits/0023-freeze-audit-f2d51a2ab527fc2d/template-rules.json": {
+      "sha256": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e",
+      "size": 4684
+    },
+    "data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d/blueprint.json": {
+      "sha256": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+      "size": 24653
+    },
+    "data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d/calibration.json": {
+      "sha256": "66b9a8592eb27e68980dd7ce0830bda4c3d4e82a3680361fda77cd6072d210f6",
+      "size": 1291
+    },
+    "data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d/critic-request.json": {
+      "sha256": "774db928962fdb2cba82321b7862ba23a1526f31ff41a92acb205eae9a9cdd95",
+      "size": 250263
+    },
+    "data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d/deterministic-checks.json": {
+      "sha256": "916f683ec8289fef12ed7887ca17e83bca399f7ecc007fda1318b32f2765f1bc",
+      "size": 5037
+    },
+    "data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d/evidence-block.txt": {
+      "sha256": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+      "size": 28560
+    },
+    "data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d/final-verdict.json": {
+      "sha256": "a7ac28c3674039cdc46e0c000264607fd7d14ee87733bbc2fcc2191c3c6de4b1",
+      "size": 28108
+    },
+    "data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d/input-document.json": {
+      "sha256": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+      "size": 125833
+    },
+    "data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d/parsed-response.json": {
+      "sha256": "c3db25fe789c009636d07cc8b0728d6e324a1c2e612a20f940db43e24c4b6872",
+      "size": 2683
+    },
+    "data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d/provenance.json": {
+      "sha256": "ca7a4e6e9eff67ba0a2a8940b011d4651a732736aef4b14ec233950521ec3272",
+      "size": 10153
+    },
+    "data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d/raw-response.txt": {
+      "sha256": "824cc0782d8ccdaa7fc6fc21a8d08dc51ce14d5f86d655a044d2e2b160505cc0",
+      "size": 2290
+    },
+    "data/scenario_b_live/audit-trail/audits/0024-audit-f2d51a2ab527fc2d/template-rules.json": {
+      "sha256": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e",
+      "size": 4684
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/authorization.json": {
+      "sha256": "3cc3a1c34bfd2b19a4ea2ab7650cf5dbc02e30860b6fed482d3db03cb050b70f",
+      "size": 3872
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/blueprint.json": {
+      "sha256": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+      "size": 24653
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/business-brief.json": {
+      "sha256": "a8e42b28e782c304a2dc1088db7e070aa44b8402f2408c56a4333960140c9353",
+      "size": 10971
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/commercial-terms.json": {
+      "sha256": "166ea4bf54b08618bfc1156426d9d48383ff9fc0bb7d354aa4dc9874a5f39d6d",
+      "size": 37138
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/controlled-live-config.json": {
+      "sha256": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f",
+      "size": 13046
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/critic-request.json": {
+      "sha256": "baa590a11c25013f99c94501ad3d88864b23a20abcfd07f6728794a444d908e6",
+      "size": 250252
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/evidence-block.txt": {
+      "sha256": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+      "size": 28560
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/input-document.json": {
+      "sha256": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+      "size": 125833
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/input-pdf.pdf": {
+      "sha256": "ef013e080732313d6eb655d360c95bd01ad989da0af554772d3cd6434c479c6f",
+      "size": 94493
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/jira-notion-test-plan.json": {
+      "sha256": "1b74a0434ac959081d20a0b80065d45401a558ab72856f02292cc59e9a7abf56",
+      "size": 27574
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/phase5.18-deterministic-checks.json": {
+      "sha256": "fa9a150333d3bf47c6a7a97c223a0be70eaee668802807715977c0ea4a4775eb",
+      "size": 7826
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/phase5.18-owner-decisions.json": {
+      "sha256": "6f73f8d558c81f70ed65acc86307f5924c2a899a3aa76e2cb13fefd99b9f8a32",
+      "size": 9673
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/preflight.json": {
+      "sha256": "8a37dd479bcdd606965b308897c31559275b48644f05dfd2ed3278385c67eff1",
+      "size": 30733
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/provenance.json": {
+      "sha256": "54dabad14beebcba5afc8dac39956d4a03a8bce06a266cb3f0faa7442a54defa",
+      "size": 9789
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/revision-7-to-8-diff.json": {
+      "sha256": "bebf111f96e54738130c98bf81559f1ec2755e76b55603d9cc293ed37d2ec7ca",
+      "size": 103595
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/semantic-support-matrix.json": {
+      "sha256": "e59766ea9693206fec0ed5491c871d9c2ff8dbed185316935444f6795cf79927",
+      "size": 55801
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/synthetic-confirmations.json": {
+      "sha256": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+      "size": 5810
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/synthetic-evidence-sources.json": {
+      "sha256": "38b4bd14d417e0d7b59658e047f035b42bea318667430efbf12b0f842909b3ab",
+      "size": 11596
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/technical-blueprint.json": {
+      "sha256": "e66fa8c807bebaaeb565418e28b7a249c4c2b37c237931ab01e579be871de8fe",
+      "size": 29554
+    },
+    "data/scenario_b_live/audit-trail/audits/0025-freeze-audit-f2d51a2ab527fc2d/template-rules.json": {
+      "sha256": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e",
+      "size": 4684
+    },
+    "data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d/blueprint.json": {
+      "sha256": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+      "size": 24653
+    },
+    "data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d/calibration.json": {
+      "sha256": "3ddb9edd17d6c908806a4b94aae7605c171e208b93e22a2f6546175c0c253125",
+      "size": 689
+    },
+    "data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d/critic-request.json": {
+      "sha256": "774db928962fdb2cba82321b7862ba23a1526f31ff41a92acb205eae9a9cdd95",
+      "size": 250263
+    },
+    "data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d/deterministic-checks.json": {
+      "sha256": "916f683ec8289fef12ed7887ca17e83bca399f7ecc007fda1318b32f2765f1bc",
+      "size": 5037
+    },
+    "data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d/evidence-block.txt": {
+      "sha256": "887735f791c8e0f9642b44dec37cec42446e898f63253ada66ccee419b5c8bb6",
+      "size": 28560
+    },
+    "data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d/final-verdict.json": {
+      "sha256": "861cdfdd47b652c7db3e7fd34fb308660a8d148e0dbc82f5a0452d57c4335546",
+      "size": 19545
+    },
+    "data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d/input-document.json": {
+      "sha256": "55209d3757cb7e5a98dfd5ba207714544584429f11b1dbc6162f679344e0637d",
+      "size": 125833
+    },
+    "data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d/parsed-response.json": {
+      "sha256": "4920fb7e1c0f0da8fc0a4f5ae526856104141d565475edb262404b7b4439bc97",
+      "size": 1328
+    },
+    "data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d/provenance.json": {
+      "sha256": "523a622fa5e04d79536bcae55432c13911faaad22e16b6d1533432b9b42f9aec",
+      "size": 10153
+    },
+    "data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d/raw-response.txt": {
+      "sha256": "990ae4345e5548feedf8f4288dd6f0f8aff644de3d7963bfd6e9cb94fed62086",
+      "size": 882
+    },
+    "data/scenario_b_live/audit-trail/audits/0026-audit-f2d51a2ab527fc2d/template-rules.json": {
+      "sha256": "87a25d82f1b30e054e48bca5aa6b5d440921e0f4a1fa22f3cdef95188d75bc8e",
+      "size": 4684
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/authorization.json": {
+      "sha256": "61b1bc0edab9374b5befc1f8875a144579701b6a9523327ee5645bf9f78679ee",
+      "size": 9709
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/blueprint.json": {
+      "sha256": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+      "size": 24653
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/business-brief.json": {
+      "sha256": "a8e42b28e782c304a2dc1088db7e070aa44b8402f2408c56a4333960140c9353",
+      "size": 10971
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/candidate.json": {
+      "sha256": "c40640f504d3e498542a123e1c6545587b83616fb0e1eb0cdd9f0d7d644c1aa5",
+      "size": 323671
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/commercial-terms-v5.20A1-1.json": {
+      "sha256": "9a649b1572c1f2141e94ef981bf8d5e5e7f8420c060a903d21e7d7ee6b6b37d7",
+      "size": 46139
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/controlled-live-config-v1.9.0-pending.json": {
+      "sha256": "d777bd419736ac776d60ae6b7aafbffc74a6804ed6dd245b14987c1f5450817b",
+      "size": 25236
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/critic-request.json": {
+      "sha256": "a006191111c1f03997f88551c3f9a8ec473381dcbe480837e55a62b3a8d94c1c",
+      "size": 275662
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/evidence-block.txt": {
+      "sha256": "33b8645f6d92a2accfaa064281f4952a7d8370608189d9dfd30620af158b7951",
+      "size": 30287
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/input-document.json": {
+      "sha256": "d828677c71e4861c92478890b5bf121715e57fe0cd9d73411f45c2df21daaacc",
+      "size": 139947
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/input-pdf.pdf": {
+      "sha256": "2b2ae94df3b5daefb4a565312f90cae10964ac76b97344531d89493be94035dc",
+      "size": 104751
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/jira-notion-test-plan.json": {
+      "sha256": "1b74a0434ac959081d20a0b80065d45401a558ab72856f02292cc59e9a7abf56",
+      "size": 27574
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/phase5.20a-owner-decisions.json": {
+      "sha256": "49f6438e80271dc9b0dd7d4a9fe63782c4aca4ef98c17bee20affd47e8226d8f",
+      "size": 7841
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/phase5.20a1-checks.json": {
+      "sha256": "7910f7379e84ba7adc7b2431742c260766a1274eab7f5722685381508ebe6329",
+      "size": 16305
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/phase5.20a1-critic-request.json": {
+      "sha256": "0aca40aecd5bfd62593d5862d00d5ebe00ed376ee33a05712a71ef76b0858523",
+      "size": 281756
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/phase5.20a1-evidence.txt": {
+      "sha256": "33b8645f6d92a2accfaa064281f4952a7d8370608189d9dfd30620af158b7951",
+      "size": 30287
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/preflight.json": {
+      "sha256": "f165dd59f36534f0bcb0919080d3990168f3dedb5d5ae4b24d8d0f281ab2a2d5",
+      "size": 31301
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/provenance.json": {
+      "sha256": "4215a79bc80829aa4b5997cb93ac64c9f935927ecb94f317c884e97229811f21",
+      "size": 10088
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/revision-8-to-9-diff.json": {
+      "sha256": "1c06d7cae711512176190c4802616698e82f544f78c2e8f62603f91f9f515006",
+      "size": 254669
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/semantic-support-matrix-v5.20A1-1.json": {
+      "sha256": "5c0edfee9755de33357de58e38f65341a80210031ae76ec74c60ae385c86b191",
+      "size": 60282
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/synthetic-confirmations.json": {
+      "sha256": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+      "size": 5810
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/synthetic-evidence-sources.json": {
+      "sha256": "38b4bd14d417e0d7b59658e047f035b42bea318667430efbf12b0f842909b3ab",
+      "size": 11596
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/technical-blueprint.json": {
+      "sha256": "e66fa8c807bebaaeb565418e28b7a249c4c2b37c237931ab01e579be871de8fe",
+      "size": 29554
+    },
+    "data/scenario_b_live/audit-trail/audits/0027-freeze-audit-354afa7fe7b5483d/template-rules.json": {
+      "sha256": "7f0b2456637b8f5c668c0ba4f5e7cf82e614583042d0851c119c81d70f6b6682",
+      "size": 4687
+    },
+    "data/scenario_b_live/audit-trail/audits/0028-audit-354afa7fe7b5483d/blueprint.json": {
+      "sha256": "2f40919e6bd1cd09211203c1ef976de0db3ca35cfcdcb5a57ef619c8b6e888cd",
+      "size": 24653
+    },
+    "data/scenario_b_live/audit-trail/audits/0028-audit-354afa7fe7b5483d/calibration.json": {
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "size": 3
+    },
+    "data/scenario_b_live/audit-trail/audits/0028-audit-354afa7fe7b5483d/critic-request.json": {
+      "sha256": "b5f8a81e2e47537afc2a1aa054a1d39ae2526957d50c1b4dc40047807eefce23",
+      "size": 275673
+    },
+    "data/scenario_b_live/audit-trail/audits/0028-audit-354afa7fe7b5483d/deterministic-checks.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3
+    },
+    "data/scenario_b_live/audit-trail/audits/0028-audit-354afa7fe7b5483d/evidence-block.txt": {
+      "sha256": "33b8645f6d92a2accfaa064281f4952a7d8370608189d9dfd30620af158b7951",
+      "size": 30287
+    },
+    "data/scenario_b_live/audit-trail/audits/0028-audit-354afa7fe7b5483d/final-verdict.json": {
+      "sha256": "212bc69313dc6b37b929436ad93b6fb88a777a7e5b7f195a3f66accb774af7c1",
+      "size": 1814
+    },
+    "data/scenario_b_live/audit-trail/audits/0028-audit-354afa7fe7b5483d/input-document.json": {
+      "sha256": "d828677c71e4861c92478890b5bf121715e57fe0cd9d73411f45c2df21daaacc",
+      "size": 139947
+    },
+    "data/scenario_b_live/audit-trail/audits/0028-audit-354afa7fe7b5483d/parsed-response.json": {
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "size": 3
+    },
+    "data/scenario_b_live/audit-trail/audits/0028-audit-354afa7fe7b5483d/provenance.json": {
+      "sha256": "7fbfe8670db1b3dda189c1a4c83b684812c41e04b37314650a69da3ed221bd8e",
+      "size": 10060
+    },
+    "data/scenario_b_live/audit-trail/audits/0028-audit-354afa7fe7b5483d/raw-response.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "data/scenario_b_live/audit-trail/audits/0028-audit-354afa7fe7b5483d/template-rules.json": {
+      "sha256": "7f0b2456637b8f5c668c0ba4f5e7cf82e614583042d0851c119c81d70f6b6682",
+      "size": 4687
+    },
+    "data/scenario_b_live/clarifications.db": {
+      "sha256": "9716e56a8964412391efdd976085fb44dc6268246dc320823cbbb2b9f20fa9ec",
+      "size": 81920
+    },
+    "data/scenario_b_live/runs.db": {
+      "sha256": "afe944e4d888d6c04e49a1b7533a84bbab5e9fa50fa0a61061971a3b3b73016f",
+      "size": 1044480
+    },
+    "docs/fin-509/phase5.12b-budget.json": {
+      "sha256": "3dfd7dd3a1af33dc16455d7066729ddd3243b2f720990bed011ca9c714c5b8ef",
+      "size": 48388
+    },
+    "docs/fin-509/phase5.20a-authorization-pending.json": {
+      "sha256": "04b338f397e5e7bcb5f629f6828d07c473014b733501254814146ec678a6db20",
+      "size": 5387
+    },
+    "docs/fin-509/phase5.20a-budget.json": {
+      "sha256": "2a9378aeeb7ce90311043fd6cdefbd78d6ecc43c66cc38261e8cdab23ac2c4ec",
+      "size": 2323
+    },
+    "docs/fin-509/phase5.20a-checks.json": {
+      "sha256": "cc9e9bf456eebed51fdf891651673ec894061c53c880c57a6b16b8a850ecf737",
+      "size": 15660
+    },
+    "docs/fin-509/phase5.20a-clarification-provenance.json": {
+      "sha256": "1d2d9e6f729cc988f7f44fb10257aaa5ad74bb02a3bd6807228d8c27df7fbdc4",
+      "size": 7828
+    },
+    "docs/fin-509/phase5.20a-critic-request.json": {
+      "sha256": "2d9d8eafcdfcd98e94a157667d1f9ddba39bd4925d125bd91e0e6222e6c995c9",
+      "size": 278598
+    },
+    "docs/fin-509/phase5.20a-evidence.txt": {
+      "sha256": "33b8645f6d92a2accfaa064281f4952a7d8370608189d9dfd30620af158b7951",
+      "size": 30287
+    },
+    "docs/fin-509/phase5.20a-historical-invariants.json": {
+      "sha256": "38f61b9c3ccda88a38b3df4045ab4c2e9665040641fd9c54c5ad70b4db3b8e32",
+      "size": 9779
+    },
+    "docs/fin-509/phase5.20a-historical-repro.json": {
+      "sha256": "27b148666bf0f557e1d684bbd21ff353d06c93fc8fdbd66c21c08ab0a3d3e09e",
+      "size": 16798
+    },
+    "docs/fin-509/phase5.20a-issue451-independent-verification.md": {
+      "sha256": "99b44df5168470ed2c5de9291f2b283ad7772ae8cc5788865f68b690fbec9933",
+      "size": 24697
+    },
+    "docs/fin-509/phase5.20a-issue451-progress.md": {
+      "sha256": "9c9234729b97a21fcb3254245081a16c0547472cdec061957a2a2d09e6bf9870",
+      "size": 25800
+    },
+    "docs/fin-509/phase5.20a-live-refusal.json": {
+      "sha256": "8cd93136279bffdbbd4f885d993b7b32e41b48a8a6c030bd5c9a92c0b464a1eb",
+      "size": 823
+    },
+    "docs/fin-509/phase5.20a-owner-decisions.json": {
+      "sha256": "49f6438e80271dc9b0dd7d4a9fe63782c4aca4ef98c17bee20affd47e8226d8f",
+      "size": 7841
+    },
+    "docs/fin-509/phase5.20a-preflight.json": {
+      "sha256": "7a12f737278463e2500df63622396f94f259a13f75ee33e488ae063ca8ee24b0",
+      "size": 6790
+    },
+    "docs/fin-509/phase5.20a-report.md": {
+      "sha256": "537a02fac6f9155f2a63b44132a286da5038cb262ba0477fc614268f7ad11c04",
+      "size": 20522
+    },
+    "docs/fin-509/phase5.20a-revision-9-candidate.json": {
+      "sha256": "633e3be854e0e52b6ea8e65223dda2af5173a55d87cd5867a7272f00e6127562",
+      "size": 305143
+    },
+    "docs/fin-509/phase5.20a-revision-9-candidate.pdf": {
+      "sha256": "157d5aea224f69258184f4f128b5767b64b76e9bf173ce3c3797b10371acdd11",
+      "size": 104588
+    },
+    "docs/fin-509/phase5.20a-revision-9-diff.json": {
+      "sha256": "abe0e71148a3f08104c6df5d1b7246f1b8254ba253ee2e829fadecccb935c99f",
+      "size": 179975
+    },
+    "docs/fin-509/phase5.20a-revision-9-diff.md": {
+      "sha256": "84d886f599460219cd7ae4dc4ceca6c3f0c3204f5d65174badf2a86b8ee82643",
+      "size": 149782
+    },
+    "docs/fin-509/phase5.20a-revision-9-schedule-2.json": {
+      "sha256": "0a3c64f95763cb35282d72919b63c6deae96d060cf23767a6f9d42f8c8108e94",
+      "size": 36039
+    },
+    "docs/fin-509/phase5.20a-revision-9-word.docx": {
+      "sha256": "188eb2c8c45e15436bf1410ecf772f447ab34a726cbec37b37db06d6c1349cfd",
+      "size": 65546
+    },
+    "docs/fin-509/phase5.20a-sowb9-dryrun-evidence.json": {
+      "sha256": "af967ed0cc03281d576560c79fbb41d23fe59af9a73f940a1fabe2fbd2e15c23",
+      "size": 10734
+    },
+    "docs/fin-509/phase5.20a-sowb9-dryrun.log": {
+      "sha256": "21e7f13f88efa1facb5535010d06835212c4d7282483b6b6f5427b5bcfaf48bd",
+      "size": 6787
+    },
+    "docs/fin-509/phase5.20a-v1.7-refusal.json": {
+      "sha256": "2d5a86146dab14122aa70d2754cb886968204337c762559f50cf1a0d5b83fdd6",
+      "size": 1900
+    },
+    "docs/fin-509/phase5.20a1-authorization-pending.json": {
+      "sha256": "8d94c3f3c276675c186f71fadef01243d8c9529615a29d0e3ea015d691e8a0b4",
+      "size": 7010
+    },
+    "docs/fin-509/phase5.20a1-budget.json": {
+      "sha256": "8b1c10473c480baf11266128110e6332b6246f3c61d8fc4451aed8b9e4ab896e",
+      "size": 2891
+    },
+    "docs/fin-509/phase5.20a1-checks.json": {
+      "sha256": "7910f7379e84ba7adc7b2431742c260766a1274eab7f5722685381508ebe6329",
+      "size": 16305
+    },
+    "docs/fin-509/phase5.20a1-critic-request.json": {
+      "sha256": "0aca40aecd5bfd62593d5862d00d5ebe00ed376ee33a05712a71ef76b0858523",
+      "size": 281756
+    },
+    "docs/fin-509/phase5.20a1-evidence.txt": {
+      "sha256": "33b8645f6d92a2accfaa064281f4952a7d8370608189d9dfd30620af158b7951",
+      "size": 30287
+    },
+    "docs/fin-509/phase5.20a1-historical-invariants.json": {
+      "sha256": "e23667df8ca55fffbad47a10756963630df04f693e9c49c1d965b7d40ec561ca",
+      "size": 1051
+    },
+    "docs/fin-509/phase5.20a1-historical-repro.json": {
+      "sha256": "49843bd6c76ae58e40ca7aa435f1b7dd6ee7e1a71d3241a286fcbf9cf1124c5d",
+      "size": 29767
+    },
+    "docs/fin-509/phase5.20a1-live-refusal.json": {
+      "sha256": "71af682207f54492c6fe1756ba3600da39d13e62965c1cfcec9767b60a068785",
+      "size": 1126
+    },
+    "docs/fin-509/phase5.20a1-old-candidate-negative-repro.json": {
+      "sha256": "78f90abe72d56b8796e8bb1d0bd39faf100b270622396a2358088468a7f95a71",
+      "size": 1716
+    },
+    "docs/fin-509/phase5.20a1-old-candidate-negative-repro.txt": {
+      "sha256": "39751d524add5cb79105fe7cd4f258e21eff34ffc9ed6f2317c5fb8260d53c57",
+      "size": 1523
+    },
+    "docs/fin-509/phase5.20a1-preflight.json": {
+      "sha256": "b547e22f799cabf378f23712e4bfe165f21b45a358fe2f7337bacccfaacc5c30",
+      "size": 3669
+    },
+    "docs/fin-509/phase5.20a1-report.md": {
+      "sha256": "cbaabb55d509aff63d31ea2e2a21a40e27a2a6f114d8d65d081187aab5606d12",
+      "size": 10328
+    },
+    "docs/fin-509/phase5.20a1-revision-9-candidate.json": {
+      "sha256": "c40640f504d3e498542a123e1c6545587b83616fb0e1eb0cdd9f0d7d644c1aa5",
+      "size": 323671
+    },
+    "docs/fin-509/phase5.20a1-revision-9-candidate.pdf": {
+      "sha256": "2b2ae94df3b5daefb4a565312f90cae10964ac76b97344531d89493be94035dc",
+      "size": 104751
+    },
+    "docs/fin-509/phase5.20a1-revision-9-diff.json": {
+      "sha256": "1c06d7cae711512176190c4802616698e82f544f78c2e8f62603f91f9f515006",
+      "size": 254669
+    },
+    "docs/fin-509/phase5.20a1-revision-9-diff.md": {
+      "sha256": "0cdf8f571266aa23949d9e3bd3f71c1c619a56754b891eecfa067cb4fa59a92b",
+      "size": 160477
+    },
+    "docs/fin-509/phase5.20a1-revision-9-schedule-2.json": {
+      "sha256": "9f8f51403fe2db65b0a4bad0d171504437e936c3a113b46a0f554370f1a884dd",
+      "size": 37069
+    },
+    "docs/fin-509/phase5.20a1-revision-9-word.docx": {
+      "sha256": "0b21b84dc220c7f2b2aff7238ea95cffc19842cd04d3a737eb788708ed121d8a",
+      "size": 65331
+    },
+    "docs/fin-509/phase5.20a1-snapshot.json": {
+      "sha256": "93360bfeda688abd0925904e9de552fd520ec96224ab8c0458f3c7a795711d62",
+      "size": 2863
+    },
+    "docs/fin-509/phase5.20a1-sowb9-dryrun-evidence.json": {
+      "sha256": "6ffbb22fb8c0b14186ace5ecce26d9d0babf6655e2737639525c60efec234713",
+      "size": 10735
+    },
+    "docs/fin-509/phase5.20a1-sowb9-dryrun.log": {
+      "sha256": "a162b83bab2ca1e94e7f93174d61d80cc8562137c7ec0810dc58c31055663b72",
+      "size": 6788
+    },
+    "docs/fin-509/phase5.20b-audit-1-report.json": {
+      "sha256": "a7beda2615dc10210172e254fd32044edd0c03f2c95df1122d25bc36bac71a38",
+      "size": 8669
+    },
+    "docs/fin-509/phase5.20b-audit-2-report.json": {
+      "sha256": "5cec3a5889d9e0db884cd2455ddec54bd93d75441f23d93e8f71a0f3964fec8d",
+      "size": 830
+    },
+    "docs/fin-509/phase5.20b-audit-3-report.json": {
+      "sha256": "b87f8502206b7dcc2d6d3c749a8c68e19c4623298e5f05c2326680db47b3fb05",
+      "size": 830
+    },
+    "docs/fin-509/phase5.20b-audit-call-1.json": {
+      "sha256": "05c56bdf7c4ef1606a20381eb958b52b64a904769a61bb43cb4129f8ba660edb",
+      "size": 927
+    },
+    "docs/fin-509/phase5.20b-audit-comparison.json": {
+      "sha256": "a0a2341a28f9cdbfd9e4d25bd126ac5a0dd21adb27f73931cd1879e3d5021d57",
+      "size": 10138
+    },
+    "docs/fin-509/phase5.20b-audit-comparison.md": {
+      "sha256": "f1fcf0fcf41759286d5b9afad6863fdecaa2d743d234db93f7f3a54f67e0f85c",
+      "size": 1322
+    },
+    "docs/fin-509/phase5.20b-audit-report.json": {
+      "sha256": "693fc3736705db994fe9aebe25004a12d55ff960cf9f91fc47d6db67b5c19545",
+      "size": 44804
+    },
+    "docs/fin-509/phase5.20b-budget.json": {
+      "sha256": "8d993733533330a1fd20afd7b6c1a6376b1aac6552f253b1b582c73ba47f77f3",
+      "size": 11802
+    },
+    "docs/fin-509/phase5.20b-call-journal.jsonl": {
+      "sha256": "9b5faa0ae81c31074d6604a93a758643bf2543ffb064829ba261327d417d00d6",
+      "size": 1307
+    },
+    "docs/fin-509/phase5.20b-discrepancy-analysis.json": {
+      "sha256": "d393a49178ad6fab48a917e10541260c82c2770ec0d60d18f3cda1af44e1a8c1",
+      "size": 3954
+    },
+    "docs/fin-509/phase5.20b-discrepancy-analysis.md": {
+      "sha256": "98902e7a89ef973e3725534ef94423b97dbfe9d839502de6f981f4d6d5fe4471",
+      "size": 766
+    },
+    "docs/fin-509/phase5.20b-evidence-audit-summary.json": {
+      "sha256": "7305a23811716fb5b6ac71a24624fb96e63291e03829b06c89a20531b1ebacac",
+      "size": 30599
+    },
+    "docs/fin-509/phase5.20b-finalize.log": {
+      "sha256": "e1467357feb4c304066f4ac3fa4f6fd5b14032a3c83962b0053305f81580c00f",
+      "size": 591
+    },
+    "docs/fin-509/phase5.20b-findings-consolidated.json": {
+      "sha256": "bff3ca616e6793f6818685988eb26cb0331d91a6b8fdf322cd7c5d8e58e3c035",
+      "size": 658
+    },
+    "docs/fin-509/phase5.20b-historical-invariants-after.json": {
+      "sha256": "11e45e132aa75f692cf2490b69dcea19cef2438f0942c714b343ccb0aa7daf47",
+      "size": 183945
+    },
+    "docs/fin-509/phase5.20b-input-freeze-1.json": {
+      "sha256": "5164afa45620d7f3ea0e8e6acfa0b8f01d3d66f157c277183437ed0ae740eec3",
+      "size": 4374
+    },
+    "docs/fin-509/phase5.20b-issue454-independent-verification.md": {
+      "sha256": "f073660a5eec0abb06f6c923ffc81483f0c97e97a728d6be3b8f8e13d949b6e2",
+      "size": 17592
+    },
+    "docs/fin-509/phase5.20b-issue454-progress.md": {
+      "sha256": "a439f6ef2c14db5b5b5dddbae940d3c60ca9081a9066bc21de07a47b6decac50",
+      "size": 20254
+    },
+    "docs/fin-509/phase5.20b-issue456-progress.md": {
+      "sha256": "9aade0a447eaf236477d93a23a0feaf6890569bf3540eac6e4414e22063e9078",
+      "size": 17352
+    },
+    "docs/fin-509/phase5.20b-live-result.json": {
+      "sha256": "d57c4f43e64b208a27c75d7ffa51f60b20f548ddb7a3d7055d6f8bf09ff76aea",
+      "size": 136352
+    },
+    "docs/fin-509/phase5.20b-mandate-authorization.json": {
+      "sha256": "35b0b488e6ef9dc579c1a0fe83bffc60c1c0ae8675dd4d12be2c6e9d40f1fc30",
+      "size": 1516
+    },
+    "docs/fin-509/phase5.20b-mandate-preflight-1.json": {
+      "sha256": "779d9846162f2b0b741ac8721fb3bc764931f9f53948558a1ff9a8083d995031",
+      "size": 1537
+    },
+    "docs/fin-509/phase5.20b-mandate-preflight.json": {
+      "sha256": "fb246e546ae68484f92a77f80d1fcb59d56954b0a7937223309d3f6ac68b724c",
+      "size": 1925
+    },
+    "docs/fin-509/phase5.20b-mandate-tests.log": {
+      "sha256": "5e70db24ce848755a26b1582ec5ee0004920fb5115562fd95963614066cb4a82",
+      "size": 1495
+    },
+    "docs/fin-509/phase5.20b-owner-authorization.json": {
+      "sha256": "61b1bc0edab9374b5befc1f8875a144579701b6a9523327ee5645bf9f78679ee",
+      "size": 9709
+    },
+    "docs/fin-509/phase5.20b-postrun-tests.log": {
+      "sha256": "627ec998e8a0f8f85199049c03f178d6157a909cb45d71681af2dcfae16ddb2f",
+      "size": 3790
+    },
+    "docs/fin-509/phase5.20b-precall-offline-check.json": {
+      "sha256": "cab393706521ba326d4afc35880287d3db08d8189b27117269891429b8efbd9a",
+      "size": 738
+    },
+    "docs/fin-509/phase5.20b-preflight.json": {
+      "sha256": "f165dd59f36534f0bcb0919080d3990168f3dedb5d5ae4b24d8d0f281ab2a2d5",
+      "size": 31301
+    },
+    "docs/fin-509/phase5.20b-protected-baseline.json": {
+      "sha256": "223346fca8ec492d5f09bf606b51acb38a9428398ff0c761b1a96d0a7e14a8cc",
+      "size": 176483
+    },
+    "docs/fin-509/phase5.20b-provggauge-budget.json": {
+      "sha256": "97af249acd26c087496f60082be6b0c444f58ab9d0646c352a9d5dd9709b66be",
+      "size": 37187
+    },
+    "docs/fin-509/phase5.20b-provggauge-protocol.md": {
+      "sha256": "6e015ccb718e7824285424415486397cc6757ace339875ffa6f8618bba60688b",
+      "size": 64245
+    },
+    "docs/fin-509/phase5.20b-report.md": {
+      "sha256": "ae7441d2db4c3122548e14f85791b2bcef95e9cb12a56fe37e074aacd837ac2e",
+      "size": 13918
+    },
+    "docs/fin-509/phase5.20b-revision-9-rejected-candidate.pdf": {
+      "sha256": "d699be63fe7d972998ed89f594881b32810d9907b3cbbc82a2a24288e8e2f245",
+      "size": 104962
+    },
+    "docs/fin-509/phase5.20b-revision-9-word.docx": {
+      "sha256": "f4b3bed27a98a11bd54175d63ccb1d6eb18e35c538611ca61d257a258bd9057c",
+      "size": 65331
+    },
+    "docs/fin-509/phase5.20b-self-correction-protocol.md": {
+      "sha256": "e2da7b6709c8bb6aaf4e9f0b0f493061001f509d64db89319e7b354e0fefcd81",
+      "size": 14161
+    },
+    "docs/fin-509/phase5.20b-technical-stop.json": {
+      "sha256": "5c01ed58f1340dc5e6d1410a29123f5ea63e2d78ceecb407e39b9d7e95e4751e",
+      "size": 2075
+    },
+    "docs/fin-509/phase5.20b-validator-tests.log": {
+      "sha256": "e1c03a6c9b07210c4c7981a3ea7ade5c7a92c12ff6b78cd3e5debf3351a9e305",
+      "size": 2556
+    },
+    "docs/fin-509/scenario-b/README.md": {
+      "sha256": "c4706c966cf17f28c607d7978553900171c3db0bdeafe8f777976f0a70ab50bc",
+      "size": 9869
+    },
+    "docs/fin-509/scenario-b/approval-binding-fixture.json": {
+      "sha256": "c829b20c993e8fc04c9bfa2c3976d0efc5476a5e0533ad3ffc60250e63abc7d5",
+      "size": 2005
+    },
+    "docs/fin-509/scenario-b/business-brief.json": {
+      "sha256": "a8e42b28e782c304a2dc1088db7e070aa44b8402f2408c56a4333960140c9353",
+      "size": 10971
+    },
+    "docs/fin-509/scenario-b/commercial-terms-v5.20A-1.json": {
+      "sha256": "302237339f74c94c00ebbad9af76e65fec50733f377c19fc801f3e15e9ad2217",
+      "size": 45377
+    },
+    "docs/fin-509/scenario-b/commercial-terms-v5.20A1-1.json": {
+      "sha256": "9a649b1572c1f2141e94ef981bf8d5e5e7f8420c060a903d21e7d7ee6b6b37d7",
+      "size": 46139
+    },
+    "docs/fin-509/scenario-b/commercial-terms.json": {
+      "sha256": "166ea4bf54b08618bfc1156426d9d48383ff9fc0bb7d354aa4dc9874a5f39d6d",
+      "size": 37138
+    },
+    "docs/fin-509/scenario-b/controlled-live-config-v1.7.0-pending.json": {
+      "sha256": "46427d37270f8ed177d2fd0cffec08decc9825379080937cda23f25f9a850ea1",
+      "size": 17968
+    },
+    "docs/fin-509/scenario-b/controlled-live-config-v1.8.0-pending.json": {
+      "sha256": "939e223d9cc3a97d21f88c74a234edc2ff78c86633316d4b25f83508ae84812c",
+      "size": 21950
+    },
+    "docs/fin-509/scenario-b/controlled-live-config-v1.9.0-pending.json": {
+      "sha256": "d777bd419736ac776d60ae6b7aafbffc74a6804ed6dd245b14987c1f5450817b",
+      "size": 25236
+    },
+    "docs/fin-509/scenario-b/controlled-live-config.json": {
+      "sha256": "2e494b85cad74d2eb7bb91ccce74f5238a3cc2c3e1bd50dfaa0264b14361613f",
+      "size": 13046
+    },
+    "docs/fin-509/scenario-b/expected-audit-acceptance-trail.json": {
+      "sha256": "5a20037e0f2158c64c73b8a3993b94e145cae08a2d6bc3a365df6c590abee80e",
+      "size": 21902
+    },
+    "docs/fin-509/scenario-b/jira-notion-test-plan.json": {
+      "sha256": "1b74a0434ac959081d20a0b80065d45401a558ab72856f02292cc59e9a7abf56",
+      "size": 27574
+    },
+    "docs/fin-509/scenario-b/semantic-support-matrix-v5.20A-1.json": {
+      "sha256": "cbc5479138b757a371017a91be04c848b26e6fac1fa25a4cba533a87e0fdc5a0",
+      "size": 60247
+    },
+    "docs/fin-509/scenario-b/semantic-support-matrix-v5.20A1-1.json": {
+      "sha256": "5c0edfee9755de33357de58e38f65341a80210031ae76ec74c60ae385c86b191",
+      "size": 60282
+    },
+    "docs/fin-509/scenario-b/semantic-support-matrix.json": {
+      "sha256": "e59766ea9693206fec0ed5491c871d9c2ff8dbed185316935444f6795cf79927",
+      "size": 55801
+    },
+    "docs/fin-509/scenario-b/sow-revision-1-parent.json": {
+      "sha256": "84b54172844710f02da6c70e0fbe847933c5875e96d78e7078f7ca3ae024e95a",
+      "size": 84004
+    },
+    "docs/fin-509/scenario-b/sow-revision-2-candidate.json": {
+      "sha256": "dea2c1447ea16039bbba8e28bdccfe7a3307091d59e4ca43578697b03b1c4672",
+      "size": 83636
+    },
+    "docs/fin-509/scenario-b/synthetic-confirmations.json": {
+      "sha256": "59aff8cfde2cfd560ebb008c3e72cccbff05d791d0680487433ada56f90b869d",
+      "size": 5810
+    },
+    "docs/fin-509/scenario-b/synthetic-evidence-sources.json": {
+      "sha256": "38b4bd14d417e0d7b59658e047f035b42bea318667430efbf12b0f842909b3ab",
+      "size": 11596
+    },
+    "docs/fin-509/scenario-b/technical-blueprint.json": {
+      "sha256": "e66fa8c807bebaaeb565418e28b7a249c4c2b37c237931ab01e579be871de8fe",
+      "size": 29554
+    }
+  },
+  "generated_at_utc": "2027-01-01T20:32:54.775355+00:00",
+  "logical_state": {
+    "audit_trail": {
+      "entry_ids": [
+        "0001-audit-18f09d8a59c1638e",
+        "0002-audit-d08d8040e4a26621",
+        "0003-freeze-audit-5180ab6de428e31b",
+        "0004-audit-5180ab6de428e31b",
+        "0005-freeze-audit-462a27e9677a3d32",
+        "0006-audit-462a27e9677a3d32",
+        "0007-freeze-audit-11faa7aab9b44f38",
+        "0008-audit-11faa7aab9b44f38",
+        "0009-freeze-audit-14a898e3385500ea",
+        "0010-audit-14a898e3385500ea",
+        "0011-freeze-audit-14a898e3385500ea",
+        "0012-audit-14a898e3385500ea",
+        "0013-freeze-audit-14a898e3385500ea",
+        "0014-audit-14a898e3385500ea",
+        "0015-freeze-audit-0f797511301e994b",
+        "0016-audit-0f797511301e994b",
+        "0017-freeze-audit-0f797511301e994b",
+        "0018-audit-0f797511301e994b",
+        "0019-freeze-audit-0f797511301e994b",
+        "0020-audit-0f797511301e994b",
+        "0021-freeze-audit-f2d51a2ab527fc2d",
+        "0022-audit-f2d51a2ab527fc2d",
+        "0023-freeze-audit-f2d51a2ab527fc2d",
+        "0024-audit-f2d51a2ab527fc2d",
+        "0025-freeze-audit-f2d51a2ab527fc2d",
+        "0026-audit-f2d51a2ab527fc2d",
+        "0027-freeze-audit-354afa7fe7b5483d",
+        "0028-audit-354afa7fe7b5483d"
+      ],
+      "record_count": 28,
+      "revision_9_entry_ids": [
+        "0027-freeze-audit-354afa7fe7b5483d",
+        "0028-audit-354afa7fe7b5483d"
+      ],
+      "verify_ok": true
+    },
+    "clarifications": {
+      "statuses": {
+        "answered": 16
+      },
+      "total": 16
+    },
+    "row9": {
+      "audit_id": "audit-354afa7fe7b5483d",
+      "audit_passed": null,
+      "audit_report_sha256": "2934b2e112783767ea60d00c46ce02061eabe00f27cf0d589ee08a01efbcaa3d",
+      "document_sha256": "692c06b317cfbf3bdbf31713b048e0cff0ec53b3acb92aee557c7ab889681cb4",
+      "reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
+      "snapshot_hash": "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85",
+      "status": "rejected"
+    },
+    "run": {
+      "cost_usd": 1.42757,
+      "current_version": 9,
+      "halt_reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
+      "stage": "critic",
+      "status": "failed"
+    }
+  },
+  "path": "/root/projects/SOWSprint/docs/fin-509/phase5.20b-attempt02-protected-baseline.json",
+  "phase": "5.20B"
+}

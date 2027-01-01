@@ -1262,6 +1262,282 @@
       "spent_usd": 0.0,
       "started_at_utc": "2026-12-30T16:18:51.914552+00:00",
       "status": "ERROR"
+    },
+    {
+      "attempt": 2,
+      "attempt_authorization_id": "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02",
+      "attempt_label": "phase520b-attempt02-audit-1-2027-01-01T20:44:52.740655+00:00",
+      "audit_group_id": "audit-group-d61262794521a6cd",
+      "audit_ordinal": 1,
+      "audit_role": "primary",
+      "calls": [
+        {
+          "cached_tokens": 0,
+          "completion_tokens": 1832,
+          "cost_usd": 0.067367,
+          "error": null,
+          "finish_reason": "stop",
+          "label": "critic",
+          "max_tokens_requested": 12000,
+          "model": "gpt-6.1-terra",
+          "model_requested": "gpt-6.1-terra",
+          "node": "critic",
+          "prompt_tokens": 58207,
+          "provider": "openai",
+          "provider_requested": "openai",
+          "schema": "CritiqueReport",
+          "success": true
+        }
+      ],
+      "external_writes": 0,
+      "finished_at_utc": "2027-01-01T20:45:22.144990+00:00",
+      "ledger": {
+        "budget_usd": 3.0,
+        "by_model": {
+          "gpt-6.1-terra": {
+            "calls": 1.0,
+            "cost_usd": 0.067367,
+            "tokens": 60039.0
+          }
+        },
+        "by_node": {
+          "critic": {
+            "calls": 1.0,
+            "cost_usd": 0.067367,
+            "tokens": 60039.0
+          }
+        },
+        "by_provider": {
+          "openai": 1
+        },
+        "cache_savings_usd": 0.0,
+        "cached_tokens": 0,
+        "calls": 1,
+        "completion_tokens": 1832,
+        "cost_usd": 0.067367,
+        "last_call_at": "2027-01-01T20:45:17.659626",
+        "latency_ms_total": 24790.342774009332,
+        "models_by_node": {
+          "critic": {
+            "gpt-6.1-terra": 1
+          }
+        },
+        "prompt_tokens": 58207,
+        "providers_by_node": {
+          "critic": {
+            "openai": 1
+          }
+        },
+        "session_id": "phase520b-attempt02-live-1",
+        "started_at": "2027-01-01T20:44:52.834914",
+        "total_tokens": 60039
+      },
+      "phase": "5.20B",
+      "phase520b_authorisation_cap_usd": 3.0,
+      "phase520b_remaining_after_usd": 2.932633,
+      "phase520b_remaining_before_usd": 3.0,
+      "phase520b_spent_before_usd": 0.0,
+      "phase_remaining_before_usd": 3.0,
+      "preflight_worst_case_per_call_usd": 0.28657,
+      "result_summary": {
+        "attempt": 2,
+        "attempt_authorization_id": "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02",
+        "audit_execution_status": "PASS",
+        "audit_role": "primary",
+        "audit_status": "FAIL",
+        "candidate_acceptance_status": "REJECTED",
+        "document_quality_status": "FAIL",
+        "error": "",
+        "findings_count": 1,
+        "synthetic_offline_dry_run": false
+      },
+      "spent_usd": 0.067367,
+      "started_at_utc": "2027-01-01T20:44:52.740655+00:00",
+      "status": "FAIL"
+    },
+    {
+      "attempt": 2,
+      "attempt_authorization_id": "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02",
+      "attempt_label": "phase520b-attempt02-audit-2-2027-01-01T20:45:22.701878+00:00",
+      "audit_group_id": "audit-group-d61262794521a6cd",
+      "audit_ordinal": 2,
+      "audit_role": "diagnostic",
+      "calls": [
+        {
+          "cached_tokens": 58204,
+          "completion_tokens": 1400,
+          "cost_usd": 0.009913,
+          "error": null,
+          "finish_reason": "stop",
+          "label": "critic",
+          "max_tokens_requested": 12000,
+          "model": "gpt-6.1-terra",
+          "model_requested": "gpt-6.1-terra",
+          "node": "critic",
+          "prompt_tokens": 58207,
+          "provider": "openai",
+          "provider_requested": "openai",
+          "schema": "CritiqueReport",
+          "success": true
+        }
+      ],
+      "external_writes": 0,
+      "finished_at_utc": "2027-01-01T20:45:45.730084+00:00",
+      "ledger": {
+        "budget_usd": 2.932633,
+        "by_model": {
+          "gpt-6.1-terra": {
+            "calls": 1.0,
+            "cost_usd": 0.009913,
+            "tokens": 59607.0
+          }
+        },
+        "by_node": {
+          "critic": {
+            "calls": 1.0,
+            "cost_usd": 0.009913,
+            "tokens": 59607.0
+          }
+        },
+        "by_provider": {
+          "openai": 1
+        },
+        "cache_savings_usd": 0.055294,
+        "cached_tokens": 58204,
+        "calls": 1,
+        "completion_tokens": 1400,
+        "cost_usd": 0.009913,
+        "last_call_at": "2027-01-01T20:45:42.434381",
+        "latency_ms_total": 19667.50039899489,
+        "models_by_node": {
+          "critic": {
+            "gpt-6.1-terra": 1
+          }
+        },
+        "prompt_tokens": 58207,
+        "providers_by_node": {
+          "critic": {
+            "openai": 1
+          }
+        },
+        "session_id": "phase520b-attempt02-live-2",
+        "started_at": "2027-01-01T20:45:22.737605",
+        "total_tokens": 59607
+      },
+      "phase": "5.20B",
+      "phase520b_authorisation_cap_usd": 3.0,
+      "phase520b_remaining_after_usd": 2.92272,
+      "phase520b_remaining_before_usd": 2.932633,
+      "phase520b_spent_before_usd": 0.067367,
+      "phase_remaining_before_usd": 2.932633,
+      "preflight_worst_case_per_call_usd": 0.28657,
+      "result_summary": {
+        "attempt": 2,
+        "attempt_authorization_id": "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02",
+        "audit_execution_status": "PASS",
+        "audit_role": "diagnostic",
+        "audit_status": "FAIL",
+        "candidate_acceptance_status": "REJECTED",
+        "document_quality_status": "FAIL",
+        "error": "",
+        "findings_count": 1,
+        "synthetic_offline_dry_run": false
+      },
+      "spent_usd": 0.009913,
+      "started_at_utc": "2027-01-01T20:45:22.701878+00:00",
+      "status": "FAIL"
+    },
+    {
+      "attempt": 2,
+      "attempt_authorization_id": "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02",
+      "attempt_label": "phase520b-attempt02-audit-3-2027-01-01T20:45:46.395713+00:00",
+      "audit_group_id": "audit-group-d61262794521a6cd",
+      "audit_ordinal": 3,
+      "audit_role": "diagnostic",
+      "calls": [
+        {
+          "cached_tokens": 58204,
+          "completion_tokens": 1834,
+          "cost_usd": 0.012083,
+          "error": null,
+          "finish_reason": "stop",
+          "label": "critic",
+          "max_tokens_requested": 12000,
+          "model": "gpt-6.1-terra",
+          "model_requested": "gpt-6.1-terra",
+          "node": "critic",
+          "prompt_tokens": 58207,
+          "provider": "openai",
+          "provider_requested": "openai",
+          "schema": "CritiqueReport",
+          "success": true
+        }
+      ],
+      "external_writes": 0,
+      "finished_at_utc": "2027-01-01T20:46:11.620223+00:00",
+      "ledger": {
+        "budget_usd": 2.92272,
+        "by_model": {
+          "gpt-6.1-terra": {
+            "calls": 1.0,
+            "cost_usd": 0.012083,
+            "tokens": 60041.0
+          }
+        },
+        "by_node": {
+          "critic": {
+            "calls": 1.0,
+            "cost_usd": 0.012083,
+            "tokens": 60041.0
+          }
+        },
+        "by_provider": {
+          "openai": 1
+        },
+        "cache_savings_usd": 0.055294,
+        "cached_tokens": 58204,
+        "calls": 1,
+        "completion_tokens": 1834,
+        "cost_usd": 0.012083,
+        "last_call_at": "2027-01-01T20:46:07.936365",
+        "latency_ms_total": 21480.75464402791,
+        "models_by_node": {
+          "critic": {
+            "gpt-6.1-terra": 1
+          }
+        },
+        "prompt_tokens": 58207,
+        "providers_by_node": {
+          "critic": {
+            "openai": 1
+          }
+        },
+        "session_id": "phase520b-attempt02-live-3",
+        "started_at": "2027-01-01T20:45:46.430034",
+        "total_tokens": 60041
+      },
+      "phase": "5.20B",
+      "phase520b_authorisation_cap_usd": 3.0,
+      "phase520b_remaining_after_usd": 2.910637,
+      "phase520b_remaining_before_usd": 2.92272,
+      "phase520b_spent_before_usd": 0.07728,
+      "phase_remaining_before_usd": 2.92272,
+      "preflight_worst_case_per_call_usd": 0.28657,
+      "result_summary": {
+        "attempt": 2,
+        "attempt_authorization_id": "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02",
+        "audit_execution_status": "PASS",
+        "audit_role": "diagnostic",
+        "audit_status": "FAIL",
+        "candidate_acceptance_status": "ACCEPTED",
+        "document_quality_status": "FAIL",
+        "error": "",
+        "findings_count": 2,
+        "synthetic_offline_dry_run": false
+      },
+      "spent_usd": 0.012083,
+      "started_at_utc": "2027-01-01T20:45:46.395713+00:00",
+      "status": "FAIL"
     }
   ],
   "cap_usd": 5.0,
@@ -1520,9 +1796,9 @@
   ],
   "prior_remaining_usd": 10.240603,
   "prior_total_spent_usd": 13.759397,
-  "remaining_usd": 3.57243,
+  "remaining_usd": 3.483067,
   "rules_version": "5.12B-1",
-  "spent_usd": 1.42757,
-  "total_approved_remaining_usd": 8.813033,
-  "total_approved_spent_usd": 15.186967
+  "spent_usd": 1.516933,
+  "total_approved_remaining_usd": 8.72367,
+  "total_approved_spent_usd": 15.27633
 }

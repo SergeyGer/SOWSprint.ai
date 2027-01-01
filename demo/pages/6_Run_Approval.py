@@ -38,6 +38,11 @@ from sowsprint.export.sow_markdown import render_sow_markdown  # noqa: E402
 from sowsprint.export.sow_pdf import render_sow_pdf  # noqa: E402
 from sowsprint.models import SOWDocument  # noqa: E402
 from sowsprint.review.report import docx_bytes, pdf_bytes  # noqa: E402
+from sowsprint.workspace.attempts import (  # noqa: E402
+    NOT_ASSESSED_TEXT,
+    build_attempt_outcomes,
+    load_attempt_finalization,
+)
 from sowsprint.workspace.audit_binding import describe_audit_result  # noqa: E402
 from sowsprint.workspace.clarification_context import (  # noqa: E402
     location_context,
@@ -329,6 +334,255 @@ def _finding_sources_with_entries(finding, bundle: AuditBundle) -> str:
         for ordinal, count in finding.per_audit
         if count
     )
+
+
+def _quality_transition(audit) -> str:
+    raw = audit.raw_quality_score
+    calibrated = audit.calibrated_quality_score
+    if raw is None and calibrated is None:
+        return "not recorded"
+    if raw is not None and calibrated is not None and abs(raw - calibrated) > 1e-9:
+        return f"raw {raw:g} → calibrated {calibrated:g}"
+    value = calibrated if calibrated is not None else raw
+    return f"{value:g}"
+
+
+def _attempt_history_panel(
+    case: WorkspaceCase,
+    bundle: AuditBundle,
+    *,
+    compact: bool = False,
+) -> None:
+    """Show both audited attempts of Revision 9, from their own saved audit groups.
+
+    Attempt 01 stopped on a Critic technical error.  Its zero placeholder is excluded from quality
+    and correction statistics.  Attempt 02 completed three paid audits.  The panel never borrows an
+    Attempt 01 audit entry for Attempt 02 (or vice versa); entry ids come from each attempt's
+    explicit audit group.
+    """
+    outcomes = build_attempt_outcomes(case, bundle)
+    if not outcomes:
+        return
+    st.markdown("### Audit attempt history — both attempts retained")
+    st.caption(
+        "Revision 9 was audited twice. Attempt 01 and Attempt 02 are shown separately; the "
+        "current attempt is selected from its explicit audit group and exact entry ids. No "
+        "Attempt 01 result is used to fill an Attempt 02 slot, and no historical result is lost."
+    )
+    for outcome in outcomes:
+        current = " · **current attempt**" if outcome.current else " · historical attempt"
+        with st.container(border=True):
+            st.markdown(
+                f"**{outcome.label}** · status **{outcome.status.upper()}** · quality "
+                f"**{outcome.quality_display}** · audit execution "
+                f"**{(outcome.audits[0].execution_status if outcome.audits else 'ERROR')}**"
+                f"{current}"
+            )
+            st.caption(
+                f"Authorization `{outcome.authorization_id}` · recorded {outcome.recorded_at_utc or 'not recorded'}"
+            )
+            if not outcome.quality_assessed:
+                st.warning(outcome.quality_statement or NOT_ASSESSED_TEXT)
+                if outcome.quality_statement_ru:
+                    st.caption(outcome.quality_statement_ru)
+                st.caption(
+                    "Technical stop: the audit did not complete. The 0.0 quality placeholder is "
+                    "excluded from quality comparisons and correction statistics; no document "
+                    "quality verdict and no findings are inferred from this attempt."
+                )
+                st.caption(
+                    "Audit entry "
+                    + (", ".join(f"`{entry}`" for entry in outcome.audit_entry_ids) or "none")
+                    + f" · cost USD {outcome.cost_usd:.2f} · no paid quality verdict."
+                )
+                st.caption(f"Reason: {outcome.reason or 'not recorded'}")
+            else:
+                st.markdown(f"**{outcome.quality_statement or 'Document quality assessed.'}**")
+                if not compact:
+                    for audit in outcome.audits:
+                        acceptance = audit.candidate_acceptance_status
+                        blocking = (
+                            f"{audit.blocking_count} blocking"
+                            if audit.blocking_count
+                            else "0 blocking"
+                        )
+                        advisory = (
+                            f"{audit.advisory_count} advisory"
+                            if audit.advisory_count
+                            else "0 advisory"
+                        )
+                        st.markdown(
+                            f"- **{audit.label}** · entry `{audit.entry_id or 'not recorded'}` · "
+                            f"execution **{audit.execution_status}** · document quality "
+                            f"**{audit.quality_display}** · Candidate Acceptance **{acceptance}** · "
+                            f"{audit.findings_count} finding(s) ({blocking}, {advisory}) · "
+                            f"quality {_quality_transition(audit)} · grounding "
+                            f"{audit.grounding_ratio if audit.grounding_ratio is not None else 'n/a'} · "
+                            f"hallucination "
+                            f"{audit.hallucination_score if audit.hallucination_score is not None else 'n/a'}"
+                        )
+                        st.caption(
+                            f"Call: model {audit.model or 'not recorded'} / provider "
+                            f"{audit.provider or 'not recorded'} · tokens prompt "
+                            f"{audit.prompt_tokens:,}, completion {audit.completion_tokens:,}, cached "
+                            f"{audit.cached_tokens:,} · cost USD {audit.cost_usd:.6f}"
+                        )
+                else:
+                    for audit in outcome.audits:
+                        st.markdown(
+                            f"- **{audit.label}** (`{audit.entry_id or 'not recorded'}`): execution "
+                            f"**{audit.execution_status}**, document quality "
+                            f"**{audit.quality_display}**, Candidate Acceptance "
+                            f"**{audit.candidate_acceptance_status}**, findings "
+                            f"{audit.findings_count} ({audit.blocking_count} blocking, "
+                            f"{audit.advisory_count} advisory)"
+                        )
+                st.markdown(
+                    f"**Attempt result:** {len(outcome.audits)} audit(s) · audit execution "
+                    f"{'PASS' if outcome.all_execution_pass else 'not all PASS'} · document "
+                    f"quality {'FAIL' if outcome.all_quality_fail else 'not all FAIL'} · "
+                    f"{outcome.occurrences} finding occurrence(s) across the attempt — "
+                    "unique findings are counted once in the consolidated section."
+                )
+                st.caption(
+                    f"Attempt totals: cost USD {outcome.cost_usd:.6f} · tokens prompt "
+                    f"{outcome.prompt_tokens:,}, completion {outcome.completion_tokens:,}, cached "
+                    f"{outcome.cached_tokens:,} · no retry, repair or regeneration was made."
+                )
+                st.caption(f"Outcome reason: {outcome.reason or 'not recorded'}")
+            for warning in outcome.warnings:
+                st.warning(warning)
+
+
+def _attempt_finalization_panels(case: WorkspaceCase, unique_findings: int) -> None:
+    """Show the finalized Attempt 02 analysis copied into this isolated Workspace contour."""
+    finalization = (
+        load_attempt_finalization(case.store_config)
+        if case.store_config is not None
+        else None
+    )
+    if finalization is None or not finalization.available:
+        st.info(
+            "The Attempt 02 finalized analysis package is not installed in this contour; the "
+            "audit-trail findings above remain authoritative for the displayed revision."
+        )
+        if finalization is not None and finalization.errors:
+            st.caption("Analysis package status: " + "; ".join(finalization.errors))
+        return
+    st.markdown("### Attempt 02 finalization — consolidated findings with sources and actions")
+    st.caption(
+        f"Revision 9 Attempt 02 · {finalization.finding_count} unique finding(s) from the finalized "
+        "systematic analysis; the shared Schedule 1 Definition of Done finding is counted once. "
+        "Sources are the exact audit entries 0030 (primary), 0032 (diagnostic 1) and 0034 "
+        "(diagnostic 2). Assessment: the shared Schedule 1 DoD finding is a confirmed blocking "
+        "wording defect; the Clause 6 issue is retained as an advisory wording ambiguity."
+    )
+    if unique_findings:
+        st.caption(
+            f"The audit-trail consolidation independently reports {unique_findings} unique "
+            "finding(s); the finalized IDs below are the stable analysis IDs."
+        )
+    for finding in finalization.findings:
+        severity = str(finding.get("severity") or "unknown")
+        classification = str(finding.get("classification") or "not classified")
+        st.markdown(
+            f"#### {finding.get('finding_id') or 'finding'} · {severity} · {classification}"
+        )
+        st.markdown(f"**{finding.get('title') or 'No title recorded.'}**")
+        source_bits = []
+        for source in finding.get("sources") or []:
+            if not isinstance(source, dict):
+                continue
+            source_bits.append(
+                f"{source.get('audit_role') or 'audit'} `{source.get('audit_entry_id') or 'n/a'}` "
+                f"({source.get('severity') or 'severity n/a'})"
+            )
+        st.markdown("**Sources:** " + ("; ".join(source_bits) or "not recorded"))
+        locations = finding.get("locations") or []
+        location_text = str(finding.get("location") or "")
+        if not location_text and isinstance(locations, list):
+            location_text = "; ".join(str(item) for item in locations if item)
+        st.markdown(
+            "**Location / clause:** " + (location_text or "not recorded")
+        )
+        st.markdown("**Category:** " + (", ".join(finding.get("category") or []) or "not recorded"))
+        quotes = finding.get("contract_quotes") or []
+        for quote in quotes:
+            if not isinstance(quote, dict):
+                continue
+            st.markdown(f"> {quote.get('quote') or ''}")
+            st.caption(f"Quote source: {quote.get('source') or 'not recorded'}")
+        st.markdown("**Proposed action:** " + (str(finding.get("proposed_action") or "not recorded")))
+        origin = finding.get("origin") or {}
+        if isinstance(origin, dict):
+            st.caption(
+                "Origin classification: "
+                f"{origin.get('classification') or 'not recorded'} — "
+                f"{origin.get('rationale') or 'no rationale recorded'}"
+            )
+            for item in origin.get("evidence") or []:
+                st.caption(f"Origin evidence: {item}")
+        descriptions = finding.get("descriptions") or []
+        if descriptions:
+            with st.expander(
+                f"{finding.get('finding_id')} — full audit finding wording ({len(descriptions)})",
+                expanded=False,
+            ):
+                for index, description in enumerate(descriptions, start=1):
+                    st.markdown(f"**Member {index}:** {description}")
+        st.markdown("---")
+    discrepancy = finalization.discrepancy
+    if discrepancy:
+        st.markdown("### Attempt 02 discrepancy analysis — judge divergence and owner questions")
+        judge = discrepancy.get("judge_discrepancies") or []
+        if judge:
+            st.markdown("**Judge divergence (not a document defect by itself):**")
+            for item in judge:
+                if isinstance(item, dict):
+                    st.markdown(
+                        f"- **{item.get('kind') or 'discrepancy'}**: "
+                        f"{item.get('detail') or item.get('summary') or ''}"
+                    )
+                else:
+                    st.markdown(f"- {item}")
+        wording = discrepancy.get("wording_errors") or []
+        if wording:
+            st.markdown("**Wording errors to fix:**")
+            for item in wording:
+                if isinstance(item, dict):
+                    st.markdown(
+                        f"- **{item.get('finding_id') or 'wording'}**: "
+                        f"{item.get('summary') or item.get('detail') or ''}"
+                    )
+                else:
+                    st.markdown(f"- {item}")
+        categories = discrepancy.get("categories") or {}
+        owner_questions = categories.get("owner_legal_questions") or []
+        if owner_questions:
+            st.markdown("**Owner / legal questions:**")
+            for item in owner_questions:
+                if isinstance(item, dict):
+                    st.markdown(
+                        f"- **{item.get('decision_id') or 'owner decision'}**: "
+                        f"{item.get('question') or ''}"
+                    )
+                else:
+                    st.markdown(f"- {item}")
+        possible_false = categories.get("possible_false_positives") or []
+        if possible_false:
+            st.markdown("**Possible false positives (no automatic dismissal):**")
+            for item in possible_false:
+                st.markdown(f"- {item.get('summary') if isinstance(item, dict) else item}")
+        fix = discrepancy.get("proposed_deterministic_fix") or []
+        if fix:
+            st.markdown("**Proposed deterministic fix for the next cycle (not authorised here):**")
+            for item in fix:
+                st.markdown(f"- {item.get('action') if isinstance(item, dict) else item}")
+        st.caption(
+            "No automatic next cycle: no paid call, retry, repair, regeneration, approval, "
+            "publication, provisioning, Jira, Notion, Film, verifier or customer contact was "
+            "made after these results. The owner must decide the next step."
+        )
 
 
 def _at_a_glance_panel(
@@ -912,7 +1166,12 @@ def _provisioning_history_panel(service: WorkspaceService, case: WorkspaceCase) 
         )
 
 
-def _history_panel(service: WorkspaceService, case: WorkspaceCase) -> None:
+def _history_panel(
+    service: WorkspaceService,
+    case: WorkspaceCase,
+    bundle: AuditBundle,
+    unique_findings: int,
+) -> None:
     st.subheader("Revision history")
     revisions = service.revisions(case.run_id)
     for revision in revisions:
@@ -934,6 +1193,7 @@ def _history_panel(service: WorkspaceService, case: WorkspaceCase) -> None:
             )
     else:
         st.caption("No human decision is recorded for this run.")
+    _attempt_history_panel(case, bundle, compact=False)
     _revision_diff_panel(revisions)
 
 
@@ -1410,6 +1670,13 @@ def _plan_panel(case: WorkspaceCase, plan: PlanBinding) -> None:
         "The plan is read from the immutable primary audit input freeze. It is a dry-run plan only: "
         "no Jira, Notion or other external system is called, and no credentials are used."
     )
+    rejected = (case.revision.revision_status or "").strip().upper() == "REJECTED"
+    if rejected:
+        st.error(
+            "PLAN STATUS: NOT PREPARED / BLOCKED — this revision is REJECTED. No Jira/Notion "
+            "provisioning plan is ready for a rejected revision. Any frozen dry-run plan shown "
+            "below is audit-input evidence only; no external system has been called."
+        )
     if not plan.available:
         st.error(
             "No Jira/Notion dry-run plan could be bound to the exact revision digest: "
@@ -1418,10 +1685,18 @@ def _plan_panel(case: WorkspaceCase, plan: PlanBinding) -> None:
         st.caption(f"Expected snapshot digest: `{case.snapshot_digest}`")
         return
     if plan.bound:
-        st.success(
-            f"BOUND — plan `{plan.label}` is frozen against the exact revision digest "
-            f"`{case.snapshot_digest}`."
-        )
+        if rejected:
+            st.warning(
+                f"BOUND (audit input evidence only) — frozen plan `{plan.label}` from freeze "
+                f"entry `{plan.freeze_entry_id}` matches revision digest "
+                f"`{case.snapshot_digest}`; it is not a provisioning-ready plan for this rejected "
+                "revision."
+            )
+        else:
+            st.success(
+                f"BOUND — plan `{plan.label}` is frozen against the exact revision digest "
+                f"`{case.snapshot_digest}`."
+            )
     else:
         st.error(
             "NOT BOUND — the plan exists but its freeze could not be verified against this exact "
@@ -1431,7 +1706,8 @@ def _plan_panel(case: WorkspaceCase, plan: PlanBinding) -> None:
             st.caption(f"Binding check: {item}")
     st.markdown(
         f"**Freeze entry:** `{plan.freeze_entry_id}` · **audit id:** `{plan.audit_id}` · "
-        f"**plan SHA-256:** `{plan.plan_sha256}`"
+        f"**plan SHA-256:** `{plan.plan_sha256}` · **attempt authorization:** "
+        f"`{plan.attempt_authorization_id or 'legacy / not recorded'}`"
     )
     st.markdown(f"**Exact revision snapshot digest:** `{plan.snapshot_digest or case.snapshot_digest}`")
     st.caption(f"Plan label: {plan.label}")
@@ -1636,6 +1912,7 @@ review_tab, audits_tab, findings_tab, checks_tab, history_tab, sow_tab = st.tabs
 with review_tab:
     _stale_decisions(case)
     _status_card(case)
+    _attempt_history_panel(case, audit_bundle, compact=True)
     # Mobile reading order (390 px): open questions, findings and the human decision come
     # before the long gate/download sections and before the Full SOW tab (now last).
     _clarifications_panel(service, case)
@@ -1651,11 +1928,12 @@ with audits_tab:
     _audits_panel(audit_bundle, case)
 with findings_tab:
     _consolidated_findings_panel(audit_bundle, consolidated_findings)
+    _attempt_finalization_panels(case, unique_findings)
 with checks_tab:
     _checks_panel(case, audit_bundle, mandatory_checks)
     st.divider()
     _plan_panel(case, plan_binding)
 with history_tab:
-    _history_panel(service, case)
+    _history_panel(service, case, audit_bundle, unique_findings)
 with sow_tab:
     _full_sow_panel(case)

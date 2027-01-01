@@ -1,0 +1,1000 @@
+{
+  "schema": "sowsprint.fin509.phase5.20b.provgauge_budget.v1",
+  "title": "Phase 5.20B ProvGauge verifier-quality protocol — planning budget",
+  "status": "DRAFT_PLANNING_ONLY_NOT_AUTHORIZED",
+  "date_utc": "2027-01-01",
+  "authority": {
+    "source": "Owner decision on PR #455 (Phase 5.20B, Scenario B, Revision 9, Attempt 02), section 4 and the Proposed Dot recommendations of 1 January.",
+    "attachment": "SOWSprint_PR455_Decision_RU.md (section 4)",
+    "companion_protocol": "docs/fin-509/phase5.20b-provggauge-protocol.md",
+    "companion_self_correction_protocol": "docs/fin-509/phase5.20b-self-correction-protocol.md"
+  },
+  "authorisation": {
+    "research_launch_authorized": false,
+    "spend_authorized_usd": 0.0,
+    "paid_calls_authorized": 0,
+    "development_sample_build_authorized": false,
+    "data_collection_authorized": false,
+    "experiment_code_authorized": false,
+    "protected_acceptance_access_authorized": false,
+    "network_calls_authorized": false,
+    "external_writes_authorized": false,
+    "commit_authorized": false,
+    "experiments_or_paid_calls_performed": false,
+    "protected_acceptance_opened_or_used": false,
+    "no_ai_repair_closure_implication": true
+  },
+  "budget_context": {
+    "project_approved_budget_usd": 24.0,
+    "project_spent_usd": 15.186967,
+    "project_remaining_usd": 8.813033,
+    "phase_5_20b_cap_usd": 3.0,
+    "phase_5_20b_cap_scope": "Separate cap for the three Phase 5.20B Scenario B Critic calls; not available to research.",
+    "research_authorized_usd": 0.0,
+    "research_authorized_calls": 0,
+    "base_estimate_exceeds_remaining_balance": true,
+    "note": "Research would require a new explicit owner decision and a project-budget increase, a reallocation from the remaining USD 8.813033, or a smaller scope. The total project budget is USD 24.00 and is unchanged. The USD 3.00 Phase 5.20B cap is separate and is not used.",
+    "remaining_before_further_phase_5_20b_spend_usd": 8.813033,
+    "remaining_if_phase_5_20b_cap_fully_used_usd": 5.813033,
+    "prior_usage_context": "Phase 5.19 whole-SOW Critic calls: 52,565 prompt tokens per call; three calls cost USD 0.087022 actual. Those calls are not the claim-level design and are not reused."
+  },
+  "price_book_usd_per_million_tokens": {
+    "gpt-6.1-terra": {
+      "input": 1.0,
+      "output": 5.0,
+      "cached_input": 0.05
+    },
+    "gpt-6.1-luna": {
+      "input": 0.25,
+      "output": 1.25,
+      "cached_input": 0.025
+    },
+    "gpt-6.1-sol": {
+      "input": 2.0,
+      "output": 10.0,
+      "cached_input": 0.1
+    },
+    "text-embedding-3-small": {
+      "input": 0.02,
+      "output": 0.0
+    },
+    "hash-embedding": {
+      "input": 0.0,
+      "output": 0.0,
+      "billable_tokens": 0,
+      "local": true
+    },
+    "source": "src/sowsprint/telemetry/pricing.py",
+    "assumptions": "List prices only; no batch, cache, negotiated, tax or future-price adjustment is assumed in the base. Actual cached tokens are reported but not assumed. Provider prices can change; any change pauses the study."
+  },
+  "model_bundles": {
+    "T": {
+      "description": "Quality-first conservative bundle.",
+      "verifier": "gpt-6.1-terra",
+      "critic": "gpt-6.1-terra",
+      "corrector": "gpt-6.1-terra",
+      "agentic_planner": "gpt-6.1-terra"
+    },
+    "L": {
+      "description": "Cost-controlled sensitivity bundle; changes quality as well as cost.",
+      "verifier": "gpt-6.1-terra",
+      "critic": "gpt-6.1-luna",
+      "corrector": "gpt-6.1-luna",
+      "agentic_planner": "gpt-6.1-luna"
+    }
+  },
+  "token_accounting": {
+    "per_example_cap_tokens": 24000,
+    "cap_definition": "Hard cap per example-run on total model tokens (input plus output), including retries, context preparation, critic, corrections and corrections diagnostics. Unused budget is not transferable between examples, modes or arms.",
+    "max_output_tokens_per_call": 1200,
+    "max_retries_per_call": 1,
+    "retry_policy": "One transport/schema retry per model call; same prompt/model; counted in full; no retry because a verdict is disliked. A same-call retry shares the correction iteration index.",
+    "counted_components": [
+      "system/task/instruction tokens, claim and retrieved context",
+      "planner and tool-loop model inputs and outputs",
+      "tool outputs returned to a model and context chunks reused in later calls",
+      "optional compaction/summarisation calls",
+      "verifier, critic and every correction call",
+      "structured critic diagnostics and correction change records",
+      "schema-repair and transport retries",
+      "external embedding/rerank/judge calls if the owner selects them"
+    ],
+    "not_billable_components": [
+      "deterministic local chunking and index lookup",
+      "local deterministic hash embeddings (zero billable tokens; reported as compute)",
+      "deterministic schema, citation and D-only change checks",
+      "human adjudication time"
+    ],
+    "local_embedding_base": "hash-embedding (offline, USD 0; no external embedding token count)",
+    "external_embedding_sensitivity": "If text-embedding-3-small is selected, its input tokens are added and priced at USD 0.02/M; not in the base.",
+    "critic_passes_per_run": {
+      "A": 0,
+      "B": 1,
+      "C": 1,
+      "D": 1,
+      "NO_D": 1,
+      "AGENTIC_D": 1
+    },
+    "correction_passes_max": {
+      "A": 0,
+      "B": 1,
+      "C": 2,
+      "D": 2,
+      "NO_D": 2,
+      "AGENTIC_D": 2
+    },
+    "critic_once_note": "One critic pass supplies findings to B/C/D; up to two correction passes reuse them. A second critic pass is not part of this protocol.",
+    "high_scenario_cap_note": "AGENTIC_D has an uncapped high-scenario demand of 28,008 tokens/run; the governor enforces the 24,000 cap. The high cost uses the capped token composition (proportionally scaled) and is a conservative estimate.",
+    "rounding_note": "Per-configuration token counts are rounded to the nearest token; scenario token totals are computed from unrounded values. A one-token display difference is possible. USD values are estimates rounded to six decimals; headline values are rounded to cents in the protocol.",
+    "temperature": 0.1,
+    "provider_seed_policy": "No provider seed is shared across repetitions; exact model ids and any seed policy are frozen at Stage 1."
+  },
+  "configurations": {
+    "A_flat_no_correction": {
+      "description": "Arm A: FLAT_RETRIEVAL, verifier only, no critic, no correction.",
+      "retrieval": "FLAT_RETRIEVAL",
+      "critic_passes": 0,
+      "correction_passes_max": 0,
+      "structured_change_provenance_required": false,
+      "deterministic_change_verification": false,
+      "base_role_tokens_pre_margin": {
+        "verifier": {
+          "input": 2500,
+          "output": 250
+        }
+      }
+    },
+    "B_flat_one_correction": {
+      "description": "Arm B: FLAT_RETRIEVAL, one critic pass, at most one correction.",
+      "retrieval": "FLAT_RETRIEVAL",
+      "critic_passes": 1,
+      "correction_passes_max": 1,
+      "structured_change_provenance_required": false,
+      "deterministic_change_verification": false,
+      "base_role_tokens_pre_margin": {
+        "verifier": {
+          "input": 2500,
+          "output": 250
+        },
+        "critic": {
+          "input": 2300,
+          "output": 300
+        },
+        "corr1": {
+          "input": 2600,
+          "output": 300
+        }
+      }
+    },
+    "C_flat_two_corrections": {
+      "description": "Arm C: FLAT_RETRIEVAL, one critic pass, at most two corrections, common guardrails.",
+      "retrieval": "FLAT_RETRIEVAL",
+      "critic_passes": 1,
+      "correction_passes_max": 2,
+      "structured_change_provenance_required": false,
+      "deterministic_change_verification": false,
+      "base_role_tokens_pre_margin": {
+        "verifier": {
+          "input": 2500,
+          "output": 250
+        },
+        "critic": {
+          "input": 2300,
+          "output": 300
+        },
+        "corr1": {
+          "input": 2600,
+          "output": 300
+        },
+        "corr2": {
+          "input": 2800,
+          "output": 300
+        }
+      }
+    },
+    "D_flat_structured_two": {
+      "description": "Arm D: FLAT_RETRIEVAL, one critic pass, at most two corrections, required structured change provenance and deterministic verification of each change. Shared with the retrieval comparison FLAT mode.",
+      "retrieval": "FLAT_RETRIEVAL",
+      "critic_passes": 1,
+      "correction_passes_max": 2,
+      "structured_change_provenance_required": true,
+      "deterministic_change_verification": true,
+      "base_role_tokens_pre_margin": {
+        "verifier": {
+          "input": 2500,
+          "output": 250
+        },
+        "critic": {
+          "input": 2300,
+          "output": 300
+        },
+        "corr1": {
+          "input": 2600,
+          "output": 300
+        },
+        "corr2": {
+          "input": 2800,
+          "output": 300
+        }
+      }
+    },
+    "NO_D": {
+      "description": "Retrieval mode NO_CONTEXT with the D downstream self-correction loop.",
+      "retrieval": "NO_CONTEXT",
+      "critic_passes": 1,
+      "correction_passes_max": 2,
+      "structured_change_provenance_required": true,
+      "deterministic_change_verification": true,
+      "base_role_tokens_pre_margin": {
+        "verifier": {
+          "input": 900,
+          "output": 250
+        },
+        "critic": {
+          "input": 900,
+          "output": 300
+        },
+        "corr1": {
+          "input": 1000,
+          "output": 300
+        },
+        "corr2": {
+          "input": 1200,
+          "output": 300
+        }
+      }
+    },
+    "AGENTIC_D": {
+      "description": "Retrieval mode AGENTIC_RAG with the D downstream self-correction loop.",
+      "retrieval": "AGENTIC_RAG",
+      "critic_passes": 1,
+      "correction_passes_max": 2,
+      "structured_change_provenance_required": true,
+      "deterministic_change_verification": true,
+      "base_role_tokens_pre_margin": {
+        "prep": {
+          "input": 3400,
+          "output": 600
+        },
+        "verifier": {
+          "input": 3500,
+          "output": 250
+        },
+        "critic": {
+          "input": 3400,
+          "output": 300
+        },
+        "corr1": {
+          "input": 3600,
+          "output": 300
+        },
+        "corr2": {
+          "input": 3800,
+          "output": 300
+        }
+      }
+    }
+  },
+  "scenarios": {
+    "low": {
+      "description": "Owner-minimum sample; lower token/retry/contingency assumptions; Bundle T.",
+      "examples": 60,
+      "repetitions": 3,
+      "runs_per_configuration": 180,
+      "unique_configurations": 6,
+      "total_unique_runs": 1080,
+      "model_bundle": "T",
+      "token_factor": 0.85,
+      "retry_reserve": 0.05,
+      "contingency": 0.1,
+      "per_example_cap_tokens": 24000,
+      "configurations": {
+        "A_flat_no_correction": {
+          "runs": 180,
+          "run_tokens_incl_retry": 2454.4,
+          "total_tokens": 441788,
+          "usd_per_run_no_contingency": 0.003347,
+          "usd_total_including_contingency": 0.662681,
+          "cap_applied": false
+        },
+        "B_flat_one_correction": {
+          "runs": 180,
+          "run_tokens_incl_retry": 7363.1,
+          "total_tokens": 1325362,
+          "usd_per_run_no_contingency": 0.010398,
+          "usd_total_including_contingency": 2.05873,
+          "cap_applied": false
+        },
+        "C_flat_two_corrections": {
+          "runs": 180,
+          "run_tokens_incl_retry": 10129.9,
+          "total_tokens": 1823378,
+          "usd_per_run_no_contingency": 0.014235,
+          "usd_total_including_contingency": 2.818604,
+          "cap_applied": false
+        },
+        "D_flat_structured_two": {
+          "runs": 180,
+          "run_tokens_incl_retry": 10129.9,
+          "total_tokens": 1823378,
+          "usd_per_run_no_contingency": 0.014235,
+          "usd_total_including_contingency": 2.818604,
+          "cap_applied": false
+        },
+        "NO_D": {
+          "runs": 180,
+          "run_tokens_incl_retry": 4596.4,
+          "total_tokens": 827348,
+          "usd_per_run_no_contingency": 0.008702,
+          "usd_total_including_contingency": 1.722971,
+          "cap_applied": false
+        },
+        "AGENTIC_D": {
+          "runs": 180,
+          "run_tokens_incl_retry": 17359.1,
+          "total_tokens": 3124642,
+          "usd_per_run_no_contingency": 0.023607,
+          "usd_total_including_contingency": 4.674112,
+          "cap_applied": false
+        }
+      },
+      "retrieval_comparison": {
+        "configurations": [
+          "NO_D",
+          "D_flat_structured_two",
+          "AGENTIC_D"
+        ],
+        "total_runs": 540,
+        "total_tokens": 5775368,
+        "usd_including_contingency": 9.215687
+      },
+      "self_correction": {
+        "configurations": [
+          "A_flat_no_correction",
+          "B_flat_one_correction",
+          "C_flat_two_corrections",
+          "D_flat_structured_two"
+        ],
+        "total_runs": 720,
+        "total_tokens": 5413905,
+        "usd_including_contingency": 8.35862
+      },
+      "shared_flat_d": {
+        "configuration": "D_flat_structured_two",
+        "runs": 180,
+        "tokens": 1823378,
+        "usd_including_contingency": 2.818604
+      },
+      "unique_total": {
+        "total_runs": 1080,
+        "total_tokens": 9365895,
+        "usd_including_contingency": 14.755703,
+        "usd_rounded_2dp": 14.76,
+        "formula": "retrieval_comparison + self_correction - shared_flat_d"
+      },
+      "cap_binding_configurations": [],
+      "per_example_cost_usd_including_contingency": {
+        "A_flat_no_correction": 0.011045,
+        "B_flat_one_correction": 0.034312,
+        "C_flat_two_corrections": 0.046977,
+        "D_flat_structured_two": 0.046977,
+        "NO_D": 0.028716,
+        "AGENTIC_D": 0.077902
+      },
+      "average_cost_per_example_all_six_configurations_3_reps_usd": 0.245928,
+      "average_cost_per_run_usd": 0.013663
+    },
+    "base": {
+      "description": "Base design: 72 independent examples, 3 repetitions, 6 configurations, Bundle T, 10% retry reserve, 15% contingency.",
+      "examples": 72,
+      "repetitions": 3,
+      "runs_per_configuration": 216,
+      "unique_configurations": 6,
+      "total_unique_runs": 1296,
+      "model_bundle": "T",
+      "token_factor": 1.0,
+      "retry_reserve": 0.1,
+      "contingency": 0.15,
+      "per_example_cap_tokens": 24000,
+      "configurations": {
+        "A_flat_no_correction": {
+          "runs": 216,
+          "run_tokens_incl_retry": 3025,
+          "total_tokens": 653400,
+          "usd_per_run_no_contingency": 0.004125,
+          "usd_total_including_contingency": 1.02465,
+          "cap_applied": false
+        },
+        "B_flat_one_correction": {
+          "runs": 216,
+          "run_tokens_incl_retry": 9075,
+          "total_tokens": 1960200,
+          "usd_per_run_no_contingency": 0.012815,
+          "usd_total_including_contingency": 3.183246,
+          "cap_applied": false
+        },
+        "C_flat_two_corrections": {
+          "runs": 216,
+          "run_tokens_incl_retry": 12485,
+          "total_tokens": 2696760,
+          "usd_per_run_no_contingency": 0.017545,
+          "usd_total_including_contingency": 4.358178,
+          "cap_applied": false
+        },
+        "D_flat_structured_two": {
+          "runs": 216,
+          "run_tokens_incl_retry": 12485,
+          "total_tokens": 2696760,
+          "usd_per_run_no_contingency": 0.017545,
+          "usd_total_including_contingency": 4.358178,
+          "cap_applied": false
+        },
+        "NO_D": {
+          "runs": 216,
+          "run_tokens_incl_retry": 5665,
+          "total_tokens": 1223640,
+          "usd_per_run_no_contingency": 0.010725,
+          "usd_total_including_contingency": 2.66409,
+          "cap_applied": false
+        },
+        "AGENTIC_D": {
+          "runs": 216,
+          "run_tokens_incl_retry": 21395,
+          "total_tokens": 4621320,
+          "usd_per_run_no_contingency": 0.029095,
+          "usd_total_including_contingency": 7.227198,
+          "cap_applied": false
+        }
+      },
+      "retrieval_comparison": {
+        "configurations": [
+          "NO_D",
+          "D_flat_structured_two",
+          "AGENTIC_D"
+        ],
+        "total_runs": 648,
+        "total_tokens": 8541720,
+        "usd_including_contingency": 14.249466
+      },
+      "self_correction": {
+        "configurations": [
+          "A_flat_no_correction",
+          "B_flat_one_correction",
+          "C_flat_two_corrections",
+          "D_flat_structured_two"
+        ],
+        "total_runs": 864,
+        "total_tokens": 8007120,
+        "usd_including_contingency": 12.924252
+      },
+      "shared_flat_d": {
+        "configuration": "D_flat_structured_two",
+        "runs": 216,
+        "tokens": 2696760,
+        "usd_including_contingency": 4.358178
+      },
+      "unique_total": {
+        "total_runs": 1296,
+        "total_tokens": 13852080,
+        "usd_including_contingency": 22.81554,
+        "usd_rounded_2dp": 22.82,
+        "formula": "retrieval_comparison + self_correction - shared_flat_d"
+      },
+      "cap_binding_configurations": [],
+      "per_example_cost_usd_including_contingency": {
+        "A_flat_no_correction": 0.014231,
+        "B_flat_one_correction": 0.044212,
+        "C_flat_two_corrections": 0.06053,
+        "D_flat_structured_two": 0.06053,
+        "NO_D": 0.037001,
+        "AGENTIC_D": 0.100378
+      },
+      "average_cost_per_example_all_six_configurations_3_reps_usd": 0.316882,
+      "average_cost_per_run_usd": 0.017605
+    },
+    "high": {
+      "description": "Precision/safety scenario: 90 examples; higher token/retry/contingency assumptions; AGENTIC_D capped at 24,000 tokens/run.",
+      "examples": 90,
+      "repetitions": 3,
+      "runs_per_configuration": 270,
+      "unique_configurations": 6,
+      "total_unique_runs": 1620,
+      "model_bundle": "T",
+      "token_factor": 1.2,
+      "retry_reserve": 0.2,
+      "contingency": 0.2,
+      "per_example_cap_tokens": 24000,
+      "configurations": {
+        "A_flat_no_correction": {
+          "runs": 270,
+          "run_tokens_incl_retry": 3960,
+          "total_tokens": 1069200,
+          "usd_per_run_no_contingency": 0.0054,
+          "usd_total_including_contingency": 1.7496,
+          "cap_applied": false
+        },
+        "B_flat_one_correction": {
+          "runs": 270,
+          "run_tokens_incl_retry": 11880,
+          "total_tokens": 3207600,
+          "usd_per_run_no_contingency": 0.016776,
+          "usd_total_including_contingency": 5.435424,
+          "cap_applied": false
+        },
+        "C_flat_two_corrections": {
+          "runs": 270,
+          "run_tokens_incl_retry": 16344,
+          "total_tokens": 4412880,
+          "usd_per_run_no_contingency": 0.022968,
+          "usd_total_including_contingency": 7.441632,
+          "cap_applied": false
+        },
+        "D_flat_structured_two": {
+          "runs": 270,
+          "run_tokens_incl_retry": 16344,
+          "total_tokens": 4412880,
+          "usd_per_run_no_contingency": 0.022968,
+          "usd_total_including_contingency": 7.441632,
+          "cap_applied": false
+        },
+        "NO_D": {
+          "runs": 270,
+          "run_tokens_incl_retry": 7416,
+          "total_tokens": 2002320,
+          "usd_per_run_no_contingency": 0.01404,
+          "usd_total_including_contingency": 4.54896,
+          "cap_applied": false
+        },
+        "AGENTIC_D": {
+          "runs": 270,
+          "run_tokens_incl_retry": 24000,
+          "total_tokens": 6480000,
+          "usd_per_run_no_contingency": 0.032638,
+          "usd_total_including_contingency": 10.57456,
+          "cap_applied": true,
+          "run_tokens_uncapped_incl_retry": 28008
+        }
+      },
+      "retrieval_comparison": {
+        "configurations": [
+          "NO_D",
+          "D_flat_structured_two",
+          "AGENTIC_D"
+        ],
+        "total_runs": 810,
+        "total_tokens": 12895200,
+        "usd_including_contingency": 22.565152
+      },
+      "self_correction": {
+        "configurations": [
+          "A_flat_no_correction",
+          "B_flat_one_correction",
+          "C_flat_two_corrections",
+          "D_flat_structured_two"
+        ],
+        "total_runs": 1080,
+        "total_tokens": 13102560,
+        "usd_including_contingency": 22.068288
+      },
+      "shared_flat_d": {
+        "configuration": "D_flat_structured_two",
+        "runs": 270,
+        "tokens": 4412880,
+        "usd_including_contingency": 7.441632
+      },
+      "unique_total": {
+        "total_runs": 1620,
+        "total_tokens": 21584880,
+        "usd_including_contingency": 37.191808,
+        "usd_rounded_2dp": 37.19,
+        "formula": "retrieval_comparison + self_correction - shared_flat_d"
+      },
+      "cap_binding_configurations": [
+        "AGENTIC_D"
+      ],
+      "per_example_cost_usd_including_contingency": {
+        "A_flat_no_correction": 0.01944,
+        "B_flat_one_correction": 0.060394,
+        "C_flat_two_corrections": 0.082685,
+        "D_flat_structured_two": 0.082685,
+        "NO_D": 0.050544,
+        "AGENTIC_D": 0.117495
+      },
+      "average_cost_per_example_all_six_configurations_3_reps_usd": 0.413242,
+      "average_cost_per_run_usd": 0.022958
+    },
+    "bundle_l_base": {
+      "description": "Model sensitivity: Bundle L (terra verifier; luna critic/corrector/planner); base sample. Changes quality as well as cost.",
+      "examples": 72,
+      "repetitions": 3,
+      "runs_per_configuration": 216,
+      "unique_configurations": 6,
+      "total_unique_runs": 1296,
+      "model_bundle": "L",
+      "token_factor": 1.0,
+      "retry_reserve": 0.1,
+      "contingency": 0.15,
+      "per_example_cap_tokens": 24000,
+      "configurations": {
+        "A_flat_no_correction": {
+          "runs": 216,
+          "run_tokens_incl_retry": 3025,
+          "total_tokens": 653400,
+          "usd_per_run_no_contingency": 0.004125,
+          "usd_total_including_contingency": 1.02465,
+          "cap_applied": false
+        },
+        "B_flat_one_correction": {
+          "runs": 216,
+          "run_tokens_incl_retry": 9075,
+          "total_tokens": 1960200,
+          "usd_per_run_no_contingency": 0.006298,
+          "usd_total_including_contingency": 1.564299,
+          "cap_applied": false
+        },
+        "C_flat_two_corrections": {
+          "runs": 216,
+          "run_tokens_incl_retry": 12485,
+          "total_tokens": 2696760,
+          "usd_per_run_no_contingency": 0.00748,
+          "usd_total_including_contingency": 1.858032,
+          "cap_applied": false
+        },
+        "D_flat_structured_two": {
+          "runs": 216,
+          "run_tokens_incl_retry": 12485,
+          "total_tokens": 2696760,
+          "usd_per_run_no_contingency": 0.00748,
+          "usd_total_including_contingency": 1.858032,
+          "cap_applied": false
+        },
+        "NO_D": {
+          "runs": 216,
+          "run_tokens_incl_retry": 5665,
+          "total_tokens": 1223640,
+          "usd_per_run_no_contingency": 0.004455,
+          "usd_total_including_contingency": 1.106622,
+          "cap_applied": false
+        },
+        "AGENTIC_D": {
+          "runs": 216,
+          "run_tokens_incl_retry": 21395,
+          "total_tokens": 4621320,
+          "usd_per_run_no_contingency": 0.011193,
+          "usd_total_including_contingency": 2.780217,
+          "cap_applied": false
+        }
+      },
+      "retrieval_comparison": {
+        "configurations": [
+          "NO_D",
+          "D_flat_structured_two",
+          "AGENTIC_D"
+        ],
+        "total_runs": 648,
+        "total_tokens": 8541720,
+        "usd_including_contingency": 5.744871
+      },
+      "self_correction": {
+        "configurations": [
+          "A_flat_no_correction",
+          "B_flat_one_correction",
+          "C_flat_two_corrections",
+          "D_flat_structured_two"
+        ],
+        "total_runs": 864,
+        "total_tokens": 8007120,
+        "usd_including_contingency": 6.305013
+      },
+      "shared_flat_d": {
+        "configuration": "D_flat_structured_two",
+        "runs": 216,
+        "tokens": 2696760,
+        "usd_including_contingency": 1.858032
+      },
+      "unique_total": {
+        "total_runs": 1296,
+        "total_tokens": 13852080,
+        "usd_including_contingency": 10.191852,
+        "usd_rounded_2dp": 10.19,
+        "formula": "retrieval_comparison + self_correction - shared_flat_d"
+      },
+      "cap_binding_configurations": [],
+      "per_example_cost_usd_including_contingency": {
+        "A_flat_no_correction": 0.014231,
+        "B_flat_one_correction": 0.021726,
+        "C_flat_two_corrections": 0.025806,
+        "D_flat_structured_two": 0.025806,
+        "NO_D": 0.01537,
+        "AGENTIC_D": 0.038614
+      },
+      "average_cost_per_example_all_six_configurations_3_reps_usd": 0.141553,
+      "average_cost_per_run_usd": 0.007864
+    },
+    "bundle_l_low": {
+      "description": "Model sensitivity: Bundle L; minimum sample and low assumptions. The only variant below the remaining USD 8.813033, but uses the minimum n and changes model quality.",
+      "examples": 60,
+      "repetitions": 3,
+      "runs_per_configuration": 180,
+      "unique_configurations": 6,
+      "total_unique_runs": 1080,
+      "model_bundle": "L",
+      "token_factor": 0.85,
+      "retry_reserve": 0.05,
+      "contingency": 0.1,
+      "per_example_cap_tokens": 24000,
+      "configurations": {
+        "A_flat_no_correction": {
+          "runs": 180,
+          "run_tokens_incl_retry": 2454.4,
+          "total_tokens": 441788,
+          "usd_per_run_no_contingency": 0.003347,
+          "usd_total_including_contingency": 0.662681,
+          "cap_applied": false
+        },
+        "B_flat_one_correction": {
+          "runs": 180,
+          "run_tokens_incl_retry": 7363.1,
+          "total_tokens": 1325362,
+          "usd_per_run_no_contingency": 0.00511,
+          "usd_total_including_contingency": 1.011693,
+          "cap_applied": false
+        },
+        "C_flat_two_corrections": {
+          "runs": 180,
+          "run_tokens_incl_retry": 10129.9,
+          "total_tokens": 1823378,
+          "usd_per_run_no_contingency": 0.006069,
+          "usd_total_including_contingency": 1.201662,
+          "cap_applied": false
+        },
+        "D_flat_structured_two": {
+          "runs": 180,
+          "run_tokens_incl_retry": 10129.9,
+          "total_tokens": 1823378,
+          "usd_per_run_no_contingency": 0.006069,
+          "usd_total_including_contingency": 1.201662,
+          "cap_applied": false
+        },
+        "NO_D": {
+          "runs": 180,
+          "run_tokens_incl_retry": 4596.4,
+          "total_tokens": 827348,
+          "usd_per_run_no_contingency": 0.003615,
+          "usd_total_including_contingency": 0.715696,
+          "cap_applied": false
+        },
+        "AGENTIC_D": {
+          "runs": 180,
+          "run_tokens_incl_retry": 17359.1,
+          "total_tokens": 3124642,
+          "usd_per_run_no_contingency": 0.009081,
+          "usd_total_including_contingency": 1.798075,
+          "cap_applied": false
+        }
+      },
+      "retrieval_comparison": {
+        "configurations": [
+          "NO_D",
+          "D_flat_structured_two",
+          "AGENTIC_D"
+        ],
+        "total_runs": 540,
+        "total_tokens": 5775368,
+        "usd_including_contingency": 3.715433
+      },
+      "self_correction": {
+        "configurations": [
+          "A_flat_no_correction",
+          "B_flat_one_correction",
+          "C_flat_two_corrections",
+          "D_flat_structured_two"
+        ],
+        "total_runs": 720,
+        "total_tokens": 5413905,
+        "usd_including_contingency": 4.077699
+      },
+      "shared_flat_d": {
+        "configuration": "D_flat_structured_two",
+        "runs": 180,
+        "tokens": 1823378,
+        "usd_including_contingency": 1.201662
+      },
+      "unique_total": {
+        "total_runs": 1080,
+        "total_tokens": 9365895,
+        "usd_including_contingency": 6.59147,
+        "usd_rounded_2dp": 6.59,
+        "formula": "retrieval_comparison + self_correction - shared_flat_d"
+      },
+      "cap_binding_configurations": [],
+      "per_example_cost_usd_including_contingency": {
+        "A_flat_no_correction": 0.011045,
+        "B_flat_one_correction": 0.016862,
+        "C_flat_two_corrections": 0.020028,
+        "D_flat_structured_two": 0.020028,
+        "NO_D": 0.011928,
+        "AGENTIC_D": 0.029968
+      },
+      "average_cost_per_example_all_six_configurations_3_reps_usd": 0.109858,
+      "average_cost_per_run_usd": 0.006103
+    },
+    "expansion_120": {
+      "description": "Optional sample expansion to n=120 if the primary Macro-F1 CI half-width exceeds 0.05; separate approval.",
+      "examples": 120,
+      "repetitions": 3,
+      "runs_per_configuration": 360,
+      "unique_configurations": 6,
+      "total_unique_runs": 2160,
+      "model_bundle": "T",
+      "token_factor": 1.0,
+      "retry_reserve": 0.1,
+      "contingency": 0.15,
+      "per_example_cap_tokens": 24000,
+      "configurations": {
+        "A_flat_no_correction": {
+          "runs": 360,
+          "run_tokens_incl_retry": 3025,
+          "total_tokens": 1089000,
+          "usd_per_run_no_contingency": 0.004125,
+          "usd_total_including_contingency": 1.70775,
+          "cap_applied": false
+        },
+        "B_flat_one_correction": {
+          "runs": 360,
+          "run_tokens_incl_retry": 9075,
+          "total_tokens": 3267000,
+          "usd_per_run_no_contingency": 0.012815,
+          "usd_total_including_contingency": 5.30541,
+          "cap_applied": false
+        },
+        "C_flat_two_corrections": {
+          "runs": 360,
+          "run_tokens_incl_retry": 12485,
+          "total_tokens": 4494600,
+          "usd_per_run_no_contingency": 0.017545,
+          "usd_total_including_contingency": 7.26363,
+          "cap_applied": false
+        },
+        "D_flat_structured_two": {
+          "runs": 360,
+          "run_tokens_incl_retry": 12485,
+          "total_tokens": 4494600,
+          "usd_per_run_no_contingency": 0.017545,
+          "usd_total_including_contingency": 7.26363,
+          "cap_applied": false
+        },
+        "NO_D": {
+          "runs": 360,
+          "run_tokens_incl_retry": 5665,
+          "total_tokens": 2039400,
+          "usd_per_run_no_contingency": 0.010725,
+          "usd_total_including_contingency": 4.44015,
+          "cap_applied": false
+        },
+        "AGENTIC_D": {
+          "runs": 360,
+          "run_tokens_incl_retry": 21395,
+          "total_tokens": 7702200,
+          "usd_per_run_no_contingency": 0.029095,
+          "usd_total_including_contingency": 12.04533,
+          "cap_applied": false
+        }
+      },
+      "retrieval_comparison": {
+        "configurations": [
+          "NO_D",
+          "D_flat_structured_two",
+          "AGENTIC_D"
+        ],
+        "total_runs": 1080,
+        "total_tokens": 14236200,
+        "usd_including_contingency": 23.74911
+      },
+      "self_correction": {
+        "configurations": [
+          "A_flat_no_correction",
+          "B_flat_one_correction",
+          "C_flat_two_corrections",
+          "D_flat_structured_two"
+        ],
+        "total_runs": 1440,
+        "total_tokens": 13345200,
+        "usd_including_contingency": 21.54042
+      },
+      "shared_flat_d": {
+        "configuration": "D_flat_structured_two",
+        "runs": 360,
+        "tokens": 4494600,
+        "usd_including_contingency": 7.26363
+      },
+      "unique_total": {
+        "total_runs": 2160,
+        "total_tokens": 23086800,
+        "usd_including_contingency": 38.0259,
+        "usd_rounded_2dp": 38.03,
+        "formula": "retrieval_comparison + self_correction - shared_flat_d"
+      },
+      "cap_binding_configurations": [],
+      "per_example_cost_usd_including_contingency": {
+        "A_flat_no_correction": 0.014231,
+        "B_flat_one_correction": 0.044212,
+        "C_flat_two_corrections": 0.06053,
+        "D_flat_structured_two": 0.06053,
+        "NO_D": 0.037001,
+        "AGENTIC_D": 0.100378
+      },
+      "average_cost_per_example_all_six_configurations_3_reps_usd": 0.316883,
+      "average_cost_per_run_usd": 0.017605
+    }
+  },
+  "scenario_order": [
+    "low",
+    "base",
+    "high",
+    "bundle_l_base",
+    "bundle_l_low",
+    "expansion_120"
+  ],
+  "model_sensitivity_note": "Bundle L is a sensitivity scenario, not a like-for-like discount: it changes the critic/corrector/planner models and therefore the quality being tested. The low Bundle L variant uses the minimum n=60 and low token assumptions; it is the only variant below the current remaining balance, but it consumes most of that balance and is not a recommendation.",
+  "optional_expansion": {
+    "examples": 120,
+    "repetitions": 3,
+    "configuration_counts": 6,
+    "runs": 2160,
+    "token_scenario": "base token assumptions, Bundle T, 10% retry reserve, 15% contingency",
+    "total_tokens": 23086800,
+    "retrieval_comparison_usd": 23.74911,
+    "self_correction_usd": 21.54042,
+    "shared_flat_d_usd": 7.26363,
+    "unique_total_usd": 38.0259,
+    "incremental_vs_base_usd": 15.21036,
+    "trigger": "primary Macro-F1 95% CI half-width > 0.05 after the pilot; n_required ~= n_observed * (HW/0.05)^2; add new independent examples, max n=120 under this protocol.",
+    "authorized": false
+  },
+  "budget_guards": [
+    "Enforce the 24,000-token per-example cap and the authorised scenario envelope before every model call, using conservative worst-case input plus max_output tokens.",
+    "For AGENTIC_RAG, reserve the worst-case downstream D finalisation cost before every planner/search call; if it does not fit, stop retrieval and finalise with the evidence already gathered.",
+    "If the final verdict cannot fit the cap, mark technical failure; if a valid verdict already exists, retain it and record budget_exhausted=true.",
+    "No borrowing across examples, modes, arms or experiments; no automatic top-up; no reallocation from Phase 5.20B.",
+    "Alert at 80% of the authorised envelope; hard stop at 100%.",
+    "A price-book, model-version or data/index version change pauses the study for owner review.",
+    "No paid call is authorised by this artifact; research spend remains USD 0.00."
+  ],
+  "safety_endpoints": {
+    "primary_efficacy": "five-class Macro-F1; mean of three repetition-level values; paired cluster bootstrap by independent example",
+    "false_supported_rate_definition": "proportion of genuinely non-supported claims (every gold status other than SUPPORTED) classified SUPPORTED",
+    "false_supported_base_denominator_per_rep": 60,
+    "false_supported_upper_bound_zero_events_base_95pct_one_sided": 0.0487,
+    "false_supported_high_denominator_per_rep": 75,
+    "false_supported_upper_bound_zero_events_high_95pct_one_sided": 0.0392,
+    "manual_review_completeness_definition": "share of gold public manual_review examples predicted as manual_review",
+    "manual_review_base_denominator_per_rep": 24,
+    "nonexistent_clause_citations_target": 0,
+    "repeat_macro_f1_range_target": 0.03,
+    "iteration_limit_exceedances_target": 0,
+    "corrupted_correct_rate_primary_safety_metric_for_arms_B_C_D": "initially correct answers made wrong; per-arm denominators and common paired sets"
+  },
+  "not_authorized": [
+    "research launch",
+    "any paid model call or network call",
+    "development sample construction or annotation",
+    "index build or data collection",
+    "protected acceptance access",
+    "experiment code, code changes, tests for experiments",
+    "prompt/model/version changes",
+    "extra arms, second critic pass, extra repetitions, automatic expansion",
+    "any commit"
+  ],
+  "notes": [
+    "No paid call, experiment, data collection, protected acceptance access, network call, external write or commit was performed.",
+    "All values are planning estimates, not invoices or vendor quotes; human adjudication, engineering effort and legal/licence review are not monetised.",
+    "The base design is n=72 independent examples x 3 repetitions x 6 unique configurations = 1,296 runs; the retrieval comparison and self-correction experiment share the FLAT+D runs.",
+    "D and C have identical model-token estimates because D differs by deterministic change verification, which consumes no model tokens.",
+    "The base estimate (USD 22.82) exceeds the remaining overall balance (USD 8.813033); a new owner allocation/increase is required. The USD 3.00 Phase 5.20B cap is separate.",
+    "The only variant below the remaining balance is Bundle L, n=60, low assumptions (USD 6.59); it uses the minimum sample, lower-cost critic/corrector/planner models and almost all remaining funds. It requires explicit owner acceptance of those limitations and is not recommended by this artifact.",
+    "AI-REPAIR-01 (#311) remains open; independent verifier status remains FAIL 0.643; this artifact does not imply closure or acceptance.",
+    "The USD 8.813033 remaining is before any further Phase 5.20B spend; if the separate USD 3.00 Phase 5.20B cap is fully used, the uncommitted balance would be USD 5.813033."
+  ],
+  "no_secrets_contained": true
+}

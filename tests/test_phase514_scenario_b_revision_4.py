@@ -646,14 +646,17 @@ def test_the_single_phase_5_14d_call_cost_and_budget_are_recorded() -> None:
             "5.19",
             "5.19",
             "5.20B",
+            "5.20B",
+            "5.20B",
+            "5.20B",
         ]
-        # Phase 5.19 appended three Revision 8 audit attempts and Phase 5.20B appended
-        # one zero-spend ERROR attempt; these are the ledger's current overarching
-        # totals after all 15 attempts.
-        assert ledger["spent_usd"] == pytest.approx(1.42757)
-        assert ledger["remaining_usd"] == pytest.approx(3.57243)
-        assert ledger["total_approved_spent_usd"] == pytest.approx(15.186967)
-        assert ledger["total_approved_remaining_usd"] == pytest.approx(8.813033)
+        # Phase 5.19 appended three Revision 8 audit attempts; Phase 5.20B then appended
+        # one zero-spend Attempt 01 technical stop plus Attempt 02's three paid audits.
+        # These are the current overarching totals after all 18 attempts.
+        assert ledger["spent_usd"] == pytest.approx(1.516933)
+        assert ledger["remaining_usd"] == pytest.approx(3.483067)
+        assert ledger["total_approved_spent_usd"] == pytest.approx(15.27633)
+        assert ledger["total_approved_remaining_usd"] == pytest.approx(8.72367)
     # Historical attempts 1-3 are unchanged and still precede the new row.
     assert [item["attempt_label"].split("-")[0] for item in attempts[:3]] == [
         "phase512b",

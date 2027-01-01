@@ -204,8 +204,10 @@ def decode_session_proof(proof: str) -> dict[str, object] | None:
         return None
     try:
         keys = _candidate_keys()
-    except AuthKeyConfigurationError:
-        # Missing/unreadable required production key: verification fails closed.
+    except (AuthKeyConfigurationError, ValueError, TypeError):
+        # Missing/unreadable/invalid key configuration: verification fails closed.  Issue #456
+        # (R-454-A) maps invalid UTF-8 secrets to AuthKeyConfigurationError; the broader guard
+        # keeps a malformed keyring from turning verification into an uncaught crash.
         return None
     for key in keys:
         expected = _mac(encoded_bytes, key).encode("ascii")

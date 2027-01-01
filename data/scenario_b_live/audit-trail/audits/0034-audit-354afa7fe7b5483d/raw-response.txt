@@ -1,0 +1,36 @@
+{
+  "passed": false,
+  "quality_score": 0.82,
+  "hallucination_score": 0.0,
+  "grounding_ratio": 1.0,
+  "summary": "All required headings and cited evidence IDs are present. Two inconsistencies remain: the final-revision acceptance criterion identifies Revision 8 rather than the audited Revision 9, and the hypercare clause describes response and restoration both as targets and obligations.",
+  "findings": [
+    {
+      "category": "scope_drift",
+      "severity": "medium",
+      "location": "Schedule 1, definition_of_done",
+      "description": "The final-candidate Definition of Done requires the final revision to be Revision 8, but the audited draft and current commercial traceability identify Revision 9. Because the engagement-wide Definition of Done applies to M4 and Final Acceptance, a deterministic final-candidate check cannot satisfy both requirements.",
+      "evidence": "Schedule 1 requires revision_index 7, revision_number 8 and revision_label 'Revision 8'; the draft's current fields are 8, 9 and 'Revision 9'.",
+      "remediation": "Obtain the required synthetic owner decision and approved variation to reconcile the fixed Blueprint's final-revision criterion with Revision 9. Update the current acceptance criterion and relevant source consistently, preserving Revision 8 as historical and retaining archived Blueprint versions.",
+      "target_node": "legal"
+    },
+    {
+      "category": "ambiguity",
+      "severity": "medium",
+      "location": "6.2 and 6.6",
+      "description": "Clause 6.2 calls the Severity 1 response and restoration times targets, while Clause 6.6 says the incident-response and restoration obligations remain in force. A party could dispute whether missing either deadline is a breach or merely a missed target.",
+      "evidence": "Clause 6.2 says the environment 'targets' a 4-hour response and one-Business-Day restoration; Clause 6.6 refers to continuing 'incident-response' and 'restoration' obligations.",
+      "remediation": "Clarify in Clause 6 whether the 4-hour response and one-Business-Day restoration are binding obligations or targets, while retaining the agreed availability, classification, measurement and no-service-credit terms.",
+      "target_node": "legal"
+    }
+  ],
+  "degraded": false,
+  "degradation_reason": "",
+  "checked_clauses": 17,
+  "unsupported_citations": [],
+  "repair_instructions": [
+    "Reconcile the final-revision Definition of Done with Revision 9 through the approved change process.",
+    "Clarify the contractual status of the Severity 1 response and restoration times."
+  ],
+  "attempt": 9
+}

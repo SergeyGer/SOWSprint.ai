@@ -125,10 +125,14 @@ def test_pending_config_authorization_budget_and_zero_calls() -> None:
     # its historical snapshot stays bound to the repro baseline.
     assert budget["ledger"]["attempts_count"] == 14
     assert budget["ledger"]["sha256"] == historical["budget"]["sha256"]
-    # The current ledger is append-only: 5.20B appended the Revision 9 technical-stop
-    # attempt and phase authorisation after the preserved 14 attempts / 2 authorisations.
-    assert len(ledger["attempts"]) == 15
+    # The current ledger is append-only: 5.20B appended Attempt 01 (technical stop) and
+    # Attempt 02's three paid calls after the preserved 14 attempts / 2 authorisations.
+    assert len(ledger["attempts"]) == 18
     assert len(ledger["phase_authorisations"]) == 3
+    assert all(
+        item.get("attempt_authorization_id") == "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02"
+        for item in ledger["attempts"][15:]
+    )
     assert _canonical(ledger["attempts"][:14]) == historical["budget"]["attempts_sha256"]
     assert _canonical(ledger["phase_authorisations"][:2]) == historical["budget"][
         "phase_authorisations_sha256"
@@ -138,8 +142,8 @@ def test_pending_config_authorization_budget_and_zero_calls() -> None:
     assert ledger["attempts"][14]["spent_usd"] == 0.0
     assert ledger["attempts"][14]["result_summary"]["audit_execution_status"] == "ERROR"
     assert ledger["phase_authorisations"][2]["phase"] == "5.20B"
-    assert ledger["total_approved_spent_usd"] == 15.186967
-    assert ledger["total_approved_remaining_usd"] == 8.813033
+    assert ledger["total_approved_spent_usd"] == 15.27633
+    assert ledger["total_approved_remaining_usd"] == 8.72367
     owner = _read(OWNER_520B)
     assert owner["status"] == "AUTHORIZED"
     assert owner["authorization"]["authorisation_status"] == "AUTHORIZED"

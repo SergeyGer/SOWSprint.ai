@@ -227,12 +227,12 @@ def test_budget_authorisation_is_append_only_and_spend_checked() -> None:
     ]
     spent = round(sum(item["spent_usd"] for item in phase_attempts), 6)
     assert spent == 0.087022
-    assert round(ledger["total_approved_spent_usd"], 6) == 15.186967
-    assert round(ledger["total_approved_remaining_usd"], 6) == 8.813033
-    assert round(ledger["spent_usd"], 6) == 1.42757
+    assert round(ledger["total_approved_spent_usd"], 6) == 15.27633
+    assert round(ledger["total_approved_remaining_usd"], 6) == 8.72367
+    assert round(ledger["spent_usd"], 6) == 1.516933
     assert round(ledger["cap_usd"], 6) == 5.0
     assert ledger["cap_usd"] == 5.0
-    assert round(ledger["remaining_usd"], 6) == 3.57243
+    assert round(ledger["remaining_usd"], 6) == 3.483067
     assert ledger["approved_budget_usd"] == 24.0
     assert round(
         ledger["approved_budget_usd"] - ledger["total_approved_spent_usd"], 6

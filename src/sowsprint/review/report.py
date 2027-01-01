@@ -75,6 +75,9 @@ class ExportContent:
     audits: tuple[ExportAuditRow, ...] = ()
     #: Revision-level approval status shown with the audit results (for example BLOCKED).
     approval_label: str = ""
+    #: Audit-attempt history lines (for example a failed Attempt 01 followed by a completed
+    #: Attempt 02).  Empty for revisions audited once, so existing report output is unchanged.
+    attempt_history: tuple[str, ...] = ()
 
 
 def build_export(*, customer: str, document: str, revision: str, workflow: str, approved: bool,
@@ -82,7 +85,8 @@ def build_export(*, customer: str, document: str, revision: str, workflow: str, 
                  decisions: tuple[str, ...] = (), system_status: str = "",
                  consolidated_rows: list[ExportRow] | tuple[ExportRow, ...] = (),
                  audits: list[ExportAuditRow] | tuple[ExportAuditRow, ...] = (),
-                 approval_label: str = "") -> ExportContent:
+                 approval_label: str = "",
+                 attempt_history: list[str] | tuple[str, ...] = ()) -> ExportContent:
     """Choose the wording for the workflow and whether an approval exists."""
     if workflow not in ("contract_audit", "sow_draft"):
         raise ValueError(f"unknown workflow: {workflow!r}")
@@ -111,7 +115,7 @@ def build_export(*, customer: str, document: str, revision: str, workflow: str, 
         status_line=status, draft=draft, rows=tuple(rows), outstanding=outstanding,
         limitations=tuple(limitations), extra=tuple(decisions), system_status=system_status,
         consolidated_rows=tuple(consolidated_rows), audits=tuple(audits),
-        approval_label=approval_label,
+        approval_label=approval_label, attempt_history=tuple(attempt_history),
     )
 
 
@@ -183,6 +187,10 @@ def _lines(content: ExportContent) -> list[str]:
             "System status (automated gate — not a human reviewer decision): "
             + content.system_status
         )
+    if content.attempt_history:
+        lines.append("")
+        lines.append("Audit attempt history — all attempts retained")
+        lines.extend(f"- {item}" for item in content.attempt_history)
     if content.limitations:
         lines.append("")
         lines.append("Limitations")
