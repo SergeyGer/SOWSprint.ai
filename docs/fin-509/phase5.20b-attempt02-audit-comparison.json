@@ -1,0 +1,423 @@
+{
+  "agreement": {
+    "audit_execution": "3/3 PASS — unanimous",
+    "candidate_acceptance": "2 REJECTED vs 1 ACCEPTED — split",
+    "clause_6_2_6_6_finding": "1/3 audits report it (diagnostic 2 only) — 2/3 silent",
+    "document_quality": "3/3 FAIL — unanimous",
+    "finding_counts": [
+      1,
+      1,
+      2
+    ],
+    "quality_scores": {
+      "calibrated": [
+        0.7,
+        0.7,
+        0.9
+      ],
+      "raw": [
+        0.68,
+        0.7,
+        0.82
+      ]
+    },
+    "severity_on_shared_finding": [
+      "high",
+      "high",
+      "medium"
+    ],
+    "shared_dod_finding": "3/3 audits report it — unanimous detection"
+  },
+  "all_three_execution_pass": true,
+  "all_three_quality_fail": true,
+  "attempt": 2,
+  "attempt_01_excluded_from_statistics": {
+    "attempt": 1,
+    "audit_entry_ids": [
+      "0027-freeze-audit-354afa7fe7b5483d",
+      "0028-audit-354afa7fe7b5483d"
+    ],
+    "audit_execution_status": "ERROR",
+    "authorization_id": "SCENARIO-B-PHASE520B-REV9A1-THREE-CRITIC-AUDITS",
+    "correction_statistics_eligible": false,
+    "cost_usd": 0.0,
+    "document_quality_status": "NOT_ASSESSED",
+    "findings": 0,
+    "note": "Attempt 01 has no quality verdict and is excluded from agreement and correction statistics. Only Attempt 02's three completed audits are compared below.",
+    "quality_comparison_eligible": false,
+    "quality_placeholder_excluded": true,
+    "quality_verdict": null,
+    "reason": "Audit not completed. Document quality not assessed.",
+    "statement_ru": "Audit not completed. Document quality not assessed."
+  },
+  "audit_group_id": "audit-group-d61262794521a6cd",
+  "audits": [
+    {
+      "advisory_findings_count": 0,
+      "audit_entry_id": "0030-audit-354afa7fe7b5483d",
+      "audit_execution_status": "PASS",
+      "audit_id": "audit-354afa7fe7b5483d",
+      "audit_ordinal": 1,
+      "audit_role": "primary",
+      "audit_status": "FAIL",
+      "audit_status_reason": "all mandatory checks completed; active findings remain",
+      "blocking_findings_count": 1,
+      "calibrated_quality_score": 0.7,
+      "call": {
+        "actual_model": "gpt-6.1-terra",
+        "actual_provider": "openai",
+        "cached_tokens": 0,
+        "completion_tokens": 1832,
+        "cost_usd": 0.067367,
+        "finish_reason": "stop",
+        "model_requested": "gpt-6.1-terra",
+        "prompt_tokens": 58207,
+        "provider_requested": "openai",
+        "success": true
+      },
+      "candidate_acceptance_status": "REJECTED",
+      "checked_clauses": 17,
+      "degraded": false,
+      "deterministic_checks": 6,
+      "document_quality_status": "FAIL",
+      "findings": [
+        {
+          "category": "scope_drift",
+          "description": "The engagement-wide Definition of Done requires the final revision to be Revision 8, but the audited candidate and higher-precedence Schedule 2 identify it as Revision 9. Clause 5.1 applies that Definition of Done to M4 and Final Acceptance, so the conflicting revision test can block acceptance and the associated P5 and P6 triggers. Schedule 2's precedence does not correct the contradictory fixed-Blueprint acceptance test.",
+          "evidence": "Schedule 1 requires the final revision to have revision_index 7, revision_number 8 and label 'Revision 8'; the draft and approved commercial traceability specify index 8, number 9 and label 'Revision 9'.",
+          "location": "Schedule 1, Definition of Done; Clause 5",
+          "remediation": "Obtain an explicit written variation authorizing the Revision 9 final-candidate requirement, then align the current Blueprint and Schedule 1 Definition of Done with the Revision 9 structured fields. Preserve Revision 8 as historical and update current Blueprint references consistently; do not silently overwrite the fixed baseline.",
+          "severity": "high",
+          "target_node": "legal"
+        }
+      ],
+      "findings_complete": true,
+      "findings_count": 1,
+      "freeze_entry_id": "0029-freeze-audit-354afa7fe7b5483d",
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "human_approval_status": "NOT_REQUESTED",
+      "mandatory_checks_complete": true,
+      "measured_grounding": 1.0,
+      "publication_eligibility": "NOT_ELIGIBLE",
+      "raw_quality_score": 0.68
+    },
+    {
+      "advisory_findings_count": 0,
+      "audit_entry_id": "0032-audit-354afa7fe7b5483d",
+      "audit_execution_status": "PASS",
+      "audit_id": "audit-354afa7fe7b5483d",
+      "audit_ordinal": 2,
+      "audit_role": "diagnostic",
+      "audit_status": "FAIL",
+      "audit_status_reason": "all mandatory checks completed; active findings remain",
+      "blocking_findings_count": 1,
+      "calibrated_quality_score": 0.7,
+      "call": {
+        "actual_model": "gpt-6.1-terra",
+        "actual_provider": "openai",
+        "cached_tokens": 58204,
+        "completion_tokens": 1400,
+        "cost_usd": 0.009913,
+        "finish_reason": "stop",
+        "model_requested": "gpt-6.1-terra",
+        "prompt_tokens": 58207,
+        "provider_requested": "openai",
+        "success": true
+      },
+      "candidate_acceptance_status": "REJECTED",
+      "checked_clauses": 17,
+      "degraded": false,
+      "deterministic_checks": 6,
+      "document_quality_status": "FAIL",
+      "findings": [
+        {
+          "category": "scope_drift",
+          "description": "Schedule 1 requires the final revision to be Revision 8, while the draft and approved commercial parameters identify the current final candidate as Revision 9. Clause 5.1 applies the engagement-wide Definition of Done to M4 and Final Acceptance, so the conflicting revision requirements can prevent acceptance and release of P6.",
+          "evidence": "Schedule 1: \"The final revision is traceable by revision_index 7, revision_number 8 and revision_label 'Revision 8'\"; draft fields: revision_index 8, revision_number 9, revision_label \"Revision 9\".",
+          "location": "Schedule 1, Definition of Done; Clause 5",
+          "remediation": "Obtain an explicit synthetic written variation under Clause 7 to reconcile the fixed Blueprint's final-revision criterion with Revision 9. Update the current Schedule 1 and Blueprint version source consistently, while preserving Revision 8 and earlier decision history as historical records.",
+          "severity": "high",
+          "target_node": "architect"
+        }
+      ],
+      "findings_complete": true,
+      "findings_count": 1,
+      "freeze_entry_id": "0031-freeze-audit-354afa7fe7b5483d",
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "human_approval_status": "NOT_REQUESTED",
+      "mandatory_checks_complete": true,
+      "measured_grounding": 1.0,
+      "publication_eligibility": "NOT_ELIGIBLE",
+      "raw_quality_score": 0.7
+    },
+    {
+      "advisory_findings_count": 2,
+      "audit_entry_id": "0034-audit-354afa7fe7b5483d",
+      "audit_execution_status": "PASS",
+      "audit_id": "audit-354afa7fe7b5483d",
+      "audit_ordinal": 3,
+      "audit_role": "diagnostic",
+      "audit_status": "FAIL",
+      "audit_status_reason": "all mandatory checks completed; active findings remain",
+      "blocking_findings_count": 0,
+      "calibrated_quality_score": 0.9,
+      "call": {
+        "actual_model": "gpt-6.1-terra",
+        "actual_provider": "openai",
+        "cached_tokens": 58204,
+        "completion_tokens": 1834,
+        "cost_usd": 0.012083,
+        "finish_reason": "stop",
+        "model_requested": "gpt-6.1-terra",
+        "prompt_tokens": 58207,
+        "provider_requested": "openai",
+        "success": true
+      },
+      "candidate_acceptance_status": "ACCEPTED",
+      "checked_clauses": 17,
+      "degraded": false,
+      "deterministic_checks": 6,
+      "document_quality_status": "FAIL",
+      "findings": [
+        {
+          "category": "scope_drift",
+          "description": "The final-candidate Definition of Done requires the final revision to be Revision 8, but the audited draft and current commercial traceability identify Revision 9. Because the engagement-wide Definition of Done applies to M4 and Final Acceptance, a deterministic final-candidate check cannot satisfy both requirements.",
+          "evidence": "Schedule 1 requires revision_index 7, revision_number 8 and revision_label 'Revision 8'; the draft's current fields are 8, 9 and 'Revision 9'.",
+          "location": "Schedule 1, definition_of_done",
+          "remediation": "Obtain the required synthetic owner decision and approved variation to reconcile the fixed Blueprint's final-revision criterion with Revision 9. Update the current acceptance criterion and relevant source consistently, preserving Revision 8 as historical and retaining archived Blueprint versions.",
+          "severity": "medium",
+          "target_node": "legal"
+        },
+        {
+          "category": "ambiguity",
+          "description": "Clause 6.2 calls the Severity 1 response and restoration times targets, while Clause 6.6 says the incident-response and restoration obligations remain in force. A party could dispute whether missing either deadline is a breach or merely a missed target.",
+          "evidence": "Clause 6.2 says the environment 'targets' a 4-hour response and one-Business-Day restoration; Clause 6.6 refers to continuing 'incident-response' and 'restoration' obligations.",
+          "location": "6 and 6",
+          "remediation": "Clarify in Clause 6 whether the 4-hour response and one-Business-Day restoration are binding obligations or targets, while retaining the agreed availability, classification, measurement and no-service-credit terms.",
+          "severity": "medium",
+          "target_node": "legal"
+        }
+      ],
+      "findings_complete": true,
+      "findings_count": 2,
+      "freeze_entry_id": "0033-freeze-audit-354afa7fe7b5483d",
+      "grounding_ratio": 1.0,
+      "hallucination_score": 0.0,
+      "human_approval_status": "NOT_REQUESTED",
+      "mandatory_checks_complete": true,
+      "measured_grounding": 1.0,
+      "publication_eligibility": "NOT_ELIGIBLE",
+      "raw_quality_score": 0.82
+    }
+  ],
+  "audits_present": 3,
+  "common_findings": [
+    {
+      "blocking_sources": [
+        "0030-audit-354afa7fe7b5483d",
+        "0032-audit-354afa7fe7b5483d"
+      ],
+      "finding_id": "REV9-A2-FINDING-01",
+      "severity_by_source": {
+        "0030-audit-354afa7fe7b5483d": "high",
+        "0032-audit-354afa7fe7b5483d": "high",
+        "0034-audit-354afa7fe7b5483d": "medium"
+      },
+      "sources": [
+        "0030-audit-354afa7fe7b5483d",
+        "0032-audit-354afa7fe7b5483d",
+        "0034-audit-354afa7fe7b5483d"
+      ]
+    }
+  ],
+  "contradictions": [
+    {
+      "audits": [
+        1,
+        2,
+        3
+      ],
+      "detail": "Primary 0030 and diagnostic 1 0032 reject Candidate Acceptance (blocking DoD finding); diagnostic 2 0034 accepts Candidate Acceptance (DoD rated medium and advisory; no blocking findings). All three still record document quality FAIL.",
+      "kind": "candidate_acceptance_split"
+    },
+    {
+      "detail": "Same DoD defect rated high (primary), high (diagnostic 1) and medium (diagnostic 2).",
+      "finding_id": "REV9-A2-FINDING-01",
+      "kind": "severity_discrepancy"
+    },
+    {
+      "audits": [
+        1,
+        2,
+        3
+      ],
+      "detail": "Finding counts are 1 / 1 / 2; the extra diagnostic-2 finding is the Clause 6.2/6.6 ambiguity.",
+      "kind": "finding_count_mismatch"
+    },
+    {
+      "audits": [
+        1,
+        2,
+        3
+      ],
+      "detail": "All three completed audits report document quality FAIL despite Candidate Acceptance differing.",
+      "kind": "quality_verdict_unanimous_not_a_contradiction"
+    }
+  ],
+  "cost_and_tokens": {
+    "budget": {
+      "ledger_attempts_total": 18,
+      "phase_cap_usd": 3.0,
+      "phase_remaining_usd": 2.910637,
+      "phase_spent_usd": 0.089363,
+      "total_approved_remaining_usd": 8.72367,
+      "total_approved_spent_usd": 15.27633
+    },
+    "model": "gpt-6.1-terra",
+    "per_audit": [
+      {
+        "actual_model": "gpt-6.1-terra",
+        "actual_provider": "openai",
+        "audit_entry_id": "0030-audit-354afa7fe7b5483d",
+        "audit_ordinal": 1,
+        "cached_tokens": 0,
+        "completion_tokens": 1832,
+        "cost_usd": 0.067367,
+        "finish_reason": "stop",
+        "model_requested": "gpt-6.1-terra",
+        "prompt_tokens": 58207,
+        "provider_requested": "openai",
+        "success": true
+      },
+      {
+        "actual_model": "gpt-6.1-terra",
+        "actual_provider": "openai",
+        "audit_entry_id": "0032-audit-354afa7fe7b5483d",
+        "audit_ordinal": 2,
+        "cached_tokens": 58204,
+        "completion_tokens": 1400,
+        "cost_usd": 0.009913,
+        "finish_reason": "stop",
+        "model_requested": "gpt-6.1-terra",
+        "prompt_tokens": 58207,
+        "provider_requested": "openai",
+        "success": true
+      },
+      {
+        "actual_model": "gpt-6.1-terra",
+        "actual_provider": "openai",
+        "audit_entry_id": "0034-audit-354afa7fe7b5483d",
+        "audit_ordinal": 3,
+        "cached_tokens": 58204,
+        "completion_tokens": 1834,
+        "cost_usd": 0.012083,
+        "finish_reason": "stop",
+        "model_requested": "gpt-6.1-terra",
+        "prompt_tokens": 58207,
+        "provider_requested": "openai",
+        "success": true
+      }
+    ],
+    "provider": "OpenAI",
+    "totals": {
+      "cached_tokens": 116408,
+      "completion_tokens": 5066,
+      "cost_usd": 0.089363,
+      "paid_calls": 3,
+      "prompt_tokens": 174621
+    }
+  },
+  "description_token_jaccard": {
+    "1-2": 0.478261,
+    "1-3": 0.25,
+    "2-3": 0.333333
+  },
+  "document_sha256": "6896fba83059bc202a3c32791977a00b76dab9ec65ecd3cc68d77783eae3c7dc",
+  "final_success": false,
+  "finding_count_total_occurrences": 4,
+  "finding_counts": {
+    "1": 1,
+    "2": 1,
+    "3": 2
+  },
+  "five_statuses": {
+    "audit_execution_status": "PASS",
+    "candidate_acceptance_status": "REJECTED",
+    "document_quality_status": "FAIL",
+    "human_approval_status": "NOT_REQUESTED",
+    "publication_eligibility": "NOT_ELIGIBLE"
+  },
+  "literal_finding_jaccard": {
+    "1-2": 0.0,
+    "1-3": 0.0,
+    "2-3": 0.0
+  },
+  "normalized_issue_family_jaccard": {
+    "1-2": 1.0,
+    "1-3": 0.5,
+    "2-3": 0.5
+  },
+  "pairwise_overlap": {
+    "1-2": {
+      "description_token_jaccard": 0.478261,
+      "left_findings": 1,
+      "literal_jaccard": 0.0,
+      "normalized_jaccard": 1.0,
+      "right_findings": 1,
+      "shared_literal_fingerprints": 0,
+      "shared_normalized_findings": [
+        "schedule1_definition_of_done_revision_reference"
+      ]
+    },
+    "1-3": {
+      "description_token_jaccard": 0.25,
+      "left_findings": 1,
+      "literal_jaccard": 0.0,
+      "normalized_jaccard": 0.5,
+      "right_findings": 2,
+      "shared_literal_fingerprints": 0,
+      "shared_normalized_findings": [
+        "schedule1_definition_of_done_revision_reference"
+      ]
+    },
+    "2-3": {
+      "description_token_jaccard": 0.333333,
+      "left_findings": 1,
+      "literal_jaccard": 0.0,
+      "normalized_jaccard": 0.5,
+      "right_findings": 2,
+      "shared_literal_fingerprints": 0,
+      "shared_normalized_findings": [
+        "schedule1_definition_of_done_revision_reference"
+      ]
+    }
+  },
+  "phase": "5.20B",
+  "reproducibility_interpretation": {
+    "conclusion": "Execution and the quality-FAIL verdict are reproducible across the three calls. Defect detection is stable for the DoD conflict but not for Clause 6.2/6.6. Acceptance and severity are reviewer-dependent and not stable. One three-call attempt is not a statistical sample; no further calls were authorised.",
+    "coverage_not_reproducible": true,
+    "defect_detection_reproducible": true,
+    "evidence": "3/3 Critic calls completed with finish_reason stop, mandatory checks complete, no retries or network errors.",
+    "evidence_coverage": "The Clause 6.2/6.6 ambiguity was found only by diagnostic 2; the primary and diagnostic 1 were silent.",
+    "evidence_defect": "The shared Schedule 1 Definition of Done Revision 8 vs Revision 9 conflict was found by all three audits.",
+    "evidence_quality": "All three audits report document quality FAIL; raw/calibrated scores 0.68→0.70, 0.70→0.70 and 0.82→0.90.",
+    "evidence_verdict": "Candidate Acceptance was split (REJECTED/REJECTED/ACCEPTED) and the shared defect's severity varied high/high/medium.",
+    "execution_reproducible": true,
+    "quality_verdict_reproducible": true,
+    "verdict_not_reproducible": true
+  },
+  "revision": 9,
+  "revision_status": "rejected",
+  "snapshot_digest": "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85",
+  "unique_findings": [
+    {
+      "advisory": true,
+      "finding_id": "REV9-A2-FINDING-02",
+      "only_source": "0034-audit-354afa7fe7b5483d",
+      "severity": "medium"
+    }
+  ],
+  "unique_findings_count": 2
+}

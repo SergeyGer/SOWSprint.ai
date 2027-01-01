@@ -88,11 +88,17 @@ def _revision_row(connection: sqlite3.Connection, number: int) -> sqlite3.Row:
 
 def test_exactly_six_new_entries_and_three_independent_audits() -> None:
     records = _records()
-    assert len(records) == 28
+    assert len(records) == 34
     assert sorted(records)[20:26] == EXPECTED_IDS
     assert sorted(records)[26:] == [
         "0027-freeze-audit-354afa7fe7b5483d",
         "0028-audit-354afa7fe7b5483d",
+        "0029-freeze-audit-354afa7fe7b5483d",
+        "0030-audit-354afa7fe7b5483d",
+        "0031-freeze-audit-354afa7fe7b5483d",
+        "0032-audit-354afa7fe7b5483d",
+        "0033-freeze-audit-354afa7fe7b5483d",
+        "0034-audit-354afa7fe7b5483d",
     ]
     assert trail.verify_audit_store(AUDIT_ROOT)["ok"] is True
     for ordinal, freeze_id, audit_id in (
@@ -306,14 +312,25 @@ def test_revision_8_is_rejected_with_parent_lineage_and_no_approval() -> None:
     assert row9.snapshot_hash == (
         "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85"
     )
-    assert row9.audit_report["audit_execution_status"] == "ERROR"
-    assert row9.audit_report["audit_group"]["audit_group_id"] == (
+    report = row9.audit_report
+    assert report["audit_execution_status"] == "PASS"
+    assert report["audit_status"] == "FAIL"
+    assert report["attempt"] == 2
+    assert report["attempt_authorization_id"] == (
+        "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02"
+    )
+    assert report["audit_group"]["audit_group_id"] == (
         "audit-group-d61262794521a6cd"
     )
+    history = report["attempt_history"]
+    assert [item["attempt"] for item in history] == [1, 2]
+    original = history[0]["original_audit_report"]
+    assert original["audit_execution_status"] == "ERROR"
+    assert "CritiqueReport" in original["audit_error"]
     assert run["status"] == "failed"
     assert run["current_version"] == 9
-    assert round(run["cost_usd"], 6) == 1.42757
-    assert "CritiqueReport" in (run["halt_reason"] or "")
+    assert round(run["cost_usd"], 6) == 1.516933
+    assert "Attempt 02 did not satisfy" in (run["halt_reason"] or "")
 
 
 def test_consolidated_findings_classification_cf_and_discrepancies() -> None:

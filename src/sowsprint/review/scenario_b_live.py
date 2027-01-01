@@ -1483,12 +1483,15 @@ def merge_scenario_b_checks(
     live_inputs: dict[str, Any],
     *,
     candidate_acceptance_status: str = "NOT_EVALUATED",
+    evidence_text: str | None = None,
 ) -> dict[str, Any]:
     """Run the Scenario B semantic and consistency checks and fold them into the real audit.
 
     The raw model response and the calibration record remain preserved; the final verdict
     reflects both the Critic findings and these deterministic mandatory checks. Grounding is
-    still the unchanged ``compute_grounding`` ratio.
+    still the unchanged ``compute_grounding`` ratio.  ``evidence_text`` must be the frozen
+    evidence block the candidate was built and the Critic was shown; omitting it reconstructs
+    the evidence from the live inputs, which can be stale for a versioned candidate.
     """
     payload = copy.deepcopy(audit_payload)
     degradation_interpretation = clear_model_reported_degradation(payload)
@@ -1585,6 +1588,7 @@ def merge_scenario_b_checks(
             document,
             live_inputs,
             pdf_text=_live_pdf_text(document),
+            evidence_text=evidence_text,
         )
         if owner_decisions_5_16(live_inputs.get("commercial") or {})
         else {"ok": True, "checks": {}, "applicable": False}
@@ -1632,7 +1636,7 @@ def merge_scenario_b_checks(
         }
     )
 
-    phase517 = phase517_checks(document, live_inputs)
+    phase517 = phase517_checks(document, live_inputs, evidence_text=evidence_text)
     phase517_findings: list[dict[str, Any]] = []
     for check_name, check in (phase517.get("checks") or {}).items():
         for item in check.get("findings") or []:
@@ -1807,10 +1811,13 @@ def merge_scenario_b_checks(
 
 
 def approved_commercial_terms_intact(
-    document: dict[str, Any], live_inputs: dict[str, Any]
+    document: dict[str, Any],
+    live_inputs: dict[str, Any],
+    *,
+    evidence_text: str | None = None,
 ) -> bool:
     """The candidate still matches the approved commercial parameters and evidence rules."""
-    validation = validate_live_document(document, live_inputs)
+    validation = validate_live_document(document, live_inputs, evidence_text=evidence_text)
     return bool(validation["ok"])
 
 
@@ -1825,6 +1832,7 @@ def candidate_acceptance(
     expected_changed_fields: set[str] | None = None,
     earlier_findings: list[dict[str, Any]] | None = None,
     pre_existing: dict[str, bool] | None = None,
+    evidence_text: str | None = None,
 ) -> dict[str, Any]:
     """Apply the unchanged Candidate Acceptance rule to a repaired live candidate.
 
@@ -1837,7 +1845,9 @@ def candidate_acceptance(
     from .scenario_b import sow_change_summary
 
     protected_terms_intact = bool(
-        approved_commercial_terms_intact(candidate_document, live_inputs)
+        approved_commercial_terms_intact(
+            candidate_document, live_inputs, evidence_text=evidence_text
+        )
         and locked_terms_intact(parent_document, candidate_document)
         and parent_document.get("total_value_usd") == candidate_document.get("total_value_usd")
     )

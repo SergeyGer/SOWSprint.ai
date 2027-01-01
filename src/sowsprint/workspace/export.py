@@ -455,6 +455,13 @@ def review_export_content(
                 consolidated_findings = consolidate_findings(bundle)
         except Exception:
             bundle = None
+    attempt_history: tuple[str, ...] = ()
+    try:
+        from .attempts import attempt_history_lines, build_attempt_outcomes
+
+        attempt_history = attempt_history_lines(build_attempt_outcomes(case, bundle))
+    except Exception:
+        attempt_history = ()
     if bundle is not None and consolidated_findings is None:
         from .insights import consolidate_findings
 
@@ -488,6 +495,7 @@ def review_export_content(
         consolidated_rows=consolidated,
         audits=audits,
         approval_label=approval_label,
+        attempt_history=attempt_history,
     )
     return replace(
         content,

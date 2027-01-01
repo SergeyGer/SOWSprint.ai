@@ -1,0 +1,139 @@
+{
+  "attempt": 2,
+  "audit_group_id": "audit-group-d61262794521a6cd",
+  "categories": {
+    "owner_legal_questions": [
+      {
+        "decision_id": "OD-A2-1",
+        "question": "Authorise (or decline) an explicit variation to align the fixed Blueprint and Schedule 1 Definition of Done with Revision 9 (index 8, number 9, label 'Revision 9'), preserving Revision 8 as historical. No repair, new revision or paid call is authorised by this finalization.",
+        "related_finding_ids": [
+          "REV9-A2-FINDING-01"
+        ]
+      },
+      {
+        "decision_id": "OD-A2-2",
+        "question": "Decide the Clause 6 legal question: are the 4-hour Severity 1 response and one-Business-Day restoration binding obligations or targets, and how should Clause 6.2 be reconciled with Clause 6.6? Preserve availability, severity classification, measurement and no-service-credit terms.",
+        "related_finding_ids": [
+          "REV9-A2-FINDING-02"
+        ]
+      },
+      {
+        "decision_id": "OD-A2-3",
+        "question": "Decide whether to authorise any further cycle (new revision, correction or further three-call attempt). Attempt 02 made exactly three calls; no retry, repair, regeneration, approval, publication, provisioning, Jira, Notion, Film, verifier or customer contact follows automatically.",
+        "related_finding_ids": [
+          "REV9-A2-FINDING-01",
+          "REV9-A2-FINDING-02"
+        ]
+      }
+    ],
+    "possible_false_positives": [],
+    "real_document_defects": [
+      {
+        "basis": "Found by all three audits; confirmed by the saved Revision 8/9 text comparison.",
+        "blocking": true,
+        "classification": "new regression — introduced by Revision 9",
+        "finding_id": "REV9-A2-FINDING-01",
+        "severity": "high",
+        "summary": "Schedule 1 Definition of Done still requires Revision 8; the candidate is Revision 9 and Clause 5.1 applies that DoD to M4/Final Acceptance."
+      },
+      {
+        "basis": "Found by diagnostic 2 only; Clause 6 body is identical in Revisions 7, 8 and 9.",
+        "blocking": false,
+        "classification": "newly detected existing — pre-existing wording",
+        "finding_id": "REV9-A2-FINDING-02",
+        "severity": "medium",
+        "summary": "Clause 6.2 calls response/restoration times targets while Clause 6.6 treats the corresponding obligations as continuing."
+      }
+    ]
+  },
+  "counts": {
+    "judge_discrepancies": 3,
+    "owner_legal_questions": 3,
+    "possible_false_positives": 0,
+    "real_document_defects": 2,
+    "unique_findings": 2,
+    "wording_errors": 2
+  },
+  "document_sha256": "6896fba83059bc202a3c32791977a00b76dab9ec65ecd3cc68d77783eae3c7dc",
+  "judge_discrepancies": [
+    {
+      "audits": [
+        1,
+        2,
+        3
+      ],
+      "detail": "Primary and diagnostic 1 REJECT; diagnostic 2 ACCEPTS. Same frozen revision, same obligations.",
+      "kind": "candidate_acceptance_split"
+    },
+    {
+      "detail": "The shared DoD defect is high/high/medium; diagnostic 2's medium rating turns it advisory while still recording document quality FAIL.",
+      "finding_id": "REV9-A2-FINDING-01",
+      "kind": "severity_discrepancy"
+    },
+    {
+      "audits": [
+        1,
+        2,
+        3
+      ],
+      "detail": "Counts 1/1/2; only diagnostic 2 reports Clause 6.2/6.6 ambiguity.",
+      "kind": "finding_count_mismatch"
+    }
+  ],
+  "next_cycle": {
+    "authorised": false,
+    "automatic": false,
+    "external_writes": 0,
+    "full_regenerations": 0,
+    "human_approval": "NOT_REQUESTED",
+    "legal_calls": 0,
+    "owner_decision_required": true,
+    "paid_calls_made_after_attempt_02": 0,
+    "publication": "NOT_ELIGIBLE",
+    "repair_cycles": 0,
+    "retries": 0
+  },
+  "no_automatic_next_cycle": "Attempt 02 did not satisfy the owner-authorised all-three-pass gate. Revision 9 remains rejected. No paid call, retry, repair, new revision, approval, publication, provisioning, Jira, Notion, Film, verifier or customer contact was made after the three calls.",
+  "phase": "5.20B",
+  "proposed_deterministic_fix": [
+    {
+      "action": "Add a deterministic release check that every final-revision field in Schedule 1 Definition of Done (index, number, label) equals the saved document's revision fields, and fail the build on any mismatch.",
+      "applies_to": "next owner-authorised candidate/cycle",
+      "authorised_now": false
+    },
+    {
+      "action": "Add a deterministic wording check that compares Clause 6.2 ('targets') with Clause 6.6 ('obligations remain in force') and requires an explicit owner/legal answer before a future candidate is marked clean.",
+      "applies_to": "next owner-authorised candidate/cycle (or legal clarification)",
+      "authorised_now": false
+    }
+  ],
+  "reproducibility": {
+    "conclusion": "Execution and the quality-FAIL verdict are reproducible across the three calls. Defect detection is stable for the DoD conflict but not for Clause 6.2/6.6. Acceptance and severity are reviewer-dependent and not stable. One three-call attempt is not a statistical sample; no further calls were authorised.",
+    "coverage_not_reproducible": true,
+    "defect_detection_reproducible": true,
+    "evidence": "3/3 Critic calls completed with finish_reason stop, mandatory checks complete, no retries or network errors.",
+    "evidence_coverage": "The Clause 6.2/6.6 ambiguity was found only by diagnostic 2; the primary and diagnostic 1 were silent.",
+    "evidence_defect": "The shared Schedule 1 Definition of Done Revision 8 vs Revision 9 conflict was found by all three audits.",
+    "evidence_quality": "All three audits report document quality FAIL; raw/calibrated scores 0.68→0.70, 0.70→0.70 and 0.82→0.90.",
+    "evidence_verdict": "Candidate Acceptance was split (REJECTED/REJECTED/ACCEPTED) and the shared defect's severity varied high/high/medium.",
+    "execution_reproducible": true,
+    "quality_verdict_reproducible": true,
+    "verdict_not_reproducible": true
+  },
+  "revision": 9,
+  "snapshot_digest": "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85",
+  "wording_errors": [
+    {
+      "finding_id": "REV9-A2-FINDING-01",
+      "location": "Schedule 1 Definition of Done; Clause 5.1",
+      "proposed_fix": "Owner-authorised variation plus blueprints/Schedule 1 alignment to Revision 9.",
+      "summary": "The Definition of Done hard-codes the prior revision fields (revision_index 7, revision_number 8, label 'Revision 8') while the current candidate declares index 8, number 9, label 'Revision 9'."
+    },
+    {
+      "finding_id": "REV9-A2-FINDING-02",
+      "location": "Clause 6.2 and Clause 6.6",
+      "proposed_fix": "Clarify whether the times are binding obligations or targets without changing the agreed commercial terms.",
+      "summary": "'Targets' in 6.2 versus continuing 'obligations' in 6.6 leaves the consequence of a missed response/restoration time unclear."
+    }
+  ]
+}

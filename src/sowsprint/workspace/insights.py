@@ -637,6 +637,11 @@ class AuditBundle:
     binding_detail: str = ""
     binding_primary_entry_id: str = ""
     binding_diagnostic_entry_ids: tuple[str, ...] = ()
+    #: Exact freeze entries belonging to the current bound audit group (Revision 9 attempts share
+    #: an audit id and audit-group id, so the entry ids are the only unambiguous selection key).
+    binding_primary_freeze_entry_id: str = ""
+    binding_diagnostic_freeze_entry_ids: tuple[str, ...] = ()
+    attempt_authorization_id: str = ""
 
     @property
     def primary(self) -> AuditView:
@@ -881,6 +886,22 @@ def load_audit_bundle(config: WorkspaceConfig, case: WorkspaceCase) -> AuditBund
         trail_files = 0
         trail_errors = ()
         trail_error = error or f"audit trail not found at {root}"
+    group = (case.revision.audit_report or {}).get("audit_group")
+    group_items = []
+    if isinstance(group, dict):
+        group_items = [item for item in (group.get("audits") or []) if isinstance(item, dict)]
+    primary_freeze = ""
+    diagnostic_freeze: list[str] = []
+    if binding_primary and group_items:
+        for item in group_items:
+            entry = str(item.get("audit_entry_id") or "")
+            freeze = str(item.get("freeze_entry_id") or "")
+            role = str(item.get("role") or item.get("audit_role") or "").lower()
+            if entry == binding_primary or (not primary_freeze and role == "primary"):
+                if entry == binding_primary:
+                    primary_freeze = freeze
+            elif entry in binding_diagnostics or (role == "diagnostic" and not binding_diagnostics):
+                diagnostic_freeze.append(freeze)
     return AuditBundle(
         audits=tuple(audits),
         trail_ok=trail_ok,
@@ -896,6 +917,11 @@ def load_audit_bundle(config: WorkspaceConfig, case: WorkspaceCase) -> AuditBund
         binding_detail=str(getattr(binding, "detail", "") or ""),
         binding_primary_entry_id=binding_primary,
         binding_diagnostic_entry_ids=binding_diagnostics,
+        binding_primary_freeze_entry_id=primary_freeze,
+        binding_diagnostic_freeze_entry_ids=tuple(diagnostic_freeze),
+        attempt_authorization_id=str(
+            (case.revision.audit_report or {}).get("attempt_authorization_id") or ""
+        ),
     )
 
 
@@ -1545,6 +1571,7 @@ class PlanBinding:
     plan: dict[str, Any]
     error: str
     verification: tuple[str, ...]
+    attempt_authorization_id: str = ""
 
     @property
     def label(self) -> str:
@@ -1600,18 +1627,57 @@ def load_plan_binding(
             verification=(),
         )
     primary_id = bundle.primary.audit_id
+    group_id = bundle.audit_group_id
+    attempt_id = bundle.attempt_authorization_id
+    exact_entry = bundle.binding_primary_freeze_entry_id
+
+    def freeze_ids(item: dict[str, Any]) -> tuple[str, str]:
+        identifiers = item.get("identifiers") or {}
+        provenance = item.get("provenance") or {}
+        record_group = str(
+            identifiers.get("audit_group_id")
+            or provenance.get("audit_group_id")
+            or item.get("audit_group_id")
+            or ""
+        )
+        record_attempt = str(
+            identifiers.get("attempt_authorization_id")
+            or provenance.get("attempt_authorization_id")
+            or item.get("attempt_authorization_id")
+            or ""
+        )
+        return record_group, record_attempt
+
     preferred = [
         record
         for record in matching
-        if (
-            _freeze_ordinal(record) == PRIMARY_ORDINAL
-            or (
-                primary_id
-                and str(record.get("audit_id") or "") == primary_id
-                and _freeze_ordinal(record) in (None, PRIMARY_ORDINAL)
-            )
-        )
+        if exact_entry and str(record.get("audit_entry_id") or "") == exact_entry
     ]
+    if not preferred:
+        authorised = []
+        for record in matching:
+            record_group, record_attempt = freeze_ids(record)
+            if _freeze_ordinal(record) != PRIMARY_ORDINAL:
+                continue
+            if group_id and record_group and record_group != group_id:
+                continue
+            if attempt_id and record_attempt != attempt_id:
+                continue
+            authorised.append(record)
+        preferred = authorised
+    if not preferred:
+        preferred = [
+            record
+            for record in matching
+            if (
+                _freeze_ordinal(record) == PRIMARY_ORDINAL
+                or (
+                    primary_id
+                    and str(record.get("audit_id") or "") == primary_id
+                    and _freeze_ordinal(record) in (None, PRIMARY_ORDINAL)
+                )
+            )
+        ]
     candidates = preferred or matching
     record = min(
         candidates,
@@ -1620,6 +1686,25 @@ def load_plan_binding(
             _int(item.get("sequence")),
         ),
     )
+    selected_group, selected_attempt = freeze_ids(record)
+    selection_verification: list[str] = []
+    selection_ok = True
+    if exact_entry and str(record.get("audit_entry_id") or "") != exact_entry:
+        selection_ok = False
+        selection_verification.append(
+            f"the explicit primary freeze entry {exact_entry} was not found; selected "
+            f"{record.get('audit_entry_id') or 'no entry'}"
+        )
+    if group_id and selected_group and selected_group != group_id:
+        selection_ok = False
+        selection_verification.append(
+            f"the selected freeze entry belongs to audit group {selected_group}, not {group_id}"
+        )
+    if attempt_id and selected_attempt and selected_attempt != attempt_id:
+        selection_ok = False
+        selection_verification.append(
+            "the selected freeze entry belongs to a different attempt authorization"
+        )
     directory = Path(str(record.get("directory") or ""))
     files = record.get("files") or {}
     filename = "jira-notion-test-plan.json"
@@ -1655,8 +1740,8 @@ def load_plan_binding(
     if not isinstance(plan, dict):
         plan = {}
     plan_sha = hashlib.sha256(payload_bytes).hexdigest()
-    verification: list[str] = []
-    bound = True
+    verification: list[str] = list(selection_verification)
+    bound = selection_ok
     if str(record.get("snapshot_digest") or "") != case.snapshot_digest:
         bound = False
         verification.append("freeze snapshot digest does not match this revision")
@@ -1696,6 +1781,7 @@ def load_plan_binding(
         plan=plan,
         error="",
         verification=tuple(verification),
+        attempt_authorization_id=selected_attempt or attempt_id,
     )
 
 

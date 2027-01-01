@@ -445,7 +445,7 @@ def load_context() -> dict[str, Any]:
     if candidate_sha != CANDIDATE_DOCUMENT_SHA256:
         raise RuntimeError("Revision 9 candidate document does not match the frozen SHA")
     parent_saved = upgrade.load_saved_revision_document(
-        revision_number=PARENT_REVISION_NUMBER
+        revision_number=PARENT_REVISION_NUMBER, audit_root=AUDIT_ROOT
     )
     parent_document = parent_saved["document"]
     if sb.canonical_digest(parent_document) != PARENT_DOCUMENT_SHA256:

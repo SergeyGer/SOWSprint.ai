@@ -96,7 +96,18 @@ def key_fingerprint(key: bytes) -> str:
 
 
 def _derive_env_key(secret: str) -> bytes:
-    return hashlib.sha256((_ENV_SECRET_DOMAIN + secret).encode("utf-8")).digest()
+    # Issue #456 (R-454-A): a raw non-UTF-8 byte sequence in the environment reaches Python as a
+    # string containing surrogate escapes (``os.environ`` uses ``surrogateescape``).  Encoding it
+    # raises ``UnicodeEncodeError``; treat that as a broken key configuration, never as a reason
+    # to fall back to the process-random development key.  The error deliberately does not include
+    # any part of the secret.
+    try:
+        material = (_ENV_SECRET_DOMAIN + secret).encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise AuthKeyConfigurationError(
+            "the configured Workspace session proof secret contains invalid UTF-8 bytes"
+        ) from exc
+    return hashlib.sha256(material).digest()
 
 
 def _b64encode(data: bytes) -> str:
@@ -142,9 +153,17 @@ def read_key_file(path: str | Path) -> AuthKeyRing:
         raise AuthKeyConfigurationError(f"the session proof key file {target} does not exist")
     _ensure_private_file(target)
     try:
-        payload = json.loads(target.read_text(encoding="utf-8"))
+        raw = target.read_text(encoding="utf-8")
     except OSError as exc:
         raise AuthKeyConfigurationError(f"the session proof key file {target} cannot be read") from exc
+    except UnicodeError as exc:
+        # Issue #456 (R-454-A): malformed file bytes must produce the same structured error as
+        # other malformed keyring inputs (and must not leak the bytes in the message).
+        raise AuthKeyConfigurationError(
+            f"the session proof key file {target} is not valid UTF-8"
+        ) from exc
+    try:
+        payload = json.loads(raw)
     except ValueError as exc:
         raise AuthKeyConfigurationError(f"the session proof key file {target} is not valid JSON") from exc
     if not isinstance(payload, dict):
@@ -163,9 +182,18 @@ def read_key_file(path: str | Path) -> AuthKeyRing:
             f"the session proof key file {target} has an unsupported version"
         )
     active = _b64decode(payload.get("active"))
-    previous_raw = payload.get("previous") or []
-    if not isinstance(previous_raw, list):
-        raise AuthKeyConfigurationError(f"the session proof key file {target} has malformed previous keys")
+    # Issue #456 (R-454-C): validate the type before any falsy fallback.  ``""``, ``0``, ``False``,
+    # ``None`` and ``{}`` are wrong types, not "no previous keys"; only an absent field or a real
+    # JSON list is acceptable.  The list itself may be empty (the normal keyring written by this
+    # module).
+    if "previous" in payload:
+        previous_raw = payload["previous"]
+        if not isinstance(previous_raw, list):
+            raise AuthKeyConfigurationError(
+                f"the session proof key file {target} has malformed previous keys"
+            )
+    else:
+        previous_raw = []
     previous = tuple(_b64decode(item) for item in previous_raw)
     return AuthKeyRing(active=active, previous=previous, source="key-file")
 

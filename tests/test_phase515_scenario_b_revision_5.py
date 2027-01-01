@@ -577,10 +577,10 @@ def test_revision_5_audit_report_entry_0007_0008_and_prior_entries_are_preserved
     assert "0008-audit-11faa7aab9b44f38" in records
     verification = trail.verify_audit_store(AUDIT_ROOT)
     assert verification["ok"] is True
-    assert verification["records"] == 28
+    assert verification["records"] == 34
     # Entries 0001-0020 from Phases 5.12B-5.17D remain preserved in order within the
-    # 28-record trail; Phase 5.19 appended the Revision 8 group 0021-0026 and
-    # Phase 5.20B appended the Revision 9 group 0027-0028.
+    # 34-record trail; Phase 5.19 appended the Revision 8 group 0021-0026, Phase 5.20B
+    # Attempt 01 appended 0027-0028, and Attempt 02 appended 0029-0034.
     assert verification["audit_entry_ids"][:20] == [
         "0001-audit-18f09d8a59c1638e",
         "0002-audit-d08d8040e4a26621",
@@ -614,6 +614,12 @@ def test_revision_5_audit_report_entry_0007_0008_and_prior_entries_are_preserved
     assert verification["audit_entry_ids"][26:] == [
         "0027-freeze-audit-354afa7fe7b5483d",
         "0028-audit-354afa7fe7b5483d",
+        "0029-freeze-audit-354afa7fe7b5483d",
+        "0030-audit-354afa7fe7b5483d",
+        "0031-freeze-audit-354afa7fe7b5483d",
+        "0032-audit-354afa7fe7b5483d",
+        "0033-freeze-audit-354afa7fe7b5483d",
+        "0034-audit-354afa7fe7b5483d",
     ]
     freeze = records["0007-freeze-audit-11faa7aab9b44f38"]
     audit = records["0008-audit-11faa7aab9b44f38"]
@@ -644,7 +650,7 @@ def test_phase_5_15_budget_and_single_call_are_recorded() -> None:
     summary = _read(BUDGET_SUMMARY)
     result = _read(LIVE_RESULT)
     attempts = ledger["attempts"]
-    assert len(attempts) == 15
+    assert len(attempts) == 18
     assert [item.get("phase") for item in attempts[5:]] == [
         "5.16C",
         "5.16C",
@@ -655,6 +661,9 @@ def test_phase_5_15_budget_and_single_call_are_recorded() -> None:
         "5.19",
         "5.19",
         "5.19",
+        "5.20B",
+        "5.20B",
+        "5.20B",
         "5.20B",
     ]
     attempt = attempts[4]
@@ -672,12 +681,12 @@ def test_phase_5_15_budget_and_single_call_are_recorded() -> None:
     assert attempt["result_summary"]["targeted_repairs_used"] == 0
     assert attempt["phase515_authorisation_cap_usd"] == 3.0
     assert attempt["phase515_remaining_after_usd"] == pytest.approx(2.948464)
-    # Current overarching ledger totals include the Phase 5.19 Revision 8 audits and
-    # the zero-spend Phase 5.20B technical-stop attempt.
-    assert ledger["spent_usd"] == pytest.approx(1.42757)
-    assert ledger["remaining_usd"] == pytest.approx(3.57243)
-    assert ledger["total_approved_spent_usd"] == pytest.approx(15.186967)
-    assert ledger["total_approved_remaining_usd"] == pytest.approx(8.813033)
+    # Current overarching ledger totals include the Phase 5.19 Revision 8 audits, the
+    # zero-spend Phase 5.20B Attempt 01 technical stop, and Attempt 02's three paid audits.
+    assert ledger["spent_usd"] == pytest.approx(1.516933)
+    assert ledger["remaining_usd"] == pytest.approx(3.483067)
+    assert ledger["total_approved_spent_usd"] == pytest.approx(15.27633)
+    assert ledger["total_approved_remaining_usd"] == pytest.approx(8.72367)
     assert [item.get("phase") for item in attempts[:4]] == [
         None,
         None,

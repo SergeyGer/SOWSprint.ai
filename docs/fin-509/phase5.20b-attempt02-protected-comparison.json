@@ -1,0 +1,153 @@
+{
+  "added": [],
+  "baseline_core_hashes": {
+    "audit_trail_sha256": "c3aedf3c8f47eb5048a957b02e4340a70092bdfdfad7de4b7b719bccb675aae7",
+    "budget_ledger_sha256": "3dfd7dd3a1af33dc16455d7066729ddd3243b2f720990bed011ca9c714c5b8ef",
+    "clarifications_db_sha256": "9716e56a8964412391efdd976085fb44dc6268246dc320823cbbb2b9f20fa9ec",
+    "old_authorization_sha256": "61b1bc0edab9374b5befc1f8875a144579701b6a9523327ee5645bf9f78679ee",
+    "old_journal_sha256": "9b5faa0ae81c31074d6604a93a758643bf2543ffb064829ba261327d417d00d6",
+    "runs_db_sha256": "afe944e4d888d6c04e49a1b7533a84bbab5e9fa50fa0a61061971a3b3b73016f"
+  },
+  "baseline_file_count": 498,
+  "baseline_generated_at_utc": "2027-01-01T20:32:54.775355+00:00",
+  "baseline_logical_state": {
+    "audit_trail": {
+      "entry_ids": [
+        "0001-audit-18f09d8a59c1638e",
+        "0002-audit-d08d8040e4a26621",
+        "0003-freeze-audit-5180ab6de428e31b",
+        "0004-audit-5180ab6de428e31b",
+        "0005-freeze-audit-462a27e9677a3d32",
+        "0006-audit-462a27e9677a3d32",
+        "0007-freeze-audit-11faa7aab9b44f38",
+        "0008-audit-11faa7aab9b44f38",
+        "0009-freeze-audit-14a898e3385500ea",
+        "0010-audit-14a898e3385500ea",
+        "0011-freeze-audit-14a898e3385500ea",
+        "0012-audit-14a898e3385500ea",
+        "0013-freeze-audit-14a898e3385500ea",
+        "0014-audit-14a898e3385500ea",
+        "0015-freeze-audit-0f797511301e994b",
+        "0016-audit-0f797511301e994b",
+        "0017-freeze-audit-0f797511301e994b",
+        "0018-audit-0f797511301e994b",
+        "0019-freeze-audit-0f797511301e994b",
+        "0020-audit-0f797511301e994b",
+        "0021-freeze-audit-f2d51a2ab527fc2d",
+        "0022-audit-f2d51a2ab527fc2d",
+        "0023-freeze-audit-f2d51a2ab527fc2d",
+        "0024-audit-f2d51a2ab527fc2d",
+        "0025-freeze-audit-f2d51a2ab527fc2d",
+        "0026-audit-f2d51a2ab527fc2d",
+        "0027-freeze-audit-354afa7fe7b5483d",
+        "0028-audit-354afa7fe7b5483d"
+      ],
+      "record_count": 28,
+      "revision_9_entry_ids": [
+        "0027-freeze-audit-354afa7fe7b5483d",
+        "0028-audit-354afa7fe7b5483d"
+      ],
+      "verify_ok": true
+    },
+    "clarifications": {
+      "statuses": {
+        "answered": 16
+      },
+      "total": 16
+    },
+    "row9": {
+      "audit_id": "audit-354afa7fe7b5483d",
+      "audit_passed": null,
+      "audit_report_sha256": "2934b2e112783767ea60d00c46ce02061eabe00f27cf0d589ee08a01efbcaa3d",
+      "document_sha256": "692c06b317cfbf3bdbf31713b048e0cff0ec53b3acb92aee557c7ab889681cb4",
+      "reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
+      "snapshot_hash": "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85",
+      "status": "rejected"
+    },
+    "run": {
+      "cost_usd": 1.42757,
+      "current_version": 9,
+      "halt_reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
+      "stage": "critic",
+      "status": "failed"
+    }
+  },
+  "baseline_path": "/root/projects/SOWSprint/docs/fin-509/phase5.20b-attempt02-protected-baseline.json",
+  "changed": [],
+  "core_hashes_unchanged": true,
+  "current_core_hashes": {
+    "audit_trail_sha256": "c3aedf3c8f47eb5048a957b02e4340a70092bdfdfad7de4b7b719bccb675aae7",
+    "budget_ledger_sha256": "3dfd7dd3a1af33dc16455d7066729ddd3243b2f720990bed011ca9c714c5b8ef",
+    "clarifications_db_sha256": "9716e56a8964412391efdd976085fb44dc6268246dc320823cbbb2b9f20fa9ec",
+    "old_authorization_sha256": "61b1bc0edab9374b5befc1f8875a144579701b6a9523327ee5645bf9f78679ee",
+    "old_journal_sha256": "9b5faa0ae81c31074d6604a93a758643bf2543ffb064829ba261327d417d00d6",
+    "runs_db_sha256": "afe944e4d888d6c04e49a1b7533a84bbab5e9fa50fa0a61061971a3b3b73016f"
+  },
+  "current_file_count": 498,
+  "current_generated_at_utc": "2027-01-01T20:39:03.724226+00:00",
+  "current_logical_state": {
+    "audit_trail": {
+      "entry_ids": [
+        "0001-audit-18f09d8a59c1638e",
+        "0002-audit-d08d8040e4a26621",
+        "0003-freeze-audit-5180ab6de428e31b",
+        "0004-audit-5180ab6de428e31b",
+        "0005-freeze-audit-462a27e9677a3d32",
+        "0006-audit-462a27e9677a3d32",
+        "0007-freeze-audit-11faa7aab9b44f38",
+        "0008-audit-11faa7aab9b44f38",
+        "0009-freeze-audit-14a898e3385500ea",
+        "0010-audit-14a898e3385500ea",
+        "0011-freeze-audit-14a898e3385500ea",
+        "0012-audit-14a898e3385500ea",
+        "0013-freeze-audit-14a898e3385500ea",
+        "0014-audit-14a898e3385500ea",
+        "0015-freeze-audit-0f797511301e994b",
+        "0016-audit-0f797511301e994b",
+        "0017-freeze-audit-0f797511301e994b",
+        "0018-audit-0f797511301e994b",
+        "0019-freeze-audit-0f797511301e994b",
+        "0020-audit-0f797511301e994b",
+        "0021-freeze-audit-f2d51a2ab527fc2d",
+        "0022-audit-f2d51a2ab527fc2d",
+        "0023-freeze-audit-f2d51a2ab527fc2d",
+        "0024-audit-f2d51a2ab527fc2d",
+        "0025-freeze-audit-f2d51a2ab527fc2d",
+        "0026-audit-f2d51a2ab527fc2d",
+        "0027-freeze-audit-354afa7fe7b5483d",
+        "0028-audit-354afa7fe7b5483d"
+      ],
+      "record_count": 28,
+      "revision_9_entry_ids": [
+        "0027-freeze-audit-354afa7fe7b5483d",
+        "0028-audit-354afa7fe7b5483d"
+      ],
+      "verify_ok": true
+    },
+    "clarifications": {
+      "statuses": {
+        "answered": 16
+      },
+      "total": 16
+    },
+    "row9": {
+      "audit_id": "audit-354afa7fe7b5483d",
+      "audit_passed": null,
+      "audit_report_sha256": "2934b2e112783767ea60d00c46ce02061eabe00f27cf0d589ee08a01efbcaa3d",
+      "document_sha256": "692c06b317cfbf3bdbf31713b048e0cff0ec53b3acb92aee557c7ab889681cb4",
+      "reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
+      "snapshot_hash": "d61262794521a6cd3c266f4dbe693add299ec5638f2aec21c22f8f9d0bfb5e85",
+      "status": "rejected"
+    },
+    "run": {
+      "cost_usd": 1.42757,
+      "current_version": 9,
+      "halt_reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
+      "stage": "critic",
+      "status": "failed"
+    }
+  },
+  "logical_state_unchanged": true,
+  "missing": [],
+  "unchanged": true
+}

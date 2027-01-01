@@ -1,0 +1,38 @@
+{
+  "attempt": 9,
+  "audit_execution_status": "",
+  "calibration_record": {},
+  "candidate_acceptance_status": "",
+  "checked_clauses": 17,
+  "degradation_reason": "",
+  "degraded": false,
+  "dismissed": [],
+  "document_quality_status": "",
+  "final_audit_verdict": {},
+  "findings": [
+    {
+      "category": "scope_drift",
+      "description": "Schedule 1 requires the final revision to be Revision 8, while the draft and approved commercial parameters identify the current final candidate as Revision 9. Clause 5.1 applies the engagement-wide Definition of Done to M4 and Final Acceptance, so the conflicting revision requirements can prevent acceptance and release of P6.",
+      "evidence": "Schedule 1: \"The final revision is traceable by revision_index 7, revision_number 8 and revision_label 'Revision 8'\"; draft fields: revision_index 8, revision_number 9, revision_label \"Revision 9\".",
+      "location": "Schedule 1, Definition of Done; Clause 5.1",
+      "remediation": "Obtain an explicit synthetic written variation under Clause 7 to reconcile the fixed Blueprint's final-revision criterion with Revision 9. Update the current Schedule 1 and Blueprint version source consistently, while preserving Revision 8 and earlier decision history as historical records.",
+      "severity": "high",
+      "target_node": "architect"
+    }
+  ],
+  "grounding_ratio": 1.0,
+  "hallucination_score": 0.0,
+  "human_approval_status": "",
+  "judge_grounding_estimate": null,
+  "measured_grounding": null,
+  "passed": false,
+  "publication_eligibility": "",
+  "quality_score": 0.7,
+  "raw_audit_verdict": {},
+  "raw_quality_score": null,
+  "repair_instructions": [
+    "Reconcile the Schedule 1 and fixed Blueprint final-revision criterion with the approved Revision 9 metadata through an explicit synthetic written variation, preserving historical records."
+  ],
+  "summary": "All 17 required headings are present and the cited evidence IDs exist. A revision-traceability conflict can block M4 and Final Acceptance.",
+  "unsupported_citations": []
+}

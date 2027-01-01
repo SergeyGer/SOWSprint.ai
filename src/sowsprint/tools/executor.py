@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
+from functools import partial
 from typing import Any
 
 from ..observability.logging import get_logger
@@ -34,45 +35,104 @@ class ToolExecutorConfigurationError(RuntimeError):
     """The executor's dry-run flag disagrees with the registry it was given (fail closed)."""
 
 
+def _explicit_dry_run(obj: Any) -> bool | None:
+    """Read an object's explicit ``dry_run`` mode marker.
+
+    Returns ``True`` only for the literal boolean ``True``, ``False`` for an explicit non-dry
+    (or unreadable/invalid) marker, and ``None`` when no marker is present.  Truthy impostors such
+    as the string ``"false"`` or a non-boolean value never prove safety.
+    """
+    try:
+        marker = obj.dry_run
+    except AttributeError:
+        return None
+    except Exception:
+        return False
+    try:
+        value = marker() if callable(marker) else marker
+    except Exception:
+        return False
+    return value is True
+
+
 def _bound_handler_owner(handler: Any) -> Any:
-    owner = getattr(handler, "__self__", None)
+    """The connector-like owner of a bound handler or ``functools.partial`` chain, if any."""
+    current = handler
+    for _ in range(8):
+        owner = getattr(current, "__self__", None)
+        if owner is not None:
+            return owner
+        if not isinstance(current, partial):
+            return None
+        current = current.func
+    return None
+
+
+def _handler_is_proven_dry_run(handler: Any) -> bool:
+    """Whether one handler is explicitly proven to be dry-run/side-effect-free.
+
+    Issue #456 (R-454-B): only an explicit mode-bearing owner (a connector whose ``dry_run`` is
+    literally ``True``) or a handler that itself carries that explicit marker is proven safe.
+    Plain functions, lambdas and decorators are opaque: they may wrap a live connector, so they
+    fail closed instead of being guessed safe by reflection.  ``functools.partial`` around a proven
+    handler is transparent; its argument binding adds no I/O of its own.
+    """
+    if not callable(handler):
+        return False
+    owner = _bound_handler_owner(handler)
     if owner is not None:
-        return owner
-    # functools.partial-style wrappers around a bound method.
-    return getattr(getattr(handler, "func", None), "__self__", None)
+        return _explicit_dry_run(owner) is True
+    target = handler
+    for _ in range(8):
+        if not isinstance(target, partial):
+            break
+        target = target.func
+    return _explicit_dry_run(target) is True
 
 
 def registry_has_live_adapters(registry: Any) -> bool:
-    """Whether any registry handler is a bound connector whose own mode is live.
+    """Whether a registry is live, or cannot be proven safe for dry-run execution.
 
     The executor's ``dry_run`` flag and the adapters' ``dry_run`` property were independent
     inputs.  ``ToolExecutor(live_registry, dry_run=True)`` therefore skipped every publication
-    gate while the connector still wrote to the external system (issue #454 L-5).  Bound connector
-    handlers expose ``dry_run``; an uninspectable registry is treated as live (fail closed).
-    Arbitrary test registries with plain functions have no such owner and retain dry-run use.
+    gate while the connector still wrote to the external system (issue #454 L-5).
+
+    The contract is deliberately conservative (Issue #456 R-454-B):
+
+    * a registry may explicitly declare ``dry_run=True`` itself (custom/test registries), which is
+      an opt-in mode contract; a false/invalid declaration is treated as live;
+    * otherwise the registry must expose a callable ``all()`` enumerating every handler, and every
+      handler must be proven dry-run through its bound owner or an explicit handler marker;
+    * plain functions, lambdas, decorated wrappers and other unproven callables are treated as
+      live because they may close over a side-effectful connector;
+    * a missing, raising or non-enumerable ``all()``, or a marker read that fails, is treated as
+      live (fail closed).
+
+    An empty ``all()`` listing is safe because no handler can be invoked.  This does not replace
+    the publication/provisioning gate for real live execution and does not defend against
+    arbitrary in-process code that holds a live connector directly.
     """
-    all_tools = getattr(registry, "all", None)
-    if not callable(all_tools):
+    registry_marker = _explicit_dry_run(registry)
+    if registry_marker is True:
         return False
+    if registry_marker is False:
+        return True
     try:
-        specs = all_tools()
+        all_tools = getattr(registry, "all", None)
+    except Exception:
+        return True
+    if not callable(all_tools):
+        return True
+    try:
+        specs = list(all_tools())
     except Exception:
         return True
     for spec in specs:
-        owner = _bound_handler_owner(getattr(spec, "handler", None))
-        if owner is None:
-            continue
         try:
-            marker = owner.dry_run
-        except AttributeError:
-            continue
+            handler = getattr(spec, "handler", None)
         except Exception:
             return True
-        try:
-            dry = bool(marker() if callable(marker) else marker)
-        except Exception:
-            return True
-        if not dry:
+        if not _handler_is_proven_dry_run(handler):
             return True
     return False
 
@@ -194,9 +254,10 @@ class ToolExecutor:
         # a caller cannot pair a live registry with dry_run=True and skip the gate.
         if self.dry_run and registry_has_live_adapters(self.registry):
             raise ToolExecutorConfigurationError(
-                "ToolExecutor was constructed with dry_run=True but its registry contains a live "
-                "connector. Construct the registry and executor from the same settings; live "
-                "execution must pass through the publication/provisioning gate."
+                "ToolExecutor was constructed with dry_run=True but its registry is not proven "
+                "dry-run: it contains a live connector or an uninspectable handler/listing. "
+                "Construct the registry and executor from the same settings; live execution must "
+                "pass through the publication/provisioning gate."
             )
 
     def _legacy_raw_confirmation_allowed(self) -> bool:
@@ -248,9 +309,10 @@ class ToolExecutor:
             log.warning("tools.executor_mode_mismatch", run_id=run_id or self.run_id)
             blocked = IntegrationReport()
             blocked.refused_reason = (
-                "The executor is in dry-run mode but its registry contains a live connector. "
-                "Refusing to execute; configure the registry and executor consistently so live "
-                "execution passes through the trusted publication/provisioning gate."
+                "The executor is in dry-run mode but its registry is not proven dry-run: it "
+                "contains a live connector or an uninspectable handler/listing. Refusing to "
+                "execute; configure the registry and executor consistently so live execution "
+                "passes through the trusted publication/provisioning gate."
             )
             blocked.refused_code = TOOL_EXECUTOR_MODE_MISMATCH
             return blocked

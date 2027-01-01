@@ -192,10 +192,11 @@ def test_v17_refusal_budget_and_ledger_are_zero_spend_and_unchanged() -> None:
     # The 5.20A budget artifact's historical ledger snapshot binds to the repro baseline.
     historical_budget = _read(HISTORICAL_REPRO)["comparison"]["before"]["budget"]
     assert budget["ledger"]["sha256"] == historical_budget["sha256"]
-    # The current ledger is append-only: Phase 5.20B added a zero-spend technical-stop
-    # attempt and its phase authorisation after the preserved 14 attempts / 2 authorisations.
+    # The current ledger is append-only: Phase 5.20B added Attempt 01 (zero-spend
+    # technical stop) and Attempt 02's three paid audits after the preserved 14 attempts
+    # and 2 historical phase authorisations.
     ledger = _read(LEDGER)
-    assert len(ledger["attempts"]) == 15
+    assert len(ledger["attempts"]) == 18
     assert len(ledger["phase_authorisations"]) == 3
     assert _canonical(ledger["attempts"][:14]) == historical_budget["attempts_sha256"]
     assert _canonical(ledger["phase_authorisations"][:2]) == historical_budget[
@@ -205,6 +206,11 @@ def test_v17_refusal_budget_and_ledger_are_zero_spend_and_unchanged() -> None:
     assert ledger["attempts"][14]["calls"] == []
     assert ledger["attempts"][14]["spent_usd"] == 0.0
     assert ledger["attempts"][14]["result_summary"]["audit_execution_status"] == "ERROR"
+    assert all(
+        item.get("attempt_authorization_id")
+        == "SCENARIO-B-PHASE520B-REV9A1-ATTEMPT-02"
+        for item in ledger["attempts"][15:]
+    )
     assert ledger["phase_authorisations"][2]["phase"] == "5.20B"
     # v1.6.0 active and archived plus pending v1.7.0 are preserved.
     historical = _read(HISTORICAL_REPRO)["comparison"]["before"]["configs"]
