@@ -391,7 +391,7 @@
               "quality_score_for_statistics": null,
               "quality_score_raw": 0.0,
               "quality_statement": "Audit not completed. Document quality not assessed.",
-              "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+              "quality_statement_ru": "Audit not completed. Document quality not assessed."
             },
             "status": "rejected"
           },
@@ -521,7 +521,7 @@
               "quality_score_for_statistics": null,
               "quality_score_raw": 0.0,
               "quality_statement": "Audit not completed. Document quality not assessed.",
-              "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+              "quality_statement_ru": "Audit not completed. Document quality not assessed."
             },
             "status": "rejected"
           },
@@ -546,7 +546,7 @@
               "quality_score_for_statistics": null,
               "quality_score_raw": 0.0,
               "quality_statement": "Audit not completed. Document quality not assessed.",
-              "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+              "quality_statement_ru": "Audit not completed. Document quality not assessed."
             },
             "status": "rejected"
           }
@@ -617,7 +617,7 @@
           "quality_score_for_statistics": null,
           "quality_score_raw": 0.0,
           "quality_statement": "Audit not completed. Document quality not assessed.",
-          "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+          "quality_statement_ru": "Audit not completed. Document quality not assessed."
         }
       }
     },
@@ -637,7 +637,7 @@
       "quality_placeholder_excluded": true,
       "quality_score_for_statistics": null,
       "quality_statement": "Audit not completed. Document quality not assessed.",
-      "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+      "quality_statement_ru": "Audit not completed. Document quality not assessed."
     },
     "attempt_02_quality_semantics": "Assessed only when a Critic response exists; a technical stop is NOT_ASSESSED.",
     "both_outcomes_visible_in_report_and_workspace": true,

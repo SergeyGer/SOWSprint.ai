@@ -418,7 +418,7 @@ def main() -> int:
             "quality_comparison_eligible": False,
             "correction_statistics_eligible": False,
             "reason": "Audit not completed. Document quality not assessed.",
-            "statement_ru": "Аудит не завершён. Качество документа не оценено.",
+            "statement_ru": "Audit not completed. Document quality not assessed.",
             "note": (
                 "Attempt 01 has no quality verdict and is excluded from agreement and correction "
                 "statistics. Only Attempt 02's three completed audits are compared below."
@@ -1008,8 +1008,7 @@ Notion, Film, verifier or customer contact was made.
 Attempt 01's original row and original audit report are preserved in the append-only attempt
 history and in revision row 9's `attempt_history`; no Attempt 01 record was deleted. Attempt 01 is
 excluded from every quality, agreement and correction statistic. Its exact statement is
-"Audit not completed. Document quality not assessed." (`Аудит не завершён. Качество документа не
-оценено.`), and its zero quality placeholder is not compared with Attempt 02.
+"Audit not completed. Document quality not assessed.", and its zero quality placeholder is not compared with Attempt 02.
 
 ## 3. Attempt 02 — exact results
 

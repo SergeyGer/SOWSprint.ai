@@ -214,7 +214,7 @@ def test_attempt_02_both_attempts_findings_and_blocked_approval(
         body = page.inner_text("body")
         assert "Attempt 01" in body and "Attempt 02" in body
         assert "Audit not completed. Document quality not assessed." in body
-        assert "Аудит не завершён. Качество документа не оценено." in body
+        assert "Audit not completed. Document quality not assessed." in body
         assert "0030-audit-354afa7fe7b5483d" in body
         assert "0032-audit-354afa7fe7b5483d" in body
         assert "0034-audit-354afa7fe7b5483d" in body

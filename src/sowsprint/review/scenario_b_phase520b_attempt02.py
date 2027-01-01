@@ -88,7 +88,7 @@ BASE_CLARIFICATION_COUNT = 16
 BASE_OPEN_CLARIFICATIONS = 0
 
 NOT_COMPLETED_TEXT = "Audit not completed. Document quality not assessed."
-NOT_COMPLETED_TEXT_RU = "Аудит не завершён. Качество документа не оценено."
+NOT_COMPLETED_TEXT_RU = "Audit not completed. Document quality not assessed."
 QUALITY_PLACEHOLDER_EXCLUDED = True
 
 

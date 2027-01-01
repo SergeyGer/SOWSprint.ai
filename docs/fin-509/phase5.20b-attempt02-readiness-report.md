@@ -89,7 +89,7 @@ marked Attempt 02 refuses a second overwrite. The original Attempt 01 audit repo
 the row history entry and its full row snapshot is in the history file.
 
 - Attempt 01 stays a technical stop with **"Audit not completed. Document quality not assessed."**
-  (`Аудит не завершён. Качество документа не оценено.`), no Critic response and no findings-based
+  (`Audit not completed. Document quality not assessed.`), no Critic response and no findings-based
   quality confirmation. Its placeholder `quality_score = 0.0` is displayed as not assessed and is
   excluded from quality comparisons and correction statistics.
 - Attempt 02 quality is assessed only when a real Critic response exists. A technical stop on

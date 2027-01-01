@@ -32,8 +32,7 @@ Notion, Film, verifier or customer contact was made.
 Attempt 01's original row and original audit report are preserved in the append-only attempt
 history and in revision row 9's `attempt_history`; no Attempt 01 record was deleted. Attempt 01 is
 excluded from every quality, agreement and correction statistic. Its exact statement is
-"Audit not completed. Document quality not assessed." (`Аудит не завершён. Качество документа не
-оценено.`), and its zero quality placeholder is not compared with Attempt 02.
+"Audit not completed. Document quality not assessed.", and its zero quality placeholder is not compared with Attempt 02.
 
 ## 3. Attempt 02 — exact results
 

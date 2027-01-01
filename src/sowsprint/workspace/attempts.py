@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 NOT_ASSESSED_TEXT = "Audit not completed. Document quality not assessed."
-NOT_ASSESSED_TEXT_RU = "Аудит не завершён. Качество документа не оценено."
+NOT_ASSESSED_TEXT_RU = "Audit not completed. Document quality not assessed."
 
 #: Finalization files copied into ``<workspace-root>/attempt-analysis``.
 FINALIZATION_FILES = {

@@ -218,7 +218,7 @@
             "quality_score_for_statistics": null,
             "quality_score_raw": 0.0,
             "quality_statement": "Audit not completed. Document quality not assessed.",
-            "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+            "quality_statement_ru": "Audit not completed. Document quality not assessed."
           },
           "reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
           "recorded_at_utc": "2026-12-30T16:18:52.071062+00:00",
@@ -1681,7 +1681,7 @@
                     "quality_score_for_statistics": null,
                     "quality_score_raw": 0.0,
                     "quality_statement": "Audit not completed. Document quality not assessed.",
-                    "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+                    "quality_statement_ru": "Audit not completed. Document quality not assessed."
                   },
                   "reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
                   "recorded_at_utc": "2026-12-30T16:18:52.071062+00:00",
@@ -4690,7 +4690,7 @@
               "quality_score_for_statistics": null,
               "quality_score_raw": 0.0,
               "quality_statement": "Audit not completed. Document quality not assessed.",
-              "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+              "quality_statement_ru": "Audit not completed. Document quality not assessed."
             },
             "reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
             "recorded_at_utc": "2026-12-30T16:18:52.071062+00:00",
@@ -4964,7 +4964,7 @@
             "quality_score_for_statistics": null,
             "quality_score_raw": 0.0,
             "quality_statement": "Audit not completed. Document quality not assessed.",
-            "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+            "quality_statement_ru": "Audit not completed. Document quality not assessed."
           },
           "reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
           "recorded_at_utc": "2026-12-30T16:18:52.071062+00:00",
@@ -6264,7 +6264,7 @@
             "quality_score_for_statistics": null,
             "quality_score_raw": 0.0,
             "quality_statement": "Audit not completed. Document quality not assessed.",
-            "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+            "quality_statement_ru": "Audit not completed. Document quality not assessed."
           },
           "reason": "LLMError: openai call failed after 1 attempts: SYNTHETIC OFFLINE PROVIDER FAILURE — no network call",
           "recorded_at_utc": "2027-01-01T20:41:22.347546+00:00",
@@ -6425,7 +6425,7 @@
                     "quality_score_for_statistics": null,
                     "quality_score_raw": 0.0,
                     "quality_statement": "Audit not completed. Document quality not assessed.",
-                    "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+                    "quality_statement_ru": "Audit not completed. Document quality not assessed."
                   },
                   "reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
                   "recorded_at_utc": "2026-12-30T16:18:52.071062+00:00",
@@ -6459,7 +6459,7 @@
                     "quality_score_for_statistics": null,
                     "quality_score_raw": 0.0,
                     "quality_statement": "Audit not completed. Document quality not assessed.",
-                    "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+                    "quality_statement_ru": "Audit not completed. Document quality not assessed."
                   },
                   "reason": "LLMError: openai call failed after 1 attempts: SYNTHETIC OFFLINE PROVIDER FAILURE — no network call",
                   "recorded_at_utc": "2027-01-01T20:41:22.344107+00:00",
@@ -8525,7 +8525,7 @@
               "quality_score_for_statistics": null,
               "quality_score_raw": 0.0,
               "quality_statement": "Audit not completed. Document quality not assessed.",
-              "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+              "quality_statement_ru": "Audit not completed. Document quality not assessed."
             },
             "reason": "Critic call failed for audit 1: NameError: name 'CritiqueReport' is not defined",
             "recorded_at_utc": "2026-12-30T16:18:52.071062+00:00",
@@ -8559,7 +8559,7 @@
               "quality_score_for_statistics": null,
               "quality_score_raw": 0.0,
               "quality_statement": "Audit not completed. Document quality not assessed.",
-              "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+              "quality_statement_ru": "Audit not completed. Document quality not assessed."
             },
             "reason": "LLMError: openai call failed after 1 attempts: SYNTHETIC OFFLINE PROVIDER FAILURE — no network call",
             "recorded_at_utc": "2027-01-01T20:41:22.344107+00:00",
@@ -8753,7 +8753,7 @@
           "quality_score_for_statistics": null,
           "quality_score_raw": 0.0,
           "quality_statement": "Audit not completed. Document quality not assessed.",
-          "quality_statement_ru": "Аудит не завершён. Качество документа не оценено."
+          "quality_statement_ru": "Audit not completed. Document quality not assessed."
         },
         "read_only": true,
         "revision_number": 9,

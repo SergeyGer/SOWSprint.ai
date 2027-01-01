@@ -48,7 +48,7 @@
     "quality_placeholder_excluded": true,
     "quality_verdict": null,
     "reason": "Audit not completed. Document quality not assessed.",
-    "statement_ru": "Аудит не завершён. Качество документа не оценено."
+    "statement_ru": "Audit not completed. Document quality not assessed."
   },
   "audit_group_id": "audit-group-d61262794521a6cd",
   "audits": [

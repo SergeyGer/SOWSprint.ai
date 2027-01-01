@@ -167,7 +167,7 @@ def _capture_viewport(browser, url: str, credentials: dict[str, str], out_dir, m
             "Attempt 01",
             "Attempt 02",
             "Audit not completed. Document quality not assessed.",
-            "Аудит не завершён. Качество документа не оценено.",
+            "Audit not completed. Document quality not assessed.",
             "0030-audit-354afa7fe7b5483d",
             "0032-audit-354afa7fe7b5483d",
             "0034-audit-354afa7fe7b5483d",

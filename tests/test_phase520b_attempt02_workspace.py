@@ -206,9 +206,16 @@ def test_rejected_pdf_and_word_are_the_frozen_audited_candidate() -> None:
     assert hashlib.sha256(rejected_pdf.read_bytes()).hexdigest() == hashlib.sha256(
         candidate_pdf.read_bytes()
     ).hexdigest()
-    assert hashlib.sha256(rejected_word.read_bytes()).hexdigest() == hashlib.sha256(
-        candidate_word.read_bytes()
-    ).hexdigest()
+    # DOCX files are gitignored; the tracked candidate artifact records the exact Word
+    # surface hash. Verify the binding against it and compare the files when present.
+    candidate = json.loads(
+        (DOCS / "phase5.20a1-revision-9-candidate.json").read_text(encoding="utf-8")
+    )
+    assert binding["artifacts"]["rejected_word"]["sha256"] == candidate["word_surface"]["sha256"]
+    if rejected_word.is_file() and candidate_word.is_file():
+        assert hashlib.sha256(rejected_word.read_bytes()).hexdigest() == hashlib.sha256(
+            candidate_word.read_bytes()
+        ).hexdigest()
     assert binding["artifacts"]["rejected_pdf"]["sha256"] == hashlib.sha256(
         candidate_pdf.read_bytes()
     ).hexdigest()
